@@ -116,13 +116,17 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       <h2 id="props" className="sec-n">Properties</h2>
       {g?.states ? (
         <>
-          <h3>{g.states.title}</h3>
-          {g.states.lead ? <p className="note">{g.states.lead}</p> : null}
+          <h3>
+            <Editable path="states.title" label="States 제목" value={g.states.title} />
+          </h3>
+          {g.states.lead ? <Editable as="p" className="note" path="states.lead" label="States 설명" value={g.states.lead} /> : null}
           <Table
             cols={['상태', '예시', '설명']}
             rows={g.states.rows.map((r, i) => (
               <tr key={i}>
-                <td className="nowrap">{r.name}</td>
+                <td className="nowrap">
+                  <Editable path={`states.rows.${i}.name`} label={`States ${i + 1} 이름`} value={r.name} />
+                </td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
                   <Editable path={`states.rows.${i}.desc`} label={`States › ${r.name}`} value={r.desc} />
@@ -134,13 +138,17 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       ) : null}
       {(g?.variants?.groups || []).map((gr, j) => (
         <div key={j}>
-          <h3>{gr.title}</h3>
+          <h3>
+            <Editable path={`variants.groups.${j}.title`} label={`Variants 묶음 ${j + 1} 제목`} value={gr.title} />
+          </h3>
           {gr.lead ? <Editable as="p" className="note" path={`variants.groups.${j}.lead`} label={`Variants › ${gr.title} 설명`} value={gr.lead} /> : null}
           <Table
             cols={['변형', '예시', '설명']}
             rows={gr.rows.map((r, i) => (
               <tr key={i}>
-                <td className="nowrap">{r.name}</td>
+                <td className="nowrap">
+                  <Editable path={`variants.groups.${j}.rows.${i}.name`} label={`Variants › ${gr.title} ${i + 1} 이름`} value={r.name} />
+                </td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
                   <Editable path={`variants.groups.${j}.rows.${i}.desc`} label={`Variants › ${gr.title} › ${r.name}`} value={r.desc} />

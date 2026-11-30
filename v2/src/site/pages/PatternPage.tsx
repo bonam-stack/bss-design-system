@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PNode, Pattern } from '../data';
-import { Lines, TocInline } from '../ui';
+import { Editable, TextEditToggle, TextScope, TocInline } from '../ui';
 
 const Svg = ({ svg, className }: { svg?: string; className?: string }) => <span className={className} dangerouslySetInnerHTML={{ __html: svg || '' }} />;
 
@@ -145,22 +145,30 @@ export function PatternPage({ p }: { p: Pattern }) {
   const a = p.anatomy;
   const t = p.types;
   const s = p.spec;
+  // Figma 가이드에서 가져온 글은 모두 편집 칸 (DS · UX 담당자 → 초안 → 배포)
   return (
-    <>
+    <TextScope.Provider value={{ key: `pattern-${p.key}`, name: `${p.name} 사용 예시` }}>
       <p className="eyebrow">Components · 사용 예시</p>
-      <h1>{p.name}</h1>
+      <div className="h1-row">
+        <h1>
+          <Editable path="name" label="사용 예시 제목" value={p.name} />
+        </h1>
+        <TextEditToggle />
+      </div>
       <TocInline />
       <h2>Overview</h2>
-      <p className="lead pt-text">
-        <Lines text={p.overview} />
-      </p>
+      <Editable as="p" className="lead pt-text" path="overview" label="Overview" value={p.overview} />
 
-      <h2>{a.title}</h2>
-      <p className="note">{a.lead}</p>
+      <h2>
+        <Editable path="anatomy.title" label="Anatomy 제목" value={a.title} />
+      </h2>
+      <Editable as="p" className="note" path="anatomy.lead" label="Anatomy 설명" value={a.lead} />
       <div className="pt-canvases">
         {a.examples.map((e) => (
           <section key={e.figure} className="pt-canvas pt-marked">
-            <h3>{e.title}</h3>
+            <h3>
+              <Editable path={`anatomy.examples.${e.figure}.title`} label={`Anatomy 예시 제목`} value={e.title} />
+            </h3>
             <Figure p={p} k={e.figure} marks />
           </section>
         ))}
@@ -169,14 +177,18 @@ export function PatternPage({ p }: { p: Pattern }) {
         {a.parts.map((x) => (
           <li key={x.n}>
             <span className="pt-num-badge">{x.n}</span>
-            <strong>{x.name}</strong>
-            <span>{x.desc}</span>
+            <strong>
+              <Editable path={`anatomy.parts.${x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+            </strong>
+            <Editable path={`anatomy.parts.${x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
           </li>
         ))}
       </ol>
 
-      <h2>{t.title}</h2>
-      <p className="note">{t.lead}</p>
+      <h2>
+        <Editable path="types.title" label="Type 제목" value={t.title} />
+      </h2>
+      <Editable as="p" className="note" path="types.lead" label="Type 설명" value={t.lead} />
       <div className="table-wrap">
         <table className="data pt-types">
           <thead>
@@ -187,16 +199,18 @@ export function PatternPage({ p }: { p: Pattern }) {
             </tr>
           </thead>
           <tbody>
-            {t.rows.map((r) => (
+            {t.rows.map((r, i) => (
               <tr key={r.name}>
-                <td className="pt-type">{r.name}</td>
+                <td className="pt-type">
+                  <Editable path={`types.rows.${i}.name`} label={`Type ${i + 1} 이름`} value={r.name} />
+                </td>
                 <td>
                   <div className="pt-example">
                     <Figure p={p} k={r.figure} marks={false} />
                   </div>
                 </td>
                 <td className="pt-text">
-                  <Lines text={r.desc} />
+                  <Editable path={`types.rows.${i}.desc`} label={`Type › ${r.name}`} value={r.desc} />
                 </td>
               </tr>
             ))}
@@ -204,13 +218,15 @@ export function PatternPage({ p }: { p: Pattern }) {
         </table>
       </div>
 
-      <h2>{s.title}</h2>
-      <p className="note">{s.lead}</p>
+      <h2>
+        <Editable path="spec.title" label="Spec 제목" value={s.title} />
+      </h2>
+      <Editable as="p" className="note" path="spec.lead" label="Spec 설명" value={s.lead} />
       <div className="pt-canvases">
         {s.examples.map((_, i) => (
           <SpecCanvas key={i} p={p} i={i} />
         ))}
       </div>
-    </>
+    </TextScope.Provider>
   );
 }
