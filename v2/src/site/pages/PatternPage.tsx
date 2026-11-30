@@ -202,7 +202,7 @@ export function PatternPage({ p }: { p: Pattern }) {
             {t.rows.map((r, i) => (
               <tr key={r.name}>
                 <td className="pt-type">
-                  <Editable path={`types.rows.${i}.name`} label={`Type ${i + 1} 이름`} value={r.name} />
+                  <Editable path={`types.${r.figure || r.name}.name`} label={`Type ${i + 1} 이름`} value={r.name} />
                 </td>
                 <td>
                   <div className="pt-example">
@@ -210,7 +210,7 @@ export function PatternPage({ p }: { p: Pattern }) {
                   </div>
                 </td>
                 <td className="pt-text">
-                  <Editable path={`types.rows.${i}.desc`} label={`Type › ${r.name}`} value={r.desc} />
+                  <Editable path={`types.${r.figure || r.name}.desc`} label={`Type › ${r.name}`} value={r.desc} />
                 </td>
               </tr>
             ))}

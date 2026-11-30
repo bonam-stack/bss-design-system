@@ -430,3 +430,17 @@ export function FlagChip({ code }: { code: string }) {
   );
 }
 
+
+// ---------- 편집 글의 자리 열쇠 (순서 번호 대신) ----------
+// Figma에서 줄을 끼워 넣거나 순서를 바꿔도 고친 글이 제자리를 따라가게, 그 줄을 가리키는 고유한 값으로 저장한다.
+/** 속성 조합 → 열쇠 (state=hover · type=round,size=large) */
+export const propKey = (props?: Record<string, unknown>) => Object.entries(props || {}).map(([k, v]) => `${k}=${v}`).join(',') || 'base';
+/** 고유 값이 없는 글(메모 · 목록 한 줄) → 처음 글의 짧은 지문 */
+export const textKey = (t: string) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) {
+    h ^= t.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+};

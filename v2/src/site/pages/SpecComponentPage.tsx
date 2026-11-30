@@ -5,7 +5,7 @@ import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { fileOf, liveComponent, repoSource } from '../live';
-import { Editable, Head, Table, TextEditToggle, TextScope } from '../ui';
+import { Editable, Head, Table, TextEditToggle, TextScope, propKey, textKey } from '../ui';
 import specs from '../../../tokens/ds/component-specs.json';
 import { AiSummary } from './AiSummary';
 import { Preview } from './PortalCompPage';
@@ -105,9 +105,9 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
               <li key={x.n}>
                 <span className="pt-num-badge">{x.n}</span>
                 <strong>
-                  <Editable path={`anatomy.parts.${x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+                  <Editable path={`anatomy.${x.layer ?? x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
                 </strong>
-                <Editable path={`anatomy.parts.${x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
+                <Editable path={`anatomy.${x.layer ?? x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
               </li>
             ))}
           </ol>
@@ -125,11 +125,11 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
             rows={g.states.rows.map((r, i) => (
               <tr key={i}>
                 <td className="nowrap">
-                  <Editable path={`states.rows.${i}.name`} label={`States ${i + 1} 이름`} value={r.name} />
+                  <Editable path={`states.${propKey(r.props)}.name`} label={`States ${i + 1} 이름`} value={r.name} />
                 </td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
-                  <Editable path={`states.rows.${i}.desc`} label={`States › ${r.name}`} value={r.desc} />
+                  <Editable path={`states.${propKey(r.props)}.desc`} label={`States › ${r.name}`} value={r.desc} />
                 </td>
               </tr>
             ))}
@@ -139,19 +139,19 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       {(g?.variants?.groups || []).map((gr, j) => (
         <div key={j}>
           <h3>
-            <Editable path={`variants.groups.${j}.title`} label={`Variants 묶음 ${j + 1} 제목`} value={gr.title} />
+            <Editable path={`variants.${gr.title}.title`} label={`Variants 묶음 ${j + 1} 제목`} value={gr.title} />
           </h3>
-          {gr.lead ? <Editable as="p" className="note" path={`variants.groups.${j}.lead`} label={`Variants › ${gr.title} 설명`} value={gr.lead} /> : null}
+          {gr.lead ? <Editable as="p" className="note" path={`variants.${gr.title}.lead`} label={`Variants › ${gr.title} 설명`} value={gr.lead} /> : null}
           <Table
             cols={['변형', '예시', '설명']}
             rows={gr.rows.map((r, i) => (
               <tr key={i}>
                 <td className="nowrap">
-                  <Editable path={`variants.groups.${j}.rows.${i}.name`} label={`Variants › ${gr.title} ${i + 1} 이름`} value={r.name} />
+                  <Editable path={`variants.${gr.title}.${propKey(r.props)}.name`} label={`Variants › ${gr.title} ${i + 1} 이름`} value={r.name} />
                 </td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
-                  <Editable path={`variants.groups.${j}.rows.${i}.desc`} label={`Variants › ${gr.title} › ${r.name}`} value={r.desc} />
+                  <Editable path={`variants.${gr.title}.${propKey(r.props)}.desc`} label={`Variants › ${gr.title} › ${r.name}`} value={r.desc} />
                 </td>
               </tr>
             ))}
@@ -181,7 +181,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
             <ul className="gd-notes">
               {g.notes!.map((n, i) => (
                 <li key={i}>
-                  <Editable path={`notes.${i}`} label={`메모 ${i + 1}`} value={n} />
+                  <Editable path={`notes.${textKey(n)}`} label={`메모 ${i + 1}`} value={n} />
                 </li>
               ))}
             </ul>

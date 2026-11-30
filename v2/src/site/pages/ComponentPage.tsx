@@ -16,7 +16,7 @@ import { compile, fileOf, liveComponent, repoSource } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl } from '../ui';
+import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 
@@ -289,7 +289,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
               <ul className="gd-notes">
                 {g!.notes!.map((n, i) => (
                   <li key={i}>
-                    <Editable path={`notes.${i}`} label={`메모 ${i + 1}`} value={n} />
+                    <Editable path={`notes.${textKey(n)}`} label={`메모 ${i + 1}`} value={n} />
                   </li>
                 ))}
               </ul>
@@ -687,7 +687,7 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           <ul>
             {(pl.when?.use || []).map((t, i) => (
               <li key={i}>
-                <Editable path={`policy.when.use.${i}`} label={`이럴 때 사용 ${i + 1}`} value={t} />
+                <Editable path={`policy.when.use.${textKey(t)}`} label={`이럴 때 사용 ${i + 1}`} value={t} />
               </li>
             ))}
           </ul>
@@ -697,9 +697,9 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           <ul>
             {(pl.when?.avoid || []).map((x, i) => (
               <li key={i}>
-                <Editable path={`policy.when.avoid.${i}.text`} label={`다른 컴포넌트 ${i + 1}`} value={x.text} />{' '}
+                <Editable path={`policy.when.avoid.${x.alt}.text`} label={`다른 컴포넌트 ${i + 1}`} value={x.text} />{' '}
                 <span className="gd-alt">
-                  → <Editable path={`policy.when.avoid.${i}.alt`} label={`다른 컴포넌트 ${i + 1} 이름`} value={x.alt} />
+                  → <Editable path={`policy.when.avoid.${x.alt}.alt`} label={`다른 컴포넌트 ${i + 1} 이름`} value={x.alt} />
                 </span>
               </li>
             ))}
@@ -829,7 +829,7 @@ function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<
               return (
                 <tr key={i}>
                   <td className="pt-type">
-                    {r.missing ? r.name : <Editable path={`states.rows.${i}.name`} label={`States ${i + 1} 이름`} value={r.name} />}
+                    {r.missing ? r.name : <Editable path={`states.${propKey(r.props)}.name`} label={`States ${i + 1} 이름`} value={r.name} />}
                   </td>
                   <td className="gd-ex">
                     <Example sc={sc} props={props} />
@@ -838,7 +838,7 @@ function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<
                     {r.missing ? (
                       <Editable className="gd-missing" path={`states.extra.${r.name}`} label={`States › ${r.name}`} value="" placeholder="가이드 설명 없음 · 컴포넌트에만 있는 상태입니다." />
                     ) : (
-                      <Editable path={`states.rows.${i}.desc`} label={`States › ${r.name}`} value={r.desc} />
+                      <Editable path={`states.${propKey(r.props)}.desc`} label={`States › ${r.name}`} value={r.desc} />
                     )}
                   </td>
                   <td className="gd-act">
@@ -865,9 +865,9 @@ function VariantsSection({ sc, vr, onCode }: { sc: SiteComponent; vr: NonNullabl
       {vr.groups.map((grp, gi) => (
         <div key={gi}>
           <h4>
-            <Editable path={`variants.groups.${gi}.title`} label={`Variants 묶음 ${gi + 1} 제목`} value={grp.title} />
+            <Editable path={`variants.${grp.title}.title`} label={`Variants 묶음 ${gi + 1} 제목`} value={grp.title} />
           </h4>
-          <Editable as="p" className="note" path={`variants.groups.${gi}.lead`} label={`Variants › ${grp.title} 설명`} value={grp.lead} />
+          <Editable as="p" className="note" path={`variants.${grp.title}.lead`} label={`Variants › ${grp.title} 설명`} value={grp.lead} />
           <div className="table-wrap">
             <table className="data gd-table">
               <thead>
@@ -886,14 +886,14 @@ function VariantsSection({ sc, vr, onCode }: { sc: SiteComponent; vr: NonNullabl
                   return (
                     <tr key={i}>
                       <td className="pt-type">
-                        <Editable path={`variants.groups.${gi}.rows.${i}.name`} label={`Variants › ${grp.title} ${i + 1} 이름`} value={r.name} />
+                        <Editable path={`variants.${grp.title}.${propKey(r.props)}.name`} label={`Variants › ${grp.title} ${i + 1} 이름`} value={r.name} />
                         <span className="gd-prop">{Object.entries(r.props).filter(([k]) => k === 'size').map(([k, v]) => `${k}=${v}`).join('')}</span>
                       </td>
                       <td className="gd-ex">
                         <Example sc={sc} props={props} />
                       </td>
                       <td className="pt-text">
-                        <Editable path={`variants.groups.${gi}.rows.${i}.desc`} label={`Variants › ${grp.title} › ${r.name}`} value={r.desc} />
+                        <Editable path={`variants.${grp.title}.${propKey(r.props)}.desc`} label={`Variants › ${grp.title} › ${r.name}`} value={r.desc} />
                       </td>
                       <td className="gd-act">
                         <CodeBtn props={props} onCode={onCode} />
@@ -1006,9 +1006,9 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
           <li key={x.n}>
             <span className="pt-num-badge">{x.n}</span>
             <strong>
-              <Editable path={`anatomy.parts.${x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+              <Editable path={`anatomy.${x.layer}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
             </strong>
-            <Editable path={`anatomy.parts.${x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
+            <Editable path={`anatomy.${x.layer}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
           </li>
         ))}
       </ol>
@@ -1078,7 +1078,7 @@ function SpecSection({ sc, sp }: { sc: SiteComponent; sp: NonNullable<Guide['spe
         {sp.items.map((it, i) => (
           <figure key={i} className="gd-spec-item" ref={(el) => (figs.current[i] = el)}>
             <figcaption>
-              <Editable path={`spec.items.${i}.name`} label={`Spec ${i + 1} 이름`} value={it.name} />
+              <Editable path={`spec.${propKey(it.props)}.name`} label={`Spec ${i + 1} 이름`} value={it.name} />
             </figcaption>
             <Example sc={sc} props={propsFor(c, it.props)} zoom slotRef={(el) => (slots.current[i] = el)} />
             {(marks[i] || []).map((m, j) => (
@@ -1113,7 +1113,7 @@ function SpecSection({ sc, sp }: { sc: SiteComponent; sp: NonNullable<Guide['spe
               return (
                 <tr key={i}>
                   <td className="pt-type">
-                    <Editable path={`spec.items.${i}.name`} label={`Spec ${i + 1} 이름`} value={it.name} />
+                    <Editable path={`spec.${propKey(it.props)}.name`} label={`Spec ${i + 1} 이름`} value={it.name} />
                   </td>
                   <td className="num">
                     {size}px
