@@ -13,8 +13,20 @@ const diffScript = async ([x, y]) => {
   const g = c.getContext('2d');
   g.drawImage(A, 0, 0); const da = g.getImageData(0, 0, w, h).data;
   g.clearRect(0, 0, w, h); g.drawImage(B, 0, 0); const db = g.getImageData(0, 0, w, h).data;
+  // 주변 1픽셀 안에 비슷한 색이 있으면 같은 점으로 본다 (기기마다 글자 가장자리 안티에일리어싱이 반 픽셀씩 어긋나는 것은 넘기고,
+  // 아이콘이 빠지거나 색 · 크기가 바뀌는 실제 차이는 잡는다). 양쪽 방향 모두 본다
+  const near = (p, q, x, y) => {
+    const i = (y * w + x) * 4;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const X = x + dx, Y = y + dy;
+      if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+      const j = (Y * w + X) * 4;
+      if (Math.abs(p[i] - q[j]) + Math.abs(p[i + 1] - q[j + 1]) + Math.abs(p[i + 2] - q[j + 2]) <= 60) return true;
+    }
+    return false;
+  };
   let n = 0;
-  for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 60) n++;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!near(da, db, x, y) || !near(db, da, x, y)) n++;
   return [A.width, A.height, B.width, B.height, n];
 };
 

@@ -32,7 +32,9 @@ export function serve() {
 /** 브라우저. CHROME_PATH가 있으면 그 Chrome을 쓴다 (로컬에 미리 깔린 Chrome) */
 export async function browser() {
   const { chromium } = await import('playwright');
-  return chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  // 기기마다 글자 렌더링이 달라 픽셀 비교가 흔들리지 않게: LCD(색 테두리) 렌더링 끄기 · 힌팅 고정
+  const args = ['--disable-lcd-text', '--font-render-hinting=none', '--force-color-profile=srgb'];
+  return chromium.launch({ args, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 }
 
 /** 결과 모으기: fail(이름, 내용) · 끝에 요약 */
