@@ -17,6 +17,8 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
   state?: FieldState;
   label?: string;
   showLabel?: boolean;
+  /** 라벨 필수 별표 (Figma: Label › showRequired, 기본 끔. importance와 따로 켠다) */
+  showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
   showFocus?: boolean;
@@ -29,7 +31,7 @@ const SIZE = {
   small: { text: font('label', 14, 400) },
 };
 
-export function PasswordField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: PasswordFieldProps) {
+export function PasswordField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired = false, helperText = 'HelperText', showHelperText = false, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: PasswordFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -44,6 +46,7 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
 
   return (
     <FieldFrame
+      showRequired={showRequired}
       name="password-field"
       id={fid}
       width={width}

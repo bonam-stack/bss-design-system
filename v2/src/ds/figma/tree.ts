@@ -89,8 +89,9 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     return node.visible !== false;
   };
 
-  function place(c: string, at: number, size: number, parentSize: number, start: string, end: string, prop: string, css: Css) {
-    const rest = parentSize - at - size;
+  function place(c: string, at: number, size: number, parentSize: number, start: string, end: string, prop: string, css: Css, stale = false) {
+    // 숨긴 레이어는 Figma가 부모 크기 변경을 반영하지 않은 옛 크기를 줄 때가 있다 (예: _FocusRing). 늘이기(STRETCH)면 양쪽 여백을 같게 본다
+    const rest = stale && c === 'STRETCH' ? at : parentSize - at - size;
     if (c === 'MAX') css[end] = px(rest);
     else if (c === 'CENTER') css[start] = `calc(50% + ${px(at - parentSize / 2)})`;
     else if (c === 'STRETCH') {
@@ -115,9 +116,11 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
           css.flex = '1 1 0';
           css[`min-${prop}`] = '0';
         } else {
-          // 부모를 가로질러 늘이되, 부모가 내용에 맞춰 줄어들 때는 Figma 크기를 지킨다.
+          // 부모를 가로질러 늘이되, 부모가 내용에 맞춰 줄어들 때(HUG)는 Figma 크기를 지킨다.
+          // 부모 크기가 정해져 있으면(FIXED · FILL) 부모를 그대로 따른다 (예: 라벨을 켜면 TextArea 칸이 줄어든다)
           css['align-self'] = 'stretch';
-          css[`min-${prop}`] = px(node.size[prop === 'width' ? 0 : 1]);
+          const pSizing = (parent!.sizing || ['FIXED', 'FIXED'])[prop === 'width' ? 0 : 1];
+          css[`min-${prop}`] = pSizing === 'HUG' ? px(node.size[prop === 'width' ? 0 : 1]) : '0';
         }
       }
     };
@@ -138,8 +141,8 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
       css.position = 'absolute';
       // Figma 제약: 부모가 커질 때(두 줄 라벨, 긴 버튼) 레이어를 가장자리나 가운데에 묶는다. 없으면 x/y에 머문다.
       const [ch, cv] = node.constraints || ['MIN', 'MIN'];
-      place(ch, node.position[0], node.size[0], parent.size[0], 'left', 'right', 'width', css);
-      place(cv, node.position[1], node.size[1], parent.size[1], 'top', 'bottom', 'height', css);
+      place(ch, node.position[0], node.size[0], parent.size[0], 'left', 'right', 'width', css, node.visible === false);
+      place(cv, node.position[1], node.size[1], parent.size[1], 'top', 'bottom', 'height', css, node.visible === false);
     }
   }
 
@@ -176,6 +179,11 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
         css['border-style'] = 'solid';
         css['border-color'] = paint(stroke);
         css['border-width'] = (node.strokeWeight as number[]).map(px).join(' ');
+      } else if ((node.type === 'VECTOR' || node.type === 'LINE') && (node.size[0] === 0 || node.size[1] === 0)) {
+        // 두께 0인 선(구분선): 선 방향의 테두리 하나로 그린다. 점선(dash)이면 dashed
+        const side = node.size[0] === 0 ? 'left' : 'top';
+        // 테두리 두께가 상자 크기에 들어가 부모 가운데 정렬로 선 중심이 맞는다
+        css[`border-${side}`] = `${w} ${node.dash?.length ? 'dashed' : 'solid'} ${paint(stroke)}`;
       } else if (node.strokeAlign === 'INSIDE') {
         shadows.push(`inset 0 0 0 ${w} ${paint(stroke)}`);
       } else {

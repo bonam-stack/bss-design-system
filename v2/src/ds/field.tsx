@@ -49,8 +49,13 @@ export function FieldFrame(p: {
   width: number | string;
   /** 최소 너비 (기본: 예시 레이아웃 120 = size-40 × 3). 좁은 자리에 넣을 때 0 등으로 줄인다 */
   minWidth?: number | string;
+  /** 전체 높이 (TextArea: Figma처럼 라벨 · 도움말을 포함한 틀 높이를 정하고, 칸이 남는 높이를 채운다) */
+  height?: number | string;
+  minHeight?: number | string;
   label?: string;
   showLabel: boolean;
+  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma 레이어가 있는 필드는 Label › showRequired를 따로 받는다) */
+  showRequired?: boolean;
   importance: Importance;
   helperText?: string;
   showHelperText: boolean;
@@ -66,14 +71,14 @@ export function FieldFrame(p: {
 }) {
   const helperError = p.invalid && ['default', 'hover', 'focus', 'entered'].includes(p.look);
   return (
-    <div className={p.className} style={{ display: 'inline-flex', flexDirection: 'column', gap: tok(`${p.name}-label-space-gap`), width: p.width, minWidth: p.minWidth ?? `calc(${tok('size-40')} * 3)`, ...p.style }}>
+    <div className={p.className} style={{ display: 'inline-flex', flexDirection: 'column', gap: tok(`${p.name}-label-space-gap`), width: p.width, minWidth: p.minWidth ?? `calc(${tok('size-40')} * 3)`, height: p.height, minHeight: p.minHeight, boxSizing: p.height ? 'border-box' : undefined, ...p.style }}>
       {p.showLabel && p.label ? (
-        <FieldLabel htmlFor={p.id} emphasis="strong" showRequired={p.importance === 'required'}>
+        <FieldLabel htmlFor={p.id} emphasis="subtle" showRequired={p.showRequired ?? p.importance === 'required'}>
           {p.label}
         </FieldLabel>
       ) : null}
-      <div style={{ position: 'relative', alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: tok(`${p.name}-helper-space-gap`) }}>
-        <div {...p.pointer} style={{ position: 'relative', display: 'flex' }}>
+      <div style={{ position: 'relative', alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: tok(`${p.name}-helper-space-gap`), ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}) }}>
+        <div {...p.pointer} style={{ position: 'relative', display: 'flex', ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}) }}>
           {p.children}
           {p.showRing ? <FocusRing radius={p.ringRadius} /> : null}
         </div>

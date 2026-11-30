@@ -19,6 +19,8 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   state?: FieldState;
   label?: string;
   showLabel?: boolean;
+  /** 라벨 필수 별표 (Figma: Label › showRequired, 기본 끔. importance와 따로 켠다) */
+  showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
   /** 오른쪽 아래 크기 조절 손잡이 표시 (Figma 모양) */
@@ -26,15 +28,15 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   /** 입력 영역 오른쪽 스크롤바 (Scrollbar vertical · medium) */
   showScrollbar?: boolean;
   showFocus?: boolean;
-  /** 칸 폭 · 입력 상자 높이 (기본 Figma 240 · 최소 높이 120. 사용처에서 예상 분량에 맞춰 늘린다) */
+  /** 칸 폭 · 전체 높이 (Figma 240 × 120: 라벨 · 도움말을 포함한 높이, 최소 120. 입력 상자가 남는 높이를 채운다. 사용처에서 예상 분량에 맞춰 늘린다) */
   width?: number | string;
   height?: number | string;
 }
 
-// 입력 상자 최소 높이 120 (DS 명세 · 크기 토큰 40 × 3)
+// 전체 높이 기본 · 최소 120 (DS 명세 · 크기 토큰 40 × 3)
 const MIN_H = `calc(${tok('size-40')} * 3)`;
 
-export function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps) {
+export function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired = false, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -46,6 +48,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
 
   return (
     <FieldFrame
+      showRequired={showRequired}
       name="text-area"
       id={fid}
       width={width}
@@ -57,6 +60,8 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
       invalid={bad}
       look={look}
       count={maxLength ? { count: v.length, max: maxLength } : undefined}
+      height={height ?? MIN_H}
+      minHeight={MIN_H}
       ringRadius={tok('text-area-focus-ring-radius')}
       showRing={showFocus || it.focusVisible}
       className={className}
@@ -69,8 +74,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
           flex: '1 1 0',
           minWidth: 0,
           display: 'flex',
-          height,
-          minHeight: MIN_H,
+          minHeight: 0,
           boxSizing: 'border-box',
           padding: `${tok('text-area-space-padding-y')} ${tok('text-area-space-padding-x')}`,
           borderRadius: tok('text-area-radius'),
@@ -104,7 +108,8 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
             </span>
           ) : null}
         </span>
-        {showScrollbar ? <Scrollbar direction="vertical" size="medium" length="auto" style={scrollbarOverlay} /> : null}
+        {/* Figma: 입력 상자 안쪽 2만큼 띄워 오른쪽에 세운다 (Scrollbar 230,2 · 높이 116) */}
+        {showScrollbar ? <Scrollbar direction="vertical" size="medium" length="auto" style={{ ...scrollbarOverlay, top: tok('space-2'), right: tok('space-2'), bottom: tok('space-2') }} /> : null}
         {showResizeHandle ? (
           <Button
             type="iconPlain"

@@ -21,6 +21,8 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   state?: FieldState;
   label?: string;
   showLabel?: boolean;
+  /** 라벨 필수 별표 (Figma: Label › showRequired, 기본 끔. importance와 따로 켠다) */
+  showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
   /** 값이 있을 때 지우기 버튼 */
@@ -36,7 +38,7 @@ const SIZE = {
   small: { text: font('label', 14, 400) },
 };
 
-export function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired = false, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -54,6 +56,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
 
   return (
     <FieldFrame
+      showRequired={showRequired}
       name="text-field"
       id={fid}
       width={width}
