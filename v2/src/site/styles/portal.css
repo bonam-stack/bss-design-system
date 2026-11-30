@@ -631,3 +631,4 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2-icon-list button[aria-selected='true'] { background: var(--accent-soft, var(--surface-card)); color: var(--accent); font-weight: 600; }
 .ctl2-icon-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ctl2-icon-list em { font-style: normal; font-size: 11px; color: var(--fg-muted); }
+.cmp-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; }

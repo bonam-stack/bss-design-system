@@ -1,5 +1,5 @@
 // 모든 변형을 React 컴포넌트와 Figma 원본으로 나란히 그린다 (#compare-<key>). DS 담당자이 코드를 고친 뒤 확인하는 화면.
-import { Component as ReactComponent } from 'react';
+import { Component as ReactComponent, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
@@ -7,6 +7,7 @@ import { FigmaView } from '../../ds/figma/FigmaView';
 import { defaultValues } from '../../ds/figma/variants';
 import { compile, liveComponent } from '../live';
 import { Head } from '../ui';
+import { CtlToggle } from '../controls';
 
 class Boundary extends ReactComponent<{ children: ReactNode }, { error: string | null }> {
   state = { error: null as string | null };
@@ -22,8 +23,10 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
   const c = sc.data;
   const published = P.publishedCode(c.key);
   const C = liveComponent(sc.name) || (published && compile(sc.name, published).Component) || sc.Component;
-  const values = defaultValues(c);
-  const bools = Object.fromEntries(c.props.filter((p) => p.type === 'boolean').map((p) => [p.name, values[p.figmaName]]));
+  // 켜기/끄기 속성은 위 토글로 모든 칸에 한 번에 켠다 (아이콘 · 밑줄 · 포커스 링까지 비교)
+  const [values, setValues] = useState(() => defaultValues(c));
+  const flags = c.props.filter((p) => p.type === 'boolean');
+  const bools = Object.fromEntries(flags.map((p) => [p.name, values[p.figmaName]]));
   const meta = C?.meta || { texts: {} };
   // value는 비워 두고(제어 컴포넌트가 되지 않게) 상태별 예시 값(sample)을 처음 값으로 넣는다
   const texts = Object.fromEntries(Object.entries(meta.texts).filter(([k]) => k !== 'value'));
@@ -31,6 +34,13 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
   return (
     <>
       <Head eyebrow="Components" title={`${c.name} · Figma 비교`} lead={`변형 ${c.variants.length}개를 React 컴포넌트(왼쪽)와 Figma 원본(오른쪽)으로 나란히 그립니다.${published ? ' 포털에 게시된 코드로 그렸습니다.' : ''}`} extra={<p><a className="lnk" href={`#${code}`}>← {c.name} 문서로</a></p>} />
+      {flags.length ? (
+        <div className="cmp-flags" role="group" aria-label="모든 칸에 켜기">
+          {flags.map((p) => (
+            <CtlToggle key={p.figmaName} name={p.name} checked={!!values[p.figmaName]} onChange={(v) => setValues({ ...values, [p.figmaName]: v })} />
+          ))}
+        </div>
+      ) : null}
       <div className="cmp">
         {c.variants.map((v) => {
           const sample = v.props.state ? meta.samples?.[v.props.state] : undefined;
