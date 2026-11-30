@@ -2,6 +2,7 @@
 import { Marked } from 'marked';
 import { Head } from '../ui';
 import guide from '../../../tokens/ds/00_개발-가이드.md?raw';
+import figmaGuide from '../../../guides/figma-guide.md?raw';
 import variables from '../../../tokens/variables.json';
 
 const md = new Marked({ gfm: true });
@@ -20,6 +21,18 @@ export function TokenDoc(_: { which: 'guide' }) {
         extra={<p className="gd-source">출처 {V.source.name} 전달본 · DS가 관리하는 원본에서 생성 (포털에서 고치지 않음)</p>}
       />
       <div className="ux-doc" dangerouslySetInnerHTML={{ __html: md.parse(body) as string }} />
+    </>
+  );
+}
+
+/** 거버넌스 › UI 가이드라인 › Figma 작성 기준 (v2/guides/figma-guide.md). 규칙 코드(FIG-xx)는 표에 그대로 보인다 */
+export function FigmaGuidePage() {
+  const [, title, rest] = figmaGuide.match(/^#\s+(.*)\n+([\s\S]*)$/) || ['', 'Figma 작성 기준', figmaGuide];
+  const [lead, ...body] = rest.split(/\n\n/);
+  return (
+    <>
+      <Head eyebrow="거버넌스 · UI 가이드라인" title={title} lead={lead.replace(/`/g, '')} />
+      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: md.parse(body.join('\n\n')) as string }} />
     </>
   );
 }

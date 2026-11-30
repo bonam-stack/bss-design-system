@@ -3,6 +3,8 @@
 // 저장은 이 브라우저의 localStorage (POC). 게시본 = 저장소 JSON(기준) + 게시된 변경(pub).
 // 바뀔 때마다 subscribe한 화면(useSyncExternalStore)이 다시 그려진다.
 import { convertFromUrl, diffComponent } from './portal-core.js';
+import { extractFromUrl } from '../figma';
+import { clearBig, getBig, loadBig, putBig } from './bigstore';
 import type { ComponentData } from '../../ds/figma/types';
 import type { Policy } from '../data';
 import { guideRules } from '../guide';
@@ -257,7 +259,8 @@ interface Pub {
   rules: Record<string, Rule | null>;
   addedRules: Rule[];
   guides: Record<string, GuideDoc>;
-  comps: Record<string, Partial<PortalComp> & { description?: string; syncedAt?: string }>;
+  /** fullRef: Figma에서 읽은 component.json 전체(레이어 포함)의 큰 저장소(IndexedDB) 키 */
+  comps: Record<string, Partial<PortalComp> & { description?: string; syncedAt?: string; fullRef?: string }>;
   /** 게시된 React 컴포넌트 코드 (컴포넌트 key → TSX). 없으면 저장소 코드 */
   code: Record<string, string>;
   /** 게시된 글 수정 (컴포넌트 key → 글 자리 → 글). 페이지에서 바로 고친 설명 */
@@ -371,6 +374,7 @@ export function init(b: Base) {
   if (S && ver !== __DATA_VERSION__) {
     S = null as unknown as State;
     wiped = true;
+    void clearBig();
   }
   if (!S || S.v !== 2) {
     S = fresh();
@@ -392,7 +396,17 @@ export function init(b: Base) {
   S.promotions.forEach((p) => {
     if (OLD[p.stage]) p.stage = OLD[p.stage];
   });
+  // Figma에서 읽은 전체 데이터(게시본 · 초안)를 큰 저장소에서 메모리로 올린 뒤 다시 그린다
+  void loadBig(fullRefs()).then((added) => added && (rev++, listeners.forEach((l) => l())));
 }
+const fullRefs = () => [...Object.values(S.pub.comps).map((c) => c.fullRef), ...S.drafts.map((d) => d.after?.fullRef as string | undefined)].filter(Boolean) as string[];
+/** 포털에서 Figma로 다시 읽어 게시한 component.json 전체 (없으면 null = 저장소 파일) */
+export const fullComp = (key: string): ComponentData | null => {
+  const ref = S.pub.comps[key]?.fullRef;
+  return ref ? getBig<ComponentData>(ref) : null;
+};
+/** 초안에 담긴 component.json 전체 */
+export const draftFull = (d: { after?: { fullRef?: string } }): ComponentData | null => (d.after?.fullRef ? getBig<ComponentData>(d.after.fullRef) : null);
 export function reset() {
   S = fresh();
   save();
@@ -572,7 +586,10 @@ export async function draftFigma(role: Role, { key, code, url }: { key?: string;
   must(role, 'figma');
   const released: { components: Record<string, unknown> } = { components: Object.fromEntries(Object.entries(base.comps).map(([k, c]) => [k, portalShape(k, c)])) };
   for (const c of newComps()) released.components[c.key] = c;
-  const conv = await convertFromUrl(url, { expect: 'component', released });
+  // Figma 토큰이 있으면 REST API로 전체(레이어 · 토큰 · 글자 스타일)를 읽고, 없으면 흉내 모드(속성 · 변형만)
+  const cur = key ? fullComp(key) || base.comps[key] || null : null;
+  const full = await extractFromUrl(url, cur?.figma);
+  const conv = full ? { mode: 'api', result: { kind: 'component', ...portalShape(full.component.key, full.component) } } : await convertFromUrl(url, { expect: 'component', released });
   const r = conv.result;
   if (r.kind !== 'component') throw new Error('컴포넌트 노드가 아닙니다');
   const k = key || r.key;
@@ -581,7 +598,29 @@ export async function draftFigma(role: Role, { key, code, url }: { key?: string;
   const after: Record<string, unknown> = { ...r, key: k };
   delete after.kind;
   const diff = diffComponent(prev, after);
-  if (key && diff.lines.length === 1 && diff.lines[0] === '바뀐 점 없음') throw new Error(`Figma 노드와 게시본이 같습니다 · 바뀐 점 없음 (${conv.mode === 'mock' ? '흉내 모드' : 'Figma API'})`);
+  const extra: string[] = [];
+  if (full) {
+    const c = { ...full.component, key: k };
+    // 레이어 · 토큰 비교 (지금 게시본 또는 저장소 파일과)
+    if (cur) {
+      const was = new Map(cur.variants.map((v) => [v.nodeId, JSON.stringify(v.layer)]));
+      const changed = c.variants.filter((v) => was.has(v.nodeId) && was.get(v.nodeId) !== JSON.stringify(v.layer)).length;
+      if (changed) extra.push(`모양(레이어) 바뀐 변형 ${changed}개`);
+      const t0 = new Set(cur.tokens.map((t) => t.figma));
+      const t1 = new Set(c.tokens.map((t) => t.figma));
+      const add = [...t1].filter((t) => !t0.has(t));
+      const del = [...t0].filter((t) => !t1.has(t));
+      if (add.length) extra.push(`토큰 연결 추가 ${add.length}개 (${add.slice(0, 3).join(', ')}${add.length > 3 ? ' …' : ''})`);
+      if (del.length) extra.push(`토큰 연결 삭제 ${del.length}개 (${del.slice(0, 3).join(', ')}${del.length > 3 ? ' …' : ''})`);
+    } else extra.push(`레이어 · 토큰 ${c.tokens.length}개 · 글자 스타일 ${(c.textStyles || []).length}개 읽음`);
+    if (full.unknownVariables.length) extra.push(`이름을 모르는 변수 ${full.unknownVariables.length}개 (다른 파일의 변수 · 토큰 연결 확인 필요)`);
+    const ref = `figma-${k}-${Date.now()}`;
+    await putBig(ref, c);
+    after.fullRef = ref;
+  }
+  if (key && diff.lines.length === 1 && diff.lines[0] === '바뀐 점 없음' && !extra.length) throw new Error(`Figma 노드와 게시본이 같습니다 · 바뀐 점 없음 (${conv.mode === 'mock' ? '흉내 모드' : 'Figma API'})`);
+  if (extra.length && diff.lines[0] === '바뀐 점 없음') diff.lines = [];
+  diff.lines.push(...extra);
   // 카탈로그 코드는 자동: 같은 이름 · 같은 코드(c-<key>)의 빈 카탈로그 항목이 있으면 거기에 잇고, 없으면 새 코드
   const norm = (x: string) => String(x || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
   const match = code || items().find((i) => i.kind === 'comp' && !i.key && (i.code === `c-${k}` || norm(i.name) === norm(r.name) || norm(i.code.replace(/^c-/, '')) === norm(k)))?.code;
@@ -831,7 +870,7 @@ function apply(d: Draft) {
       const variants = (d.after.props as PortalComp['props']).filter((p) => p.type === 'variant' && p.name !== 'state').map((p) => p.options!.join(' · ')).join(' / ') || '-';
       if (exists) P.items[code] = { ...(P.items[code] || {}), key, design: true, status: 'pub', variants };
       else P.added.push({ code, kind: 'comp', name: d.after.name, status: 'pub', design: true, ux: false, meaning: d.after.description, variants, key });
-    } else P.comps[key] = { ...(P.comps[key] || {}), description: d.after.description, syncedAt: now() };
+    } else P.comps[key] = { ...(P.comps[key] || {}), description: d.after.description, syncedAt: now(), ...(d.after.fullRef ? { fullRef: d.after.fullRef } : {}) };
   }
 }
 

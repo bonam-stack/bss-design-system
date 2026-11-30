@@ -157,7 +157,7 @@ export function FigmaTokenRow() {
   const [v, setV] = useState('');
   return t ? (
     <p className="cc-key">
-      <span className="cc-on">● Figma 연결됨 (레이어까지 읽음)</span>{' '}
+      <span className="cc-on">● Figma 연결됨 · 소스 변환이 component.json 전체(레이어 · 토큰 · 글자 스타일)를 읽음</span>{' '}
       <button className="lnk" onClick={() => (saveFigmaToken(''), setT(''))}>
         토큰 지우기
       </button>
@@ -172,7 +172,7 @@ export function FigmaTokenRow() {
         setV('');
       }}
     >
-      <span className="muted">Figma 개인 토큰(figd_…)을 넣으면 실제 Figma 파일에서 속성과 레이어(크기 · 색 · 글자)까지 읽습니다. 이 브라우저에만 저장됩니다. 없으면 흉내 모드(운영 기준 · 예시 노드)입니다.</span>
+      <span className="muted">Figma 개인 토큰(figd_…)을 넣으면 실제 Figma 파일에서 component.json 전체(속성 · 변형 · 레이어 · 연결 토큰 · 글자 스타일)를 읽습니다. 토큰을 만들 때 File content와 Variables 읽기 권한을 켜 주세요(변수 이름은 Figma 변수 API로 읽음). 이 브라우저에만 저장됩니다. 없으면 흉내 모드(속성 · 변형만, 예시 노드)입니다.</span>
       <input type="password" className="in-sm" placeholder="figd_…" aria-label="Figma 개인 토큰" value={v} onChange={(e) => setV(e.target.value)} />
       <button className="btn2 sm" disabled={!v.trim()}>
         연결

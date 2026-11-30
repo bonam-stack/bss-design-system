@@ -121,7 +121,7 @@ export function App() {
   let withUpdated = false;
   const it = P.item(route);
   const key = it?.key;
-  const sc = key ? componentByKey(key) : null;
+  const sc = key ? withPublished(componentByKey(key)) : null;
   const pattern = patterns.find((p) => `pattern-${p.key}` === route);
   // v2에 없는 화면: UX 규칙 쪽 거버넌스(규칙 · 검증 규칙 · 슬롯 · 연동 규격 · 운영 절차)와 레이아웃 · 조립 구조. 데이터는 그대로 둔다
   // UX 패턴 가이드(#ux-guide · #g-… · 용어사전)는 사이트맵대로 거버넌스 › UX 패턴 가이드에 있다
@@ -139,7 +139,7 @@ export function App() {
     page = <GuidePage key={route} id={route.slice(2)} />;
     withUpdated = false;
   }
-  else if (route.startsWith('compare-') && componentByKey(route.slice(8))) page = <ComparePage sc={componentByKey(route.slice(8))!} />;
+  else if (route.startsWith('compare-') && componentByKey(route.slice(8))) page = <ComparePage sc={withPublished(componentByKey(route.slice(8)))!} />;
   else if (pattern) {
     page = <PatternPage key={pattern.key} p={pattern} />;
     withUpdated = true;
@@ -264,6 +264,12 @@ export function App() {
       </div>
     </Ctx.Provider>
   );
+}
+
+/** 포털에서 Figma로 다시 읽어 게시한 데이터가 있으면 그것으로 그린다 (레이어 · 토큰까지) */
+function withPublished<T extends { data: { key: string } } | null>(sc: T): T {
+  const full = sc ? P.fullComp(sc.data.key) : null;
+  return full && sc ? ({ ...sc, data: full } as T) : sc;
 }
 
 /** 맨 위로: 한 화면 넘게 내려가면 오른쪽 아래에 나타난다 */
