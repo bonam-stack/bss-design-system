@@ -1,0 +1,27 @@
+// v2 검사 모음. 배포 전에 GitHub Actions가 돌리고, 하나라도 실패하면 배포하지 않는다.
+//   npm run check:v2          빌드 후 전부
+//   node v2/scripts/check/run.mjs --fast   브라우저 없이 (소스 · 변환기만)
+// 로컬에 미리 깔린 Chrome을 쓰려면 CHROME_PATH=/usr/bin/google-chrome
+import source from './source.mjs';
+import extract from './extract.mjs';
+import pages from './pages.mjs';
+import figmaCompare from './figma-compare.mjs';
+import { browser, serve } from './lib.mjs';
+
+const fast = process.argv.includes('--fast');
+let fails = 0;
+fails += source();
+fails += extract();
+if (!fast) {
+  const site = await serve();
+  const b = await browser();
+  try {
+    fails += await pages(site.url, b);
+    fails += await figmaCompare(site.url, b);
+  } finally {
+    await b.close();
+    site.close();
+  }
+}
+console.log(fails ? `\n검사 실패 ${fails}건 · 배포하지 않습니다` : '\n검사 모두 통과');
+process.exit(fails ? 1 : 0);

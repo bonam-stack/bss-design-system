@@ -1,0 +1,12 @@
+{
+  "$description": "검사에서 알려진 차이. 이유를 적고, 고치면 지운다. figmaCompare: 컴포넌트 › 켠 속성('*' = 기본 · 모든 경우) › 다른 행 수 최대",
+  "numbers": {
+    "HelperText.tsx": ["width: 135"],
+    "shared.tsx": ["margin: -1"]
+  },
+  "figmaCompare": {
+    "password-field": { "*": 72, "why": "입력값을 브라우저는 •로 가리고 Figma는 *로 그린다 (entered · focus · readOnly · disabled 행)" },
+    "text-area": { "*": 3, "showScrollbar": 36, "why": "포커스 상태 Figma 그림에만 텍스트 커서(|)가 있다 · 스크롤바 막대가 1px 다르다" },
+    "helper-text": { "showCount": 2, "why": "글자 수 칸: React는 실제 값(0 / -), Figma는 자리 표시 글자(count / max)" }
+  }
+}

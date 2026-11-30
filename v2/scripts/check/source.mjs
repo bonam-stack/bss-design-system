@@ -1,0 +1,68 @@
+// 소스 점검: CLAUDE.md 코드 규칙(헥스 · px 금지, 토큰만) · 없는 토큰/아이콘 · Figma 속성 ↔ React 속성(이름 · 선택지 · 기본값) · 내보내기 · 가이드 · meta
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { V2, allow, component, componentKeys, report } from './lib.mjs';
+
+export default function source() {
+  const r = report('소스 점검 (토큰 · 아이콘 · 속성)');
+  const css = readFileSync(V2 + 'tokens/ds/tokens.css', 'utf8');
+  const tokens = new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1].slice(2)));
+  const icons = new Set();
+  const walk = (d, p = '') => { for (const f of readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(d + '/' + f.name, p + f.name + '/') : f.name.endsWith('.svg') && icons.add(p + f.name.replace(/\.svg$/, '')); };
+  walk(V2 + 'icons/svg');
+  const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  const files = [
+    ...readdirSync(V2 + 'src/ds/components').map((f) => ['components/' + f, f]),
+    ...readdirSync(V2 + 'src/ds/parts').map((f) => ['parts/' + f, f]),
+    ['shared.tsx', 'shared.tsx'],
+    ['field.tsx', 'field.tsx'],
+  ].filter(([, f]) => f.endsWith('.tsx'));
+  for (const [path, f] of files) {
+    const src = strip(readFileSync(V2 + 'src/ds/' + path, 'utf8'));
+    const ok = allow.numbers[f] || [];
+    for (const m of src.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) r.fail(`${f}: 헥스 색 ${m[0]} (tok()로)`);
+    for (const m of src.matchAll(/\b\d+(\.\d+)?px\b/g)) r.fail(`${f}: px 값 ${m[0]} (tok()로)`);
+    for (const m of src.matchAll(/\b(width|height|gap|padding|margin|top|left|right|bottom|fontSize|borderRadius|minWidth|minHeight|maxWidth|maxHeight)\s*:\s*(-?\d+(\.\d+)?)\s*[,}]/g))
+      if (!['0', '1'].includes(m[2]) && !ok.includes(`${m[1]}: ${m[2]}`)) r.fail(`${f}: 숫자 치수 ${m[1]}: ${m[2]} (tok()로)`);
+    for (const m of src.matchAll(/\btok\(\s*'([a-z0-9-]+)'\s*\)/g)) if (!tokens.has(m[1])) r.fail(`${f}: 없는 토큰 ${m[1]}`);
+    for (const m of src.matchAll(/\btokState\(\s*'([a-z0-9-]+)'/g)) if (![...tokens].some((t) => t.startsWith(m[1] + '-'))) r.fail(`${f}: 없는 상태 토큰 ${m[1]}-*`);
+    for (const m of src.matchAll(/\btok\(\s*`([^`]+)`\s*\)/g)) {
+      const re = new RegExp('^' + m[1].replace(/\$\{[^}]+\}/g, '[a-z0-9-]+') + '$');
+      if (![...tokens].some((t) => re.test(t))) r.fail(`${f}: 맞는 토큰이 없는 식 ${m[1]}`);
+    }
+    for (const m of src.matchAll(/(?:name|icon|leadingIcon|trailingIcon)\s*[=:]\s*['"]((?:line|filled|colored)\/[a-z0-9-]+)['"]/g)) if (!icons.has(m[1])) r.fail(`${f}: 없는 아이콘 ${m[1]}`);
+  }
+  const index = readFileSync(V2 + 'src/ds/index.ts', 'utf8');
+  for (const key of componentKeys()) {
+    const Comp = key.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
+    const file = `${V2}src/ds/components/${Comp}.tsx`;
+    if (!existsSync(file)) { r.fail(`${key}: React 파일 없음 (src/ds/components/${Comp}.tsx)`); continue; }
+    const src = readFileSync(file, 'utf8');
+    if (!new RegExp(`\\b${Comp}\\b`).test(index)) r.fail(`${key}: src/ds/index.ts에서 내보내지 않음`);
+    if (!existsSync(`${V2}components/${key}/guide.json`)) r.fail(`${key}: guide.json 없음`);
+    if (!/\.meta\s*=/.test(src)) r.fail(`${key}: ${Comp}.meta 없음`);
+    const c = component(key);
+    if (!c.figma?.componentKey) r.fail(`${key}: Figma 컴포넌트 키 없음`);
+    const iface = (src.match(new RegExp(`export interface ${Comp}Props[\\s\\S]*?\\n}`)) || [''])[0];
+    const sig = (src.match(new RegExp(`export function ${Comp}\\(\\{([\\s\\S]*?)\\}\\s*:`)) || ['', ''])[1];
+    for (const p of c.props || []) {
+      if (p.type === 'slot' || p.type === 'instance') continue;
+      if (!new RegExp(`\\b${p.name}\\??:`).test(iface)) { r.fail(`${key}: Figma 속성 ${p.name}(${p.type})가 코드 Props에 없음`); continue; }
+      if (p.type === 'variant' && p.options) {
+        const line = (iface.match(new RegExp(`\\b${p.name}\\??:([^;]+);`)) || ['', ''])[1];
+        const opts = [...line.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+        if (opts.length) {
+          const miss = p.options.filter((o) => !opts.includes(o));
+          if (miss.length) r.fail(`${key}: ${p.name} 선택지 ${miss.join(' · ')}가 코드에 없음`);
+          const extra = opts.filter((o) => !p.options.includes(o));
+          if (extra.length) r.fail(`${key}: ${p.name} 코드에만 있는 선택지 ${extra.join(' · ')}`);
+        }
+      }
+      const dm = sig.match(new RegExp(`\\b${p.name}\\s*=\\s*([^,]+?)(?:,|$)`));
+      if (dm && p.default != null && p.name !== 'state' && p.type !== 'text') {
+        const v = dm[1].trim().replace(/^'|'$/g, '');
+        if (v !== String(p.default) && !v.startsWith('`') && !v.includes('(')) r.fail(`${key}: 기본값 ${p.name} 코드 ${v} · Figma ${p.default}`);
+      }
+    }
+  }
+  return r.done();
+}
