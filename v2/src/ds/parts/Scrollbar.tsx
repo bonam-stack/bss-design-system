@@ -1,3 +1,4 @@
+// 내부 부품: 포털 컴포넌트 목록에는 없고, TextField · TextArea · PasswordField가 안에서 쓴다 (Figma에서도 이 필드들 안의 중첩 인스턴스).
 // Scrollbar: 영역을 넘치는 내용을 위아래 · 좌우로 옮겨 보는 스크롤 막대. 막대(thumb)에 hover · pressed 상태가 있다.
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Scrollbar › Scrollbar (5815:140) · direction 2 × size 2 × state 3
 // 토큰: DS 컴포넌트 명세 scrollbar (길 두께는 막대 두께의 2배: large 12 · medium 8)

@@ -1,3 +1,4 @@
+// 내부 부품: 포털 컴포넌트 목록에는 없고, TextField · TextArea · PasswordField가 안에서 쓴다 (Figma에서도 이 필드들 안의 중첩 인스턴스).
 // FieldLabel: 입력칸 · 선택칸 위에 놓는 항목명. showRequired로 필수 별표를 붙인다. 실제 <label>이라 htmlFor로 칸과 잇는다.
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Label › Label (9944:178) · emphasis 2, showRequired · label
 // 토큰: DS 컴포넌트 명세 fieldLabel (글자 field-label[-subtle]-color-fg-default, 별표 field-label-icon-*, 간격 field-label-space-gap)

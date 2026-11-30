@@ -8,6 +8,8 @@ import * as shared from '../ds/shared';
 import * as field from '../ds/field';
 
 const modules = import.meta.glob<Record<string, unknown>>('../ds/components/*.tsx', { eager: true });
+// 내부 부품(포털 목록에 없는 라벨 · 스크롤바): 컴포넌트 코드가 ../parts/<이름>으로 가져다 쓴다
+const parts = import.meta.glob<Record<string, unknown>>('../ds/parts/*.tsx', { eager: true });
 /** 저장소에 있는 컴포넌트 원본 코드 (src/ds/components/<Name>.tsx) */
 export const repoSources = import.meta.glob<string>('../ds/components/*.tsx', { eager: true, query: '?raw', import: 'default' });
 
@@ -72,10 +74,12 @@ function requireFor(spec: string): unknown {
   if (spec === 'react/jsx-runtime') return jsxRuntime;
   if (spec === '../shared') return shared;
   if (spec === '../field') return field;
+  const pm = spec.match(/^\.\.\/parts\/([A-Za-z0-9]+)$/);
+  if (pm && parts[`../ds/parts/${pm[1]}.tsx`]) return parts[`../ds/parts/${pm[1]}.tsx`];
   const m = spec.match(/^\.\/([A-Za-z0-9]+)$/);
   const mod = m ? moduleOf(m[1]) : undefined;
   if (mod) return mod;
-  throw new Error(`가져올 수 없는 모듈입니다: ${spec} (react · ../shared · ../field · ./컴포넌트만 쓸 수 있습니다)`);
+  throw new Error(`가져올 수 없는 모듈입니다: ${spec} (react · ../shared · ../field · ../parts/부품 · ./컴포넌트만 쓸 수 있습니다)`);
 }
 
 const modCache = new Map<string, { exports?: Record<string, unknown>; error?: string }>();
