@@ -986,7 +986,9 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
         {an.parts.map((x) => (
           <li key={x.n}>
             <span className="pt-num-badge">{x.n}</span>
-            <strong>{x.name}</strong>
+            <strong>
+              <Editable path={`anatomy.parts.${x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+            </strong>
             <Editable path={`anatomy.parts.${x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
           </li>
         ))}

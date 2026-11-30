@@ -5,7 +5,7 @@ import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { fileOf, liveComponent, repoSource } from '../live';
-import { Head, Table, TextEditToggle, TextScope } from '../ui';
+import { Editable, Head, Table, TextEditToggle, TextScope } from '../ui';
 import specs from '../../../tokens/ds/component-specs.json';
 import { AiSummary } from './AiSummary';
 import { Preview } from './PortalCompPage';
@@ -99,13 +99,15 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       {g?.anatomy ? (
         <>
           <h2 id="anatomy" className="sec-n">Anatomy</h2>
-          <p className="note">{g.anatomy.lead}</p>
+          <Editable as="p" className="note" path="anatomy.lead" label="Anatomy 설명" value={g.anatomy.lead} />
           <ol className="pt-parts">
             {g.anatomy.parts.map((x) => (
               <li key={x.n}>
                 <span className="pt-num-badge">{x.n}</span>
-                <strong>{x.name}</strong>
-                <span>{x.desc}</span>
+                <strong>
+                  <Editable path={`anatomy.parts.${x.n}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+                </strong>
+                <Editable path={`anatomy.parts.${x.n}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
               </li>
             ))}
           </ol>
@@ -122,7 +124,9 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
               <tr key={i}>
                 <td className="nowrap">{r.name}</td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
-                <td>{r.desc}</td>
+                <td>
+                  <Editable path={`states.rows.${i}.desc`} label={`States › ${r.name}`} value={r.desc} />
+                </td>
               </tr>
             ))}
           />
@@ -131,14 +135,16 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       {(g?.variants?.groups || []).map((gr, j) => (
         <div key={j}>
           <h3>{gr.title}</h3>
-          {gr.lead ? <p className="note">{gr.lead}</p> : null}
+          {gr.lead ? <Editable as="p" className="note" path={`variants.groups.${j}.lead`} label={`Variants › ${gr.title} 설명`} value={gr.lead} /> : null}
           <Table
             cols={['변형', '예시', '설명']}
             rows={gr.rows.map((r, i) => (
               <tr key={i}>
                 <td className="nowrap">{r.name}</td>
                 <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
-                <td>{r.desc}</td>
+                <td>
+                  <Editable path={`variants.groups.${j}.rows.${i}.desc`} label={`Variants › ${gr.title} › ${r.name}`} value={r.desc} />
+                </td>
               </tr>
             ))}
           />
@@ -166,7 +172,9 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
           {(g.notes || []).length ? (
             <ul className="gd-notes">
               {g.notes!.map((n, i) => (
-                <li key={i}>{n}</li>
+                <li key={i}>
+                  <Editable path={`notes.${i}`} label={`메모 ${i + 1}`} value={n} />
+                </li>
               ))}
             </ul>
           ) : null}
