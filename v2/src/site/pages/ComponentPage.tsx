@@ -922,7 +922,8 @@ const rel = (el: Element, host: Element) => {
   const b = host.getBoundingClientRect();
   return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
 };
-const part = (slot: Element, key: string, layer: string) => slot.querySelector(`.ds-${key}__${layer}`) as HTMLElement | null;
+// 레이어 이름표: 컴포넌트 고유 클래스(ds-<key>__<레이어>)를 먼저, 없으면 data-part(여러 컴포넌트가 같이 쓰는 라벨 · 도움말 · 포커스 링 등)
+const part = (slot: Element, key: string, layer: string) => (slot.querySelector(`.ds-${key}__${layer}`) || slot.querySelector(`[data-part="${layer}"]`)) as HTMLElement | null;
 
 interface Mark {
   cls: string;
@@ -956,6 +957,14 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
             ? { left: `${r.x + r.w + 14}px`, top: `${r.y + r.h / 2}px` }
             : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${Math.max(16, box.y + box.h - (r.y + r.h) + 16)}px` };
       out.push({ cls: 'gd-mark gd-badge', side, style, text: <span className="pt-num-badge">{p.n}</span> });
+    }
+    // 아래로 빼는 번호끼리 겹치면 오른쪽으로 민다 (가운데가 같은 요소: 입력 상자 · 도움말 등)
+    const px = (m: Mark) => parseFloat(String(m.style.left));
+    let last = -Infinity;
+    for (const m of out.filter((x) => x.side === 'bottom').sort((a, b) => px(a) - px(b))) {
+      const x = Math.max(px(m), last + 30);
+      m.style = { ...m.style, left: `${x}px` };
+      last = x;
     }
     setMarks(out);
   }, [c.key, an]);

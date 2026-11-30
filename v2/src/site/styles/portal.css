@@ -632,3 +632,5 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2-icon-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ctl2-icon-list em { font-style: normal; font-size: 11px; color: var(--fg-muted); }
 .cmp-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; }
+/* 너비가 '부모의 100%'인 컴포넌트(ProgressBar · Skeleton 등)가 미리보기에서 0으로 줄지 않게 무대에 기본 너비 */
+.sb-zoomable .sb-stage { min-width: 320px; }

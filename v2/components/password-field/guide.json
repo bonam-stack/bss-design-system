@@ -65,6 +65,16 @@
         "layer": "focusRing",
         "desc": "키보드로 포커스를 이동했을 때 Container 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
       }
+    ],
+    "more": [
+      {
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "large",
+        "showLabel": true,
+        "showHelperText": true
+      }
     ]
   },
   "states": {

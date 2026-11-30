@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ PasswordField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, tok, useInteraction } from '../shared';
+import { Icon, bool, font, tok, tokState, useInteraction } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -38,6 +38,8 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
   const [shown, setShown] = useState(false);
   const v = value ?? inner;
   const it = useInteraction();
+  // 보기 버튼(Figma _Item/PasswordField/VisibilityToggle)의 hover · pressed 색
+  const tg = useInteraction();
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -64,6 +66,7 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
       pointer={it.pointer}
     >
       <div
+        data-part="inputBox"
         style={{
           flex: '1 1 0',
           minWidth: 0,
@@ -95,22 +98,25 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
               onChange?.(e.target.value);
             }}
             {...it.focus}
+            data-part="inputText"
             style={{ ...bareInput, cursor: look === 'disabled' ? 'not-allowed' : undefined }}
           />
           {!v ? (
-            <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', color: c.placeholder, pointerEvents: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span aria-hidden="true" data-part="placeholder" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', color: c.placeholder, pointerEvents: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {placeholder}
             </span>
           ) : null}
         </span>
         <button
           type="button"
+          data-part="visibilityToggle"
           aria-label={shown ? '비밀번호 가리기' : '비밀번호 보기'}
           aria-pressed={shown}
           disabled={locked}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => setShown((x) => !x)}
-          style={{ display: 'flex', flexShrink: 0, margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tok(`visibility-toggle-color-fg-${locked ? 'disabled' : 'default'}`) }}
+          {...tg.pointer}
+          style={{ display: 'flex', flexShrink: 0, margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
         >
           <Icon name={shown ? 'line/visibility-off' : 'line/visibility'} size={tok(size === 'small' ? 'size-icon-small' : 'size-icon-medium')} />
         </button>

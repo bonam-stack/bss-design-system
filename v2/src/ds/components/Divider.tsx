@@ -17,6 +17,7 @@ export function Divider({ type = 'solid', direction = 'horizontal', length, clas
   const line = `${tok('border-width-thin')} ${type} ${tok('color-border-neutral-muted')}`;
   return (
     <span
+      data-part="line"
       role="separator"
       aria-orientation={direction}
       className={className}

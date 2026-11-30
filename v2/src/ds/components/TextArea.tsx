@@ -69,6 +69,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
       pointer={it.pointer}
     >
       <div
+        data-part="inputBox"
         style={{
           position: 'relative',
           flex: '1 1 0',
@@ -100,10 +101,11 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
               onChange?.(e.target.value);
             }}
             {...it.focus}
+            data-part="inputText"
             style={{ ...bareInput, height: '100%', resize: 'none', overflowWrap: 'anywhere', cursor: look === 'disabled' ? 'not-allowed' : undefined }}
           />
           {!v ? (
-            <span aria-hidden="true" style={{ position: 'absolute', inset: 0, color: c.placeholder, pointerEvents: 'none', overflow: 'hidden' }}>
+            <span aria-hidden="true" data-part="placeholder" style={{ position: 'absolute', inset: 0, color: c.placeholder, pointerEvents: 'none', overflow: 'hidden' }}>
               {placeholder}
             </span>
           ) : null}
@@ -112,6 +114,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
         {showScrollbar ? <Scrollbar direction="vertical" size="medium" length="auto" style={{ ...scrollbarOverlay, top: tok('space-2'), right: tok('space-2'), bottom: tok('space-2') }} /> : null}
         {showResizeHandle ? (
           <Button
+            data-part="resizeHandle"
             type="iconPlain"
             size="medium"
             icon="line/drag-handle"

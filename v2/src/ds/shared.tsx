@@ -96,6 +96,7 @@ export function FocusRing({ radius, style, className }: { radius: string; style?
   return (
     <span
       aria-hidden="true"
+      data-part="focusRing"
       className={className}
       style={{
         position: 'absolute',

@@ -128,6 +128,8 @@ export function App() {
   const HIDDEN = ['token-changelog', 'process', 'rules', 'lint', 'sb-spec', 'slots', 'promo-rules', 'stack', 'patterns'];
   if (HIDDEN.includes(route) || P.item(route)?.kind === 'layout' || (route.startsWith('g-') && guideDoc(route.slice(2)) && !shownDoc(route.slice(2)))) redirect = 'overview';
   else if (ALIAS[route]) redirect = ALIAS[route];
+  // c-<컴포넌트 key>로 들어와도 카탈로그 코드가 다르면 그 코드로 (예: c-filter-chip → c-chip)
+  else if (route.startsWith('c-') && !it && P.itemByKey(route.slice(2))) redirect = P.itemByKey(route.slice(2))!.code;
   // 예전 UX 가이드 주소(#ux, #ux-<id>)는 포털 섹션에 놓인 문서로
   else if (route === 'ux') redirect = 'ux-guide';
   else if (route.startsWith('ux-') && (route.slice(3) === 'glossary' || guideDoc(route.slice(3)))) redirect = route.slice(3) === 'glossary' ? 'glossary' : `g-${route.slice(3)}`;

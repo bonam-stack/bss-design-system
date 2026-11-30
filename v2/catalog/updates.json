@@ -231,24 +231,6 @@
       "note": "DS 마스터 컴포넌트 추가"
     },
     {
-      "code": "c-checkbox",
-      "flag": "updated",
-      "at": "2026-11-27",
-      "note": "가이드라인 v2.0 반영 · DS 라이브러리 현재 버전 데이터"
-    },
-    {
-      "code": "c-radio",
-      "flag": "updated",
-      "at": "2026-11-27",
-      "note": "가이드라인 v2.0 반영 · DS 라이브러리 현재 버전 데이터"
-    },
-    {
-      "code": "c-radio-group",
-      "flag": "updated",
-      "at": "2026-11-27",
-      "note": "가이드라인 v2.0 반영 · DS 라이브러리 현재 버전 데이터"
-    },
-    {
       "code": "c-button",
       "flag": "updated",
       "at": "2026-11-30",
@@ -258,31 +240,49 @@
       "code": "c-text-field",
       "flag": "updated",
       "at": "2026-11-30",
-      "note": "Figma 마스터 대조: 라벨 subtle, 필수 별표는 showRequired로 따로"
+      "note": "Figma 마스터 대조: 라벨 subtle, 필수 별표는 showRequired로 따로 · 구성 그림 번호 모두 표시"
     },
     {
       "code": "c-password-field",
       "flag": "updated",
       "at": "2026-11-30",
-      "note": "Figma 마스터 대조: 라벨 subtle, 필수 별표는 showRequired로 따로"
+      "note": "Figma 마스터 대조: 라벨 subtle, 필수 별표는 showRequired로 따로 · 보기 버튼 hover · pressed 색"
     },
     {
       "code": "c-text-area",
       "flag": "updated",
       "at": "2026-11-30",
-      "note": "Figma 마스터 대조: 전체 높이 120 안에 라벨 · 도움말, 스크롤바 위치, 라벨 subtle · showRequired"
+      "note": "Figma 마스터 대조: 전체 높이 120 안에 라벨 · 도움말, 스크롤바 위치, 라벨 subtle · showRequired · 구성 그림 번호 모두 표시"
     },
     {
       "code": "c-helper-text",
       "flag": "updated",
       "at": "2026-11-30",
-      "note": "Figma 마스터 대조: 별표 아이콘 위치 데이터 수정"
+      "note": "Figma 마스터 대조: 별표 아이콘 위치 데이터 수정 · 구성 그림 번호"
     },
     {
       "code": "c-divider",
       "flag": "updated",
       "at": "2026-11-30",
-      "note": "Figma 비교 화면에 선 · 점선이 그려지게"
+      "note": "Figma 비교 화면에 선 · 점선이 그려지게 · 구성 그림 번호"
+    },
+    {
+      "code": "c-checkbox",
+      "flag": "updated",
+      "at": "2026-11-30",
+      "note": "구성 그림 포커스 링 번호"
+    },
+    {
+      "code": "c-radio",
+      "flag": "updated",
+      "at": "2026-11-30",
+      "note": "구성 그림 포커스 링 번호"
+    },
+    {
+      "code": "c-radio-group",
+      "flag": "updated",
+      "at": "2026-11-30",
+      "note": "구성 그림 번호"
     }
   ]
 }

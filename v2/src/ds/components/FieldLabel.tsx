@@ -15,6 +15,7 @@ export interface FieldLabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 export function FieldLabel({ emphasis = 'strong', showRequired = false, label = 'Label', style, children, ...rest }: FieldLabelProps) {
   return (
     <label
+      data-part="label"
       {...rest}
       data-emphasis={emphasis === 'subtle' ? 'subtle' : undefined}
       style={{
@@ -28,7 +29,7 @@ export function FieldLabel({ emphasis = 'strong', showRequired = false, label = 
     >
       <span>{children ?? label}</span>
       {showRequired ? (
-        <span className="ds-field-label__required" style={{ position: 'relative', display: 'flex', alignItems: 'center', height: tok('font-label-14-500-line-height') }}>
+        <span data-part="requiredMark" className="ds-field-label__required" style={{ position: 'relative', display: 'flex', alignItems: 'center', height: tok('font-label-14-500-line-height') }}>
           <Icon name="line/asterisk" size={tok('field-label-icon-size')} color={tok('field-label-icon-color-fg-default')} />
           <span style={visuallyHidden}>(필수)</span>
         </span>

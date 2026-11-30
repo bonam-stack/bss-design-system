@@ -74,6 +74,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
       pointer={it.pointer}
     >
       <div
+        data-part="inputBox"
         style={{
           flex: '1 1 0',
           minWidth: 0,
@@ -101,15 +102,16 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
             aria-describedby={showHelperText ? `${fid}-help` : undefined}
             onChange={(e) => set(e.target.value)}
             {...it.focus}
+            data-part="inputText"
             style={{ ...bareInput, cursor: look === 'disabled' ? 'not-allowed' : undefined }}
           />
           {!v ? (
-            <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', color: c.placeholder, pointerEvents: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span aria-hidden="true" data-part="placeholder" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', color: c.placeholder, pointerEvents: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {placeholder}
             </span>
           ) : null}
         </span>
-        {clear ? <Button type="iconPlain" size={size === 'small' ? 'small' : 'medium'} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={() => set('')} /> : null}
+        {clear ? <Button data-part="clearButton" type="iconPlain" size={size === 'small' ? 'small' : 'medium'} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={() => set('')} /> : null}
       </div>
     </FieldFrame>
   );
