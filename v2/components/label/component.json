@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 2,
+  "key": "label",
+  "name": "Label",
+  "description": "입력 필드 위에 붙는 항목명 레이블입니다. emphasis: strong 기본 항목명, subtle 보조 항목명(옅은 글자). label에서 문구를 바꾸고, showRequired로 필수 표시 별표를 켭니다. 글자는 font/label/14/500 변수, 색·치수는 fieldLabel/* 배리어블에 연결합니다. 토큰 이름은 fieldLabel-*입니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "9944:178",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=9944-178",
+    "page": {
+      "nodeId": "9904:4177",
+      "name": "    ❖ Label"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "showRequired",
+      "figmaName": "showRequired#9944:3",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "figmaName": "label#9944:6",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "emphasis",
+      "figmaName": "emphasis",
+      "type": "variant",
+      "default": "strong",
+      "options": [
+        "strong",
+        "subtle"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "9944:170",
+      "key": "9a0d318c5457f351748266802967847a11c9b51e",
+      "props": {
+        "emphasis": "strong"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "9944:170",
+        "name": "emphasis=strong",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "position": [
+          81,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 2,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "variables": {
+          "itemSpacing": "fieldLabel/space/gap"
+        },
+        "children": [
+          {
+            "id": "9944:171",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              34,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "fieldLabel/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "Label",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "TOP"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#9944:6"
+            },
+            "variables": {
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
+            }
+          },
+          {
+            "id": "9944:172",
+            "name": "requiredMark",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showRequired#9944:3"
+            },
+            "children": [
+              {
+                "id": "9946:209",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  12,
+                  12
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2621",
+                  "name": "size=12",
+                  "key": "83f113e85c16ec59b8141b988c9b1e36883c8a16",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "fieldLabel/icon/size",
+                  "height": "fieldLabel/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I9946:209;2223:2618",
+                    "name": "Icon/OutlinedAsterisk",
+                    "type": "INSTANCE",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2848:102820",
+                      "name": "Icon/OutlinedAsterisk",
+                      "key": "536899af4aa476eaf00e0b04858df7093bcd4b6f"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I9946:209;2223:2618;2848:102817",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          6.17,
+                          6.75
+                        ],
+                        "position": [
+                          2.98,
+                          2.55
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#ED3B3E",
+                            "variable": "fieldLabel/icon/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9944:174",
+      "key": "0f9fcf11141d4bc5ee0f44e86f3d6b27752941ed",
+      "props": {
+        "emphasis": "subtle"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "9944:174",
+        "name": "emphasis=subtle",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "position": [
+          175,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 2,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "variables": {
+          "itemSpacing": "fieldLabel/space/gap"
+        },
+        "children": [
+          {
+            "id": "9944:175",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              34,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#697582",
+                "variable": "fieldLabel/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "Label",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "TOP"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#9944:6"
+            },
+            "variables": {
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
+            }
+          },
+          {
+            "id": "9944:176",
+            "name": "requiredMark",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showRequired#9944:3"
+            },
+            "children": [
+              {
+                "id": "9946:212",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  12,
+                  12
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2621",
+                  "name": "size=12",
+                  "key": "83f113e85c16ec59b8141b988c9b1e36883c8a16",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "fieldLabel/icon/size",
+                  "height": "fieldLabel/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I9946:212;2223:2618",
+                    "name": "Icon/OutlinedAsterisk",
+                    "type": "INSTANCE",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2848:102820",
+                      "name": "Icon/OutlinedAsterisk",
+                      "key": "536899af4aa476eaf00e0b04858df7093bcd4b6f"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I9946:212;2223:2618;2848:102817",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          6.17,
+                          6.75
+                        ],
+                        "position": [
+                          2.98,
+                          2.55
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#ED3B3E",
+                            "variable": "fieldLabel/icon/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "fieldLabel/color/fg/default",
+      "css": "--field-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "fd20313982883e7d46d2977a873c1b60fcad16bc"
+    },
+    {
+      "figma": "fieldLabel/icon/color/fg/default",
+      "css": "--field-label-icon-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#ED3B3E",
+      "alias": "color/fg/danger/strong",
+      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
+    },
+    {
+      "figma": "fieldLabel/icon/size",
+      "css": "--field-label-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/icon/xsmall",
+      "key": "4c7a1d225fea86a971a3a54178412a1ceb186be2"
+    },
+    {
+      "figma": "fieldLabel/space/gap",
+      "css": "--field-label-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "space/2",
+      "key": "113d55011c542c231217c5f990c7cb1e9bf5f032"
+    },
+    {
+      "figma": "fieldLabel/subtle/color/fg/default",
+      "css": "--field-label-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
+    },
+    {
+      "figma": "font/label/14/500/family",
+      "css": "--font-label-14-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "a1d6258eb63d45abd5fcc00cc94a81918752939a"
+    },
+    {
+      "figma": "font/label/14/500/letterSpacing",
+      "css": "--font-label-14-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "99062c5606b41fc8b5649bcaf8f095be2ca1a843"
+    },
+    {
+      "figma": "font/label/14/500/lineHeight",
+      "css": "--font-label-14-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "68e6f9267aefb4f8f1e663b65fc1be23581342de"
+    },
+    {
+      "figma": "font/label/14/500/size",
+      "css": "--font-label-14-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "c7c051d8f545555c4a4aa7d105b13b9d5ed5d4b2"
+    },
+    {
+      "figma": "font/label/14/500/weight",
+      "css": "--font-label-14-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/500",
+      "type": "TEXT",
+      "key": "8a47bba6bf8c3948f03d5e77bde703ce10626464",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

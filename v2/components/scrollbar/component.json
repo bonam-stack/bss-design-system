@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 2,
+  "key": "scrollbar",
+  "name": "Scrollbar",
+  "description": "스크롤 영역의 스크롤바입니다. direction: horizontal 가로, vertical 세로. size: large 굵기 12, medium 굵기 8. state: default 기본, hover 마우스 올림, pressed 끌기 중이며 손잡이(thumb) 색만 바뀝니다. 색·치수는 scrollbar/* 배리어블에 연결합니다. 토큰 이름은 scrollbar-*입니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "5815:140",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=5815-140",
+    "page": {
+      "nodeId": "2529:14979",
+      "name": "    ❖ Scrollbar"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "direction",
+      "figmaName": "direction",
+      "type": "variant",
+      "default": "horizontal",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "large",
+      "options": [
+        "large",
+        "medium"
+      ]
+    },
+    {
+      "name": "state",
+      "figmaName": "state",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "hover",
+        "pressed"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "5815:141",
+      "key": "80dc26f1b3a84baf2c7195e12886858c954e3a17",
+      "props": {
+        "direction": "horizontal",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        200,
+        12
+      ],
+      "layer": {
+        "id": "5815:141",
+        "name": "direction=horizontal, size=large, state=default",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          12
+        ],
+        "position": [
+          80,
+          56
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/large/space/paddingX",
+          "paddingRight": "scrollbar/large/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:142",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              160,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E4D",
+                "variable": "scrollbar/thumb/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:143",
+      "key": "a7ec8f01ea1296070e1eebc189cd547fd67a22cd",
+      "props": {
+        "direction": "horizontal",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        200,
+        8
+      ],
+      "layer": {
+        "id": "5815:143",
+        "name": "direction=horizontal, size=medium, state=default",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          8
+        ],
+        "position": [
+          380,
+          58
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/medium/space/paddingX",
+          "paddingRight": "scrollbar/medium/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:144",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              120,
+              4
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E4D",
+                "variable": "scrollbar/thumb/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:145",
+      "key": "ff176a315aed30c49881f1173159d446bf1f2bf1",
+      "props": {
+        "direction": "vertical",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        12,
+        200
+      ],
+      "layer": {
+        "id": "5815:145",
+        "name": "direction=vertical, size=large, state=default",
+        "type": "COMPONENT",
+        "size": [
+          12,
+          200
+        ],
+        "position": [
+          174,
+          332
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            6,
+            0,
+            6,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/large/space/paddingY",
+          "paddingBottom": "scrollbar/large/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:146",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              6,
+              100
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "HUG"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E4D",
+                "variable": "scrollbar/thumb/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:147",
+      "key": "f6aa4c9f4a12a9d20480d72a601e9bc7c9eb6bd9",
+      "props": {
+        "direction": "vertical",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        8,
+        200
+      ],
+      "layer": {
+        "id": "5815:147",
+        "name": "direction=vertical, size=medium, state=default",
+        "type": "COMPONENT",
+        "size": [
+          8,
+          200
+        ],
+        "position": [
+          476,
+          332
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/medium/space/paddingY",
+          "paddingBottom": "scrollbar/medium/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:148",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              4,
+              60
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E4D",
+                "variable": "scrollbar/thumb/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:149",
+      "key": "26ae41851d86ccdeee2e7070a646a046625d5abc",
+      "props": {
+        "direction": "horizontal",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        200,
+        12
+      ],
+      "layer": {
+        "id": "5815:149",
+        "name": "direction=horizontal, size=large, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          12
+        ],
+        "position": [
+          80,
+          140
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/large/space/paddingX",
+          "paddingRight": "scrollbar/large/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:150",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              160,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E66",
+                "variable": "scrollbar/thumb/color/bg/hover"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:151",
+      "key": "e9841508809e63c544932c4022f540825e78f01a",
+      "props": {
+        "direction": "horizontal",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        200,
+        12
+      ],
+      "layer": {
+        "id": "5815:151",
+        "name": "direction=horizontal, size=large, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          12
+        ],
+        "position": [
+          80,
+          224
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/large/space/paddingX",
+          "paddingRight": "scrollbar/large/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:152",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              160,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E80",
+                "variable": "scrollbar/thumb/color/bg/pressed"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:153",
+      "key": "47e68838520fb10eae10bae66d292c942b58172c",
+      "props": {
+        "direction": "horizontal",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        200,
+        8
+      ],
+      "layer": {
+        "id": "5815:153",
+        "name": "direction=horizontal, size=medium, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          8
+        ],
+        "position": [
+          380,
+          142
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/medium/space/paddingX",
+          "paddingRight": "scrollbar/medium/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:154",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              120,
+              4
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E66",
+                "variable": "scrollbar/thumb/color/bg/hover"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:155",
+      "key": "d8c41667f1560421d8391da21fc6fa98d099e217",
+      "props": {
+        "direction": "horizontal",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        200,
+        8
+      ],
+      "layer": {
+        "id": "5815:155",
+        "name": "direction=horizontal, size=medium, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          200,
+          8
+        ],
+        "position": [
+          380,
+          226
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "scrollbar/medium/space/paddingX",
+          "paddingRight": "scrollbar/medium/space/paddingX"
+        },
+        "children": [
+          {
+            "id": "5815:156",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              120,
+              4
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E80",
+                "variable": "scrollbar/thumb/color/bg/pressed"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:157",
+      "key": "97bf1302696f9f3db03b01afc53621e316d52a58",
+      "props": {
+        "direction": "vertical",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        12,
+        200
+      ],
+      "layer": {
+        "id": "5815:157",
+        "name": "direction=vertical, size=large, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          12,
+          200
+        ],
+        "position": [
+          174,
+          572
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            6,
+            0,
+            6,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/large/space/paddingY",
+          "paddingBottom": "scrollbar/large/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:158",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              6,
+              100
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "HUG"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E66",
+                "variable": "scrollbar/thumb/color/bg/hover"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:159",
+      "key": "2bf770d026d37a1dec066a0e0d67862f8bb77cac",
+      "props": {
+        "direction": "vertical",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        12,
+        200
+      ],
+      "layer": {
+        "id": "5815:159",
+        "name": "direction=vertical, size=large, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          12,
+          200
+        ],
+        "position": [
+          174,
+          812
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            6,
+            0,
+            6,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/large/space/paddingY",
+          "paddingBottom": "scrollbar/large/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:160",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              6,
+              100
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "HUG"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E80",
+                "variable": "scrollbar/thumb/color/bg/pressed"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/large/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:161",
+      "key": "4c5530883a5540cd186d846d9232272c03f67f50",
+      "props": {
+        "direction": "vertical",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        8,
+        200
+      ],
+      "layer": {
+        "id": "5815:161",
+        "name": "direction=vertical, size=medium, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          8,
+          200
+        ],
+        "position": [
+          476,
+          572
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/medium/space/paddingY",
+          "paddingBottom": "scrollbar/medium/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:162",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              4,
+              60
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E66",
+                "variable": "scrollbar/thumb/color/bg/hover"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "5815:163",
+      "key": "596ae96880c1ab953244c20543b303293394f710",
+      "props": {
+        "direction": "vertical",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        8,
+        200
+      ],
+      "layer": {
+        "id": "5815:163",
+        "name": "direction=vertical, size=medium, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          8,
+          200
+        ],
+        "position": [
+          476,
+          812
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#00000000",
+            "variable": "scrollbar/track/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingTop": "scrollbar/medium/space/paddingY",
+          "paddingBottom": "scrollbar/medium/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "5815:164",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              4,
+              60
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#03182E80",
+                "variable": "scrollbar/thumb/color/bg/pressed"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "width": "scrollbar/medium/size"
+            },
+            "children": []
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "scrollbar/large/size",
+      "css": "--scrollbar-large-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "size/6",
+      "key": "d086e49d91aa75d83e1a2cb7144524d02cf9806b"
+    },
+    {
+      "figma": "scrollbar/large/space/paddingX",
+      "css": "--scrollbar-large-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "af14737374a6c32cab38a716a6c2cd51c2ed1038"
+    },
+    {
+      "figma": "scrollbar/large/space/paddingY",
+      "css": "--scrollbar-large-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "d911bf58196b53441acd2651aab8af9a35cd83b6"
+    },
+    {
+      "figma": "scrollbar/medium/size",
+      "css": "--scrollbar-medium-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "size/4",
+      "key": "247693da3e53230c4183b6e3f1251987eae82b35"
+    },
+    {
+      "figma": "scrollbar/medium/space/paddingX",
+      "css": "--scrollbar-medium-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "space/2",
+      "key": "9e211acf40f93afb2cb9ca38cad520be9c896e51"
+    },
+    {
+      "figma": "scrollbar/medium/space/paddingY",
+      "css": "--scrollbar-medium-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "space/2",
+      "key": "972a86b6e43b46836c1e5810bb49413d9a7fce9e"
+    },
+    {
+      "figma": "scrollbar/thumb/color/bg/default",
+      "css": "--scrollbar-thumb-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E4D",
+      "alias": "color/grayAlpha/30",
+      "key": "ed4da0227624c3f94b10b9f4c354e827da292f47"
+    },
+    {
+      "figma": "scrollbar/thumb/color/bg/hover",
+      "css": "--scrollbar-thumb-color-bg-hover",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E66",
+      "alias": "color/grayAlpha/40",
+      "key": "fbe2d173741fa33f50ab9796ce570216f27a25ea"
+    },
+    {
+      "figma": "scrollbar/thumb/color/bg/pressed",
+      "css": "--scrollbar-thumb-color-bg-pressed",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E80",
+      "alias": "color/grayAlpha/50",
+      "key": "b608fb7a38707c87e86e387d3856be74148a7506"
+    },
+    {
+      "figma": "scrollbar/track/color/bg/default",
+      "css": "--scrollbar-track-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "b9f5f327aaab2ebd9ae3a416206d2e85b2944108"
+    }
+  ],
+  "textStyles": [],
+  "otherStyles": []
+}

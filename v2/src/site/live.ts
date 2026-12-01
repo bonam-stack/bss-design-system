@@ -8,7 +8,7 @@ import * as shared from '../ds/shared';
 import * as field from '../ds/field';
 
 const modules = import.meta.glob<Record<string, unknown>>('../ds/components/*.tsx', { eager: true });
-// 내부 부품(포털 목록에 없는 라벨 · 스크롤바): 컴포넌트 코드가 ../parts/<이름>으로 가져다 쓴다
+// 예전 경로 ../parts/FieldLabel · ../parts/Scrollbar (게시된 코드가 가져다 쓸 수 있게 남김)
 const parts = import.meta.glob<Record<string, unknown>>('../ds/parts/*.tsx', { eager: true });
 /** 저장소에 있는 컴포넌트 원본 코드 (src/ds/components/<Name>.tsx) */
 export const repoSources = import.meta.glob<string>('../ds/components/*.tsx', { eager: true, query: '?raw', import: 'default' });

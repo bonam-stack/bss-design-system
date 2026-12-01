@@ -8,6 +8,7 @@ Figma 컴포넌트(세트)를 포털 데이터 `v2/components/<key>/component.js
 | 경로 | 누가 | 읽는 방법 |
 |---|---|---|
 | 포털 소스 변환 (DS 작업 › 소스 변환, 컴포넌트 페이지 › 편집 › Figma에서 다시 읽기) | DS 담당자 | 사이트가 Figma REST API를 바로 부른다 |
+| 저장소 파일 쓰기 (`FIGMA_TOKEN=… node v2/scripts/figma-rest-extract.mjs <세트 id>[@<페이지 id>] …`) | 개발 | 포털과 같은 REST API · 같은 변환기로 `component.json`을 바로 쓴다 |
 | 개발 검증 (`v2/scripts/figma-plugin-extract.mjs`) | 개발 | 같은 변환기를 Figma 안에서 돌려 저장소 파일과 비교 (`compare-extract.mjs`) |
 
 포털은 두 API를 부른다. 개인 토큰은 그 사람 브라우저에만 저장한다.
@@ -39,7 +40,7 @@ Figma 컴포넌트(세트)를 포털 데이터 `v2/components/<key>/component.js
 | `id · name · type` | Figma 그대로. 인스턴스 안 레이어는 `I<인스턴스>;<원본 레이어>` |
 | `visible` | 숨김일 때만 `false` |
 | `size` | `[너비, 높이]`, 소수 둘째 자리 |
-| `position · constraints` | 부모에 오토 레이아웃이 없거나 절대 위치일 때만. 부모 기준 `[x, y]`, 제약은 `MIN · MAX · CENTER · STRETCH · SCALE` |
+| `position · constraints` | 부모에 가로 · 세로 오토 레이아웃이 없거나(그리드 오토 레이아웃은 없는 것으로 본다) 절대 위치일 때만. 부모 기준 `[x, y]`, 제약은 `MIN · MAX · CENTER · STRETCH · SCALE` |
 | `layout` | 오토 레이아웃일 때 `{ mode, wrap?, gap, padding: [위, 오른쪽, 아래, 왼쪽], align: [주축, 교차축] }` |
 | `sizing` | `[가로, 세로]` = `FIXED · HUG · FILL` |
 | `minMaxWidth · minMaxHeight` | 최소 · 최대 크기가 있을 때 |

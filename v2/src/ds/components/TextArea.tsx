@@ -5,7 +5,7 @@ import { useId, useState } from 'react';
 import type { TextareaHTMLAttributes } from 'react';
 import { bool, font, tok, useInteraction } from '../shared';
 import { Button } from './Button';
-import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';
+import { Scrollbar, scrollbarOverlay } from './Scrollbar';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 

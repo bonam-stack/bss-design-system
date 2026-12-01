@@ -2,7 +2,7 @@
 // Figma: 세 컴포넌트가 같은 field/* 토큰과 구조(Label → textfieldGroup[invalidBox › inputBox] → HelperText)를 쓴다.
 import type { CSSProperties, ReactNode } from 'react';
 import { FocusRing, tok, tokState } from './shared';
-import { FieldLabel } from './parts/FieldLabel';
+import { FieldLabel } from './components/Label';
 import { HelperText } from './components/HelperText';
 
 export type FieldState = 'default' | 'hover' | 'focus' | 'entered' | 'readOnly' | 'disabled';

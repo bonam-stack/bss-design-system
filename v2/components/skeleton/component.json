@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "key": "skeleton",
+  "name": "Skeleton",
+  "description": "콘텐츠를 불러오는 동안 자리를 표시합니다. shape(rectangle·circle·capsule)으로 모양을 고르고, 크기는 인스턴스에서 맞춥니다. 텍스트 줄은 rectangle로 표현합니다. 이미지·카드 영역은 실제 콘텐츠와 같은 반경 토큰으로 인스턴스에서 변경하고, 반경을 바꾼 뒤 shape를 바꾸면 반경을 초기화합니다. 본체 Clip content On(그라데이션 띠 마스킹 예정).",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "9037:18",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=9037-18",
+    "page": {
+      "nodeId": "7324:574",
+      "name": "    ❖ Skeleton"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "34867945f3362adce25948bfdc4d1e24c76315d4",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "shape",
+      "figmaName": "shape",
+      "type": "variant",
+      "default": "rectangle",
+      "options": [
+        "rectangle",
+        "circle",
+        "capsule"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "9037:3",
+      "key": "ebeac4c51c9784c681eb32a166cc8f5241a1e868",
+      "props": {
+        "shape": "rectangle"
+      },
+      "size": [
+        240,
+        24
+      ],
+      "layer": {
+        "id": "9037:3",
+        "name": "shape=rectangle",
+        "type": "COMPONENT",
+        "size": [
+          240,
+          24
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8ECEF",
+            "variable": "skeleton/color/bg/default"
+          }
+        ],
+        "clips": true,
+        "children": []
+      }
+    },
+    {
+      "nodeId": "9037:4",
+      "key": "04d0173bb2cd5d97f8ed8921d880e72f3504befc",
+      "props": {
+        "shape": "circle"
+      },
+      "size": [
+        40,
+        40
+      ],
+      "layer": {
+        "id": "9037:4",
+        "name": "shape=circle",
+        "type": "COMPONENT",
+        "size": [
+          40,
+          40
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8ECEF",
+            "variable": "skeleton/color/bg/default"
+          }
+        ],
+        "clips": true,
+        "children": []
+      }
+    },
+    {
+      "nodeId": "9037:5",
+      "key": "7043e2bd314575274f02ee7e2ff2ef5d1bd3d26e",
+      "props": {
+        "shape": "capsule"
+      },
+      "size": [
+        80,
+        24
+      ],
+      "layer": {
+        "id": "9037:5",
+        "name": "shape=capsule",
+        "type": "COMPONENT",
+        "size": [
+          80,
+          24
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8ECEF",
+            "variable": "skeleton/color/bg/default"
+          }
+        ],
+        "clips": true,
+        "children": []
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "skeleton/color/bg/default",
+      "css": "--skeleton-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/bg/neutral/strong",
+      "key": "db2d64597971a1fb0ae198ddf44c8fa79c6c5253"
+    }
+  ],
+  "textStyles": [],
+  "otherStyles": []
+}

@@ -1,0 +1,2125 @@
+{
+  "schemaVersion": 2,
+  "key": "progress-bar",
+  "name": "ProgressBar",
+  "description": "작업의 진행 정도를 막대 길이로 표시합니다. value(0·25·50·75·100)로 진행률을, status로 상태를 구분합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "8980:137",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=8980-137",
+    "page": {
+      "nodeId": "7324:573",
+      "name": "    ❖ Progress Bar"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "value",
+      "figmaName": "value",
+      "type": "variant",
+      "default": "0",
+      "options": [
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ]
+    },
+    {
+      "name": "status",
+      "figmaName": "status",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "error",
+        "completed",
+        "stopped"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "9073:1853",
+      "key": "2e5892d05102d4df8d123a45e1268309505ab15b",
+      "props": {
+        "value": "0",
+        "status": "default"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1853",
+        "name": "value=0, status=default",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          81,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9078:1777",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9078:1778",
+                "name": "indicator",
+                "type": "FRAME",
+                "visible": false,
+                "size": [
+                  32,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "progressBar/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1858",
+      "key": "878502659b848038dae472fe2ffa3ed701d160c6",
+      "props": {
+        "value": "25",
+        "status": "default"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1858",
+        "name": "value=25, status=default",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          301,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9078:1783",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9078:1784",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  40,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "progressBar/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1863",
+      "key": "0e3d84990bba0789f092a4c815d0cec3e16b854b",
+      "props": {
+        "value": "50",
+        "status": "default"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1863",
+        "name": "value=50, status=default",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          521,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1866",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1867",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  80,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "progressBar/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "8980:127",
+      "key": "399dc6ebaf4b02be2314c60ff64d6d6d41425483",
+      "props": {
+        "value": "75",
+        "status": "default"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "8980:127",
+        "name": "value=75, status=default",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          741,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1851",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1852",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  120,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "progressBar/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1873",
+      "key": "bc7ed0e2f66a09a060385e2ac1a15c2102fb6fe0",
+      "props": {
+        "value": "100",
+        "status": "default"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1873",
+        "name": "value=100, status=default",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          961,
+          61
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1876",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1877",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  160,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "progressBar/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1880",
+      "key": "c453f2826e219201e71a6fdf7e1af23a593e5f5b",
+      "props": {
+        "value": "0",
+        "status": "error"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1880",
+        "name": "value=0, status=error",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          81,
+          109
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9078:1779",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9078:1780",
+                "name": "indicator",
+                "type": "FRAME",
+                "visible": false,
+                "size": [
+                  32,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#ED3B3E",
+                    "variable": "progressBar/indicator/color/bg/error"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1885",
+      "key": "96372fac96fa0874d4f77ecb8cd0f0188f5f87ec",
+      "props": {
+        "value": "25",
+        "status": "error"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1885",
+        "name": "value=25, status=error",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          301,
+          109
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9078:1785",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9078:1786",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  40,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#ED3B3E",
+                    "variable": "progressBar/indicator/color/bg/error"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1890",
+      "key": "6a3c6df0eee3e2bd732282206bef5622ad28745a",
+      "props": {
+        "value": "50",
+        "status": "error"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1890",
+        "name": "value=50, status=error",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          521,
+          109
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1893",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1894",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  80,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#ED3B3E",
+                    "variable": "progressBar/indicator/color/bg/error"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "8980:130",
+      "key": "e75ac07c1b419a6ab1e8e0608f655459ee3bf3da",
+      "props": {
+        "value": "75",
+        "status": "error"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "8980:130",
+        "name": "value=75, status=error",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          741,
+          109
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1878",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1879",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  120,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#ED3B3E",
+                    "variable": "progressBar/indicator/color/bg/error"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1900",
+      "key": "96d2432f65e9ea8cccba71bc838ead7768f7ff36",
+      "props": {
+        "value": "100",
+        "status": "error"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1900",
+        "name": "value=100, status=error",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          961,
+          109
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1903",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1904",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  160,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#ED3B3E",
+                    "variable": "progressBar/indicator/color/bg/error"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "10698:113",
+      "key": "4db67006867044563e019b18134354deb93b1f2f",
+      "props": {
+        "value": "0",
+        "status": "stopped"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "10698:113",
+        "name": "value=0, status=stopped",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          81,
+          157
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "10698:114",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "10698:115",
+                "name": "indicator",
+                "type": "FRAME",
+                "visible": false,
+                "size": [
+                  32,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#DCE0E5",
+                    "variable": "progressBar/indicator/color/bg/disabled"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "10698:116",
+      "key": "a1531b7caeb9bf45a059e3c51ffef68a9e003f10",
+      "props": {
+        "value": "25",
+        "status": "stopped"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "10698:116",
+        "name": "value=25, status=stopped",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          301,
+          157
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "10698:117",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "10698:118",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  40,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#DCE0E5",
+                    "variable": "progressBar/indicator/color/bg/disabled"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "10698:119",
+      "key": "5950a782644f8e11c1d3a93035ff1f61880c7a47",
+      "props": {
+        "value": "50",
+        "status": "stopped"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "10698:119",
+        "name": "value=50, status=stopped",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          521,
+          157
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "10698:120",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "10698:121",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  80,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#DCE0E5",
+                    "variable": "progressBar/indicator/color/bg/disabled"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "10698:122",
+      "key": "ea0c617e65e2fe0ed9bd3ec8dd5bb8a007b55e87",
+      "props": {
+        "value": "75",
+        "status": "stopped"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "10698:122",
+        "name": "value=75, status=stopped",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          741,
+          157
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "10698:123",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "10698:124",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  120,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#DCE0E5",
+                    "variable": "progressBar/indicator/color/bg/disabled"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9073:1927",
+      "key": "0d2e10544c755f6c245b8d799d6121698bdd7ad2",
+      "props": {
+        "value": "100",
+        "status": "stopped"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9073:1927",
+        "name": "value=100, status=stopped",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          961,
+          157
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9073:1930",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9073:1931",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  160,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#DCE0E5",
+                    "variable": "progressBar/indicator/color/bg/disabled"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9086:21918",
+      "key": "dadaa120b3e02952b2dca3b97c23faa1157111f8",
+      "props": {
+        "value": "100",
+        "status": "completed"
+      },
+      "size": [
+        160,
+        8
+      ],
+      "layer": {
+        "id": "9086:21918",
+        "name": "value=100, status=completed",
+        "type": "COMPONENT",
+        "size": [
+          160,
+          8
+        ],
+        "position": [
+          961,
+          205
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FILL",
+          "FIXED"
+        ],
+        "variables": {
+          "height": "progressBar/size/height"
+        },
+        "children": [
+          {
+            "id": "9086:21919",
+            "name": "trackGroup",
+            "type": "FRAME",
+            "size": [
+              160,
+              8
+            ],
+            "sizing": [
+              "FILL",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F1F3F5",
+                "variable": "progressBar/track/color/bg/default"
+              }
+            ],
+            "clips": true,
+            "variables": {
+              "height": "progressBar/size/height"
+            },
+            "children": [
+              {
+                "id": "9086:21920",
+                "name": "indicator",
+                "type": "FRAME",
+                "size": [
+                  160,
+                  8
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "FIXED"
+                ],
+                "radius": 9999,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00A058",
+                    "variable": "progressBar/completed/indicator/color/bg/default"
+                  }
+                ],
+                "variables": {
+                  "height": "progressBar/size/height"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "progressBar/completed/indicator/color/bg/default",
+      "css": "--progress-bar-completed-indicator-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00A058",
+      "alias": "color/bg/success/strongest",
+      "key": "49200728fb4ead70e17fde404188e20d13b213ce"
+    },
+    {
+      "figma": "progressBar/indicator/color/bg/default",
+      "css": "--progress-bar-indicator-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "16d43806a9c2b6d9258cb0a14ac140d44fef06d7"
+    },
+    {
+      "figma": "progressBar/indicator/color/bg/disabled",
+      "css": "--progress-bar-indicator-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#DCE0E5",
+      "alias": "color/bg/neutral/stronger/disabled",
+      "key": "50d7bf4603a991229d7cb1373386c64e57b43ee8"
+    },
+    {
+      "figma": "progressBar/indicator/color/bg/error",
+      "css": "--progress-bar-indicator-color-bg-error",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#ED3B3E",
+      "alias": "color/bg/danger/strongest",
+      "key": "550a8a7541ec887d4ad57022fad835be5560af6c"
+    },
+    {
+      "figma": "progressBar/size/height",
+      "css": "--progress-bar-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "size/8",
+      "key": "1b3220878e323d37d593ba216c0bde6b72204f22"
+    },
+    {
+      "figma": "progressBar/track/color/bg/default",
+      "css": "--progress-bar-track-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F1F3F5",
+      "alias": "color/bg/neutral/muted",
+      "key": "6cf8f33ae6ee30ab61868a76241ae0ec8bc51d21"
+    }
+  ],
+  "textStyles": [],
+  "otherStyles": []
+}

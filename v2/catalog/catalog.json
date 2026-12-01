@@ -809,6 +809,19 @@
       "group": "입력"
     },
     {
+      "code": "c-search-field",
+      "kind": "comp",
+      "name": "SearchField",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "입력 후 바로 검색",
+      "variants": "large · medium · small",
+      "nameKo": "검색 필드",
+      "group": "입력",
+      "key": "search-field"
+    },
+    {
       "code": "c-helper-text",
       "kind": "comp",
       "name": "HelperText",
@@ -820,6 +833,19 @@
       "key": "helper-text",
       "nameKo": "도움말 텍스트",
       "group": "입력"
+    },
+    {
+      "code": "c-label",
+      "kind": "comp",
+      "name": "Label",
+      "nameKo": "라벨",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "label",
+      "group": "입력",
+      "meaning": "입력 필드 위에 입력 항목의 이름을 표시합니다. showRequired로 필수 별표를 붙입니다",
+      "variants": "strong · subtle"
     },
     {
       "code": "c-divider",
@@ -845,6 +871,58 @@
       "variants": "-",
       "nameKo": "페이지 헤더",
       "group": "내비게이션"
+    },
+    {
+      "code": "c-progress-bar",
+      "kind": "comp",
+      "name": "ProgressBar",
+      "nameKo": "진행 막대",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "progress-bar",
+      "group": "피드백·알림",
+      "meaning": "완료까지 시간이 걸리는 작업의 진행 정도를 막대로 보여 줄 때 씁니다",
+      "variants": "0 · 25 · 50 · 75 · 100"
+    },
+    {
+      "code": "c-skeleton",
+      "kind": "comp",
+      "name": "Skeleton",
+      "nameKo": "스켈레톤",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "skeleton",
+      "group": "피드백·알림",
+      "meaning": "리스트·테이블·카드처럼 콘텐츠를 불러오는 동안 화면 구조를 먼저 보여 줄 때 씁니다",
+      "variants": "rectangle · circle · capsule"
+    },
+    {
+      "code": "c-stripe",
+      "kind": "comp",
+      "name": "Stripe",
+      "nameKo": "스트라이프",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "key": "stripe",
+      "group": "피드백·알림",
+      "meaning": "시스템 전역 공지 · 시스템 상태를 화면 상단 콘텍스트 바 가운데에 한 줄로 알릴 때 씁니다",
+      "variants": "info · attention · warning · danger"
+    },
+    {
+      "code": "c-scrollbar",
+      "kind": "comp",
+      "name": "Scrollbar",
+      "nameKo": "스크롤바",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "scrollbar",
+      "group": "컨테이너",
+      "meaning": "콘텐츠가 영역을 넘어 한 번에 볼 수 없을 때 한 화면에 하나의 스크롤 영역으로 씁니다",
+      "variants": "horizontal · vertical"
     }
   ],
   "slots": [

@@ -1,0 +1,151 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 Stripe 문서가 아직 없어 DS 라이브러리 ❖ Stripe(15072:520)의 컴포넌트 설명에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "15072:520",
+    "name": "❖ Stripe › Stripe",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=15072-520",
+    "extractedAt": "2026-12-01"
+  },
+  "group": "피드백·알림",
+  "overview": "Stripe는 시스템 전역 · 업무환경 메시지를 화면 상단 콘텍스트 바 가운데에 폭을 줄여 겹쳐 표시하는 한 줄 알림입니다. 사용자 동작과 관계없이 시스템이 알리는 전역 공지 · 시스템 상태에만 사용합니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Stripe를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "tone": "info",
+      "showClose": true
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Container",
+        "layer": "root",
+        "desc": "메시지와 닫기 버튼을 감싸는 상자입니다. tone에 따라 바탕 · 테두리 색이 바뀌고, 그림자(shadow/xsmall)로 콘텍스트 바 위에 떠 보입니다."
+      },
+      {
+        "n": 2,
+        "name": "Icon",
+        "layer": "icon",
+        "desc": "tone을 나타내는 아이콘입니다(info · attention: Info, warning: Warning, danger: Danger). 크기 20."
+      },
+      {
+        "n": 3,
+        "name": "Message",
+        "layer": "message",
+        "desc": "알릴 내용을 한 줄로 적는 글자입니다(label/16/600)."
+      },
+      {
+        "n": 4,
+        "name": "Close Button (Optional)",
+        "layer": "closeBox",
+        "desc": "메시지를 닫는 버튼입니다(Button iconPlain · large). showClose를 켜면 고정형, 끄면 삭제형입니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "알림의 심각도에 따라 tone 4종으로 구분합니다. 여러 개가 함께 표시되면 danger → warning → attention → info 순으로 먼저 표시합니다.",
+    "groups": [
+      {
+        "title": "Tone",
+        "lead": "tone에 따라 바탕 · 테두리 · 아이콘 · 문구 색이 바뀝니다.",
+        "rows": [
+          {
+            "name": "Info",
+            "props": {
+              "tone": "info"
+            },
+            "desc": "안내 · 진행 상태를 알립니다."
+          },
+          {
+            "name": "Attention",
+            "props": {
+              "tone": "attention"
+            },
+            "desc": "미리 알아 두어야 할 사전 경고를 알립니다."
+          },
+          {
+            "name": "Warning",
+            "props": {
+              "tone": "warning"
+            },
+            "desc": "사용자의 확인이 필요한 상태를 알립니다."
+          },
+          {
+            "name": "Danger",
+            "props": {
+              "tone": "danger"
+            },
+            "desc": "오류 · 차단처럼 업무를 진행할 수 없는 상태를 알립니다."
+          }
+        ]
+      },
+      {
+        "title": "Close",
+        "lead": "닫기 버튼 유무로 머무는 방식을 정합니다.",
+        "rows": [
+          {
+            "name": "고정형",
+            "props": {
+              "tone": "info",
+              "showClose": true
+            },
+            "desc": "사용자가 ×를 눌러 닫을 때까지 유지합니다."
+          },
+          {
+            "name": "삭제형",
+            "props": {
+              "tone": "info",
+              "showClose": false
+            },
+            "desc": "4초 뒤 저절로 사라집니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "Stripe는 시스템이 알리는 전역 공지 · 시스템 상태에만 씁니다. 사용자 동작의 결과나 입력 검증에는 쓰지 않습니다.",
+    "when": {
+      "use": [
+        "시스템 점검 · 장애 · 전역 공지처럼 사용자 동작과 관계없이 시스템이 알릴 때",
+        "업무환경(접속 환경 · 권한 · 마감 등) 상태를 화면 전체에 알릴 때"
+      ],
+      "avoid": [
+        {
+          "text": "저장 · 처리 같은 업무처리 결과를 알릴 때",
+          "alt": "Toast · Snackbar"
+        },
+        {
+          "text": "입력값 검증 오류를 알릴 때",
+          "alt": "HelperText"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "자리",
+        "desc": "화면 상단 콘텍스트 바 가운데에 폭을 줄여 겹쳐 표시합니다.",
+        "from": "DS 라이브러리 · ❖ Stripe 설명"
+      },
+      {
+        "name": "순서",
+        "desc": "여러 개가 함께 표시되면 danger → warning → attention → info 순으로 먼저 표시합니다.",
+        "from": "DS 라이브러리 · ❖ Stripe 설명"
+      },
+      {
+        "name": "닫기",
+        "desc": "showClose를 켜면 고정형(×를 눌러 닫을 때까지 유지), 끄면 삭제형(4초 후 사라짐)입니다.",
+        "from": "DS 라이브러리 · ❖ Stripe 설명"
+      },
+      {
+        "name": "문구",
+        "desc": "한 줄로 짧게 씁니다. 문구는 message에 입력합니다.",
+        "from": "DS 라이브러리 · ❖ Stripe 설명"
+      }
+    ]
+  }
+}

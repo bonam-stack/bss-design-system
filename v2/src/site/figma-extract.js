@@ -100,7 +100,8 @@ export function restToComponent(entry, opts) {
     if (n.visible === false) o.visible = false;
     const b = box(n);
     o.size = [r2(b.width), r2(b.height)];
-    const parentAuto = parent && parent.layoutMode && parent.layoutMode !== 'NONE';
+    // 가로 · 세로 오토 레이아웃만 흐름 배치로 본다 (그리드 오토 레이아웃은 자식 위치를 적는다)
+    const parentAuto = parent && (parent.layoutMode === 'HORIZONTAL' || parent.layoutMode === 'VERTICAL');
     if (parent && (!parentAuto || n.layoutPositioning === 'ABSOLUTE')) {
       const pb = box(parent);
       o.position = [r2(b.x - pb.x), r2(b.y - pb.y)];
