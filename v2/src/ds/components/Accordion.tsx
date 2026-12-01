@@ -79,6 +79,7 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
 
   return (
     <div
+      data-part="root"
       {...rest}
       style={{
         display: type === 'text' ? 'inline-flex' : 'block',
@@ -93,6 +94,7 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
     >
       <button
         type="button"
+        data-part="header"
         aria-expanded={open}
         aria-controls={`${id}-content`}
         disabled={off}
@@ -115,14 +117,14 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
         }}
       >
         <span style={{ display: 'flex', alignItems: 'center', gap: tok('accordion-title-space-gap'), minWidth: 0 }}>
-          <span style={{ ...titleStyle, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
-          {showBadge ? <Badge type="basic" tone="highlight" label={badgeLabel} /> : null}
+          <span data-part="title" style={{ ...titleStyle, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
+          {showBadge ? <span data-part="badge" style={{ display: 'flex' }}><Badge type="basic" tone="highlight" label={badgeLabel} /></span> : null}
         </span>
-        <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={tok(`${pre}-icon-size`)} color={fg} />
+        <span data-part="icon" style={{ display: 'flex' }}><Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={tok(`${pre}-icon-size`)} color={fg} /></span>
         {showFocus || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
       </button>
       {open && content ? (
-        <div id={`${id}-content`} role="region" style={{ boxSizing: 'border-box', width: '100%', ...(content ?? {}) }}>
+        <div id={`${id}-content`} data-part="content" role="region" style={{ boxSizing: 'border-box', width: '100%', ...(content ?? {}) }}>
           {children ?? <ContentPlaceholder style={{ padding: tok('space-12') }} />}
         </div>
       ) : null}
