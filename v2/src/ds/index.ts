@@ -1,5 +1,7 @@
 // BSS 디자인 시스템 React 컴포넌트. 컴포넌트마다 src/ds/components/<Name>.tsx 하나에 구조 · 동작 · 스타일이 모두 들어 있다.
 // 스타일 값은 var(--토큰, Figma 값)이라 토큰 CSS가 없어도 Figma 값으로 그려지고, 토큰을 올리면 그 값을 따른다.
+export { Accordion } from './components/Accordion';
+export type { AccordionProps, AccordionListState } from './components/Accordion';
 export { Alert } from './components/Alert';
 export type { AlertProps } from './components/Alert';
 export { Breadcrumb } from './components/Breadcrumb';
@@ -40,6 +42,8 @@ export { Pagination, PaginationPage, pageWindow } from './components/Pagination'
 export type { PaginationProps } from './components/Pagination';
 export { PasswordField } from './components/PasswordField';
 export type { PasswordFieldProps } from './components/PasswordField';
+export { Popover } from './components/Popover';
+export type { PopoverProps } from './components/Popover';
 export { ProgressBar } from './components/ProgressBar';
 export type { ProgressBarProps, ProgressBarStatus } from './components/ProgressBar';
 export { Radio } from './components/Radio';
@@ -74,6 +78,8 @@ export { Toast } from './components/Toast';
 export type { ToastProps } from './components/Toast';
 export { Toolbar } from './components/Toolbar';
 export type { ToolbarProps } from './components/Toolbar';
+export { Tooltip, OverlayArrow } from './components/Tooltip';
+export type { TooltipProps, OverlayPlacement } from './components/Tooltip';
 export { ViewerModal } from './components/ViewerModal';
 export type { ViewerModalProps } from './components/ViewerModal';
 export { Icon, tok, font } from './shared';
