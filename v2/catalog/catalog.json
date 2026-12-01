@@ -1092,6 +1092,71 @@
       "group": "컨테이너",
       "meaning": "콘텐츠가 영역을 넘어 한 번에 볼 수 없을 때 한 화면에 하나의 스크롤 영역으로 씁니다",
       "variants": "horizontal · vertical"
+    },
+    {
+      "code": "c-table-column-header",
+      "kind": "comp",
+      "name": "TableHeader",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "입력 표의 행 · 열 제목 칸 (둘째 줄 · 필수 · 정보)",
+      "variants": "-",
+      "nameKo": "테이블 헤더",
+      "group": "테이블",
+      "key": "table-header"
+    },
+    {
+      "code": "c-table-text-cell",
+      "kind": "comp",
+      "name": "TableCell",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "입력 표의 데이터 칸 (글자 · 입력 · 버튼 등을 담음)",
+      "variants": "-",
+      "nameKo": "테이블 셀",
+      "group": "테이블",
+      "key": "table-cell"
+    },
+    {
+      "code": "c-grid-header",
+      "kind": "comp",
+      "name": "GridHeader",
+      "nameKo": "그리드 헤더",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "grid-header",
+      "group": "테이블",
+      "meaning": "Data Grid의 열 제목을 표시하고, 정렬·전체 선택을 제공하는 머리 칸입니다",
+      "variants": "text · checkbox"
+    },
+    {
+      "code": "c-grid-cell",
+      "kind": "comp",
+      "name": "GridCell",
+      "nameKo": "그리드 셀",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "grid-cell",
+      "group": "테이블",
+      "meaning": "Data Grid에서 각 행의 열별 데이터를 표시하는 칸입니다. 평균 · 합계 행의 값 칸도 씁니다",
+      "variants": "basic · average · total"
+    },
+    {
+      "code": "c-grid-row-header",
+      "kind": "comp",
+      "name": "GridRowHeader",
+      "nameKo": "그리드 행 머리",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "key": "grid-row-header",
+      "group": "테이블",
+      "meaning": "Data Grid에서 각 행을 대표하는 행 머리 칸입니다 (행 선택 · 평균 · 합계 · 트리)",
+      "variants": "checkbox · average · total · tree · leaf"
     }
   ],
   "slots": [

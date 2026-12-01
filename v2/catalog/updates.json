@@ -169,6 +169,36 @@
       "flag": "updated",
       "at": "2026-12-01",
       "note": "Figma 다시 추출: 라벨 필수 별표 아이콘 · 크기 조절 손잡이 포커스 링 · 모서리 · 테두리 토큰 연결 정리"
+    },
+    {
+      "code": "c-table-column-header",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Figma ❖ Table › TableHeader 레이어 데이터로 다시 추가"
+    },
+    {
+      "code": "c-table-text-cell",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Figma ❖ Table › TableCell 레이어 데이터로 다시 추가 (TableCellText plain · bullet)"
+    },
+    {
+      "code": "c-grid-header",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Figma ❖ Data Grid › GridHeader 레이어 데이터로 다시 추가"
+    },
+    {
+      "code": "c-grid-cell",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Figma ❖ Data Grid › GridCell 레이어 데이터로 다시 추가 (평균 · 합계 행 값 칸)"
+    },
+    {
+      "code": "c-grid-row-header",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Figma ❖ Data Grid › GridRowHeader 새 컴포넌트 (행 선택 · 평균 · 합계 · 트리)"
     }
   ]
 }

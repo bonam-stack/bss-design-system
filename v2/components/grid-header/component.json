@@ -1,0 +1,2568 @@
+{
+  "schemaVersion": 2,
+  "key": "grid-header",
+  "name": "GridHeader",
+  "description": "그리드 상단에서 각 열의 항목명을 나타내는 머리글입니다. 최소 높이 40px이며 위·아래에 1px 선을 표시합니다. content(text·checkbox)와 align(text는 left·center·right, checkbox는 center)으로 구성을 고르고, label은 항목명입니다. showSort로 정렬 버튼(sortButton)을, showInfo로 정보 버튼(infoButton)을, showLeadingSpace·showTrailingSpace로 앞·뒤 12px 여백을 표시합니다. checkbox는 최소 너비 40입니다. 바탕·선 색과 치수는 table/gridHeader/*, 선 두께는 table/borderWidth, 항목명 글자색은 table/header/color/fg/default에 연결하고, 글자는 label/14/600 텍스트 스타일을 사용합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "9264:9962",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=9264-9962",
+    "page": {
+      "nodeId": "12113:88576",
+      "name": "    ❖ Data Grid                                                  📌 (11/27일 업데이트)"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "showSort",
+      "figmaName": "showSort#4648:1",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "showLeadingSpace",
+      "figmaName": "showLeadingSpace#9270:0",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "showTrailingSpace",
+      "figmaName": "showTrailingSpace#9270:5",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "showInfo",
+      "figmaName": "showInfo#11969:0",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "figmaName": "label#16636:0",
+      "type": "text",
+      "default": "Header"
+    },
+    {
+      "name": "content",
+      "figmaName": "content",
+      "type": "variant",
+      "default": "text",
+      "options": [
+        "text",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "align",
+      "figmaName": "align",
+      "type": "variant",
+      "default": "left",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "9264:9963",
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "props": {
+        "content": "text",
+        "align": "left"
+      },
+      "size": [
+        120,
+        40
+      ],
+      "layer": {
+        "id": "9264:9963",
+        "name": "content=text, align=left",
+        "type": "COMPONENT",
+        "size": [
+          120,
+          40
+        ],
+        "position": [
+          80,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            8,
+            12,
+            8,
+            12
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "minMaxHeight": [
+          40,
+          null
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F3F5",
+            "variable": "table/gridHeader/color/bg/default"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "table/gridHeader/color/border/default"
+          }
+        ],
+        "strokeWeight": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "strokeAlign": "INSIDE",
+        "variables": {
+          "paddingLeft": "table/gridHeader/space/paddingX",
+          "paddingTop": "table/gridHeader/space/paddingY",
+          "paddingRight": "table/gridHeader/space/paddingX",
+          "paddingBottom": "table/gridHeader/space/paddingY",
+          "minHeight": "table/gridHeader/size/minHeight"
+        },
+        "children": [
+          {
+            "id": "9270:954",
+            "name": "leadingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showLeadingSpace#9270:0"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          },
+          {
+            "id": "9264:9964",
+            "name": "labelRow",
+            "type": "FRAME",
+            "size": [
+              96,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "table/gridHeader/space/gap"
+            },
+            "children": [
+              {
+                "id": "9264:9965",
+                "name": "label",
+                "type": "TEXT",
+                "size": [
+                  47,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "table/header/color/fg/default"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/600"
+                },
+                "text": {
+                  "characters": "Header",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "label#16636:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/600/lineHeight",
+                  "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                  "fontWeight[0]": "font/label/14/600/weight",
+                  "fontFamily[0]": "font/label/14/600/family",
+                  "fontSize[0]": "font/label/14/600/size"
+                }
+              },
+              {
+                "id": "11969:764",
+                "name": "infoButton",
+                "type": "INSTANCE",
+                "visible": false,
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showInfo#11969:0"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I11969:764;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I11969:764;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedInfo",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2270",
+                          "name": "Icon/OutlinedInfo",
+                          "key": "9cde4240903088191ead3a005faa623bcd6c9df4"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I11969:764;7225:1702;2223:2640;2354:22366",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.25,
+                              12.25
+                            ],
+                            "position": [
+                              0.88,
+                              0.88
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I11969:764;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "9264:9966",
+                "name": "sortButton",
+                "type": "INSTANCE",
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showSort#4648:1"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I9264:9966;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I9264:9966;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedSort",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "3859:32666",
+                          "name": "Icon/OutlinedSort",
+                          "key": "7d89918d2b84652c3230609f6c5976b7fffad43e"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I9264:9966;7225:1702;2223:2640;3859:32663",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              11.73,
+                              11.73
+                            ],
+                            "position": [
+                              1.14,
+                              1.14
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I9264:9966;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9270:955",
+            "name": "trailingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showTrailingSpace#9270:5"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "16521:161",
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "props": {
+        "content": "text",
+        "align": "center"
+      },
+      "size": [
+        120,
+        40
+      ],
+      "layer": {
+        "id": "16521:161",
+        "name": "content=text, align=center",
+        "type": "COMPONENT",
+        "size": [
+          120,
+          40
+        ],
+        "position": [
+          260,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            8,
+            12,
+            8,
+            12
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "minMaxHeight": [
+          40,
+          null
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F3F5",
+            "variable": "table/gridHeader/color/bg/default"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "table/gridHeader/color/border/default"
+          }
+        ],
+        "strokeWeight": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "strokeAlign": "INSIDE",
+        "variables": {
+          "paddingLeft": "table/gridHeader/space/paddingX",
+          "paddingTop": "table/gridHeader/space/paddingY",
+          "paddingRight": "table/gridHeader/space/paddingX",
+          "paddingBottom": "table/gridHeader/space/paddingY",
+          "minHeight": "table/gridHeader/size/minHeight"
+        },
+        "children": [
+          {
+            "id": "16521:162",
+            "name": "leadingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showLeadingSpace#9270:0"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          },
+          {
+            "id": "16521:163",
+            "name": "labelRow",
+            "type": "FRAME",
+            "size": [
+              96,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "table/gridHeader/space/gap"
+            },
+            "children": [
+              {
+                "id": "16521:164",
+                "name": "label",
+                "type": "TEXT",
+                "size": [
+                  47,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "table/header/color/fg/default"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/600"
+                },
+                "text": {
+                  "characters": "Header",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "label#16636:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/600/lineHeight",
+                  "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                  "fontWeight[0]": "font/label/14/600/weight",
+                  "fontFamily[0]": "font/label/14/600/family",
+                  "fontSize[0]": "font/label/14/600/size"
+                }
+              },
+              {
+                "id": "16521:165",
+                "name": "infoButton",
+                "type": "INSTANCE",
+                "visible": false,
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showInfo#11969:0"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I16521:165;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I16521:165;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedInfo",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2270",
+                          "name": "Icon/OutlinedInfo",
+                          "key": "9cde4240903088191ead3a005faa623bcd6c9df4"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I16521:165;7225:1702;2223:2640;2354:22366",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.25,
+                              12.25
+                            ],
+                            "position": [
+                              0.88,
+                              0.88
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I16521:165;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "16521:166",
+                "name": "sortButton",
+                "type": "INSTANCE",
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showSort#4648:1"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I16521:166;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I16521:166;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedSort",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "3859:32666",
+                          "name": "Icon/OutlinedSort",
+                          "key": "7d89918d2b84652c3230609f6c5976b7fffad43e"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I16521:166;7225:1702;2223:2640;3859:32663",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              11.73,
+                              11.73
+                            ],
+                            "position": [
+                              1.14,
+                              1.14
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I16521:166;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "16521:167",
+            "name": "trailingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showTrailingSpace#9270:5"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9264:9971",
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "props": {
+        "content": "text",
+        "align": "right"
+      },
+      "size": [
+        120,
+        40
+      ],
+      "layer": {
+        "id": "9264:9971",
+        "name": "content=text, align=right",
+        "type": "COMPONENT",
+        "size": [
+          120,
+          40
+        ],
+        "position": [
+          440,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            8,
+            12,
+            8,
+            12
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "minMaxHeight": [
+          40,
+          null
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F3F5",
+            "variable": "table/gridHeader/color/bg/default"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "table/gridHeader/color/border/default"
+          }
+        ],
+        "strokeWeight": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "strokeAlign": "INSIDE",
+        "variables": {
+          "paddingLeft": "table/gridHeader/space/paddingX",
+          "paddingTop": "table/gridHeader/space/paddingY",
+          "paddingRight": "table/gridHeader/space/paddingX",
+          "paddingBottom": "table/gridHeader/space/paddingY",
+          "minHeight": "table/gridHeader/size/minHeight"
+        },
+        "children": [
+          {
+            "id": "9270:958",
+            "name": "leadingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showLeadingSpace#9270:0"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          },
+          {
+            "id": "9264:9972",
+            "name": "labelRow",
+            "type": "FRAME",
+            "size": [
+              96,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MAX",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "table/gridHeader/space/gap"
+            },
+            "children": [
+              {
+                "id": "9264:9973",
+                "name": "label",
+                "type": "TEXT",
+                "size": [
+                  47,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "table/header/color/fg/default"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/600"
+                },
+                "text": {
+                  "characters": "Header",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "RIGHT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "label#16636:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/600/lineHeight",
+                  "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                  "fontWeight[0]": "font/label/14/600/weight",
+                  "fontFamily[0]": "font/label/14/600/family",
+                  "fontSize[0]": "font/label/14/600/size"
+                }
+              },
+              {
+                "id": "11969:774",
+                "name": "infoButton",
+                "type": "INSTANCE",
+                "visible": false,
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showInfo#11969:0"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I11969:774;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I11969:774;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedInfo",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2270",
+                          "name": "Icon/OutlinedInfo",
+                          "key": "9cde4240903088191ead3a005faa623bcd6c9df4"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I11969:774;7225:1702;2223:2640;2354:22366",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.25,
+                              12.25
+                            ],
+                            "position": [
+                              0.88,
+                              0.88
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I11969:774;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "9264:9974",
+                "name": "sortButton",
+                "type": "INSTANCE",
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "button/iconOnly/plain/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "7225:1701",
+                  "name": "type=iconPlain, appearance=base, size=small, state=default",
+                  "key": "b6628051c8f1f3230457093299d6d9621005315d",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "propRefs": {
+                  "visible": "showSort#4648:1"
+                },
+                "variables": {
+                  "width": "button/iconOnly/small/icon/size",
+                  "height": "button/iconOnly/small/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I9264:9974;7225:1702",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "button/iconOnly/small/icon/size",
+                      "height": "button/iconOnly/small/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I9264:9974;7225:1702;2223:2640",
+                        "name": "Icon/OutlinedSort",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "3859:32666",
+                          "name": "Icon/OutlinedSort",
+                          "key": "7d89918d2b84652c3230609f6c5976b7fffad43e"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I9264:9974;7225:1702;2223:2640;3859:32663",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              11.73,
+                              11.73
+                            ],
+                            "position": [
+                              1.14,
+                              1.14
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#454F59",
+                                "variable": "button/iconOnly/plain/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I9264:9974;7225:1703",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      18,
+                      18
+                    ],
+                    "position": [
+                      -2,
+                      -2
+                    ],
+                    "constraints": [
+                      "STRETCH",
+                      "STRETCH"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 4,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2392:6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9270:959",
+            "name": "trailingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showTrailingSpace#9270:5"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "9264:9975",
+      "key": "54f8ac25bb4e28433951ae4555d40ac6602b40b0",
+      "props": {
+        "content": "checkbox",
+        "align": "center"
+      },
+      "size": [
+        40,
+        40
+      ],
+      "layer": {
+        "id": "9264:9975",
+        "name": "content=checkbox, align=center",
+        "type": "COMPONENT",
+        "size": [
+          40,
+          40
+        ],
+        "position": [
+          300,
+          140
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            8,
+            12,
+            8,
+            12
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "minMaxHeight": [
+          40,
+          null
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F3F5",
+            "variable": "table/gridHeader/color/bg/default"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "table/gridHeader/color/border/default"
+          }
+        ],
+        "strokeWeight": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "strokeAlign": "INSIDE",
+        "variables": {
+          "paddingLeft": "table/gridHeader/space/paddingX",
+          "paddingTop": "table/gridHeader/space/paddingY",
+          "paddingRight": "table/gridHeader/space/paddingX",
+          "paddingBottom": "table/gridHeader/space/paddingY",
+          "minHeight": "table/gridHeader/size/minHeight"
+        },
+        "children": [
+          {
+            "id": "9270:960",
+            "name": "leadingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showLeadingSpace#9270:0"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          },
+          {
+            "id": "9264:9976",
+            "name": "Checkbox",
+            "type": "INSTANCE",
+            "size": [
+              16,
+              16
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 6,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "FIXED"
+            ],
+            "main": {
+              "id": "2778:16899",
+              "name": "selection=unchecked, size=medium, state=default",
+              "key": "d757ac4cef5d0527880c3f7ed7bc9c72c90bbc25",
+              "set": {
+                "id": "2778:16890",
+                "name": "Checkbox",
+                "key": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a"
+              }
+            },
+            "variables": {
+              "itemSpacing": "checkbox/space/gap"
+            },
+            "children": [
+              {
+                "id": "I9264:9976;2778:16900",
+                "name": "checkbox",
+                "type": "FRAME",
+                "size": [
+                  16,
+                  16
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#FFFFFF",
+                    "variable": "selectionControl/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#C4C9CF",
+                    "variable": "selectionControl/color/border/default"
+                  }
+                ],
+                "strokeWeight": 1.5,
+                "strokeAlign": "INSIDE",
+                "variables": {
+                  "width": "checkbox/medium/size",
+                  "height": "checkbox/medium/size"
+                },
+                "children": []
+              },
+              {
+                "id": "I9264:9976;2792:20161",
+                "name": "_FocusRing",
+                "type": "INSTANCE",
+                "visible": false,
+                "size": [
+                  20,
+                  20
+                ],
+                "position": [
+                  -2,
+                  -2
+                ],
+                "constraints": [
+                  "MIN",
+                  "CENTER"
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 6,
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#7FAEFF",
+                    "variable": "focusRing/color/border"
+                  }
+                ],
+                "strokeWeight": 2,
+                "strokeAlign": "OUTSIDE",
+                "main": {
+                  "id": "2327:9265",
+                  "name": "_FocusRing",
+                  "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                },
+                "propRefs": {
+                  "visible": "showFocus#2792:0"
+                },
+                "children": []
+              },
+              {
+                "id": "I9264:9976;2778:16902",
+                "name": "label",
+                "type": "TEXT",
+                "visible": false,
+                "size": [
+                  34,
+                  20
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "selectionControl/label/color/fg/default"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/400"
+                },
+                "text": {
+                  "characters": "Label",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Regular",
+                  "fontWeight": 400,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "visible": "showLabel#4174:0",
+                  "characters": "label#4199:402"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/400/lineHeight",
+                  "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                  "fontWeight[0]": "font/label/14/400/weight",
+                  "fontFamily[0]": "font/label/14/400/family",
+                  "fontSize[0]": "font/label/14/400/size"
+                }
+              }
+            ]
+          },
+          {
+            "id": "9270:961",
+            "name": "trailingSpace",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              12,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "propRefs": {
+              "visible": "showTrailingSpace#9270:5"
+            },
+            "variables": {
+              "width": "table/gridHeader/space/paddingX"
+            },
+            "children": []
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "button/iconOnly/plain/color/bg/default",
+      "css": "--button-icon-only-plain-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "225962830811925a112fb4ba0092ebc550019ba9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "button/iconOnly/small/icon/size",
+      "css": "--button-icon-only-small-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "size/icon/small",
+      "key": "69bacd94eb0ca68447b02fb0d88fa870972eeffa"
+    },
+    {
+      "figma": "checkbox/medium/size",
+      "css": "--checkbox-medium-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "9426f6b13813c49246cbd18c7a1d5214f95884d6"
+    },
+    {
+      "figma": "checkbox/space/gap",
+      "css": "--checkbox-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "47a908df5d96a1f1212358f26a365613250a50b3"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "font/label/14/400/family",
+      "css": "--font-label-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "b30934f3d0ff782e7ca13aea9499784749ff6b2d"
+    },
+    {
+      "figma": "font/label/14/400/letterSpacing",
+      "css": "--font-label-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "23e42b7836c1ea32d73aa88382950ba0dee595eb"
+    },
+    {
+      "figma": "font/label/14/400/lineHeight",
+      "css": "--font-label-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "114c23fcb16b09f1469b04d62405f2f302bf5270"
+    },
+    {
+      "figma": "font/label/14/400/size",
+      "css": "--font-label-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "025db52e6e43ba4afe5fdca5aeecf47e8dd73d64"
+    },
+    {
+      "figma": "font/label/14/400/weight",
+      "css": "--font-label-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    },
+    {
+      "figma": "font/label/14/600/family",
+      "css": "--font-label-14-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "9be2bb9039177321f622c55bb6562dd22f5bd29c"
+    },
+    {
+      "figma": "font/label/14/600/letterSpacing",
+      "css": "--font-label-14-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "05a715170317161c6c3a227a33c5ad9981e4e684"
+    },
+    {
+      "figma": "font/label/14/600/lineHeight",
+      "css": "--font-label-14-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "4c1aae52bd9122eb62decfd5e62060641b8d9830"
+    },
+    {
+      "figma": "font/label/14/600/size",
+      "css": "--font-label-14-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "05d0be273a91f3b64f7be435509b0e1efdc1d467"
+    },
+    {
+      "figma": "font/label/14/600/weight",
+      "css": "--font-label-14-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "78a583bd363171774c61b57fb7443f66c508a582"
+    },
+    {
+      "figma": "selectionControl/color/bg/default",
+      "css": "--selection-control-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "9a2299ca7a1163f2bd42ed2a344cca7060e71340"
+    },
+    {
+      "figma": "selectionControl/color/border/default",
+      "css": "--selection-control-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "0713b5faeda63ce4a3b4fb5a13aa683ce0daa402"
+    },
+    {
+      "figma": "selectionControl/label/color/fg/default",
+      "css": "--selection-control-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "c20941800d3a2056d7e646abc7d4bdb5b17350cd"
+    },
+    {
+      "figma": "table/gridHeader/color/bg/default",
+      "css": "--table-grid-header-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F1F3F5",
+      "alias": "color/bg/neutral/muted",
+      "key": "346f7dc5fec11063466a2c92e1ab6af5d168c239"
+    },
+    {
+      "figma": "table/gridHeader/color/border/default",
+      "css": "--table-grid-header-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "a9c436dca543f619b0e2832514c7230ab0e88554"
+    },
+    {
+      "figma": "table/gridHeader/size/minHeight",
+      "css": "--table-grid-header-size-min-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 40,
+      "alias": "size/40",
+      "key": "60d24f779e187a21bbacfbf752acfb0737157e33"
+    },
+    {
+      "figma": "table/gridHeader/space/gap",
+      "css": "--table-grid-header-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "82b51218755944616988b72445fc9918e7ca1608"
+    },
+    {
+      "figma": "table/gridHeader/space/paddingX",
+      "css": "--table-grid-header-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "db100d797be7e181c3156e3df47359a89d994cf4"
+    },
+    {
+      "figma": "table/gridHeader/space/paddingY",
+      "css": "--table-grid-header-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "34d78c82b2b2c86ee157af5e5d4413b42a4f9dbf"
+    },
+    {
+      "figma": "table/header/color/fg/default",
+      "css": "--table-header-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "e449227a9ea9ed22d0dfc75950de373b7ae26a45"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/400",
+      "type": "TEXT",
+      "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    },
+    {
+      "name": "label/14/600",
+      "type": "TEXT",
+      "key": "3b8c8ef039acd0458dd1a5803eb97f01bc7dfe88",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

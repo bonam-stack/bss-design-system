@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "key": "table-cell",
+  "name": "TableCell",
+  "description": "테이블 본문에서 텍스트·입력·버튼·체크박스 등 다양한 컴포넌트를 content에 담는 데이터 셀입니다. 최소 높이는 56px이며, 콘텐츠 높이에 따라 상하좌우 패딩 12px을 유지하며 늘어납니다. showTopDivider로 상단 1px 구분선(table/borderWidth)을 표시합니다. 표의 첫 행 등 위쪽 경계가 필요할 때 켭니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "5220:1324",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=5220-1324",
+    "page": {
+      "nodeId": "2529:14980",
+      "name": "    ❖ Table"
+    },
+    "type": "COMPONENT",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "showTopDivider",
+      "figmaName": "showTopDivider#16469:14",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "content",
+      "figmaName": "content#16469:15",
+      "type": "slot",
+      "default": {
+        "guid": {
+          "sessionID": -1,
+          "localID": -1
+        }
+      },
+      "preferredValues": [
+        {
+          "type": "COMPONENT_SET",
+          "key": "22d332e88ee6ba0e2998acaea5422b028164f396"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "5220:1324",
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+      "props": {},
+      "size": [
+        206,
+        56
+      ],
+      "layer": {
+        "id": "5220:1324",
+        "name": "TableCell",
+        "type": "COMPONENT",
+        "size": [
+          206,
+          56
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 0,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": [
+            "CENTER",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "minMaxHeight": [
+          56,
+          null
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "variable": "table/cell/color/bg/default"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E8ECEF",
+            "variable": "table/formCell/color/border/default"
+          }
+        ],
+        "strokeWeight": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "strokeAlign": "INSIDE",
+        "variables": {
+          "paddingLeft": "table/formCell/space/paddingX",
+          "paddingTop": "table/formCell/space/paddingY",
+          "paddingRight": "table/formCell/space/paddingX",
+          "paddingBottom": "table/formCell/space/paddingY",
+          "minHeight": "table/formCell/size/minHeight"
+        },
+        "children": [
+          {
+            "id": "16469:328",
+            "name": "content",
+            "type": "SLOT",
+            "size": [
+              182,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "content#16469:15"
+            },
+            "children": [
+              {
+                "id": "15941:13581",
+                "name": "Item/TableCell/Text",
+                "type": "INSTANCE",
+                "size": [
+                  100,
+                  20
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "5088:6328",
+                  "name": "type=plain",
+                  "key": "d80a56d9bc1b5d985112af5c8de56731c908e302",
+                  "set": {
+                    "id": "5088:6327",
+                    "name": "Item/TableCell/Text",
+                    "key": "22d332e88ee6ba0e2998acaea5422b028164f396"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "I15941:13581;5088:6329",
+                    "name": "text",
+                    "type": "TEXT",
+                    "size": [
+                      100,
+                      20
+                    ],
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "table/cell/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/14/400"
+                    },
+                    "text": {
+                      "characters": "Text",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Regular",
+                      "fontWeight": 400,
+                      "fontSize": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "text#4851:0"
+                    },
+                    "variables": {
+                      "lineHeight[0]": "font/label/14/400/lineHeight",
+                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                      "fontWeight[0]": "font/label/14/400/weight",
+                      "fontFamily[0]": "font/label/14/400/family",
+                      "fontSize[0]": "font/label/14/400/size"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "16468:10",
+            "name": "topDivider",
+            "type": "FRAME",
+            "visible": false,
+            "size": [
+              206,
+              1
+            ],
+            "position": [
+              0,
+              0
+            ],
+            "constraints": [
+              "STRETCH",
+              "MIN"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "table/formCell/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showTopDivider#16469:14"
+            },
+            "variables": {
+              "height": "table/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "font/label/14/400/family",
+      "css": "--font-label-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "b30934f3d0ff782e7ca13aea9499784749ff6b2d"
+    },
+    {
+      "figma": "font/label/14/400/letterSpacing",
+      "css": "--font-label-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "23e42b7836c1ea32d73aa88382950ba0dee595eb"
+    },
+    {
+      "figma": "font/label/14/400/lineHeight",
+      "css": "--font-label-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "114c23fcb16b09f1469b04d62405f2f302bf5270"
+    },
+    {
+      "figma": "font/label/14/400/size",
+      "css": "--font-label-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "025db52e6e43ba4afe5fdca5aeecf47e8dd73d64"
+    },
+    {
+      "figma": "font/label/14/400/weight",
+      "css": "--font-label-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    },
+    {
+      "figma": "table/borderWidth",
+      "css": "--table-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "76112920638540512b4659daaad99309430f8796"
+    },
+    {
+      "figma": "table/cell/color/bg/default",
+      "css": "--table-cell-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "6da92d67cdd405c44315861b16f6c4efb84940bf"
+    },
+    {
+      "figma": "table/cell/color/fg/default",
+      "css": "--table-cell-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "fd2493f2a8e2fa771bdf833ba4544b2851a49174"
+    },
+    {
+      "figma": "table/formCell/color/border/default",
+      "css": "--table-form-cell-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/border/neutral/faint",
+      "key": "08212540bb986a43ce5aa08e8d2c560c8293d24d"
+    },
+    {
+      "figma": "table/formCell/size/minHeight",
+      "css": "--table-form-cell-size-min-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 56,
+      "alias": "size/56",
+      "key": "cfaacd2c9ecd6e2d4f8a68819488cf9a8e6b3f3a"
+    },
+    {
+      "figma": "table/formCell/space/paddingX",
+      "css": "--table-form-cell-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "8f2cfb50b430edcebcc9beb0bc85ac98caaee301"
+    },
+    {
+      "figma": "table/formCell/space/paddingY",
+      "css": "--table-form-cell-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "1083e957df9c96b24b96988010cb2affc8e5fcd8"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/400",
+      "type": "TEXT",
+      "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

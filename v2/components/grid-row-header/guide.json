@@ -1,0 +1,256 @@
+{
+  "$description": "BSS Design Guideline v2.0에 GridRowHeader 문서가 아직 없어 DS 라이브러리 ❖ Data Grid › GridRowHeader(16522:10371)의 컴포넌트 설명에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "16522:10371",
+    "name": "❖ Data Grid › GridRowHeader",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=16522-10371",
+    "extractedAt": "2026-12-01"
+  },
+  "group": "테이블",
+  "overview": "GridRowHeader는 Data Grid에서 각 행을 대표하는 행 머리 칸(role=rowheader)입니다. 행 선택 체크박스, 평균 · 합계 행 제목, 트리(그룹 · 잎) 행 이름을 표시합니다. 치수 · 테두리 · 상태 규칙은 GridCell과 같습니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "GridRowHeader를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "type": "tree",
+      "size": "medium",
+      "state": "default",
+      "invalid": "false",
+      "depth": "2"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Container",
+        "layer": "root",
+        "desc": "행 머리 칸입니다. 최소 높이 40(평균 · 아래 요약 합계 행은 48), 위아래 4 · 좌우 12 여백, 아래 1px 선을 씁니다."
+      },
+      {
+        "n": 2,
+        "name": "Indent",
+        "layer": "treeLeadingGroup",
+        "desc": "트리 단계(depth)만큼 32씩 들여쓰고, 펼침 버튼 자리 20과 이름 사이 12를 띄웁니다(depth=1은 들여쓰기 없음)."
+      },
+      {
+        "n": 3,
+        "name": "Expander",
+        "layer": "Expander",
+        "desc": "하위 행을 펼치고 접는 버튼입니다(type=tree). 잎 행(leaf)은 버튼 없이 자리만 비워 이름 시작 위치를 맞춥니다."
+      },
+      {
+        "n": 4,
+        "name": "Group Label",
+        "layer": "GroupLabel",
+        "desc": "그룹 이름과 하위 건수입니다. 그룹 행은 하위 건수를 항상 표시합니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "행의 성격에 따라 type으로 구분합니다.",
+    "groups": [
+      {
+        "title": "Type",
+        "lead": "checkbox · average · total · tree · leaf",
+        "rows": [
+          {
+            "name": "Checkbox",
+            "props": {
+              "type": "checkbox",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "none"
+            },
+            "desc": "행 선택 체크박스를 가운데에 둡니다."
+          },
+          {
+            "name": "Average",
+            "props": {
+              "type": "average",
+              "size": "large",
+              "state": "default",
+              "invalid": "false",
+              "depth": "none"
+            },
+            "desc": "아래 요약 영역의 평균 행 제목입니다(높이 48, 옅은 회색 바탕)."
+          },
+          {
+            "name": "Total",
+            "props": {
+              "type": "total",
+              "size": "large",
+              "state": "default",
+              "invalid": "false",
+              "depth": "none"
+            },
+            "desc": "합계 행 제목입니다(어두운 바탕 · 흰 글자). 보조 라벨(예: 18개 항목)과 구분점을 함께 씁니다. 표 본문 위쪽 총계 행은 size=medium."
+          },
+          {
+            "name": "Tree",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1"
+            },
+            "desc": "하위 행이 있는 그룹 행입니다. 펼침 버튼과 그룹 이름(건수)을 표시합니다."
+          },
+          {
+            "name": "Leaf",
+            "props": {
+              "type": "leaf",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "2"
+            },
+            "desc": "그룹에 속한 실제 항목으로 하위 행이 없는 마지막 단계 행입니다. 펼침 버튼 자리를 비우고 내용 슬롯에 글자를 넣습니다."
+          }
+        ]
+      },
+      {
+        "title": "Depth",
+        "lead": "tree · leaf에서만 1 · 2 · 3을 쓰며 단계마다 32씩 들여씁니다. 다른 type은 none입니다.",
+        "rows": [
+          {
+            "name": "1",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1"
+            },
+            "desc": "맨 위 단계입니다(들여쓰기 없음)."
+          },
+          {
+            "name": "2",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "2"
+            },
+            "desc": "두 번째 단계입니다(32 들여쓰기)."
+          },
+          {
+            "name": "3",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "3"
+            },
+            "desc": "세 번째 단계입니다(64 들여쓰기)."
+          }
+        ]
+      }
+    ]
+  },
+  "states": {
+    "title": "States (상태)",
+    "lead": "GridCell과 같은 규칙입니다. average · total은 default만 있습니다.",
+    "rows": [
+      {
+        "name": "Default",
+        "props": {
+          "type": "tree",
+          "size": "medium",
+          "state": "default",
+          "invalid": "false",
+          "depth": "1"
+        },
+        "desc": "조작하지 않은 기본 상태입니다."
+      },
+      {
+        "name": "Hover",
+        "props": {
+          "type": "tree",
+          "size": "medium",
+          "state": "hover",
+          "invalid": "false",
+          "depth": "1"
+        },
+        "desc": "마우스 커서가 행 위에 올라간 상태입니다."
+      },
+      {
+        "name": "Selected",
+        "props": {
+          "type": "tree",
+          "size": "medium",
+          "state": "selected",
+          "invalid": "false",
+          "depth": "1"
+        },
+        "desc": "선택된 행입니다."
+      },
+      {
+        "name": "Disabled",
+        "props": {
+          "type": "tree",
+          "size": "medium",
+          "state": "disabled",
+          "invalid": "false",
+          "depth": "1"
+        },
+        "desc": "사용할 수 없는 행입니다. 되도록 쓰지 않습니다(지양)."
+      },
+      {
+        "name": "Error",
+        "props": {
+          "type": "tree",
+          "size": "medium",
+          "state": "default",
+          "invalid": "true",
+          "depth": "1"
+        },
+        "desc": "오류가 있는 행입니다."
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "행 머리 칸은 행마다 하나, 맨 왼쪽 열에 둡니다. 평균 · 합계 행의 값 칸은 GridCell type=average · total을 씁니다.",
+    "when": {
+      "use": [
+        "행 선택이 필요한 그리드의 맨 왼쪽 열(checkbox)",
+        "평균 · 합계 요약 행의 제목 칸(average · total)",
+        "그룹으로 묶인 계층 데이터(tree · leaf)"
+      ],
+      "avoid": [
+        {
+          "text": "행의 일반 데이터 값을 표시할 때",
+          "alt": "GridCell"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "depth",
+        "desc": "depth는 type=tree · leaf에서만 1 · 2 · 3을 쓰며 단계마다 32씩 들여씁니다(depth=1 들여쓰기 없음). 다른 type은 none입니다.",
+        "from": "DS 라이브러리 · GridRowHeader 설명"
+      },
+      {
+        "name": "잎 행",
+        "desc": "하위 행이 없는 마지막 단계 행은 type=leaf로, 펼침 버튼 없이 자리 20을 비워 이름 시작 위치를 맞춥니다.",
+        "from": "DS 라이브러리 · GridRowHeader 설명"
+      },
+      {
+        "name": "합계 행",
+        "desc": "표 본문 위쪽 총계 행은 size=medium(높이 40), 표 아래 고정 요약 영역은 size=large(높이 48)를 씁니다. 같은 행의 값 칸은 GridCell type=total을 같은 size로 씁니다.",
+        "from": "DS 라이브러리 · GridRowHeader · TotalLabel 설명"
+      },
+      {
+        "name": "disabled",
+        "desc": "disabled는 되도록 사용하지 않습니다(지양).",
+        "from": "DS 라이브러리 · GridRowHeader 설명"
+      }
+    ]
+  }
+}

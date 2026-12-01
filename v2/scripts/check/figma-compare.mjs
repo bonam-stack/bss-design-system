@@ -55,10 +55,12 @@ export async function compareOnce(p, scratch, site, key, flag) {
     if (!(await a.count()) || !(await f.count())) { bad.push(`${name} (칸이 비었음)`); continue; }
     // 화면 가장자리에 걸치면 마지막 한 줄이 화면 밖에서 찍혀 달라진다 → 행을 화면 가운데로
     await row.evaluate((e) => e.scrollIntoView({ block: 'center' }));
-    const shot = async () => scratch.evaluate(diffScript, [(await a.screenshot({ animations: 'disabled' })).toString('base64'), (await f.screenshot({ animations: 'disabled' })).toString('base64')]);
-    let d = await shot();
+    const shot = async () => scratch.evaluate(diffScript, [(await a.screenshot({ animations: 'disabled', timeout: 5000 })).toString('base64'), (await f.screenshot({ animations: 'disabled', timeout: 5000 })).toString('base64')]);
+    // 칸이 크기 0이라 찍을 수 없으면 검사를 멈추지 않고 다른 행으로 센다
+    let d;
+    try { d = await shot(); } catch { bad.push(`${name} (칸이 보이지 않음)`); continue; }
     // 느린 기기에서 그리는 도중에 찍힌 경우: 잠시 뒤 한 번 더
-    if (differs(d)) { await p.waitForTimeout(600); d = await shot(); }
+    if (differs(d)) { await p.waitForTimeout(600); d = await shot().catch(() => d); }
     if (differs(d)) {
       bad.push(`${name} (${d[0]}×${d[1]} ↔ ${d[2]}×${d[3]}, 다른 점 ${d[4]})`);
       // CHECK_SHOTS=폴더: 다른 행 화면을 남긴다 (GitHub Actions는 실패하면 결과물로 올림)

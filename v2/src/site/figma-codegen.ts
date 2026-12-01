@@ -267,7 +267,8 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
   const se = unify(ctx, tokVals((n) => solid(n.strokes)?.variable), tokExpr(ctx), tokLit);
   if (se || solid(base.strokes)) {
     const color = se || `${q(solid(base.strokes)!.color)} /* 토큰 없음 */`;
-    const we = unify(ctx, tokVals(V('strokeWeight')), tokExpr(ctx), tokLit) || num(typeof base.strokeWeight === 'number' ? base.strokeWeight : 1);
+    // 토큰이 없는 두께는 단위를 붙인 글자로 (템플릿 안에 숫자만 들어가면 CSS가 무시한다)
+    const we = unify(ctx, tokVals(V('strokeWeight')), tokExpr(ctx), tokLit) || `${q(`${typeof base.strokeWeight === 'number' ? base.strokeWeight : 1}px`)} /* Figma 값 · 토큰 없음 */`;
     const zero = base.size[0] === 0 || base.size[1] === 0;
     if (Array.isArray(base.strokeWeight) && !zero) {
       // 변마다 다른 두께(예: 아래만 2 · 위 · 오른쪽만 1): Figma처럼 테두리로 (너비에 포함)
