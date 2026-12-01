@@ -54,6 +54,12 @@
     "table-header": {
       "showRequired": 1,
       "why": "별표를 끄면 React 칸은 내용만큼 좁아지고, Figma 비교 그림은 내용에 맞추는 부모 안의 FILL 줄(둘째 줄)에 Figma 너비를 최소로 둬 원래 너비(84)를 지킨다 (다른 점 0)"
+    },
+    "side-panel": {
+      "*": 1,
+      "showScrollbar": 1,
+      "showBadge": 1,
+      "why": "REST로 다시 추출한 데이터에서 Figma 비교 그림이 패널 바로 아래 1px 줄을 흰색으로 그린다 (하단 영역 위 선을 테두리로 그려 높이가 1 늘어남). React는 Figma처럼 그림자가 보인다"
     }
   },
   "codegen": {
@@ -69,7 +75,8 @@
       "grid-cell": "합계 칸의 Number 인스턴스 덮어쓰기(inverse 글자색 · strong)를 생성 코드가 넘기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "grid-row-header": "checkbox 칸의 Checkbox 인스턴스(라벨 끔 · disabled)를 생성 코드가 그대로 그리지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "stripe": "테두리를 자리에 넣는 것(strokesIncludedInLayout)을 생성 코드가 넘기지 못해 높이가 2 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)"
+      "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "accordion": "접힌 변형에도 내용 슬롯을 그려 높이가 다름 (변형마다 슬롯을 숨기는 것을 생성기가 옮기지 못함 · 저장소 코드는 Figma와 같음)"
     },
     "snackbar": 1,
     "toolbar": 1,
@@ -78,6 +85,7 @@
     "grid-cell": 1,
     "grid-row-header": 8,
     "stripe": 4,
-    "scrollbar": 12
+    "scrollbar": 12,
+    "accordion": 5
   }
 }

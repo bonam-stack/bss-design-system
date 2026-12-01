@@ -1,5 +1,7 @@
 // BSS 디자인 시스템 React 컴포넌트. 컴포넌트마다 src/ds/components/<Name>.tsx 하나에 구조 · 동작 · 스타일이 모두 들어 있다.
 // 스타일 값은 var(--토큰, Figma 값)이라 토큰 CSS가 없어도 Figma 값으로 그려지고, 토큰을 올리면 그 값을 따른다.
+export { Accordion } from './components/Accordion';
+export type { AccordionProps, AccordionListState } from './components/Accordion';
 export { Alert } from './components/Alert';
 export type { AlertProps } from './components/Alert';
 export { Breadcrumb } from './components/Breadcrumb';
