@@ -32,6 +32,8 @@ export { Pagination, PaginationPage, pageWindow } from './components/Pagination'
 export type { PaginationProps } from './components/Pagination';
 export { PasswordField } from './components/PasswordField';
 export type { PasswordFieldProps } from './components/PasswordField';
+export { Popover } from './components/Popover';
+export type { PopoverProps } from './components/Popover';
 export { ProgressBar } from './components/ProgressBar';
 export type { ProgressBarProps, ProgressBarStatus } from './components/ProgressBar';
 export { Radio } from './components/Radio';
@@ -66,6 +68,8 @@ export { Toast } from './components/Toast';
 export type { ToastProps } from './components/Toast';
 export { Toolbar } from './components/Toolbar';
 export type { ToolbarProps } from './components/Toolbar';
+export { Tooltip, OverlayArrow } from './components/Tooltip';
+export type { TooltipProps, OverlayPlacement } from './components/Tooltip';
 export { ViewerModal } from './components/ViewerModal';
 export type { ViewerModalProps } from './components/ViewerModal';
 export { Icon, tok, font } from './shared';

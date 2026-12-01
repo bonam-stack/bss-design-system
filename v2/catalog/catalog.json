@@ -1170,6 +1170,32 @@
       "group": "컨테이너",
       "meaning": "관련된 내용을 항목으로 묶어 필요할 때 펼쳐 보게 할 때 씁니다",
       "variants": "basic · compact · text"
+    },
+    {
+      "code": "c-tooltip",
+      "kind": "comp",
+      "name": "Tooltip",
+      "nameKo": "툴팁",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "tooltip",
+      "group": "피드백·알림",
+      "meaning": "아이콘 버튼의 기능처럼 짧은 보조 정보를 알릴 때 씁니다",
+      "variants": "default · error"
+    },
+    {
+      "code": "c-popover",
+      "kind": "comp",
+      "name": "Popover",
+      "nameKo": "팝오버",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "popover",
+      "group": "피드백·알림",
+      "meaning": "제목·본문·액션이 있는 상세 정보를 Trigger 가까이 표시할 때 씁니다",
+      "variants": "top · right · bottom · left"
     }
   ],
   "slots": [
