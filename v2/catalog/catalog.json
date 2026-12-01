@@ -835,6 +835,19 @@
       "group": "컨테이너"
     },
     {
+      "code": "c-steps",
+      "kind": "comp",
+      "name": "Steps",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "여러 단계 작업의 진행 위치 (완료 · 현재 · 예정)",
+      "variants": "completed · current · upcoming (단계 아이템)",
+      "key": "steps",
+      "nameKo": "단계 표시",
+      "group": "내비게이션"
+    },
+    {
       "code": "c-page-header",
       "kind": "comp",
       "name": "PageHeader",
