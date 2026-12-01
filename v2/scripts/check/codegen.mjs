@@ -26,7 +26,7 @@ export default async function codegen(site, b) {
     await transform(cm.code, { loader: 'tsx' });
     if (!/children \?\? \(/.test(cm.code)) r.fail('context-menu: 슬롯이 children으로 바뀌지 않음');
     if (!/export function MenuItem\(\{[^}]*label = "Menu"[^}]*showDivider = false/.test(cm.code)) r.fail('context-menu: 슬롯 항목이 MenuItem(label · showDivider) 컴포넌트가 아님');
-    if (!/<MenuItem [^>]*showDivider \/>/.test(cm.code)) r.fail('context-menu: 두 번째 항목의 구분선(showDivider)이 빠짐');
+    if (!/<MenuItem [^>]*\bshowDivider(?=[\s/])/.test(cm.code)) r.fail('context-menu: 두 번째 항목의 구분선(showDivider)이 빠짐');
   } catch (e) {
     r.fail(`context-menu: 생성 코드 문법 오류 · ${e.message.split('\n')[0]}`);
   }
