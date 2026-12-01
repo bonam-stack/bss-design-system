@@ -48,6 +48,14 @@ export function restOf(c) {
   };
   const document = { id: c.figma.nodeId, name: c.name, type: c.figma.type, absoluteBoundingBox: { x: 0, y: 0, width: 1, height: 1 }, componentPropertyDefinitions: Object.fromEntries(c.props.map((p) => [p.figmaName, { type: TYPE[p.type] || p.type.toUpperCase(), defaultValue: p.default, variantOptions: p.options, preferredValues: p.preferredValues }])), children: c.variants.map((v) => { comps[v.nodeId] = { key: v.key, name: v.layer.name }; return rest(v.layer, 0, 0); }) };
   sets[document.id] = { key: c.figma.componentKey, name: c.name, description: c.description };
+  if (c.figma.type === 'COMPONENT') {
+    // 세트에 들지 않은 단일 컴포넌트 (Steps · Pagination …): 문서가 곧 그 컴포넌트(변형 하나)다
+    const v = c.variants[0];
+    const single = { ...rest(v.layer, 0, 0), absoluteBoundingBox: { x: 0, y: 0, width: v.size[0], height: v.size[1] }, componentPropertyDefinitions: document.componentPropertyDefinitions };
+    delete sets[document.id];
+    comps[single.id] = { key: c.figma.componentKey, name: c.name, description: c.description };
+    return { entry: { document: single, components: comps, componentSets: sets, styles }, vid };
+  }
   return { entry: { document, components: comps, componentSets: sets, styles }, vid };
 }
 

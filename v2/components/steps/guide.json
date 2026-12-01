@@ -1,0 +1,61 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Steps 컴포넌트(설명 · Slot Properties · Nested Components)를 바탕으로 쓴 사용 가이드",
+  "group": "내비게이션",
+  "overview": "Steps는 여러 단계로 나뉜 작업에서 지금 몇 번째 단계인지와 지나온 · 남은 단계를 한 줄로 보여 주는 컴포넌트입니다. 단계마다 원(Indicator)과 다음 단계로 잇는 선(Connector)을 두며, 완료한 단계는 체크, 지금 단계는 강조 색, 남은 단계는 옅은 색으로 구분합니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Steps를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {},
+    "parts": [
+      {
+        "n": 1,
+        "name": "Indicator",
+        "layer": "indicator",
+        "desc": "단계를 나타내는 원입니다. 완료 단계는 체크 아이콘, 지금 · 남은 단계는 번호(label/12/600)를 넣습니다."
+      },
+      {
+        "n": 2,
+        "name": "Connector",
+        "layer": "connector",
+        "desc": "다음 단계로 잇는 선입니다. 마지막 단계에는 두지 않습니다(showConnector)."
+      },
+      {
+        "n": 3,
+        "name": "Content",
+        "layer": "content",
+        "desc": "단계 아이템(_Item/Steps/Step)을 순서대로 넣는 슬롯입니다. 단계 추가 · 삭제 · 순서는 여기서 정합니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "Steps 자체에는 변형이 없고, 안의 단계 아이템이 진행 상태(status)를 가집니다.",
+    "groups": [
+      {
+        "title": "Status (단계 아이템)",
+        "lead": "단계 아이템마다 completed · current · upcoming 중 하나를 씁니다. 지금 단계(current)는 한 번에 하나만 둡니다.",
+        "rows": [
+          {
+            "name": "Completed",
+            "props": {},
+            "desc": "지나온 단계입니다. 성공 색 원에 체크 아이콘을 넣습니다."
+          },
+          {
+            "name": "Current",
+            "props": {},
+            "desc": "지금 진행 중인 단계입니다. 브랜드 색 원에 번호를 넣습니다."
+          },
+          {
+            "name": "Upcoming",
+            "props": {},
+            "desc": "아직 남은 단계입니다. 옅은 회색 원에 번호를 넣습니다."
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Figma Steps는 단일 컴포넌트(변형 없음)이고 단계는 content 슬롯에 _Item/Steps/Step 인스턴스로 넣습니다. React에서는 total(단계 수)과 current(지금 단계)로 그리며, StepsItem을 children으로 직접 넣을 수도 있습니다.",
+    "Toolbar 안의 단계 진행 정보에 쓰입니다."
+  ]
+}

@@ -1,0 +1,3314 @@
+{
+  "schemaVersion": 2,
+  "key": "toolbar",
+  "name": "Toolbar",
+  "description": "단계 진행 정보(제목·Steps·단계 진행 수)와 보기 도구(선택 필드·버튼·토글 버튼)를 하나의 막대에 배치하는 툴바입니다. title로 제목을, currentStep·totalSteps로 단계 진행 수를 입력합니다. 목록 펼침은 내부 Select의 listState로 표현합니다. 색상·치수는 toolbar/* 배리어블에 연결하고, 그림자는 효과 스타일 shadow/medium를 씁니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "9080:243",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=9080-243",
+    "page": {
+      "nodeId": "7324:570",
+      "name": "    ❖ Toolbar "
+    },
+    "type": "COMPONENT",
+    "componentKey": "d7ec3c261e7ea08fa66144e5aa7c9233df617a47",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "title",
+      "figmaName": "title#9080:0",
+      "type": "text",
+      "default": "Title"
+    },
+    {
+      "name": "currentStep",
+      "figmaName": "currentStep#9093:0",
+      "type": "text",
+      "default": "2"
+    },
+    {
+      "name": "totalSteps",
+      "figmaName": "totalSteps#9093:1",
+      "type": "text",
+      "default": "8"
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "9080:243",
+      "key": "d7ec3c261e7ea08fa66144e5aa7c9233df617a47",
+      "props": {},
+      "size": [
+        624,
+        48
+      ],
+      "layer": {
+        "id": "9080:243",
+        "name": "Toolbar",
+        "type": "COMPONENT",
+        "size": [
+          624,
+          48
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 16,
+          "padding": [
+            6,
+            16,
+            6,
+            16
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "radius": 12,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFFCC",
+            "variable": "toolbar/color/bg/default"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "offset": [
+              0,
+              2
+            ],
+            "radius": 20,
+            "color": "#00000047"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "toolbar/space/gap",
+          "paddingLeft": "toolbar/space/paddingX",
+          "paddingTop": "toolbar/space/paddingY",
+          "paddingRight": "toolbar/space/paddingX",
+          "paddingBottom": "toolbar/space/paddingY",
+          "cornerRadius": "toolbar/radius"
+        },
+        "children": [
+          {
+            "id": "9080:245",
+            "name": "leadingGroup",
+            "type": "FRAME",
+            "size": [
+              337,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "toolbar/space/gap"
+            },
+            "children": [
+              {
+                "id": "9080:246",
+                "name": "stepInfo",
+                "type": "FRAME",
+                "size": [
+                  320,
+                  20
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "toolbar/title/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "9080:720",
+                    "name": "title",
+                    "type": "TEXT",
+                    "size": [
+                      29,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "toolbar/title/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/14/600"
+                    },
+                    "text": {
+                      "characters": "Title",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "title#9080:0"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                      "fontSize[0]": "font/label/14/600/size",
+                      "fontFamily[0]": "font/label/14/600/family",
+                      "lineHeight[0]": "font/label/14/600/lineHeight",
+                      "fontWeight[0]": "font/label/14/600/weight"
+                    }
+                  },
+                  {
+                    "id": "9080:249",
+                    "name": "Steps",
+                    "type": "INSTANCE",
+                    "size": [
+                      244,
+                      20
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "main": {
+                      "id": "7885:17523",
+                      "name": "Steps",
+                      "key": "4af35d802e5be85dcf324d33214fb6e6b845d41e"
+                    },
+                    "children": [
+                      {
+                        "id": "I9080:249;7885:17524",
+                        "name": "content",
+                        "type": "SLOT",
+                        "size": [
+                          244,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "propRefs": {
+                          "slotContentId": "content#7885:18"
+                        },
+                        "children": [
+                          {
+                            "id": "I9080:249;7885:17524;9080:304",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17514",
+                              "name": "status=completed",
+                              "key": "12061c3981bf348179b8457346b36a1b49571412",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:304;7885:17515",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1AB46E",
+                                    "variable": "steps/completed/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:304;7885:17516",
+                                    "name": "IconSlot",
+                                    "type": "INSTANCE",
+                                    "size": [
+                                      14,
+                                      14
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "main": {
+                                      "id": "2223:2639",
+                                      "name": "size=14",
+                                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                                      "set": {
+                                        "id": "2223:2622",
+                                        "name": "IconSlot",
+                                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                                      }
+                                    },
+                                    "variables": {
+                                      "width": "steps/icon/size",
+                                      "height": "steps/icon/size"
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "I9080:249;7885:17524;9080:304;7885:17516;2223:2640",
+                                        "name": "Icon/OutlinedCheckBox",
+                                        "type": "INSTANCE",
+                                        "size": [
+                                          14,
+                                          14
+                                        ],
+                                        "position": [
+                                          0,
+                                          0
+                                        ],
+                                        "constraints": [
+                                          "MIN",
+                                          "MIN"
+                                        ],
+                                        "sizing": [
+                                          "FIXED",
+                                          "FIXED"
+                                        ],
+                                        "main": {
+                                          "id": "2789:29253",
+                                          "name": "Icon/OutlinedCheckBox",
+                                          "key": "2da0ffe49310c63819b4047a997d4ed789625e70"
+                                        },
+                                        "propRefs": {
+                                          "mainComponent": "icon#2223:0"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "I9080:249;7885:17524;9080:304;7885:17516;2223:2640;2789:29241",
+                                            "name": "Vector",
+                                            "type": "VECTOR",
+                                            "size": [
+                                              10.06,
+                                              6.56
+                                            ],
+                                            "position": [
+                                              1.97,
+                                              3.72
+                                            ],
+                                            "constraints": [
+                                              "SCALE",
+                                              "SCALE"
+                                            ],
+                                            "sizing": [
+                                              "FIXED",
+                                              "FIXED"
+                                            ],
+                                            "fills": [
+                                              {
+                                                "type": "SOLID",
+                                                "color": "#FFFFFF",
+                                                "variable": "steps/completed/indicator/color/fg/default"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:304;9682:12560",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:305",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17510",
+                              "name": "status=current",
+                              "key": "0d18d28678e6d4ccd8309201368c9b60346b3b6d",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:305;7885:17511",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#3617CE",
+                                    "variable": "steps/current/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:305;7885:17512",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#FFFFFF",
+                                        "variable": "steps/current/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "2",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:305;9682:12491",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:306",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:306;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:306;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "3",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:306;9682:12570",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:307",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:307;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:307;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "4",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:307;9682:12570",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:308",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:308;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:308;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "5",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:308;9682:12570",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:309",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:309;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:309;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "6",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:309;9682:12570",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:310",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              32,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:310;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:310;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      7,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "7",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "I9080:249;7885:17524;9080:310;9682:12570",
+                                "name": "connector",
+                                "type": "VECTOR",
+                                "size": [
+                                  12,
+                                  0
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/connector/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1.5,
+                                "strokeAlign": "CENTER",
+                                "propRefs": {
+                                  "visible": "showConnector#7885:14"
+                                },
+                                "variables": {
+                                  "strokeWeight": "steps/connector/borderWidth",
+                                  "width": "steps/connector/size/width"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9080:249;7885:17524;9080:311",
+                            "name": "_Item/Steps/Step",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "7885:17506",
+                              "name": "status=upcoming",
+                              "key": "c36eb34084ab59e4a5e270aeefe759ef0bfa3007",
+                              "set": {
+                                "id": "7885:17522",
+                                "name": "_Item/Steps/Step",
+                                "key": "2bc377749c3ebfec6c80c27bd6cd156cba4d4e94"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:249;7885:17524;9080:311;7885:17507",
+                                "name": "indicator",
+                                "type": "FRAME",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "layout": {
+                                  "mode": "VERTICAL",
+                                  "gap": 0,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "align": [
+                                    "CENTER",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "radius": 9999,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#E8ECEF",
+                                    "variable": "steps/upcoming/indicator/color/bg/default"
+                                  }
+                                ],
+                                "variables": {
+                                  "width": "steps/indicator/size",
+                                  "height": "steps/indicator/size",
+                                  "cornerRadius": "steps/indicator/radius"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:249;7885:17524;9080:311;7885:17508",
+                                    "name": "number",
+                                    "type": "TEXT",
+                                    "size": [
+                                      8,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "HUG",
+                                      "HUG"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#697582",
+                                        "variable": "steps/upcoming/indicator/color/fg/default"
+                                      }
+                                    ],
+                                    "styles": {
+                                      "text": "label/12/600"
+                                    },
+                                    "text": {
+                                      "characters": "8",
+                                      "fontFamily": "Pretendard",
+                                      "fontStyle": "SemiBold",
+                                      "fontWeight": 600,
+                                      "fontSize": 12,
+                                      "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 16
+                                      },
+                                      "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.2
+                                      },
+                                      "align": [
+                                        "CENTER",
+                                        "CENTER"
+                                      ],
+                                      "autoResize": "WIDTH_AND_HEIGHT"
+                                    },
+                                    "propRefs": {
+                                      "characters": "number#9580:61"
+                                    },
+                                    "variables": {
+                                      "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                                      "fontSize[0]": "font/label/12/600/size",
+                                      "fontFamily[0]": "font/label/12/600/family",
+                                      "lineHeight[0]": "font/label/12/600/lineHeight",
+                                      "fontWeight[0]": "font/label/12/600/weight"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "9093:656",
+                    "name": "stepCount",
+                    "type": "FRAME",
+                    "size": [
+                      23,
+                      20
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "9093:657",
+                        "name": "current",
+                        "type": "TEXT",
+                        "size": [
+                          9,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "toolbar/current/count/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/tabular/500"
+                        },
+                        "text": {
+                          "characters": "2",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "currentStep#9093:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                          "fontSize[0]": "font/label/14/500/size",
+                          "fontFamily[0]": "font/label/14/500/family",
+                          "lineHeight[0]": "font/label/14/500/lineHeight",
+                          "fontWeight[0]": "font/label/14/500/weight"
+                        }
+                      },
+                      {
+                        "id": "9093:658",
+                        "name": "separator",
+                        "type": "TEXT",
+                        "size": [
+                          5,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#8B949E",
+                            "variable": "toolbar/separator/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/500"
+                        },
+                        "text": {
+                          "characters": "/",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                          "fontSize[0]": "font/label/14/500/size",
+                          "fontFamily[0]": "font/label/14/500/family",
+                          "lineHeight[0]": "font/label/14/500/lineHeight",
+                          "fontWeight[0]": "font/label/14/500/weight"
+                        }
+                      },
+                      {
+                        "id": "9093:659",
+                        "name": "total",
+                        "type": "TEXT",
+                        "size": [
+                          9,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#8B949E",
+                            "variable": "toolbar/count/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/tabular/500"
+                        },
+                        "text": {
+                          "characters": "8",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "totalSteps#9093:1"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                          "fontSize[0]": "font/label/14/500/size",
+                          "fontFamily[0]": "font/label/14/500/family",
+                          "lineHeight[0]": "font/label/14/500/lineHeight",
+                          "fontWeight[0]": "font/label/14/500/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "9080:847",
+                "name": "Divider",
+                "type": "INSTANCE",
+                "size": [
+                  1,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2376:267",
+                  "name": "type=solid, direction=vertical",
+                  "key": "70f4ed5a4bcc7b578fc4a3d8170b726b4e68f8dc",
+                  "set": {
+                    "id": "2366:22931",
+                    "name": "Divider",
+                    "key": "dd7ec6d7821aedbceb2196e892a752da111d28f0"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "I9080:847;4271:10136",
+                    "name": "line",
+                    "type": "VECTOR",
+                    "size": [
+                      0,
+                      20
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FILL"
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#DCE0E5",
+                        "variable": "divider/color/border/default"
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "CENTER",
+                    "variables": {
+                      "strokeWeight": "divider/borderWidth"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9080:252",
+            "name": "trailing",
+            "type": "FRAME",
+            "size": [
+              239,
+              36
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 8,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "toolbar/group/space/gap"
+            },
+            "children": [
+              {
+                "id": "9080:253",
+                "name": "Select",
+                "type": "INSTANCE",
+                "size": [
+                  120,
+                  36
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "HUG"
+                ],
+                "minMaxWidth": [
+                  62,
+                  null
+                ],
+                "main": {
+                  "id": "3053:38099",
+                  "name": "importance=none, state=default, invalid=false, size=medium",
+                  "key": "4237de40691c481e714db1c6318bad102790aa76",
+                  "set": {
+                    "id": "3053:37864",
+                    "name": "Select",
+                    "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "select/label/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "I9080:253;12292:133713",
+                    "name": "selectGroup",
+                    "type": "FRAME",
+                    "size": [
+                      120,
+                      36
+                    ],
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "I9080:253;12309:18630",
+                        "name": "selectStack",
+                        "type": "FRAME",
+                        "size": [
+                          120,
+                          36
+                        ],
+                        "layout": {
+                          "mode": "VERTICAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "variables": {
+                          "itemSpacing": "select/helper/space/gap"
+                        },
+                        "children": [
+                          {
+                            "id": "I9080:253;12385:2215",
+                            "name": "invalidBox",
+                            "type": "FRAME",
+                            "size": [
+                              120,
+                              36
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "MIN"
+                              ]
+                            },
+                            "sizing": [
+                              "FILL",
+                              "HUG"
+                            ],
+                            "minMaxWidth": [
+                              62,
+                              null
+                            ],
+                            "radius": 6,
+                            "strokes": [
+                              {
+                                "type": "SOLID",
+                                "color": "#00000000",
+                                "variable": "field/ring/color/border/default"
+                              }
+                            ],
+                            "strokeWeight": 2,
+                            "strokeAlign": "OUTSIDE",
+                            "variables": {
+                              "cornerRadius": "select/radius",
+                              "strokeWeight": "field/ring/borderWidth"
+                            },
+                            "children": [
+                              {
+                                "id": "I9080:253;12292:133714",
+                                "name": "selectBox",
+                                "type": "FRAME",
+                                "size": [
+                                  120,
+                                  36
+                                ],
+                                "layout": {
+                                  "mode": "HORIZONTAL",
+                                  "gap": 8,
+                                  "padding": [
+                                    0,
+                                    12,
+                                    0,
+                                    14
+                                  ],
+                                  "align": [
+                                    "MIN",
+                                    "CENTER"
+                                  ]
+                                },
+                                "sizing": [
+                                  "FILL",
+                                  "FIXED"
+                                ],
+                                "minMaxWidth": [
+                                  62,
+                                  null
+                                ],
+                                "radius": 6,
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "field/color/bg/default"
+                                  }
+                                ],
+                                "strokes": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#B3B9C0",
+                                    "variable": "field/color/border/default"
+                                  }
+                                ],
+                                "strokeWeight": 1,
+                                "strokeAlign": "INSIDE",
+                                "variables": {
+                                  "itemSpacing": "select/space/gap",
+                                  "paddingLeft": "select/medium/space/paddingStart",
+                                  "paddingRight": "select/medium/space/paddingEnd",
+                                  "height": "select/medium/size/height",
+                                  "cornerRadius": "select/radius",
+                                  "strokeWeight": "select/borderWidth"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9080:253;12292:133715",
+                                    "name": "_Item/Select/Value",
+                                    "type": "INSTANCE",
+                                    "size": [
+                                      70,
+                                      24
+                                    ],
+                                    "layout": {
+                                      "mode": "HORIZONTAL",
+                                      "gap": 0,
+                                      "padding": [
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                      ],
+                                      "align": [
+                                        "MIN",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "sizing": [
+                                      "FILL",
+                                      "HUG"
+                                    ],
+                                    "main": {
+                                      "id": "12113:135760",
+                                      "name": "state=default, content=filled, size=medium",
+                                      "key": "aacecf7a9ef77596c02f7cc73d541c7fc1504efa",
+                                      "set": {
+                                        "id": "12113:135751",
+                                        "name": "_Item/Select/Value",
+                                        "key": "d77619d82ef039e969bb5cb27d02f48731ddb60b"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "I9080:253;12292:133715;12113:135761",
+                                        "name": "value",
+                                        "type": "TEXT",
+                                        "size": [
+                                          70,
+                                          24
+                                        ],
+                                        "sizing": [
+                                          "FILL",
+                                          "HUG"
+                                        ],
+                                        "fills": [
+                                          {
+                                            "type": "SOLID",
+                                            "color": "#1C1F23",
+                                            "variable": "field/color/fg/default"
+                                          }
+                                        ],
+                                        "styles": {
+                                          "text": "label/15/400"
+                                        },
+                                        "text": {
+                                          "characters": "110%",
+                                          "fontFamily": "Pretendard",
+                                          "fontStyle": "Regular",
+                                          "fontWeight": 400,
+                                          "fontSize": 15,
+                                          "lineHeight": {
+                                            "unit": "PIXELS",
+                                            "value": 24
+                                          },
+                                          "letterSpacing": {
+                                            "unit": "PIXELS",
+                                            "value": -0.2
+                                          },
+                                          "align": [
+                                            "LEFT",
+                                            "CENTER"
+                                          ],
+                                          "autoResize": "HEIGHT"
+                                        },
+                                        "propRefs": {
+                                          "characters": "text#11725:3"
+                                        },
+                                        "variables": {
+                                          "letterSpacing[0]": "font/label/15/400/letterSpacing",
+                                          "fontSize[0]": "font/label/15/400/size",
+                                          "fontFamily[0]": "font/label/15/400/family",
+                                          "lineHeight[0]": "font/label/15/400/lineHeight",
+                                          "fontWeight[0]": "font/label/15/400/weight"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "I9080:253;12292:133716",
+                                    "name": "IconSlot",
+                                    "type": "INSTANCE",
+                                    "size": [
+                                      16,
+                                      16
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "main": {
+                                      "id": "2223:2644",
+                                      "name": "size=16",
+                                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                                      "set": {
+                                        "id": "2223:2622",
+                                        "name": "IconSlot",
+                                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                                      }
+                                    },
+                                    "variables": {
+                                      "width": "select/medium/icon/size",
+                                      "height": "select/medium/icon/size"
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "I9080:253;12292:133716;2223:2645",
+                                        "name": "Icon/OutlinedChevronDown",
+                                        "type": "INSTANCE",
+                                        "size": [
+                                          16,
+                                          16
+                                        ],
+                                        "position": [
+                                          0,
+                                          0
+                                        ],
+                                        "constraints": [
+                                          "MIN",
+                                          "MIN"
+                                        ],
+                                        "sizing": [
+                                          "FIXED",
+                                          "FIXED"
+                                        ],
+                                        "main": {
+                                          "id": "2223:2296",
+                                          "name": "Icon/OutlinedChevronDown",
+                                          "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                                        },
+                                        "propRefs": {
+                                          "mainComponent": "icon#2223:0"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "I9080:253;12292:133716;2223:2645;4093:1819",
+                                            "name": "Vector",
+                                            "type": "VECTOR",
+                                            "size": [
+                                              11,
+                                              6
+                                            ],
+                                            "position": [
+                                              2.5,
+                                              5
+                                            ],
+                                            "constraints": [
+                                              "SCALE",
+                                              "SCALE"
+                                            ],
+                                            "sizing": [
+                                              "FIXED",
+                                              "FIXED"
+                                            ],
+                                            "fills": [
+                                              {
+                                                "type": "SOLID",
+                                                "color": "#454F59",
+                                                "variable": "button/iconOnly/plain/color/fg/default"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "9080:254",
+                "name": "Button",
+                "type": "INSTANCE",
+                "size": [
+                  67,
+                  36
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    14,
+                    0,
+                    14
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  64,
+                  null
+                ],
+                "radius": 6,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#FFFFFF",
+                    "variable": "button/base/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#B3B9C0",
+                    "variable": "button/base/color/border/default"
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7225:1089",
+                  "name": "type=square, appearance=base, size=medium, state=default",
+                  "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+                  "set": {
+                    "id": "7225:918",
+                    "name": "Button",
+                    "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "button/action/space/gap",
+                  "paddingLeft": "button/action/medium/space/paddingX",
+                  "paddingRight": "button/action/medium/space/paddingX",
+                  "height": "button/action/medium/size/height",
+                  "minWidth": "button/action/medium/size/minWidth",
+                  "cornerRadius": "button/action/medium/radius",
+                  "strokeWeight": "button/action/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I9080:254;7225:1091",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      39,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "button/base/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/500"
+                    },
+                    "text": {
+                      "characters": "전체뷰",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#9479:0"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/500/letterSpacing",
+                      "fontSize[0]": "font/label/15/500/size",
+                      "fontFamily[0]": "font/label/15/500/family",
+                      "lineHeight[0]": "font/label/15/500/lineHeight",
+                      "fontWeight[0]": "font/label/15/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "9080:255",
+                "name": "_Item/Toolbar/ToggleButton",
+                "type": "INSTANCE",
+                "size": [
+                  36,
+                  36
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 6,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "toggleButton/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#C4C9CF",
+                    "variable": "toggleButton/color/border/default"
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "9080:258",
+                  "name": "selection=unselected, state=default",
+                  "key": "b91a3e053b19c3b442ba8f90655bd82034589a61",
+                  "set": {
+                    "id": "9080:257",
+                    "name": "_Item/Toolbar/ToggleButton",
+                    "key": "ee2b95c7e0804fdf230b36038f589d04fc3e71b1"
+                  }
+                },
+                "variables": {
+                  "width": "toggleButton/size",
+                  "height": "toggleButton/size",
+                  "cornerRadius": "toggleButton/radius",
+                  "strokeWeight": "toggleButton/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I9080:255;9080:259",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2644",
+                      "name": "size=16",
+                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "toggleButton/icon/size",
+                      "height": "toggleButton/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I9080:255;9080:259;2223:2645",
+                        "name": "Icon/OutlinedHandGrab",
+                        "type": "INSTANCE",
+                        "size": [
+                          16,
+                          16
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2848:102842",
+                          "name": "Icon/OutlinedHandGrab",
+                          "key": "2eef393cf582258dd08e32c2bd65b2a2f961bc12"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I9080:255;9080:259;2223:2645;2848:102836",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              10.94,
+                              13
+                            ],
+                            "position": [
+                              2.81,
+                              1.5
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#1C1F23",
+                                "variable": "toggleButton/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "button/action/borderWidth",
+      "css": "--button-action-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
+    },
+    {
+      "figma": "button/action/medium/radius",
+      "css": "--button-action-medium-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "885049df9bb268a86569efee48a08cb705aa10b9"
+    },
+    {
+      "figma": "button/action/medium/size/height",
+      "css": "--button-action-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 36,
+      "alias": "size/control/medium",
+      "key": "a6638e944e7a897c74c8adb55395c650962391f4"
+    },
+    {
+      "figma": "button/action/medium/size/minWidth",
+      "css": "--button-action-medium-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 64,
+      "alias": "size/64",
+      "key": "3bfaaeedbc81daf8087e1e55e8ea886120d3451f"
+    },
+    {
+      "figma": "button/action/medium/space/paddingX",
+      "css": "--button-action-medium-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "space/14",
+      "key": "3d114a9c124ba873d64400fed228d559ec867c2d"
+    },
+    {
+      "figma": "button/action/space/gap",
+      "css": "--button-action-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "852f0d7335c949a88ce39bd39cb186cc37d39910"
+    },
+    {
+      "figma": "button/base/color/bg/default",
+      "css": "--button-base-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "6b824b2d8ab8ebec90b6cc4426a78770bda8a6d7"
+    },
+    {
+      "figma": "button/base/color/border/default",
+      "css": "--button-base-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/border/neutral/stronger",
+      "key": "f6137366811c23dfb0358080b6876d86419183d7"
+    },
+    {
+      "figma": "button/base/color/fg/default",
+      "css": "--button-base-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "2c9e79af3bc360d4f24f2855e172797a0690ffc9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "divider/borderWidth",
+      "css": "--divider-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "3d8057cde335b20c1e710f1fed52cf5552c49c18"
+    },
+    {
+      "figma": "divider/color/border/default",
+      "css": "--divider-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#DCE0E5",
+      "alias": "color/border/neutral/muted",
+      "key": "c153784f79b48dec2a9569059f7d1752edc46b6f"
+    },
+    {
+      "figma": "field/color/bg/default",
+      "css": "--field-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "122f17ca96c9d3da99cca277d99b216766e863cd"
+    },
+    {
+      "figma": "field/color/border/default",
+      "css": "--field-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/border/neutral/stronger",
+      "key": "0280475c6e3128d40d7b205fa08ddbf339b5db71"
+    },
+    {
+      "figma": "field/color/fg/default",
+      "css": "--field-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "fcd8fa72b91ee1a0c4fbf72e5fcd369934a647f2"
+    },
+    {
+      "figma": "field/ring/borderWidth",
+      "css": "--field-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "16a33a94443a8e64b0a297dcb6e1491674b0d9ef"
+    },
+    {
+      "figma": "field/ring/color/border/default",
+      "css": "--field-ring-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/transparent",
+      "key": "944549cc5d090531f419030b658a58366df6d542"
+    },
+    {
+      "figma": "font/label/12/600/family",
+      "css": "--font-label-12-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "e39e80a19acbd559e192f56bf870f3721902e367"
+    },
+    {
+      "figma": "font/label/12/600/letterSpacing",
+      "css": "--font-label-12-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "54f96dd60cff211c402cfbe5d8140b10383daa46"
+    },
+    {
+      "figma": "font/label/12/600/lineHeight",
+      "css": "--font-label-12-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "f7a7025cb14dbea36ee7ec567e0b3d598e92eaca"
+    },
+    {
+      "figma": "font/label/12/600/size",
+      "css": "--font-label-12-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "35d460f6dc2f14f97968beaad3abe2fb982e4d67"
+    },
+    {
+      "figma": "font/label/12/600/weight",
+      "css": "--font-label-12-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "f46c1ebce2c1436a44db852b177a34c5a9a8a28f"
+    },
+    {
+      "figma": "font/label/14/500/family",
+      "css": "--font-label-14-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "a1d6258eb63d45abd5fcc00cc94a81918752939a"
+    },
+    {
+      "figma": "font/label/14/500/letterSpacing",
+      "css": "--font-label-14-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "99062c5606b41fc8b5649bcaf8f095be2ca1a843"
+    },
+    {
+      "figma": "font/label/14/500/lineHeight",
+      "css": "--font-label-14-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "68e6f9267aefb4f8f1e663b65fc1be23581342de"
+    },
+    {
+      "figma": "font/label/14/500/size",
+      "css": "--font-label-14-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "c7c051d8f545555c4a4aa7d105b13b9d5ed5d4b2"
+    },
+    {
+      "figma": "font/label/14/500/weight",
+      "css": "--font-label-14-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    },
+    {
+      "figma": "font/label/14/600/family",
+      "css": "--font-label-14-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "9be2bb9039177321f622c55bb6562dd22f5bd29c"
+    },
+    {
+      "figma": "font/label/14/600/letterSpacing",
+      "css": "--font-label-14-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "05a715170317161c6c3a227a33c5ad9981e4e684"
+    },
+    {
+      "figma": "font/label/14/600/lineHeight",
+      "css": "--font-label-14-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "4c1aae52bd9122eb62decfd5e62060641b8d9830"
+    },
+    {
+      "figma": "font/label/14/600/size",
+      "css": "--font-label-14-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "05d0be273a91f3b64f7be435509b0e1efdc1d467"
+    },
+    {
+      "figma": "font/label/14/600/weight",
+      "css": "--font-label-14-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "78a583bd363171774c61b57fb7443f66c508a582"
+    },
+    {
+      "figma": "font/label/15/400/family",
+      "css": "--font-label-15-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "62b0ddc02855a22008edc049af614efb8bd470cb"
+    },
+    {
+      "figma": "font/label/15/400/letterSpacing",
+      "css": "--font-label-15-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "9ef8edd3863437ce9c3b6912b08fa2a43ff9b140"
+    },
+    {
+      "figma": "font/label/15/400/lineHeight",
+      "css": "--font-label-15-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "093500ef31ebb6ec6c105b756c8452b39881aace"
+    },
+    {
+      "figma": "font/label/15/400/size",
+      "css": "--font-label-15-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 15,
+      "alias": "font/size/15",
+      "key": "f733d5bfff645a477ea4c7c30ca5e6aefc926666"
+    },
+    {
+      "figma": "font/label/15/400/weight",
+      "css": "--font-label-15-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "c997865f16cf3189d079ddb433f12f9827dcbe8f"
+    },
+    {
+      "figma": "font/label/15/500/family",
+      "css": "--font-label-15-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "93262b8c5c614a4bf0a77462b59d25fbbd84a31e"
+    },
+    {
+      "figma": "font/label/15/500/letterSpacing",
+      "css": "--font-label-15-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "3dd0b972eaf1570dc9c5060e0ea77c0e7c857180"
+    },
+    {
+      "figma": "font/label/15/500/lineHeight",
+      "css": "--font-label-15-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "56e7bc17bad53d24f7e5bca0f5d0ccab573fc54d"
+    },
+    {
+      "figma": "font/label/15/500/size",
+      "css": "--font-label-15-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 15,
+      "alias": "font/size/15",
+      "key": "89e554330950eeec1a67dc8255b098d6953a5f44"
+    },
+    {
+      "figma": "font/label/15/500/weight",
+      "css": "--font-label-15-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "d0be6ed05c53fdf16d49b9db085c0eda205231c3"
+    },
+    {
+      "figma": "select/borderWidth",
+      "css": "--select-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "bab67469cd8221da8e280e31f73b5073e4c1f30c"
+    },
+    {
+      "figma": "select/helper/space/gap",
+      "css": "--select-helper-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "7aa0debec826fa70f1c43f21b12a539ad26f55b4"
+    },
+    {
+      "figma": "select/label/space/gap",
+      "css": "--select-label-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "b4eba070593f20bc9bef874d27a084a89837600e"
+    },
+    {
+      "figma": "select/medium/icon/size",
+      "css": "--select-medium-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/icon/medium",
+      "key": "1d551f4866d3d37ace3cbcd5ccf556d89c47e7d6"
+    },
+    {
+      "figma": "select/medium/size/height",
+      "css": "--select-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 36,
+      "alias": "size/control/medium",
+      "key": "92ff69333bd136da1db79b97bc475e7902947c03"
+    },
+    {
+      "figma": "select/medium/space/paddingEnd",
+      "css": "--select-medium-space-padding-end",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "b58ac82d9a8377d0551f5b2ad8f6d00be7722040"
+    },
+    {
+      "figma": "select/medium/space/paddingStart",
+      "css": "--select-medium-space-padding-start",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "space/14",
+      "key": "f2641143aa45d7bc202744ab4a7827d86d237ea5"
+    },
+    {
+      "figma": "select/radius",
+      "css": "--select-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "d982de1132346a6bd28c5106d97007b8595eaeac"
+    },
+    {
+      "figma": "select/space/gap",
+      "css": "--select-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "7cfb57c1121b6f39af1df9850f3cd0bae2989a2f"
+    },
+    {
+      "figma": "steps/completed/indicator/color/bg/default",
+      "css": "--steps-completed-indicator-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1AB46E",
+      "alias": "color/bg/success/stronger",
+      "key": "b777b62bce30aacff09cea801862e4f97655f46e"
+    },
+    {
+      "figma": "steps/completed/indicator/color/fg/default",
+      "css": "--steps-completed-indicator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "f32880fe694a8360f42d0786237cbb5603a7c95d"
+    },
+    {
+      "figma": "steps/connector/borderWidth",
+      "css": "--steps-connector-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1.5,
+      "alias": "borderWidth/1p5",
+      "key": "38f24bd827e2438c34a0df6a29f6495a4d82cf5e"
+    },
+    {
+      "figma": "steps/connector/color/border/default",
+      "css": "--steps-connector-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/border/neutral/faint",
+      "key": "aa4f8e39821863e58a98d10b68dacda11e525586"
+    },
+    {
+      "figma": "steps/connector/size/width",
+      "css": "--steps-connector-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/12",
+      "key": "315941c214c0e6dc6ac26d76c6d13d574b8c9410"
+    },
+    {
+      "figma": "steps/current/indicator/color/bg/default",
+      "css": "--steps-current-indicator-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "e54f1475f95a1e2091ba43924345160b352d104e"
+    },
+    {
+      "figma": "steps/current/indicator/color/fg/default",
+      "css": "--steps-current-indicator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "a25d0e997558175df93437aa35e90f0057735f50"
+    },
+    {
+      "figma": "steps/icon/size",
+      "css": "--steps-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "size/icon/small",
+      "key": "47d9dad8ec6e91be35b06657af863fcd2a3dfa3b"
+    },
+    {
+      "figma": "steps/indicator/radius",
+      "css": "--steps-indicator-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "47687141de75e88ad45251a57168bf4795ed69aa"
+    },
+    {
+      "figma": "steps/indicator/size",
+      "css": "--steps-indicator-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "5c769f1d87425dd00fe1a05706a51fcc59cb3fed"
+    },
+    {
+      "figma": "steps/upcoming/indicator/color/bg/default",
+      "css": "--steps-upcoming-indicator-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/bg/neutral/strong",
+      "key": "78a6a061c81620ca5080fd4b4a6a178f24458a35"
+    },
+    {
+      "figma": "steps/upcoming/indicator/color/fg/default",
+      "css": "--steps-upcoming-indicator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "4ef73ffd13f619a188b169e61b7925eae14a4168"
+    },
+    {
+      "figma": "toggleButton/borderWidth",
+      "css": "--toggle-button-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "ee2c3258de063c2ac993c3391e04317596e5f18e"
+    },
+    {
+      "figma": "toggleButton/color/bg/default",
+      "css": "--toggle-button-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "9a0bd9a4bdbd21c3189c853f20db786f2816f49c"
+    },
+    {
+      "figma": "toggleButton/color/border/default",
+      "css": "--toggle-button-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "70504b834a8337d3379223c24314e9e66b9b31d6"
+    },
+    {
+      "figma": "toggleButton/color/fg/default",
+      "css": "--toggle-button-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "3b9cd1821afc052cbcca9cf80c8079f0465faf9f"
+    },
+    {
+      "figma": "toggleButton/icon/size",
+      "css": "--toggle-button-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/icon/medium",
+      "key": "f351ea23f328486acdf6e8757d9c411fe1a45970"
+    },
+    {
+      "figma": "toggleButton/radius",
+      "css": "--toggle-button-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "bb6f96f6d8f2e601b8f4f0b3cddccb3e08a04374"
+    },
+    {
+      "figma": "toggleButton/size",
+      "css": "--toggle-button-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 36,
+      "alias": "size/control/medium",
+      "key": "ac749c487bf83f30dcd07fb7f1b73a0864267191"
+    },
+    {
+      "figma": "toolbar/color/bg/default",
+      "css": "--toolbar-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFFCC",
+      "alias": "color/bg/translucent",
+      "key": "62baf7603a9cf0a270f69ecb19acd807e07ed5b1"
+    },
+    {
+      "figma": "toolbar/count/color/fg/default",
+      "css": "--toolbar-count-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#8B949E",
+      "alias": "color/fg/neutral/faint",
+      "key": "b5d20c8293ecbbdd55fe5b2f6e9154b8515ded48"
+    },
+    {
+      "figma": "toolbar/current/count/color/fg/default",
+      "css": "--toolbar-current-count-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "56e01f5464f4b39368e54151a630ade54d1e11ff"
+    },
+    {
+      "figma": "toolbar/group/space/gap",
+      "css": "--toolbar-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "0bf26ae8aaa12a413ef937f942397915f4c0f6dc"
+    },
+    {
+      "figma": "toolbar/radius",
+      "css": "--toolbar-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "radius/large",
+      "key": "6873c87dd44cb040d49bd50ea1f8d5563b45e814"
+    },
+    {
+      "figma": "toolbar/separator/color/fg/default",
+      "css": "--toolbar-separator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#8B949E",
+      "alias": "color/fg/neutral/faint",
+      "key": "1d9903ac21a47e4a1c59107527cd548d46152c9f"
+    },
+    {
+      "figma": "toolbar/space/gap",
+      "css": "--toolbar-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "space/16",
+      "key": "2998b6270ff4a8fb8c24a7c6db94813fdc462e23"
+    },
+    {
+      "figma": "toolbar/space/paddingX",
+      "css": "--toolbar-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "space/16",
+      "key": "04fcbf388fe768e052928ee1f397a477f79b328c"
+    },
+    {
+      "figma": "toolbar/space/paddingY",
+      "css": "--toolbar-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "358e41c50d90a388d05c4b983ca8aa40e9538e06"
+    },
+    {
+      "figma": "toolbar/title/color/fg/default",
+      "css": "--toolbar-title-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "52dadbb9bd85e67d526f7c8ea37cebf9cbfa1ad8"
+    },
+    {
+      "figma": "toolbar/title/space/gap",
+      "css": "--toolbar-title-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "e48182c7e0d82aeafb69fdbe2eab65d73ecb9912"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/12/600",
+      "type": "TEXT",
+      "key": "fafa679514124c9d92112691c616e73ccc9ab553",
+      "remote": false
+    },
+    {
+      "name": "label/14/500",
+      "type": "TEXT",
+      "key": "8a47bba6bf8c3948f03d5e77bde703ce10626464",
+      "remote": false
+    },
+    {
+      "name": "label/14/600",
+      "type": "TEXT",
+      "key": "3b8c8ef039acd0458dd1a5803eb97f01bc7dfe88",
+      "remote": false
+    },
+    {
+      "name": "label/14/tabular/500",
+      "type": "TEXT",
+      "key": "306bd3d96f6f2a596f0bfb1607b926a7f4607cfb",
+      "remote": false
+    },
+    {
+      "name": "label/15/400",
+      "type": "TEXT",
+      "key": "700c87f34626d2c2248286fc14ef35692c6cc90a",
+      "remote": false
+    },
+    {
+      "name": "label/15/500",
+      "type": "TEXT",
+      "key": "983a72d9dfbfdbf65be8a4d7d764ade2bcd1030e",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

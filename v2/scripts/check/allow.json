@@ -1,12 +1,45 @@
 {
   "$description": "검사에서 알려진 차이. 이유를 적고, 고치면 지운다. figmaCompare: 컴포넌트 › 켠 속성('*' = 기본 · 모든 경우) › 다른 행 수 최대",
   "numbers": {
-    "HelperText.tsx": ["width: 135"],
-    "shared.tsx": ["margin: -1"]
+    "HelperText.tsx": [
+      "width: 135"
+    ],
+    "shared.tsx": [
+      "margin: -1"
+    ],
+    "Toolbar.tsx": [
+      "width: 120"
+    ],
+    "Snackbar.tsx": [
+      "width: 506"
+    ]
   },
   "figmaCompare": {
-    "password-field": { "*": 72, "why": "입력값을 브라우저는 •로 가리고 Figma는 *로 그린다 (entered · focus · readOnly · disabled 행)" },
-    "text-area": { "*": 3, "showScrollbar": 36, "why": "포커스 상태 Figma 그림에만 텍스트 커서(|)가 있다 · 스크롤바 막대가 1px 다르다" },
-    "helper-text": { "showCount": 2, "why": "글자 수 칸: React는 실제 값(0 / -), Figma는 자리 표시 글자(count / max)" }
+    "password-field": {
+      "*": 72,
+      "why": "입력값을 브라우저는 •로 가리고 Figma는 *로 그린다 (entered · focus · readOnly · disabled 행)"
+    },
+    "text-area": {
+      "*": 3,
+      "showScrollbar": 36,
+      "why": "포커스 상태 Figma 그림에만 텍스트 커서(|)가 있다 · 스크롤바 막대가 1px 다르다"
+    },
+    "helper-text": {
+      "showCount": 2,
+      "why": "글자 수 칸: React는 실제 값(0 / -), Figma는 자리 표시 글자(count / max)"
+    },
+    "pagination": {
+      "*": 1,
+      "why": "첫 쪽에서 React는 처음 · 이전 버튼을 끈 상태(disabled, 회색)로 그리고, Figma 기본 그림은 기본 상태로 그린다"
+    },
+    "callout": {
+      "showTitle": 7,
+      "showDescription": 7,
+      "why": "vertical에서 제목 · 본문을 끄면 Figma 원본 그리기는 높이를 Figma 크기(73)로 지키고, React는 내용만큼 줄어든다 (실제 Figma도 줄어든다)"
+    },
+    "toolbar": {
+      "*": 1,
+      "why": "단계 수 숫자: 텍스트 스타일 label/14/tabular/500을 React는 tabular-nums로 그리고(22px), Figma 원본 그리기는 일반 숫자로 그린다(21px · 실제 Figma 23px)"
+    }
   }
 }

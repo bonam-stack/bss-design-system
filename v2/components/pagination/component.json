@@ -1,0 +1,2083 @@
+{
+  "schemaVersion": 2,
+  "key": "pagination",
+  "name": "Pagination",
+  "description": "목록·표 아래에서 쪽을 넘기는 페이지네이션입니다. pageItems 슬롯에 쪽 번호 아이템을 넣고, 양옆에 _Item/Pagination/Control(처음·이전·다음·마지막)을 둡니다. showBoundaryControls로 처음·마지막 버튼을 켭니다. 글자는 label/13/500, 색·치수는 pagination/* 배리어블에 연결하며 현재 쪽은 pagination/current/*를 씁니다. 토큰 이름은 pagination-*입니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "4012:33172",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=4012-33172",
+    "page": {
+      "nodeId": "2529:14975",
+      "name": "    ❖ Pagination"
+    },
+    "type": "COMPONENT",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "props": [
+    {
+      "name": "pageItems",
+      "figmaName": "pageItems#4269:16",
+      "type": "slot",
+      "default": null
+    },
+    {
+      "name": "showBoundaryControls",
+      "figmaName": "showBoundaryControls#4299:0",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "4012:33172",
+      "key": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+      "props": {},
+      "size": [
+        479,
+        40
+      ],
+      "layer": {
+        "id": "4012:33172",
+        "name": "Pagination",
+        "type": "COMPONENT",
+        "size": [
+          479,
+          40
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 10,
+          "padding": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "align": [
+            "CENTER",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "variables": {
+          "itemSpacing": "pagination/group/space/gap",
+          "paddingLeft": "pagination/group/space/paddingX",
+          "paddingTop": "pagination/group/space/paddingY",
+          "paddingRight": "pagination/group/space/paddingX",
+          "paddingBottom": "pagination/group/space/paddingY"
+        },
+        "children": [
+          {
+            "id": "4012:33214",
+            "name": "_Item/Pagination/Control",
+            "type": "INSTANCE",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 4,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#00000000",
+                "variable": "pagination/color/bg/default"
+              }
+            ],
+            "main": {
+              "id": "4012:33044",
+              "name": "direction=first, state=default",
+              "key": "787608698ef592a5445505b8e5335e74f11c7e41",
+              "set": {
+                "id": "4012:33043",
+                "name": "_Item/Pagination/Control",
+                "key": "acdb8d19a6e0de66d5810a33d1d29f208f6814cb"
+              }
+            },
+            "propRefs": {
+              "visible": "showBoundaryControls#4299:0"
+            },
+            "variables": {
+              "height": "pagination/size/height",
+              "cornerRadius": "pagination/radius"
+            },
+            "children": [
+              {
+                "id": "I4012:33214;4023:1592",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2644",
+                  "name": "size=16",
+                  "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "pagination/icon/size",
+                  "height": "pagination/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33214;4023:1592;2223:2645",
+                    "name": "Icon/OutlinedFirstPage",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2322:1359",
+                      "name": "Icon/OutlinedFirstPage",
+                      "key": "c1d50e875236c9cabeb8c9c9f4cd28d7d3d20ed2"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I4012:33214;4023:1592;2223:2645;4093:3897",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          8,
+                          11
+                        ],
+                        "position": [
+                          4,
+                          2.5
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "pagination/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4012:33219",
+            "name": "_Item/Pagination/Control",
+            "type": "INSTANCE",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 4,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#00000000",
+                "variable": "pagination/color/bg/default"
+              }
+            ],
+            "main": {
+              "id": "4012:33046",
+              "name": "direction=previous, state=default",
+              "key": "e4f8cad344a4861f38e4be509fa83870485f5cc2",
+              "set": {
+                "id": "4012:33043",
+                "name": "_Item/Pagination/Control",
+                "key": "acdb8d19a6e0de66d5810a33d1d29f208f6814cb"
+              }
+            },
+            "variables": {
+              "height": "pagination/size/height",
+              "cornerRadius": "pagination/radius"
+            },
+            "children": [
+              {
+                "id": "I4012:33219;4023:1597",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2644",
+                  "name": "size=16",
+                  "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "pagination/icon/size",
+                  "height": "pagination/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33219;4023:1597;2223:2645",
+                    "name": "Icon/OutlinedChevronLeft",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2293",
+                      "name": "Icon/OutlinedChevronLeft",
+                      "key": "0508bec464fb18c54d1a4c68539d000fd9bddac1"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I4012:33219;4023:1597;2223:2645;4093:2123",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          6,
+                          11
+                        ],
+                        "position": [
+                          5,
+                          2.5
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "pagination/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4012:33175",
+            "name": "pageItems",
+            "type": "SLOT",
+            "size": [
+              339,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 10,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "pageItems#4269:16"
+            },
+            "variables": {
+              "itemSpacing": "pagination/group/space/gap"
+            },
+            "children": [
+              {
+                "id": "4012:33223",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  20,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "pagination/current/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17219",
+                  "name": "type=number, selection=selected, state=default",
+                  "key": "c1ddbcad80fb2dab4627221dfd0acb69b9f2891c",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33223;4012:17220",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      6,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "pagination/current/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "1",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33226",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  20,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33226;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      8,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "2",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33229",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  21,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33229;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      9,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "3",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33232",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  21,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33232;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      9,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "4",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33235",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  20,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33235;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      8,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "5",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33238",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  21,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33238;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      9,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "6",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33241",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  20,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33241;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      8,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "7",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33244",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  21,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33244;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      9,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "8",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33247",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  21,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33247;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      9,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "9",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4012:33250",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  20,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "radius": 4,
+                "main": {
+                  "id": "4012:33117",
+                  "name": "type=ellipsis, selection=unselected, state=default",
+                  "key": "db8f2d79735a82aa1b8afde7cddc29830b253ad3",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "height": "pagination/size/height",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33250;4653:18955",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2644",
+                      "name": "size=16",
+                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "pagination/icon/size",
+                      "height": "pagination/icon/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I4012:33250;4653:18955;2223:2645",
+                        "name": "Icon/FilledMoreHorizontal",
+                        "type": "INSTANCE",
+                        "size": [
+                          16,
+                          16
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2289:1742",
+                          "name": "Icon/FilledMoreHorizontal",
+                          "key": "fb2c5f3b3e32d7b2c42eeefaf370d1139be9e6ee"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I4012:33250;4653:18955;2223:2645;2280:1532",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              13,
+                              3
+                            ],
+                            "position": [
+                              1.5,
+                              6.5
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#1C1F23",
+                                "variable": "pagination/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4012:33256",
+                "name": "_Item/Pagination/Page",
+                "type": "INSTANCE",
+                "size": [
+                  34,
+                  20
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    6
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "minMaxWidth": [
+                  20,
+                  null
+                ],
+                "radius": 4,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "pagination/color/bg/default"
+                  }
+                ],
+                "main": {
+                  "id": "4012:17236",
+                  "name": "type=number, selection=unselected, state=default",
+                  "key": "f239e147c4d548d9cac6be20d6afdacd7adaf406",
+                  "set": {
+                    "id": "4012:17218",
+                    "name": "_Item/Pagination/Page",
+                    "key": "f65df2593ec4f3d9b31410d3fa2d9086ebd5e830"
+                  }
+                },
+                "variables": {
+                  "paddingLeft": "pagination/space/paddingX",
+                  "paddingRight": "pagination/space/paddingX",
+                  "height": "pagination/size/height",
+                  "minWidth": "pagination/size/minWidth",
+                  "cornerRadius": "pagination/radius"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33256;4012:17237",
+                    "name": "pageNumber",
+                    "type": "TEXT",
+                    "size": [
+                      22,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "pagination/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/13/500"
+                    },
+                    "text": {
+                      "characters": "100",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Medium",
+                      "fontWeight": 500,
+                      "fontSize": 13,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "pageNumber#4224:47"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/13/500/letterSpacing",
+                      "fontSize[0]": "font/label/13/500/size",
+                      "fontFamily[0]": "font/label/13/500/family",
+                      "lineHeight[0]": "font/label/13/500/lineHeight",
+                      "fontWeight[0]": "font/label/13/500/weight"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4012:33259",
+            "name": "_Item/Pagination/Control",
+            "type": "INSTANCE",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 4,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#00000000",
+                "variable": "pagination/color/bg/default"
+              }
+            ],
+            "main": {
+              "id": "4012:33050",
+              "name": "direction=next, state=default",
+              "key": "5dc220a1c23e96a680d19e0a0e764cf07864a193",
+              "set": {
+                "id": "4012:33043",
+                "name": "_Item/Pagination/Control",
+                "key": "acdb8d19a6e0de66d5810a33d1d29f208f6814cb"
+              }
+            },
+            "variables": {
+              "height": "pagination/size/height",
+              "cornerRadius": "pagination/radius"
+            },
+            "children": [
+              {
+                "id": "I4012:33259;4023:1601",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2644",
+                  "name": "size=16",
+                  "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "pagination/icon/size",
+                  "height": "pagination/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33259;4023:1601;2223:2645",
+                    "name": "Icon/OutlinedChevronRight",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2300",
+                      "name": "Icon/OutlinedChevronRight",
+                      "key": "cfeea868a5344e8363951204dbb4448253e4306b"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I4012:33259;4023:1601;2223:2645;4093:3827",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          6,
+                          11
+                        ],
+                        "position": [
+                          5,
+                          2.5
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "pagination/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4012:33263",
+            "name": "_Item/Pagination/Control",
+            "type": "INSTANCE",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 4,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#00000000",
+                "variable": "pagination/color/bg/default"
+              }
+            ],
+            "main": {
+              "id": "4012:33048",
+              "name": "direction=last, state=default",
+              "key": "1de79c1c7892d6f9603f159e80f6a1c3eddf05fe",
+              "set": {
+                "id": "4012:33043",
+                "name": "_Item/Pagination/Control",
+                "key": "acdb8d19a6e0de66d5810a33d1d29f208f6814cb"
+              }
+            },
+            "propRefs": {
+              "visible": "showBoundaryControls#4299:0"
+            },
+            "variables": {
+              "height": "pagination/size/height",
+              "cornerRadius": "pagination/radius"
+            },
+            "children": [
+              {
+                "id": "I4012:33263;4023:1605",
+                "name": "IconSlot",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2644",
+                  "name": "size=16",
+                  "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                  "set": {
+                    "id": "2223:2622",
+                    "name": "IconSlot",
+                    "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                  }
+                },
+                "variables": {
+                  "width": "pagination/icon/size",
+                  "height": "pagination/icon/size"
+                },
+                "children": [
+                  {
+                    "id": "I4012:33263;4023:1605;2223:2645",
+                    "name": "Icon/OutlinedLastPage",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "MIN"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2322:1372",
+                      "name": "Icon/OutlinedLastPage",
+                      "key": "762120976fc982b34a3af2ef21a86d991f97b65f"
+                    },
+                    "propRefs": {
+                      "mainComponent": "icon#2223:0"
+                    },
+                    "children": [
+                      {
+                        "id": "I4012:33263;4023:1605;2223:2645;4093:3907",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "size": [
+                          8,
+                          11
+                        ],
+                        "position": [
+                          4,
+                          2.5
+                        ],
+                        "constraints": [
+                          "SCALE",
+                          "SCALE"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "pagination/color/fg/default"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "font/label/13/500/family",
+      "css": "--font-label-13-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "4b027ba74015932042606b2b94b17a41b65d8084"
+    },
+    {
+      "figma": "font/label/13/500/letterSpacing",
+      "css": "--font-label-13-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "833d7b52a4584ca2789791074e787be2abbef159"
+    },
+    {
+      "figma": "font/label/13/500/lineHeight",
+      "css": "--font-label-13-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "40d706d06b860eca5469b0c1fc250a4a828500d6"
+    },
+    {
+      "figma": "font/label/13/500/size",
+      "css": "--font-label-13-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 13,
+      "alias": "font/size/13",
+      "key": "ffb696e84ca760bf81d02611c938985b15d3c440"
+    },
+    {
+      "figma": "font/label/13/500/weight",
+      "css": "--font-label-13-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "70d74821d2dc8ca6302e3996bdcf5b274e710e7f"
+    },
+    {
+      "figma": "pagination/color/bg/default",
+      "css": "--pagination-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "ac31dce70994bef032f07953a90ffa1e40c9e612"
+    },
+    {
+      "figma": "pagination/color/fg/default",
+      "css": "--pagination-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "e83b992258bbd5da8351e1c31b83d393fb7f7e09"
+    },
+    {
+      "figma": "pagination/current/color/bg/default",
+      "css": "--pagination-current-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "d3b23017c04a9429c5683cca57b18d14adec88ac"
+    },
+    {
+      "figma": "pagination/current/color/fg/default",
+      "css": "--pagination-current-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "81724fb35881d79f7fec7b9666deff158b3d4782"
+    },
+    {
+      "figma": "pagination/group/space/gap",
+      "css": "--pagination-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 10,
+      "alias": "space/10",
+      "key": "4397f75e9969b367698a501f50b974e55c2d5e3e"
+    },
+    {
+      "figma": "pagination/group/space/paddingX",
+      "css": "--pagination-group-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 10,
+      "alias": "space/10",
+      "key": "9506cb3a05768b2300bea283a84ee78aababef43"
+    },
+    {
+      "figma": "pagination/group/space/paddingY",
+      "css": "--pagination-group-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 10,
+      "alias": "space/10",
+      "key": "148dcbd3127c24bd5c1aa9259a01177604d5fedc"
+    },
+    {
+      "figma": "pagination/icon/size",
+      "css": "--pagination-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/icon/medium",
+      "key": "c93f7afcceccfbeaa49c18caa9c86dfbc5563291"
+    },
+    {
+      "figma": "pagination/radius",
+      "css": "--pagination-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "1fc04265899e826031ec2980e8511317f84d040d"
+    },
+    {
+      "figma": "pagination/size/height",
+      "css": "--pagination-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "8dd94d7f59e82581121564ed71138ad3c1719771"
+    },
+    {
+      "figma": "pagination/size/minWidth",
+      "css": "--pagination-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "e5697ecc4517a6f716ecc413ba4c243f7f7250f6"
+    },
+    {
+      "figma": "pagination/space/paddingX",
+      "css": "--pagination-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "0d2a9043a6ab269130f3a0387ff5435924c39a66"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/13/500",
+      "type": "TEXT",
+      "key": "431774919ac027476446c150865f5a05fe35b006",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}
