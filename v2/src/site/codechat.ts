@@ -109,14 +109,15 @@ const GEN = SYSTEM.replace('React 컴포넌트 파일 하나를 고치는', 'Rea
 - 아래 예시 컴포넌트와 같은 방식(파일 머리 주석 · 속성 주석 · style 객체)으로 씁니다.`;
 
 /** Figma 속성(과 레이어)으로 새 컴포넌트 코드를 처음부터 만든다. 키가 없으면 null */
-export async function generateComponent(name: string, comp: { name: string; description: string; props: unknown; variants: unknown[]; figma?: { url?: string } }, layers: unknown, example: { name: string; source: string }, ask2?: string): Promise<{ reply: string; source?: string } | null> {
+export async function generateComponent(name: string, comp: { name: string; description: string; props: unknown; variants: unknown[]; figma?: { url?: string } }, layers: unknown, example: { name: string; source: string }, ask2?: string, base?: string): Promise<{ reply: string; source?: string } | null> {
   const key = getApiKey();
   if (!key) return null;
-  const figma = { name: comp.name, description: comp.description, url: comp.figma?.url, props: comp.props, variants: comp.variants.length, layers: layers ?? '(레이어 없음: Figma 토큰이 없어 속성만 읽었습니다. 모양은 이름과 설명으로 짐작합니다)' };
+  const figma = { name: comp.name, description: comp.description, url: comp.figma?.url, props: comp.props, variants: comp.variants.length, layers: base ? '(아래 "레이어로 만든 첫 코드"에 레이어 · 토큰이 모두 반영돼 있습니다)' : layers ?? '(레이어 없음: Figma 토큰이 없어 속성만 읽었습니다. 모양은 이름과 설명으로 짐작합니다)' };
+  const first = base ? `레이어로 만든 첫 코드 (모양 · 토큰은 Figma와 같습니다. 모양과 토큰은 그대로 두고, 이름이 뜻하는 동작 · 접근성 · 상태 처리를 더해 다듬어 주세요):\n\`\`\`tsx\n${base}\`\`\`\n\n` : '';
   return ask(key, GEN, [
     {
       role: 'user',
-      content: `만들 파일: src/ds/components/${name}.tsx (컴포넌트 이름 ${name})\n\nFigma 노드:\n\`\`\`json\n${JSON.stringify(figma, null, 1).slice(0, 60000)}\n\`\`\`\n\n예시 (이 저장소의 ${example.name}.tsx):\n\`\`\`tsx\n${example.source}\`\`\`\n\n${ask2 ? `덧붙임: ${ask2}\n\n` : ''}Figma 노드대로 ${name} 컴포넌트를 만들어 주세요.`,
+      content: `만들 파일: src/ds/components/${name}.tsx (컴포넌트 이름 ${name})\n\nFigma 노드:\n\`\`\`json\n${JSON.stringify(figma, null, 1).slice(0, 60000)}\n\`\`\`\n\n예시 (이 저장소의 ${example.name}.tsx):\n\`\`\`tsx\n${example.source}\`\`\`\n\n${first}${ask2 ? `덧붙임: ${ask2}\n\n` : ''}Figma 노드대로 ${name} 컴포넌트를 만들어 주세요.`,
     },
   ]);
 }

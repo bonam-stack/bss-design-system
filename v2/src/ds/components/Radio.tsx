@@ -39,7 +39,7 @@ export function Radio({ selection, defaultSelection = 'unchecked', onSelectionCh
   const s = SIZE[sz];
 
   return (
-    <label data-part="radio" className={className} {...it.pointer} style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('radio-space-gap'), minHeight: s.minH, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}>
+    <label data-part="radio" className={className} {...it.pointer} style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('radio-space-gap'), minHeight: showLabel ? s.minH : undefined, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}>
       <input
         {...input}
         type="radio"

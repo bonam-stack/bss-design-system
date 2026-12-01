@@ -37,7 +37,7 @@ async function settle(p) {
   await p.waitForTimeout(400);
 }
 
-async function compareOnce(p, scratch, site, key, flag) {
+export async function compareOnce(p, scratch, site, key, flag) {
   // 같은 주소면 화면 상태(켠 토글)가 남으므로 매번 새로 불러온다
   await p.goto(`${site}#compare-${key}`);
   await p.reload();
@@ -53,6 +53,8 @@ async function compareOnce(p, scratch, site, key, flag) {
     const a = row.locator('.cmp-cell[data-side=react] > *').first();
     const f = row.locator('.cmp-cell[data-side=figma] > *').first();
     if (!(await a.count()) || !(await f.count())) { bad.push(`${name} (칸이 비었음)`); continue; }
+    // 화면 가장자리에 걸치면 마지막 한 줄이 화면 밖에서 찍혀 달라진다 → 행을 화면 가운데로
+    await row.evaluate((e) => e.scrollIntoView({ block: 'center' }));
     const shot = async () => scratch.evaluate(diffScript, [(await a.screenshot({ animations: 'disabled' })).toString('base64'), (await f.screenshot({ animations: 'disabled' })).toString('base64')]);
     let d = await shot();
     // 느린 기기에서 그리는 도중에 찍힌 경우: 잠시 뒤 한 번 더
@@ -68,7 +70,7 @@ async function compareOnce(p, scratch, site, key, flag) {
 
 export default async function figmaCompare(site, b) {
   const r = report('Figma 비교 (React ↔ Figma 원본 픽셀)');
-  const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  const p = await b.newPage({ viewport: { width: 2400, height: 2000 } });
   const scratch = await b.newPage();
   for (const key of layeredKeys()) {
     const flags = [null, ...component(key).props.filter((x) => x.type === 'boolean').map((x) => x.name)];

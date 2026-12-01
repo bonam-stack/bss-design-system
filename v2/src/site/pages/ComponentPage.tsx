@@ -797,6 +797,8 @@ function missingRows(c: ComponentData, rows: GuideRow[]): GuideRow[] {
   const shown = (name: string, o: string) => rows.some((r) => r.props[name] === o);
   for (const p of c.props) {
     if (p.type !== 'variant' || !rows.some((r) => p.name in r.props)) continue;
+    // 모든 줄이 같은 값으로 고정한 속성(예: States 표의 type · size)은 이 표가 나누는 기준이 아니다
+    if (new Set(rows.filter((r) => p.name in r.props).map((r) => r.props[p.name])).size <= 1) continue;
     for (const o of p.options!) if (!shown(p.name, o)) extra.push({ name: o[0].toUpperCase() + o.slice(1), props: { [p.name]: o }, desc: '', missing: true });
   }
   return extra;

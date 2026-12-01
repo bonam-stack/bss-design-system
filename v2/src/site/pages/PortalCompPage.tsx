@@ -1,5 +1,6 @@
 // Figma에서 읽어 포털에서 만든 컴포넌트 페이지 (저장소에 아직 React 파일이 없는 것).
-// DS 담당자은 ✎ 편집에서 Figma 노드를 보고 React 코드를 만든다: AI(Figma 레이어 → Claude) 또는 속성으로 만든 기본 틀 → 채팅으로 다듬기 → 초안.
+// DS 담당자는 ✎ 편집에서 Figma 노드로 React 코드를 만든다: 레이어로 만든 첫 코드(소스 변환한 레이어 · 토큰 그대로) → AI · 채팅으로 동작 다듬기 → 초안.
+// 레이어가 없으면(예전 초안) 속성으로 만든 기본 틀이나 AI로 만든다.
 // 관리자가 배포하면 모두에게 이 코드로 미리보기가 그려지고, 저장소 파일로 내려받아 커밋한다.
 import { useLayoutEffect, useRef, useState } from 'react';
 import { CtlGroup, CtlIcon, CtlSelect, CtlText, CtlToggle } from '../controls';
@@ -10,6 +11,7 @@ import { usePortal } from '../portal/ctx';
 import { compile, fileOf, pascal, repoSource } from '../live';
 import type { LiveComponent } from '../live';
 import { starterCode } from '../compgen';
+import { codeFromFigma } from '../figma-codegen';
 import { generateComponent, getApiKey } from '../codechat';
 import { fetchFigmaLayers, getFigmaToken, saveFigmaToken } from '../figma';
 import { AiSummary } from './AiSummary';
@@ -188,6 +190,17 @@ function CodeMaker({ c, name, src, setSrc, saved }: { c: C; name: string; src: s
   const [ask, setAsk] = useState('');
   const value = src ?? saved ?? '';
   const err = value ? compile(name, value).error : undefined;
+  // 소스 변환으로 읽은 component.json 전체 (레이어 · 토큰). 있으면 레이어 그대로 코드를 만든다
+  const draftRec = c.draftId ? P.draftById(c.draftId) : undefined;
+  const full = draftRec ? P.draftFull(draftRec) : P.fullComp(c.key);
+  const [notes, setNotes] = useState<string[]>([]);
+  const makeFromLayers = () => {
+    const r = full ? codeFromFigma(name, full) : null;
+    if (!r) return toast('Figma 레이어가 없습니다 · ✎ 편집에서 Figma 주소로 소스 변환을 다시 해 주세요');
+    setSrc(r.code);
+    setNotes(r.notes);
+    toast(r.notes.length ? `레이어로 코드를 만들었습니다 · 확인할 것 ${r.notes.length}건` : 'Figma 레이어 · 토큰 그대로 코드를 만들었습니다 · 동작은 채팅으로 더해 주세요');
+  };
   const makeStarter = () => {
     setSrc(starterCode(name, c));
     toast('Figma 속성으로 기본 틀을 만들었습니다 · 채팅으로 모양을 맞춰 주세요');
@@ -195,9 +208,15 @@ function CodeMaker({ c, name, src, setSrc, saved }: { c: C; name: string; src: s
   const makeAI = async () => {
     setBusy('Figma 읽는 중…');
     try {
-      const layers = c.figma?.url ? await fetchFigmaLayers(c.figma.url).catch((e) => (toast(`레이어는 못 읽고 속성만 보냅니다 · ${(e as Error).message}`), null)) : null;
+      // 소스 변환한 레이어가 있으면 그것으로 첫 코드를 만들어 AI에게 함께 준다 (모양은 그대로 두고 동작을 더하게)
+      const base = full ? codeFromFigma(name, full) : null;
+      const layers = base
+        ? null
+        : c.figma?.url
+          ? await fetchFigmaLayers(c.figma.url).catch((e) => (toast(`레이어는 못 읽고 속성만 보냅니다 · ${(e as Error).message}`), null))
+          : null;
       setBusy('Claude가 코드를 만드는 중… (1~2분)');
-      const r = await generateComponent(name, c, layers, { name: EXAMPLE, source: repoSource(EXAMPLE) }, ask.trim() || undefined);
+      const r = await generateComponent(name, c, layers, { name: EXAMPLE, source: repoSource(EXAMPLE) }, ask.trim() || undefined, base?.code);
       if (!r) return;
       if (r.source) {
         setSrc(r.source);
@@ -236,18 +255,31 @@ function CodeMaker({ c, name, src, setSrc, saved }: { c: C; name: string; src: s
         <li>
           <b>첫 코드 만들기</b>
           <div className="row">
-            <button className="btn2 primary sm" disabled={!hasAI || !!busy} onClick={makeAI} title={hasAI ? '' : '아래 채팅 칸에 Anthropic API 키를 넣으면 쓸 수 있습니다'}>
-              Figma 보고 AI로 만들기
+            <button className="btn2 primary sm" disabled={!full || !!busy} onClick={makeFromLayers} title={full ? 'Figma 레이어 · 토큰 그대로 (AI 없이)' : '소스 변환한 Figma 레이어가 없습니다'}>
+              Figma 레이어로 만들기
             </button>
-            <button className="btn2 sm" disabled={!!busy} onClick={makeStarter}>
-              속성으로 기본 틀 만들기
+            <button className="btn2 sm" disabled={!hasAI || !!busy} onClick={makeAI} title={hasAI ? '레이어로 만든 코드에 AI가 동작을 더합니다' : '아래 채팅 칸에 Anthropic API 키를 넣으면 쓸 수 있습니다'}>
+              AI로 동작까지 만들기
             </button>
+            {!full ? (
+              <button className="btn2 sm" disabled={!!busy} onClick={makeStarter}>
+                속성으로 기본 틀 만들기
+              </button>
+            ) : null}
             {busy ? <span className="muted" role="status">{busy}</span> : null}
           </div>
+          {notes.length ? (
+            <ul className="nc-notes" aria-label="레이어로 만들 때 확인할 것">
+              {notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          ) : null}
+          {!full ? <p className="muted">이 초안에는 Figma 레이어가 없어(예전 방식) 속성으로 기본 틀만 만들 수 있습니다. ✎ 편집에서 Figma 주소로 다시 소스 변환하면 레이어 그대로 코드를 만듭니다.</p> : null}
           {hasAI ? (
             <input className="in-sm nc-ask" placeholder="덧붙일 말 (선택) 예: 닫기 버튼은 오른쪽 위, 너비 400" aria-label="AI에게 덧붙일 말" value={ask} onChange={(e) => setAsk(e.target.value)} />
           ) : (
-            <p className="muted">AI로 만들려면 아래 채팅 칸에 Anthropic API 키를 넣으세요. 키가 없으면 속성으로 기본 틀만 만들 수 있습니다.</p>
+            <p className="muted">AI로 동작(열기 · 닫기 · 키보드 등)까지 만들려면 아래 채팅 칸에 Anthropic API 키를 넣으세요. 모양은 키 없이 레이어로 만들 수 있습니다.</p>
           )}
         </li>
         <li>

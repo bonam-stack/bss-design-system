@@ -54,7 +54,7 @@ export interface Layer {
   clips?: boolean;
   dash?: number[];
   text?: TextInfo;
-  main?: { key: string; name: string };
+  main?: { id?: string; key: string; name: string; set?: { id?: string; key: string; name: string } };
   propRefs?: Record<string, string>;
   variables?: Record<string, string>;
   styles?: Record<string, string>;

@@ -25,6 +25,8 @@ export interface Meta {
   samples?: Record<string, Record<string, unknown>>;
   /** 아이콘을 받는 속성과 기본 아이콘 (미리보기에서 아이콘 목록으로 고른다) */
   icons?: Record<string, string>;
+  /** 놓는 자리의 높이를 채운다 (Figma에서 높이를 고정한 패널). 미리보기 · 비교는 Figma 높이의 자리에 놓는다 */
+  fill?: boolean;
 }
 export type LiveComponent = ComponentType<Record<string, unknown>> & { meta?: Meta };
 

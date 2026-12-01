@@ -124,6 +124,9 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
           const pSizing = (parent!.sizing || ['FIXED', 'FIXED'])[prop === 'width' ? 0 : 1];
           css[`min-${prop}`] = pSizing === 'HUG' ? px(node.size[prop === 'width' ? 0 : 1]) : '0';
         }
+      } else if (sizing === 'HUG' && node.type !== 'TEXT' && !(node.children || []).some((c) => shown(c))) {
+        // 내용이 없는 HUG 프레임(예: 스크롤바 막대)은 Figma 크기 그대로
+        css[prop] = px(node.size[prop === 'width' ? 0 : 1]);
       }
     };
     axis(sw, 'width', dir === 'HORIZONTAL', 'width');
@@ -135,8 +138,13 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     if (minH) css['min-height'] = px(minH);
     if (maxH) css['max-height'] = px(maxH);
     // 세로로 내용에 맞추는 프레임은 Figma 높이를 최소로 지킨다 (Figma의 min-height가 늘 있지는 않고,
-    // 절대 위치 자식은 CSS에서 내용 높이에 들어가지 않는다).
-    if (sh === 'HUG' && node.type !== 'TEXT' && node.children && node.children.length && !css['min-height']) {
+    // 절대 위치 자식은 CSS에서 내용 높이에 들어가지 않는다). 다만 켜기/끄기로 Figma에서 보이던 자식을 숨기면
+    // Figma도 그만큼 줄어드므로 최소 높이를 두지 않는다 (예: Dialog showHeader 끔).
+    const hiddenNow = (function deep(n: Layer): boolean {
+      // 절대 위치 자식(포커스 링 등)은 오토 레이아웃 크기에 들어가지 않으므로 숨겨도 크기가 그대로다
+      return (n.children || []).some((c) => !c.position && ((c.visible !== false && !shown(c)) || (shown(c) && deep(c))));
+    })(node);
+    if (sh === 'HUG' && node.type !== 'TEXT' && node.children && node.children.length && !hiddenNow && !css['min-height']) {
       css['min-height'] = px(node.size[1]);
     }
     if (parent && (!parent.layout || node.position) && node.position) {
