@@ -1,4 +1,4 @@
-// TextArea: 여러 줄 입력. 실제 <textarea>. maxLength를 주면 도움말 오른쪽에 글자 수가 나온다.
+// TextArea: 여러 줄 입력. 실제 <textarea>. 도움말 오른쪽에 글자 수가 나온다 (Figma: 도움말의 Count 켬). maxLength를 주면 최대 글자 수도.
 // Figma: BSS DS Library v2.0 ❖ TextArea (importance 3 × state 6 × invalid 2, showLabel · showHelperText · showResizeHandle · showFocus)
 // 크기 조절 손잡이는 Figma resizeHandle = Button type=iconPlain medium (읽기 전용 · 비활성은 state=disabled)
 import { useId, useState } from 'react';
@@ -59,7 +59,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
       showHelperText={showHelperText}
       invalid={bad}
       look={look}
-      count={maxLength ? { count: v.length, max: maxLength } : undefined}
+      count={{ count: v.length, max: maxLength }}
       height={height ?? MIN_H}
       minHeight={MIN_H}
       ringRadius={tok('text-area-focus-ring-radius')}

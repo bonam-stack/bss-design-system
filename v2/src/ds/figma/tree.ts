@@ -110,7 +110,11 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     const axis = (sizing: string, prop: 'width' | 'height', isMain: boolean, field: string) => {
       // FILL인데 흐름 배치 부모가 없으면(맨 위 변형 · 그리드 안), 내용 없는 프레임이 HUG면 Figma 크기를 그대로 쓴다
       const empty = sizing === 'HUG' && node.type !== 'TEXT' && !(node.children || []).length;
-      if (sizing === 'FIXED' || (sizing === 'FILL' && !dir) || empty) {
+      // 맨 위 변형의 FILL은 안에 크기를 정하는 내용(글자 · 인스턴스 · 고정 크기)이 없을 때만 (예: ProgressBar)
+      const i = prop === 'width' ? 0 : 1;
+      const sized = (n: Layer): boolean => (n.children || []).some((c) => c.visible !== false && (c.type === 'TEXT' || c.type === 'INSTANCE' || (c.sizing || [])[i] === 'FIXED' || sized(c)));
+      const fillOnly = !!parent || !sized(node);
+      if (sizing === 'FIXED' || (sizing === 'FILL' && !dir && fillOnly) || empty) {
         css[prop] = v(node, field, px(node.size[prop === 'width' ? 0 : 1]));
         if (dir) css['flex-shrink'] = '0';
       } else if (sizing === 'FILL' && dir) {
