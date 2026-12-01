@@ -82,6 +82,8 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
     };
     text = textStyle(size === 'large' ? 'font-label-18-700' : 'font-label-14-600');
   } else if (type === 'contained') {
+    // Figma 탭 선은 너비에 포함된다(strokes included in layout): 선택 탭은 위(두꺼운 표시선) · 왼쪽 · 오른쪽,
+    // 나머지는 위 · 오른쪽 (첫 탭만 왼쪽도)
     const thin = `${tok('tab-contained-border-width')} solid`;
     const edge = selected ? tokState('tab-contained-selected-color-border', look) : tok('tab-contained-color-border-default');
     box = {
@@ -90,10 +92,8 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
       gap: tok('tab-contained-space-gap'),
       background: tok('tab-contained-color-bg-default'),
       borderTop: selected ? `${tok('tab-contained-indicator-border-width')} solid ${edge}` : `${thin} ${edge}`,
-      borderLeft: selected || index === 0 ? `${thin} ${edge}` : undefined,
+      borderLeft: selected || index === 0 ? `${thin} ${edge}` : 0,
       borderRight: `${thin} ${edge}`,
-      // 선택한 탭은 왼쪽 테두리를 앞 탭 오른쪽 구분선 위에 겹친다
-      marginLeft: selected && index > 0 ? `calc(-1 * ${tok('tab-contained-border-width')})` : undefined,
     };
     text = textStyle('font-label-16-600');
   } else {

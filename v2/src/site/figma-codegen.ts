@@ -75,8 +75,10 @@ interface Ctx {
   notes: string[];
   needsKebab: boolean;
   key: string;
-  /** 슬롯 (Figma SLOT → children) */
+  /** 슬롯 (Figma SLOT → 하나면 children, 여럿이면 슬롯 이름의 속성) */
   slot: boolean;
+  slotNames: Set<string>;
+  multiSlot: boolean;
   inSlot: boolean;
   /** 슬롯 안에 반복해 넣는 항목 → 같은 파일의 작은 컴포넌트 (세트 이름 → 코드 이름 · 코드) */
   subs: Map<string, { name: string; code: string; texts: Map<string, string>; bools: Map<string, string>; vkeys: string[] }>;
@@ -450,8 +452,11 @@ function el(ctx: Ctx, maps: Map<string, Layer>[], path: string, indent: string, 
   if (slot) {
     // 슬롯: 넣은 내용(children)을 그리고, 없으면 Figma 예시를 그린다
     ctx.slot = true;
+    const ref = base.propRefs?.slotContentId;
+    const slotProp = ctx.multiSlot && ref ? camel(ref.replace(/#[^#]*$/, '')) : 'children';
+    ctx.slotNames.add(slotProp);
     const sample = kids.length ? `(\n${indent}    <>\n${kids.join('\n')}\n${indent}    </>\n${indent}  )` : 'null';
-    return wrap(`${indent}<div ${part} style=${style}>\n${indent}  {children ?? ${sample}}\n${indent}</div>`);
+    return wrap(`${indent}<div ${part} style=${style}>\n${indent}  {${slotProp} ?? ${sample}}\n${indent}</div>`);
   }
   const attrs = isRoot ? `className={className} ${part}${ctx.look ? ' {...it.pointer}' : ''} {...rest}` : part;
   if (!kids.length) return wrap(`${indent}<div ${attrs} style=${style} />`);
@@ -478,7 +483,7 @@ function subComponent(ctx: Ctx, setName: string) {
   const entry = { name, code: '', texts, bools, vkeys };
   ctx.subs.set(setName, entry);
   const vprops = vkeys.map((k) => ({ name: k, id: camel(k), options: [...new Set(inst.map((n) => parse(n)[k]).filter(Boolean))] }));
-  const sctx: Ctx = { ...ctx, variants: inst.map((l, i) => ({ nodeId: l.id || String(i), key: '', props: parse(l), layer: l })), vprops, stateId: null, look: null, bools, texts, inSlot: false, slot: false, needsKebab: false };
+  const sctx: Ctx = { ...ctx, variants: inst.map((l, i) => ({ nodeId: l.id || String(i), key: '', props: parse(l), layer: l })), vprops, stateId: null, look: null, bools, texts, inSlot: false, slot: false, slotNames: new Set(), multiSlot: false, needsKebab: false };
   const maps = inst.map((l) => pathMap(l));
   const jsx = el(sctx, maps, '', '    ', true);
   if (sctx.needsKebab) ctx.needsKebab = true;
@@ -534,6 +539,8 @@ export function codeFromFigma(name: string, c: ComponentData): { code: string; n
     needsKebab: false,
     key: c.key,
     slot: false,
+    slotNames: new Set(),
+    multiSlot: c.props.filter((p) => p.type === 'slot').length > 1,
     inSlot: false,
     subs: new Map(),
     all: [],
@@ -559,16 +566,16 @@ export function codeFromFigma(name: string, c: ComponentData): { code: string; n
     `import { ${used.join(', ')} } from '../shared';`,
     ...[...ctx.reuse].map(([n, f]) => `import { ${n} } from '${f}';`),
     '',
-    `export interface ${name}Props extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {`,
+    `export interface ${name}Props extends Omit<HTMLAttributes<HTMLDivElement>, ${['style', ...ctx.slotNames].map((n) => q(n).replace(/"/g, "'")).join(' | ')}> {`,
     ...iface,
-    ...(ctx.slot ? [`  /** 슬롯 내용 (없으면 Figma 예시) */`, `  children?: ReactNode;`] : []),
+    ...[...ctx.slotNames].flatMap((n) => [`  /** ${n === 'children' ? '슬롯' : `${n} 슬롯`} 내용 (없으면 Figma 예시) */`, `  ${n}?: ReactNode;`]),
     `  className?: string;`,
     `  style?: CSSProperties;`,
     `}`,
     '',
     ...(subCode ? [subCode] : []),
     ...(ctx.needsKebab ? ["const kebab = (v: string) => v.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();", ''] : []),
-    `export function ${name}({ ${[...defaults, ...(ctx.slot ? ['children'] : []), 'className', 'style', '...rest'].join(', ')} }: ${name}Props) {`,
+    `export function ${name}({ ${[...defaults, ...ctx.slotNames, 'className', 'style', '...rest'].join(', ')} }: ${name}Props) {`,
     ...(ctx.look
       ? [
           `  const it = useInteraction();`,

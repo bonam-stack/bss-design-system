@@ -43,6 +43,8 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
         boxSizing: 'border-box',
         width: tok('side-panel-size-width'),
         maxWidth: '100%',
+        // 높이는 놓는 자리를 채운다 (Figma는 화면 높이로 고정). 자리에 높이가 없으면 내용만큼
+        height: '100%',
         overflow: 'hidden',
         borderRadius: tok('side-panel-radius'),
         background: tok('side-panel-color-bg-default'),
@@ -95,4 +97,4 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
 }
 
 /** 포털 미리보기 · 예시의 기본 글 */
-SidePanel.meta = { texts: { title: 'Title' } };
+SidePanel.meta = { texts: { title: 'Title' }, fill: true };

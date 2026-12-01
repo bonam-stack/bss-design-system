@@ -7,7 +7,7 @@ import { useId } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Button } from './Button';
 import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';
-import { ContentPlaceholder, OverlayBackdrop, OverlayClose, escToClose, overlayBox, overlayTitle } from './Modal';
+import { ContentPlaceholder, OverlayBackdrop, OverlayClose, VIEWER_SAMPLE_HEIGHT, escToClose, overlayBox, overlayTitle } from './Modal';
 import { textStyle, tok } from '../shared';
 
 export interface ViewerModalToolbarProps {
@@ -52,6 +52,8 @@ export function ViewerModalToolbar({ type = 'actions', currentPage = '1', totalP
   const num: CSSProperties = { display: 'flex', justifyContent: 'center', minWidth: tok('size-20'), boxSizing: 'border-box', padding: `0 ${tok('viewer-modal-value-space-padding-x')}` };
   return (
     <div role="toolbar" aria-label="Page" className={className} style={box}>
+      {/* Figma paginationGroup: 이전 · 쪽 표시 · 다음 사이 간격 없음 */}
+      <span style={{ display: 'flex', alignItems: 'center' }}>
       <Button type="iconPlain" size="medium" icon="line/chevron-left" label="Previous page" onClick={onPrev} />
       <span style={{ display: 'flex', alignItems: 'center', ...textStyle('label-13-500') }}>
         <span aria-current="page" style={{ ...num, color: tok('viewer-modal-current-toolbar-color-fg-default') }}>
@@ -63,6 +65,7 @@ export function ViewerModalToolbar({ type = 'actions', currentPage = '1', totalP
         <span style={{ ...num, color: tok('viewer-modal-toolbar-color-fg-default') }}>{totalPages}</span>
       </span>
       <Button type="iconPlain" size="medium" icon="line/chevron-right" label="Next page" onClick={onNext} />
+      </span>
     </div>
   );
 }
@@ -114,15 +117,16 @@ export function ViewerModal({ showClose = true, showAction = true, showLeadingTo
             </h2>
             {showClose ? <OverlayClose className="ds-viewer-modal__close" onClose={onClose} /> : null}
           </div>
-          <div className="ds-viewer-modal__viewport" style={{ position: 'relative', display: 'flex', flexDirection: 'column', minHeight: tok('size-360'), overflow: 'hidden', background: tok('viewer-modal-viewport-color-bg-default') }}>
-            {content ?? <ContentPlaceholder style={{ background: 'transparent' }} />}
+          <div className="ds-viewer-modal__viewport" style={{ position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            {content ?? <ContentPlaceholder style={{ minHeight: VIEWER_SAMPLE_HEIGHT }} />}
             {showLeadingToolbar ? <div className="ds-viewer-modal__leadingToolbar" style={float('left')}>{leadingToolbar ?? <ViewerModalToolbar type="actions" />}</div> : null}
             {showTrailingToolbar ? (
               <div className="ds-viewer-modal__trailingToolbar" style={float('right')}>
                 {trailingToolbar ?? <ViewerModalToolbar type="page" currentPage={currentPage} totalPages={totalPages} />}
               </div>
             ) : null}
-            {showScrollbar ? <Scrollbar className="ds-viewer-modal__scrollbar" direction="vertical" size="large" length="auto" style={scrollbarOverlay} /> : null}
+            {/* Figma: 길 너비 10 · 막대 100 (예시 내용 638 기준) */}
+            {showScrollbar ? <Scrollbar className="ds-viewer-modal__scrollbar" direction="vertical" size="large" length="auto" thumbRatio={16} style={{ ...scrollbarOverlay, width: tok('size-10') }} /> : null}
           </div>
         </div>
         {showAction ? (
@@ -131,8 +135,8 @@ export function ViewerModal({ showClose = true, showAction = true, showLeadingTo
             <div className="ds-viewer-modal__actions" style={{ display: 'flex', gap: tok('overlay-group-space-gap') }}>
               {trailingActions ?? (
                 <>
-                  <Button appearance="secondary" size="xlarge" label="Button" onClick={onClose} />
-                  <Button appearance="primary" size="xlarge" label="Button" />
+                  <Button appearance="secondary" size="xlarge" label="취소" onClick={onClose} />
+                  <Button appearance="primary" size="xlarge" label="저장" />
                 </>
               )}
             </div>

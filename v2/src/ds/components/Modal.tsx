@@ -9,6 +9,10 @@ import { textStyle, tok } from '../shared';
 
 export type ModalSize = 'small' | 'medium' | 'large';
 
+/** Figma 예시 내용(_ContentPlaceholder) 높이: 슬롯에 내용을 넣지 않았을 때 그리는 자리 크기 (토큰 없음 · 예시 전용) */
+const SAMPLE_HEIGHT: Record<ModalSize, number> = { small: 450, medium: 450, large: 638 };
+export const VIEWER_SAMPLE_HEIGHT = SAMPLE_HEIGHT.large;
+
 export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'> {
   size?: ModalSize;
   /** 제목 오른쪽 닫기 버튼 */
@@ -28,10 +32,11 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   showBackdrop?: boolean;
 }
 
-/** Figma _ContentPlaceholder: 슬롯에 넣을 내용 자리 */
+/** Figma _ContentPlaceholder: 슬롯에 넣을 내용 자리 (회색 바탕 가운데 "Contents Area") */
 export function ContentPlaceholder({ label = 'Contents Area', minHeight, style }: { label?: string; minHeight?: string; style?: CSSProperties }) {
   return (
     <div
+      data-part="contentPlaceholder"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -40,11 +45,10 @@ export function ContentPlaceholder({ label = 'Contents Area', minHeight, style }
         width: '100%',
         minHeight,
         flex: 1,
-        border: `${tok('border-width-thin')} dashed ${tok('color-border-neutral-strong')}`,
-        borderRadius: tok('radius-small'),
-        background: tok('color-bg-neutral-faint'),
-        color: tok('color-fg-neutral-muted-default'),
-        ...textStyle('label-14-500'),
+        background: tok('color-t-gray-80'),
+        color: tok('color-gray-600'),
+        textAlign: 'center',
+        ...textStyle('label-13-400'),
         ...style,
       }}
     >
@@ -69,7 +73,8 @@ export const overlayBox: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   boxSizing: 'border-box',
-  maxWidth: '100%',
+  // 화면보다 넓어지지 않게 (부모 % 기준이면 미리보기 칸에서 Figma 너비보다 줄어든다)
+  maxWidth: '100vw',
   gap: tok('overlay-space-gap'),
   padding: `${tok('overlay-space-padding-y')} ${tok('overlay-space-padding-x')}`,
   borderRadius: tok('overlay-radius'),
@@ -119,7 +124,7 @@ export function Modal({ size = 'small', showClose = true, showAction = true, tit
             {showClose ? <OverlayClose className="ds-modal__close" onClose={onClose} /> : null}
           </div>
           <div className="ds-modal__content" style={{ display: 'flex', flexDirection: 'column' }}>
-            {content ?? <ContentPlaceholder minHeight={tok('size-274')} />}
+            {content ?? <ContentPlaceholder style={{ minHeight: SAMPLE_HEIGHT[size] }} />}
           </div>
         </div>
         {showAction ? (
@@ -128,8 +133,8 @@ export function Modal({ size = 'small', showClose = true, showAction = true, tit
             <div className="ds-modal__actions" style={{ display: 'flex', gap: tok('overlay-group-space-gap') }}>
               {trailingActions ?? (
                 <>
-                  <Button appearance="secondary" size="xlarge" label="Button" onClick={onClose} />
-                  <Button appearance="primary" size="xlarge" label="Button" />
+                  <Button appearance="secondary" size="xlarge" label="취소" onClick={onClose} />
+                  <Button appearance="primary" size="xlarge" label="저장" />
                 </>
               )}
             </div>

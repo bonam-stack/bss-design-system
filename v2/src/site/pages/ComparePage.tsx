@@ -48,7 +48,18 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
             <div key={v.key} className="cmp-row" data-variant={JSON.stringify(v.props)}>
               <span className="cmp-name">{Object.values(v.props).join(' · ')}</span>
               <span className="cmp-cell" data-side="react" {...{ inert: '' }}>
-                <Boundary>{C ? <C {...v.props} {...bools} {...texts} {...sample} /> : null}</Boundary>
+                <Boundary>
+                  {C ? (
+                    // 놓는 자리의 높이를 채우는 컴포넌트(meta.fill, 예: SidePanel)는 Figma 높이의 자리에 놓는다
+                    meta.fill && v.size ? (
+                      <span style={{ display: 'flex', height: v.size[1] }}>
+                        <C {...v.props} {...bools} {...texts} {...sample} />
+                      </span>
+                    ) : (
+                      <C {...v.props} {...bools} {...texts} {...sample} />
+                    )
+                  ) : null}
+                </Boundary>
               </span>
               <span className="cmp-cell" data-side="figma" {...{ inert: '' }}>
                 <FigmaView data={c} icons={sc.icons} selection={v.props} values={values} />
