@@ -81,6 +81,7 @@ export function LookupField({ value, defaultValue = '', onSearch, size = 'large'
         <div style={{ display: 'flex', flexDirection: 'column', gap: tok('lookup-field-helper-space-gap'), flex: '1 1 0', minWidth: MIN_INPUT }}>
           <div {...it.pointer} style={{ position: 'relative', display: 'flex' }}>
             <div
+              data-part="inputBox"
               style={{
                 flex: '1 1 0',
                 minWidth: 0,
@@ -99,6 +100,7 @@ export function LookupField({ value, defaultValue = '', onSearch, size = 'large'
               <input
                 {...input}
                 id={fid}
+                data-part="value"
                 type="text"
                 value={v}
                 readOnly
@@ -134,11 +136,13 @@ export function LookupField({ value, defaultValue = '', onSearch, size = 'large'
         </div>
         {(showActionButton ?? showSearchButton ?? true) ? (
           // 필드가 hover여도 버튼은 기본 모양, readOnly · disabled이면 비활성 모양 (DS 명세 notes)
-          actionType === 'round' ? (
+          <span data-part="searchButton" style={{ display: 'flex', flexShrink: 0 }}>
+            {actionType === 'round' ? (
             <Button type="round" appearance="base" size={size} label={actionLabel} state={locked ? 'disabled' : undefined} onClick={open} />
           ) : (
             <Button type="icon" appearance="base" size={size} icon="line/search" label="검색" state={locked ? 'disabled' : undefined} onClick={open} />
-          )
+            )}
+          </span>
         ) : null}
       </div>
     </div>

@@ -50,6 +50,26 @@
         "layer": "icon",
         "desc": "Basic 유형에서 텍스트 앞에 표시하며, 상태나 의미를 직관적으로 전달합니다. showLeadingIcon을 켜면 표시합니다."
       }
+    ],
+    "more": [
+      {
+        "type": "dot",
+        "tone": "highlight",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new",
+        "label": "신규"
+      },
+      {
+        "type": "count",
+        "tone": "highlight",
+        "size": "large",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new",
+        "count": "9"
+      }
     ]
   },
   "states": {

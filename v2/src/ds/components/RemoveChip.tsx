@@ -75,6 +75,7 @@ export function RemoveChip({ appearance = 'filled', selection, defaultSelection 
 
   return (
     <span
+      data-part="root"
       className={className}
       {...it.pointer}
       style={{
@@ -108,11 +109,16 @@ export function RemoveChip({ appearance = 'filled', selection, defaultSelection 
         }}
         style={{ ...bare, gap: tok('chip-remove-space-gap'), alignSelf: 'stretch', cursor: 'inherit' }}
       >
-        {showLeadingIcon ? <Icon name={leadingIcon} size={tok('chip-remove-icon-size')} /> : null}
-        <span>{label}</span>
-        {showCount ? <span style={{ ...textStyle('font-label-14-600'), fontVariantNumeric: 'tabular-nums', color: countFg }}>{count}</span> : null}
+        {showLeadingIcon ? (
+          <span data-part="IconSlot" style={{ display: 'flex' }}>
+            <Icon name={leadingIcon} size={tok('chip-remove-icon-size')} />
+          </span>
+        ) : null}
+        <span data-part="label">{label}</span>
+        {showCount ? <span data-part="_Item/RemoveChip/Count" style={{ ...textStyle('font-label-14-600'), fontVariantNumeric: 'tabular-nums', color: countFg }}>{count}</span> : null}
       </button>
-      {!on ? (
+      <span data-part="_Item/RemoveChip/Remove" style={{ display: 'flex' }}>
+        {!on ? (
         <Button type="iconPlain" size="medium" icon="line/close" label={removeLabel ?? `${label} 지우기`} disabled={off} onClick={onRemove} state={look === 'pressed' ? 'pressed' : undefined} />
       ) : (
         <button
@@ -127,7 +133,8 @@ export function RemoveChip({ appearance = 'filled', selection, defaultSelection 
           <Icon name="line/close" size={tok('chip-remove-icon-size')} />
           {rm.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
         </button>
-      )}
+        )}
+      </span>
       {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-remove-focus-ring-radius')} /> : null}
     </span>
   );

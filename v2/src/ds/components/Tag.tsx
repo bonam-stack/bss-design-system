@@ -19,6 +19,7 @@ export function Tag({ type = 'basic', appearance = 'filled', tone = 'highlight',
   const keyword = type === 'keyword';
   return (
     <span
+      data-part="root"
       {...rest}
       style={{
         display: 'inline-flex',
@@ -38,7 +39,7 @@ export function Tag({ type = 'basic', appearance = 'filled', tone = 'highlight',
         ...style,
       }}
     >
-      {label}
+      <span data-part="label">{label}</span>
     </span>
   );
 }

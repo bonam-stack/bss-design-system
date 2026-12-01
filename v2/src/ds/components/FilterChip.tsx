@@ -39,6 +39,7 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
     <button
       {...rest}
       type="button"
+      data-part="root"
       aria-pressed={on}
       disabled={off}
       className={className}
@@ -74,7 +75,7 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
         ...style,
       }}
     >
-      {label}
+      <span data-part="label">{label}</span>
       {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-filter-focus-ring-radius')} /> : null}
     </button>
   );
