@@ -82,3 +82,6 @@ Figma 컴포넌트(세트)를 포털 데이터 `v2/components/<key>/component.js
 - **2026-11-30 결과:** Button · Checkbox · Radio · RadioGroup · Divider · TextField · TextArea · PasswordField · HelperText 9개에서 변형 · 속성 · 토큰 · 글자 스타일이 같았다. 다른 곳은 아래뿐이었다.
   - HelperText 아이콘 위치: 저장소 쪽이 틀려서 고쳤다.
   - RadioGroup 슬롯 속성의 `preferredValues`: 변환기에 더했다.
+- **2026-12-01:** Steps · Pagination · Toolbar · Callout · Toast · Snackbar(BSS DS Library v2.0.1)를 같은 변환기로 추출했다.
+  - Steps · Pagination · Toolbar · Snackbar는 세트가 아닌 **단일 컴포넌트**(`figma.type: COMPONENT`)다. 변형은 컴포넌트 자신 하나(`props: {}`)이고, 속성 정의는 컴포넌트에서 읽는다(플러그인 shim · 추출 검사가 이 경우를 처리한다).
+  - 플러그인 결과는 한 번에 48KB까지라, 결과를 압축해 받아 풀었다.

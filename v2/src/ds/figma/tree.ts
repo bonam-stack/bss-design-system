@@ -143,6 +143,11 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
       const [ch, cv] = node.constraints || ['MIN', 'MIN'];
       place(ch, node.position[0], node.size[0], parent.size[0], 'left', 'right', 'width', css, node.visible === false);
       place(cv, node.position[1], node.size[1], parent.size[1], 'top', 'bottom', 'height', css, node.visible === false);
+    } else if (parent && parent.layout && !css.position) {
+      // Figma는 레이어 순서대로 쌓는다. 앞 형제가 절대 위치(예: Callout background)면 CSS에서는 그것이 위에 칠해지므로
+      // 뒤에 오는 흐름 안 레이어도 위치를 줘서 순서대로 쌓이게 한다
+      const sibs = parent.children || [];
+      if (sibs.slice(0, sibs.indexOf(node)).some((s) => s.position)) css.position = 'relative';
     }
   }
 

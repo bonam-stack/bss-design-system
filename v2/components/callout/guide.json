@@ -1,0 +1,129 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Callout 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "피드백",
+  "overview": "Callout은 화면 안의 안내 사항을 바탕 색과 앞 아이콘으로 눈에 띄게 전하는 컴포넌트입니다. 화면 흐름 안에 머무르며, 사용자가 닫기 전까지 사라지지 않습니다. 잠깐 보였다 사라지는 결과 알림은 Toast · Snackbar를 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Callout을 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "tone": "info",
+      "layout": "vertical"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Leading Icon",
+        "layer": "iconBox",
+        "desc": "안내 성격을 나타내는 앞 아이콘입니다. 색은 tone을 따릅니다 (showLeadingIcon)."
+      },
+      {
+        "n": 2,
+        "name": "Title",
+        "layer": "title",
+        "desc": "안내 제목입니다 (label/15/600). vertical에서만 끌 수 있습니다 (showTitle)."
+      },
+      {
+        "n": 3,
+        "name": "Description",
+        "layer": "description",
+        "desc": "안내 본문입니다 (label/14/400, showDescription)."
+      },
+      {
+        "n": 4,
+        "name": "Close",
+        "layer": "closeBox",
+        "desc": "안내를 닫는 버튼입니다 (showClose)."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다. tone 7종 × layout 2종 = 14개 변형입니다.",
+    "groups": [
+      {
+        "title": "Tone",
+        "lead": "안내의 성격에 따라 바탕 색과 앞 아이콘 색을 바꿉니다.",
+        "rows": [
+          {
+            "name": "Neutral",
+            "props": {
+              "tone": "neutral",
+              "layout": "vertical"
+            },
+            "desc": "일반 안내입니다."
+          },
+          {
+            "name": "Info",
+            "props": {
+              "tone": "info",
+              "layout": "vertical"
+            },
+            "desc": "참고 정보입니다."
+          },
+          {
+            "name": "Success",
+            "props": {
+              "tone": "success",
+              "layout": "vertical"
+            },
+            "desc": "완료 · 정상 처리를 알립니다."
+          },
+          {
+            "name": "Attention",
+            "props": {
+              "tone": "attention",
+              "layout": "vertical"
+            },
+            "desc": "확인이 필요한 사항을 알립니다."
+          },
+          {
+            "name": "Warning",
+            "props": {
+              "tone": "warning",
+              "layout": "vertical"
+            },
+            "desc": "주의가 필요한 사항을 알립니다."
+          },
+          {
+            "name": "Danger",
+            "props": {
+              "tone": "danger",
+              "layout": "vertical"
+            },
+            "desc": "오류 · 위험을 알립니다."
+          },
+          {
+            "name": "Highlight",
+            "props": {
+              "tone": "highlight",
+              "layout": "vertical"
+            },
+            "desc": "강조해서 알릴 사항입니다."
+          }
+        ]
+      },
+      {
+        "title": "Layout",
+        "lead": "제목과 본문을 놓는 방식입니다.",
+        "rows": [
+          {
+            "name": "Horizontal",
+            "props": {
+              "tone": "info",
+              "layout": "horizontal"
+            },
+            "desc": "제목 옆에 본문을 한 줄로 둡니다. 제목은 늘 보이고(showTitle 쓰지 않음), 바탕은 showBackground로 끌 수 있습니다."
+          },
+          {
+            "name": "Vertical",
+            "props": {
+              "tone": "info",
+              "layout": "vertical"
+            },
+            "desc": "제목 줄 아래 본문을 둡니다. 바탕은 늘 깔리고(showBackground 쓰지 않음), 제목은 showTitle로 끌 수 있습니다."
+          }
+        ]
+      }
+    ]
+  }
+}

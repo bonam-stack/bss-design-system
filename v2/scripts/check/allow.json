@@ -9,6 +9,9 @@
     ],
     "Toolbar.tsx": [
       "width: 120"
+    ],
+    "Snackbar.tsx": [
+      "width: 506"
     ]
   },
   "figmaCompare": {
@@ -24,6 +27,10 @@
     "helper-text": {
       "showCount": 2,
       "why": "글자 수 칸: React는 실제 값(0 / -), Figma는 자리 표시 글자(count / max)"
+    },
+    "pagination": {
+      "*": 1,
+      "why": "첫 쪽에서 React는 처음 · 이전 버튼을 끈 상태(disabled, 회색)로 그리고, Figma 기본 그림은 기본 상태로 그린다"
     }
   }
 }

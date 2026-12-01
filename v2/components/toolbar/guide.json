@@ -1,0 +1,58 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Toolbar 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "내비게이션",
+  "overview": "Toolbar는 단계 진행 정보(제목 · Steps · 단계 수)와 보기 도구(배율 선택 · 버튼 · 토글 버튼)를 하나의 막대에 모아 두는 컴포넌트입니다. 화면 위에 떠 있도록 바탕 색과 그림자(shadow/medium)를 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Toolbar를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {},
+    "parts": [
+      {
+        "n": 1,
+        "name": "Title",
+        "layer": "title",
+        "desc": "작업 이름입니다 (label/14/600)."
+      },
+      {
+        "n": 2,
+        "name": "Steps",
+        "layer": "Steps",
+        "desc": "단계 진행을 보여 주는 Steps 컴포넌트입니다. 구성은 Steps 문서를 따릅니다."
+      },
+      {
+        "n": 3,
+        "name": "Step Count",
+        "layer": "stepCount",
+        "desc": "지금 단계 / 전체 단계 수입니다. 숫자는 자리 폭이 같은 글꼴(tabular)로 씁니다."
+      },
+      {
+        "n": 4,
+        "name": "Divider",
+        "layer": "Divider",
+        "desc": "단계 정보와 보기 도구를 나누는 세로 구분선입니다."
+      },
+      {
+        "n": 5,
+        "name": "Select",
+        "layer": "Select",
+        "desc": "배율 등 보기 값을 고르는 선택 필드(medium)입니다."
+      },
+      {
+        "n": 6,
+        "name": "Button",
+        "layer": "Button",
+        "desc": "보기 동작 버튼(square · base · medium)입니다."
+      },
+      {
+        "n": 7,
+        "name": "Toggle Button",
+        "layer": "_Item/Toolbar/ToggleButton",
+        "desc": "켜고 끄는 보기 도구(예: 화면 이동)입니다. 켜면 selected 색을 씁니다."
+      }
+    ]
+  },
+  "notes": [
+    "Figma Toolbar는 단일 컴포넌트이고 속성은 title · currentStep · totalSteps(글)입니다. React에서는 단계 수로 안의 Steps도 함께 그리며, 배율(zoom) · 버튼(viewLabel) · 이동 토글(panMode)을 속성으로 받습니다.",
+    "Select는 v2 컴포넌트 목록에 아직 없어 Toolbar 안에서 같은 토큰(select · field)으로 그립니다."
+  ]
+}

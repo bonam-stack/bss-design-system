@@ -59,6 +59,7 @@ export function Snackbar({ title = 'Title', statuses = SAMPLE, children, showAct
       style={{
         display: 'flex',
         alignItems: 'center',
+        width: 506 /* Figma 예시 너비 (레이아웃 · style로 바꾼다) */,
         gap: tok('snackbar-space-gap'),
         padding: `${tok('snackbar-space-padding-y')} ${tok('snackbar-space-padding-x')}`,
         borderRadius: tok('snackbar-radius'),
