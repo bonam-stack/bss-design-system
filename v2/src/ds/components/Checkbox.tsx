@@ -43,7 +43,7 @@ export function Checkbox({ selection, defaultSelection = 'unchecked', onSelectio
     <label
       className={className}
       {...it.pointer}
-      style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('checkbox-space-gap'), minHeight: s.minH, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}
+      style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('checkbox-space-gap'), minHeight: showLabel ? s.minH : undefined, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}
     >
       <input
         {...input}

@@ -34,6 +34,7 @@ function Link({ item, state, ring, onClick }: { item: BreadcrumbItem; state?: Lo
   const look: Look = state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
   return (
     <a
+      data-part="item"
       href={item.href ?? '#'}
       onClick={onClick}
       {...it.pointer}
@@ -65,9 +66,13 @@ export function Breadcrumb({ items = SAMPLE, onNavigate, state, showFocus = fals
           const current = i === items.length - 1;
           return (
             <li key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: tok('breadcrumb-group-space-gap') }}>
-              {i > 0 ? <Icon name="line/chevron-right" size={tok('breadcrumb-separator-size')} color={tok('breadcrumb-separator-color-fg-default')} /> : null}
+              {i > 0 ? (
+                <span data-part="separator" style={{ display: 'inline-flex' }}>
+                  <Icon name="line/chevron-right" size={tok('breadcrumb-separator-size')} color={tok('breadcrumb-separator-color-fg-default')} />
+                </span>
+              ) : null}
               {current ? (
-                <span aria-current="page" style={{ ...textStyle('font-label-14-400'), color: tok('breadcrumb-current-label-color-fg-default'), whiteSpace: 'nowrap' }}>
+                <span data-part="current" aria-current="page" style={{ ...textStyle('font-label-14-400'), color: tok('breadcrumb-current-label-color-fg-default'), whiteSpace: 'nowrap' }}>
                   {x.label}
                 </span>
               ) : (

@@ -15,7 +15,9 @@
     "lead": "Tabs를 이루는 필수/선택 요소의 구조를 말합니다.",
     "example": {
       "type": "underline",
-      "size": "large"
+      "size": "large",
+      "showCount": true,
+      "showFocus": true
     },
     "parts": [
       {
@@ -47,6 +49,12 @@
         "name": "Focus Ring (Optional)",
         "layer": "focusRing",
         "desc": "키보드로 포커스를 이동했을 때 Tab 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
+      }
+    ],
+    "more": [
+      {
+        "type": "contained",
+        "size": "medium"
       }
     ]
   },

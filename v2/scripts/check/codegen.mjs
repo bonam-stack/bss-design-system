@@ -30,7 +30,7 @@ export default async function codegen(site, b) {
   } catch (e) {
     r.fail(`context-menu: 생성 코드 문법 오류 · ${e.message.split('\n')[0]}`);
   }
-  const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  const p = await b.newPage({ viewport: { width: 2400, height: 2000 } });
   const scratch = await b.newPage();
   await p.goto(site + '#overview');
   await p.waitForTimeout(500);

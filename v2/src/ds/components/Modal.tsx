@@ -61,7 +61,7 @@ export function ContentPlaceholder({ label = 'Contents Area', minHeight, style }
 export function OverlayBackdrop({ on, children }: { on: boolean; children: ReactNode }) {
   if (!on) return <>{children}</>;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', width: '100%', padding: tok('space-24'), background: tok('overlay-backdrop-color-bg-default') }}>
+    <div data-part="dim" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', width: '100%', padding: tok('space-24'), background: tok('overlay-backdrop-color-bg-default') }}>
       {children}
     </div>
   );

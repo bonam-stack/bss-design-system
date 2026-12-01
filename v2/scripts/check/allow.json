@@ -26,5 +26,13 @@
       "*": 1,
       "why": "DS 토큰 파일 alert-content-space-gap = 8, Figma 변수 alert/content/space/gap = 12 (토큰 파일은 DS 전달본이라 고치지 않음 · DS 담당 확인 필요)"
     }
+  },
+  "codegen": {
+    "alert": 1,
+    "viewer-modal": 1,
+    "why": {
+      "alert": "DS 토큰 파일과 Figma의 alert-content-space-gap 값 차이 (figmaCompare와 같은 이유)",
+      "viewer-modal": "스크롤바 막대 길이(Figma 예시 100)는 부품(Scrollbar) 속성으로 옮기지 않는다 · 막대 위 모서리 33점"
+    }
   }
 }

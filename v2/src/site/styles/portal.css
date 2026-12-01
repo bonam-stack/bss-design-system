@@ -227,6 +227,9 @@ button.chip { height: 28px; padding: 0 12px; font: inherit; font-size: 12px; }
 .cmp-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: #1c1f23; }
 .cmp-name { font: 12px/1.4 var(--mono); color: #5f6673; overflow-wrap: anywhere; }
 .cmp-cell { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: 8px; }
+/* 넓은 컴포넌트: React 칸 아래에 Figma 칸 */
+.cmp-row.wide { grid-template-columns: 200px minmax(0, 1fr); }
+.cmp-row.wide > .cmp-cell[data-side=figma] { grid-column: 2; }
 @media (max-width: 700px) { .cmp-row { grid-template-columns: 1fr; } }
 
 /* ---------- UX 가이드 (guides/ux-pattern) ---------- */

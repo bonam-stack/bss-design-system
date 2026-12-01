@@ -13,7 +13,9 @@
   "anatomy": {
     "title": "Anatomy (구성)",
     "lead": "Viewer Modal을 이루는 필수/선택 요소의 구조를 말합니다.",
-    "example": {},
+    "example": {
+      "showBackdrop": true
+    },
     "parts": [
       {
         "n": 1,

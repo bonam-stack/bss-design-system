@@ -113,6 +113,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
       aria-disabled={off || undefined}
       tabIndex={selected ? 0 : -1}
       data-last={last || undefined}
+      data-part={selected ? (type === 'contained' ? 'border' : 'indicator') : undefined}
       onClick={() => !off && onSelect()}
       onKeyDown={onKey}
       {...it.pointer}
@@ -133,8 +134,8 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
         ...box,
       }}
     >
-      <span style={{ ...text, whiteSpace: 'nowrap' }}>{item.label}</span>
-      {type === 'underline' && showCount && item.count !== undefined ? <Badge type="count" size="small" emphasis="subtle" tone={selected ? 'highlight' : 'neutral'} state={off ? 'disabled' : 'default'} count={String(item.count)} style={{ fontVariantNumeric: 'tabular-nums' }} /> : null}
+      <span data-part="label" style={{ ...text, whiteSpace: 'nowrap' }}>{item.label}</span>
+      {type === 'underline' && showCount && item.count !== undefined ? <Badge data-part="countBadge" type="count" size="small" emphasis="subtle" tone={selected ? 'highlight' : 'neutral'} state={off ? 'disabled' : 'default'} count={String(item.count)} style={{ fontVariantNumeric: 'tabular-nums' }} /> : null}
       {(showFocus && selected) || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
     </button>
   );

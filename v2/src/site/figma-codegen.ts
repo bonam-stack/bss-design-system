@@ -81,9 +81,11 @@ interface Ctx {
   multiSlot: boolean;
   inSlot: boolean;
   /** 슬롯 안에 반복해 넣는 항목 → 같은 파일의 작은 컴포넌트 (세트 이름 → 코드 이름 · 코드) */
-  subs: Map<string, { name: string; code: string; texts: Map<string, string>; bools: Map<string, string>; vkeys: string[] }>;
+  subs: Map<string, { name: string; code: string; texts: Map<string, string>; bools: Map<string, string>; vkeys: string[]; sizeAtUse?: { width: boolean; height: boolean } }>;
   /** 이 컴포넌트 안의 모든 레이어 (반복 항목 찾기) */
   all: Layer[];
+  /** 슬롯 항목 컴포넌트에서 인스턴스마다 크기가 다른 축: 루트에 두지 않고 쓰는 자리에서 준다 */
+  skipRoot?: { width: boolean; height: boolean };
 }
 
 // 경로 구분자: 레이어 이름에 / 가 들어갈 수 있다 (_Item/TextField/InputText)
@@ -251,8 +253,8 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
   }
   // 고정 크기: 그 축이 FIXED인 변형의 값만
   const fixed = (n: Layer, idx: 0 | 1) => (n.sizing || ['FIXED', 'FIXED'])[idx] === 'FIXED' && (isRoot || n.type !== 'TEXT');
-  put('width', (n) => (fixed(n, 0) ? n.variables?.width : undefined), (n) => (fixed(n, 0) ? n.size[0] : undefined));
-  put('height', (n) => (fixed(n, 1) ? n.variables?.height : undefined), (n) => (fixed(n, 1) ? n.size[1] : undefined));
+  if (!(isRoot && ctx.skipRoot?.width)) put('width', (n) => (fixed(n, 0) ? n.variables?.width : undefined), (n) => (fixed(n, 0) ? n.size[0] : undefined));
+  if (!(isRoot && ctx.skipRoot?.height)) put('height', (n) => (fixed(n, 1) ? n.variables?.height : undefined), (n) => (fixed(n, 1) ? n.size[1] : undefined));
   put('minWidth', V('minWidth'), (n) => n.minMaxWidth?.[0] ?? undefined);
   put('minHeight', V('minHeight'), (n) => n.minMaxHeight?.[0] ?? undefined);
   if (typeof base.radius === 'number' || base.variables?.cornerRadius) put('borderRadius', V('cornerRadius'), (n) => (typeof n.radius === 'number' ? n.radius : undefined));
@@ -267,7 +269,24 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
     const color = se || `${q(solid(base.strokes)!.color)} /* 토큰 없음 */`;
     const we = unify(ctx, tokVals(V('strokeWeight')), tokExpr(ctx), tokLit) || num(typeof base.strokeWeight === 'number' ? base.strokeWeight : 1);
     const zero = base.size[0] === 0 || base.size[1] === 0;
-    if (zero) {
+    if (Array.isArray(base.strokeWeight) && !zero) {
+      // 변마다 다른 두께(예: 아래만 2 · 위 · 오른쪽만 1): Figma처럼 테두리로 (너비에 포함)
+      const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
+      // 토큰이 있는 변은 tok(), 없는 변은 그 값(0이면 "0") — 식으로 묶어 템플릿에 넣는다
+      const parts = sides.map((side, i) => {
+        const vals = nodes.map((n) => {
+          if (!n) return undefined;
+          const vr = n.variables?.[`stroke${side}Weight`];
+          if (vr) return tokOf(vr);
+          const w = Array.isArray(n.strokeWeight) ? n.strokeWeight[i] : (n.strokeWeight ?? 0);
+          return w ? `${w}px` : NONE;
+        });
+        const e = unify(ctx, vals, (inner) => `tok(${inner})`, (v) => (v === NONE ? q('0') : /px$/.test(v) ? q(v) : `tok(${q(v)})`));
+        return e ? `\${${e}}` : '0';
+      });
+      if (parts.some((x) => x.includes('px'))) ctx.notes.push(`테두리 두께 일부가 토큰 없이 값으로 들어감: ${base.name}`);
+      out.push(['boxSizing', q('border-box')], ['borderStyle', q('solid')], ['borderColor', color], ['borderWidth', `\`${parts.join(' ')}\``]);
+    } else if (zero) {
       // 두께 0인 선: 선 방향의 테두리 하나 (변형마다 방향 · 점선이 바뀌면 속성으로)
       const side = unify(ctx, nodes.map((n) => (n ? (n.size[0] === 0 ? 'borderLeft' : 'borderTop') : undefined)), (i) => i, (v) => q(v))!;
       const dash = unify(ctx, nodes.map((n) => (n ? (n.dash?.length ? 'dashed' : 'solid') : undefined)), (i) => i, (v) => q(v))!;
@@ -298,14 +317,20 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
     const te = unify(ctx, fillNone(nodes.map((n) => (n?.styles?.text ? `font-${kebab(n.styles.text.replace(/\//g, '-'))}` : undefined))), (inner) => `textStyle(${inner})`, (v) => (v === NONE ? 'undefined' : `textStyle(${q(v)})`));
     if (te) out.push(['', te.startsWith('textStyle(') && !te.includes('?') ? `...${te}` : `...(${te})`]);
     out.push(['whiteSpace', q(base.text?.autoResize === 'WIDTH_AND_HEIGHT' ? 'nowrap' : 'normal')]);
+    const ta = unify(ctx, nodes.map((n) => (n?.text?.align?.[0] ? ({ LEFT: 'left', CENTER: 'center', RIGHT: 'right', JUSTIFIED: 'justify' } as Record<string, string>)[n.text.align[0]] : undefined)), (i) => i, (v) => q(v));
+    if (ta && ta !== '"left"') out.push(['textAlign', ta]);
   }
   if ((base.children || []).some((c) => c.position)) out.push(['position', q('relative')]);
   if (base.position && parent.find(Boolean) && (!pAuto || true)) {
     out.push(['position', q('absolute')]);
     const [h, v] = base.constraints || ['MIN', 'MIN'];
     const pb = parent.find(Boolean)!;
-    out.push([h === 'MAX' ? 'right' : 'left', num(h === 'MAX' ? pb.size[0] - base.position[0] - base.size[0] : base.position[0])]);
-    out.push([v === 'MAX' ? 'bottom' : 'top', num(v === 'MAX' ? pb.size[1] - base.position[1] - base.size[1] : base.position[1])]);
+    const right = pb.size[0] - base.position[0] - base.size[0], bottom = pb.size[1] - base.position[1] - base.size[1];
+    // STRETCH: 양쪽에 붙여 부모와 함께 늘어난다
+    if (h === 'STRETCH') out.push(['left', num(base.position[0])], ['right', num(right)]);
+    else out.push([h === 'MAX' ? 'right' : 'left', num(h === 'MAX' ? right : base.position[0])]);
+    if (v === 'STRETCH') out.push(['top', num(base.position[1])], ['bottom', num(bottom)]);
+    else out.push([v === 'MAX' ? 'bottom' : 'top', num(v === 'MAX' ? bottom : base.position[1])]);
   }
   return out;
 }
@@ -336,10 +361,10 @@ function presence(ctx: Ctx, nodes: (Layer | undefined)[]): Expr | null {
 
 /** 재사용 컴포넌트 · 아이콘에 붙일 자리 스타일 (부모 안에서 늘이기 · 절대 위치) */
 const PLACE = new Set(['flex', 'alignSelf', 'flexShrink', 'position', 'left', 'right', 'top', 'bottom']);
-function placeStyle(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefined)[]): string | null {
+function placeStyle(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefined)[], extra: string[] = []): string | null {
   if (!parent.some(Boolean)) return null;
   const notes = ctx.notes.length;
-  const s = styleOf(ctx, nodes, parent, false).filter(([k]) => PLACE.has(k));
+  const s = styleOf(ctx, nodes, parent, false).filter(([k]) => PLACE.has(k) || extra.includes(k));
   ctx.notes.length = notes; // 컴포넌트 안쪽 값 메모는 버린다 (그 컴포넌트가 정한다)
   return s.length ? styleText(s) : null;
 }
@@ -400,7 +425,8 @@ function el(ctx: Ctx, maps: Map<string, Layer>[], path: string, indent: string, 
       const e = unify(ctx, nodes.map((n) => (n ? String(!!within(n, (x) => x.propRefs?.visible === ref && x.visible !== false)) : undefined)), (i) => i, (v) => v);
       if (e) attrs.push(e === 'true' ? id : `${id}={${e}}`);
     }
-    const place = placeStyle(ctx, nodes, parent);
+    const extra = [...(sub.sizeAtUse?.width ? ['width'] : []), ...(sub.sizeAtUse?.height ? ['height'] : [])];
+    const place = placeStyle(ctx, nodes, parent, extra);
     if (place) attrs.push(`style=${place}`);
     return wrap(`${indent}<${sub.name} ${part}${attrs.length ? ' ' + attrs.join(' ') : ''} />`);
   }
@@ -480,10 +506,13 @@ function subComponent(ctx: Ctx, setName: string) {
     (n.children || []).forEach(walk);
   };
   inst.forEach(walk);
-  const entry = { name, code: '', texts, bools, vkeys };
+  const entry: { name: string; code: string; texts: Map<string, string>; bools: Map<string, string>; vkeys: string[]; sizeAtUse?: { width: boolean; height: boolean } } = { name, code: '', texts, bools, vkeys };
   ctx.subs.set(setName, entry);
   const vprops = vkeys.map((k) => ({ name: k, id: camel(k), options: [...new Set(inst.map((n) => parse(n)[k]).filter(Boolean))] }));
   const sctx: Ctx = { ...ctx, variants: inst.map((l, i) => ({ nodeId: l.id || String(i), key: '', props: parse(l), layer: l })), vprops, stateId: null, look: null, bools, texts, inSlot: false, slot: false, slotNames: new Set(), multiSlot: false, needsKebab: false };
+  const differs = (i: 0 | 1) => new Set(inst.filter((l) => (l.sizing || ['FIXED', 'FIXED'])[i] === 'FIXED').map((l) => l.variables?.[i ? 'height' : 'width'] || l.size[i])).size > 1;
+  sctx.skipRoot = { width: differs(0), height: differs(1) };
+  entry.sizeAtUse = sctx.skipRoot;
   const maps = inst.map((l) => pathMap(l));
   const jsx = el(sctx, maps, '', '    ', true);
   if (sctx.needsKebab) ctx.needsKebab = true;

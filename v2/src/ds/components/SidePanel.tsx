@@ -72,7 +72,8 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
       </div>
       <div className="ds-side-panel__content" style={{ position: 'relative', display: 'flex', flexDirection: 'column', flex: 1, minHeight: tok('size-360'), overflow: 'auto' }}>
         {content ?? <ContentPlaceholder style={{ borderRadius: 0 }} />}
-        {showScrollbar ? <Scrollbar className="ds-side-panel__scrollbar" direction="vertical" size="medium" length="auto" style={scrollbarOverlay} /> : null}
+        {/* Figma 예시: 길 698 안에 막대 60 (위아래 여백 2) */}
+        {showScrollbar ? <Scrollbar className="ds-side-panel__scrollbar" direction="vertical" size="medium" length="auto" thumbRatio={8.65} style={scrollbarOverlay} /> : null}
       </div>
       <div
         className="ds-side-panel__footer"
