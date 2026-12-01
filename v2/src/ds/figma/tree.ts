@@ -108,7 +108,9 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     const dir = parent && parent.layout ? parent.layout.mode : null;
     const [sw, sh] = node.sizing || ['FIXED', 'FIXED'];
     const axis = (sizing: string, prop: 'width' | 'height', isMain: boolean, field: string) => {
-      if (sizing === 'FIXED') {
+      // FILL인데 흐름 배치 부모가 없으면(맨 위 변형 · 그리드 안), 내용 없는 프레임이 HUG면 Figma 크기를 그대로 쓴다
+      const empty = sizing === 'HUG' && node.type !== 'TEXT' && !(node.children || []).length;
+      if (sizing === 'FIXED' || (sizing === 'FILL' && !dir) || empty) {
         css[prop] = v(node, field, px(node.size[prop === 'width' ? 0 : 1]));
         if (dir) css['flex-shrink'] = '0';
       } else if (sizing === 'FILL' && dir) {

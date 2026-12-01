@@ -59,7 +59,9 @@ export function Stripe({ tone = 'info', message = '메시지를 입력하세요.
         padding: `${tok('space-16')} ${tok('space-20')}`,
         borderRadius: tok('radius-8'),
         background: tok(t.bg),
-        boxShadow: `inset 0 0 0 ${tok('border-width-thin')} ${tok(t.border)}, ${tok('shadow-xsmall')}`,
+        // Figma는 테두리를 자리에 넣는다 (테두리 1 + 안쪽 여백)
+        border: `${tok('border-width-thin')} solid ${tok(t.border)}`,
+        boxShadow: tok('shadow-xsmall'),
         ...style,
       }}
     >

@@ -40,6 +40,11 @@
     "toolbar": {
       "*": 1,
       "why": "단계 수 숫자: 텍스트 스타일 label/14/tabular/500을 React는 tabular-nums로 그리고(22px), Figma 원본 그리기는 일반 숫자로 그린다(21px · 실제 Figma 23px)"
+    },
+    "stripe": {
+      "*": 4,
+      "showClose": 4,
+      "why": "Figma는 테두리를 자리에 넣어(strokesIncludedInLayout) 너비가 2 넓다. Figma 비교 그림은 테두리를 자리에 넣지 않아 2 좁게 그린다 (React가 Figma 원본 249와 같다)"
     }
   }
 }

@@ -9,9 +9,9 @@ export interface ScrollbarProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'large' | 'medium';
   /** 모양을 이 상태로 고정 (문서 예시용) */
   state?: 'default' | 'hover' | 'pressed';
-  /** 길(track) 길이. 기본: 가로 100% · 세로 274 크기 토큰 */
+  /** 길(track) 길이. 기본 Figma 200. 자리를 채우려면 '100%' (또는 겹쳐 놓을 때 'auto') */
   length?: string;
-  /** 막대 길이 (길 안쪽 대비 %, 보이는 비율) */
+  /** 막대 길이 (길 안쪽 대비 %, 보이는 비율). 기본은 Figma 예시 막대 */
   thumbRatio?: number;
   /** 막대 위치 (0~100, 스크롤 위치) */
   position?: number;
@@ -20,13 +20,18 @@ export interface ScrollbarProps extends HTMLAttributes<HTMLDivElement> {
 /** 내용 영역 오른쪽에 겹쳐 놓는 세로 스크롤바 자리 (부모는 position: relative). length="auto"와 함께 쓴다 (SidePanel · ViewerModal) */
 export const scrollbarOverlay: CSSProperties = { position: 'absolute', top: 0, right: 0, bottom: 0, pointerEvents: 'none' };
 
-export function Scrollbar({ direction = 'horizontal', size = 'large', state, length, thumbRatio = 40, position = 0, style, ...rest }: ScrollbarProps) {
+/** 막대 길이 기본값: Figma 예시 막대 (길 안쪽 대비 %, 가로 large 160 · medium 120 · 세로 large 100 · medium 60) */
+const THUMB = { horizontal: { large: 85.1, medium: 61.2 }, vertical: { large: 53.2, medium: 30.6 } };
+/** Figma 기본 길이 200 */
+const DEFAULT_LENGTH = `calc(${tok('size-40')} * 5)`;
+
+export function Scrollbar({ direction = 'horizontal', size = 'large', state, length, thumbRatio, position = 0, style, ...rest }: ScrollbarProps) {
   const it = useInteraction();
   const look = state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
   const h = direction === 'horizontal';
   const thick = tok(`scrollbar-${size}-size`);
   const pad = tok(h ? `scrollbar-${size}-space-padding-x` : `scrollbar-${size}-space-padding-y`);
-  const ratio = Math.max(0, Math.min(100, thumbRatio));
+  const ratio = Math.max(0, Math.min(100, thumbRatio ?? THUMB[direction][size]));
   const offset = ((100 - ratio) * Math.max(0, Math.min(100, position))) / 100;
 
   return (
@@ -41,9 +46,8 @@ export function Scrollbar({ direction = 'horizontal', size = 'large', state, len
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
-        width: h ? length ?? '100%' : `calc(${thick} * 2)`,
-        minWidth: h && length == null ? tok('size-274') : undefined,
-        height: h ? `calc(${thick} * 2)` : length ?? tok('size-274'),
+        width: h ? length ?? DEFAULT_LENGTH : `calc(${thick} * 2)`,
+        height: h ? `calc(${thick} * 2)` : length ?? DEFAULT_LENGTH,
         padding: h ? `0 ${pad}` : `${pad} 0`,
         background: tok('scrollbar-track-color-bg-default'),
         ...style,
