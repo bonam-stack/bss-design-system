@@ -5,7 +5,7 @@
 // 포털 미리보기 안에 보이도록 화면 오른쪽에 고정(fixed)하지 않고 제자리에 그린다. 화면에 붙이는 위치는 쓰는 쪽이 정한다.
 import { useId } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
-import { Badge } from '../parts/Badge';
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { ContentPlaceholder, escToClose } from './Modal';
 import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';

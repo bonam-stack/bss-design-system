@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
 import { FocusRing, textStyle, tok, tokState, useInteraction } from '../shared';
-import { Badge } from '../parts/Badge';
+import { Badge } from './Badge';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
 export type TabsType = 'underline' | 'contained' | 'anchor';

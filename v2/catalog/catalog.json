@@ -848,6 +848,45 @@
       "group": "컨테이너"
     },
     {
+      "code": "c-chip",
+      "kind": "comp",
+      "name": "FilterChip",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "필터 전환·입력값 표시",
+      "variants": "filter · input",
+      "nameKo": "필터 칩",
+      "group": "입력",
+      "key": "filter-chip"
+    },
+    {
+      "code": "c-badge",
+      "kind": "comp",
+      "name": "Badge",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "처리 상태 표시",
+      "variants": "basic · dotted",
+      "nameKo": "배지",
+      "group": "피드백·알림",
+      "key": "badge"
+    },
+    {
+      "code": "c-tag",
+      "kind": "comp",
+      "name": "Tag",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "분류·속성 표시",
+      "variants": "keyword",
+      "nameKo": "태그",
+      "group": "리스트",
+      "key": "tag"
+    },
+    {
       "code": "c-steps",
       "kind": "comp",
       "name": "Steps",
@@ -911,6 +950,32 @@
       "key": "toast",
       "nameKo": "토스트",
       "group": "피드백"
+    },
+    {
+      "code": "c-lookup-field",
+      "kind": "comp",
+      "name": "LookupField",
+      "nameKo": "조회 필드",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "lookup-field",
+      "group": "입력",
+      "meaning": "정해진 데이터 중 하나를 자동완성 · 찾기 팝업으로 찾아 지정",
+      "variants": "none · attention · required"
+    },
+    {
+      "code": "c-remove-chip",
+      "kind": "comp",
+      "name": "RemoveChip",
+      "nameKo": "삭제 칩",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "remove-chip",
+      "group": "입력",
+      "meaning": "선택한 값을 표시하고 지울 수 있게 할 때 씁니다",
+      "variants": "filled · outlined"
     },
     {
       "code": "c-snackbar",
