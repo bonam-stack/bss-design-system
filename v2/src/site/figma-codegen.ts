@@ -321,6 +321,13 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
     if (ta && ta !== '"left"') out.push(['textAlign', ta]);
   }
   if ((base.children || []).some((c) => c.position)) out.push(['position', q('relative')]);
+  // Figma는 레이어 순서대로 쌓는다. 앞 형제가 절대 위치(예: Callout 배경)면 흐름 안 레이어도 위치를 줘서 그 위에 오게
+  const pb0 = parent.find(Boolean);
+  if (!base.position && pb0?.layout) {
+    const sibs = pb0.children || [];
+    const at = sibs.findIndex((x) => x.name === base.name);
+    if (at > 0 && sibs.slice(0, at).some((x) => x.position)) out.push(['position', q('relative')]);
+  }
   if (base.position && parent.find(Boolean) && (!pAuto || true)) {
     out.push(['position', q('absolute')]);
     const [h, v] = base.constraints || ['MIN', 'MIN'];

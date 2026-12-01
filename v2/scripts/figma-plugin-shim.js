@@ -93,8 +93,8 @@ async function pluginToRest(root) {
       if (Object.keys(pr).length) o.componentPropertyReferences = pr;
     }
     if (n.boundVariables && Object.keys(n.boundVariables).length) o.boundVariables = n.boundVariables;
-    // 속성 정의: 세트, 또는 세트에 속하지 않은 단일 컴포넌트 (세트 안 변형은 읽으면 오류)
-    if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && !(n.parent && n.parent.type === 'COMPONENT_SET'))) o.componentPropertyDefinitions = n.componentPropertyDefinitions;
+    // 속성 정의: 세트, 또는 세트에 들지 않은 단일 컴포넌트 (Steps · Pagination처럼 변형 없는 컴포넌트)
+    if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && !(n.parent && n.parent.type === 'COMPONENT_SET') && !idPrefix)) o.componentPropertyDefinitions = n.componentPropertyDefinitions;
     if (n.type === 'COMPONENT' || n.type === 'COMPONENT_SET') await addComp(n.type === 'COMPONENT' ? n : null);
     if ('children' in n) {
       let src = n.children;

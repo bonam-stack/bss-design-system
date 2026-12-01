@@ -1,0 +1,40 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Snackbar 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "피드백",
+  "overview": "Snackbar는 작업 결과를 잠시 알리면서 처리 현황(건수)과 후속 액션을 함께 주는 컴포넌트입니다. 제목 아래에 신청 · 정상처리 · 오류 건수 등을 두고, 오른쪽에 버튼 1개와 닫기를 둡니다. 한 줄 결과만 알리면 Toast를 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Snackbar를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {},
+    "parts": [
+      {
+        "n": 1,
+        "name": "Title",
+        "layer": "title",
+        "desc": "결과 제목입니다 (label/14/700)."
+      },
+      {
+        "n": 2,
+        "name": "Status Content",
+        "layer": "statusContent",
+        "desc": "처리 현황을 넣는 슬롯입니다. 항목(_Item/Snackbar/Status)마다 이름(label/13/500)과 건수(label/14/500)를 두고, 건수 색은 tone(info · success · danger)을 따릅니다. 비우면 제목만 보입니다."
+      },
+      {
+        "n": 3,
+        "name": "Action",
+        "layer": "actionGroup",
+        "desc": "후속 액션 버튼(round · large) 1개입니다 (showAction)."
+      },
+      {
+        "n": 4,
+        "name": "Close",
+        "layer": "closeBox",
+        "desc": "알림을 닫는 버튼입니다 (showClose)."
+      }
+    ]
+  },
+  "notes": [
+    "Figma Snackbar는 단일 컴포넌트이고 처리 현황은 statusContent 슬롯에 넣습니다. React에서는 statuses 배열(tone · label · count)로 그리며, 앞 항목이 있으면 점(separator)으로 나눕니다.",
+    "어두운 바탕 위 버튼 · 닫기는 snackbar/actionGroup 토큰으로 바탕 · 테두리 · 글자색을 덮어 씁니다."
+  ]
+}

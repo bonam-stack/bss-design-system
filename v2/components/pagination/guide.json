@@ -1,0 +1,56 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Pagination 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "내비게이션",
+  "overview": "Pagination은 목록 · 표 아래에서 쪽을 넘기는 컴포넌트입니다. 가운데에 쪽 번호를 두고 양옆에 처음 · 이전 · 다음 · 마지막 버튼을 둡니다. 지금 쪽은 브랜드 색으로 강조하고, 쪽이 많으면 처음 · 끝 쪽을 남기고 가운데를 줄임(…)으로 줄입니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Pagination을 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {},
+    "parts": [
+      {
+        "n": 1,
+        "name": "Boundary Control",
+        "layer": "control",
+        "desc": "처음 · 마지막 쪽으로 가는 버튼입니다. showBoundaryControls로 켜고 끕니다."
+      },
+      {
+        "n": 2,
+        "name": "Page Items",
+        "layer": "pageItems",
+        "desc": "쪽 번호(label/13/500)를 넣는 슬롯입니다. 지금 쪽은 pagination/current 색을 씁니다."
+      },
+      {
+        "n": 3,
+        "name": "Ellipsis",
+        "layer": "ellipsis",
+        "desc": "건너뛴 쪽을 나타내는 줄임 표시입니다. 누를 수 없습니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "Pagination에는 변형이 없고, 처음 · 마지막 버튼을 켜고 끄는 속성만 있습니다.",
+    "groups": [
+      {
+        "title": "Boundary Controls",
+        "lead": "쪽이 많아 처음 · 마지막으로 바로 가야 하는 목록에서 켭니다.",
+        "rows": [
+          {
+            "name": "On",
+            "props": {},
+            "desc": "처음 · 이전 · 다음 · 마지막 버튼을 모두 둡니다 (기본)."
+          },
+          {
+            "name": "Off",
+            "props": {},
+            "desc": "이전 · 다음 버튼만 둡니다. 쪽이 적은 목록에 씁니다."
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "React에서는 page(지금 쪽) · total(전체 쪽 수) · onPageChange로 씁니다. 첫 쪽에서는 처음 · 이전, 끝 쪽에서는 다음 · 마지막 버튼을 끈 상태(disabled)로 그립니다. Figma 기본 그림은 첫 쪽에서도 버튼을 기본 상태로 그려 이 부분이 다릅니다.",
+    "쪽이 11쪽을 넘으면 번호 칸 9개 + 줄임 + 끝 쪽(또는 처음 쪽 + 줄임 + 번호 7개 + 줄임 + 끝 쪽)으로 줄입니다."
+  ]
+}

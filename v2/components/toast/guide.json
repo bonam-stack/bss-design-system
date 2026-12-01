@@ -1,0 +1,76 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Toast 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "피드백",
+  "overview": "Toast는 작업 결과를 한 줄로 잠시 알리는 컴포넌트입니다. 화면 흐름을 막지 않고 잠깐 보였다 사라지며, 액션 · 닫기 버튼은 두지 않습니다. 사용자가 결과를 보고 무언가를 해야 하면 Snackbar를 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Toast를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "status": "success"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Status Icon",
+        "layer": "icon",
+        "desc": "결과 유형을 나타내는 색 아이콘입니다. default에는 두지 않습니다."
+      },
+      {
+        "n": 2,
+        "name": "Message",
+        "layer": "message",
+        "desc": "한 줄 결과 문구입니다 (label/14/500)."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "결과 유형(status)에 따라 앞 아이콘이 바뀝니다.",
+    "groups": [
+      {
+        "title": "Status",
+        "lead": "바탕은 모두 같은 어두운 색이고, 앞 아이콘으로 유형을 구분합니다.",
+        "rows": [
+          {
+            "name": "Default",
+            "props": {
+              "status": "default"
+            },
+            "desc": "아이콘 없이 문구만 보입니다."
+          },
+          {
+            "name": "Success",
+            "props": {
+              "status": "success"
+            },
+            "desc": "정상 처리 결과입니다."
+          },
+          {
+            "name": "Warning",
+            "props": {
+              "status": "warning"
+            },
+            "desc": "주의가 필요한 결과입니다."
+          },
+          {
+            "name": "Danger",
+            "props": {
+              "status": "danger"
+            },
+            "desc": "실패 · 오류 결과입니다. 보조기기에 바로 읽힙니다(role=alert)."
+          },
+          {
+            "name": "Loading",
+            "props": {
+              "status": "loading"
+            },
+            "desc": "처리 중임을 알립니다."
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "보이는 시간과 위치(화면 아래 가운데 등)는 쓰는 화면이 정합니다. 컴포넌트는 모양만 그립니다."
+  ]
+}
