@@ -32,7 +32,7 @@ export function Toast({ status = 'default', message = 'Message', className, styl
         ...style,
       }}
     >
-      {status !== 'default' ? <Icon name={ICON[status]} size={tok('toast-icon-size')} /> : null}
+      {status !== 'default' ? <span data-part="icon" style={{ display: 'flex', flexShrink: 0 }}><Icon name={ICON[status]} size={tok('toast-icon-size')} /></span> : null}
       <span data-part="message" style={{ ...textStyle('label-14-500'), color: tok('toast-color-fg-default'), whiteSpace: 'nowrap' }}>{message}</span>
     </div>
   );

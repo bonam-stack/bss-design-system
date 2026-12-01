@@ -74,6 +74,7 @@ function ToggleButton({ pressed, onChange, label, icon }: { pressed: boolean; on
   return (
     <button
       type="button"
+      data-part="toggleButton"
       aria-pressed={pressed}
       aria-label={label}
       onClick={() => onChange(!pressed)}
@@ -148,7 +149,7 @@ export function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', 
             onZoomChange?.(v);
           }}
         />
-        <Button type="square" appearance="base" size="medium" label={viewLabel} onClick={onViewClick} />
+        <Button type="square" appearance="base" size="medium" label={viewLabel} onClick={onViewClick} data-part="viewButton" />
         <ToggleButton
           label="화면 이동"
           icon="line/hand-grab"

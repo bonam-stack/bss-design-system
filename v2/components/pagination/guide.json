@@ -10,7 +10,7 @@
       {
         "n": 1,
         "name": "Boundary Control",
-        "layer": "_Item/Pagination/Control",
+        "layer": "control",
         "desc": "처음 · 마지막 쪽으로 가는 버튼입니다. showBoundaryControls로 켜고 끕니다."
       },
       {
@@ -22,7 +22,7 @@
       {
         "n": 3,
         "name": "Ellipsis",
-        "layer": "_Item/Pagination/Page",
+        "layer": "ellipsis",
         "desc": "건너뛴 쪽을 나타내는 줄임 표시입니다. 누를 수 없습니다."
       }
     ]
