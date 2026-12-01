@@ -744,6 +744,19 @@
       "group": "입력"
     },
     {
+      "code": "c-tabs",
+      "kind": "comp",
+      "name": "Tabs",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "컨텐트 묶음 전환 · 안에 슬롯이 있는 컨테이너형",
+      "variants": "line · contained",
+      "nameKo": "탭",
+      "group": "내비게이션",
+      "key": "tabs"
+    },
+    {
       "code": "c-radio",
       "kind": "comp",
       "name": "Radio",
@@ -835,6 +848,19 @@
       "group": "컨테이너"
     },
     {
+      "code": "c-breadcrumb",
+      "kind": "comp",
+      "name": "Breadcrumb",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "현재 위치 경로",
+      "variants": "-",
+      "nameKo": "브레드크럼",
+      "group": "내비게이션",
+      "key": "breadcrumb"
+    },
+    {
       "code": "c-page-header",
       "kind": "comp",
       "name": "PageHeader",
@@ -845,6 +871,71 @@
       "variants": "-",
       "nameKo": "페이지 헤더",
       "group": "내비게이션"
+    },
+    {
+      "code": "c-popup",
+      "kind": "comp",
+      "name": "Modal",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "어두운 배경·머리·본문·하단 버튼으로 구성된 컨테이너형 · 안은 l-popup 규칙",
+      "variants": "fixed · utility · full",
+      "nameKo": "모달",
+      "group": "컨테이너",
+      "key": "modal"
+    },
+    {
+      "code": "c-dialog",
+      "kind": "comp",
+      "name": "Dialog",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "실행 전 확인",
+      "variants": "confirm · alert",
+      "nameKo": "다이얼로그",
+      "group": "컨테이너",
+      "key": "dialog"
+    },
+    {
+      "code": "c-alert",
+      "kind": "comp",
+      "name": "Alert",
+      "nameKo": "알림창",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "alert",
+      "group": "피드백·알림",
+      "meaning": "반드시 확인해야 하는 정보를 알리고 확인만 받을 때 씁니다",
+      "variants": ""
+    },
+    {
+      "code": "c-viewer-modal",
+      "kind": "comp",
+      "name": "ViewerModal",
+      "nameKo": "뷰어 모달",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "viewer-modal",
+      "group": "컨테이너",
+      "meaning": "문서나 이미지를 크게 확인할 때 씁니다",
+      "variants": ""
+    },
+    {
+      "code": "c-side-panel",
+      "kind": "comp",
+      "name": "SidePanel",
+      "nameKo": "사이드 패널",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "side-panel",
+      "group": "컨테이너",
+      "meaning": "현재 화면 맥락을 유지한 채 추가 정보를 확인하거나 입력할 때 씁니다",
+      "variants": ""
     }
   ],
   "slots": [

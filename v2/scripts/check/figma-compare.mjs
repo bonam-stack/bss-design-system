@@ -37,7 +37,7 @@ async function settle(p) {
   await p.waitForTimeout(400);
 }
 
-async function compareOnce(p, scratch, site, key, flag) {
+export async function compareOnce(p, scratch, site, key, flag) {
   // 같은 주소면 화면 상태(켠 토글)가 남으므로 매번 새로 불러온다
   await p.goto(`${site}#compare-${key}`);
   await p.reload();

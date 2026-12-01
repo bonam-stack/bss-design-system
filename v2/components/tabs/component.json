@@ -1,0 +1,2703 @@
+{
+  "schemaVersion": 2,
+  "key": "tabs",
+  "name": "Tabs",
+  "description": "탭 목록입니다. type 3종: underline·contained는 같은 영역의 콘텐츠를 전환하고, anchor는 화면 안의 위치로 이동합니다. size는 type별로 정해져 있습니다(underline=large·medium, contained=medium, anchor=small). tabItems 슬롯에는 type에 맞는 _Item/Tabs/* 아이템을 넣고, selection·state·showFocus는 각 아이템에서 설정합니다. 색상·치수는 tab/* 배리어블에 연결합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "7242:1095",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=7242-1095",
+    "page": {
+      "nodeId": "3936:36446",
+      "name": "    ❖ Tabs "
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "ds": {
+    "specs": [
+      "tab-underline",
+      "tab-contained",
+      "tab-anchor"
+    ],
+    "structure": "28. Tabs"
+  },
+  "props": [
+    {
+      "name": "tabItems",
+      "figmaName": "tabItems#3963:3",
+      "type": "slot",
+      "default": null
+    },
+    {
+      "name": "type",
+      "figmaName": "type",
+      "type": "variant",
+      "default": "underline",
+      "options": [
+        "underline",
+        "contained",
+        "anchor"
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "large",
+      "options": [
+        "large",
+        "medium",
+        "small"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "7242:1096",
+      "key": "35201af62332fa6e1b48f0135b06862d20407f77",
+      "props": {
+        "type": "underline",
+        "size": "large"
+      },
+      "size": [
+        273,
+        56
+      ],
+      "layer": {
+        "id": "7242:1096",
+        "name": "type=underline, size=large",
+        "type": "COMPONENT",
+        "size": [
+          273,
+          56
+        ],
+        "position": [
+          80,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "children": [
+          {
+            "id": "7242:1097",
+            "name": "tabItems",
+            "type": "SLOT",
+            "size": [
+              273,
+              56
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "tabItems#3963:3"
+            },
+            "children": [
+              {
+                "id": "7242:1098",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  91,
+                  56
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "tab/selected/indicator/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:868",
+                  "name": "size=large, selection=selected, state=default",
+                  "key": "cfdb9ff51f658d82c50eb370371c90aec69b5ba6",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/large/size/height",
+                  "strokeBottomWeight": "tab/underline/indicator/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1098;7242:869",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      31,
+                      26
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "tab/selected/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/18/700"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 18,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 26
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/18/700/letterSpacing",
+                      "fontSize[0]": "font/label/18/700/size",
+                      "fontFamily[0]": "font/label/18/700/family",
+                      "lineHeight[0]": "font/label/18/700/lineHeight",
+                      "fontWeight[0]": "font/label/18/700/weight"
+                    }
+                  },
+                  {
+                    "id": "I7242:1098;7242:870",
+                    "name": "Badge",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        4,
+                        0,
+                        4
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      16,
+                      null
+                    ],
+                    "radius": 9999,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E1E3FF",
+                        "variable": "badge/counter/highlight/subtle/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7275:773",
+                      "name": "type=count, tone=highlight, size=small, state=default, emphasis=subtle, indicator=new",
+                      "key": "29645b8534e69802a9f20745cd9380b3f2cf7344",
+                      "set": {
+                        "id": "7261:300",
+                        "name": "Badge",
+                        "key": "c548cfb920533937d99520be8f159be652be0bac"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showCount#3960:50"
+                    },
+                    "variables": {
+                      "paddingLeft": "badge/counter/small/space/paddingX",
+                      "paddingRight": "badge/counter/small/space/paddingX",
+                      "height": "badge/counter/small/size/height",
+                      "minWidth": "badge/counter/small/size/minWidth",
+                      "cornerRadius": "badge/counter/radius"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1098;7242:870;7275:774",
+                        "name": "count",
+                        "type": "TEXT",
+                        "size": [
+                          8,
+                          16
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#3617CE",
+                            "variable": "badge/counter/highlight/subtle/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/12/500"
+                        },
+                        "text": {
+                          "characters": "0",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 12,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 16
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "count#7277:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/12/500/letterSpacing",
+                          "fontSize[0]": "font/label/12/500/size",
+                          "fontFamily[0]": "font/label/12/500/family",
+                          "lineHeight[0]": "font/label/12/500/lineHeight",
+                          "fontWeight[0]": "font/label/12/500/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "7242:1099",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  91,
+                  56
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:852",
+                  "name": "size=large, selection=unselected, state=default",
+                  "key": "0068f90fda8f9befcf6bce1e37bf18f732a14637",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/large/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1099;7242:853",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      31,
+                      26
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/18/700"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 18,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 26
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/18/700/letterSpacing",
+                      "fontSize[0]": "font/label/18/700/size",
+                      "fontFamily[0]": "font/label/18/700/family",
+                      "lineHeight[0]": "font/label/18/700/lineHeight",
+                      "fontWeight[0]": "font/label/18/700/weight"
+                    }
+                  },
+                  {
+                    "id": "I7242:1099;7242:854",
+                    "name": "Badge",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        4,
+                        0,
+                        4
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      16,
+                      null
+                    ],
+                    "radius": 9999,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#03182E14",
+                        "variable": "badge/counter/neutral/subtle/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7275:797",
+                      "name": "type=count, tone=neutral, size=small, state=default, emphasis=subtle, indicator=new",
+                      "key": "a3232687b7d562f70bb7b9cf8c040e0107218ae3",
+                      "set": {
+                        "id": "7261:300",
+                        "name": "Badge",
+                        "key": "c548cfb920533937d99520be8f159be652be0bac"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showCount#3960:50"
+                    },
+                    "variables": {
+                      "paddingLeft": "badge/counter/small/space/paddingX",
+                      "paddingRight": "badge/counter/small/space/paddingX",
+                      "height": "badge/counter/small/size/height",
+                      "minWidth": "badge/counter/small/size/minWidth",
+                      "cornerRadius": "badge/counter/radius"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1099;7242:854;7275:798",
+                        "name": "count",
+                        "type": "TEXT",
+                        "size": [
+                          8,
+                          16
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "badge/counter/neutral/subtle/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/12/500"
+                        },
+                        "text": {
+                          "characters": "0",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 12,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 16
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "count#7277:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/12/500/letterSpacing",
+                          "fontSize[0]": "font/label/12/500/size",
+                          "fontFamily[0]": "font/label/12/500/family",
+                          "lineHeight[0]": "font/label/12/500/lineHeight",
+                          "fontWeight[0]": "font/label/12/500/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "7242:1100",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  91,
+                  56
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:852",
+                  "name": "size=large, selection=unselected, state=default",
+                  "key": "0068f90fda8f9befcf6bce1e37bf18f732a14637",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/large/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1100;7242:853",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      31,
+                      26
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/18/700"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 18,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 26
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/18/700/letterSpacing",
+                      "fontSize[0]": "font/label/18/700/size",
+                      "fontFamily[0]": "font/label/18/700/family",
+                      "lineHeight[0]": "font/label/18/700/lineHeight",
+                      "fontWeight[0]": "font/label/18/700/weight"
+                    }
+                  },
+                  {
+                    "id": "I7242:1100;7242:854",
+                    "name": "Badge",
+                    "type": "INSTANCE",
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        4,
+                        0,
+                        4
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      16,
+                      null
+                    ],
+                    "radius": 9999,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#03182E14",
+                        "variable": "badge/counter/neutral/subtle/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7275:797",
+                      "name": "type=count, tone=neutral, size=small, state=default, emphasis=subtle, indicator=new",
+                      "key": "a3232687b7d562f70bb7b9cf8c040e0107218ae3",
+                      "set": {
+                        "id": "7261:300",
+                        "name": "Badge",
+                        "key": "c548cfb920533937d99520be8f159be652be0bac"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showCount#3960:50"
+                    },
+                    "variables": {
+                      "paddingLeft": "badge/counter/small/space/paddingX",
+                      "paddingRight": "badge/counter/small/space/paddingX",
+                      "height": "badge/counter/small/size/height",
+                      "minWidth": "badge/counter/small/size/minWidth",
+                      "cornerRadius": "badge/counter/radius"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1100;7242:854;7275:798",
+                        "name": "count",
+                        "type": "TEXT",
+                        "size": [
+                          8,
+                          16
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "badge/counter/neutral/subtle/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/12/500"
+                        },
+                        "text": {
+                          "characters": "0",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Medium",
+                          "fontWeight": 500,
+                          "fontSize": 12,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 16
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "count#7277:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/12/500/letterSpacing",
+                          "fontSize[0]": "font/label/12/500/size",
+                          "fontFamily[0]": "font/label/12/500/family",
+                          "lineHeight[0]": "font/label/12/500/lineHeight",
+                          "fontWeight[0]": "font/label/12/500/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7242:1101",
+      "key": "df835b2490659b2d85a5a018333a6424ccd4b68c",
+      "props": {
+        "type": "underline",
+        "size": "medium"
+      },
+      "size": [
+        192,
+        40
+      ],
+      "layer": {
+        "id": "7242:1101",
+        "name": "type=underline, size=medium",
+        "type": "COMPONENT",
+        "size": [
+          192,
+          40
+        ],
+        "position": [
+          108,
+          196
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "children": [
+          {
+            "id": "7242:1102",
+            "name": "tabItems",
+            "type": "SLOT",
+            "size": [
+              192,
+              40
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "tabItems#3963:3"
+            },
+            "children": [
+              {
+                "id": "7242:1103",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  64,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "tab/selected/indicator/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:900",
+                  "name": "size=medium, selection=selected, state=default",
+                  "key": "b809fb674b6245a187aa82bad4cba8387c44c8ef",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/medium/size/height",
+                  "strokeBottomWeight": "tab/underline/indicator/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1103;7242:901",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      24,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "tab/selected/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/14/600"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                      "fontSize[0]": "font/label/14/600/size",
+                      "fontFamily[0]": "font/label/14/600/family",
+                      "lineHeight[0]": "font/label/14/600/lineHeight",
+                      "fontWeight[0]": "font/label/14/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1104",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  64,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:884",
+                  "name": "size=medium, selection=unselected, state=default",
+                  "key": "b0e04820dea1133bd8ccde24bb99a1de05e735ce",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/medium/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1104;7242:885",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      24,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/14/600"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                      "fontSize[0]": "font/label/14/600/size",
+                      "fontFamily[0]": "font/label/14/600/family",
+                      "lineHeight[0]": "font/label/14/600/lineHeight",
+                      "fontWeight[0]": "font/label/14/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1105",
+                "name": "_Item/Tabs/Underline",
+                "type": "INSTANCE",
+                "size": [
+                  64,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:884",
+                  "name": "size=medium, selection=unselected, state=default",
+                  "key": "b0e04820dea1133bd8ccde24bb99a1de05e735ce",
+                  "set": {
+                    "id": "7242:851",
+                    "name": "_Item/Tabs/Underline",
+                    "key": "c4cd8e7d5a6d170916784f8ef7e9fb0166b57984"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/underline/space/gap",
+                  "paddingLeft": "tab/underline/space/paddingX",
+                  "paddingRight": "tab/underline/space/paddingX",
+                  "height": "tab/underline/medium/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1105;7242:885",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      24,
+                      20
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/14/600"
+                    },
+                    "text": {
+                      "characters": "Tab",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:48"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/14/600/letterSpacing",
+                      "fontSize[0]": "font/label/14/600/size",
+                      "fontFamily[0]": "font/label/14/600/family",
+                      "lineHeight[0]": "font/label/14/600/lineHeight",
+                      "fontWeight[0]": "font/label/14/600/weight"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7242:1106",
+      "key": "214ff4365c31e7a6e9bfba8e739f208a88cf5f42",
+      "props": {
+        "type": "contained",
+        "size": "medium"
+      },
+      "size": [
+        219,
+        40
+      ],
+      "layer": {
+        "id": "7242:1106",
+        "name": "type=contained, size=medium",
+        "type": "COMPONENT",
+        "size": [
+          219,
+          40
+        ],
+        "position": [
+          473,
+          198
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "children": [
+          {
+            "id": "7242:1107",
+            "name": "tabItems",
+            "type": "SLOT",
+            "size": [
+              219,
+              40
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "tabItems#3963:3"
+            },
+            "children": [
+              {
+                "id": "7242:1108",
+                "name": "_Item/Tabs/Contained",
+                "type": "INSTANCE",
+                "size": [
+                  73,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "tab/contained/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "tab/contained/selected/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  2,
+                  1,
+                  0,
+                  1
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:980",
+                  "name": "position=left, selection=selected, state=default",
+                  "key": "2ab84abb7341d749e1980f7f7dfd93e95434c6e3",
+                  "set": {
+                    "id": "7242:963",
+                    "name": "_Item/Tabs/Contained",
+                    "key": "0d033e0dc530653885a4392d42dbea48419188c0"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/contained/space/gap",
+                  "paddingLeft": "tab/contained/space/paddingX",
+                  "paddingRight": "tab/contained/space/paddingX",
+                  "height": "tab/contained/size/height",
+                  "strokeTopWeight": "tab/contained/indicator/borderWidth",
+                  "strokeLeftWeight": "tab/contained/borderWidth",
+                  "strokeRightWeight": "tab/contained/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1108;7242:981",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      33,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "tab/selected/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/16/600"
+                    },
+                    "text": {
+                      "characters": "Item",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:67"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                      "fontSize[0]": "font/label/16/600/size",
+                      "fontFamily[0]": "font/label/16/600/family",
+                      "lineHeight[0]": "font/label/16/600/lineHeight",
+                      "fontWeight[0]": "font/label/16/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1109",
+                "name": "_Item/Tabs/Contained",
+                "type": "INSTANCE",
+                "size": [
+                  73,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "tab/contained/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#C4C9CF",
+                    "variable": "tab/contained/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:992",
+                  "name": "position=right, selection=unselected, state=default",
+                  "key": "eab966294401360ff5b72959aa02fbb1711ad404",
+                  "set": {
+                    "id": "7242:963",
+                    "name": "_Item/Tabs/Contained",
+                    "key": "0d033e0dc530653885a4392d42dbea48419188c0"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/contained/space/gap",
+                  "paddingLeft": "tab/contained/space/paddingX",
+                  "paddingRight": "tab/contained/space/paddingX",
+                  "height": "tab/contained/size/height",
+                  "strokeTopWeight": "tab/contained/borderWidth",
+                  "strokeRightWeight": "tab/contained/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1109;7242:993",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      33,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/16/600"
+                    },
+                    "text": {
+                      "characters": "Item",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:67"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                      "fontSize[0]": "font/label/16/600/size",
+                      "fontFamily[0]": "font/label/16/600/family",
+                      "lineHeight[0]": "font/label/16/600/lineHeight",
+                      "fontWeight[0]": "font/label/16/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1110",
+                "name": "_Item/Tabs/Contained",
+                "type": "INSTANCE",
+                "size": [
+                  73,
+                  40
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    20,
+                    0,
+                    20
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#00000000",
+                    "variable": "tab/contained/color/bg/default"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#C4C9CF",
+                    "variable": "tab/contained/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:992",
+                  "name": "position=right, selection=unselected, state=default",
+                  "key": "eab966294401360ff5b72959aa02fbb1711ad404",
+                  "set": {
+                    "id": "7242:963",
+                    "name": "_Item/Tabs/Contained",
+                    "key": "0d033e0dc530653885a4392d42dbea48419188c0"
+                  }
+                },
+                "variables": {
+                  "itemSpacing": "tab/contained/space/gap",
+                  "paddingLeft": "tab/contained/space/paddingX",
+                  "paddingRight": "tab/contained/space/paddingX",
+                  "height": "tab/contained/size/height",
+                  "strokeTopWeight": "tab/contained/borderWidth",
+                  "strokeRightWeight": "tab/contained/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1110;7242:993",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      33,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/16/600"
+                    },
+                    "text": {
+                      "characters": "Item",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#3960:67"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                      "fontSize[0]": "font/label/16/600/size",
+                      "fontFamily[0]": "font/label/16/600/family",
+                      "lineHeight[0]": "font/label/16/600/lineHeight",
+                      "fontWeight[0]": "font/label/16/600/weight"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7242:1111",
+      "key": "b1edf55dd9e17e2e70f09e8e33d8c4d1d3c1049e",
+      "props": {
+        "type": "anchor",
+        "size": "small"
+      },
+      "size": [
+        281,
+        52
+      ],
+      "layer": {
+        "id": "7242:1111",
+        "name": "type=anchor, size=small",
+        "type": "COMPONENT",
+        "size": [
+          281,
+          52
+        ],
+        "position": [
+          812,
+          318
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "children": [
+          {
+            "id": "7242:1112",
+            "name": "tabItems",
+            "type": "SLOT",
+            "size": [
+              281,
+              52
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 24,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "tabItems#3963:3"
+            },
+            "variables": {
+              "itemSpacing": "tab/anchor/group/space/gap"
+            },
+            "children": [
+              {
+                "id": "7242:1113",
+                "name": "_Item/Tabs/Anchor",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  52
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "tab/selected/indicator/color/border/default"
+                  }
+                ],
+                "strokeWeight": [
+                  0,
+                  0,
+                  3,
+                  0
+                ],
+                "strokeAlign": "INSIDE",
+                "main": {
+                  "id": "7242:1055",
+                  "name": "selection=selected, state=default",
+                  "key": "f7ce7b5ecb27c0e5a1322c8d533d04a215666fc0",
+                  "set": {
+                    "id": "7242:1051",
+                    "name": "_Item/Tabs/Anchor",
+                    "key": "344111b60a30b1662c250b6f8122c6da9610ca36"
+                  }
+                },
+                "variables": {
+                  "height": "tab/anchor/size/height",
+                  "strokeBottomWeight": "tab/anchor/indicator/borderWidth"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1113;7242:1056",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      37,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "tab/selected/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/600"
+                    },
+                    "text": {
+                      "characters": "Label",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#4163:11"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/600/letterSpacing",
+                      "fontSize[0]": "font/label/15/600/size",
+                      "fontFamily[0]": "font/label/15/600/family",
+                      "lineHeight[0]": "font/label/15/600/lineHeight",
+                      "fontWeight[0]": "font/label/15/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1115",
+                "name": "_Item/Tabs/Anchor",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  52
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:1052",
+                  "name": "selection=unselected, state=default",
+                  "key": "8973e1ee9c7d2c4bdce0d143174dca16bf91df6f",
+                  "set": {
+                    "id": "7242:1051",
+                    "name": "_Item/Tabs/Anchor",
+                    "key": "344111b60a30b1662c250b6f8122c6da9610ca36"
+                  }
+                },
+                "variables": {
+                  "height": "tab/anchor/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1115;7242:1053",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      37,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/600"
+                    },
+                    "text": {
+                      "characters": "Label",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#4163:11"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/600/letterSpacing",
+                      "fontSize[0]": "font/label/15/600/size",
+                      "fontFamily[0]": "font/label/15/600/family",
+                      "lineHeight[0]": "font/label/15/600/lineHeight",
+                      "fontWeight[0]": "font/label/15/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1117",
+                "name": "_Item/Tabs/Anchor",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  52
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:1052",
+                  "name": "selection=unselected, state=default",
+                  "key": "8973e1ee9c7d2c4bdce0d143174dca16bf91df6f",
+                  "set": {
+                    "id": "7242:1051",
+                    "name": "_Item/Tabs/Anchor",
+                    "key": "344111b60a30b1662c250b6f8122c6da9610ca36"
+                  }
+                },
+                "variables": {
+                  "height": "tab/anchor/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1117;7242:1053",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      37,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/600"
+                    },
+                    "text": {
+                      "characters": "Label",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#4163:11"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/600/letterSpacing",
+                      "fontSize[0]": "font/label/15/600/size",
+                      "fontFamily[0]": "font/label/15/600/family",
+                      "lineHeight[0]": "font/label/15/600/lineHeight",
+                      "fontWeight[0]": "font/label/15/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1119",
+                "name": "_Item/Tabs/Anchor",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  52
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:1052",
+                  "name": "selection=unselected, state=default",
+                  "key": "8973e1ee9c7d2c4bdce0d143174dca16bf91df6f",
+                  "set": {
+                    "id": "7242:1051",
+                    "name": "_Item/Tabs/Anchor",
+                    "key": "344111b60a30b1662c250b6f8122c6da9610ca36"
+                  }
+                },
+                "variables": {
+                  "height": "tab/anchor/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1119;7242:1053",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      37,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/600"
+                    },
+                    "text": {
+                      "characters": "Label",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#4163:11"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/600/letterSpacing",
+                      "fontSize[0]": "font/label/15/600/size",
+                      "fontFamily[0]": "font/label/15/600/family",
+                      "lineHeight[0]": "font/label/15/600/lineHeight",
+                      "fontWeight[0]": "font/label/15/600/weight"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7242:1121",
+                "name": "_Item/Tabs/Anchor",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  52
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "CENTER",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "7242:1052",
+                  "name": "selection=unselected, state=default",
+                  "key": "8973e1ee9c7d2c4bdce0d143174dca16bf91df6f",
+                  "set": {
+                    "id": "7242:1051",
+                    "name": "_Item/Tabs/Anchor",
+                    "key": "344111b60a30b1662c250b6f8122c6da9610ca36"
+                  }
+                },
+                "variables": {
+                  "height": "tab/anchor/size/height"
+                },
+                "children": [
+                  {
+                    "id": "I7242:1121;7242:1053",
+                    "name": "label",
+                    "type": "TEXT",
+                    "size": [
+                      37,
+                      24
+                    ],
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#697582",
+                        "variable": "tab/label/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "label/15/600"
+                    },
+                    "text": {
+                      "characters": "Label",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "SemiBold",
+                      "fontWeight": 600,
+                      "fontSize": 15,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ],
+                      "autoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "label#4163:11"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/label/15/600/letterSpacing",
+                      "fontSize[0]": "font/label/15/600/size",
+                      "fontFamily[0]": "font/label/15/600/family",
+                      "lineHeight[0]": "font/label/15/600/lineHeight",
+                      "fontWeight[0]": "font/label/15/600/weight"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "badge/counter/highlight/subtle/color/bg/default",
+      "css": "--badge-counter-highlight-subtle-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E1E3FF",
+      "alias": "color/bg/brand/strong",
+      "key": "76cf09584539571c4ad67af0abb723c3783e4ccc"
+    },
+    {
+      "figma": "badge/counter/highlight/subtle/color/fg/default",
+      "css": "--badge-counter-highlight-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/fg/brand/strong/default",
+      "key": "ee46bc814d519c1ed62471e3c2fe03af468bd4c7"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/bg/default",
+      "css": "--badge-counter-neutral-subtle-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E14",
+      "alias": "color/grayAlpha/8",
+      "key": "bb3035a6f7613e05f8e5d27c8f33156a397f6d9f"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/fg/default",
+      "css": "--badge-counter-neutral-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "ef4d9635b2f3ff4bdf9b9f1be88eab7fd5b04b6e"
+    },
+    {
+      "figma": "badge/counter/radius",
+      "css": "--badge-counter-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "401d77e3294a0528333d8cbf445565e574a4462b"
+    },
+    {
+      "figma": "badge/counter/small/size/height",
+      "css": "--badge-counter-small-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "a11e89d36ce00d2931ca2549b7c5c6c4da3aa343"
+    },
+    {
+      "figma": "badge/counter/small/size/minWidth",
+      "css": "--badge-counter-small-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "6ba8dd4ab3bbcdda9b5232580ccbe1be8e348032"
+    },
+    {
+      "figma": "badge/counter/small/space/paddingX",
+      "css": "--badge-counter-small-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "94b5559db7dc68cae3a62f76dde860c490f52ff1"
+    },
+    {
+      "figma": "font/label/12/500/family",
+      "css": "--font-label-12-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "70e998f1f01f3e835d988a0471a52d36a0b1de4a"
+    },
+    {
+      "figma": "font/label/12/500/letterSpacing",
+      "css": "--font-label-12-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "9145e31dbbf8a597966709496a78116aee71ecbf"
+    },
+    {
+      "figma": "font/label/12/500/lineHeight",
+      "css": "--font-label-12-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "7541fa9c677032e79dcae0030640c60ebeea0864"
+    },
+    {
+      "figma": "font/label/12/500/size",
+      "css": "--font-label-12-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "1394f379bd2a0d930d73741b66d72ddfe92bb0a6"
+    },
+    {
+      "figma": "font/label/12/500/weight",
+      "css": "--font-label-12-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "3a7a883c9240c0a99fb981f39eb627dcbfb85e07"
+    },
+    {
+      "figma": "font/label/14/600/family",
+      "css": "--font-label-14-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "9be2bb9039177321f622c55bb6562dd22f5bd29c"
+    },
+    {
+      "figma": "font/label/14/600/letterSpacing",
+      "css": "--font-label-14-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "05a715170317161c6c3a227a33c5ad9981e4e684"
+    },
+    {
+      "figma": "font/label/14/600/lineHeight",
+      "css": "--font-label-14-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "4c1aae52bd9122eb62decfd5e62060641b8d9830"
+    },
+    {
+      "figma": "font/label/14/600/size",
+      "css": "--font-label-14-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "05d0be273a91f3b64f7be435509b0e1efdc1d467"
+    },
+    {
+      "figma": "font/label/14/600/weight",
+      "css": "--font-label-14-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "78a583bd363171774c61b57fb7443f66c508a582"
+    },
+    {
+      "figma": "font/label/15/600/family",
+      "css": "--font-label-15-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "50e701a7c5f4c5eff03e011fdd1ef2c92e0d4dcf"
+    },
+    {
+      "figma": "font/label/15/600/letterSpacing",
+      "css": "--font-label-15-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "adba18956dce90d863396a596bf7288ed9c0d584"
+    },
+    {
+      "figma": "font/label/15/600/lineHeight",
+      "css": "--font-label-15-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "c9515f4bc345e3b5687197f86ba39f299dc45bc3"
+    },
+    {
+      "figma": "font/label/15/600/size",
+      "css": "--font-label-15-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 15,
+      "alias": "font/size/15",
+      "key": "430bd18c99c2abeb075806a7bdf7a99983cc6588"
+    },
+    {
+      "figma": "font/label/15/600/weight",
+      "css": "--font-label-15-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "e6fc6fa68897487b7f6bce108129d35ca081ce75"
+    },
+    {
+      "figma": "font/label/16/600/family",
+      "css": "--font-label-16-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "56d886cc466ce1fc5d2e590772347d5d5846965e"
+    },
+    {
+      "figma": "font/label/16/600/letterSpacing",
+      "css": "--font-label-16-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "a90862b4780cb3337989be69a0e4157924fec734"
+    },
+    {
+      "figma": "font/label/16/600/lineHeight",
+      "css": "--font-label-16-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "b9c14549771d1773bb8987f537985bee78716bd3"
+    },
+    {
+      "figma": "font/label/16/600/size",
+      "css": "--font-label-16-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/size/16",
+      "key": "da6d772e6e0c84a520dba1bbd239388c8b1d55c5"
+    },
+    {
+      "figma": "font/label/16/600/weight",
+      "css": "--font-label-16-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "9ddabf2156a726d06b92e5f5ad948bc12a364180"
+    },
+    {
+      "figma": "font/label/18/700/family",
+      "css": "--font-label-18-700-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "c1f9e9dfea642e0eb91d23d00afeb74d443e1b7a"
+    },
+    {
+      "figma": "font/label/18/700/letterSpacing",
+      "css": "--font-label-18-700-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "b9b1065413ac4a5aa0813b5dacf0ead1382ab0d0"
+    },
+    {
+      "figma": "font/label/18/700/lineHeight",
+      "css": "--font-label-18-700-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 26,
+      "alias": "font/lineHeight/26",
+      "key": "a868610cc1029ba8eabda38c6e029f4dfb809296"
+    },
+    {
+      "figma": "font/label/18/700/size",
+      "css": "--font-label-18-700-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 18,
+      "alias": "font/size/18",
+      "key": "50df00ef1c3bb26178c89e28b927d7034cab45e7"
+    },
+    {
+      "figma": "font/label/18/700/weight",
+      "css": "--font-label-18-700-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 700,
+      "alias": "font/weight/700",
+      "key": "d15bab1127f01f0e251cb7482ad3eb35bf44656a"
+    },
+    {
+      "figma": "tab/anchor/group/space/gap",
+      "css": "--tab-anchor-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "space/24",
+      "key": "2ed0d7c7b7293fd7a4c85fac0d073048e9182bcf"
+    },
+    {
+      "figma": "tab/anchor/indicator/borderWidth",
+      "css": "--tab-anchor-indicator-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 3,
+      "alias": "borderWidth/3",
+      "key": "31cfddf4317a8c11b7be6429ab77df9e8d8b0025"
+    },
+    {
+      "figma": "tab/anchor/size/height",
+      "css": "--tab-anchor-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 52,
+      "alias": "size/52",
+      "key": "f09034606144755af2769f65dfbd9df3c6b3f942"
+    },
+    {
+      "figma": "tab/contained/borderWidth",
+      "css": "--tab-contained-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "dae086884df88b011ebbbc2e0da50566ce68dd17"
+    },
+    {
+      "figma": "tab/contained/color/bg/default",
+      "css": "--tab-contained-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "78d942ba29d9bf1ac08585eacb3643d3a23a93a5"
+    },
+    {
+      "figma": "tab/contained/color/border/default",
+      "css": "--tab-contained-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "43b5ab2e179ec72ce6e88bc263d296a157771363"
+    },
+    {
+      "figma": "tab/contained/indicator/borderWidth",
+      "css": "--tab-contained-indicator-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "2c1ab460009a63b5d748f5c030e80f51bdd45c29"
+    },
+    {
+      "figma": "tab/contained/selected/color/border/default",
+      "css": "--tab-contained-selected-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/border/brand/strong/default",
+      "key": "d6116a1e519bdbd927f95bb09bec56d1b2b51340"
+    },
+    {
+      "figma": "tab/contained/size/height",
+      "css": "--tab-contained-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 40,
+      "alias": "size/40",
+      "key": "7af46125d6705ea87ae4f72bfec1e64dbafadb2a"
+    },
+    {
+      "figma": "tab/contained/space/gap",
+      "css": "--tab-contained-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "c43c1c76086073d81f4f67d5b4affc36c90a11f7"
+    },
+    {
+      "figma": "tab/contained/space/paddingX",
+      "css": "--tab-contained-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "space/20",
+      "key": "b0b3a0cfcec5be4f02051319556ebd34353d27f3"
+    },
+    {
+      "figma": "tab/label/color/fg/default",
+      "css": "--tab-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "26f1f40324790cda7ce1e45051bc63399b3efce2"
+    },
+    {
+      "figma": "tab/selected/indicator/color/border/default",
+      "css": "--tab-selected-indicator-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/border/brand/strong/default",
+      "key": "d1a27a8dab7691d0bf7b661dc32f79d4c20ce7a5"
+    },
+    {
+      "figma": "tab/selected/label/color/fg/default",
+      "css": "--tab-selected-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/fg/brand/strong/default",
+      "key": "4792f5c1042d1889e75f27e893872f89fc9f3b86"
+    },
+    {
+      "figma": "tab/underline/indicator/borderWidth",
+      "css": "--tab-underline-indicator-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "e555fe86a1c297344437b62efd78aed6c649eb2f"
+    },
+    {
+      "figma": "tab/underline/large/size/height",
+      "css": "--tab-underline-large-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 56,
+      "alias": "size/56",
+      "key": "81589fc14b9eef681be11b98aa50950e5dda6edb"
+    },
+    {
+      "figma": "tab/underline/medium/size/height",
+      "css": "--tab-underline-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 40,
+      "alias": "size/40",
+      "key": "8bb11db6bc675a0c096a9b9e8e92590cf434c762"
+    },
+    {
+      "figma": "tab/underline/space/gap",
+      "css": "--tab-underline-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "d08156b12d851ea5cd66fd6ab9549315bb4a94e5"
+    },
+    {
+      "figma": "tab/underline/space/paddingX",
+      "css": "--tab-underline-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "space/20",
+      "key": "0ba678e9b3a68a2faeee7316e651081267cc3960"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/12/500",
+      "type": "TEXT",
+      "key": "b8f4bcf1dfa6fa04ddea0507c572e3c132e52eb7",
+      "remote": false
+    },
+    {
+      "name": "label/14/600",
+      "type": "TEXT",
+      "key": "3b8c8ef039acd0458dd1a5803eb97f01bc7dfe88",
+      "remote": false
+    },
+    {
+      "name": "label/15/600",
+      "type": "TEXT",
+      "key": "5a98e56e05d84f846818f67e2baafdf93c893240",
+      "remote": false
+    },
+    {
+      "name": "label/16/600",
+      "type": "TEXT",
+      "key": "e86fe492a70c0a10e84440f38fc940047a1e43d9",
+      "remote": false
+    },
+    {
+      "name": "label/18/700",
+      "type": "TEXT",
+      "key": "8ef89c2817539fc6e8838bba8ffb31817608532b",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

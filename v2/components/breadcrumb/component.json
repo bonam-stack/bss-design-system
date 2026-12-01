@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 2,
+  "key": "breadcrumb",
+  "name": "Breadcrumb",
+  "description": "경로 항목과 구분 기호를 번갈아 가로로 나열하는 브레드크럼입니다. content 슬롯에 _Item/Breadcrumb/Item과 _Item/Breadcrumb/Separator 인스턴스를 조합합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "8822:541",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=8822-541",
+    "page": {
+      "nodeId": "7324:556",
+      "name": "    ❖ Breadcrumb"
+    },
+    "type": "COMPONENT",
+    "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "ds": {
+    "specs": [
+      "breadcrumb"
+    ],
+    "structure": "67. Breadcrumb"
+  },
+  "props": [
+    {
+      "name": "content",
+      "figmaName": "content#6005:21",
+      "type": "slot",
+      "default": null
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "8822:541",
+      "key": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
+      "props": {},
+      "size": [
+        227,
+        20
+      ],
+      "layer": {
+        "id": "8822:541",
+        "name": "Breadcrumb",
+        "type": "COMPONENT",
+        "size": [
+          227,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "HUG"
+        ],
+        "children": [
+          {
+            "id": "8822:542",
+            "name": "content",
+            "type": "SLOT",
+            "size": [
+              227,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 6,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "propRefs": {
+              "slotContentId": "content#6005:21"
+            },
+            "variables": {
+              "itemSpacing": "breadcrumb/group/space/gap"
+            },
+            "children": [
+              {
+                "id": "8822:543",
+                "name": "_Item/Breadcrumb/Item",
+                "type": "INSTANCE",
+                "size": [
+                  37,
+                  20
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "8821:204",
+                  "name": "position=link, state=default",
+                  "key": "7634dc345ca1c2b861d9a01d944e1a7e74de65d0",
+                  "set": {
+                    "id": "8821:223",
+                    "name": "_Item/Breadcrumb/Item",
+                    "key": "09aa14566f06dd584611e8d7cf2cdbee63bc6ded"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "I8822:543;8821:206",
+                    "name": "content",
+                    "type": "FRAME",
+                    "size": [
+                      37,
+                      20
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "I8822:543;8821:207",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          37,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#697582",
+                            "variable": "breadcrumb/link/label/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/400"
+                        },
+                        "text": {
+                          "characters": "Home",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Regular",
+                          "fontWeight": 400,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "TOP"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9580:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                          "fontSize[0]": "font/label/14/400/size",
+                          "fontFamily[0]": "font/label/14/400/family",
+                          "lineHeight[0]": "font/label/14/400/lineHeight",
+                          "fontWeight[0]": "font/label/14/400/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "9708:216",
+                "name": "_Item/Breadcrumb/Separator",
+                "type": "INSTANCE",
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "9708:200",
+                  "name": "_Item/Breadcrumb/Separator",
+                  "key": "c3c03580d3b35d4c42a40f28def8c4fe3efe7213"
+                },
+                "children": [
+                  {
+                    "id": "I9708:216;9708:201",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "breadcrumb/separator/size",
+                      "height": "breadcrumb/separator/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I9708:216;9708:201;2223:2640",
+                        "name": "Icon/OutlinedChevronRight",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2300",
+                          "name": "Icon/OutlinedChevronRight",
+                          "key": "cfeea868a5344e8363951204dbb4448253e4306b"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I9708:216;9708:201;2223:2640;4093:3827",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              5.25,
+                              9.62
+                            ],
+                            "position": [
+                              4.38,
+                              2.19
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582",
+                                "variable": "breadcrumb/separator/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8822:544",
+                "name": "_Item/Breadcrumb/Item",
+                "type": "INSTANCE",
+                "size": [
+                  57,
+                  20
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "8821:204",
+                  "name": "position=link, state=default",
+                  "key": "7634dc345ca1c2b861d9a01d944e1a7e74de65d0",
+                  "set": {
+                    "id": "8821:223",
+                    "name": "_Item/Breadcrumb/Item",
+                    "key": "09aa14566f06dd584611e8d7cf2cdbee63bc6ded"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "I8822:544;8821:206",
+                    "name": "content",
+                    "type": "FRAME",
+                    "size": [
+                      57,
+                      20
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "I8822:544;8821:207",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          57,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#697582",
+                            "variable": "breadcrumb/link/label/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/400"
+                        },
+                        "text": {
+                          "characters": "Category",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Regular",
+                          "fontWeight": 400,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "TOP"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9580:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                          "fontSize[0]": "font/label/14/400/size",
+                          "fontFamily[0]": "font/label/14/400/family",
+                          "lineHeight[0]": "font/label/14/400/lineHeight",
+                          "fontWeight[0]": "font/label/14/400/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "9708:212",
+                "name": "_Item/Breadcrumb/Separator",
+                "type": "INSTANCE",
+                "size": [
+                  14,
+                  14
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "9708:200",
+                  "name": "_Item/Breadcrumb/Separator",
+                  "key": "c3c03580d3b35d4c42a40f28def8c4fe3efe7213"
+                },
+                "children": [
+                  {
+                    "id": "I9708:212;9708:201",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "size": [
+                      14,
+                      14
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2639",
+                      "name": "size=14",
+                      "key": "79102951d92410d8b05ad39c82f656a89138e976",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "variables": {
+                      "width": "breadcrumb/separator/size",
+                      "height": "breadcrumb/separator/size"
+                    },
+                    "children": [
+                      {
+                        "id": "I9708:212;9708:201;2223:2640",
+                        "name": "Icon/OutlinedChevronRight",
+                        "type": "INSTANCE",
+                        "size": [
+                          14,
+                          14
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2300",
+                          "name": "Icon/OutlinedChevronRight",
+                          "key": "cfeea868a5344e8363951204dbb4448253e4306b"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I9708:212;9708:201;2223:2640;4093:3827",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              5.25,
+                              9.62
+                            ],
+                            "position": [
+                              4.38,
+                              2.19
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582",
+                                "variable": "breadcrumb/separator/color/fg/default"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8822:545",
+                "name": "_Item/Breadcrumb/Item",
+                "type": "INSTANCE",
+                "size": [
+                  81,
+                  20
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "main": {
+                  "id": "8821:219",
+                  "name": "position=current, state=default",
+                  "key": "a84a0e5a98275ddc70129a6a325099c1124afe55",
+                  "set": {
+                    "id": "8821:223",
+                    "name": "_Item/Breadcrumb/Item",
+                    "key": "09aa14566f06dd584611e8d7cf2cdbee63bc6ded"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "I8822:545;8821:221",
+                    "name": "content",
+                    "type": "FRAME",
+                    "size": [
+                      81,
+                      20
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "I8822:545;8821:222",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          81,
+                          20
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "breadcrumb/current/label/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/14/400"
+                        },
+                        "text": {
+                          "characters": "Current Page",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "Regular",
+                          "fontWeight": 400,
+                          "fontSize": 14,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 20
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "LEFT",
+                            "TOP"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9580:5"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                          "fontSize[0]": "font/label/14/400/size",
+                          "fontFamily[0]": "font/label/14/400/family",
+                          "lineHeight[0]": "font/label/14/400/lineHeight",
+                          "fontWeight[0]": "font/label/14/400/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "breadcrumb/current/label/color/fg/default",
+      "css": "--breadcrumb-current-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "3ef00c9f1e5b0c18b286b2df956f4ee37c715883"
+    },
+    {
+      "figma": "breadcrumb/group/space/gap",
+      "css": "--breadcrumb-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "29cd69c3483f1b0754e005c496af644e200a2e2d"
+    },
+    {
+      "figma": "breadcrumb/link/label/color/fg/default",
+      "css": "--breadcrumb-link-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "da869247c2c00fae8ab32fb71a166540d7c8fc6d"
+    },
+    {
+      "figma": "breadcrumb/separator/color/fg/default",
+      "css": "--breadcrumb-separator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "38b9b085fe11379302f7f0c6ef56c199091b5948"
+    },
+    {
+      "figma": "breadcrumb/separator/size",
+      "css": "--breadcrumb-separator-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "size/icon/small",
+      "key": "28a4e033e5654e9c40acde64ba5b3442419c1b6e"
+    },
+    {
+      "figma": "font/label/14/400/family",
+      "css": "--font-label-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "b30934f3d0ff782e7ca13aea9499784749ff6b2d"
+    },
+    {
+      "figma": "font/label/14/400/letterSpacing",
+      "css": "--font-label-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "23e42b7836c1ea32d73aa88382950ba0dee595eb"
+    },
+    {
+      "figma": "font/label/14/400/lineHeight",
+      "css": "--font-label-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "114c23fcb16b09f1469b04d62405f2f302bf5270"
+    },
+    {
+      "figma": "font/label/14/400/size",
+      "css": "--font-label-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "025db52e6e43ba4afe5fdca5aeecf47e8dd73d64"
+    },
+    {
+      "figma": "font/label/14/400/weight",
+      "css": "--font-label-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/400",
+      "type": "TEXT",
+      "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

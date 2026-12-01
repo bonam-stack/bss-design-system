@@ -6,6 +6,7 @@ import source from './source.mjs';
 import extract from './extract.mjs';
 import pages from './pages.mjs';
 import figmaCompare from './figma-compare.mjs';
+import codegen from './codegen.mjs';
 import { browser, serve } from './lib.mjs';
 
 const fast = process.argv.includes('--fast');
@@ -18,6 +19,7 @@ if (!fast) {
   try {
     fails += await pages(site.url, b);
     fails += await figmaCompare(site.url, b);
+    fails += await codegen(site.url, b);
   } finally {
     await b.close();
     site.close();

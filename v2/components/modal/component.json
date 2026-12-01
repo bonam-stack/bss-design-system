@@ -1,0 +1,3091 @@
+{
+  "schemaVersion": 2,
+  "key": "modal",
+  "name": "Modal",
+  "description": "일반 모달. size: small 720 / medium 960 / large 1280. title, showClose, showAction과 content / leadingActions / trailingActions 슬롯을 제공합니다. 높이는 콘텐츠와 액션 표시 여부에 따라 조정합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "3863:861",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=3863-861",
+    "page": {
+      "nodeId": "3859:30913",
+      "name": "    ❖ Modal"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "ds": {
+    "specs": [
+      "modal"
+    ],
+    "structure": "52. Modal"
+  },
+  "props": [
+    {
+      "name": "showClose",
+      "figmaName": "showClose#3863:18",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "showAction",
+      "figmaName": "showAction#3863:19",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "title",
+      "figmaName": "title#3863:20",
+      "type": "text",
+      "default": "Title"
+    },
+    {
+      "name": "content",
+      "figmaName": "content#3863:21",
+      "type": "slot",
+      "default": null
+    },
+    {
+      "name": "leadingActions",
+      "figmaName": "leadingActions#3863:22",
+      "type": "slot",
+      "default": null,
+      "preferredValues": [
+        {
+          "type": "COMPONENT_SET",
+          "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+        }
+      ]
+    },
+    {
+      "name": "trailingActions",
+      "figmaName": "trailingActions#3863:23",
+      "type": "slot",
+      "default": null,
+      "preferredValues": [
+        {
+          "type": "COMPONENT_SET",
+          "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+        }
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "small",
+      "options": [
+        "large",
+        "medium",
+        "small"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "3863:768",
+      "key": "ea4b7035e02dfe3d6c943b5c5ad1f3242e14da3f",
+      "props": {
+        "size": "small"
+      },
+      "size": [
+        720,
+        618
+      ],
+      "layer": {
+        "id": "3863:768",
+        "name": "size=small",
+        "type": "COMPONENT",
+        "size": [
+          720,
+          618
+        ],
+        "position": [
+          31,
+          48
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "radius": 16,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "variable": "overlay/color/bg/default"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "offset": [
+              0,
+              4
+            ],
+            "radius": 32,
+            "color": "#00000052"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "overlay/space/gap",
+          "paddingLeft": "overlay/space/paddingX",
+          "paddingTop": "overlay/space/paddingY",
+          "paddingRight": "overlay/space/paddingX",
+          "paddingBottom": "overlay/space/paddingY",
+          "width": "modal/small/size/width",
+          "cornerRadius": "overlay/radius"
+        },
+        "children": [
+          {
+            "id": "4224:37340",
+            "name": "contentsGroup",
+            "type": "FRAME",
+            "size": [
+              672,
+              498
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 20,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "modal/content/space/gap"
+            },
+            "children": [
+              {
+                "id": "3863:769",
+                "name": "header",
+                "type": "FRAME",
+                "size": [
+                  672,
+                  28
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "overlay/header/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "3863:770",
+                    "name": "title",
+                    "type": "TEXT",
+                    "size": [
+                      636,
+                      28
+                    ],
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "overlay/title/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "heading/20/700"
+                    },
+                    "text": {
+                      "characters": "Title",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 20,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 28
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "title#3863:20"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontSize[0]": "font/heading/20/700/size",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "lineHeight[0]": "font/heading/20/700/lineHeight",
+                      "fontWeight[0]": "font/heading/20/700/weight"
+                    }
+                  },
+                  {
+                    "id": "10686:752",
+                    "name": "closeBox",
+                    "type": "FRAME",
+                    "size": [
+                      28,
+                      28
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "propRefs": {
+                      "visible": "showClose#3863:18"
+                    },
+                    "children": [
+                      {
+                        "id": "4802:12704",
+                        "name": "Button",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#00000000",
+                            "variable": "button/iconOnly/plain/color/bg/default"
+                          }
+                        ],
+                        "main": {
+                          "id": "7225:1695",
+                          "name": "type=iconPlain, appearance=base, size=large, state=default",
+                          "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+                          "set": {
+                            "id": "7225:918",
+                            "name": "Button",
+                            "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                          }
+                        },
+                        "variables": {
+                          "height": "button/iconOnly/large/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4802:12704;7225:1696",
+                            "name": "IconSlot",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2647",
+                              "name": "size=20",
+                              "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "variables": {
+                              "width": "button/iconOnly/large/icon/size",
+                              "height": "button/iconOnly/large/icon/size"
+                            },
+                            "children": [
+                              {
+                                "id": "I4802:12704;7225:1696;2223:2648",
+                                "name": "Icon/OutlinedClose",
+                                "type": "INSTANCE",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "2223:2284",
+                                  "name": "Icon/OutlinedClose",
+                                  "key": "4506e49b218a744bee6f8b602be6573c060a377e"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I4802:12704;7225:1696;2223:2648;2354:22334",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      13.75,
+                                      13.75
+                                    ],
+                                    "position": [
+                                      3.13,
+                                      3.13
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#454F59",
+                                        "variable": "button/iconOnly/plain/color/fg/default"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "3863:774",
+                "name": "content",
+                "type": "SLOT",
+                "size": [
+                  672,
+                  450
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "content#3863:21"
+                },
+                "children": [
+                  {
+                    "id": "3859:33252",
+                    "name": "_ContentPlaceholder",
+                    "type": "INSTANCE",
+                    "size": [
+                      672,
+                      450
+                    ],
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FILL",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F1F4FB"
+                      }
+                    ],
+                    "main": {
+                      "id": "3896:477",
+                      "name": "_ContentPlaceholder",
+                      "key": "cb6d3cac1bd806a064d749d8a58e9a0cf0bffa95"
+                    },
+                    "children": [
+                      {
+                        "id": "I3859:33252;5711:14043",
+                        "name": "contents",
+                        "type": "FRAME",
+                        "size": [
+                          480,
+                          240
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#F1F4FB",
+                            "variable": "color/tGray/80"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "id": "I3859:33252;3896:478",
+                            "name": "label",
+                            "type": "TEXT",
+                            "size": [
+                              480,
+                              20
+                            ],
+                            "sizing": [
+                              "FILL",
+                              "HUG"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582",
+                                "variable": "color/gray/600"
+                              }
+                            ],
+                            "styles": {
+                              "text": "label/13/400"
+                            },
+                            "text": {
+                              "characters": "Contents Area",
+                              "fontFamily": "Pretendard",
+                              "fontStyle": "Regular",
+                              "fontWeight": 400,
+                              "fontSize": 13,
+                              "lineHeight": {
+                                "unit": "PIXELS",
+                                "value": 20
+                              },
+                              "letterSpacing": {
+                                "unit": "PIXELS",
+                                "value": -0.2
+                              },
+                              "align": [
+                                "CENTER",
+                                "CENTER"
+                              ],
+                              "autoResize": "HEIGHT"
+                            },
+                            "propRefs": {
+                              "characters": "label#3896:0"
+                            },
+                            "variables": {
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontSize[0]": "font/label/13/400/size",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "lineHeight[0]": "font/label/13/400/lineHeight",
+                              "fontWeight[0]": "font/label/13/400/weight"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "3863:775",
+            "name": "footer",
+            "type": "FRAME",
+            "size": [
+              672,
+              48
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "propRefs": {
+              "visible": "showAction#3863:19"
+            },
+            "variables": {
+              "itemSpacing": "modal/footer/space/gap"
+            },
+            "children": [
+              {
+                "id": "3863:776",
+                "name": "leadingActions",
+                "type": "SLOT",
+                "size": [
+                  484,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "leadingActions#3863:22"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": []
+              },
+              {
+                "id": "3863:777",
+                "name": "trailingActions",
+                "type": "SLOT",
+                "size": [
+                  172,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "trailingActions#3863:23"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "3863:778",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#00000000",
+                        "variable": "button/secondary/color/bg/default"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#454F59",
+                        "variable": "button/secondary/color/border/default"
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "main": {
+                      "id": "7225:999",
+                      "name": "type=square, appearance=secondary, size=xlarge, state=default",
+                      "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I3863:778;7225:1001",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "button/secondary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "취소",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "3863:792",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "button/primary/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7225:919",
+                      "name": "type=square, appearance=primary, size=xlarge, state=default",
+                      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I3863:792;7225:921",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#FFFFFF",
+                            "variable": "button/primary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "저장",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "4554:14298",
+      "key": "a212a1ed656b3b38944eec45a52949179cdf4991",
+      "props": {
+        "size": "medium"
+      },
+      "size": [
+        960,
+        618
+      ],
+      "layer": {
+        "id": "4554:14298",
+        "name": "size=medium",
+        "type": "COMPONENT",
+        "size": [
+          960,
+          618
+        ],
+        "position": [
+          832,
+          48
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "radius": 16,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "variable": "overlay/color/bg/default"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "offset": [
+              0,
+              4
+            ],
+            "radius": 32,
+            "color": "#00000052"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "overlay/space/gap",
+          "paddingLeft": "overlay/space/paddingX",
+          "paddingTop": "overlay/space/paddingY",
+          "paddingRight": "overlay/space/paddingX",
+          "paddingBottom": "overlay/space/paddingY",
+          "width": "modal/medium/size/width",
+          "cornerRadius": "overlay/radius"
+        },
+        "children": [
+          {
+            "id": "4554:14299",
+            "name": "contentsGroup",
+            "type": "FRAME",
+            "size": [
+              912,
+              498
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 20,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "modal/content/space/gap"
+            },
+            "children": [
+              {
+                "id": "4554:14300",
+                "name": "header",
+                "type": "FRAME",
+                "size": [
+                  912,
+                  28
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "overlay/header/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "4554:14301",
+                    "name": "title",
+                    "type": "TEXT",
+                    "size": [
+                      876,
+                      28
+                    ],
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "overlay/title/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "heading/20/700"
+                    },
+                    "text": {
+                      "characters": "Title",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 20,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 28
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "title#3863:20"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontSize[0]": "font/heading/20/700/size",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "lineHeight[0]": "font/heading/20/700/lineHeight",
+                      "fontWeight[0]": "font/heading/20/700/weight"
+                    }
+                  },
+                  {
+                    "id": "10686:753",
+                    "name": "closeBox",
+                    "type": "FRAME",
+                    "size": [
+                      28,
+                      28
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "propRefs": {
+                      "visible": "showClose#3863:18"
+                    },
+                    "children": [
+                      {
+                        "id": "4802:12731",
+                        "name": "Button",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#00000000",
+                            "variable": "button/iconOnly/plain/color/bg/default"
+                          }
+                        ],
+                        "main": {
+                          "id": "7225:1695",
+                          "name": "type=iconPlain, appearance=base, size=large, state=default",
+                          "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+                          "set": {
+                            "id": "7225:918",
+                            "name": "Button",
+                            "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                          }
+                        },
+                        "variables": {
+                          "height": "button/iconOnly/large/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4802:12731;7225:1696",
+                            "name": "IconSlot",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2647",
+                              "name": "size=20",
+                              "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "variables": {
+                              "width": "button/iconOnly/large/icon/size",
+                              "height": "button/iconOnly/large/icon/size"
+                            },
+                            "children": [
+                              {
+                                "id": "I4802:12731;7225:1696;2223:2648",
+                                "name": "Icon/OutlinedClose",
+                                "type": "INSTANCE",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "2223:2284",
+                                  "name": "Icon/OutlinedClose",
+                                  "key": "4506e49b218a744bee6f8b602be6573c060a377e"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I4802:12731;7225:1696;2223:2648;2354:22334",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      13.75,
+                                      13.75
+                                    ],
+                                    "position": [
+                                      3.13,
+                                      3.13
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#454F59",
+                                        "variable": "button/iconOnly/plain/color/fg/default"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4554:14303",
+                "name": "content",
+                "type": "SLOT",
+                "size": [
+                  912,
+                  450
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "content#3863:21"
+                },
+                "children": [
+                  {
+                    "id": "4554:14304",
+                    "name": "_ContentPlaceholder",
+                    "type": "INSTANCE",
+                    "size": [
+                      912,
+                      450
+                    ],
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FILL",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F1F4FB"
+                      }
+                    ],
+                    "main": {
+                      "id": "3896:477",
+                      "name": "_ContentPlaceholder",
+                      "key": "cb6d3cac1bd806a064d749d8a58e9a0cf0bffa95"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14304;5711:14043",
+                        "name": "contents",
+                        "type": "FRAME",
+                        "size": [
+                          480,
+                          240
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#F1F4FB",
+                            "variable": "color/tGray/80"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "id": "I4554:14304;3896:478",
+                            "name": "label",
+                            "type": "TEXT",
+                            "size": [
+                              480,
+                              20
+                            ],
+                            "sizing": [
+                              "FILL",
+                              "HUG"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582",
+                                "variable": "color/gray/600"
+                              }
+                            ],
+                            "styles": {
+                              "text": "label/13/400"
+                            },
+                            "text": {
+                              "characters": "Contents Area",
+                              "fontFamily": "Pretendard",
+                              "fontStyle": "Regular",
+                              "fontWeight": 400,
+                              "fontSize": 13,
+                              "lineHeight": {
+                                "unit": "PIXELS",
+                                "value": 20
+                              },
+                              "letterSpacing": {
+                                "unit": "PIXELS",
+                                "value": -0.2
+                              },
+                              "align": [
+                                "CENTER",
+                                "CENTER"
+                              ],
+                              "autoResize": "HEIGHT"
+                            },
+                            "propRefs": {
+                              "characters": "label#3896:0"
+                            },
+                            "variables": {
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontSize[0]": "font/label/13/400/size",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "lineHeight[0]": "font/label/13/400/lineHeight",
+                              "fontWeight[0]": "font/label/13/400/weight"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4554:14305",
+            "name": "footer",
+            "type": "FRAME",
+            "size": [
+              912,
+              48
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "propRefs": {
+              "visible": "showAction#3863:19"
+            },
+            "variables": {
+              "itemSpacing": "modal/footer/space/gap"
+            },
+            "children": [
+              {
+                "id": "4554:14306",
+                "name": "leadingActions",
+                "type": "SLOT",
+                "size": [
+                  724,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "leadingActions#3863:22"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": []
+              },
+              {
+                "id": "4554:14307",
+                "name": "trailingActions",
+                "type": "SLOT",
+                "size": [
+                  172,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "trailingActions#3863:23"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "4554:14308",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#00000000",
+                        "variable": "button/secondary/color/bg/default"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#454F59",
+                        "variable": "button/secondary/color/border/default"
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "main": {
+                      "id": "7225:999",
+                      "name": "type=square, appearance=secondary, size=xlarge, state=default",
+                      "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14308;7225:1001",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "button/secondary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "취소",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4554:14309",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "button/primary/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7225:919",
+                      "name": "type=square, appearance=primary, size=xlarge, state=default",
+                      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14309;7225:921",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#FFFFFF",
+                            "variable": "button/primary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "저장",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "4554:14321",
+      "key": "086fc5b60db0207182c27980a5a37504161149a5",
+      "props": {
+        "size": "large"
+      },
+      "size": [
+        1280,
+        806
+      ],
+      "layer": {
+        "id": "4554:14321",
+        "name": "size=large",
+        "type": "COMPONENT",
+        "size": [
+          1280,
+          806
+        ],
+        "position": [
+          1873,
+          48
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "align": [
+            "MIN",
+            "MIN"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "radius": 16,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "variable": "overlay/color/bg/default"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "offset": [
+              0,
+              4
+            ],
+            "radius": 32,
+            "color": "#00000052"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "overlay/space/gap",
+          "paddingLeft": "overlay/space/paddingX",
+          "paddingTop": "overlay/space/paddingY",
+          "paddingRight": "overlay/space/paddingX",
+          "paddingBottom": "overlay/space/paddingY",
+          "width": "modal/large/size/width",
+          "cornerRadius": "overlay/radius"
+        },
+        "children": [
+          {
+            "id": "4554:14322",
+            "name": "contentsGroup",
+            "type": "FRAME",
+            "size": [
+              1232,
+              686
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 20,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "modal/content/space/gap"
+            },
+            "children": [
+              {
+                "id": "4554:14323",
+                "name": "header",
+                "type": "FRAME",
+                "size": [
+                  1232,
+                  28
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "CENTER"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "overlay/header/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "4554:14324",
+                    "name": "title",
+                    "type": "TEXT",
+                    "size": [
+                      1196,
+                      28
+                    ],
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "overlay/title/color/fg/default"
+                      }
+                    ],
+                    "styles": {
+                      "text": "heading/20/700"
+                    },
+                    "text": {
+                      "characters": "Title",
+                      "fontFamily": "Pretendard",
+                      "fontStyle": "Bold",
+                      "fontWeight": 700,
+                      "fontSize": 20,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 28
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": -0.2
+                      },
+                      "align": [
+                        "LEFT",
+                        "CENTER"
+                      ],
+                      "autoResize": "HEIGHT"
+                    },
+                    "propRefs": {
+                      "characters": "title#3863:20"
+                    },
+                    "variables": {
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontSize[0]": "font/heading/20/700/size",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "lineHeight[0]": "font/heading/20/700/lineHeight",
+                      "fontWeight[0]": "font/heading/20/700/weight"
+                    }
+                  },
+                  {
+                    "id": "10686:754",
+                    "name": "closeBox",
+                    "type": "FRAME",
+                    "size": [
+                      28,
+                      28
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "propRefs": {
+                      "visible": "showClose#3863:18"
+                    },
+                    "children": [
+                      {
+                        "id": "4802:12753",
+                        "name": "Button",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#00000000",
+                            "variable": "button/iconOnly/plain/color/bg/default"
+                          }
+                        ],
+                        "main": {
+                          "id": "7225:1695",
+                          "name": "type=iconPlain, appearance=base, size=large, state=default",
+                          "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+                          "set": {
+                            "id": "7225:918",
+                            "name": "Button",
+                            "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                          }
+                        },
+                        "variables": {
+                          "height": "button/iconOnly/large/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4802:12753;7225:1696",
+                            "name": "IconSlot",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2647",
+                              "name": "size=20",
+                              "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "variables": {
+                              "width": "button/iconOnly/large/icon/size",
+                              "height": "button/iconOnly/large/icon/size"
+                            },
+                            "children": [
+                              {
+                                "id": "I4802:12753;7225:1696;2223:2648",
+                                "name": "Icon/OutlinedClose",
+                                "type": "INSTANCE",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "2223:2284",
+                                  "name": "Icon/OutlinedClose",
+                                  "key": "4506e49b218a744bee6f8b602be6573c060a377e"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I4802:12753;7225:1696;2223:2648;2354:22334",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      13.75,
+                                      13.75
+                                    ],
+                                    "position": [
+                                      3.13,
+                                      3.13
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#454F59",
+                                        "variable": "button/iconOnly/plain/color/fg/default"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4554:14326",
+                "name": "content",
+                "type": "SLOT",
+                "size": [
+                  1232,
+                  638
+                ],
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 0,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "content#3863:21"
+                },
+                "children": [
+                  {
+                    "id": "4554:14327",
+                    "name": "_ContentPlaceholder",
+                    "type": "INSTANCE",
+                    "size": [
+                      1232,
+                      638
+                    ],
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "FILL",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F1F4FB"
+                      }
+                    ],
+                    "main": {
+                      "id": "3896:477",
+                      "name": "_ContentPlaceholder",
+                      "key": "cb6d3cac1bd806a064d749d8a58e9a0cf0bffa95"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14327;5711:14043",
+                        "name": "contents",
+                        "type": "FRAME",
+                        "size": [
+                          480,
+                          240
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#F1F4FB",
+                            "variable": "color/tGray/80"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "id": "I4554:14327;3896:478",
+                            "name": "label",
+                            "type": "TEXT",
+                            "size": [
+                              480,
+                              20
+                            ],
+                            "sizing": [
+                              "FILL",
+                              "HUG"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582",
+                                "variable": "color/gray/600"
+                              }
+                            ],
+                            "styles": {
+                              "text": "label/13/400"
+                            },
+                            "text": {
+                              "characters": "Contents Area",
+                              "fontFamily": "Pretendard",
+                              "fontStyle": "Regular",
+                              "fontWeight": 400,
+                              "fontSize": 13,
+                              "lineHeight": {
+                                "unit": "PIXELS",
+                                "value": 20
+                              },
+                              "letterSpacing": {
+                                "unit": "PIXELS",
+                                "value": -0.2
+                              },
+                              "align": [
+                                "CENTER",
+                                "CENTER"
+                              ],
+                              "autoResize": "HEIGHT"
+                            },
+                            "propRefs": {
+                              "characters": "label#3896:0"
+                            },
+                            "variables": {
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontSize[0]": "font/label/13/400/size",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "lineHeight[0]": "font/label/13/400/lineHeight",
+                              "fontWeight[0]": "font/label/13/400/weight"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4554:14328",
+            "name": "footer",
+            "type": "FRAME",
+            "size": [
+              1232,
+              48
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "propRefs": {
+              "visible": "showAction#3863:19"
+            },
+            "variables": {
+              "itemSpacing": "modal/footer/space/gap"
+            },
+            "children": [
+              {
+                "id": "4554:14329",
+                "name": "leadingActions",
+                "type": "SLOT",
+                "size": [
+                  1044,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "leadingActions#3863:22"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": []
+              },
+              {
+                "id": "4554:14330",
+                "name": "trailingActions",
+                "type": "SLOT",
+                "size": [
+                  172,
+                  48
+                ],
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": [
+                    "MIN",
+                    "MIN"
+                  ]
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "propRefs": {
+                  "slotContentId": "trailingActions#3863:23"
+                },
+                "variables": {
+                  "itemSpacing": "overlay/group/space/gap"
+                },
+                "children": [
+                  {
+                    "id": "4554:14331",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#00000000",
+                        "variable": "button/secondary/color/bg/default"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#454F59",
+                        "variable": "button/secondary/color/border/default"
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "main": {
+                      "id": "7225:999",
+                      "name": "type=square, appearance=secondary, size=xlarge, state=default",
+                      "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14331;7225:1001",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#1C1F23",
+                            "variable": "button/secondary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "취소",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4554:14332",
+                    "name": "Button",
+                    "type": "INSTANCE",
+                    "size": [
+                      82,
+                      48
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        20,
+                        0,
+                        20
+                      ],
+                      "align": [
+                        "CENTER",
+                        "CENTER"
+                      ]
+                    },
+                    "sizing": [
+                      "HUG",
+                      "FIXED"
+                    ],
+                    "minMaxWidth": [
+                      82,
+                      null
+                    ],
+                    "radius": 8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#3617CE",
+                        "variable": "button/primary/color/bg/default"
+                      }
+                    ],
+                    "main": {
+                      "id": "7225:919",
+                      "name": "type=square, appearance=primary, size=xlarge, state=default",
+                      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+                      "set": {
+                        "id": "7225:918",
+                        "name": "Button",
+                        "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+                      }
+                    },
+                    "variables": {
+                      "itemSpacing": "button/action/space/gap",
+                      "paddingLeft": "button/action/xlarge/space/paddingX",
+                      "paddingRight": "button/action/xlarge/space/paddingX",
+                      "height": "button/action/xlarge/size/height",
+                      "minWidth": "button/action/xlarge/size/minWidth",
+                      "cornerRadius": "button/action/xlarge/radius",
+                      "strokeWeight": "button/action/borderWidth"
+                    },
+                    "children": [
+                      {
+                        "id": "I4554:14332;7225:921",
+                        "name": "label",
+                        "type": "TEXT",
+                        "size": [
+                          28,
+                          24
+                        ],
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#FFFFFF",
+                            "variable": "button/primary/color/fg/default"
+                          }
+                        ],
+                        "styles": {
+                          "text": "label/16/600"
+                        },
+                        "text": {
+                          "characters": "저장",
+                          "fontFamily": "Pretendard",
+                          "fontStyle": "SemiBold",
+                          "fontWeight": 600,
+                          "fontSize": 16,
+                          "lineHeight": {
+                            "unit": "PIXELS",
+                            "value": 24
+                          },
+                          "letterSpacing": {
+                            "unit": "PIXELS",
+                            "value": -0.2
+                          },
+                          "align": [
+                            "CENTER",
+                            "CENTER"
+                          ],
+                          "autoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        "propRefs": {
+                          "characters": "label#9479:0"
+                        },
+                        "variables": {
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontSize[0]": "font/label/16/600/size",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "lineHeight[0]": "font/label/16/600/lineHeight",
+                          "fontWeight[0]": "font/label/16/600/weight"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "button/action/borderWidth",
+      "css": "--button-action-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
+    },
+    {
+      "figma": "button/action/space/gap",
+      "css": "--button-action-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "852f0d7335c949a88ce39bd39cb186cc37d39910"
+    },
+    {
+      "figma": "button/action/xlarge/radius",
+      "css": "--button-action-xlarge-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/medium",
+      "key": "147c5bcdd45b6f81f42ea2dc9f53f8c70606b085"
+    },
+    {
+      "figma": "button/action/xlarge/size/height",
+      "css": "--button-action-xlarge-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 48,
+      "alias": "size/control/xlarge",
+      "key": "f3eb1512b6dd1b980881470c5cff38747df956f2"
+    },
+    {
+      "figma": "button/action/xlarge/size/minWidth",
+      "css": "--button-action-xlarge-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 82,
+      "alias": "size/82",
+      "key": "ca86134ff60817376bec519893f40e22d4f64c43"
+    },
+    {
+      "figma": "button/action/xlarge/space/paddingX",
+      "css": "--button-action-xlarge-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "space/20",
+      "key": "8c288ff429495e779e55f3d78fb3d844577d21c5"
+    },
+    {
+      "figma": "button/iconOnly/large/icon/size",
+      "css": "--button-icon-only-large-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/icon/large",
+      "key": "0bebbcb27a9010b6469edd83fd44d7736f480e22"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/bg/default",
+      "css": "--button-icon-only-plain-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "225962830811925a112fb4ba0092ebc550019ba9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "button/primary/color/bg/default",
+      "css": "--button-primary-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "741f019d2a1dd5b8704d741ae5f9d28b7c135fe7"
+    },
+    {
+      "figma": "button/primary/color/fg/default",
+      "css": "--button-primary-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "a6ddf0f356767d3ceddc6226ebf1acd5aa64a743"
+    },
+    {
+      "figma": "button/secondary/color/bg/default",
+      "css": "--button-secondary-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "c7fe73ea999fa5d5ec6afbfd6d8a692db850ae36"
+    },
+    {
+      "figma": "button/secondary/color/border/default",
+      "css": "--button-secondary-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/border/neutral/strongest",
+      "key": "0faa7491e5e2ca238987230f697688bc27117fd1"
+    },
+    {
+      "figma": "button/secondary/color/fg/default",
+      "css": "--button-secondary-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "c015903a315c3a3aca47c48cb20f74ef422dd989"
+    },
+    {
+      "figma": "color/gray/600",
+      "css": "--color-gray-600",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#697582",
+      "key": "088d542b4dfd55ad8116685cd5b3ca49ae52e6e5"
+    },
+    {
+      "figma": "color/tGray/80",
+      "css": "--color-t-gray-80",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#F1F4FB",
+      "key": "ebac47f13cee2c0de838e1a8c2c3c2d08c0e9f21"
+    },
+    {
+      "figma": "font/heading/20/700/family",
+      "css": "--font-heading-20-700-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "2a27e8d9455edaa473f83e3b95d8242401dde90e"
+    },
+    {
+      "figma": "font/heading/20/700/letterSpacing",
+      "css": "--font-heading-20-700-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "4d9e587fba91ba95c94b7130b8b1ae36b848688e"
+    },
+    {
+      "figma": "font/heading/20/700/lineHeight",
+      "css": "--font-heading-20-700-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 28,
+      "alias": "font/lineHeight/28",
+      "key": "f38cad9b751131af4191c55aa3f07dfaa6cf1c21"
+    },
+    {
+      "figma": "font/heading/20/700/size",
+      "css": "--font-heading-20-700-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/size/20",
+      "key": "09368d0af5ffdb87db62bab2cb5687049e610200"
+    },
+    {
+      "figma": "font/heading/20/700/weight",
+      "css": "--font-heading-20-700-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 700,
+      "alias": "font/weight/700",
+      "key": "d9a509ff29b89c918fdd6747398237c1895c6477"
+    },
+    {
+      "figma": "font/label/13/400/family",
+      "css": "--font-label-13-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "1d54858d3ac1e5f9e1267b3b43c64bda9f032503"
+    },
+    {
+      "figma": "font/label/13/400/letterSpacing",
+      "css": "--font-label-13-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "913ca1d88e9990d81672a8bf4bf9ff47348c6e9b"
+    },
+    {
+      "figma": "font/label/13/400/lineHeight",
+      "css": "--font-label-13-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "f9d6bffc2e15f9947ec99e2b75584fc43f5697aa"
+    },
+    {
+      "figma": "font/label/13/400/size",
+      "css": "--font-label-13-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 13,
+      "alias": "font/size/13",
+      "key": "43f0faab785b5113b67a7b724ea199cd4fd03f9a"
+    },
+    {
+      "figma": "font/label/13/400/weight",
+      "css": "--font-label-13-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "7b3f66b02c6fb643b73e762fad49ed8dd3fee4c8"
+    },
+    {
+      "figma": "font/label/16/600/family",
+      "css": "--font-label-16-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "56d886cc466ce1fc5d2e590772347d5d5846965e"
+    },
+    {
+      "figma": "font/label/16/600/letterSpacing",
+      "css": "--font-label-16-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "a90862b4780cb3337989be69a0e4157924fec734"
+    },
+    {
+      "figma": "font/label/16/600/lineHeight",
+      "css": "--font-label-16-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "b9c14549771d1773bb8987f537985bee78716bd3"
+    },
+    {
+      "figma": "font/label/16/600/size",
+      "css": "--font-label-16-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/size/16",
+      "key": "da6d772e6e0c84a520dba1bbd239388c8b1d55c5"
+    },
+    {
+      "figma": "font/label/16/600/weight",
+      "css": "--font-label-16-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "9ddabf2156a726d06b92e5f5ad948bc12a364180"
+    },
+    {
+      "figma": "modal/content/space/gap",
+      "css": "--modal-content-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "space/20",
+      "key": "92d61eb24e06101b90173c9b5d9676d17e13bb30"
+    },
+    {
+      "figma": "modal/footer/space/gap",
+      "css": "--modal-footer-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "space/16",
+      "key": "3c8f843da1a11d730cffa61c6f3155087272aaf7"
+    },
+    {
+      "figma": "modal/large/size/width",
+      "css": "--modal-large-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1280,
+      "alias": "size/1280",
+      "key": "dde53fbc92d9308896761b9e5236cebb03761a4c"
+    },
+    {
+      "figma": "modal/medium/size/width",
+      "css": "--modal-medium-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 960,
+      "alias": "size/960",
+      "key": "82d010c1677a5eba782bd87932a3a3a08ceee9de"
+    },
+    {
+      "figma": "modal/small/size/width",
+      "css": "--modal-small-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 720,
+      "alias": "size/720",
+      "key": "9b8fe9e3ea3fb192f383a6f0bb0f7fdaa0829495"
+    },
+    {
+      "figma": "overlay/color/bg/default",
+      "css": "--overlay-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "429e823362a9e574a6825a591c0978319061953e"
+    },
+    {
+      "figma": "overlay/group/space/gap",
+      "css": "--overlay-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "cb4acc89459cffc890ae4862d5ece432a5af9109"
+    },
+    {
+      "figma": "overlay/header/space/gap",
+      "css": "--overlay-header-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "c25106773dfb08a0e019c66538321e9055029109"
+    },
+    {
+      "figma": "overlay/radius",
+      "css": "--overlay-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "radius/xlarge",
+      "key": "3e326c19cb17df7c8a4109e49e86244f1233de29"
+    },
+    {
+      "figma": "overlay/space/gap",
+      "css": "--overlay-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "space/24",
+      "key": "6bb3b9a4143332765c0faaba1345e5a8baecaa97"
+    },
+    {
+      "figma": "overlay/space/paddingX",
+      "css": "--overlay-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "space/24",
+      "key": "b6193fb033d38efdc1a6cd5b1751999d51d3c3f2"
+    },
+    {
+      "figma": "overlay/space/paddingY",
+      "css": "--overlay-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "space/24",
+      "key": "dd45948268e145525a52de0dd7ddff626260872a"
+    },
+    {
+      "figma": "overlay/title/color/fg/default",
+      "css": "--overlay-title-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "1644cfc06fd52e2fe16ab12cf19258ccaedc30fb"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "heading/20/700",
+      "type": "TEXT",
+      "key": "a8db07c3b7dd86f0867b6e190084e4b2ff63a90b",
+      "remote": false
+    },
+    {
+      "name": "label/13/400",
+      "type": "TEXT",
+      "key": "c3c4718542ea91269aa5d485ebf9b22d3ebe7b42",
+      "remote": false
+    },
+    {
+      "name": "label/16/600",
+      "type": "TEXT",
+      "key": "e86fe492a70c0a10e84440f38fc940047a1e43d9",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

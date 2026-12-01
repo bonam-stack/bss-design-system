@@ -1,5 +1,19 @@
 // BSS 디자인 시스템 React 컴포넌트. 컴포넌트마다 src/ds/components/<Name>.tsx 하나에 구조 · 동작 · 스타일이 모두 들어 있다.
 // 스타일 값은 var(--토큰, Figma 값)이라 토큰 CSS가 없어도 Figma 값으로 그려지고, 토큰을 올리면 그 값을 따른다.
+export { Alert } from './components/Alert';
+export type { AlertProps } from './components/Alert';
+export { Breadcrumb } from './components/Breadcrumb';
+export type { BreadcrumbProps } from './components/Breadcrumb';
+export { Dialog } from './components/Dialog';
+export type { DialogProps } from './components/Dialog';
+export { Modal } from './components/Modal';
+export type { ModalProps } from './components/Modal';
+export { SidePanel } from './components/SidePanel';
+export type { SidePanelProps } from './components/SidePanel';
+export { Tabs } from './components/Tabs';
+export type { TabsProps } from './components/Tabs';
+export { ViewerModal } from './components/ViewerModal';
+export type { ViewerModalProps } from './components/ViewerModal';
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 export { Checkbox } from './components/Checkbox';
@@ -21,3 +35,4 @@ export type { TextFieldProps } from './components/TextField';
 export { Icon, tok, font } from './shared';
 export { FieldLabel } from './parts/FieldLabel';
 export { Scrollbar } from './parts/Scrollbar';
+export { Badge } from './parts/Badge';

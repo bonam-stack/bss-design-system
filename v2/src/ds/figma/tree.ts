@@ -132,9 +132,9 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     if (maxW) css['max-width'] = px(maxW);
     if (minH) css['min-height'] = px(minH);
     if (maxH) css['max-height'] = px(maxH);
-    // 세로로 내용에 맞추는 프레임은 Figma 높이를 최소로 지킨다 (Figma의 min-height가 늘 있지는 않고,
-    // 절대 위치 자식은 CSS에서 내용 높이에 들어가지 않는다).
-    if (sh === 'HUG' && node.type !== 'TEXT' && node.children && node.children.length && !css['min-height']) {
+    // 세로로 내용에 맞추는 프레임에 절대 위치 자식이 있으면 Figma 높이를 최소로 지킨다 (절대 위치 자식은 CSS에서
+    // 내용 높이에 들어가지 않는다). 그 밖에는 내용대로 줄어든다 (켜기/끄기로 자식을 숨기면 Figma도 줄어든다).
+    if (sh === 'HUG' && node.type !== 'TEXT' && node.children && node.children.some((c) => c.position && c.visible !== false) && !css['min-height']) {
       css['min-height'] = px(node.size[1]);
     }
     if (parent && (!parent.layout || node.position) && node.position) {
