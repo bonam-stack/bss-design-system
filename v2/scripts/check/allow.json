@@ -50,6 +50,10 @@
       "*": 4,
       "showClose": 4,
       "why": "Figma는 테두리를 자리에 넣어(strokesIncludedInLayout) 너비가 2 넓다. Figma 비교 그림은 테두리를 자리에 넣지 않아 2 좁게 그린다 (React가 Figma 원본 249와 같다)"
+    },
+    "table-header": {
+      "showRequired": 1,
+      "why": "별표를 끄면 React 칸은 내용만큼 좁아지고, Figma 비교 그림은 내용에 맞추는 부모 안의 FILL 줄(둘째 줄)에 Figma 너비를 최소로 둬 원래 너비(84)를 지킨다 (다른 점 0)"
     }
   },
   "codegen": {
