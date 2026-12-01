@@ -22,7 +22,7 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
   state?: FieldState;
   label?: string;
   showLabel?: boolean;
-  /** 라벨 필수 별표 (Figma: Label › showRequired, 기본 끔. importance와 따로 켠다) */
+  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma: required 변형은 Label › showRequired 켬) */
   showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
@@ -37,7 +37,7 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
 
 const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-label-15-400'), small: textStyle('font-label-14-400') };
 
-export function SearchField({ value, defaultValue = '', onChange, onSearch, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired = false, helperText = 'HelperText', showHelperText = false, showClear = true, showSearchButton = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, onKeyDown, ...input }: SearchFieldProps) {
+export function SearchField({ value, defaultValue = '', onChange, onSearch, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showSearchButton = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, onKeyDown, ...input }: SearchFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);

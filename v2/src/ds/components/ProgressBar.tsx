@@ -12,9 +12,11 @@ export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   status?: ProgressBarStatus;
   /** 보조기기에 읽어 줄 이름 (화면의 Label이 없을 때도 지정) */
   label?: string;
+  /** 막대 길이 (기본 Figma 160. 놓이는 자리를 채우려면 '100%') */
+  width?: string;
 }
 
-export function ProgressBar({ value = 0, status = 'default', label = 'Progress', style, ...rest }: ProgressBarProps) {
+export function ProgressBar({ value = 0, status = 'default', label = 'Progress', width = `calc(${tok('size-40')} * 4)`, style, ...rest }: ProgressBarProps) {
   const v = Math.max(0, Math.min(100, Number(value) || 0));
   const fill = status === 'completed' ? tok('progress-bar-completed-indicator-color-bg-default') : tokState('progress-bar-indicator-color-bg', status === 'stopped' ? 'disabled' : status);
   return (
@@ -31,7 +33,7 @@ export function ProgressBar({ value = 0, status = 'default', label = 'Progress',
       style={{
         position: 'relative',
         overflow: 'hidden',
-        width: '100%',
+        width,
         height: tok('progress-bar-size-height'),
         borderRadius: tok('progress-bar-radius'),
         background: tok('progress-bar-track-color-bg-default'),

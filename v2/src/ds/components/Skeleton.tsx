@@ -8,7 +8,7 @@ export type SkeletonShape = 'rectangle' | 'circle' | 'capsule';
 
 export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {
   shape?: SkeletonShape;
-  /** CSS 너비 (기본: 사각 100% · 원 40 · 알약 72 크기 토큰) */
+  /** CSS 너비 (기본 Figma: 사각 240 · 원 40 · 알약 80. 자리를 채우려면 '100%') */
   width?: string;
   /** CSS 높이 (기본: 사각 · 알약 24 · 원은 너비와 같다) */
   height?: string;
@@ -17,9 +17,9 @@ export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const SIZE: Record<SkeletonShape, { w: string; h: string }> = {
-  rectangle: { w: '100%', h: tok('size-24') },
+  rectangle: { w: `calc(${tok('size-40')} * 6)`, h: tok('size-24') },
   circle: { w: tok('size-40'), h: tok('size-40') },
-  capsule: { w: tok('size-72'), h: tok('size-24') },
+  capsule: { w: `calc(${tok('size-40')} * 2)`, h: tok('size-24') },
 };
 
 export function Skeleton({ shape = 'rectangle', width, height, radiusToken, style, ...rest }: SkeletonProps) {

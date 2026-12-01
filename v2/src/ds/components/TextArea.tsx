@@ -19,7 +19,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   state?: FieldState;
   label?: string;
   showLabel?: boolean;
-  /** 라벨 필수 별표 (Figma: Label › showRequired, 기본 끔. importance와 따로 켠다) */
+  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma: required 변형은 Label › showRequired 켬) */
   showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
@@ -36,7 +36,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
 // 전체 높이 기본 · 최소 120 (DS 명세 · 크기 토큰 40 × 3)
 const MIN_H = `calc(${tok('size-40')} * 3)`;
 
-export function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired = false, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps) {
+export function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
