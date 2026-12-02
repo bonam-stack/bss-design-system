@@ -5,7 +5,7 @@
 import { useId, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
-import { Badge } from '../parts/Badge';
+import { Badge } from './Badge';
 import { ContentPlaceholder } from './Modal';
 
 export type AccordionListState = 'collapsed' | 'expanded';

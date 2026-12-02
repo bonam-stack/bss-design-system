@@ -32,12 +32,12 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
 
 const base: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box', whiteSpace: 'nowrap', verticalAlign: 'middle' };
 
-export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'line/info', style, ...rest }: BadgeProps) {
+export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'line/blank', style, ...rest }: BadgeProps) {
   if (type === 'dot') {
     return (
-      <span {...rest} style={{ ...base, height: tok('badge-dotted-size-height'), gap: tok('badge-dotted-space-gap'), color: tok('badge-dotted-color-fg-default'), ...style }}>
-        <span aria-hidden="true" style={{ flexShrink: 0, width: tok('badge-dotted-dot-size-width'), height: tok('badge-dotted-dot-size-height'), borderRadius: tok('badge-dotted-dot-radius'), background: tok(`badge-dotted-${tone}-dot-color-bg-default`) }} />
-        <span style={textStyle('font-label-14-600')}>{label}</span>
+      <span data-part="root" {...rest} style={{ ...base, height: tok('badge-dotted-size-height'), gap: tok('badge-dotted-space-gap'), color: tok('badge-dotted-color-fg-default'), ...style }}>
+        <span data-part="dot" aria-hidden="true" style={{ flexShrink: 0, width: tok('badge-dotted-dot-size-width'), height: tok('badge-dotted-dot-size-height'), borderRadius: tok('badge-dotted-dot-radius'), background: tok(`badge-dotted-${tone}-dot-color-bg-default`) }} />
+        <span data-part="label" style={textStyle('font-label-14-600')}>{label}</span>
       </span>
     );
   }
@@ -55,6 +55,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
     }
     return (
       <span
+        data-part="root"
         {...rest}
         style={{
           ...base,
@@ -68,7 +69,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
           ...style,
         }}
       >
-        N
+        <span data-part="label">N</span>
       </span>
     );
   }
@@ -80,6 +81,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
     const st = state === 'disabled' ? 'disabled' : 'default';
     return (
       <span
+        data-part="root"
         {...rest}
         aria-disabled={state === 'disabled' || undefined}
         style={{
@@ -94,7 +96,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
           ...style,
         }}
       >
-        {count}
+        <span data-part="count">{count}</span>
       </span>
     );
   }
@@ -102,6 +104,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
   // basic
   return (
     <span
+      data-part="root"
       {...rest}
       style={{
         ...base,
@@ -114,11 +117,15 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
         ...style,
       }}
     >
-      {showLeadingIcon ? <Icon name={leadingIcon} size={tok('badge-basic-icon-size')} /> : null}
-      <span style={textStyle('font-label-12-600')}>{label}</span>
+      {showLeadingIcon ? (
+        <span data-part="icon" style={{ display: 'flex' }}>
+          <Icon name={leadingIcon} size={tok('badge-basic-icon-size')} />
+        </span>
+      ) : null}
+      <span data-part="label" style={textStyle('font-label-12-600')}>{label}</span>
     </span>
   );
 }
 
 /** 포털 미리보기 · 예시의 기본 글 */
-Badge.meta = { texts: { label: 'Badge', count: '0' }, icons: { leadingIcon: 'line/info' } };
+Badge.meta = { texts: { label: 'Badge', count: '0' }, icons: { leadingIcon: 'line/blank' } };

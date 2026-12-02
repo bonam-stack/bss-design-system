@@ -942,7 +942,7 @@ const rel = (el: Element, host: Element) => {
   return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
 };
 // 레이어 이름표: 컴포넌트 고유 클래스(ds-<key>__<레이어>)를 먼저, 없으면 data-part(여러 컴포넌트가 같이 쓰는 라벨 · 도움말 · 포커스 링 등)
-const part = (slot: Element, key: string, layer: string) => (slot.querySelector(`.ds-${key}__${layer}`) || slot.querySelector(`[data-part="${layer}"]`)) as HTMLElement | null;
+const part = (slot: Element, key: string, layer: string) => ((/^[\w-]+$/.test(layer) && slot.querySelector(`.ds-${key}__${layer}`)) || slot.querySelector(`[data-part="${CSS.escape(layer)}"]`)) as HTMLElement | null;
 
 interface Mark {
   cls: string;

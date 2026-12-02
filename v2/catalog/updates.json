@@ -45,6 +45,12 @@
       "note": "Alert: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
+      "code": "c-dialog",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Dialog: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
       "code": "c-popup",
       "flag": "new",
       "at": "2026-12-01",
@@ -55,6 +61,12 @@
       "flag": "new",
       "at": "2026-12-01",
       "note": "ViewerModal: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
+      "code": "c-side-panel",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "SidePanel: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
       "code": "c-breadcrumb",
@@ -189,16 +201,40 @@
       "note": "Figma ❖ Data Grid › GridRowHeader 새 컴포넌트 (행 선택 · 평균 · 합계 · 트리)"
     },
     {
+      "code": "c-chip",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "FilterChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
+      "code": "c-remove-chip",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "RemoveChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
+      "code": "c-lookup-field",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "LookupField: actionType(icon · round) · showActionButton 새 Figma 속성"
+    },
+    {
+      "code": "c-badge",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Badge: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
+      "code": "c-tag",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "Tag: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+    },
+    {
       "code": "c-accordion",
       "flag": "new",
       "at": "2026-12-01",
       "note": "Figma ❖ Accordion / Collapse 레이어 데이터로 다시 추가"
-    },
-    {
-      "code": "c-side-panel",
-      "flag": "updated",
-      "at": "2026-12-01",
-      "note": "Figma 다시 추출 (REST): 슬롯 기본 내용 · 숨긴 인스턴스 레이어 · 모서리 · 테두리 토큰 연결 정리"
     },
     {
       "code": "c-tooltip",
@@ -211,12 +247,6 @@
       "flag": "new",
       "at": "2026-12-01",
       "note": "Figma ❖ Tooltip / Popover › Popover 레이어 데이터로 다시 추가"
-    },
-    {
-      "code": "c-dialog",
-      "flag": "updated",
-      "at": "2026-12-01",
-      "note": "Figma 다시 추출 (REST)"
     }
   ]
 }

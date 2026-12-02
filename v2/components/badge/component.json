@@ -1,0 +1,6777 @@
+{
+  "schemaVersion": 2,
+  "key": "badge",
+  "name": "Badge",
+  "description": "type → tone → size → state 순서로 기본 구성을 선택합니다. emphasis(strong/subtle)는 Count, indicator(new/dot)는 Notification 전용입니다. label은 Basic·Dot 문구, count는 Count 숫자, showLeadingIcon은 Basic 아이콘 표시를 설정합니다. 단일 Badge 40종을 유지하며 지원하는 유형별 조합을 사용합니다. 토큰 이름은 type마다 다릅니다: basic → badge-basic-*, count → badge-counter-*, dot → badge-dotted-*, notification → badge-notification-*.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "7261:300",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=7261-300",
+    "page": {
+      "nodeId": "2657:35685",
+      "name": "    ❖ Badge"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-01"
+  },
+  "ds": {
+    "specs": [
+      "badge-basic",
+      "badge-dotted",
+      "badge-notification",
+      "badge-counter"
+    ],
+    "structure": "40. Badge (type=basic) · 41. Badge (type=dot) · 42. Badge (type=notification) · 43. Badge (type=count)"
+  },
+  "props": [
+    {
+      "name": "label",
+      "figmaName": "label#7277:0",
+      "type": "text",
+      "default": "Badge"
+    },
+    {
+      "name": "count",
+      "figmaName": "count#7277:5",
+      "type": "text",
+      "default": "0"
+    },
+    {
+      "name": "showLeadingIcon",
+      "figmaName": "showLeadingIcon#7277:10",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "type",
+      "figmaName": "type",
+      "type": "variant",
+      "default": "basic",
+      "options": [
+        "basic",
+        "dot",
+        "notification",
+        "count"
+      ]
+    },
+    {
+      "name": "tone",
+      "figmaName": "tone",
+      "type": "variant",
+      "default": "highlight",
+      "options": [
+        "highlight",
+        "info",
+        "success",
+        "danger",
+        "warning",
+        "attention",
+        "neutral"
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "fixed",
+      "options": [
+        "large",
+        "medium",
+        "small",
+        "fixed"
+      ]
+    },
+    {
+      "name": "state",
+      "figmaName": "state",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "disabled"
+      ]
+    },
+    {
+      "name": "emphasis",
+      "figmaName": "emphasis",
+      "type": "variant",
+      "default": "strong",
+      "options": [
+        "strong",
+        "subtle"
+      ]
+    },
+    {
+      "name": "indicator",
+      "figmaName": "indicator",
+      "type": "variant",
+      "default": "new",
+      "options": [
+        "new",
+        "dot"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "7275:531",
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "props": {
+        "type": "basic",
+        "tone": "highlight",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:531",
+        "name": "type=basic, tone=highlight, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E1E3FF",
+            "variable": "badge/basic/highlight/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:532",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:532;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:532;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:533",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#2F15B2",
+                "variable": "badge/basic/highlight/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:534",
+      "key": "7581c37f6f4f1a92a303f3db7af0fb0d23d7d569",
+      "props": {
+        "type": "basic",
+        "tone": "info",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:534",
+        "name": "type=basic, tone=info, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          116
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#D9E9FF",
+            "variable": "badge/basic/info/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:535",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:535;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:535;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:536",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#135BE0",
+                "variable": "badge/basic/info/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:537",
+      "key": "a81f86e832edac50d3107e320b0f43223294e4ff",
+      "props": {
+        "type": "basic",
+        "tone": "success",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:537",
+        "name": "type=basic, tone=success, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          172
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#C8F6E1",
+            "variable": "badge/basic/success/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:538",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:538;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:538;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:539",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#038E52",
+                "variable": "badge/basic/success/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:540",
+      "key": "0f304b6f429951702c0064907fd5f7c97c21f8cc",
+      "props": {
+        "type": "basic",
+        "tone": "danger",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:540",
+        "name": "type=basic, tone=danger, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          228
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFDCDC",
+            "variable": "badge/basic/danger/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:541",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:541;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:541;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:542",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#ED3B3E",
+                "variable": "badge/basic/danger/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:543",
+      "key": "853d50da587b6faf6a5b7199c2212e0eeafc5875",
+      "props": {
+        "type": "basic",
+        "tone": "warning",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:543",
+        "name": "type=basic, tone=warning, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          284
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFE4C4",
+            "variable": "badge/basic/warning/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:544",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:544;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:544;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:545",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#D66400",
+                "variable": "badge/basic/warning/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:546",
+      "key": "643059d1798829e7c2389c211addffd45419e8b9",
+      "props": {
+        "type": "basic",
+        "tone": "attention",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:546",
+        "name": "type=basic, tone=attention, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          340
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FDEFC4",
+            "variable": "badge/basic/attention/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:547",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:547;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:547;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:548",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#D17E28",
+                "variable": "badge/basic/attention/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:549",
+      "key": "0d374cd1352725f1944e2a49e7fa86d064824f4a",
+      "props": {
+        "type": "basic",
+        "tone": "neutral",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        22
+      ],
+      "layer": {
+        "id": "7275:549",
+        "name": "type=basic, tone=neutral, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          22
+        ],
+        "position": [
+          80,
+          396
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          40,
+          null
+        ],
+        "radius": 4,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8ECEF",
+            "variable": "badge/basic/neutral/color/bg/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "badge/basic/space/gap",
+          "paddingLeft": "badge/basic/space/paddingX",
+          "paddingRight": "badge/basic/space/paddingX",
+          "height": "badge/basic/size/height",
+          "cornerRadius": "badge/basic/radius"
+        },
+        "children": [
+          {
+            "id": "7275:550",
+            "name": "ColorIconSlot",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              16,
+              16
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "main": {
+              "id": "5712:341",
+              "name": "size=16",
+              "key": "2eb11d92f4715e2270557d33cd4f30c744c70714",
+              "set": {
+                "id": "5712:336",
+                "name": "ColorIconSlot",
+                "key": "82e94a4ec8d8866cd1a64b752c2def84769565fd"
+              }
+            },
+            "propRefs": {
+              "visible": "showLeadingIcon#7277:10"
+            },
+            "variables": {
+              "width": "size/icon/medium",
+              "height": "size/icon/medium"
+            },
+            "children": [
+              {
+                "id": "I7275:550;5712:342",
+                "name": "Icon/Blank",
+                "type": "INSTANCE",
+                "size": [
+                  16,
+                  16
+                ],
+                "position": [
+                  0,
+                  0
+                ],
+                "constraints": [
+                  "MIN",
+                  "MIN"
+                ],
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "main": {
+                  "id": "2223:2598",
+                  "name": "Icon/Blank",
+                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                },
+                "propRefs": {
+                  "mainComponent": "icon#2223:0"
+                },
+                "children": [
+                  {
+                    "id": "I7275:550;5712:342;2223:2597",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      12,
+                      12
+                    ],
+                    "position": [
+                      2,
+                      2
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#1C1F23",
+                        "variable": "color/gray/900"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "7275:551",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              35,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#454F59",
+                "variable": "badge/basic/neutral/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontSize[0]": "font/label/12/600/size",
+              "fontFamily[0]": "font/label/12/600/family",
+              "lineHeight[0]": "font/label/12/600/lineHeight",
+              "fontWeight[0]": "font/label/12/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:645",
+      "key": "5f66958826e76fa8cb64f6ba624eaf87370a2267",
+      "props": {
+        "type": "dot",
+        "tone": "highlight",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:645",
+        "name": "type=dot, tone=highlight, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          60
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:397",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#3617CE",
+                "variable": "badge/dotted/highlight/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:647",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:648",
+      "key": "f7807a24b9aae5272343c25e42a387b08993eec2",
+      "props": {
+        "type": "dot",
+        "tone": "info",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:648",
+        "name": "type=dot, tone=info, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          116
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:398",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#5895FF",
+                "variable": "badge/dotted/info/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:650",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:651",
+      "key": "268819a4d6a7819c4f1bec49627e19111043e29c",
+      "props": {
+        "type": "dot",
+        "tone": "success",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:651",
+        "name": "type=dot, tone=success, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          172
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:399",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1AB46E",
+                "variable": "badge/dotted/success/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:653",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:654",
+      "key": "c21902a8ed097333c4b1ec5a0bd9da0d375c6681",
+      "props": {
+        "type": "dot",
+        "tone": "danger",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:654",
+        "name": "type=dot, tone=danger, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          228
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:400",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#EA5154",
+                "variable": "badge/dotted/danger/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:656",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:657",
+      "key": "3b58daf84867d07a5717ca01c935f61b814b213a",
+      "props": {
+        "type": "dot",
+        "tone": "warning",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:657",
+        "name": "type=dot, tone=warning, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          284
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:401",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FF9D3B",
+                "variable": "badge/dotted/warning/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:659",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:660",
+      "key": "6578f8c9659f72fcb7128fef969997fe1837b2a6",
+      "props": {
+        "type": "dot",
+        "tone": "attention",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:660",
+        "name": "type=dot, tone=attention, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          340
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:402",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#F7C55C",
+                "variable": "badge/dotted/attention/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:662",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:663",
+      "key": "5b87c83ee5de8fa26228ef34844e773c8bac6a51",
+      "props": {
+        "type": "dot",
+        "tone": "neutral",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        51,
+        20
+      ],
+      "layer": {
+        "id": "7275:663",
+        "name": "type=dot, tone=neutral, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          51,
+          20
+        ],
+        "position": [
+          240,
+          396
+        ],
+        "constraints": [
+          "MIN",
+          "SCALE"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 4,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "variables": {
+          "itemSpacing": "badge/dotted/space/gap",
+          "height": "badge/dotted/size/height"
+        },
+        "children": [
+          {
+            "id": "7365:403",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#8B949E",
+                "variable": "badge/dotted/neutral/dot/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/dotted/dot/size/width",
+              "height": "badge/dotted/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7275:665",
+            "name": "label",
+            "type": "TEXT",
+            "size": [
+              41,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/dotted/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/600"
+            },
+            "text": {
+              "characters": "Badge",
+              "fontFamily": "Pretendard",
+              "fontStyle": "SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "LEFT",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "label#7277:0"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontSize[0]": "font/label/14/600/size",
+              "fontFamily[0]": "font/label/14/600/family",
+              "lineHeight[0]": "font/label/14/600/lineHeight",
+              "fontWeight[0]": "font/label/14/600/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:717",
+      "key": "1a6d2ef0c918faf41990240ab665d52229528657",
+      "props": {
+        "type": "notification",
+        "tone": "danger",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        17,
+        16
+      ],
+      "layer": {
+        "id": "7275:717",
+        "name": "type=notification, tone=danger, size=fixed, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          17,
+          16
+        ],
+        "position": [
+          400,
+          480
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "minMaxHeight": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#EA5154",
+            "variable": "badge/notification/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/notification/space/paddingX",
+          "paddingRight": "badge/notification/space/paddingX",
+          "height": "badge/notification/size/height",
+          "minWidth": "badge/notification/size/minWidth",
+          "cornerRadius": "badge/notification/radius"
+        },
+        "children": [
+          {
+            "id": "7275:718",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/notification/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "caption/12/500"
+            },
+            "text": {
+              "characters": "N",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/caption/12/500/letterSpacing",
+              "fontSize[0]": "font/caption/12/500/size",
+              "fontFamily[0]": "font/caption/12/500/family",
+              "lineHeight[0]": "font/caption/12/500/lineHeight",
+              "fontWeight[0]": "font/caption/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:719",
+      "key": "f53d84ca32b23604b81ea2e9e6206f594db9d956",
+      "props": {
+        "type": "notification",
+        "tone": "danger",
+        "size": "fixed",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "dot"
+      },
+      "size": [
+        6,
+        6
+      ],
+      "layer": {
+        "id": "7275:719",
+        "name": "type=notification, tone=danger, size=fixed, state=default, emphasis=strong, indicator=dot",
+        "type": "COMPONENT",
+        "size": [
+          6,
+          6
+        ],
+        "position": [
+          400,
+          528
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "variables": {
+          "width": "badge/notification/dot/size/width",
+          "height": "badge/notification/dot/size/height",
+          "cornerRadius": "badge/notification/radius"
+        },
+        "children": [
+          {
+            "id": "7294:12697",
+            "name": "dot",
+            "type": "FRAME",
+            "size": [
+              6,
+              6
+            ],
+            "position": [
+              0,
+              0
+            ],
+            "constraints": [
+              "MIN",
+              "MIN"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#EA5154",
+                "variable": "badge/notification/color/bg/default"
+              }
+            ],
+            "variables": {
+              "width": "badge/notification/dot/size/width",
+              "height": "badge/notification/dot/size/height",
+              "cornerRadius": "badge/dotted/dot/radius"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:757",
+      "key": "ce8af2f9701bcb5c3c7986fd868c2e644bc79200",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "large",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:757",
+        "name": "type=count, tone=highlight, size=large, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          601
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "badge/counter/highlight/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:758",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/highlight/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:759",
+      "key": "79100def0fc8ab13caa04ded907da9b26eef05a6",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "medium",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:759",
+        "name": "type=count, tone=highlight, size=medium, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          601
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "badge/counter/highlight/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:760",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/highlight/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:761",
+      "key": "3f71a2c54f82f706a455421522a62f3f9d096821",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "small",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:761",
+        "name": "type=count, tone=highlight, size=small, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          601
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "badge/counter/highlight/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:762",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/highlight/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:763",
+      "key": "2e240265d50f32d192f2dbbffad2dedf6a02538a",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "large",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:763",
+        "name": "type=count, tone=highlight, size=large, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          653
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:764",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:765",
+      "key": "71be8299f744126821d37975e0d72161c24d75bd",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "medium",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:765",
+        "name": "type=count, tone=highlight, size=medium, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          653
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:766",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:767",
+      "key": "1dd58635f6d39af454c1cd5bde7251919cb7d253",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "small",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:767",
+        "name": "type=count, tone=highlight, size=small, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          653
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:768",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:769",
+      "key": "ca98e5335badcbc03d561136596925f39af581ff",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "large",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:769",
+        "name": "type=count, tone=highlight, size=large, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          705
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E1E3FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:770",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#3617CE",
+                "variable": "badge/counter/highlight/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:771",
+      "key": "c3bdd12d178c0638b27c2c0c77f81e2f9a942e94",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "medium",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:771",
+        "name": "type=count, tone=highlight, size=medium, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          705
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E1E3FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:772",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#3617CE",
+                "variable": "badge/counter/highlight/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:773",
+      "key": "29645b8534e69802a9f20745cd9380b3f2cf7344",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "small",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:773",
+        "name": "type=count, tone=highlight, size=small, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          705
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E1E3FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:774",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#3617CE",
+                "variable": "badge/counter/highlight/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:775",
+      "key": "7dce7f9b0b1faef230396bde6b93ac541c9ebc06",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "large",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:775",
+        "name": "type=count, tone=highlight, size=large, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          757
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:776",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:777",
+      "key": "75afff4697d670c7933086017e730f99f60e6145",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "medium",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:777",
+        "name": "type=count, tone=highlight, size=medium, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          757
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:778",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:779",
+      "key": "cce172686accd76b2c48cc26ec3b6ac7a9fd1676",
+      "props": {
+        "type": "count",
+        "tone": "highlight",
+        "size": "small",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:779",
+        "name": "type=count, tone=highlight, size=small, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          757
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F1F2FF",
+            "variable": "badge/counter/highlight/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:780",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B4B7FF",
+                "variable": "badge/counter/highlight/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:781",
+      "key": "1a34a4b6a89ec7d557c712cb53db3e512c2e0f8e",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "large",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:781",
+        "name": "type=count, tone=neutral, size=large, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          809
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#1C1F23",
+            "variable": "badge/counter/neutral/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:782",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/neutral/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:783",
+      "key": "9171816b9a9200789b4602d4a24bc5e53d1a1379",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "medium",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:783",
+        "name": "type=count, tone=neutral, size=medium, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          809
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#1C1F23",
+            "variable": "badge/counter/neutral/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:784",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/neutral/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:785",
+      "key": "f25f54d7743650e890e1e3cfd96f6de20bd89bae",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "small",
+        "state": "default",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:785",
+        "name": "type=count, tone=neutral, size=small, state=default, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          809
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#1C1F23",
+            "variable": "badge/counter/neutral/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:786",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "badge/counter/neutral/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:787",
+      "key": "738e76e66bbd9bdd4ba693e4133c269dc2c2839e",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "large",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:787",
+        "name": "type=count, tone=neutral, size=large, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          861
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "badge/counter/neutral/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:788",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "badge/counter/neutral/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:789",
+      "key": "148ffd05a93d02c6859afcf12235f6c1e03b26df",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "medium",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:789",
+        "name": "type=count, tone=neutral, size=medium, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          861
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "badge/counter/neutral/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:790",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "badge/counter/neutral/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:791",
+      "key": "18dad4e837cb95711268c1bde792b0ba99d3a146",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "small",
+        "state": "disabled",
+        "emphasis": "strong",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:791",
+        "name": "type=count, tone=neutral, size=small, state=disabled, emphasis=strong, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          861
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#C4C9CF",
+            "variable": "badge/counter/neutral/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:792",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "badge/counter/neutral/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:793",
+      "key": "9b48cc1a940e8cbe855c7d2df0f14dd8c2c2c190",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "large",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:793",
+        "name": "type=count, tone=neutral, size=large, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          913
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E14",
+            "variable": "badge/counter/neutral/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:794",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/counter/neutral/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:795",
+      "key": "81604dd7a571f9041dfb474faa76951707c256c4",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "medium",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:795",
+        "name": "type=count, tone=neutral, size=medium, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          913
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E14",
+            "variable": "badge/counter/neutral/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:796",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/counter/neutral/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:797",
+      "key": "a3232687b7d562f70bb7b9cf8c040e0107218ae3",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "small",
+        "state": "default",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:797",
+        "name": "type=count, tone=neutral, size=small, state=default, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          913
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E14",
+            "variable": "badge/counter/neutral/subtle/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:798",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#1C1F23",
+                "variable": "badge/counter/neutral/subtle/color/fg/default"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:799",
+      "key": "f75df765e4a3259f6d17fa6b1667fcecb521680b",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "large",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        21,
+        20
+      ],
+      "layer": {
+        "id": "7275:799",
+        "name": "type=count, tone=neutral, size=large, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          21,
+          20
+        ],
+        "position": [
+          560,
+          965
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          20,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E0D",
+            "variable": "badge/counter/neutral/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/large/space/paddingX",
+          "paddingRight": "badge/counter/large/space/paddingX",
+          "height": "badge/counter/large/size/height",
+          "minWidth": "badge/counter/large/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:800",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              9,
+              20
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B3B9C0",
+                "variable": "badge/counter/neutral/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/14/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontSize[0]": "font/label/14/500/size",
+              "fontFamily[0]": "font/label/14/500/family",
+              "lineHeight[0]": "font/label/14/500/lineHeight",
+              "fontWeight[0]": "font/label/14/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:801",
+      "key": "3abedd63f13176cb851f542d89c18915c74f8626",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "medium",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        18,
+        18
+      ],
+      "layer": {
+        "id": "7275:801",
+        "name": "type=count, tone=neutral, size=medium, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          18,
+          18
+        ],
+        "position": [
+          680,
+          965
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          18,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E0D",
+            "variable": "badge/counter/neutral/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/medium/space/paddingX",
+          "paddingRight": "badge/counter/medium/space/paddingX",
+          "height": "badge/counter/medium/size/height",
+          "minWidth": "badge/counter/medium/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:802",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B3B9C0",
+                "variable": "badge/counter/neutral/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7275:803",
+      "key": "112694459ea5a64cd0edc47febaf60d7933a4e17",
+      "props": {
+        "type": "count",
+        "tone": "neutral",
+        "size": "small",
+        "state": "disabled",
+        "emphasis": "subtle",
+        "indicator": "new"
+      },
+      "size": [
+        16,
+        16
+      ],
+      "layer": {
+        "id": "7275:803",
+        "name": "type=count, tone=neutral, size=small, state=disabled, emphasis=subtle, indicator=new",
+        "type": "COMPONENT",
+        "size": [
+          16,
+          16
+        ],
+        "position": [
+          800,
+          965
+        ],
+        "constraints": [
+          "MIN",
+          "MIN"
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "align": [
+            "CENTER",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "HUG",
+          "FIXED"
+        ],
+        "minMaxWidth": [
+          16,
+          null
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#03182E0D",
+            "variable": "badge/counter/neutral/subtle/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "badge/counter/small/space/paddingX",
+          "paddingRight": "badge/counter/small/space/paddingX",
+          "height": "badge/counter/small/size/height",
+          "minWidth": "badge/counter/small/size/minWidth",
+          "cornerRadius": "badge/counter/radius"
+        },
+        "children": [
+          {
+            "id": "7275:804",
+            "name": "count",
+            "type": "TEXT",
+            "size": [
+              8,
+              16
+            ],
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#B3B9C0",
+                "variable": "badge/counter/neutral/subtle/color/fg/disabled"
+              }
+            ],
+            "styles": {
+              "text": "label/12/500"
+            },
+            "text": {
+              "characters": "0",
+              "fontFamily": "Pretendard",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 12,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 16
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": -0.2
+              },
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "autoResize": "WIDTH_AND_HEIGHT"
+            },
+            "propRefs": {
+              "characters": "count#7277:5"
+            },
+            "variables": {
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontSize[0]": "font/label/12/500/size",
+              "fontFamily[0]": "font/label/12/500/family",
+              "lineHeight[0]": "font/label/12/500/lineHeight",
+              "fontWeight[0]": "font/label/12/500/weight"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "badge/basic/attention/color/bg/default",
+      "css": "--badge-basic-attention-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FDEFC4",
+      "alias": "color/bg/attention/strong",
+      "key": "b4e943163a4b0f2d8764be33388ba37a8256117f"
+    },
+    {
+      "figma": "badge/basic/attention/color/fg/default",
+      "css": "--badge-basic-attention-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#D17E28",
+      "alias": "color/fg/attention/strongest",
+      "key": "3c962473c6aab3a6275456d5e428e5e964560fea"
+    },
+    {
+      "figma": "badge/basic/danger/color/bg/default",
+      "css": "--badge-basic-danger-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFDCDC",
+      "alias": "color/bg/danger/strong",
+      "key": "e8d0bd4d48fd48a3206a48558ef7fa43d7e2b3a0"
+    },
+    {
+      "figma": "badge/basic/danger/color/fg/default",
+      "css": "--badge-basic-danger-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#ED3B3E",
+      "alias": "color/fg/danger/strong",
+      "key": "40113e50b5cc7b8d14305efe784d7d34a66a7ba0"
+    },
+    {
+      "figma": "badge/basic/highlight/color/bg/default",
+      "css": "--badge-basic-highlight-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E1E3FF",
+      "alias": "color/bg/brand/strong",
+      "key": "1a0056a273163e59942dc70bb6499bff9e2b5686"
+    },
+    {
+      "figma": "badge/basic/highlight/color/fg/default",
+      "css": "--badge-basic-highlight-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#2F15B2",
+      "alias": "color/fg/brand/strongest/default",
+      "key": "e244d30ba22a38270112e013ffa0cfe1c0ff31be"
+    },
+    {
+      "figma": "badge/basic/info/color/bg/default",
+      "css": "--badge-basic-info-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#D9E9FF",
+      "alias": "color/bg/info/strong",
+      "key": "c641b88b3bc697e57503d05e2f7fab572a3be4ef"
+    },
+    {
+      "figma": "badge/basic/info/color/fg/default",
+      "css": "--badge-basic-info-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#135BE0",
+      "alias": "color/fg/info/strongest",
+      "key": "adb3b5d92719d8491813062efd38681e9111a9a5"
+    },
+    {
+      "figma": "badge/basic/neutral/color/bg/default",
+      "css": "--badge-basic-neutral-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/bg/neutral/strong",
+      "key": "ee3fed1b0647f5e776ca0e03356e498ea3d52a79"
+    },
+    {
+      "figma": "badge/basic/neutral/color/fg/default",
+      "css": "--badge-basic-neutral-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "c1c9f38c1295ef0ee9e09b9124d4d7c8b9f73262"
+    },
+    {
+      "figma": "badge/basic/radius",
+      "css": "--badge-basic-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "0682f9db53786312d932e74744d9fed4caf8333b"
+    },
+    {
+      "figma": "badge/basic/size/height",
+      "css": "--badge-basic-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 22,
+      "alias": "size/22",
+      "key": "76a5424543b6b7979a2818f1e9a085bf4c6b5a61"
+    },
+    {
+      "figma": "badge/basic/space/gap",
+      "css": "--badge-basic-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "57a59ae4282a0139fca0506b40a848a29de42efa"
+    },
+    {
+      "figma": "badge/basic/space/paddingX",
+      "css": "--badge-basic-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "a0f803efe0eea249d61c54005eb9a5d636829cea"
+    },
+    {
+      "figma": "badge/basic/success/color/bg/default",
+      "css": "--badge-basic-success-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C8F6E1",
+      "alias": "color/bg/success/strong",
+      "key": "c5d1fb85f4e1a001af7ced95ef09a7460ddad719"
+    },
+    {
+      "figma": "badge/basic/success/color/fg/default",
+      "css": "--badge-basic-success-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#038E52",
+      "alias": "color/fg/success/strongest",
+      "key": "c5bfedcfb3979f4dca7faa46ed0a39f72ceafa47"
+    },
+    {
+      "figma": "badge/basic/warning/color/bg/default",
+      "css": "--badge-basic-warning-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFE4C4",
+      "alias": "color/bg/warning/strong",
+      "key": "53e8e67293f91b8ddd2081739f6f61eb21d32752"
+    },
+    {
+      "figma": "badge/basic/warning/color/fg/default",
+      "css": "--badge-basic-warning-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#D66400",
+      "alias": "color/fg/warning/strongest",
+      "key": "a55a29e727fc7e23c2d36da7337e9dbfd44e15aa"
+    },
+    {
+      "figma": "badge/counter/highlight/color/bg/default",
+      "css": "--badge-counter-highlight-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "f12d6a12f32c382219fdac0c7193ecdfe12dc7ff"
+    },
+    {
+      "figma": "badge/counter/highlight/color/bg/disabled",
+      "css": "--badge-counter-highlight-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F1F2FF",
+      "alias": "color/bg/brand/faint/default",
+      "key": "3dd784e222a796694bbdeb124a88ecb222b5a5b8"
+    },
+    {
+      "figma": "badge/counter/highlight/color/fg/default",
+      "css": "--badge-counter-highlight-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "c91c15098021ad76590004cf80f65eb69b25a64a"
+    },
+    {
+      "figma": "badge/counter/highlight/color/fg/disabled",
+      "css": "--badge-counter-highlight-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B4B7FF",
+      "alias": "color/fg/brand/faintest",
+      "key": "bcce45758b0380006c7a5f7a8b00c8a4c14e9554"
+    },
+    {
+      "figma": "badge/counter/highlight/subtle/color/bg/default",
+      "css": "--badge-counter-highlight-subtle-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E1E3FF",
+      "alias": "color/bg/brand/strong",
+      "key": "76cf09584539571c4ad67af0abb723c3783e4ccc"
+    },
+    {
+      "figma": "badge/counter/highlight/subtle/color/bg/disabled",
+      "css": "--badge-counter-highlight-subtle-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F1F2FF",
+      "alias": "color/bg/brand/faint/default",
+      "key": "3be3b45b12aae19e97a6064b108d974cf78ff222"
+    },
+    {
+      "figma": "badge/counter/highlight/subtle/color/fg/default",
+      "css": "--badge-counter-highlight-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/fg/brand/strong/default",
+      "key": "ee46bc814d519c1ed62471e3c2fe03af468bd4c7"
+    },
+    {
+      "figma": "badge/counter/highlight/subtle/color/fg/disabled",
+      "css": "--badge-counter-highlight-subtle-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B4B7FF",
+      "alias": "color/fg/brand/faintest",
+      "key": "95082c0b793cd57c039aee49ace210a66ef4ef70"
+    },
+    {
+      "figma": "badge/counter/large/size/height",
+      "css": "--badge-counter-large-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "c5487cdfa8a03dfbd76ede8ca0e37ef329cf6030"
+    },
+    {
+      "figma": "badge/counter/large/size/minWidth",
+      "css": "--badge-counter-large-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "cf5d2750c3484e8885bcb7e68504bd0c503a96a9"
+    },
+    {
+      "figma": "badge/counter/large/space/paddingX",
+      "css": "--badge-counter-large-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "465bad22c132067e192362f67395cd589721bfb9"
+    },
+    {
+      "figma": "badge/counter/medium/size/height",
+      "css": "--badge-counter-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 18,
+      "alias": "size/18",
+      "key": "0dea85182e09a51bb08b2eb28e08871562b3dbe1"
+    },
+    {
+      "figma": "badge/counter/medium/size/minWidth",
+      "css": "--badge-counter-medium-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 18,
+      "alias": "size/18",
+      "key": "def4beeef196eaeecbd26e224a252c2b4bf82c2f"
+    },
+    {
+      "figma": "badge/counter/medium/space/paddingX",
+      "css": "--badge-counter-medium-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "c9a75887b3ab59604e4d964bd28e68ee0ebd4689"
+    },
+    {
+      "figma": "badge/counter/neutral/color/bg/default",
+      "css": "--badge-counter-neutral-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/bg/neutral/strongest/default",
+      "key": "2293488eb0ac9c251e9d177d46ec5d278b3d712a"
+    },
+    {
+      "figma": "badge/counter/neutral/color/bg/disabled",
+      "css": "--badge-counter-neutral-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/bg/neutral/strongest/disabled",
+      "key": "0fa8a615ad514897d07800bc5301a3ac3c1564eb"
+    },
+    {
+      "figma": "badge/counter/neutral/color/fg/default",
+      "css": "--badge-counter-neutral-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "ad76d539a912b321dff876ebf64741152569ef68"
+    },
+    {
+      "figma": "badge/counter/neutral/color/fg/disabled",
+      "css": "--badge-counter-neutral-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "alias": "color/fg/neutral/faintest",
+      "key": "06b330b6ea3f985c1876bef027654477c97a0d62"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/bg/default",
+      "css": "--badge-counter-neutral-subtle-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E14",
+      "alias": "color/grayAlpha/8",
+      "key": "bb3035a6f7613e05f8e5d27c8f33156a397f6d9f"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/bg/disabled",
+      "css": "--badge-counter-neutral-subtle-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#03182E0D",
+      "alias": "color/grayAlpha/5",
+      "key": "2eb90523ad114a8a6d55732977701c893eb72833"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/fg/default",
+      "css": "--badge-counter-neutral-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "ef4d9635b2f3ff4bdf9b9f1be88eab7fd5b04b6e"
+    },
+    {
+      "figma": "badge/counter/neutral/subtle/color/fg/disabled",
+      "css": "--badge-counter-neutral-subtle-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/fg/neutral/disabled",
+      "key": "6612c49f8a28f06586e35221ea19e53663247b0c"
+    },
+    {
+      "figma": "badge/counter/radius",
+      "css": "--badge-counter-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "401d77e3294a0528333d8cbf445565e574a4462b"
+    },
+    {
+      "figma": "badge/counter/small/size/height",
+      "css": "--badge-counter-small-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "a11e89d36ce00d2931ca2549b7c5c6c4da3aa343"
+    },
+    {
+      "figma": "badge/counter/small/size/minWidth",
+      "css": "--badge-counter-small-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "6ba8dd4ab3bbcdda9b5232580ccbe1be8e348032"
+    },
+    {
+      "figma": "badge/counter/small/space/paddingX",
+      "css": "--badge-counter-small-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "94b5559db7dc68cae3a62f76dde860c490f52ff1"
+    },
+    {
+      "figma": "badge/dotted/attention/dot/color/bg/default",
+      "css": "--badge-dotted-attention-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F7C55C",
+      "alias": "color/bg/attention/strongest",
+      "key": "93eb6afb6b150ae8bf41b1595832dfe27bc2e8f5"
+    },
+    {
+      "figma": "badge/dotted/color/fg/default",
+      "css": "--badge-dotted-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "4e2a76a5ae8bdaaff0b2590bb28d6a8d7e1443fe"
+    },
+    {
+      "figma": "badge/dotted/danger/dot/color/bg/default",
+      "css": "--badge-dotted-danger-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#EA5154",
+      "alias": "color/bg/danger/stronger",
+      "key": "1c0742c414c685be3500781ccbc2ef3907f8e4e4"
+    },
+    {
+      "figma": "badge/dotted/dot/radius",
+      "css": "--badge-dotted-dot-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "92b3feca1feb4c84e9c284d0acc8b319119a6581"
+    },
+    {
+      "figma": "badge/dotted/dot/size/height",
+      "css": "--badge-dotted-dot-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "size/dot/medium",
+      "key": "fa8de1829ee3197ed9dab18dbc419c51c3965810"
+    },
+    {
+      "figma": "badge/dotted/dot/size/width",
+      "css": "--badge-dotted-dot-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "size/dot/medium",
+      "key": "597ef78ed11522b7f36ae2d65e2737a516eb4fff"
+    },
+    {
+      "figma": "badge/dotted/highlight/dot/color/bg/default",
+      "css": "--badge-dotted-highlight-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "1bb449fe0ab3e5bac3e9135df11ff01321dde5e4"
+    },
+    {
+      "figma": "badge/dotted/info/dot/color/bg/default",
+      "css": "--badge-dotted-info-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#5895FF",
+      "alias": "color/bg/info/strongest",
+      "key": "1145313415792bce32d9527259fdb1d4b08f14cd"
+    },
+    {
+      "figma": "badge/dotted/neutral/dot/color/bg/default",
+      "css": "--badge-dotted-neutral-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#8B949E",
+      "alias": "color/gray/500",
+      "key": "a9c84ff9829b20e443dd0b08cfb4f70878794289"
+    },
+    {
+      "figma": "badge/dotted/size/height",
+      "css": "--badge-dotted-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "e90edc58fc66ed2deefe33c15c5033ba437faed3"
+    },
+    {
+      "figma": "badge/dotted/space/gap",
+      "css": "--badge-dotted-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "c3336a799b1752738d1a4284a8d7657e6853cf15"
+    },
+    {
+      "figma": "badge/dotted/success/dot/color/bg/default",
+      "css": "--badge-dotted-success-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1AB46E",
+      "alias": "color/bg/success/stronger",
+      "key": "28cccf3f4f41f22db8495ceda0da896274c99367"
+    },
+    {
+      "figma": "badge/dotted/warning/dot/color/bg/default",
+      "css": "--badge-dotted-warning-dot-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FF9D3B",
+      "alias": "color/bg/warning/strongest",
+      "key": "12c334f73cd8f9c060bfe15bbeddbc9e89511417"
+    },
+    {
+      "figma": "badge/notification/color/bg/default",
+      "css": "--badge-notification-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#EA5154",
+      "alias": "color/bg/danger/stronger",
+      "key": "b44100de004a25987f64ca7e684ab52ddc7c0953"
+    },
+    {
+      "figma": "badge/notification/color/fg/default",
+      "css": "--badge-notification-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "d2ce1b17565a1fa56748f47ec9dddb4febf27042"
+    },
+    {
+      "figma": "badge/notification/dot/size/height",
+      "css": "--badge-notification-dot-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "size/dot/medium",
+      "key": "4d0b2470fef6e4f3cdefd305ffc781d528d2f9b7"
+    },
+    {
+      "figma": "badge/notification/dot/size/width",
+      "css": "--badge-notification-dot-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "size/dot/medium",
+      "key": "bae94f0cd975ff348004a6d75c46e70bab202fba"
+    },
+    {
+      "figma": "badge/notification/radius",
+      "css": "--badge-notification-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "6b950871defeccf0e737f0dfbe2bab9295e49797"
+    },
+    {
+      "figma": "badge/notification/size/height",
+      "css": "--badge-notification-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "751987cb4331f8db7e15cfcc3480cfa1e4ad40fd"
+    },
+    {
+      "figma": "badge/notification/size/minWidth",
+      "css": "--badge-notification-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "ffdac1f0693746be8dd7651bd4a985a4b5e2a09e"
+    },
+    {
+      "figma": "badge/notification/space/paddingX",
+      "css": "--badge-notification-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "0f5abefd8e42017f266d833231f280c58729d151"
+    },
+    {
+      "figma": "color/gray/900",
+      "css": "--color-gray-900",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "key": "1dfa4446db6b75e511bc0cd443f6e3407dae3ffb"
+    },
+    {
+      "figma": "font/caption/12/500/family",
+      "css": "--font-caption-12-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "c0cef75cbe0291b126c4f978b1ecebeb244d9214"
+    },
+    {
+      "figma": "font/caption/12/500/letterSpacing",
+      "css": "--font-caption-12-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "11eea19f76dbe660461139e89f9b41e96d905a50"
+    },
+    {
+      "figma": "font/caption/12/500/lineHeight",
+      "css": "--font-caption-12-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "9cd4b11997f8d83331e0e0345c61f94fc5d83c5e"
+    },
+    {
+      "figma": "font/caption/12/500/size",
+      "css": "--font-caption-12-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "619b77b922e798793b4031a0b5707134fd457e24"
+    },
+    {
+      "figma": "font/caption/12/500/weight",
+      "css": "--font-caption-12-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "3e36da51571f2826294c097177bf6ff23faa6d5a"
+    },
+    {
+      "figma": "font/label/12/500/family",
+      "css": "--font-label-12-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "70e998f1f01f3e835d988a0471a52d36a0b1de4a"
+    },
+    {
+      "figma": "font/label/12/500/letterSpacing",
+      "css": "--font-label-12-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "9145e31dbbf8a597966709496a78116aee71ecbf"
+    },
+    {
+      "figma": "font/label/12/500/lineHeight",
+      "css": "--font-label-12-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "7541fa9c677032e79dcae0030640c60ebeea0864"
+    },
+    {
+      "figma": "font/label/12/500/size",
+      "css": "--font-label-12-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "1394f379bd2a0d930d73741b66d72ddfe92bb0a6"
+    },
+    {
+      "figma": "font/label/12/500/weight",
+      "css": "--font-label-12-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "3a7a883c9240c0a99fb981f39eb627dcbfb85e07"
+    },
+    {
+      "figma": "font/label/12/600/family",
+      "css": "--font-label-12-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "e39e80a19acbd559e192f56bf870f3721902e367"
+    },
+    {
+      "figma": "font/label/12/600/letterSpacing",
+      "css": "--font-label-12-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "54f96dd60cff211c402cfbe5d8140b10383daa46"
+    },
+    {
+      "figma": "font/label/12/600/lineHeight",
+      "css": "--font-label-12-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "f7a7025cb14dbea36ee7ec567e0b3d598e92eaca"
+    },
+    {
+      "figma": "font/label/12/600/size",
+      "css": "--font-label-12-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "35d460f6dc2f14f97968beaad3abe2fb982e4d67"
+    },
+    {
+      "figma": "font/label/12/600/weight",
+      "css": "--font-label-12-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "f46c1ebce2c1436a44db852b177a34c5a9a8a28f"
+    },
+    {
+      "figma": "font/label/14/500/family",
+      "css": "--font-label-14-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "a1d6258eb63d45abd5fcc00cc94a81918752939a"
+    },
+    {
+      "figma": "font/label/14/500/letterSpacing",
+      "css": "--font-label-14-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "99062c5606b41fc8b5649bcaf8f095be2ca1a843"
+    },
+    {
+      "figma": "font/label/14/500/lineHeight",
+      "css": "--font-label-14-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "68e6f9267aefb4f8f1e663b65fc1be23581342de"
+    },
+    {
+      "figma": "font/label/14/500/size",
+      "css": "--font-label-14-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "c7c051d8f545555c4a4aa7d105b13b9d5ed5d4b2"
+    },
+    {
+      "figma": "font/label/14/500/weight",
+      "css": "--font-label-14-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    },
+    {
+      "figma": "font/label/14/600/family",
+      "css": "--font-label-14-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "9be2bb9039177321f622c55bb6562dd22f5bd29c"
+    },
+    {
+      "figma": "font/label/14/600/letterSpacing",
+      "css": "--font-label-14-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "05a715170317161c6c3a227a33c5ad9981e4e684"
+    },
+    {
+      "figma": "font/label/14/600/lineHeight",
+      "css": "--font-label-14-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "4c1aae52bd9122eb62decfd5e62060641b8d9830"
+    },
+    {
+      "figma": "font/label/14/600/size",
+      "css": "--font-label-14-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "05d0be273a91f3b64f7be435509b0e1efdc1d467"
+    },
+    {
+      "figma": "font/label/14/600/weight",
+      "css": "--font-label-14-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "78a583bd363171774c61b57fb7443f66c508a582"
+    },
+    {
+      "figma": "size/icon/medium",
+      "css": "--size-icon-medium",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "4d4d157f8a55f46cafda69685a05cd62d8db9673"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "caption/12/500",
+      "type": "TEXT",
+      "key": "15e2d51cb3a64c28d3d0c9cb9e0febf5d61d369e",
+      "remote": false
+    },
+    {
+      "name": "label/12/500",
+      "type": "TEXT",
+      "key": "b8f4bcf1dfa6fa04ddea0507c572e3c132e52eb7",
+      "remote": false
+    },
+    {
+      "name": "label/12/600",
+      "type": "TEXT",
+      "key": "fafa679514124c9d92112691c616e73ccc9ab553",
+      "remote": false
+    },
+    {
+      "name": "label/14/500",
+      "type": "TEXT",
+      "key": "8a47bba6bf8c3948f03d5e77bde703ce10626464",
+      "remote": false
+    },
+    {
+      "name": "label/14/600",
+      "type": "TEXT",
+      "key": "3b8c8ef039acd0458dd1a5803eb97f01bc7dfe88",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

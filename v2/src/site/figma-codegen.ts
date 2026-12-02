@@ -169,6 +169,20 @@ function solve(ctx: Ctx, vals: (string | undefined)[], make: (inner: Expr, state
   // 3) 속성 하나로 나눠 각 묶음을 다시 묶는다 (두 단계까지)
   if (depth >= 2) {
     if (!loose) return null;
+    // 속성 하나로 값이 거의 갈리면(튀는 변형 몇 개만 다름) 그 속성 표를 다수결로
+    let bestTable: { p: Ctx['vprops'][number]; table: Map<string, string>; miss: number[] } | null = null;
+    if (!idx.some((i) => vals[i] === NONE)) for (const p of props) {
+      const byVal = new Map<string, Map<string, number>>();
+      for (const i of idx) { const pv = String(ctx.variants[i].props[p.name]); const m = byVal.get(pv) || new Map(); m.set(vals[i]!, (m.get(vals[i]!) || 0) + 1); byVal.set(pv, m); }
+      if (byVal.size < 2) continue;
+      const table = new Map([...byVal].map(([pv, m]) => [pv, [...m].sort((a, b) => b[1] - a[1])[0][0]]));
+      const miss = idx.filter((i) => table.get(String(ctx.variants[i].props[p.name])) !== vals[i]);
+      if (new Set(table.values()).size > 1 && (!bestTable || miss.length < bestTable.miss.length)) bestTable = { p, table, miss };
+    }
+    if (bestTable && bestTable.miss.length * 4 <= idx.length) {
+      loose.push(...bestTable.miss.map((i) => Object.values(ctx.variants[i].props).join(' · ')));
+      return make(`(${q(Object.fromEntries(bestTable.table))} as Record<string, string>)[${idOf(ctx, bestTable.p)}]`, false);
+    }
     const count = new Map<string, number>();
     for (const i of idx) count.set(vals[i]!, (count.get(vals[i]!) || 0) + 1);
     const top = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
@@ -315,7 +329,10 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
   if (base.clips) out.push(['overflow', q('hidden')]);
   if (base.type === 'TEXT') {
     // 같은 자리에 글자 스타일이 없는 변형도 있다 (그 변형에선 undefined → 펼치지 않음)
-    const te = unify(ctx, fillNone(nodes.map((n) => (n?.styles?.text ? `font-${kebab(n.styles.text.replace(/\//g, '-'))}` : undefined))), (inner) => `textStyle(${inner})`, (v) => (v === NONE ? 'undefined' : `textStyle(${q(v)})`));
+    // 'label/14/tabular/600'처럼 tabular가 든 스타일은 숫자 고정폭: 글자 토큰은 tabular를 뺀 이름
+    const styleName = (t: string) => `font-${kebab(t.replace(/\/tabular\//, '/').replace(/\//g, '-'))}`;
+    if (nodes.some((n) => /\/tabular\//.test(n?.styles?.text || ''))) out.push(['fontVariantNumeric', q('tabular-nums')]);
+    const te = unify(ctx, fillNone(nodes.map((n) => (n?.styles?.text ? styleName(n.styles.text) : undefined))), (inner) => `textStyle(${inner})`, (v) => (v === NONE ? 'undefined' : `textStyle(${q(v)})`));
     if (te) out.push(['', te.startsWith('textStyle(') && !te.includes('?') ? `...${te}` : `...(${te})`]);
     out.push(['whiteSpace', q(base.text?.autoResize === 'WIDTH_AND_HEIGHT' ? 'nowrap' : 'normal')]);
     const ta = unify(ctx, nodes.map((n) => (n?.text?.align?.[0] ? ({ LEFT: 'left', CENTER: 'center', RIGHT: 'right', JUSTIFIED: 'justify' } as Record<string, string>)[n.text.align[0]] : undefined)), (i) => i, (v) => q(v));
@@ -363,7 +380,17 @@ function presence(ctx: Ctx, nodes: (Layer | undefined)[]): Expr | null {
       return yes.size === 1 ? `${id} === ${q([...yes][0])}` : `${q([...yes])}.includes(${id})`;
     }
   }
-  ctx.notes.push(`어떤 변형에서만 보이는 레이어: ${nodes.find(Boolean)?.name} (속성 하나로 갈리지 않아 늘 그림)`);
+  // 속성 두 개 조합으로 갈리는지 (예: type=dot 또는 type=notification이면서 indicator=dot)
+  const P = ctx.vprops;
+  for (let a = 0; a < P.length; a++) for (let b = 0; b < P.length; b++) {
+    if (a === b) continue;
+    const yes = new Map<string, Set<string>>(), no = new Map<string, Set<string>>();
+    ctx.variants.forEach((v, i) => { const m = has[i] ? yes : no; const k = String(v.props[P[a].name]); m.set(k, (m.get(k) || new Set()).add(String(v.props[P[b].name]))); });
+    if ([...yes].some(([k, vs]) => [...vs].some((x) => no.get(k)?.has(x)))) continue;
+    const parts = [...yes].map(([k, vs]) => (no.has(k) ? `(${P[a].id} === ${q(k)} && ${vs.size === 1 ? `${P[b].id} === ${q([...vs][0])}` : `${q([...vs])}.includes(${P[b].id})`})` : `${P[a].id} === ${q(k)}`));
+    return parts.join(' || ');
+  }
+  ctx.notes.push(`어떤 변형에서만 보이는 레이어: ${nodes.find(Boolean)?.name} (속성 두 개로도 갈리지 않아 늘 그림)`);
   return null;
 }
 
