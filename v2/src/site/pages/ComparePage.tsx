@@ -19,6 +19,54 @@ class Boundary extends ReactComponent<{ children: ReactNode }, { error: string |
   }
 }
 
+/** 칸 밖으로 넘치는 부분(Select의 열린 목록 등)까지 비교 칸에 넣는다.
+ *  컴포넌트 상자 밖으로 4px 넘게 나간 자손(넘침을 자르는 조상 안쪽만)이 있으면 그만큼 아래 · 오른쪽 여백을 붙인 틀로 감싼다 */
+function Cell({ side, children }: { side: 'react' | 'figma'; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [over, setOver] = useState<[number, number]>([0, 0]);
+  const wrapped = over[0] > 0 || over[1] > 0;
+  useLayoutEffect(() => {
+    const cell = ref.current;
+    if (!cell) return;
+    const measure = () => {
+      const top = cell.firstElementChild;
+      const comp = wrapped ? top?.firstElementChild : top;
+      if (!comp) return;
+      const r = comp.getBoundingClientRect();
+      let right = r.right;
+      let bottom = r.bottom;
+      const walk = (el: Element, clip: { right: number; bottom: number } | null) => {
+        for (const ch of Array.from(el.children)) {
+          const b = ch.getBoundingClientRect();
+          const cs = getComputedStyle(ch);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          if (b.width && b.height) {
+            right = Math.max(right, clip ? Math.min(b.right, clip.right) : b.right);
+            bottom = Math.max(bottom, clip ? Math.min(b.bottom, clip.bottom) : b.bottom);
+          }
+          const cut = cs.overflowX !== 'visible' || cs.overflowY !== 'visible';
+          walk(ch, cut ? { right: clip ? Math.min(clip.right, b.right) : b.right, bottom: clip ? Math.min(clip.bottom, b.bottom) : b.bottom } : clip);
+        }
+      };
+      walk(comp, null);
+      const dx = right - r.right > 4 ? Math.ceil(right - r.right) : 0;
+      const dy = bottom - r.bottom > 4 ? Math.ceil(bottom - r.bottom) : 0;
+      if (dx !== over[0] || dy !== over[1]) setOver([dx, dy]);
+    };
+    measure();
+    let live = true;
+    document.fonts.ready.then(() => live && measure());
+    return () => {
+      live = false;
+    };
+  });
+  return (
+    <span className="cmp-cell" data-side={side} ref={ref} {...{ inert: '' }}>
+      {wrapped ? <span style={{ display: 'flex', flexShrink: 0, alignItems: 'flex-start', paddingRight: over[0], paddingBottom: over[1] }}>{children}</span> : children}
+    </span>
+  );
+}
+
 export function ComparePage({ sc }: { sc: SiteComponent }) {
   const c = sc.data;
   const published = P.publishedCode(c.key);
@@ -65,7 +113,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
           return (
             <div key={v.key} className={`cmp-row${wide ? ' wide' : ''}`} data-variant={JSON.stringify(v.props)}>
               <span className="cmp-name">{Object.values(v.props).join(' · ')}</span>
-              <span className="cmp-cell" data-side="react" {...{ inert: '' }}>
+              <Cell side="react">
                 <Boundary>
                   {C ? fit(
                     // 놓는 자리의 높이를 채우는 컴포넌트(meta.fill, 예: SidePanel)는 Figma 높이의 자리에 놓는다
@@ -79,10 +127,8 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
                     v.size ? v.size[0] : widest,
                   ) : null}
                 </Boundary>
-              </span>
-              <span className="cmp-cell" data-side="figma" {...{ inert: '' }}>
-                {fit(<FigmaView data={c} icons={sc.icons} selection={v.props} values={values} />, v.size ? v.size[0] : widest)}
-              </span>
+              </Cell>
+              <Cell side="figma">{fit(<FigmaView data={c} icons={sc.icons} selection={v.props} values={values} />, v.size ? v.size[0] : widest)}</Cell>
             </div>
           );
         })}

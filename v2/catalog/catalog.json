@@ -965,6 +965,19 @@
       "variants": "none · attention · required"
     },
     {
+      "code": "c-select",
+      "kind": "comp",
+      "name": "Select",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "meaning": "선택지 5개 이상에서 선택",
+      "variants": "single · multi",
+      "nameKo": "셀렉트",
+      "group": "입력",
+      "key": "select"
+    },
+    {
       "code": "c-remove-chip",
       "kind": "comp",
       "name": "RemoveChip",

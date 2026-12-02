@@ -12,6 +12,8 @@ export { FilterChip } from './components/FilterChip';
 export type { FilterChipProps } from './components/FilterChip';
 export { LookupField } from './components/LookupField';
 export type { LookupFieldProps } from './components/LookupField';
+export { Select } from './components/Select';
+export type { SelectProps, SelectOption, SelectState } from './components/Select';
 export { RemoveChip } from './components/RemoveChip';
 export type { RemoveChipProps } from './components/RemoveChip';
 export { Tag } from './components/Tag';
