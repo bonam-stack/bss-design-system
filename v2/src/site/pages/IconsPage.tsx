@@ -1,4 +1,4 @@
-// 아이콘: Figma ❖ Icon Resource의 마스터 컴포넌트. 검색 · 크기별 보기 · SVG 복사.
+// 아이콘: Figma ❖ Icon(2409:27235)의 마스터 컴포넌트 · 제작 사이즈(IconSlot · ColorIconSlot). 검색 · 크기별 보기 · SVG 복사.
 import { useEffect, useRef, useState } from 'react';
 import { icons } from '../data';
 import type { IconEntry } from '../data';
@@ -18,7 +18,8 @@ const usersOf = (i: IconEntry) => {
 };
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
-const SIZES = [16, 20, 24, 32, 48];
+/** 제작 사이즈 (Figma IconSlot size 변형) */
+const SIZES = icons.slots[0]?.sizes.map((x) => x.size) ?? [16, 20, 24];
 const sized = (svg: string, px: number) => svg.replace(/width="\d+" height="\d+"/, `width="${px}" height="${px}"`);
 
 export function IconsPage() {
@@ -81,7 +82,7 @@ export function IconsPage() {
         extra={
           <>
             <p className="lead">
-              DS 라이브러리 ❖ Icon의 마스터 컴포넌트 {icons.icons.length}개입니다. 컴포넌트 코드는 <code>&lt;Icon name="line/…"&gt;</code>로 이 파일을 그대로 쓰고, 타일의 숫자는 그 아이콘을 쓰는 컴포넌트 수입니다. Line·Filled는 <code>currentColor</code>라 글자색을 따라가고, Colored는 원본 색을 유지합니다. 기준 크기는 {icons.size}×{icons.size}입니다.
+              DS 라이브러리 ❖ Icon의 마스터 컴포넌트 {icons.icons.length}개입니다. 컴포넌트 코드는 <code>&lt;Icon name="line/…"&gt;</code>로 이 파일을 그대로 쓰고, 타일의 숫자는 그 아이콘을 쓰는 컴포넌트 수입니다. Outlined·Filled는 <code>currentColor</code>라 글자색을 따라가고, Colored는 원본 색을 유지합니다. 기준 크기는 {icons.size}×{icons.size}입니다.
             </p>
             <div className="meta">
               <a className="chip" href={figmaUrl(icons.figma.fileKey, icons.figma.nodeId)} target="_blank" rel="noopener">
@@ -91,7 +92,35 @@ export function IconsPage() {
           </>
         }
       />
-      <div className="toolbar">
+      <h2>제작 사이즈</h2>
+      <p className="note">아이콘은 {icons.size}×{icons.size}로 그리고, 화면에는 슬롯에 넣어 아래 {SIZES.length}가지 크기로 씁니다. 크기는 괄호 안의 토큰으로 지정합니다.</p>
+      {icons.slots.map((sl) => {
+        const sample = icons.icons.find((i) => sl.styles.includes(i.style) && i.svg);
+        return (
+          <div key={sl.name} className="icon-slot">
+            <h3>
+              {sl.name}{' '}
+              <a className="count" href={figmaUrl(icons.figma.fileKey, sl.nodeId)} target="_blank" rel="noopener">
+                Figma ↗
+              </a>
+            </h3>
+            <p className="note">{sl.description}</p>
+            <div className={`sizes${sample?.onDark ? ' on-dark' : ''}`}>
+              {sl.sizes.map((x) => (
+                <figure key={x.size}>
+                  <span dangerouslySetInnerHTML={{ __html: sized(sample?.svg || '', x.size) }} />
+                  <figcaption>
+                    {x.size}px
+                    <br />
+                    <code>{x.token}</code>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div className="toolbar" style={{ marginTop: 24 }}>
         <input type="search" className="search" placeholder="이름·그룹 검색 (예: arrow, Status)" aria-label="아이콘 검색" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div id="iconList">{sections.length ? sections : <p className="note">찾는 아이콘이 없습니다. 다른 이름이나 그룹으로 검색해 보세요.</p>}</div>
