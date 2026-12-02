@@ -19,16 +19,21 @@ class Boundary extends ReactComponent<{ children: ReactNode }, { error: string |
   }
 }
 
-/** 칸 밖으로 넘치는 부분(Select의 열린 목록 등)까지 비교 칸에 넣는다.
+type Layer = { name: string; visible?: boolean; clips?: boolean; size: number[]; position?: number[]; children?: Layer[] };
+/** Figma에서 부모 밖으로 크게(16px 넘게) 떠 있는 요소가 있는가 (Select의 열린 목록). 툴팁 꼬리처럼 조금 나온 것은 넣지 않는다 */
+const floats = (n: Layer): boolean =>
+  (n.children || []).some((c) => c.visible !== false && ((!!c.position && !n.clips && (c.position[1] + c.size[1] - n.size[1] > 16 || c.position[0] + c.size[0] - n.size[0] > 16)) || floats(c)));
+
+/** 칸 밖으로 뜨는 부분(Select의 열린 목록)까지 비교 칸에 넣는다 (measure일 때만).
  *  컴포넌트 상자 밖으로 4px 넘게 나간 자손(넘침을 자르는 조상 안쪽만)이 있으면 그만큼 아래 · 오른쪽 여백을 붙인 틀로 감싼다 */
-function Cell({ side, children }: { side: 'react' | 'figma'; children: ReactNode }) {
+function Cell({ side, measure, children }: { side: 'react' | 'figma'; measure: boolean; children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [over, setOver] = useState<[number, number]>([0, 0]);
   const wrapped = over[0] > 0 || over[1] > 0;
   useLayoutEffect(() => {
     const cell = ref.current;
-    if (!cell) return;
-    const measure = () => {
+    if (!cell || !measure) return;
+    const run = () => {
       const top = cell.firstElementChild;
       const comp = wrapped ? top?.firstElementChild : top;
       if (!comp) return;
@@ -53,9 +58,9 @@ function Cell({ side, children }: { side: 'react' | 'figma'; children: ReactNode
       const dy = bottom - r.bottom > 4 ? Math.ceil(bottom - r.bottom) : 0;
       if (dx !== over[0] || dy !== over[1]) setOver([dx, dy]);
     };
-    measure();
+    run();
     let live = true;
-    document.fonts.ready.then(() => live && measure());
+    document.fonts.ready.then(() => live && run());
     return () => {
       live = false;
     };
@@ -96,6 +101,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
     return () => ro.disconnect();
   }, []);
   // 변형마다: 칸에 들어가면 그대로, 넘치면 그 변형만 축소
+  const measure = c.variants.some((v) => v.layer && floats(v.layer as unknown as Layer));
   const fit = (n: ReactNode, w: number) => (wide ? <span style={{ display: 'flex', flexShrink: 0, zoom: Math.min(1, avail / Math.max(1, w)) }}>{n}</span> : n);
   return (
     <>
@@ -113,7 +119,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
           return (
             <div key={v.key} className={`cmp-row${wide ? ' wide' : ''}`} data-variant={JSON.stringify(v.props)}>
               <span className="cmp-name">{Object.values(v.props).join(' · ')}</span>
-              <Cell side="react">
+              <Cell side="react" measure={measure}>
                 <Boundary>
                   {C ? fit(
                     // 놓는 자리의 높이를 채우는 컴포넌트(meta.fill, 예: SidePanel)는 Figma 높이의 자리에 놓는다
@@ -128,7 +134,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
                   ) : null}
                 </Boundary>
               </Cell>
-              <Cell side="figma">{fit(<FigmaView data={c} icons={sc.icons} selection={v.props} values={values} />, v.size ? v.size[0] : widest)}</Cell>
+              <Cell side="figma" measure={measure}>{fit(<FigmaView data={c} icons={sc.icons} selection={v.props} values={values} />, v.size ? v.size[0] : widest)}</Cell>
             </div>
           );
         })}

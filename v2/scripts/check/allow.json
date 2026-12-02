@@ -80,7 +80,8 @@
       "grid-row-header": "checkbox 칸의 Checkbox 인스턴스(라벨 끔 · disabled)를 생성 코드가 그대로 그리지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "stripe": "테두리를 자리에 넣는 것(strokesIncludedInLayout)을 생성 코드가 넘기지 못해 높이가 2 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유)"
+      "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유)",
+      "select": "열린 목록 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 (생성기 한계 · 저장소 코드는 Figma와 같음)"
     },
     "snackbar": 1,
     "toolbar": 1,
@@ -91,6 +92,7 @@
     "stripe": 4,
     "scrollbar": 12,
     "accordion": 5,
-    "lookup-field": 1
+    "lookup-field": 1,
+    "select": 18
   }
 }
