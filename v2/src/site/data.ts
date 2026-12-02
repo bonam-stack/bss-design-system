@@ -76,6 +76,8 @@ export interface IconsData {
   size: number;
   figma: { fileKey: string; nodeId: string };
   sections: { style: string; title: string; description: string; groups: string[] }[];
+  /** 제작 사이즈: Figma IconSlot · ColorIconSlot의 size 변형 (토큰 이름) */
+  slots: { name: string; nodeId: string; description: string; styles: string[]; sizes: { size: number; token: string }[] }[];
   icons: IconEntry[];
 }
 
