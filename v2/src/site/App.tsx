@@ -49,7 +49,8 @@ function lsSet(k: string, v: string) {
 }
 
 // 예전 주소(#cmp, #gov 탭 등)도 열리게
-const ALIAS: Record<string, string> = { 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
+// 예전 주소 → 컴포넌트 이름과 맞춘 주소 (c-popup → c-modal 등, 2026-12)
+const ALIAS: Record<string, string> = { 'c-popup': 'c-modal', 'c-chip': 'c-filter-chip', 'c-table-column-header': 'c-table-header', 'c-table-text-cell': 'c-table-cell', 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
 const readRoute = () => location.hash.replace(/^#/, '') || 'overview';
 const codeOf = (key: string) => P.itemByKey(key)?.code || `c-${key}`;
 
@@ -128,7 +129,7 @@ export function App() {
   const HIDDEN = ['token-changelog', 'process', 'rules', 'lint', 'sb-spec', 'slots', 'promo-rules', 'stack', 'patterns'];
   if (HIDDEN.includes(route) || P.item(route)?.kind === 'layout' || (route.startsWith('g-') && guideDoc(route.slice(2)) && !shownDoc(route.slice(2)))) redirect = 'overview';
   else if (ALIAS[route]) redirect = ALIAS[route];
-  // c-<컴포넌트 key>로 들어와도 카탈로그 코드가 다르면 그 코드로 (예: c-filter-chip → c-chip)
+  // c-<컴포넌트 key>로 들어와도 카탈로그 코드가 다르면 그 코드로 (예: 포털에서 코드를 따로 정한 컴포넌트)
   else if (route.startsWith('c-') && !it && P.itemByKey(route.slice(2))) redirect = P.itemByKey(route.slice(2))!.code;
   // 예전 UX 가이드 주소(#ux, #ux-<id>)는 포털 섹션에 놓인 문서로
   else if (route === 'ux') redirect = 'ux-guide';

@@ -422,6 +422,8 @@ export const openDraft = (type: DraftType, target: string | undefined) => S.draf
 const firstSentence = (s: string) => String(s || '').split(/(?<=[.다])\s/)[0].slice(0, 80);
 
 /** 카탈로그 항목: SB Studio 카탈로그 + 저장소에만 있는 컴포넌트(c-<key>) + 게시된 수정 · 추가 */
+/** 컴포넌트 이름과 맞춘 코드 → 예전 코드. 예전 코드로 게시된 편집 · 포털에서 더한 규칙을 그대로 잇는다 */
+const OLD_CODE: Record<string, string> = { 'c-modal': 'c-popup', 'c-filter-chip': 'c-chip', 'c-table-header': 'c-table-column-header', 'c-table-cell': 'c-table-text-cell' };
 export function items(): Item[] {
   const L = clone(base.catalog.items);
   const linked = new Set(L.map((i) => i.key).filter(Boolean));
@@ -431,7 +433,10 @@ export function items(): Item[] {
     L.push({ code: `c-${key}`, kind: 'comp', name: c.name, status: 'pub', design: true, ux: !!base.guides[key], meaning: firstSentence(c.description), variants: variant || '-', key });
   }
   for (const a of S.pub.added) L.push(clone(a));
-  return L.map((i) => (S.pub.items[i.code] ? { ...i, ...S.pub.items[i.code] } : i));
+  return L.map((i) => {
+    const ed = S.pub.items[i.code] || S.pub.items[OLD_CODE[i.code]];
+    return ed ? { ...i, ...ed, code: i.code } : i;
+  });
 }
 export const item = (code: string) => items().find((i) => i.code === code) || null;
 export const itemByKey = (key: string) => items().find((i) => i.key === key) || null;
@@ -446,7 +451,7 @@ export function rules(): Rule[] {
   const L = [...base.catalog.rules, ...guideRules].filter((r) => S.pub.rules[r.id] !== null).map((r) => (S.pub.rules[r.id] ? { ...r, ...S.pub.rules[r.id] } : r));
   return L.concat(S.pub.addedRules.map(clone));
 }
-export const rulesFor = (code: string) => rules().filter((r) => r.targets.includes(code));
+export const rulesFor = (code: string) => rules().filter((r) => r.targets.includes(code) || (!!OLD_CODE[code] && r.targets.includes(OLD_CODE[code])));
 
 /** 컴포넌트 사용 가이드 규칙: 저장소 정책을 UX-<KEY>-NN으로 번호 매김, 게시된 편집이 있으면 그것 */
 export function guide(key: string): GuideDoc | null {

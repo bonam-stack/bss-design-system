@@ -51,7 +51,7 @@
       "note": "Dialog: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
-      "code": "c-popup",
+      "code": "c-modal",
       "flag": "new",
       "at": "2026-12-01",
       "note": "Modal: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
@@ -171,13 +171,13 @@
       "note": "Figma 다시 추출: 라벨 필수 별표 아이콘 · 크기 조절 손잡이 포커스 링 · 모서리 · 테두리 토큰 연결 정리"
     },
     {
-      "code": "c-table-column-header",
+      "code": "c-table-header",
       "flag": "new",
       "at": "2026-12-01",
       "note": "Figma ❖ Table › TableHeader 레이어 데이터로 다시 추가"
     },
     {
-      "code": "c-table-text-cell",
+      "code": "c-table-cell",
       "flag": "new",
       "at": "2026-12-01",
       "note": "Figma ❖ Table › TableCell 레이어 데이터로 다시 추가 (TableCellText plain · bullet)"
@@ -201,7 +201,7 @@
       "note": "Figma ❖ Data Grid › GridRowHeader 새 컴포넌트 (행 선택 · 평균 · 합계 · 트리)"
     },
     {
-      "code": "c-chip",
+      "code": "c-filter-chip",
       "flag": "new",
       "at": "2026-12-01",
       "note": "FilterChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"

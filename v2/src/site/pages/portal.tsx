@@ -836,7 +836,7 @@ const SLOT_OWNERS: [owner: string, title: string, what: string][] = [
   ['l-general', '일반형 화면의 본문', '일반 업무 화면의 본문을 위에서 아래로 나눈 자리입니다. (선택) 자리는 비워 둘 수 있습니다.'],
   ['b-content', '컨텐트 블록 안', '일반형 화면의 컨텐트 자리에 들어간 블록을 다시 나눈 자리입니다.'],
   ['l-node', '노드형 화면의 본문', '단계가 이어지는 절차형 업무 화면의 자리입니다.'],
-  ['c-popup', '팝업 틀', '팝업 컴포넌트가 가진 자리입니다.'],
+  ['c-modal', '팝업 틀', '팝업 컴포넌트가 가진 자리입니다.'],
   ['l-popup', '팝업 본문', '팝업 본문을 나눈 자리입니다. 일반형에서 페이지 타이틀을 뺀 구조입니다.'],
   ['l-special', '특수형 화면', '표준 틀로 만들 수 없는 예외 화면입니다.'],
 ];
@@ -890,7 +890,7 @@ const FRAMES: Record<string, { areas: string; cols: string; rows: string; h: num
   'l-general': { areas: '"title" "notice" "search" "detail" "content"', cols: '1fr', rows: '52px 44px 72px 72px 1fr', h: 460, label: '일반형 본문' },
   'b-content': { areas: '"action" "body" "status"', cols: '1fr', rows: '48px 1fr 44px', h: 300, label: '컨텐트' },
   'l-node': { areas: '"hud" "canvas" "actionbar"', cols: '1fr', rows: '56px 1fr 56px', h: 340, label: '노드형 본문' },
-  'c-popup': { areas: '"content" "actions"', cols: '1fr', rows: '1fr 56px', h: 300, label: '팝업' },
+  'c-modal': { areas: '"content" "actions"', cols: '1fr', rows: '1fr 56px', h: 300, label: '팝업' },
   'l-popup': { areas: '"search" "content"', cols: '1fr', rows: '72px 1fr', h: 300, label: '팝업 본문' },
   'l-special': { areas: '"canvas"', cols: '1fr', rows: '1fr', h: 240, label: '특수형' },
 };
@@ -900,7 +900,7 @@ function SlotFrame({ owner, slots }: { owner: string; slots: P.Slot[] }) {
   const f = FRAMES[owner] || { areas: slots.map((s) => `"${areaOf(s.path)}"`).join(' '), cols: '1fr', rows: slots.map(() => '1fr').join(' '), h: 80 * slots.length };
   const known = new Set(f.areas.replace(/"/g, ' ').split(/\s+/).filter(Boolean));
   return (
-    <div className={`slot-frame${owner === 'c-popup' ? ' dim' : ''}`}>
+    <div className={`slot-frame${owner === 'c-modal' ? ' dim' : ''}`}>
       {f.label ? <span className="slot-frame-label">{f.label}</span> : null}
       <div className="slot-grid" style={{ gridTemplateAreas: f.areas, gridTemplateColumns: f.cols, gridTemplateRows: f.rows, height: f.h }}>
         {slots.map((s) => {

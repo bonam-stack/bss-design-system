@@ -48,7 +48,7 @@
       "design": false,
       "ux": true,
       "meaning": "팝업 안을 채우는 규칙 · 일반형에서 페이지 타이틀을 뺀 구조",
-      "slot": "c-popup.content",
+      "slot": "c-modal.content",
       "guide": "popup"
     },
     {
@@ -848,7 +848,7 @@
       "group": "컨테이너"
     },
     {
-      "code": "c-chip",
+      "code": "c-filter-chip",
       "kind": "comp",
       "name": "FilterChip",
       "status": "pub",
@@ -1029,7 +1029,7 @@
       "group": "내비게이션"
     },
     {
-      "code": "c-popup",
+      "code": "c-modal",
       "kind": "comp",
       "name": "Modal",
       "status": "pub",
@@ -1172,7 +1172,7 @@
       "variants": "horizontal · vertical"
     },
     {
-      "code": "c-table-column-header",
+      "code": "c-table-header",
       "kind": "comp",
       "name": "TableHeader",
       "status": "pub",
@@ -1185,7 +1185,7 @@
       "key": "table-header"
     },
     {
-      "code": "c-table-text-cell",
+      "code": "c-table-cell",
       "kind": "comp",
       "name": "TableCell",
       "status": "pub",
@@ -1369,8 +1369,8 @@
       "name": "상태바"
     },
     {
-      "path": "c-popup.content",
-      "owner": "c-popup",
+      "path": "c-modal.content",
+      "owner": "c-modal",
       "mode": "자유",
       "accepts": "l-popup 규칙에 따름",
       "name": "팝업 본문"
@@ -1390,8 +1390,8 @@
       "name": "팝업 컨텐트"
     },
     {
-      "path": "c-popup.actions",
-      "owner": "c-popup",
+      "path": "c-modal.actions",
+      "owner": "c-modal",
       "mode": "고정",
       "accepts": "c-button",
       "name": "팝업 하단 버튼"
@@ -1482,7 +1482,7 @@
     {
       "block": "b-table-basic",
       "slot": "columns",
-      "comp": "c-table-column-header",
+      "comp": "c-table-header",
       "required": true,
       "props": {
         "sort": "true"
@@ -1492,7 +1492,7 @@
     {
       "block": "b-table-basic",
       "slot": "cells",
-      "comp": "c-table-text-cell",
+      "comp": "c-table-cell",
       "required": true,
       "props": {
         "align": "left"
@@ -1512,7 +1512,7 @@
     {
       "block": "b-table-big",
       "slot": "columns",
-      "comp": "c-table-column-header",
+      "comp": "c-table-header",
       "required": true,
       "props": {
         "sort": "true",
@@ -1523,7 +1523,7 @@
     {
       "block": "b-table-big",
       "slot": "cells",
-      "comp": "c-table-text-cell",
+      "comp": "c-table-cell",
       "required": true,
       "props": {
         "align": "left"
@@ -1543,7 +1543,7 @@
     {
       "block": "b-action",
       "slot": "left",
-      "comp": "c-chip",
+      "comp": "c-filter-chip",
       "required": false,
       "props": {
         "type": "filter"
@@ -1553,7 +1553,7 @@
     {
       "block": "b-detail-info",
       "slot": "items",
-      "comp": "c-table-text-cell",
+      "comp": "c-table-cell",
       "required": true,
       "props": {
         "align": "left"
@@ -1654,7 +1654,7 @@
       "text": "기능 분리 → 대상·맥락 기준 묶음 → 단독 화면 가능 여부 확인 · 남은 기능 단위는 팝업 같은 보조 화면으로",
       "targets": [
         "l-popup",
-        "c-popup"
+        "c-modal"
       ]
     },
     {
@@ -1735,7 +1735,7 @@
       "targets": [
         "l-general.detail",
         "b-detail-info",
-        "c-table-text-cell"
+        "c-table-cell"
       ]
     },
     {
@@ -1786,7 +1786,7 @@
         "b-content.column.action",
         "b-action",
         "c-button",
-        "c-chip"
+        "c-filter-chip"
       ]
     },
     {
@@ -1847,7 +1847,7 @@
       "targets": [
         "b-content.column.body",
         "b-table-basic",
-        "c-table-text-cell"
+        "c-table-cell"
       ]
     },
     {
@@ -1869,10 +1869,10 @@
       "kind": "구성",
       "text": "팝업은 어두운 배경·머리·본문·하단 버튼으로 구성 · 고정 팝업과 보조 팝업",
       "targets": [
-        "c-popup.content",
-        "c-popup.actions",
+        "c-modal.content",
+        "c-modal.actions",
         "l-popup",
-        "c-popup",
+        "c-modal",
         "c-button"
       ]
     },

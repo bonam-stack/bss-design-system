@@ -146,7 +146,7 @@
    "group": "구조",
    "place": "foundations",
    "targets": [
-    "c-popup",
+    "c-modal",
     "c-dialog",
     "c-toast"
    ],
@@ -836,7 +836,7 @@
    "place": "patterns",
    "targets": [
     "b-statusbar",
-    "c-popup"
+    "c-modal"
    ],
    "links": [
     "grid-basic-behavior",
@@ -978,7 +978,7 @@
    "place": "blocks",
    "targets": [
     "b-content",
-    "c-chip"
+    "c-filter-chip"
    ],
    "links": [
     "mod-general-overview",
@@ -997,8 +997,8 @@
     "b-table-basic",
     "b-table-big",
     "b-statusbar",
-    "c-table-column-header",
-    "c-table-text-cell"
+    "c-table-header",
+    "c-table-cell"
    ],
    "links": [
     "grid-biggrid",
@@ -1166,7 +1166,7 @@
    "place": "blocks",
    "targets": [
     "l-popup",
-    "c-popup"
+    "c-modal"
    ],
    "links": [
     "option-panel",
@@ -1182,7 +1182,7 @@
    "group": "상세·처리 모듈",
    "place": "blocks",
    "targets": [
-    "c-popup"
+    "c-modal"
    ],
    "links": [
     "layout-content",
@@ -1292,7 +1292,7 @@
     "c-checkbox",
     "c-radio",
     "c-radio-group",
-    "c-chip",
+    "c-filter-chip",
     "c-helper-text"
    ],
    "links": [
@@ -1333,8 +1333,8 @@
    "group": "",
    "place": "components",
    "targets": [
-    "c-table-column-header",
-    "c-table-text-cell",
+    "c-table-header",
+    "c-table-cell",
     "c-pagination"
    ],
    "links": [
@@ -1377,7 +1377,7 @@
    "targets": [
     "c-tabs",
     "c-divider",
-    "c-popup"
+    "c-modal"
    ],
    "links": [
     "layout-layer",
