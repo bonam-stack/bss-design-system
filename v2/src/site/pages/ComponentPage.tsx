@@ -19,6 +19,7 @@ import type { LiveComponent, Meta } from '../live';
 import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
+import { ZoomCanvas } from '../ZoomCanvas';
 
 type Sel = Record<string, string>;
 
@@ -177,7 +178,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
             </div>
             {tab === 'preview' ? (
               <div className="sb-body">
-                <div className={`sb-canvas${compare ? ' sb-canvas--compare' : ''}`}>
+                <ZoomCanvas bare className={compare ? 'sb-canvas--compare' : ''}>
                   <figure className="sb-fig">
                     {compare ? <figcaption>React{editing ? ' · 편집 중' : published ? ' · 게시된 코드' : ''}</figcaption> : null}
                     <div className="sb-stage">
@@ -192,7 +193,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                       </div>
                     </figure>
                   ) : null}
-                </div>
+                </ZoomCanvas>
                 <Controls c={base} icons={live.meta.icons} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} />
               </div>
             ) : (
@@ -775,13 +776,67 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
   );
 }
 
+/** 표 예시 칸에 쓸 수 있는 최대 폭. 이보다 넓은 컴포넌트(ViewerModal 1280 등)는 줄여서 그린다 */
+const EXAMPLE_ROOM = 320;
+
+/** 자리보다 넓은 예시는 자리에 맞게 줄이고 배율(%)을 붙인다.
+ *  기본 배율은 class가 정한다(구성 그림 · 규격 그림은 gd-zoom 2.5배). 줄일 때만 style.zoom으로 덮어쓴다.
+ *  zoom을 그리기 전에(레이아웃 효과에서) 바로 적용해, 구성 그림 번호가 줄인 크기로 자리를 잡게 한다 */
+function Fit({ className, room, slotRef, children }: { className: string; room?: number; slotRef?: (el: HTMLSpanElement | null) => void; children: ReactNode }) {
+  const inner = useRef<HTMLSpanElement | null>(null);
+  const [pct, setPct] = useState<number | null>(null);
+  const measure = () => {
+    const el = inner.current;
+    if (!el) return;
+    el.style.zoom = '';
+    const base = parseFloat(getComputedStyle(el).zoom) || 1;
+    const w = el.getBoundingClientRect().width / base;
+    const box = el.parentElement?.closest('.gd-canvas, td') as HTMLElement | null;
+    let avail = room;
+    if (avail === undefined && box) {
+      const cs = getComputedStyle(box);
+      avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
+    if (!avail || !w || w * base <= avail + 0.5) return setPct(null);
+    const z = Math.max(0.1, Math.floor((avail / w) * 100) / 100);
+    el.style.zoom = String(z);
+    setPct(Math.round(z * 100));
+  };
+  useLayoutEffect(measure);
+  useLayoutEffect(() => {
+    const box = inner.current?.parentElement?.closest('.gd-canvas');
+    if (!box) return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <span className="gd-fit">
+      <span
+        className={className}
+        ref={(el) => {
+          inner.current = el;
+          slotRef?.(el);
+        }}
+      >
+        {children}
+      </span>
+      {pct !== null ? (
+        <span className={`gd-fit-pct${room !== undefined ? ' gd-fit-pct--below' : ''}`} title="자리에 맞게 줄여 그렸습니다">
+          {pct}%
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 /** 가이드 예시 하나: React 컴포넌트를 그림으로만 그린다 (포인터 · 키보드 없음) */
 function Example({ sc, props, zoom, slotRef }: { sc: SiteComponent; props: Sel; zoom?: boolean; slotRef?: (el: HTMLSpanElement | null) => void }) {
   if (!variantOf(sc.data, props)) return <span className="error">변형 없음</span>;
   return (
-    <span className={`gd-slot${zoom ? ' gd-zoom' : ''}`} ref={slotRef}>
+    <Fit className={`gd-slot${zoom ? ' gd-zoom' : ''}`} room={zoom ? undefined : EXAMPLE_ROOM} slotRef={slotRef}>
       <Render interactive={false} sel={props} extra={Object.fromEntries(Object.entries(props).filter(([, v]) => typeof v === 'boolean'))} />
-    </span>
+    </Fit>
   );
 }
 

@@ -640,3 +640,11 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .cmp-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; }
 /* 너비가 '부모의 100%'인 컴포넌트(ProgressBar · Skeleton 등)가 미리보기에서 0으로 줄지 않게 무대에 기본 너비 */
 .sb-zoomable .sb-stage { min-width: 320px; }
+/* 미리보기 무대 둘(React · Figma 원본)을 같은 배율로: 바깥 틀이 배율을 갖고 안에서 나란히 */
+.sb-zoomwrap { display: grid; grid-auto-flow: column; gap: 24px; align-items: center; justify-items: center; }
+@media (max-width: 700px) { .sb-zoomwrap { grid-auto-flow: row; } }
+/* 가이드 예시: 자리보다 넓으면 줄이고 배율(%)을 오른쪽 위에 */
+.gd-fit { position: relative; display: inline-grid; place-items: center; max-width: 100%; }
+.gd-fit-pct { position: absolute; top: -4px; right: -4px; transform: translateY(-100%); padding: 1px 6px; border-radius: 6px; background: #ffffff; border: 1px solid #dce0e5; color: #5f6673; font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; pointer-events: none; }
+/* 표 예시 칸: 배율은 그림 바로 아래에 (윗줄과 섞이지 않게) */
+.gd-fit-pct.gd-fit-pct--below { position: static; transform: none; justify-self: end; margin-top: 4px; }
