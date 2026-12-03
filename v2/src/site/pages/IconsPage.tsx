@@ -94,32 +94,51 @@ export function IconsPage() {
       />
       <h2>제작 사이즈</h2>
       <p className="note">아이콘은 {icons.size}×{icons.size}로 그리고, 화면에는 슬롯에 넣어 아래 {SIZES.length}가지 크기로 씁니다. 크기는 괄호 안의 토큰으로 지정합니다.</p>
-      {icons.slots.map((sl) => {
-        const sample = icons.icons.find((i) => sl.styles.includes(i.style) && i.svg);
-        return (
-          <div key={sl.name} className="icon-slot">
-            <h3>
-              {sl.name}{' '}
-              <a className="count" href={figmaUrl(icons.figma.fileKey, sl.nodeId)} target="_blank" rel="noopener">
-                Figma ↗
-              </a>
-            </h3>
-            <p className="note">{sl.description}</p>
-            <div className={`sizes${sample?.onDark ? ' on-dark' : ''}`}>
-              {sl.sizes.map((x) => (
-                <figure key={x.size}>
-                  <span dangerouslySetInnerHTML={{ __html: sized(sample?.svg || '', x.size) }} />
-                  <figcaption>
-                    {x.size}px
-                    <br />
-                    <code>{x.token}</code>
-                  </figcaption>
-                </figure>
+      <ul className="slot-list">
+        {icons.slots.map((sl) => (
+          <li key={sl.name}>
+            <b>{sl.name}</b>{' '}
+            <a className="count" href={figmaUrl(icons.figma.fileKey, sl.nodeId)} target="_blank" rel="noopener">
+              Figma ↗
+            </a>
+            <span>{sl.description}</span>
+          </li>
+        ))}
+      </ul>
+      {/* 크기 한 줄에 토큰과 슬롯별 예시를 나란히 (슬롯은 같은 크기 단계를 쓴다). 점선 상자 = 슬롯 크기 */}
+      <div className="table-wrap">
+        <table className="data slot-table">
+          <thead>
+            <tr>
+              <th>크기</th>
+              <th>토큰</th>
+              {icons.slots.map((sl) => (
+                <th key={sl.name}>{sl.name}</th>
               ))}
-            </div>
-          </div>
-        );
-      })}
+            </tr>
+          </thead>
+          <tbody>
+            {SIZES.map((size) => (
+              <tr key={size}>
+                <td className="slot-px">{size}px</td>
+                <td>
+                  <code>{icons.slots[0]?.sizes.find((x) => x.size === size)?.token}</code>
+                </td>
+                {icons.slots.map((sl) => {
+                  const sample = icons.icons.find((i) => sl.styles.includes(i.style) && i.svg);
+                  const x = sl.sizes.find((y) => y.size === size);
+                  return (
+                    <td key={sl.name} className={`slot-ex${sample?.onDark ? ' on-dark' : ''}`}>
+                      {x ? <span className="isz-box" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: sized(sample?.svg || '', size) }} /> : '-'}
+                      {x && x.token !== icons.slots[0]?.sizes.find((y) => y.size === size)?.token ? <code>{x.token}</code> : null}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <div className="toolbar" style={{ marginTop: 24 }}>
         <input type="search" className="search" placeholder="이름·그룹 검색 (예: arrow, Status)" aria-label="아이콘 검색" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>

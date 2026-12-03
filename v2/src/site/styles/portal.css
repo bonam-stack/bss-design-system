@@ -648,3 +648,14 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .gd-fit-pct { position: absolute; top: -4px; right: -4px; transform: translateY(-100%); padding: 1px 6px; border-radius: 6px; background: #ffffff; border: 1px solid #dce0e5; color: #5f6673; font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; pointer-events: none; }
 /* 표 예시 칸: 배율은 그림 바로 아래에 (윗줄과 섞이지 않게) */
 .gd-fit-pct.gd-fit-pct--below { position: static; transform: none; justify-self: end; margin-top: 4px; }
+/* 아이콘 제작 사이즈: 크기 · 토큰 · 슬롯별 예시 표 */
+.slot-list { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
+.slot-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.slot-list li span { color: var(--fg-muted); }
+table.data.slot-table td { vertical-align: middle; }
+.slot-table td.slot-px { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.slot-table td.slot-ex { height: 56px; }
+.slot-table td.slot-ex.on-dark { background: var(--dark-tile); }
+.isz-box { display: inline-grid; place-items: center; box-sizing: border-box; padding: 0; vertical-align: middle; outline: 1px dashed #c3c8d0; outline-offset: 0; }
+.isz-box svg { display: block; }
+.slot-ex code { margin-left: 10px; }
