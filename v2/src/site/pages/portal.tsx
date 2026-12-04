@@ -410,6 +410,13 @@ function UxGuide() {
       ))}
       <h2 id="writing">작성 · 용어</h2>
       <p>{join(doc('governance').map((d) => (d.id === 'glossary' ? <a key="glossary" href="#glossary">{d.title}</a> : link(d.id, d.title))))}</p>
+      <h2 id="ai">AI가 읽는 규칙</h2>
+      <p>
+        HTML 목업을 만드는 AI에게는 이 가이드 · 카탈로그 규칙 · 컴포넌트 정책 · 토큰을 묶은 규칙 파일을 읽게 합니다. 배포할 때 저장소 데이터로 다시 만들어집니다. AI에게 <a href="ai/llms.txt" target="_blank" rel="noopener">ai/llms.txt</a>부터 읽고 그 안의 HTML 목업 규칙을 지키라고 하면 됩니다.
+      </p>
+      <p>
+        <a href="ai/llms.txt" target="_blank" rel="noopener">llms.txt (시작)</a> · <a href="ai/mockup-rules.md" target="_blank" rel="noopener">HTML 목업 규칙</a> · <a href="ai/rules.md" target="_blank" rel="noopener">규칙 전체</a> · <a href="ai/rules.json" target="_blank" rel="noopener">rules.json</a> · <a href="ai/components.md" target="_blank" rel="noopener">컴포넌트</a> · <a href="ai/guides/index.md" target="_blank" rel="noopener">가이드 문서</a> · <a href="ai/glossary.md" target="_blank" rel="noopener">용어사전</a> · <a href="ai/tokens.css" target="_blank" rel="noopener">tokens.css</a>
+      </p>
       <h2 id="parts">블록 · 컴포넌트 가이드</h2>
       <p>
         모듈 정의는 <a href="#blocks">DS라이브러리 › 블록</a>, 컴포넌트 가이드는 <a href="#components">DS라이브러리 › 컴포넌트</a>의 각 문서 03 Guidelines에 있습니다.
