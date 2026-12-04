@@ -12,7 +12,7 @@ import type { ComponentData, Layer, PropValues } from '../../ds/figma/types';
 import { analyze, defaultSelection, defaultValues, findVariant, fixSelection, optionsFor, propsFor, usedProps, variantOf } from '../../ds/figma/variants';
 import { isRenderable } from '../../ds/figma/tree';
 import { FigmaView } from '../../ds/figma/FigmaView';
-import { compile, fileOf, liveComponent, repoSource } from '../live';
+import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta } from '../live';
@@ -48,7 +48,7 @@ function makeLive(c: ComponentData, C: LiveComponent | null): Live {
       }
       for (const [k, v] of Object.entries(texts)) if (k !== 'value' || v) out[k === 'value' ? 'defaultValue' : k] = v;
       // 상태를 고정한 예시에는 그 상태다운 값(entered → 'Text')을 넣는다
-      const sample = sel.state && meta.samples?.[sel.state];
+      const sample = sampleFor(meta, sel);
       if (sample && !texts.value) Object.assign(out, sample);
       return out;
     },

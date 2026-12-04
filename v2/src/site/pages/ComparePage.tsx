@@ -5,7 +5,7 @@ import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
 import { FigmaView } from '../../ds/figma/FigmaView';
 import { defaultValues } from '../../ds/figma/variants';
-import { compile, liveComponent } from '../live';
+import { compile, liveComponent, sampleFor } from '../live';
 import { Head } from '../ui';
 import { CtlToggle } from '../controls';
 
@@ -115,7 +115,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
       ) : null}
       <div className="cmp" ref={box}>
         {c.variants.map((v) => {
-          const sample = v.props.state ? meta.samples?.[v.props.state] : undefined;
+          const sample = sampleFor(meta, v.props);
           return (
             <div key={v.key} className={`cmp-row${wide ? ' wide' : ''}`} data-variant={JSON.stringify(v.props)}>
               <span className="cmp-name">{Object.values(v.props).join(' · ')}</span>

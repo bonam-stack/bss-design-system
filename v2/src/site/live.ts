@@ -18,10 +18,18 @@ export const fileOf = (name: string) => `src/ds/components/${name}.tsx`;
 export const repoComponent = (name: string) => (modules[`../ds/components/${name}.tsx`]?.[name] as ComponentType<Record<string, unknown>> & { meta?: Meta }) || null;
 export const repoSource = (name: string) => repoSources[`../ds/components/${name}.tsx`] || '';
 
+/** 변형(속성 값들)에 맞는 예시 값: '*' + 각 속성 값 이름의 예시를 합친다. 없으면 undefined */
+export function sampleFor(meta: { samples?: Record<string, Record<string, unknown>> } | undefined, props: Record<string, unknown>) {
+  const s = meta?.samples;
+  if (!s) return undefined;
+  const parts = [s['*'], ...Object.values(props).map((v) => (typeof v === 'string' ? s[v] : undefined))].filter(Boolean);
+  return parts.length ? Object.assign({}, ...parts) : undefined;
+}
+
 export interface Meta {
   /** 미리보기 글 칸의 기본값 */
   texts: Record<string, string>;
-  /** state를 고정했을 때 함께 넣는 예시 값 (entered → defaultValue 'Text') */
+  /** 변형 속성 값에 함께 넣는 예시 값 (state entered → defaultValue 'Text', selectionMode range → 기간). '*'는 모든 변형 */
   samples?: Record<string, Record<string, unknown>>;
   /** 아이콘을 받는 속성과 기본 아이콘 (미리보기에서 아이콘 목록으로 고른다) */
   icons?: Record<string, string>;

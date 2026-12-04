@@ -39,6 +39,7 @@ const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-la
 function StepButton({ icon, label, size, off, onClick }: { icon: string; label: string; size: 'large' | 'medium' | 'small'; off: boolean; onClick: () => void }) {
   return (
     <Button
+      data-part="stepButton"
       type="iconPlain"
       size={size === 'small' ? 'small' : 'medium'}
       icon={icon}
@@ -99,6 +100,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
       pointer={it.pointer}
     >
       <div
+        data-part="controlGroup"
         style={{
           flex: width === undefined ? '0 0 auto' : '1 1 0',
           minWidth: 0,
@@ -122,6 +124,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
             type="text"
             inputMode="numeric"
             role="spinbutton"
+            data-part="value"
             aria-valuenow={n}
             aria-valuemin={Number.isFinite(min) ? min : undefined}
             aria-valuemax={Number.isFinite(max) ? max : undefined}

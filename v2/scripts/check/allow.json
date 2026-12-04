@@ -76,6 +76,16 @@
       "showLabel": 6,
       "showHelperText": 66,
       "why": "포커스 상태 Figma 그림에만 텍스트 커서(_Item/Stepper/Cursor)가 있어 숫자 자리가 다르다 · 도움말을 켜면 Figma 도움말은 너비 94 고정이라 medium · small 칸(90 · 73)보다 넓고, React 도움말은 칸 너비를 따른다 (다른 점 0)"
+    },
+    "calendar": {
+      "*": 2,
+      "showTime": 2,
+      "why": "Figma 예시의 주 버튼 문구가 '버튼'(자리 표시)이고 React는 '적용'이다"
+    },
+    "date-picker": {
+      "*": 4,
+      "showCalendar": 4,
+      "why": "Figma 예시는 날짜 칸에 입력 글자(0000.00.00 · 커서)와 고른 날짜(15일 · 12~18일)가 들어 있고 React는 빈 값으로 연다 · 달력 주 버튼 문구 '버튼'(React '적용')"
     }
   },
   "codegen": {
@@ -93,7 +103,10 @@
       "stripe": "테두리를 자리에 넣는 것(strokesIncludedInLayout)을 생성 코드가 넘기지 못해 높이가 2 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유)",
-      "select": "열린 목록 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 (생성기 한계 · 저장소 코드는 Figma와 같음)"
+      "select": "열린 목록 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "stepper": "포커스 변형의 텍스트 커서(_Item/Stepper/Cursor, 절대 위치)를 생성 코드가 Figma와 다르게 놓음 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "calendar": "range 예시의 기간 띠(고른 날짜 사이 바탕)를 생성 코드가 칸마다 옮기지 못함 (생성기 한계)",
+      "date-picker": "안의 Calendar range 기간 띠를 생성 코드가 옮기지 못함 (생성기 한계)"
     },
     "snackbar": 1,
     "toolbar": 1,
@@ -105,6 +118,9 @@
     "scrollbar": 12,
     "accordion": 5,
     "lookup-field": 1,
-    "select": 18
+    "select": 18,
+    "stepper": 18,
+    "calendar": 1,
+    "date-picker": 2
   }
 }

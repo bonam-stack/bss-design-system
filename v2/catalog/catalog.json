@@ -1287,6 +1287,32 @@
       "group": "입력",
       "meaning": "범위가 정해져 있고 일정 단위로 늘리거나 줄이는 숫자를 입력할 때 씁니다",
       "variants": "none · attention · required"
+    },
+    {
+      "code": "c-date-picker",
+      "kind": "comp",
+      "name": "DatePicker",
+      "nameKo": "날짜 선택",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "date-picker",
+      "group": "입력",
+      "meaning": "날짜나 기간을 달력에서 골라 입력 필드에 반영할 때 씁니다",
+      "variants": "date · dateTime · dateRange · dateTimeRange"
+    },
+    {
+      "code": "c-calendar",
+      "kind": "comp",
+      "name": "Calendar",
+      "nameKo": "캘린더",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "calendar",
+      "group": "입력",
+      "meaning": "Date Picker 안에서 날짜·기간을 달력으로 고를 때 씁니다",
+      "variants": "single · range"
     }
   ],
   "slots": [
