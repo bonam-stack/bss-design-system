@@ -5,6 +5,7 @@ import type { IconEntry } from '../data';
 import { CopyBtn, Head, copy, figmaUrl } from '../ui';
 import { repoSources } from '../live';
 import * as P from '../portal/store';
+import { takeSearch } from '../nav';
 
 /** 코드 이름 (svg/line/calendar.svg → line/calendar): 컴포넌트는 <Icon name="line/calendar">로 쓴다 */
 const codeName = (i: IconEntry) => (i.file || '').replace(/^svg\//, '').replace(/\.svg$/, '');
@@ -23,7 +24,7 @@ const SIZES = icons.slots[0]?.sizes.map((x) => x.size) ?? [16, 20, 24];
 const sized = (svg: string, px: number) => svg.replace(/width="\d+" height="\d+"/, `width="${px}" height="${px}"`);
 
 export function IconsPage() {
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(() => takeSearch('icons'));
   const [current, setCurrent] = useState<IconEntry | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -31,7 +32,7 @@ export function IconsPage() {
     if (current && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [current]);
   const query = q.trim().toLowerCase();
-  const match = (i: IconEntry) => !query || `${i.name} ${i.group} ${i.style} ${i.figmaName}`.toLowerCase().includes(query);
+  const match = (i: IconEntry) => !query || query.split(/\s+/).every((w) => `${i.name} ${i.group} ${i.style} ${i.figmaName}`.toLowerCase().includes(w));
   const sections = icons.sections
     .map((sec) => {
       const inSec = icons.icons.filter((i) => i.style === sec.style && match(i));

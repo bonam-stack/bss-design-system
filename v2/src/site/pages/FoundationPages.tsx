@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import variables from '../../../tokens/variables.json';
 import { CopyBtn, Head, Table } from '../ui';
 import * as P from '../portal/store';
+import { takeSearch } from '../nav';
 import { usePortal } from '../portal/ctx';
 import { TokenEditor } from './foundations';
 
@@ -197,12 +198,14 @@ export function TokensPage() {
   const { can } = usePortal();
   const ALL = live();
   const liveBy = new Map(ALL.map((t) => [t.name, t]));
-  const [coll, setColl] = useState<string>('Semantic');
-  const [q, setQ] = useState('');
+  // 왼쪽 DS라이브러리 검색에서 넘어오면 그 검색어로, 층은 전체에서 찾는다
+  const [handed] = useState(() => takeSearch('tokens'));
+  const [coll, setColl] = useState<string>(handed ? '' : 'Semantic');
+  const [q, setQ] = useState(handed);
   const [comp, setComp] = useState('');
   const query = q.trim().toLowerCase();
   const comps = [...new Set(ALL.filter((t) => t.collection === 'Component').map((t) => t.figma.split('/')[0]))].sort();
-  const L = ALL.filter((t) => (coll === '' || t.collection === coll) && (coll !== 'Component' || !comp || t.figma.split('/')[0] === comp) && (!query || `${t.name} ${t.figma} ${t.value || ''} ${t.ref || ''} ${t.description || ''}`.toLowerCase().includes(query)));
+  const L = ALL.filter((t) => (coll === '' || t.collection === coll) && (coll !== 'Component' || !comp || t.figma.split('/')[0] === comp) && (!query || query.split(/\s+/).every((w) => `${t.name} ${t.figma} ${t.value || ''} ${t.ref || ''} ${t.description || ''}`.toLowerCase().includes(w))));
   const LIMIT = 500;
   const count = (c: string) => ALL.filter((t) => t.collection === c).length;
   return (

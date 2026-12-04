@@ -2,12 +2,13 @@
 // 누구에게나 같은 문서와 "Workboard"가 보이고, 역할(SB Studio 계정에서 받음)에 따라 작업 메뉴와 문서 안 편집 칸이 켜진다.
 // 작업 메뉴: UX 담당자 = UX 편집, DS 담당자 = DS 작업, 관리자 = 관리자.
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import * as P from './portal/store';
 import type { Role } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
-import { docsIn, guideRoute } from './guide';
+import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
 
 /** [경로, 이름, 왼쪽 목록 소제목] */
@@ -202,6 +203,123 @@ const countOf = (g: NavGroup): number => g.items.filter(([r]) => r).length + g.g
 
 const flagged = (g: NavGroup): boolean => g.items.some(([r]) => !!r && !!P.flagOf(r)) || g.groups.some(flagged);
 
+/** 왼쪽 검색에서 토큰 · 아이콘 페이지로 넘길 때 그 페이지 검색칸에 넣을 글 (한 번 읽으면 지운다) */
+const HANDOFF = 'bss-ds-v2.search-handoff';
+export function takeSearch(page: 'tokens' | 'icons'): string {
+  try {
+    const x = JSON.parse(sessionStorage.getItem(HANDOFF) || 'null');
+    if (x?.page !== page) return '';
+    sessionStorage.removeItem(HANDOFF);
+    return String(x.q || '');
+  } catch {
+    return '';
+  }
+}
+const handoff = (page: 'tokens' | 'icons', q: string) => {
+  try {
+    sessionStorage.setItem(HANDOFF, JSON.stringify({ page, q }));
+  } catch {}
+};
+const norm = (s: unknown) => String(s ?? '').toLowerCase().replace(/\s+/g, ' ');
+
+/** DS라이브러리 검색: 문서(이름 · 한글명 · 코드 · 설명 · 묶음) · 아이콘 · 토큰 */
+function LibSearch({ items, route, children }: { items: NavItem[]; route: string; children: ReactNode }) {
+  const [q, setQ] = useState(() => {
+    try {
+      return sessionStorage.getItem('bss-ds-v2.lib-q') || '';
+    } catch {
+      return '';
+    }
+  });
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('bss-ds-v2.lib-q', q);
+    } catch {}
+  }, [q]);
+  // '/' 키로 검색칸에 (입력 중이 아닐 때)
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      e.preventDefault();
+      input.current?.focus();
+    };
+    document.addEventListener('keydown', on);
+    return () => document.removeEventListener('keydown', on);
+  }, []);
+  const words = norm(q).trim().split(' ').filter(Boolean);
+  const hit = (hay: string) => words.every((w) => hay.includes(w));
+  const docs = words.length
+    ? items
+        .filter(([r]) => r)
+        .map((it) => {
+          const [r, label, sub] = it;
+          const i = P.item(r);
+          const g = r.startsWith('g-') ? guideDoc(r.slice(2)) : null;
+          const name = norm(`${label} ${i?.nameKo || ''} ${i?.key || ''}`);
+          const hay = norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''}`);
+          // 이름이 맞으면 앞에, 설명만 맞으면 뒤에
+          return hit(hay) ? { it, rank: hit(name) ? (name.startsWith(words[0]) ? 0 : 1) : 2 } : null;
+        })
+        .filter((x): x is { it: NavItem; rank: number } => !!x)
+        .sort((a, b) => a.rank - b.rank)
+    : [];
+  const iconHits = words.length ? icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`))) : [];
+  const tokenHits = words.length ? Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
+  const first = docs[0]?.it[0];
+  return (
+    <div className="nav-search">
+      <input
+        ref={input}
+        type="search"
+        className="search"
+        placeholder="DS라이브러리 검색  /"
+        aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setQ('');
+          if (e.key === 'Enter' && first) location.hash = `#${first}`;
+        }}
+      />
+      {words.length ? (
+        <div className="nav-results" aria-live="polite">
+          <p className="nav-res-h">
+            문서 {docs.length}
+            {iconHits.length ? ` · 아이콘 ${iconHits.length}` : ''}
+            {tokenHits.length ? ` · 토큰 ${tokenHits.length}` : ''}
+          </p>
+          {docs.slice(0, 40).map(({ it: [r, label, sub, tag] }) => (
+            <a key={r} href={`#${r}`} className={r === route ? 'on' : ''}>
+              <span className="nav-res-l">
+                {label}
+                {tag ? <span className="nv-tag">{tag}</span> : null}
+              </span>
+              <span className="nav-res-p">{(sub || '').replace(/ › /g, ' · ')}</span>
+            </a>
+          ))}
+          {iconHits.length ? (
+            <a href="#icons" onClick={() => handoff('icons', q.trim())}>
+              <span className="nav-res-l">아이콘 {iconHits.length}개</span>
+              <span className="nav-res-p">{iconHits.slice(0, 4).map((i) => i.name).join(' · ')}{iconHits.length > 4 ? ' …' : ''}</span>
+            </a>
+          ) : null}
+          {tokenHits.length ? (
+            <a href="#tokens" onClick={() => handoff('tokens', q.trim())}>
+              <span className="nav-res-l">토큰 {tokenHits.length}개</span>
+              <span className="nav-res-p">{tokenHits.slice(0, 3).map(([n]) => n.replace(/^--/, '')).join(' · ')}{tokenHits.length > 3 ? ' …' : ''}</span>
+            </a>
+          ) : null}
+          {!docs.length && !iconHits.length && !tokenHits.length ? <p className="nav-res-none">찾는 것이 없습니다. 영문 이름 · 한글 이름 · 코드로 찾아 보세요.</p> : null}
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
+
 export function SideNav({ route: here }: { route: string }) {
   const { role, isEditor } = usePortal();
   // 컴포넌트에 딸린 가이드 · 사용 예시 · Figma 비교는 그 컴포넌트를 현재 위치로
@@ -281,8 +399,17 @@ export function SideNav({ route: here }: { route: string }) {
           </div>
         ) : null}
       </div>
-      {top.map(link)}
-      {groups.map((g) => group(g, [g.label], 0))}
+      {cur === 'dslib' ? (
+        <LibSearch items={items} route={route}>
+          {top.map(link)}
+          {groups.map((g) => group(g, [g.label], 0))}
+        </LibSearch>
+      ) : (
+        <>
+          {top.map(link)}
+          {groups.map((g) => group(g, [g.label], 0))}
+        </>
+      )}
     </>
   );
 }
