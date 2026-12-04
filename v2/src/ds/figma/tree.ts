@@ -228,6 +228,8 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     if (fill) css.color = paint(fill);
     if (t.fontFamily) css['font-family'] = v(node, 'fontFamily', `'${t.fontFamily}', sans-serif`);
     if (t.fontWeight) css['font-weight'] = v(node, 'fontWeight', String(t.fontWeight));
+    // 고정폭 숫자 글자 스타일 (label/16/tabular/400 …): Figma는 숫자 폭을 같게 그린다
+    if (/tabular/i.test(node.styles?.text || '')) css['font-variant-numeric'] = 'tabular-nums';
     if (t.fontSize) css['font-size'] = v(node, 'fontSize', px(t.fontSize));
     if (t.lineHeight && t.lineHeight !== 'AUTO') {
       css['line-height'] = v(node, 'lineHeight', t.lineHeight.unit === 'PERCENT' ? `${t.lineHeight.value}%` : px(t.lineHeight.value));
