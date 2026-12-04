@@ -65,6 +65,10 @@ export function restToComponent(entry, opts) {
       return o;
     });
   };
+  const REST_SIDES = {
+    rectangleCornerRadii: { RECTANGLE_TOP_LEFT_CORNER_RADIUS: 'topLeftRadius', RECTANGLE_TOP_RIGHT_CORNER_RADIUS: 'topRightRadius', RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS: 'bottomRightRadius', RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS: 'bottomLeftRadius' },
+    individualStrokeWeights: { BORDER_TOP_WEIGHT: 'strokeTopWeight', BORDER_RIGHT_WEIGHT: 'strokeRightWeight', BORDER_BOTTOM_WEIGHT: 'strokeBottomWeight', BORDER_LEFT_WEIGHT: 'strokeLeftWeight' },
+  };
   const vars = (n) => {
     const bv = n.boundVariables || {};
     const out = {};
@@ -74,6 +78,9 @@ export function restToComponent(entry, opts) {
       if (k === 'size' && val && !Array.isArray(val) && (val.x || val.y)) {
         if (val.x) { const nm = vname(val.x); if (nm) out.width = nm; }
         if (val.y) { const nm = vname(val.y); if (nm) out.height = nm; }
+      } else if (REST_SIDES[k] && val && !Array.isArray(val) && !val.id) {
+        // REST는 모서리 · 선 두께 변수를 모서리 · 변 이름으로 묶어 준다 (Plugin API는 topLeftRadius · strokeTopWeight …를 따로 준다)
+        for (const [side, name] of Object.entries(REST_SIDES[k])) { const nm = val[side] ? vname(val[side]) : null; if (nm) out[name] = nm; }
       } else if (Array.isArray(val)) {
         val.forEach((x, i) => { const nm = vname(x); if (nm) out[`${k}[${i}]`] = nm; });
       } else {
@@ -185,9 +192,10 @@ export function restToComponent(entry, opts) {
 
   const variantNodes = doc.type === 'COMPONENT_SET' ? (doc.children || []).filter((c) => c.type === 'COMPONENT') : [doc];
   const parseProps = (name) => Object.fromEntries(String(name).split(',').map((x) => x.split('=').map((y) => y.trim())).filter((x) => x.length === 2));
+  // 변형 맨 위 레이어에는 세트 안 위치를 붙이지 않는다 (세트 배치일 뿐 모양이 아니고, 붙이면 Figma 원본 그리기가 칸 밖으로 민다)
   const variants = variantNodes.map((v) => {
     const b = box(v);
-    return { nodeId: v.id, key: (comps[v.id] || {}).key || null, props: doc.type === 'COMPONENT_SET' ? parseProps(v.name) : {}, size: [r2(b.width), r2(b.height)], layer: layer(v, doc.type === 'COMPONENT_SET' ? doc : null) };
+    return { nodeId: v.id, key: (comps[v.id] || {}).key || null, props: doc.type === 'COMPONENT_SET' ? parseProps(v.name) : {}, size: [r2(b.width), r2(b.height)], layer: layer(v, null) };
   });
 
   const defs = doc.componentPropertyDefinitions || {};

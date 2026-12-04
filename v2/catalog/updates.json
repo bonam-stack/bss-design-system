@@ -195,12 +195,6 @@
       "note": "RemoveChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
-      "code": "c-lookup-field",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "LookupField: actionType(icon · round) · showActionButton 새 Figma 속성"
-    },
-    {
       "code": "c-badge",
       "flag": "new",
       "at": "2026-12-01",
@@ -253,6 +247,18 @@
       "flag": "updated",
       "at": "2026-12-04",
       "note": "Figma 다시 추출 (REST): 숨긴 연결선 레이어 · 단계 번호 모서리 토큰 연결 정리"
+    },
+    {
+      "code": "c-switch",
+      "flag": "new",
+      "at": "2026-12-04",
+      "note": "BSS DS Library v2.0.1 ❖ Switch에서 새로 추가 (Figma 추출 · React · 가이드)"
+    },
+    {
+      "code": "c-lookup-field",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma ❖ Lookup Field 11/27 업데이트 반영 (도움말 폭 · 필수 표시 · 문구 조회 버튼 앞 · 뒤 아이콘 자리), REST 추출로 모서리 · 선 두께 토큰 연결까지"
     }
   ]
 }

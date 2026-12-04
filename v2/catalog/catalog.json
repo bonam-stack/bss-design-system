@@ -1017,6 +1017,19 @@
       "key": "breadcrumb"
     },
     {
+      "code": "c-switch",
+      "kind": "comp",
+      "name": "Switch",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "설정 하나를 바로 켜고 끔 (on · off)",
+      "variants": "unchecked · checked / large · medium · small",
+      "key": "switch",
+      "nameKo": "스위치",
+      "group": "입력"
+    },
+    {
       "code": "c-page-header",
       "kind": "comp",
       "name": "PageHeader",

@@ -1,0 +1,4396 @@
+{
+  "schemaVersion": 2,
+  "key": "switch",
+  "name": "Switch",
+  "description": "단일 설정을 on/off로 전환합니다. size 3종(large·medium·small) × selection 2종 × state 4종. showFocus는 disabled를 포함한 모든 상태에서 사용합니다. 색상·치수는 switch Component 배리어블(switch/*)에 연결합니다(포커스 링은 focusRing/*). 손잡이(thumb) 그림자는 효과 스타일 shadow/xsmall을 씁니다. 라벨은 컴포넌트에 포함되지 않습니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "7324:1141",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=7324-1141",
+    "page": {
+      "nodeId": "7324:554",
+      "name": "    ❖ Switch / Toggle "
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "f171056a872147f9d0b8f15e01987b63ab9fc88b",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-04"
+  },
+  "props": [
+    {
+      "name": "showFocus",
+      "figmaName": "showFocus#5572:0",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "selection",
+      "figmaName": "selection",
+      "type": "variant",
+      "default": "unchecked",
+      "options": [
+        "unchecked",
+        "checked"
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "large",
+      "options": [
+        "large",
+        "medium",
+        "small"
+      ]
+    },
+    {
+      "name": "state",
+      "figmaName": "state",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "7324:1157",
+      "key": "6286efe7ca66c272f065274e053e4a97d06abc14",
+      "props": {
+        "selection": "unchecked",
+        "size": "large",
+        "state": "disabled"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1157",
+        "name": "selection=unchecked, size=large, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#DCE0E5",
+            "variable": "switch/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1158",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1159",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1160",
+      "key": "9c455cccf2a6163fcdd054bcd2a80630de76ef17",
+      "props": {
+        "selection": "unchecked",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1160",
+        "name": "selection=unchecked, size=medium, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#DCE0E5",
+            "variable": "switch/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1161",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1162",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1163",
+      "key": "0f9922bdb94ce4b6d79a705d490b39aefccbbf51",
+      "props": {
+        "selection": "unchecked",
+        "size": "small",
+        "state": "disabled"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1163",
+        "name": "selection=unchecked, size=small, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#DCE0E5",
+            "variable": "switch/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1164",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1165",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1169",
+      "key": "1a96f47b450b97d98390dfdc68078cb33ed38571",
+      "props": {
+        "selection": "checked",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1169",
+        "name": "selection=checked, size=large, state=default",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "switch/checked/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1170",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1171",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1172",
+      "key": "f60104c3577fd2cb80826fadd19a634c97347ca5",
+      "props": {
+        "selection": "checked",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1172",
+        "name": "selection=checked, size=medium, state=default",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "switch/checked/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1173",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1174",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1175",
+      "key": "7873ff8e51077a674f635d0aa1378aae953839e2",
+      "props": {
+        "selection": "checked",
+        "size": "small",
+        "state": "default"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1175",
+        "name": "selection=checked, size=small, state=default",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#3617CE",
+            "variable": "switch/checked/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1176",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1177",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1181",
+      "key": "41de78eba5bee3d601bad1c82a4d8e2b2735c272",
+      "props": {
+        "selection": "checked",
+        "size": "large",
+        "state": "disabled"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1181",
+        "name": "selection=checked, size=large, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/checked/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1182",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1183",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1184",
+      "key": "8bf78a2f875c5b9866b5b860efcdf4cbc9615dc6",
+      "props": {
+        "selection": "checked",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1184",
+        "name": "selection=checked, size=medium, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/checked/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1185",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1186",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1187",
+      "key": "0fc7985c52f2fbe8e68809f5ca7232d668f60490",
+      "props": {
+        "selection": "checked",
+        "size": "small",
+        "state": "disabled"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1187",
+        "name": "selection=checked, size=small, state=disabled",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/checked/color/bg/disabled"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1188",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1189",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1196",
+      "key": "8957cdf849eb90541a2b13c37b3b167962feaa3f",
+      "props": {
+        "selection": "unchecked",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1196",
+        "name": "selection=unchecked, size=large, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#8B949E",
+            "variable": "switch/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1197",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1198",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1199",
+      "key": "919ee7e4a223bc76715dd5d06e6e14fad3da9d6a",
+      "props": {
+        "selection": "unchecked",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1199",
+        "name": "selection=unchecked, size=large, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#697582",
+            "variable": "switch/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1200",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1201",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1202",
+      "key": "2aa383f38f6a9d59a38b7df8213e41cfeb293d00",
+      "props": {
+        "selection": "unchecked",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1202",
+        "name": "selection=unchecked, size=medium, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#8B949E",
+            "variable": "switch/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1203",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1204",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1205",
+      "key": "ce7da0bbfc412f972e3a6a246b636767b5064151",
+      "props": {
+        "selection": "unchecked",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1205",
+        "name": "selection=unchecked, size=medium, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#697582",
+            "variable": "switch/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1206",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1207",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1208",
+      "key": "514b45296a3b832fc335a0c25ba32d876a969c6a",
+      "props": {
+        "selection": "unchecked",
+        "size": "small",
+        "state": "hover"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1208",
+        "name": "selection=unchecked, size=small, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#8B949E",
+            "variable": "switch/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1209",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1210",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1211",
+      "key": "62c5c8c7243a48fce4a334cc66ad6f927e8dd32f",
+      "props": {
+        "selection": "unchecked",
+        "size": "small",
+        "state": "pressed"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1211",
+        "name": "selection=unchecked, size=small, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#697582",
+            "variable": "switch/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1212",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1213",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1220",
+      "key": "8f49bd01961cbbbd952cbc698ec313f0af985e11",
+      "props": {
+        "selection": "checked",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1220",
+        "name": "selection=checked, size=large, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#2F15B2",
+            "variable": "switch/checked/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1221",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1222",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1223",
+      "key": "47a427493b639f678ed0eb1146faf99a926b6190",
+      "props": {
+        "selection": "checked",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1223",
+        "name": "selection=checked, size=large, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#261091",
+            "variable": "switch/checked/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1224",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1225",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1226",
+      "key": "d267e618646ada9a48cf3d1675f9a41bd4d840c0",
+      "props": {
+        "selection": "checked",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1226",
+        "name": "selection=checked, size=medium, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#2F15B2",
+            "variable": "switch/checked/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1227",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1228",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1229",
+      "key": "e68ee60ff951ac59b95bc6d9863440f74c4d47d8",
+      "props": {
+        "selection": "checked",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1229",
+        "name": "selection=checked, size=medium, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#261091",
+            "variable": "switch/checked/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1230",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1231",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1232",
+      "key": "545498677ca27df22a4dfdc8a75b8c2441c7513c",
+      "props": {
+        "selection": "checked",
+        "size": "small",
+        "state": "hover"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1232",
+        "name": "selection=checked, size=small, state=hover",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#2F15B2",
+            "variable": "switch/checked/color/bg/hover"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1233",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1234",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1235",
+      "key": "b98e85368afe288b63b032f4ef830a598ed63f89",
+      "props": {
+        "selection": "checked",
+        "size": "small",
+        "state": "pressed"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1235",
+        "name": "selection=checked, size=small, state=pressed",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MAX",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#261091",
+            "variable": "switch/checked/color/bg/pressed"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1236",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1237",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1148",
+      "key": "52de4f724b5fb7b5f189a1ad5e9e0aeb9d516691",
+      "props": {
+        "selection": "unchecked",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        50,
+        28
+      ],
+      "layer": {
+        "id": "7324:1148",
+        "name": "selection=unchecked, size=medium, state=default",
+        "type": "COMPONENT",
+        "size": [
+          50,
+          28
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/medium/size/width",
+          "height": "switch/medium/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1149",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              20,
+              20
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/medium/thumb/size",
+              "height": "switch/medium/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1150",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              54,
+              32
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/medium/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1151",
+      "key": "386414f3eee0d359652d04820b83f954386845e7",
+      "props": {
+        "selection": "unchecked",
+        "size": "small",
+        "state": "default"
+      },
+      "size": [
+        34,
+        20
+      ],
+      "layer": {
+        "id": "7324:1151",
+        "name": "selection=unchecked, size=small, state=default",
+        "type": "COMPONENT",
+        "size": [
+          34,
+          20
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/small/size/width",
+          "height": "switch/small/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1152",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              12,
+              12
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/small/thumb/size",
+              "height": "switch/small/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1153",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              38,
+              24
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/small/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "nodeId": "7324:1145",
+      "key": "9bd9a21c2a1f00468be03a946c7f460a4fcd5108",
+      "props": {
+        "selection": "unchecked",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        58,
+        32
+      ],
+      "layer": {
+        "id": "7324:1145",
+        "name": "selection=unchecked, size=large, state=default",
+        "type": "COMPONENT",
+        "size": [
+          58,
+          32
+        ],
+        "layout": {
+          "mode": "HORIZONTAL",
+          "gap": 0,
+          "padding": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "align": [
+            "MIN",
+            "CENTER"
+          ]
+        },
+        "sizing": [
+          "FIXED",
+          "FIXED"
+        ],
+        "radius": 9999,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#B3B9C0",
+            "variable": "switch/color/bg/default"
+          }
+        ],
+        "variables": {
+          "paddingLeft": "switch/space/paddingX",
+          "paddingTop": "switch/space/paddingY",
+          "paddingRight": "switch/space/paddingX",
+          "paddingBottom": "switch/space/paddingY",
+          "width": "switch/large/size/width",
+          "height": "switch/large/size/height",
+          "cornerRadius": "switch/radius"
+        },
+        "children": [
+          {
+            "id": "7324:1146",
+            "name": "thumb",
+            "type": "FRAME",
+            "size": [
+              24,
+              24
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "variable": "switch/thumb/color/bg/default"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "offset": [
+                  0,
+                  1
+                ],
+                "radius": 6,
+                "color": "#00000033"
+              }
+            ],
+            "variables": {
+              "width": "switch/large/thumb/size",
+              "height": "switch/large/thumb/size",
+              "cornerRadius": "switch/thumb/radius"
+            },
+            "children": []
+          },
+          {
+            "id": "7324:1147",
+            "name": "_FocusRing",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              62,
+              36
+            ],
+            "position": [
+              -2,
+              -2
+            ],
+            "constraints": [
+              "STRETCH",
+              "STRETCH"
+            ],
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "radius": 9999,
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#7FAEFF",
+                "variable": "focusRing/color/border"
+              }
+            ],
+            "strokeWeight": 2,
+            "strokeAlign": "OUTSIDE",
+            "main": {
+              "id": "2327:9265",
+              "name": "_FocusRing",
+              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+            },
+            "propRefs": {
+              "visible": "showFocus#5572:0"
+            },
+            "variables": {
+              "cornerRadius": "switch/large/focusRing/radius",
+              "strokeWeight": "focusRing/borderWidth"
+            },
+            "children": []
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "switch/checked/color/bg/default",
+      "css": "--switch-checked-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "84f8a12315e3f9d7ac32383cda9e8ce11161dbb8"
+    },
+    {
+      "figma": "switch/checked/color/bg/disabled",
+      "css": "--switch-checked-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/bg/neutral/stronger/default",
+      "key": "01678e0ba7be73cde1b74cf1217ca3f7ed150c12"
+    },
+    {
+      "figma": "switch/checked/color/bg/hover",
+      "css": "--switch-checked-color-bg-hover",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#2F15B2",
+      "alias": "color/bg/brand/strongest/hover",
+      "key": "3aeb31ff5c37339d28bdb2faa4b6db7fb7b8d745"
+    },
+    {
+      "figma": "switch/checked/color/bg/pressed",
+      "css": "--switch-checked-color-bg-pressed",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#261091",
+      "alias": "color/bg/brand/strongest/pressed",
+      "key": "c3d7dafa9dd61acf00c7171a6ebe57728a7a9f33"
+    },
+    {
+      "figma": "switch/color/bg/default",
+      "css": "--switch-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/bg/neutral/stronger/default",
+      "key": "a772db7ebe67a44d369f30e932deb8c3e1568b01"
+    },
+    {
+      "figma": "switch/color/bg/disabled",
+      "css": "--switch-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#DCE0E5",
+      "alias": "color/bg/neutral/stronger/disabled",
+      "key": "24c4d295457a828db74f3b9a79255f7bc9eea7cf"
+    },
+    {
+      "figma": "switch/color/bg/hover",
+      "css": "--switch-color-bg-hover",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#8B949E",
+      "alias": "color/bg/neutral/stronger/hover",
+      "key": "4f539ba60b26365153b2b09b4de2392796505f8d"
+    },
+    {
+      "figma": "switch/color/bg/pressed",
+      "css": "--switch-color-bg-pressed",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/bg/neutral/stronger/pressed",
+      "key": "28954be6456dffeb02880c925cedc5fe37f0d2dc"
+    },
+    {
+      "figma": "switch/large/focusRing/radius",
+      "css": "--switch-large-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "29beab8b8f2685eec77f54321eb16d3c1ff482f7"
+    },
+    {
+      "figma": "switch/large/size/height",
+      "css": "--switch-large-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 32,
+      "alias": "size/32",
+      "key": "df463f7e2f830f3cc1cddab98d7204d879f2d46a"
+    },
+    {
+      "figma": "switch/large/size/width",
+      "css": "--switch-large-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 58,
+      "alias": "size/58",
+      "key": "f60c7e0f8fc982fe7f1c69a586fd89a1ceaaad7f"
+    },
+    {
+      "figma": "switch/large/thumb/size",
+      "css": "--switch-large-thumb-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "size/24",
+      "key": "62f650d5299cd38db29e9439e2d4df82eda2b9f0"
+    },
+    {
+      "figma": "switch/medium/focusRing/radius",
+      "css": "--switch-medium-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "5a815fe46149cebb39eba6faf4bcedc21d731e1d"
+    },
+    {
+      "figma": "switch/medium/size/height",
+      "css": "--switch-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 28,
+      "alias": "size/28",
+      "key": "e87f87dd23315d10ef1206785b041a74ab068f4f"
+    },
+    {
+      "figma": "switch/medium/size/width",
+      "css": "--switch-medium-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 50,
+      "alias": "size/50",
+      "key": "56282c7bc6dde826c5bca3174efdec53be1bdf78"
+    },
+    {
+      "figma": "switch/medium/thumb/size",
+      "css": "--switch-medium-thumb-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "b4392fe86012d6233c91c73a062e1c76ea2676f6"
+    },
+    {
+      "figma": "switch/radius",
+      "css": "--switch-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "c97b81baf501aa750319c72ca87e0a4406ef75ad"
+    },
+    {
+      "figma": "switch/small/focusRing/radius",
+      "css": "--switch-small-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "9c88b0881557d7dd2f91a82c58d0a6e22eed1de5"
+    },
+    {
+      "figma": "switch/small/size/height",
+      "css": "--switch-small-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "9fe285172094f2d1f77089a10dc3fa51ca717a66"
+    },
+    {
+      "figma": "switch/small/size/width",
+      "css": "--switch-small-size-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 34,
+      "alias": "size/34",
+      "key": "0a7edfddc11506eb69a70c026fe0562eff4c574a"
+    },
+    {
+      "figma": "switch/small/thumb/size",
+      "css": "--switch-small-thumb-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/12",
+      "key": "178255ad3d0557531f5a7dbf82b86aefdf8f0d88"
+    },
+    {
+      "figma": "switch/space/paddingX",
+      "css": "--switch-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "ac2528f7e5e474adde07bcc213de5a07d13e41bc"
+    },
+    {
+      "figma": "switch/space/paddingY",
+      "css": "--switch-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "7c0e7d47b011bb6336428a9b186277278377127b"
+    },
+    {
+      "figma": "switch/thumb/color/bg/default",
+      "css": "--switch-thumb-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/onStrongest",
+      "key": "8c1926ae2218839160e3f5aad5f197a6a327c416"
+    },
+    {
+      "figma": "switch/thumb/radius",
+      "css": "--switch-thumb-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "596792db9137ad82ddc53b59dade4518f076df2e"
+    }
+  ],
+  "textStyles": [],
+  "otherStyles": [
+    {
+      "name": "shadow/xsmall",
+      "type": "EFFECT",
+      "key": "2ec14dd408616a26a16ea2debb9b1f93a9815c3b",
+      "remote": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$description": "BSS DS Library v2.0.1 › ❖ Switch / Toggle 컴포넌트 설명을 바탕으로 쓴 사용 가이드",
+  "group": "입력",
+  "overview": "Switch는 설정 하나를 켜고(on) 끄는(off) 컴포넌트입니다. 누르는 즉시 설정이 바뀌는 곳에 씁니다. 저장 버튼을 눌러야 반영되는 폼 항목이나 여러 개 중 고르는 선택에는 Checkbox · Radio를 씁니다. 라벨은 컴포넌트에 들어 있지 않으므로 옆에 설정 이름을 두거나 aria-label을 줍니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "Switch를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "selection": "checked",
+      "size": "large",
+      "state": "default"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Track",
+        "layer": "switch",
+        "desc": "스위치 바탕입니다. 켜면 브랜드 색(switch/checked), 끄면 회색(switch/color)입니다."
+      },
+      {
+        "n": 2,
+        "name": "Thumb",
+        "layer": "thumb",
+        "desc": "켬 · 끔 위치를 나타내는 손잡이입니다. 끄면 왼쪽, 켜면 오른쪽에 붙고 그림자 shadow/xsmall을 씁니다."
+      }
+    ]
+  },
+  "states": {
+    "title": "States (상태)",
+    "lead": "사용자 동작과 사용 가능 여부에 따라 바탕 색이 바뀝니다. 손잡이 색은 모든 상태에서 같습니다.",
+    "rows": [
+      {
+        "name": "Default",
+        "props": {
+          "selection": "checked",
+          "state": "default"
+        },
+        "desc": "기본 상태입니다."
+      },
+      {
+        "name": "Hover",
+        "props": {
+          "selection": "checked",
+          "state": "hover"
+        },
+        "desc": "포인터를 올린 상태입니다."
+      },
+      {
+        "name": "Pressed",
+        "props": {
+          "selection": "checked",
+          "state": "pressed"
+        },
+        "desc": "누르고 있는 상태입니다."
+      },
+      {
+        "name": "Disabled",
+        "props": {
+          "selection": "checked",
+          "state": "disabled"
+        },
+        "desc": "바꿀 수 없는 상태입니다."
+      }
+    ],
+    "defaults": {
+      "size": "large"
+    }
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
+    "groups": [
+      {
+        "title": "Selection",
+        "lead": "설정이 켜졌는지 꺼졌는지를 나타냅니다.",
+        "rows": [
+          {
+            "name": "Unchecked",
+            "props": {
+              "selection": "unchecked"
+            },
+            "desc": "꺼짐(off)입니다. 손잡이가 왼쪽에 있습니다."
+          },
+          {
+            "name": "Checked",
+            "props": {
+              "selection": "checked"
+            },
+            "desc": "켜짐(on)입니다. 손잡이가 오른쪽에 있습니다."
+          }
+        ]
+      },
+      {
+        "title": "Size",
+        "lead": "놓이는 자리의 밀도에 맞춰 고릅니다.",
+        "rows": [
+          {
+            "name": "Large",
+            "props": {
+              "selection": "checked",
+              "size": "large"
+            },
+            "desc": "트랙 58×32, 손잡이 24입니다."
+          },
+          {
+            "name": "Medium",
+            "props": {
+              "selection": "checked",
+              "size": "medium"
+            },
+            "desc": "트랙 50×28, 손잡이 20입니다."
+          },
+          {
+            "name": "Small",
+            "props": {
+              "selection": "checked",
+              "size": "small"
+            },
+            "desc": "트랙 34×20, 손잡이 12입니다. 표 · 목록 안처럼 좁은 자리에 씁니다."
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "showFocus(키보드 포커스 링)는 disabled를 포함한 모든 상태에서 씁니다. 키보드 포커스 때는 자동으로 보입니다."
+  ]
+}

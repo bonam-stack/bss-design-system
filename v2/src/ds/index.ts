@@ -70,6 +70,8 @@ export { TableCell, TableCellText } from './components/TableCell';
 export type { TableCellProps, TableCellTextProps } from './components/TableCell';
 export { TableHeader } from './components/TableHeader';
 export type { TableHeaderProps } from './components/TableHeader';
+export { Switch } from './components/Switch';
+export type { SwitchProps, SwitchSelection } from './components/Switch';
 export { Tabs } from './components/Tabs';
 export type { TabsProps } from './components/Tabs';
 export { TextArea } from './components/TextArea';
