@@ -94,7 +94,7 @@
     "why": {
       "alert": "DS 토큰 파일과 Figma의 alert-content-space-gap 값 차이 (figmaCompare와 같은 이유)",
       "viewer-modal": "스크롤바 막대 길이(Figma 예시 100)는 부품(Scrollbar) 속성으로 옮기지 않는다 · 막대 위 모서리 33점",
-      "snackbar": "인스턴스에서 덮어쓴 색(어두운 바탕의 Button 바탕 · 글자 · 닫기 아이콘)을 재사용 Button에 넘기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "snackbar": "인스턴스에서 덮어쓴 색(어두운 바탕의 Button 바탕 · 글자 · 닫기 아이콘)을 재사용 Button에 넘기지 못함 (status · basic 두 변형 모두 · 생성기 한계 · 저장소 코드는 Figma와 같음)",
       "toolbar": "슬롯 안 항목(단계 · 셀렉트 · 버튼) 구성을 생성기가 아직 펼치지 못해 높이가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "progress-bar": "루트가 FILL(자리를 채움)이라 생성 코드가 너비 0으로 그려짐 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "grid-header": "checkbox 칸의 Checkbox 라벨 끄기(showLabel)를 생성 코드가 넘기지 못해 너비가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
@@ -108,7 +108,7 @@
       "calendar": "range 예시의 기간 띠(고른 날짜 사이 바탕)를 생성 코드가 칸마다 옮기지 못함 (생성기 한계)",
       "date-picker": "안의 Calendar range 기간 띠를 생성 코드가 옮기지 못함 (생성기 한계)"
     },
-    "snackbar": 1,
+    "snackbar": 2,
     "toolbar": 1,
     "progress-bar": 16,
     "grid-header": 1,
