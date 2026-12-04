@@ -29,6 +29,7 @@ export function Switch({ selection, defaultSelection = 'unchecked', onSelectionC
 
   return (
     <label
+      data-part="switch"
       className={className}
       {...it.pointer}
       style={{
