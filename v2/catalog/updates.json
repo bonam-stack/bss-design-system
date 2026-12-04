@@ -81,12 +81,6 @@
       "note": "Tabs: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
-      "code": "c-steps",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
-    },
-    {
       "code": "c-pagination",
       "flag": "new",
       "at": "2026-12-01",
@@ -253,6 +247,12 @@
       "flag": "updated",
       "at": "2026-12-04",
       "note": "행 활성(active: new · edit · view · search · delete) 추가 · Figma ❖ Grid 활성 상태 테스트(18448:1118) 데이터"
+    },
+    {
+      "code": "c-steps",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma 다시 추출 (REST): 숨긴 연결선 레이어 · 단계 번호 모서리 토큰 연결 정리"
     }
   ]
 }

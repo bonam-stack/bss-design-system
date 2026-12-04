@@ -14,14 +14,19 @@
     "type": "COMPONENT",
     "componentKey": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
       "name": "content",
       "figmaName": "content#7885:18",
       "type": "slot",
-      "default": null
+      "default": {
+        "guid": {
+          "sessionID": -1,
+          "localID": -1
+        }
+      }
     }
   ],
   "variants": [
@@ -163,8 +168,7 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size",
-                      "cornerRadius": "steps/indicator/radius"
+                      "height": "steps/indicator/size"
                     },
                     "children": [
                       {
@@ -361,8 +365,7 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size",
-                      "cornerRadius": "steps/indicator/radius"
+                      "height": "steps/indicator/size"
                     },
                     "children": [
                       {
@@ -411,11 +414,11 @@
                           "characters": "number#9580:61"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
-                          "fontSize[0]": "font/label/12/600/size",
-                          "fontFamily[0]": "font/label/12/600/family",
                           "lineHeight[0]": "font/label/12/600/lineHeight",
-                          "fontWeight[0]": "font/label/12/600/weight"
+                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                          "fontWeight[0]": "font/label/12/600/weight",
+                          "fontFamily[0]": "font/label/12/600/family",
+                          "fontSize[0]": "font/label/12/600/size"
                         }
                       }
                     ]
@@ -524,8 +527,7 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size",
-                      "cornerRadius": "steps/indicator/radius"
+                      "height": "steps/indicator/size"
                     },
                     "children": [
                       {
@@ -574,11 +576,11 @@
                           "characters": "number#9580:61"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
-                          "fontSize[0]": "font/label/12/600/size",
-                          "fontFamily[0]": "font/label/12/600/family",
                           "lineHeight[0]": "font/label/12/600/lineHeight",
-                          "fontWeight[0]": "font/label/12/600/weight"
+                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                          "fontWeight[0]": "font/label/12/600/weight",
+                          "fontFamily[0]": "font/label/12/600/family",
+                          "fontSize[0]": "font/label/12/600/size"
                         }
                       }
                     ]
@@ -687,8 +689,7 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size",
-                      "cornerRadius": "steps/indicator/radius"
+                      "height": "steps/indicator/size"
                     },
                     "children": [
                       {
@@ -737,11 +738,11 @@
                           "characters": "number#9580:61"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
-                          "fontSize[0]": "font/label/12/600/size",
-                          "fontFamily[0]": "font/label/12/600/family",
                           "lineHeight[0]": "font/label/12/600/lineHeight",
-                          "fontWeight[0]": "font/label/12/600/weight"
+                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                          "fontWeight[0]": "font/label/12/600/weight",
+                          "fontFamily[0]": "font/label/12/600/family",
+                          "fontSize[0]": "font/label/12/600/size"
                         }
                       }
                     ]
@@ -850,8 +851,7 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size",
-                      "cornerRadius": "steps/indicator/radius"
+                      "height": "steps/indicator/size"
                     },
                     "children": [
                       {
@@ -900,14 +900,44 @@
                           "characters": "number#9580:61"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
-                          "fontSize[0]": "font/label/12/600/size",
-                          "fontFamily[0]": "font/label/12/600/family",
                           "lineHeight[0]": "font/label/12/600/lineHeight",
-                          "fontWeight[0]": "font/label/12/600/weight"
+                          "letterSpacing[0]": "font/label/12/600/letterSpacing",
+                          "fontWeight[0]": "font/label/12/600/weight",
+                          "fontFamily[0]": "font/label/12/600/family",
+                          "fontSize[0]": "font/label/12/600/size"
                         }
                       }
                     ]
+                  },
+                  {
+                    "id": "I7885:17543;9682:12570",
+                    "name": "connector",
+                    "type": "VECTOR",
+                    "visible": false,
+                    "size": [
+                      12,
+                      0
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E8ECEF",
+                        "variable": "steps/connector/color/border/default"
+                      }
+                    ],
+                    "strokeWeight": 1.5,
+                    "strokeAlign": "CENTER",
+                    "propRefs": {
+                      "visible": "showConnector#7885:14"
+                    },
+                    "variables": {
+                      "strokeWeight": "steps/connector/borderWidth",
+                      "width": "steps/connector/size/width"
+                    }
                   }
                 ]
               }
@@ -1034,15 +1064,6 @@
       "value": 14,
       "alias": "size/icon/small",
       "key": "47d9dad8ec6e91be35b06657af863fcd2a3dfa3b"
-    },
-    {
-      "figma": "steps/indicator/radius",
-      "css": "--steps-indicator-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 9999,
-      "alias": "radius/full",
-      "key": "47687141de75e88ad45251a57168bf4795ed69aa"
     },
     {
       "figma": "steps/indicator/size",
