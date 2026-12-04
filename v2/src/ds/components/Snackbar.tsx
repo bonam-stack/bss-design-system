@@ -1,5 +1,5 @@
-// Snackbar: 작업 결과를 잠시 알린다. 제목 · 처리 현황(건수) · 후속 액션(버튼 1개 + 닫기).
-// Figma: BSS DS Library v2.0.1 ❖ Snackbar (title · statusContent 슬롯 · showAction · showClose,
+// Snackbar: 작업 결과를 잠시 알린다. 제목 · 처리 현황(건수) 또는 설명 문구 · 후속 액션(버튼 1개 + 닫기).
+// Figma: BSS DS Library v2.0.1 ❖ Snackbar (type status · basic, title · statusContent 슬롯 · message · showAction · showClose,
 //   내부 _Item/Snackbar/Status: tone info · success · danger, label · count · showSeparator)
 import type { CSSProperties, ReactNode } from 'react';
 import { Button } from './Button';
@@ -12,7 +12,11 @@ export interface SnackbarStatus {
 }
 
 export interface SnackbarProps {
+  /** status: 제목 + 처리 현황(건수) · basic: 제목 + 설명 문구 */
+  type?: 'status' | 'basic';
   title?: string;
+  /** 설명 문구 (type basic). 길면 줄을 바꾼다 */
+  message?: string;
   /** 처리 현황 (Figma statusContent 슬롯). 빈 배열이면 제목만 보인다 */
   statuses?: SnackbarStatus[];
   /** statuses 대신 직접 넣는 처리 현황 */
@@ -47,10 +51,10 @@ export function SnackbarStatusItem({ tone, label, count, showSeparator = false }
   );
 }
 
-export function Snackbar({ title = 'Title', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, className, style }: SnackbarProps) {
+export function Snackbar({ type = 'status', title = 'Title', message = '설명 문구', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, className, style }: SnackbarProps) {
   const fg = tok('snackbar-action-group-color-fg-default');
   const status = children ?? statuses.map((s, i) => <SnackbarStatusItem key={i} {...s} showSeparator={i > 0} />);
-  const hasStatus = children !== undefined || statuses.length > 0;
+  const hasStatus = type === 'status' && (children !== undefined || statuses.length > 0);
   return (
     <div
       role="status"
@@ -71,6 +75,10 @@ export function Snackbar({ title = 'Title', statuses = SAMPLE, children, showAct
     >
       <div data-part="contentGroup" style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: tok('snackbar-content-space-gap') }}>
         <span data-part="title" style={{ ...textStyle('label-14-700'), color: tok('snackbar-title-color-fg-default'), overflowWrap: 'anywhere' }}>{title}</span>
+        {type === 'basic' ? (
+          // DS 전달본에 snackbar-message-color-fg-default가 아직 없어 Figma 변수가 가리키는 시맨틱 토큰(color/fg/neutral/onInverse)을 쓴다
+          <span data-part="message" style={{ ...textStyle('label-13-500'), color: tok('color-fg-neutral-on-inverse'), overflowWrap: 'anywhere' }}>{message}</span>
+        ) : null}
         {hasStatus ? <div data-part="statusContent" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tok('snackbar-group-space-gap') }}>{status}</div> : null}
       </div>
       {showAction ? (
@@ -94,4 +102,4 @@ export function Snackbar({ title = 'Title', statuses = SAMPLE, children, showAct
   );
 }
 
-Snackbar.meta = { texts: { title: 'Title' } };
+Snackbar.meta = { texts: { title: 'Title', message: '설명 문구' } };

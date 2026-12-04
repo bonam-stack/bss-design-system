@@ -997,8 +997,8 @@
       "status": "pub",
       "design": true,
       "ux": false,
-      "meaning": "결과 알림 + 처리 현황(건수) + 후속 액션 · 닫기",
-      "variants": "showAction · showClose",
+      "meaning": "결과 알림 + 처리 현황(건수) 또는 설명 문구 + 후속 액션 · 닫기",
+      "variants": "status · basic / showAction · showClose",
       "key": "snackbar",
       "nameKo": "스낵바",
       "group": "피드백"

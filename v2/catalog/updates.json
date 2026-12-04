@@ -63,12 +63,6 @@
       "note": "ViewerModal: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
-      "code": "c-side-panel",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "SidePanel: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
-    },
-    {
       "code": "c-breadcrumb",
       "flag": "new",
       "at": "2026-12-01",
@@ -100,12 +94,6 @@
     },
     {
       "code": "c-toast",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
-    },
-    {
-      "code": "c-snackbar",
       "flag": "new",
       "at": "2026-12-01",
       "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
@@ -195,12 +183,6 @@
       "note": "RemoveChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
     },
     {
-      "code": "c-badge",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Badge: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
-    },
-    {
       "code": "c-tag",
       "flag": "new",
       "at": "2026-12-01",
@@ -277,6 +259,24 @@
       "flag": "updated",
       "at": "2026-12-04",
       "note": "Figma ❖ Lookup Field 11/27 업데이트 반영 (도움말 폭 · 필수 표시 · 문구 조회 버튼 앞 · 뒤 아이콘 자리), REST 추출로 모서리 · 선 두께 토큰 연결까지"
+    },
+    {
+      "code": "c-side-panel",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma 갱신 반영: 바깥 모서리 둥글기 삭제 · 모서리 · 선 두께 토큰 연결"
+    },
+    {
+      "code": "c-badge",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma 갱신 반영: new 배지(고정 폭 · strong) 앞 아이콘 기본값 트로피"
+    },
+    {
+      "code": "c-snackbar",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma 갱신 반영: type 변형(status · basic) · basic 설명 문구(message)"
     }
   ]
 }

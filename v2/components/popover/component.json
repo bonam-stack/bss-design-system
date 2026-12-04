@@ -51,12 +51,7 @@
       "name": "content",
       "figmaName": "content#9580:85",
       "type": "slot",
-      "default": {
-        "guid": {
-          "sessionID": -1,
-          "localID": -1
-        }
-      },
+      "default": null,
       "preferredValues": [
         {
           "type": "COMPONENT_SET",
@@ -68,12 +63,7 @@
       "name": "footer",
       "figmaName": "footer#9580:90",
       "type": "slot",
-      "default": {
-        "guid": {
-          "sessionID": -1,
-          "localID": -1
-        }
-      },
+      "default": null,
       "preferredValues": [
         {
           "type": "COMPONENT_SET",

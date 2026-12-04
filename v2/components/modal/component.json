@@ -14,13 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
-  },
-  "ds": {
-    "specs": [
-      "modal"
-    ],
-    "structure": "52. Modal"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -101,14 +95,6 @@
         "size": [
           720,
           618
-        ],
-        "position": [
-          31,
-          48
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -263,11 +249,11 @@
                       "characters": "title#3863:20"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
-                      "fontSize[0]": "font/heading/20/700/size",
-                      "fontFamily[0]": "font/heading/20/700/family",
                       "lineHeight[0]": "font/heading/20/700/lineHeight",
-                      "fontWeight[0]": "font/heading/20/700/weight"
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontWeight[0]": "font/heading/20/700/weight",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "fontSize[0]": "font/heading/20/700/size"
                     }
                   },
                   {
@@ -434,6 +420,65 @@
                                 ]
                               }
                             ]
+                          },
+                          {
+                            "id": "I4802:12704;7225:1697",
+                            "name": "_FocusRing",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "position": [
+                              -2,
+                              -2
+                            ],
+                            "constraints": [
+                              "STRETCH",
+                              "STRETCH"
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "MIN"
+                              ]
+                            },
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "radius": 4,
+                            "strokes": [
+                              {
+                                "type": "SOLID",
+                                "color": "#7FAEFF",
+                                "variable": "focusRing/color/border"
+                              }
+                            ],
+                            "strokeWeight": 2,
+                            "strokeAlign": "OUTSIDE",
+                            "main": {
+                              "id": "2327:9265",
+                              "name": "_FocusRing",
+                              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                            },
+                            "propRefs": {
+                              "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
+                            "children": []
                           }
                         ]
                       }
@@ -589,11 +634,11 @@
                               "characters": "label#3896:0"
                             },
                             "variables": {
-                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
-                              "fontSize[0]": "font/label/13/400/size",
-                              "fontFamily[0]": "font/label/13/400/family",
                               "lineHeight[0]": "font/label/13/400/lineHeight",
-                              "fontWeight[0]": "font/label/13/400/weight"
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontWeight[0]": "font/label/13/400/weight",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "fontSize[0]": "font/label/13/400/size"
                             }
                           }
                         ]
@@ -765,12 +810,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I3863:778;7225:1000",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I3863:778;7225:1000;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I3863:778;7225:1000;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I3863:778;7225:1001",
                         "name": "label",
@@ -817,12 +954,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I3863:778;7225:1002",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I3863:778;7225:1002;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I3863:778;7225:1002;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I3863:778;7225:1003",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   },
@@ -878,12 +1166,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I3863:792;7225:920",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I3863:792;7225:920;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I3863:792;7225:920;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I3863:792;7225:921",
                         "name": "label",
@@ -930,12 +1310,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I3863:792;7225:922",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I3863:792;7225:922;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I3863:792;7225:922;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I3863:792;7225:923",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   }
@@ -963,14 +1494,6 @@
         "size": [
           960,
           618
-        ],
-        "position": [
-          832,
-          48
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -1125,11 +1648,11 @@
                       "characters": "title#3863:20"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
-                      "fontSize[0]": "font/heading/20/700/size",
-                      "fontFamily[0]": "font/heading/20/700/family",
                       "lineHeight[0]": "font/heading/20/700/lineHeight",
-                      "fontWeight[0]": "font/heading/20/700/weight"
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontWeight[0]": "font/heading/20/700/weight",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "fontSize[0]": "font/heading/20/700/size"
                     }
                   },
                   {
@@ -1296,6 +1819,65 @@
                                 ]
                               }
                             ]
+                          },
+                          {
+                            "id": "I4802:12731;7225:1697",
+                            "name": "_FocusRing",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "position": [
+                              -2,
+                              -2
+                            ],
+                            "constraints": [
+                              "STRETCH",
+                              "STRETCH"
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "MIN"
+                              ]
+                            },
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "radius": 4,
+                            "strokes": [
+                              {
+                                "type": "SOLID",
+                                "color": "#7FAEFF",
+                                "variable": "focusRing/color/border"
+                              }
+                            ],
+                            "strokeWeight": 2,
+                            "strokeAlign": "OUTSIDE",
+                            "main": {
+                              "id": "2327:9265",
+                              "name": "_FocusRing",
+                              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                            },
+                            "propRefs": {
+                              "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
+                            "children": []
                           }
                         ]
                       }
@@ -1451,11 +2033,11 @@
                               "characters": "label#3896:0"
                             },
                             "variables": {
-                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
-                              "fontSize[0]": "font/label/13/400/size",
-                              "fontFamily[0]": "font/label/13/400/family",
                               "lineHeight[0]": "font/label/13/400/lineHeight",
-                              "fontWeight[0]": "font/label/13/400/weight"
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontWeight[0]": "font/label/13/400/weight",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "fontSize[0]": "font/label/13/400/size"
                             }
                           }
                         ]
@@ -1627,12 +2209,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I4554:14308;7225:1000",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14308;7225:1000;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14308;7225:1000;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I4554:14308;7225:1001",
                         "name": "label",
@@ -1679,12 +2353,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I4554:14308;7225:1002",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14308;7225:1002;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14308;7225:1002;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I4554:14308;7225:1003",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   },
@@ -1740,12 +2565,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I4554:14309;7225:920",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14309;7225:920;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14309;7225:920;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I4554:14309;7225:921",
                         "name": "label",
@@ -1792,12 +2709,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I4554:14309;7225:922",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14309;7225:922;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14309;7225:922;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I4554:14309;7225:923",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   }
@@ -1825,14 +2893,6 @@
         "size": [
           1280,
           806
-        ],
-        "position": [
-          1873,
-          48
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -1987,11 +3047,11 @@
                       "characters": "title#3863:20"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
-                      "fontSize[0]": "font/heading/20/700/size",
-                      "fontFamily[0]": "font/heading/20/700/family",
                       "lineHeight[0]": "font/heading/20/700/lineHeight",
-                      "fontWeight[0]": "font/heading/20/700/weight"
+                      "letterSpacing[0]": "font/heading/20/700/letterSpacing",
+                      "fontWeight[0]": "font/heading/20/700/weight",
+                      "fontFamily[0]": "font/heading/20/700/family",
+                      "fontSize[0]": "font/heading/20/700/size"
                     }
                   },
                   {
@@ -2158,6 +3218,65 @@
                                 ]
                               }
                             ]
+                          },
+                          {
+                            "id": "I4802:12753;7225:1697",
+                            "name": "_FocusRing",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "position": [
+                              -2,
+                              -2
+                            ],
+                            "constraints": [
+                              "STRETCH",
+                              "STRETCH"
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "MIN"
+                              ]
+                            },
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "radius": 4,
+                            "strokes": [
+                              {
+                                "type": "SOLID",
+                                "color": "#7FAEFF",
+                                "variable": "focusRing/color/border"
+                              }
+                            ],
+                            "strokeWeight": 2,
+                            "strokeAlign": "OUTSIDE",
+                            "main": {
+                              "id": "2327:9265",
+                              "name": "_FocusRing",
+                              "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                            },
+                            "propRefs": {
+                              "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
+                            "children": []
                           }
                         ]
                       }
@@ -2313,11 +3432,11 @@
                               "characters": "label#3896:0"
                             },
                             "variables": {
-                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
-                              "fontSize[0]": "font/label/13/400/size",
-                              "fontFamily[0]": "font/label/13/400/family",
                               "lineHeight[0]": "font/label/13/400/lineHeight",
-                              "fontWeight[0]": "font/label/13/400/weight"
+                              "letterSpacing[0]": "font/label/13/400/letterSpacing",
+                              "fontWeight[0]": "font/label/13/400/weight",
+                              "fontFamily[0]": "font/label/13/400/family",
+                              "fontSize[0]": "font/label/13/400/size"
                             }
                           }
                         ]
@@ -2489,12 +3608,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I4554:14331;7225:1000",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14331;7225:1000;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14331;7225:1000;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I4554:14331;7225:1001",
                         "name": "label",
@@ -2541,12 +3752,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I4554:14331;7225:1002",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14331;7225:1002;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14331;7225:1002;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "button/secondary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I4554:14331;7225:1003",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   },
@@ -2602,12 +3964,104 @@
                       "itemSpacing": "button/action/space/gap",
                       "paddingLeft": "button/action/xlarge/space/paddingX",
                       "paddingRight": "button/action/xlarge/space/paddingX",
-                      "height": "button/action/xlarge/size/height",
                       "minWidth": "button/action/xlarge/size/minWidth",
+                      "height": "button/action/xlarge/size/height",
                       "cornerRadius": "button/action/xlarge/radius",
                       "strokeWeight": "button/action/borderWidth"
                     },
                     "children": [
+                      {
+                        "id": "I4554:14332;7225:920",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showLeadingIcon#2382:2"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14332;7225:920;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14332;7225:920;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
                       {
                         "id": "I4554:14332;7225:921",
                         "name": "label",
@@ -2654,12 +4108,163 @@
                           "characters": "label#9479:0"
                         },
                         "variables": {
-                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
-                          "fontSize[0]": "font/label/16/600/size",
-                          "fontFamily[0]": "font/label/16/600/family",
                           "lineHeight[0]": "font/label/16/600/lineHeight",
-                          "fontWeight[0]": "font/label/16/600/weight"
+                          "letterSpacing[0]": "font/label/16/600/letterSpacing",
+                          "fontWeight[0]": "font/label/16/600/weight",
+                          "fontFamily[0]": "font/label/16/600/family",
+                          "fontSize[0]": "font/label/16/600/size"
                         }
+                      },
+                      {
+                        "id": "I4554:14332;7225:922",
+                        "name": "IconSlot",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
+                        },
+                        "propRefs": {
+                          "visible": "showTrailingIcon#2382:3"
+                        },
+                        "variables": {
+                          "width": "button/action/xlarge/icon/size",
+                          "height": "button/action/xlarge/icon/size"
+                        },
+                        "children": [
+                          {
+                            "id": "I4554:14332;7225:922;2223:2648",
+                            "name": "Icon/OutlinedSearch",
+                            "type": "INSTANCE",
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "position": [
+                              0,
+                              0
+                            ],
+                            "constraints": [
+                              "MIN",
+                              "MIN"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2282",
+                              "name": "Icon/OutlinedSearch",
+                              "key": "5ba6e9fc16060dcc8778abcec0e72b5fd6da288e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
+                              {
+                                "id": "I4554:14332;7225:922;2223:2648;2354:22336",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  16.25,
+                                  16.25
+                                ],
+                                "position": [
+                                  1.88,
+                                  1.88
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#FFFFFF",
+                                    "variable": "button/primary/color/fg/default"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I4554:14332;7225:923",
+                        "name": "_FocusRing",
+                        "type": "INSTANCE",
+                        "visible": false,
+                        "size": [
+                          86,
+                          52
+                        ],
+                        "position": [
+                          -2,
+                          -2
+                        ],
+                        "constraints": [
+                          "STRETCH",
+                          "STRETCH"
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 0,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "MIN"
+                          ]
+                        },
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "radius": 10,
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#7FAEFF",
+                            "variable": "focusRing/color/border"
+                          }
+                        ],
+                        "strokeWeight": 2,
+                        "strokeAlign": "OUTSIDE",
+                        "main": {
+                          "id": "2327:9265",
+                          "name": "_FocusRing",
+                          "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                        },
+                        "propRefs": {
+                          "visible": "showFocus#2392:6"
+                        },
+                        "variables": {
+                          "cornerRadius": "button/action/xlarge/focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
+                        "children": []
                       }
                     ]
                   }
@@ -2689,6 +4294,24 @@
       "value": 4,
       "alias": "space/4",
       "key": "852f0d7335c949a88ce39bd39cb186cc37d39910"
+    },
+    {
+      "figma": "button/action/xlarge/focusRing/radius",
+      "css": "--button-action-xlarge-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 10,
+      "alias": "radius/10",
+      "key": "9ac2807979506f74f9d455b29584c2ee5307a54d"
+    },
+    {
+      "figma": "button/action/xlarge/icon/size",
+      "css": "--button-action-xlarge-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/icon/large",
+      "key": "7476869e9b94d25b4dd1977136752908dfd7cc0d"
     },
     {
       "figma": "button/action/xlarge/radius",
@@ -2813,6 +4436,33 @@
       "type": "COLOR",
       "value": "#F1F4FB",
       "key": "ebac47f13cee2c0de838e1a8c2c3c2d08c0e9f21"
+    },
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/heading/20/700/family",
@@ -3087,5 +4737,12 @@
       "remote": false
     }
   ],
-  "otherStyles": []
+  "otherStyles": [
+    {
+      "name": "shadow/large",
+      "type": "EFFECT",
+      "key": "ffb40aac91bd7094871e4f2c5f3fe3234597cb80",
+      "remote": false
+    }
+  ]
 }

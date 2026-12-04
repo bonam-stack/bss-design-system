@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "9d95daa66589ba56101684a7a17724cfe7eba929",
     "requestedFrom": null,
-    "extractedAt": "2026-11-26"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -294,12 +294,71 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontSize[0]": "font/label/16/500/size",
-                      "fontFamily[0]": "font/label/16/500/family",
                       "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "fontWeight[0]": "font/label/16/500/weight"
+                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
+                      "fontWeight[0]": "font/label/16/500/weight",
+                      "fontFamily[0]": "font/label/16/500/family",
+                      "fontSize[0]": "font/label/16/500/size"
                     }
+                  },
+                  {
+                    "id": "I4971:31726;4971:31506",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      24,
+                      24
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/large/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
                 ]
               },
@@ -441,12 +500,71 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontSize[0]": "font/label/16/500/size",
-                      "fontFamily[0]": "font/label/16/500/family",
                       "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "fontWeight[0]": "font/label/16/500/weight"
+                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
+                      "fontWeight[0]": "font/label/16/500/weight",
+                      "fontFamily[0]": "font/label/16/500/family",
+                      "fontSize[0]": "font/label/16/500/size"
                     }
+                  },
+                  {
+                    "id": "I4971:31727;4971:31501",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      24,
+                      24
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/large/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
                 ]
               },
@@ -588,12 +706,71 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontSize[0]": "font/label/16/500/size",
-                      "fontFamily[0]": "font/label/16/500/family",
                       "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "fontWeight[0]": "font/label/16/500/weight"
+                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
+                      "fontWeight[0]": "font/label/16/500/weight",
+                      "fontFamily[0]": "font/label/16/500/family",
+                      "fontSize[0]": "font/label/16/500/size"
                     }
+                  },
+                  {
+                    "id": "I4971:31728;4971:31501",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      24,
+                      24
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
+                    },
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/large/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
                 ]
               }
@@ -613,6 +790,7 @@
         20
       ],
       "layer": {
+        "id": "4971:31729",
         "name": "size=medium",
         "type": "COMPONENT",
         "size": [
@@ -642,6 +820,7 @@
         },
         "children": [
           {
+            "id": "4971:31730",
             "name": "content",
             "type": "SLOT",
             "size": [
@@ -674,6 +853,7 @@
             },
             "children": [
               {
+                "id": "4971:31731",
                 "name": "Radio",
                 "type": "INSTANCE",
                 "size": [
@@ -713,6 +893,7 @@
                 },
                 "children": [
                   {
+                    "id": "I4971:31731;4971:31520",
                     "name": "radio",
                     "type": "FRAME",
                     "size": [
@@ -762,6 +943,7 @@
                     },
                     "children": [
                       {
+                        "id": "I4971:31731;4971:31521",
                         "name": "dot",
                         "type": "FRAME",
                         "size": [
@@ -799,13 +981,12 @@
                           "height": "radio/medium/dot/size",
                           "cornerRadius": "radio/radius"
                         },
-                        "children": [],
-                        "id": "I4971:31731;4971:31521"
+                        "children": []
                       }
-                    ],
-                    "id": "I4971:31731;4971:31520"
+                    ]
                   },
                   {
+                    "id": "I4971:31731;4971:31522",
                     "name": "label",
                     "type": "TEXT",
                     "size": [
@@ -851,18 +1032,76 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontSize[0]": "font/label/14/400/size",
-                      "fontFamily[0]": "font/label/14/400/family",
                       "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "fontWeight[0]": "font/label/14/400/weight"
+                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                      "fontWeight[0]": "font/label/14/400/weight",
+                      "fontFamily[0]": "font/label/14/400/family",
+                      "fontSize[0]": "font/label/14/400/size"
+                    }
+                  },
+                  {
+                    "id": "I4971:31731;4971:31523",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
                     },
-                    "id": "I4971:31731;4971:31522"
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
-                ],
-                "id": "4971:31731"
+                ]
               },
               {
+                "id": "4971:31732",
                 "name": "Radio",
                 "type": "INSTANCE",
                 "size": [
@@ -902,6 +1141,7 @@
                 },
                 "children": [
                   {
+                    "id": "I4971:31732;4971:31508",
                     "name": "radio",
                     "type": "FRAME",
                     "size": [
@@ -949,10 +1189,10 @@
                       "cornerRadius": "radio/radius",
                       "strokeWeight": "radio/borderWidth"
                     },
-                    "children": [],
-                    "id": "I4971:31732;4971:31508"
+                    "children": []
                   },
                   {
+                    "id": "I4971:31732;4971:31509",
                     "name": "label",
                     "type": "TEXT",
                     "size": [
@@ -998,18 +1238,76 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontSize[0]": "font/label/14/400/size",
-                      "fontFamily[0]": "font/label/14/400/family",
                       "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "fontWeight[0]": "font/label/14/400/weight"
+                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                      "fontWeight[0]": "font/label/14/400/weight",
+                      "fontFamily[0]": "font/label/14/400/family",
+                      "fontSize[0]": "font/label/14/400/size"
+                    }
+                  },
+                  {
+                    "id": "I4971:31732;4971:31510",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
                     },
-                    "id": "I4971:31732;4971:31509"
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
-                ],
-                "id": "4971:31732"
+                ]
               },
               {
+                "id": "4971:31733",
                 "name": "Radio",
                 "type": "INSTANCE",
                 "size": [
@@ -1049,6 +1347,7 @@
                 },
                 "children": [
                   {
+                    "id": "I4971:31733;4971:31508",
                     "name": "radio",
                     "type": "FRAME",
                     "size": [
@@ -1096,10 +1395,10 @@
                       "cornerRadius": "radio/radius",
                       "strokeWeight": "radio/borderWidth"
                     },
-                    "children": [],
-                    "id": "I4971:31733;4971:31508"
+                    "children": []
                   },
                   {
+                    "id": "I4971:31733;4971:31509",
                     "name": "label",
                     "type": "TEXT",
                     "size": [
@@ -1145,26 +1444,99 @@
                       "characters": "label#4205:47"
                     },
                     "variables": {
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontSize[0]": "font/label/14/400/size",
-                      "fontFamily[0]": "font/label/14/400/family",
                       "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "fontWeight[0]": "font/label/14/400/weight"
+                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
+                      "fontWeight[0]": "font/label/14/400/weight",
+                      "fontFamily[0]": "font/label/14/400/family",
+                      "fontSize[0]": "font/label/14/400/size"
+                    }
+                  },
+                  {
+                    "id": "I4971:31733;4971:31510",
+                    "name": "_FocusRing",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "position": [
+                      -2,
+                      0
+                    ],
+                    "constraints": [
+                      "MIN",
+                      "CENTER"
+                    ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 0,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "MIN"
+                      ]
                     },
-                    "id": "I4971:31733;4971:31509"
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 9999,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#7FAEFF",
+                        "variable": "focusRing/color/border"
+                      }
+                    ],
+                    "strokeWeight": 2,
+                    "strokeAlign": "OUTSIDE",
+                    "main": {
+                      "id": "2327:9265",
+                      "name": "_FocusRing",
+                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
+                    },
+                    "propRefs": {
+                      "visible": "showFocus#2810:0"
+                    },
+                    "variables": {
+                      "cornerRadius": "radio/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
+                    "children": []
                   }
-                ],
-                "id": "4971:31733"
+                ]
               }
-            ],
-            "id": "4971:31730"
+            ]
           }
-        ],
-        "id": "4971:31729"
+        ]
       }
     }
   ],
   "tokens": [
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
     {
       "figma": "font/label/14/400/family",
       "css": "--font-label-14-400-family",
@@ -1310,6 +1682,15 @@
       "key": "25ccda6cf549f2f51a38342c22cff517e8dff7a1"
     },
     {
+      "figma": "radio/large/focusRing/radius",
+      "css": "--radio-large-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "29da634aaa4bcd7a1746577da371c2285d0dd909"
+    },
+    {
       "figma": "radio/large/size",
       "css": "--radio-large-size",
       "collection": "Component",
@@ -1326,6 +1707,15 @@
       "value": 8,
       "alias": "size/8",
       "key": "2a53d2792605d46a34ed6a4bd3bb2dcf654b93e5"
+    },
+    {
+      "figma": "radio/medium/focusRing/radius",
+      "css": "--radio-medium-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "c3b90be26872305a52dcfcd337124c7363466a16"
     },
     {
       "figma": "radio/medium/size",

@@ -26,13 +26,13 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   label?: string;
   /** count 숫자 */
   count?: string;
-  /** 앞 아이콘 이름 (icons/svg 아래, 예: line/info) */
+  /** 앞 아이콘 이름 (icons/svg 아래). 기본은 Figma 기본값 colored/trophy */
   leadingIcon?: string;
 }
 
 const base: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box', whiteSpace: 'nowrap', verticalAlign: 'middle' };
 
-export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'line/blank', style, ...rest }: BadgeProps) {
+export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'colored/trophy', style, ...rest }: BadgeProps) {
   if (type === 'dot') {
     return (
       <span data-part="root" {...rest} style={{ ...base, height: tok('badge-dotted-size-height'), gap: tok('badge-dotted-space-gap'), color: tok('badge-dotted-color-fg-default'), ...style }}>
@@ -128,4 +128,4 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
 }
 
 /** 포털 미리보기 · 예시의 기본 글 */
-Badge.meta = { texts: { label: 'Badge', count: '0' }, icons: { leadingIcon: 'line/blank' } };
+Badge.meta = { texts: { label: 'Badge', count: '0' }, icons: { leadingIcon: 'colored/trophy' } };

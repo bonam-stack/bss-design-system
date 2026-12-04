@@ -200,7 +200,7 @@ export function restToComponent(entry, opts) {
 
   const defs = doc.componentPropertyDefinitions || {};
   const props = Object.entries(defs).map(([k, d]) => {
-    const p = { name: k.replace(/#[^#]*$/, ''), figmaName: k, type: PROP_TYPE[d.type] || String(d.type).toLowerCase(), default: d.defaultValue ?? null };
+    const p = { name: k.replace(/#[^#]*$/, ''), figmaName: k, type: PROP_TYPE[d.type] || String(d.type).toLowerCase(), default: d.type === 'SLOT' ? null : d.defaultValue ?? null };
     if (d.variantOptions) p.options = d.variantOptions.slice();
     // 슬롯 · 인스턴스 교체: 넣을 수 있는 컴포넌트(키)
     if (d.preferredValues && d.preferredValues.length && d.type !== 'INSTANCE_SWAP') p.preferredValues = d.preferredValues.map((x) => ({ type: x.type, key: x.key }));

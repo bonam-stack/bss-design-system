@@ -14,16 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
-  },
-  "ds": {
-    "specs": [
-      "badge-basic",
-      "badge-dotted",
-      "badge-notification",
-      "badge-counter"
-    ],
-    "structure": "40. Badge (type=basic) · 41. Badge (type=dot) · 42. Badge (type=notification) · 43. Badge (type=count)"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -138,14 +129,6 @@
           51,
           22
         ],
-        "position": [
-          80,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 4,
@@ -217,7 +200,7 @@
             "children": [
               {
                 "id": "I7275:532;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -236,25 +219,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:532;5712:342;2223:2597",
+                    "id": "I7275:532;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -267,8 +250,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:532;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:532;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:532;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:532;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -322,11 +414,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -354,14 +446,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          116
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -434,7 +518,7 @@
             "children": [
               {
                 "id": "I7275:535;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -453,25 +537,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:535;5712:342;2223:2597",
+                    "id": "I7275:535;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -484,8 +568,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:535;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:535;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:535;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:535;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -539,11 +732,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -571,14 +764,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          172
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -651,7 +836,7 @@
             "children": [
               {
                 "id": "I7275:538;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -670,25 +855,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:538;5712:342;2223:2597",
+                    "id": "I7275:538;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -701,8 +886,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:538;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:538;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:538;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:538;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -756,11 +1050,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -788,14 +1082,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          228
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -868,7 +1154,7 @@
             "children": [
               {
                 "id": "I7275:541;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -887,25 +1173,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:541;5712:342;2223:2597",
+                    "id": "I7275:541;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -918,8 +1204,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:541;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:541;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:541;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:541;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -973,11 +1368,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -1005,14 +1400,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          284
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1085,7 +1472,7 @@
             "children": [
               {
                 "id": "I7275:544;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -1104,25 +1491,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:544;5712:342;2223:2597",
+                    "id": "I7275:544;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -1135,8 +1522,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:544;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:544;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:544;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:544;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -1190,11 +1686,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -1222,14 +1718,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1302,7 +1790,7 @@
             "children": [
               {
                 "id": "I7275:547;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -1321,25 +1809,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:547;5712:342;2223:2597",
+                    "id": "I7275:547;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -1352,8 +1840,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:547;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:547;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:547;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:547;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -1407,11 +2004,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -1439,14 +2036,6 @@
         "size": [
           51,
           22
-        ],
-        "position": [
-          80,
-          396
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1519,7 +2108,7 @@
             "children": [
               {
                 "id": "I7275:550;5712:342",
-                "name": "Icon/Blank",
+                "name": "Icon/ColoredTrophy",
                 "type": "INSTANCE",
                 "size": [
                   16,
@@ -1538,25 +2127,25 @@
                   "FIXED"
                 ],
                 "main": {
-                  "id": "2223:2598",
-                  "name": "Icon/Blank",
-                  "key": "e0bf735d77c11364d0485567fcef2ce1d995b749"
+                  "id": "2292:1093",
+                  "name": "Icon/ColoredTrophy",
+                  "key": "6389e346bd12dbd305d974857cf785d28df85c78"
                 },
                 "propRefs": {
                   "mainComponent": "icon#2223:0"
                 },
                 "children": [
                   {
-                    "id": "I7275:550;5712:342;2223:2597",
+                    "id": "I7275:550;5712:342;2292:1034",
                     "name": "Vector",
                     "type": "VECTOR",
                     "size": [
-                      12,
-                      12
+                      2.1,
+                      5
                     ],
                     "position": [
-                      2,
-                      2
+                      12.4,
+                      2.5
                     ],
                     "constraints": [
                       "SCALE",
@@ -1569,8 +2158,117 @@
                     "fills": [
                       {
                         "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "color/gray/900"
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:550;5712:342;2292:1035",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      2.1,
+                      5
+                    ],
+                    "position": [
+                      1.5,
+                      2.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:550;5712:342;2292:1036",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      6.5,
+                      5
+                    ],
+                    "position": [
+                      4.75,
+                      10
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#D77117"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:550;5712:342;2292:1037",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      9,
+                      10
+                    ],
+                    "position": [
+                      3.5,
+                      1.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FA9827"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "I7275:550;5712:342;2292:1038",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "size": [
+                      5,
+                      5
+                    ],
+                    "position": [
+                      5.5,
+                      3.5
+                    ],
+                    "constraints": [
+                      "SCALE",
+                      "SCALE"
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "radius": 0.20000000298023224,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFFFF",
+                        "variable": "color/white"
                       }
                     ]
                   }
@@ -1624,11 +2322,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/600/letterSpacing",
-              "fontSize[0]": "font/label/12/600/size",
-              "fontFamily[0]": "font/label/12/600/family",
               "lineHeight[0]": "font/label/12/600/lineHeight",
-              "fontWeight[0]": "font/label/12/600/weight"
+              "letterSpacing[0]": "font/label/12/600/letterSpacing",
+              "fontWeight[0]": "font/label/12/600/weight",
+              "fontFamily[0]": "font/label/12/600/family",
+              "fontSize[0]": "font/label/12/600/size"
             }
           }
         ]
@@ -1656,14 +2354,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1775,11 +2465,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -1807,14 +2497,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          116
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1926,11 +2608,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -1958,14 +2640,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          172
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2077,11 +2751,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -2109,14 +2783,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          228
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2228,11 +2894,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -2260,14 +2926,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          284
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2379,11 +3037,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -2411,14 +3069,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          340
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2530,11 +3180,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -2562,14 +3212,6 @@
         "size": [
           51,
           20
-        ],
-        "position": [
-          240,
-          396
-        ],
-        "constraints": [
-          "MIN",
-          "SCALE"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2681,11 +3323,11 @@
               "characters": "label#7277:0"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/600/letterSpacing",
-              "fontSize[0]": "font/label/14/600/size",
-              "fontFamily[0]": "font/label/14/600/family",
               "lineHeight[0]": "font/label/14/600/lineHeight",
-              "fontWeight[0]": "font/label/14/600/weight"
+              "letterSpacing[0]": "font/label/14/600/letterSpacing",
+              "fontWeight[0]": "font/label/14/600/weight",
+              "fontFamily[0]": "font/label/14/600/family",
+              "fontSize[0]": "font/label/14/600/size"
             }
           }
         ]
@@ -2713,14 +3355,6 @@
         "size": [
           17,
           16
-        ],
-        "position": [
-          400,
-          480
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2759,8 +3393,8 @@
         "variables": {
           "paddingLeft": "badge/notification/space/paddingX",
           "paddingRight": "badge/notification/space/paddingX",
-          "height": "badge/notification/size/height",
           "minWidth": "badge/notification/size/minWidth",
+          "height": "badge/notification/size/height",
           "cornerRadius": "badge/notification/radius"
         },
         "children": [
@@ -2807,11 +3441,11 @@
               "autoResize": "WIDTH_AND_HEIGHT"
             },
             "variables": {
-              "letterSpacing[0]": "font/caption/12/500/letterSpacing",
-              "fontSize[0]": "font/caption/12/500/size",
-              "fontFamily[0]": "font/caption/12/500/family",
               "lineHeight[0]": "font/caption/12/500/lineHeight",
-              "fontWeight[0]": "font/caption/12/500/weight"
+              "letterSpacing[0]": "font/caption/12/500/letterSpacing",
+              "fontWeight[0]": "font/caption/12/500/weight",
+              "fontFamily[0]": "font/caption/12/500/family",
+              "fontSize[0]": "font/caption/12/500/size"
             }
           }
         ]
@@ -2839,14 +3473,6 @@
         "size": [
           6,
           6
-        ],
-        "position": [
-          400,
-          528
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "sizing": [
           "FIXED",
@@ -2934,14 +3560,6 @@
           21,
           20
         ],
-        "position": [
-          560,
-          601
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -2975,8 +3593,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3026,11 +3644,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -3058,14 +3676,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          601
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3100,8 +3710,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3151,11 +3761,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -3183,14 +3793,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          601
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3225,8 +3827,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3276,11 +3878,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -3308,14 +3910,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          653
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3350,8 +3944,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3401,11 +3995,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -3433,14 +4027,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          653
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3475,8 +4061,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3526,11 +4112,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -3558,14 +4144,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          653
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3600,8 +4178,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3651,11 +4229,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -3683,14 +4261,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          705
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3725,8 +4295,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3776,11 +4346,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -3808,14 +4378,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          705
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3850,8 +4412,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -3901,11 +4463,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -3933,14 +4495,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          705
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3975,8 +4529,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4026,11 +4580,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -4058,14 +4612,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          757
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4100,8 +4646,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4151,11 +4697,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -4183,14 +4729,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          757
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4225,8 +4763,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4276,11 +4814,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -4308,14 +4846,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          757
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4350,8 +4880,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4401,11 +4931,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -4433,14 +4963,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          809
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4475,8 +4997,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4526,11 +5048,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -4558,14 +5080,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          809
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4600,8 +5114,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4651,11 +5165,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -4683,14 +5197,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          809
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4725,8 +5231,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4776,11 +5282,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -4808,14 +5314,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          861
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4850,8 +5348,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -4901,11 +5399,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -4933,14 +5431,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          861
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4975,8 +5465,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5026,11 +5516,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -5058,14 +5548,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          861
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5100,8 +5582,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5151,11 +5633,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -5183,14 +5665,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          913
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5225,8 +5699,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5276,11 +5750,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -5308,14 +5782,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          913
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5350,8 +5816,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5401,11 +5867,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -5433,14 +5899,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          913
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5475,8 +5933,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5526,11 +5984,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -5558,14 +6016,6 @@
         "size": [
           21,
           20
-        ],
-        "position": [
-          560,
-          965
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5600,8 +6050,8 @@
         "variables": {
           "paddingLeft": "badge/counter/large/space/paddingX",
           "paddingRight": "badge/counter/large/space/paddingX",
-          "height": "badge/counter/large/size/height",
           "minWidth": "badge/counter/large/size/minWidth",
+          "height": "badge/counter/large/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5651,11 +6101,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           }
         ]
@@ -5683,14 +6133,6 @@
         "size": [
           18,
           18
-        ],
-        "position": [
-          680,
-          965
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5725,8 +6167,8 @@
         "variables": {
           "paddingLeft": "badge/counter/medium/space/paddingX",
           "paddingRight": "badge/counter/medium/space/paddingX",
-          "height": "badge/counter/medium/size/height",
           "minWidth": "badge/counter/medium/size/minWidth",
+          "height": "badge/counter/medium/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5776,11 +6218,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -5808,14 +6250,6 @@
         "size": [
           16,
           16
-        ],
-        "position": [
-          800,
-          965
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -5850,8 +6284,8 @@
         "variables": {
           "paddingLeft": "badge/counter/small/space/paddingX",
           "paddingRight": "badge/counter/small/space/paddingX",
-          "height": "badge/counter/small/size/height",
           "minWidth": "badge/counter/small/size/minWidth",
+          "height": "badge/counter/small/size/height",
           "cornerRadius": "badge/counter/radius"
         },
         "children": [
@@ -5901,11 +6335,11 @@
               "characters": "count#7277:5"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           }
         ]
@@ -6499,12 +6933,12 @@
       "key": "0f5abefd8e42017f266d833231f280c58729d151"
     },
     {
-      "figma": "color/gray/900",
-      "css": "--color-gray-900",
+      "figma": "color/white",
+      "css": "--color-white",
       "collection": "Primitive",
       "type": "COLOR",
-      "value": "#1C1F23",
-      "key": "1dfa4446db6b75e511bc0cd443f6e3407dae3ffb"
+      "value": "#FFFFFF",
+      "key": "bb8e59d2adada7690ae12da4c2baa3466841186a"
     },
     {
       "figma": "font/caption/12/500/family",

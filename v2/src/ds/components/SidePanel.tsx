@@ -46,7 +46,7 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
         // 높이는 놓는 자리를 채운다 (Figma는 화면 높이로 고정). 자리에 높이가 없으면 내용만큼
         height: '100%',
         overflow: 'hidden',
-        borderRadius: tok('side-panel-radius'),
+        // 모서리는 각지게 (Figma 2026-12 갱신에서 바깥 모서리 둥글기 삭제 · 화면 가장자리에 붙는 패널)
         background: tok('side-panel-color-bg-default'),
         boxShadow: tok('side-panel-shadow'),
         ...style,
