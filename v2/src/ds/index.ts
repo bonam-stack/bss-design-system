@@ -62,6 +62,8 @@ export { Skeleton } from './components/Skeleton';
 export type { SkeletonProps, SkeletonShape } from './components/Skeleton';
 export { Snackbar, SnackbarStatusItem } from './components/Snackbar';
 export type { SnackbarProps, SnackbarStatus } from './components/Snackbar';
+export { Stepper } from './components/Stepper';
+export type { StepperProps } from './components/Stepper';
 export { Steps, StepsItem } from './components/Steps';
 export type { StepsProps, StepsItemProps, StepStatus } from './components/Steps';
 export { Stripe } from './components/Stripe';

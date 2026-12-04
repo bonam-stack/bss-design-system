@@ -38,10 +38,6 @@
       "showDescription": 7,
       "why": "vertical에서 제목 · 본문을 끄면 Figma 원본 그리기는 높이를 Figma 크기(73)로 지키고, React는 내용만큼 줄어든다 (실제 Figma도 줄어든다)"
     },
-    "toolbar": {
-      "*": 1,
-      "why": "단계 수 숫자: 텍스트 스타일 label/14/tabular/500을 React는 tabular-nums로 그리고(22px), Figma 원본 그리기는 일반 숫자로 그린다(21px · 실제 Figma 23px)"
-    },
     "alert": {
       "*": 1,
       "why": "DS 토큰 파일 alert-content-space-gap = 8, Figma 변수 alert/content/space/gap = 12 (토큰 파일은 DS 전달본이라 고치지 않음 · DS 담당 확인 필요)"
@@ -73,6 +69,13 @@
     "grid-row-header": {
       "showLeadingSpace": 280,
       "why": "Figma 테스트 세트(❖ Grid 활성 상태 18448:1118)의 활성 변형(new~delete)은 앞 · 뒤 여백 레이어에 showLeadingSpace · showTrailingSpace가 연결돼 있지 않아 켜도 숨겨진 채로 그린다. React는 정식 규칙대로 여백을 보인다 (Figma 연결 확인 필요)"
+    },
+    "stepper": {
+      "*": 6,
+      "showFocus": 6,
+      "showLabel": 6,
+      "showHelperText": 66,
+      "why": "포커스 상태 Figma 그림에만 텍스트 커서(_Item/Stepper/Cursor)가 있어 숫자 자리가 다르다 · 도움말을 켜면 Figma 도움말은 너비 94 고정이라 medium · small 칸(90 · 73)보다 넓고, React 도움말은 칸 너비를 따른다 (다른 점 0)"
     }
   },
   "codegen": {

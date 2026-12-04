@@ -1274,6 +1274,19 @@
       "group": "피드백·알림",
       "meaning": "제목·본문·액션이 있는 상세 정보를 Trigger 가까이 표시할 때 씁니다",
       "variants": "top · right · bottom · left"
+    },
+    {
+      "code": "c-stepper",
+      "kind": "comp",
+      "name": "Stepper",
+      "nameKo": "스테퍼",
+      "status": "pub",
+      "design": true,
+      "ux": true,
+      "key": "stepper",
+      "group": "입력",
+      "meaning": "범위가 정해져 있고 일정 단위로 늘리거나 줄이는 숫자를 입력할 때 씁니다",
+      "variants": "none · attention · required"
     }
   ],
   "slots": [
