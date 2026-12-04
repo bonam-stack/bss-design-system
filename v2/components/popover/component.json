@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "35435a7865ec8f2ec59fa3faa550d604b06b5220",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -113,14 +113,6 @@
           240,
           124
         ],
-        "position": [
-          81,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 0,
@@ -190,7 +182,8 @@
               "paddingLeft": "popover/space/paddingX",
               "paddingTop": "popover/space/paddingY",
               "paddingRight": "popover/space/paddingX",
-              "paddingBottom": "popover/space/paddingY"
+              "paddingBottom": "popover/space/paddingY",
+              "cornerRadius": "popover/radius"
             },
             "children": [
               {
@@ -494,6 +487,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -1097,6 +1094,10 @@
                         "propRefs": {
                           "visible": "showFocus#2392:6"
                         },
+                        "variables": {
+                          "cornerRadius": "focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
                         "children": []
                       }
                     ]
@@ -1160,14 +1161,6 @@
         "size": [
           240,
           124
-        ],
-        "position": [
-          381,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1273,7 +1266,8 @@
               "paddingLeft": "popover/space/paddingX",
               "paddingTop": "popover/space/paddingY",
               "paddingRight": "popover/space/paddingX",
-              "paddingBottom": "popover/space/paddingY"
+              "paddingBottom": "popover/space/paddingY",
+              "cornerRadius": "popover/radius"
             },
             "children": [
               {
@@ -1577,6 +1571,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -2180,6 +2178,10 @@
                         "propRefs": {
                           "visible": "showFocus#2392:6"
                         },
+                        "variables": {
+                          "cornerRadius": "focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
                         "children": []
                       }
                     ]
@@ -2208,14 +2210,6 @@
         "size": [
           240,
           124
-        ],
-        "position": [
-          681,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -2321,7 +2315,8 @@
               "paddingLeft": "popover/space/paddingX",
               "paddingTop": "popover/space/paddingY",
               "paddingRight": "popover/space/paddingX",
-              "paddingBottom": "popover/space/paddingY"
+              "paddingBottom": "popover/space/paddingY",
+              "cornerRadius": "popover/radius"
             },
             "children": [
               {
@@ -2625,6 +2620,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -3228,6 +3227,10 @@
                         "propRefs": {
                           "visible": "showFocus#2392:6"
                         },
+                        "variables": {
+                          "cornerRadius": "focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
                         "children": []
                       }
                     ]
@@ -3256,14 +3259,6 @@
         "size": [
           240,
           124
-        ],
-        "position": [
-          981,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3334,7 +3329,8 @@
               "paddingLeft": "popover/space/paddingX",
               "paddingTop": "popover/space/paddingY",
               "paddingRight": "popover/space/paddingX",
-              "paddingBottom": "popover/space/paddingY"
+              "paddingBottom": "popover/space/paddingY",
+              "cornerRadius": "popover/radius"
             },
             "children": [
               {
@@ -3638,6 +3634,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -4241,6 +4241,10 @@
                         "propRefs": {
                           "visible": "showFocus#2392:6"
                         },
+                        "variables": {
+                          "cornerRadius": "focusRing/radius",
+                          "strokeWeight": "focusRing/borderWidth"
+                        },
                         "children": []
                       }
                     ]
@@ -4369,6 +4373,15 @@
       "key": "ebac47f13cee2c0de838e1a8c2c3c2d08c0e9f21"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -4376,6 +4389,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/label/13/400/family",
@@ -4556,6 +4578,15 @@
       "value": 8,
       "alias": "space/8",
       "key": "147c3e7c5f710c82103da7279e622a749a8e3de5"
+    },
+    {
+      "figma": "popover/radius",
+      "css": "--popover-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/medium",
+      "key": "a30446b31c5adc2036ebea872e8cb59e6da2d2ce"
     },
     {
       "figma": "popover/space/gap",

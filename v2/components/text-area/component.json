@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -103,14 +103,6 @@
         "size": [
           240,
           120
-        ],
-        "position": [
-          80,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -424,6 +416,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4914",
@@ -473,7 +469,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -664,7 +662,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -870,6 +869,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -928,6 +931,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -1439,14 +1446,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -1759,6 +1758,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4924",
@@ -1808,7 +1811,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -1999,7 +2004,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -2205,6 +2211,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -2263,6 +2273,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -2774,14 +2788,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -3094,6 +3100,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4934",
@@ -3143,7 +3153,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -3383,7 +3395,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -3589,6 +3602,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -3647,6 +3664,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -4158,14 +4179,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -4478,6 +4491,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4966",
@@ -4527,7 +4544,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -4718,7 +4737,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -4924,6 +4944,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -4982,6 +5006,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -5493,14 +5521,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -5813,6 +5833,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4976",
@@ -5862,7 +5886,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -6053,7 +6079,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -6259,6 +6286,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -6317,6 +6348,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -6828,14 +6863,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -7148,6 +7175,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4986",
@@ -7197,7 +7228,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -7437,7 +7470,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -7643,6 +7677,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -7701,6 +7739,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -8212,14 +8254,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          2780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -8531,6 +8565,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5164",
@@ -8580,7 +8618,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -8771,7 +8811,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -8977,6 +9018,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -9035,6 +9080,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -9546,14 +9595,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          2780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -9865,6 +9906,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5216",
@@ -9914,7 +9959,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -10105,7 +10152,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -10311,6 +10359,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -10369,6 +10421,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -10880,14 +10936,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          2620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -11199,6 +11247,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5154",
@@ -11248,7 +11300,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -11439,7 +11493,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -11645,6 +11700,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -11703,6 +11762,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -12214,14 +12277,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          2620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -12533,6 +12588,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5206",
@@ -12582,7 +12641,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -12773,7 +12834,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -12979,6 +13041,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -13037,6 +13103,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -13548,14 +13618,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          2300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -13867,6 +13929,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5142",
@@ -13916,7 +13982,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -14156,7 +14224,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -14362,6 +14431,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -14420,6 +14493,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -14931,14 +15008,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          2300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -15250,6 +15319,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5194",
@@ -15299,7 +15372,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -15539,7 +15614,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -15745,6 +15821,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -15803,6 +15883,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -16314,14 +16398,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          2140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -16633,6 +16709,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5132",
@@ -16682,7 +16762,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -16873,7 +16955,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -17079,6 +17162,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -17137,6 +17224,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -17648,14 +17739,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          2140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -17967,6 +18050,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5184",
@@ -18016,7 +18103,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -18207,7 +18296,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -18413,6 +18503,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -18471,6 +18565,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -18982,14 +19080,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1980
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -19301,6 +19391,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5122",
@@ -19350,7 +19444,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -19541,7 +19637,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -19747,6 +19844,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -19805,6 +19906,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -20316,14 +20421,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1980
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -20635,6 +20732,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5174",
@@ -20684,7 +20785,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -20875,7 +20978,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -21081,6 +21185,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -21139,6 +21247,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -21650,14 +21762,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1820
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -21970,6 +22074,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5060",
@@ -22019,7 +22127,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -22210,7 +22320,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -22416,6 +22527,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22474,6 +22589,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -22985,14 +23104,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1820
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -23305,6 +23416,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5112",
@@ -23354,7 +23469,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -23545,7 +23662,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -23751,6 +23869,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -23809,6 +23931,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -24320,14 +24446,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1660
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -24640,6 +24758,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5050",
@@ -24689,7 +24811,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -24880,7 +25004,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -25086,6 +25211,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25144,6 +25273,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -25655,14 +25788,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1660
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -25975,6 +26100,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5102",
@@ -26024,7 +26153,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -26215,7 +26346,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -26421,6 +26553,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -26479,6 +26615,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -26990,14 +27130,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -27310,6 +27442,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5038",
@@ -27359,7 +27495,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -27599,7 +27737,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -27805,6 +27944,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -27863,6 +28006,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -28374,14 +28521,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -28694,6 +28833,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5090",
@@ -28743,7 +28886,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -28983,7 +29128,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -29189,6 +29335,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -29247,6 +29397,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -29758,14 +29912,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1180
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -30078,6 +30224,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5028",
@@ -30127,7 +30277,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -30318,7 +30470,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -30524,6 +30677,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -30582,6 +30739,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -31093,14 +31254,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1180
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -31413,6 +31566,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5080",
@@ -31462,7 +31619,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -31653,7 +31812,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -31859,6 +32019,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -31917,6 +32081,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -32428,14 +32596,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1020
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -32748,6 +32908,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5018",
@@ -32797,7 +32961,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -32988,7 +33154,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -33194,6 +33361,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -33252,6 +33423,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -33763,14 +33938,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1020
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -34083,6 +34250,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5070",
@@ -34132,7 +34303,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -34323,7 +34496,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -34529,6 +34703,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -34587,6 +34765,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -35098,14 +35280,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -35418,6 +35592,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4956",
@@ -35467,7 +35645,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -35658,7 +35838,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -35864,6 +36045,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -35922,6 +36107,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -36433,14 +36622,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -36753,6 +36934,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:5008",
@@ -36802,7 +36987,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -36993,7 +37180,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -37199,6 +37387,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -37257,6 +37449,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -37768,14 +37964,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -38088,6 +38276,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4946",
@@ -38137,7 +38329,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -38328,7 +38522,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -38534,6 +38729,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -38592,6 +38791,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -39103,14 +39306,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -39423,6 +39618,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12403:4998",
@@ -39472,7 +39671,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -39663,7 +39864,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -39869,6 +40071,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -39927,6 +40133,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -40438,14 +40648,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -40758,6 +40960,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:969",
@@ -40807,7 +41013,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -40998,7 +41206,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -41204,6 +41413,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -41262,6 +41475,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -41773,14 +41990,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          2460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -42092,6 +42301,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:979",
@@ -42141,7 +42354,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -42332,7 +42547,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -42538,6 +42754,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -42596,6 +42816,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -43107,14 +43331,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          2460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -43426,6 +43642,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:989",
@@ -43475,7 +43695,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -43666,7 +43888,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -43872,6 +44095,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -43930,6 +44157,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -44441,14 +44672,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          1500
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -44761,6 +44984,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:999",
@@ -44810,7 +45037,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -45001,7 +45230,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -45207,6 +45437,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -45265,6 +45499,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -45776,14 +46014,6 @@
           240,
           120
         ],
-        "position": [
-          380,
-          1500
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -46096,6 +46326,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:1009",
@@ -46145,7 +46379,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -46336,7 +46572,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -46542,6 +46779,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -46600,6 +46841,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -47111,14 +47356,6 @@
           240,
           120
         ],
-        "position": [
-          80,
-          540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -47431,6 +47668,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textArea/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:959",
@@ -47480,7 +47721,9 @@
                       "paddingLeft": "textArea/space/paddingX",
                       "paddingTop": "textArea/space/paddingY",
                       "paddingRight": "textArea/space/paddingX",
-                      "paddingBottom": "textArea/space/paddingY"
+                      "paddingBottom": "textArea/space/paddingY",
+                      "cornerRadius": "textArea/radius",
+                      "strokeWeight": "textArea/borderWidth"
                     },
                     "children": [
                       {
@@ -47671,7 +47914,8 @@
                             ],
                             "clips": true,
                             "variables": {
-                              "width": "scrollbar/medium/size"
+                              "width": "scrollbar/medium/size",
+                              "cornerRadius": "scrollbar/thumb/radius"
                             },
                             "children": []
                           }
@@ -47877,6 +48121,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -47935,6 +48183,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#16840:148"
+                    },
+                    "variables": {
+                      "cornerRadius": "textArea/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -48834,6 +49086,15 @@
       "key": "20a2ce29385074854c85223ad6d074354973d30b"
     },
     {
+      "figma": "field/ring/borderWidth",
+      "css": "--field-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "16a33a94443a8e64b0a297dcb6e1491674b0d9ef"
+    },
+    {
       "figma": "field/ring/color/border/default",
       "css": "--field-ring-color-border-default",
       "collection": "Component",
@@ -48924,6 +49185,15 @@
       "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -48931,6 +49201,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/body/14/400/family",
@@ -49167,6 +49446,15 @@
       "key": "ed4da0227624c3f94b10b9f4c354e827da292f47"
     },
     {
+      "figma": "scrollbar/thumb/radius",
+      "css": "--scrollbar-thumb-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "5ced6b4e96e3214655218c47de8e6b3a0e38cf0e"
+    },
+    {
       "figma": "scrollbar/track/color/bg/default",
       "css": "--scrollbar-track-color-bg-default",
       "collection": "Component",
@@ -49174,6 +49462,24 @@
       "value": "#00000000",
       "alias": "color/bg/transparent",
       "key": "b9f5f327aaab2ebd9ae3a416206d2e85b2944108"
+    },
+    {
+      "figma": "textArea/borderWidth",
+      "css": "--text-area-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "d15851bc72dd282cc5dd4f6b25a74e8adb3cd973"
+    },
+    {
+      "figma": "textArea/focusRing/radius",
+      "css": "--text-area-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "09cfaa72b0e871d82183dd8890c1f21461b4bd08"
     },
     {
       "figma": "textArea/helper/space/gap",
@@ -49192,6 +49498,15 @@
       "value": 8,
       "alias": "space/8",
       "key": "a6ba67118eb286514fb0b65c4b173a3acdaf5977"
+    },
+    {
+      "figma": "textArea/radius",
+      "css": "--text-area-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "4a4128351b40cf7d2c1c8d44dd93c20a4b1022f4"
     },
     {
       "figma": "textArea/space/paddingX",

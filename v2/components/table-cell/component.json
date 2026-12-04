@@ -14,7 +14,7 @@
     "type": "COMPONENT",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -106,7 +106,8 @@
           "paddingTop": "table/formCell/space/paddingY",
           "paddingRight": "table/formCell/space/paddingX",
           "paddingBottom": "table/formCell/space/paddingY",
-          "minHeight": "table/formCell/size/minHeight"
+          "minHeight": "table/formCell/size/minHeight",
+          "strokeBottomWeight": "table/borderWidth"
         },
         "children": [
           {

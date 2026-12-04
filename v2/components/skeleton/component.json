@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "34867945f3362adce25948bfdc4d1e24c76315d4",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -75,6 +75,9 @@
           }
         ],
         "clips": true,
+        "variables": {
+          "cornerRadius": "skeleton/radius"
+        },
         "children": []
       }
     },
@@ -123,6 +126,9 @@
           }
         ],
         "clips": true,
+        "variables": {
+          "cornerRadius": "skeleton/full/radius"
+        },
         "children": []
       }
     },
@@ -171,6 +177,9 @@
           }
         ],
         "clips": true,
+        "variables": {
+          "cornerRadius": "skeleton/full/radius"
+        },
         "children": []
       }
     }
@@ -184,6 +193,24 @@
       "value": "#E8ECEF",
       "alias": "color/bg/neutral/strong",
       "key": "db2d64597971a1fb0ae198ddf44c8fa79c6c5253"
+    },
+    {
+      "figma": "skeleton/full/radius",
+      "css": "--skeleton-full-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "0da992864752fa3dffb7bd5ddca3c1a799154e37"
+    },
+    {
+      "figma": "skeleton/radius",
+      "css": "--skeleton-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "abc43c0c2302ac5713ea23b7b1b33072500b3d32"
     }
   ],
   "textStyles": [],

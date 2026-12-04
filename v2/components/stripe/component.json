@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "193ef56c0be4d0b1ed7506bff2709148041b546b",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -60,14 +60,6 @@
         "size": [
           249,
           58
-        ],
-        "position": [
-          80,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -120,7 +112,9 @@
           "paddingLeft": "stripe/space/paddingX",
           "paddingTop": "stripe/space/paddingY",
           "paddingRight": "stripe/space/paddingX",
-          "paddingBottom": "stripe/space/paddingY"
+          "paddingBottom": "stripe/space/paddingY",
+          "cornerRadius": "stripe/radius",
+          "strokeWeight": "stripe/borderWidth"
         },
         "children": [
           {
@@ -520,6 +514,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -546,14 +544,6 @@
         "size": [
           249,
           58
-        ],
-        "position": [
-          80,
-          158
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -606,7 +596,9 @@
           "paddingLeft": "stripe/space/paddingX",
           "paddingTop": "stripe/space/paddingY",
           "paddingRight": "stripe/space/paddingX",
-          "paddingBottom": "stripe/space/paddingY"
+          "paddingBottom": "stripe/space/paddingY",
+          "cornerRadius": "stripe/radius",
+          "strokeWeight": "stripe/borderWidth"
         },
         "children": [
           {
@@ -1006,6 +998,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -1032,14 +1028,6 @@
         "size": [
           249,
           58
-        ],
-        "position": [
-          80,
-          256
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1092,7 +1080,9 @@
           "paddingLeft": "stripe/space/paddingX",
           "paddingTop": "stripe/space/paddingY",
           "paddingRight": "stripe/space/paddingX",
-          "paddingBottom": "stripe/space/paddingY"
+          "paddingBottom": "stripe/space/paddingY",
+          "cornerRadius": "stripe/radius",
+          "strokeWeight": "stripe/borderWidth"
         },
         "children": [
           {
@@ -1492,6 +1482,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -1518,14 +1512,6 @@
         "size": [
           249,
           58
-        ],
-        "position": [
-          80,
-          354
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1578,7 +1564,9 @@
           "paddingLeft": "stripe/space/paddingX",
           "paddingTop": "stripe/space/paddingY",
           "paddingRight": "stripe/space/paddingX",
-          "paddingBottom": "stripe/space/paddingY"
+          "paddingBottom": "stripe/space/paddingY",
+          "cornerRadius": "stripe/radius",
+          "strokeWeight": "stripe/borderWidth"
         },
         "children": [
           {
@@ -1978,6 +1966,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -2017,6 +2009,15 @@
       "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -2024,6 +2025,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/label/16/600/family",
@@ -2105,6 +2115,15 @@
       "value": "#D17E28",
       "alias": "color/fg/attention/strongest",
       "key": "42ba4eb2bad508559d0e66c0bf5704f130416c34"
+    },
+    {
+      "figma": "stripe/borderWidth",
+      "css": "--stripe-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "76c0599c1be65aab05b1abc3050e7c184aae19fa"
     },
     {
       "figma": "stripe/closeButton/size",
@@ -2204,6 +2223,15 @@
       "value": 8,
       "alias": "space/8",
       "key": "cc3358c26bdee93e20bb450819170ad320f60709"
+    },
+    {
+      "figma": "stripe/radius",
+      "css": "--stripe-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/medium",
+      "key": "8d0f4ba7f15b8405cb2ea4a435d23289bd321efd"
     },
     {
       "figma": "stripe/space/gap",

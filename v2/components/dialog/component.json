@@ -14,7 +14,7 @@
     "type": "COMPONENT",
     "componentKey": "120bda9de7ae7a62215adb2f17d6fe1978769b4c",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -118,7 +118,8 @@
           "paddingTop": "overlay/space/paddingY",
           "paddingRight": "overlay/space/paddingX",
           "paddingBottom": "overlay/space/paddingY",
-          "width": "dialog/size/width"
+          "width": "dialog/size/width",
+          "cornerRadius": "overlay/radius"
         },
         "children": [
           {
@@ -456,6 +457,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -614,7 +619,9 @@
                   "paddingLeft": "button/action/xlarge/space/paddingX",
                   "paddingRight": "button/action/xlarge/space/paddingX",
                   "minWidth": "button/action/xlarge/size/minWidth",
-                  "height": "button/action/xlarge/size/height"
+                  "height": "button/action/xlarge/size/height",
+                  "cornerRadius": "button/action/xlarge/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -907,6 +914,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/xlarge/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -964,7 +975,9 @@
                   "paddingLeft": "button/action/xlarge/space/paddingX",
                   "paddingRight": "button/action/xlarge/space/paddingX",
                   "minWidth": "button/action/xlarge/size/minWidth",
-                  "height": "button/action/xlarge/size/height"
+                  "height": "button/action/xlarge/size/height",
+                  "cornerRadius": "button/action/xlarge/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -1257,6 +1270,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/xlarge/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -1269,6 +1286,15 @@
   ],
   "tokens": [
     {
+      "figma": "button/action/borderWidth",
+      "css": "--button-action-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
+    },
+    {
       "figma": "button/action/space/gap",
       "css": "--button-action-space-gap",
       "collection": "Component",
@@ -1278,6 +1304,15 @@
       "key": "852f0d7335c949a88ce39bd39cb186cc37d39910"
     },
     {
+      "figma": "button/action/xlarge/focusRing/radius",
+      "css": "--button-action-xlarge-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 10,
+      "alias": "radius/10",
+      "key": "9ac2807979506f74f9d455b29584c2ee5307a54d"
+    },
+    {
       "figma": "button/action/xlarge/icon/size",
       "css": "--button-action-xlarge-icon-size",
       "collection": "Component",
@@ -1285,6 +1320,15 @@
       "value": 20,
       "alias": "size/icon/large",
       "key": "7476869e9b94d25b4dd1977136752908dfd7cc0d"
+    },
+    {
+      "figma": "button/action/xlarge/radius",
+      "css": "--button-action-xlarge-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/medium",
+      "key": "147c5bcdd45b6f81f42ea2dc9f53f8c70606b085"
     },
     {
       "figma": "button/action/xlarge/size/height",
@@ -1413,6 +1457,15 @@
       "key": "0929da178723b5a35f8b8f831ea6183cecea3ea0"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -1420,6 +1473,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/body/16/400/family",
@@ -1582,6 +1644,15 @@
       "value": "#1C1F23",
       "alias": "color/fg/neutral/strongest",
       "key": "25c08763a906f6d9ec29b07135e5bc8af9a2504e"
+    },
+    {
+      "figma": "overlay/radius",
+      "css": "--overlay-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "radius/xlarge",
+      "key": "3e326c19cb17df7c8a4109e49e86244f1233de29"
     },
     {
       "figma": "overlay/space/gap",

@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -109,14 +109,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -430,6 +422,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4074",
@@ -478,7 +474,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -629,6 +627,10 @@
                 },
                 "propRefs": {
                   "visible": "showFocus#2569:65"
+                },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
                 },
                 "children": []
               },
@@ -1140,14 +1142,6 @@
           200,
           36
         ],
-        "position": [
-          340,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -1460,6 +1454,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4078",
@@ -1508,7 +1506,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -2142,6 +2142,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -2169,14 +2173,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -2490,6 +2486,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4082",
@@ -2538,7 +2538,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -3172,6 +3174,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -3199,14 +3205,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -3520,6 +3518,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4086",
@@ -3568,7 +3570,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -4202,6 +4206,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -4229,14 +4237,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -4550,6 +4550,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4090",
@@ -4598,7 +4602,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -5232,6 +5238,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -5259,14 +5269,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -5580,6 +5582,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4094",
@@ -5628,7 +5634,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -6262,6 +6270,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -6289,14 +6301,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -6610,6 +6614,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4098",
@@ -6658,7 +6666,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -6964,6 +6974,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -7508,6 +7522,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -7535,14 +7553,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -7856,6 +7866,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4109",
@@ -7904,7 +7918,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -8210,6 +8226,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -8754,6 +8774,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -8781,14 +8805,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -9102,6 +9118,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4120",
@@ -9150,7 +9170,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -9456,6 +9478,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -10000,6 +10026,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -10027,14 +10057,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -10347,6 +10369,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4548",
@@ -10395,7 +10421,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -11029,6 +11057,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -11056,14 +11088,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -11376,6 +11400,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4552",
@@ -11424,7 +11452,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -12058,6 +12088,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -12085,14 +12119,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -12405,6 +12431,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4556",
@@ -12453,7 +12483,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -13087,6 +13119,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -13114,14 +13150,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -13434,6 +13462,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4536",
@@ -13482,7 +13514,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -14116,6 +14150,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -14143,14 +14181,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -14463,6 +14493,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4540",
@@ -14511,7 +14545,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -15145,6 +15181,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -15172,14 +15212,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -15492,6 +15524,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4544",
@@ -15540,7 +15576,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -16174,6 +16212,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -16201,14 +16243,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -16521,6 +16555,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4503",
@@ -16569,7 +16607,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -16875,6 +16915,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -17419,6 +17463,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -17446,14 +17494,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -17766,6 +17806,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4514",
@@ -17814,7 +17858,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -18120,6 +18166,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -18664,6 +18714,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -18691,14 +18745,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -19011,6 +19057,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4525",
@@ -19059,7 +19109,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -19365,6 +19417,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -19909,6 +19965,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -19936,14 +19996,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -20256,6 +20308,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4491",
@@ -20304,7 +20360,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -20938,6 +20996,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -20965,14 +21027,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -21285,6 +21339,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4495",
@@ -21333,7 +21391,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -21967,6 +22027,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -21994,14 +22058,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -22314,6 +22370,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4499",
@@ -22362,7 +22422,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -22996,6 +23058,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -23023,14 +23089,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -23343,6 +23401,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4479",
@@ -23391,7 +23453,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -24025,6 +24089,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -24052,14 +24120,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -24372,6 +24432,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4483",
@@ -24420,7 +24484,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -25054,6 +25120,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -25081,14 +25151,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -25401,6 +25463,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4487",
@@ -25449,7 +25515,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -26083,6 +26151,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -26110,14 +26182,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -26430,6 +26494,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4467",
@@ -26478,7 +26546,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -27112,6 +27182,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -27139,14 +27213,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -27459,6 +27525,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4471",
@@ -27507,7 +27577,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -28141,6 +28213,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -28168,14 +28244,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -28488,6 +28556,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4475",
@@ -28536,7 +28608,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -29170,6 +29244,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -29197,14 +29275,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -29517,6 +29587,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4455",
@@ -29565,7 +29639,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -30199,6 +30275,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -30226,14 +30306,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -30546,6 +30618,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4459",
@@ -30594,7 +30670,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -31228,6 +31306,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -31255,14 +31337,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -31575,6 +31649,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4463",
@@ -31623,7 +31701,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -32257,6 +32337,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -32284,14 +32368,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -32604,6 +32680,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4422",
@@ -32652,7 +32732,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -32958,6 +33040,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -33502,6 +33588,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -33529,14 +33619,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -33849,6 +33931,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4433",
@@ -33897,7 +33983,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -34203,6 +34291,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -34747,6 +34839,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -34774,14 +34870,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -35094,6 +35182,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4444",
@@ -35142,7 +35234,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -35448,6 +35542,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -35992,6 +36090,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -36019,14 +36121,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2060
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -36339,6 +36433,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4410",
@@ -36387,7 +36485,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -37021,6 +37121,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -37048,14 +37152,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2060
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -37368,6 +37464,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4414",
@@ -37416,7 +37516,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -38050,6 +38152,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -38077,14 +38183,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2060
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -38397,6 +38495,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4418",
@@ -38445,7 +38547,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -39079,6 +39183,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -39106,14 +39214,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1980
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -39426,6 +39526,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4398",
@@ -39474,7 +39578,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -40108,6 +40214,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -40135,14 +40245,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1980
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -40455,6 +40557,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4402",
@@ -40503,7 +40609,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -41137,6 +41245,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -41164,14 +41276,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1980
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -41484,6 +41588,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4406",
@@ -41532,7 +41640,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -42166,6 +42276,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -42193,14 +42307,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1900
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -42514,6 +42620,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4386",
@@ -42562,7 +42672,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -43196,6 +43308,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -43223,14 +43339,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1900
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -43544,6 +43652,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4390",
@@ -43592,7 +43704,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -44226,6 +44340,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -44253,14 +44371,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1900
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -44574,6 +44684,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4394",
@@ -44622,7 +44736,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -45256,6 +45372,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -45283,14 +45403,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1820
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -45604,6 +45716,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4374",
@@ -45652,7 +45768,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -46286,6 +46404,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -46313,14 +46435,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1820
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -46634,6 +46748,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4378",
@@ -46682,7 +46800,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -47316,6 +47436,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -47343,14 +47467,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1820
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -47664,6 +47780,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4382",
@@ -47712,7 +47832,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -48346,6 +48468,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -48373,14 +48499,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1660
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -48694,6 +48812,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4341",
@@ -48742,7 +48864,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -49048,6 +49172,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -49592,6 +49720,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -49619,14 +49751,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1660
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -49940,6 +50064,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4352",
@@ -49988,7 +50116,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -50294,6 +50424,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -50838,6 +50972,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -50865,14 +51003,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1660
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -51186,6 +51316,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4363",
@@ -51234,7 +51368,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -51540,6 +51676,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -52084,6 +52224,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -52111,14 +52255,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1580
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -52432,6 +52568,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4329",
@@ -52480,7 +52620,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -53114,6 +53256,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -53141,14 +53287,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1580
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -53462,6 +53600,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4333",
@@ -53510,7 +53652,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -54144,6 +54288,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -54171,14 +54319,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1580
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -54492,6 +54632,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4337",
@@ -54540,7 +54684,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -55174,6 +55320,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -55201,14 +55351,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1500
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -55522,6 +55664,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4317",
@@ -55570,7 +55716,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -56204,6 +56352,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -56231,14 +56383,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1500
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -56552,6 +56696,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4321",
@@ -56600,7 +56748,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -57234,6 +57384,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -57261,14 +57415,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1500
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -57582,6 +57728,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4325",
@@ -57630,7 +57780,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -58264,6 +58416,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -58291,14 +58447,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1420
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -58612,6 +58760,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4305",
@@ -58660,7 +58812,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -59294,6 +59448,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -59321,14 +59479,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1420
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -59642,6 +59792,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4309",
@@ -59690,7 +59844,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -60324,6 +60480,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -60351,14 +60511,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1420
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -60672,6 +60824,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4313",
@@ -60720,7 +60876,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -61354,6 +61512,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -61381,14 +61543,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -61702,6 +61856,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4293",
@@ -61750,7 +61908,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -62384,6 +62544,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -62411,14 +62575,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -62732,6 +62888,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4297",
@@ -62780,7 +62940,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -63414,6 +63576,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -63441,14 +63607,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1340
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -63762,6 +63920,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4301",
@@ -63810,7 +63972,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -64444,6 +64608,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -64471,14 +64639,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1180
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -64792,6 +64952,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4260",
@@ -64840,7 +65004,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -65146,6 +65312,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -65690,6 +65860,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -65717,14 +65891,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1180
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -66038,6 +66204,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4271",
@@ -66086,7 +66256,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -66392,6 +66564,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -66936,6 +67112,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -66963,14 +67143,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1180
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -67284,6 +67456,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4282",
@@ -67332,7 +67508,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -67638,6 +67816,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -68182,6 +68364,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -68209,14 +68395,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1100
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -68530,6 +68708,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4248",
@@ -68578,7 +68760,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -69212,6 +69396,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -69239,14 +69427,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1100
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -69560,6 +69740,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4252",
@@ -69608,7 +69792,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -70242,6 +70428,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -70269,14 +70459,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1100
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -70590,6 +70772,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4256",
@@ -70638,7 +70824,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -71272,6 +71460,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -71299,14 +71491,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1020
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -71620,6 +71804,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4236",
@@ -71668,7 +71856,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -72302,6 +72492,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -72329,14 +72523,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1020
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -72650,6 +72836,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4240",
@@ -72698,7 +72888,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -73332,6 +73524,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -73359,14 +73555,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1020
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -73680,6 +73868,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4244",
@@ -73728,7 +73920,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -74362,6 +74556,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -74389,14 +74587,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          940
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -74710,6 +74900,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4224",
@@ -74758,7 +74952,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -75392,6 +75588,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -75419,14 +75619,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          940
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -75740,6 +75932,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4228",
@@ -75788,7 +75984,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -76422,6 +76620,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -76449,14 +76651,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          940
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -76770,6 +76964,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4232",
@@ -76818,7 +77016,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -77452,6 +77652,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -77479,14 +77683,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -77800,6 +77996,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4212",
@@ -77848,7 +78048,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -78482,6 +78684,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -78509,14 +78715,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -78830,6 +79028,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4216",
@@ -78878,7 +79080,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -79512,6 +79716,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -79539,14 +79747,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          860
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -79860,6 +80060,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4220",
@@ -79908,7 +80112,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -80542,6 +80748,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -80569,14 +80779,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -80890,6 +81092,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4179",
@@ -80938,7 +81144,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -81244,6 +81452,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -81788,6 +82000,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -81815,14 +82031,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -82136,6 +82344,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4190",
@@ -82184,7 +82396,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -82490,6 +82704,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -83034,6 +83252,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -83061,14 +83283,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -83382,6 +83596,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4201",
@@ -83430,7 +83648,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -83736,6 +83956,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -84280,6 +84504,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -84307,14 +84535,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -84628,6 +84848,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4167",
@@ -84676,7 +84900,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -85310,6 +85536,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -85337,14 +85567,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -85658,6 +85880,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4171",
@@ -85706,7 +85932,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -86340,6 +86568,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -86367,14 +86599,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          620
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -86688,6 +86912,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4175",
@@ -86736,7 +86964,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -87370,6 +87600,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -87397,14 +87631,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -87718,6 +87944,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4155",
@@ -87766,7 +87996,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -88400,6 +88632,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -88427,14 +88663,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -88748,6 +88976,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4159",
@@ -88796,7 +89028,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -89430,6 +89664,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -89457,14 +89695,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          540
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -89778,6 +90008,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4163",
@@ -89826,7 +90060,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -90460,6 +90696,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -90487,14 +90727,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -90808,6 +91040,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4143",
@@ -90856,7 +91092,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -91490,6 +91728,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -91517,14 +91759,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -91838,6 +92072,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4147",
@@ -91886,7 +92124,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -92520,6 +92760,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -92547,14 +92791,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          460
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -92868,6 +93104,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4151",
@@ -92916,7 +93156,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -93550,6 +93792,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -93577,14 +93823,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -93898,6 +94136,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4131",
@@ -93946,7 +94188,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -94580,6 +94824,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -94607,14 +94855,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -94928,6 +95168,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4135",
@@ -94976,7 +95220,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -95610,6 +95856,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -95637,14 +95887,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          380
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -95958,6 +96200,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "12401:4139",
@@ -96006,7 +96252,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -96640,6 +96888,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -96667,14 +96919,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -96988,6 +97232,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:6",
@@ -97036,7 +97284,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -97323,6 +97573,10 @@
                             "propRefs": {
                               "visible": "showFocus#2392:6"
                             },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -97383,6 +97637,10 @@
                 },
                 "propRefs": {
                   "visible": "showFocus#2569:65"
+                },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
                 },
                 "children": []
               },
@@ -97894,14 +98152,6 @@
           200,
           36
         ],
-        "position": [
-          340,
-          300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 8,
@@ -98214,6 +98464,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:15",
@@ -98262,7 +98516,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -98548,6 +98804,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -99092,6 +99352,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -99119,14 +99383,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          300
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -99440,6 +99696,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:24",
@@ -99488,7 +99748,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -99774,6 +100036,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -100318,6 +100584,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -100345,14 +100615,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -100665,6 +100927,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:33",
@@ -100713,7 +100979,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -100999,6 +101267,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -101543,6 +101815,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -101570,14 +101846,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -101890,6 +102158,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:42",
@@ -101938,7 +102210,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -102224,6 +102498,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -102768,6 +103046,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -102795,14 +103077,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2700
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -103115,6 +103389,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:51",
@@ -103163,7 +103441,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -103449,6 +103729,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -103993,6 +104277,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -104020,14 +104308,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          2220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -104340,6 +104620,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:60",
@@ -104388,7 +104672,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -104674,6 +104960,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -105218,6 +105508,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -105245,14 +105539,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          2220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -105565,6 +105851,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:69",
@@ -105613,7 +105903,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -105899,6 +106191,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -106443,6 +106739,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -106470,14 +106770,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          2220
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -106790,6 +107082,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:78",
@@ -106838,7 +107134,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -107124,6 +107422,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -107668,6 +107970,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -107695,14 +108001,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1740
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -108016,6 +108314,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:87",
@@ -108064,7 +108366,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -108350,6 +108654,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -108894,6 +109202,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -108921,14 +109233,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1740
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -109242,6 +109546,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:96",
@@ -109290,7 +109598,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -109576,6 +109886,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -110120,6 +110434,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -110147,14 +110465,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1740
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -110468,6 +110778,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:105",
@@ -110516,7 +110830,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -110802,6 +111118,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -111346,6 +111666,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -111373,14 +111697,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          1260
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -111694,6 +112010,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:114",
@@ -111742,7 +112062,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -112028,6 +112350,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -112572,6 +112898,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -112599,14 +112929,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          1260
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -112920,6 +113242,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:123",
@@ -112968,7 +113294,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -113254,6 +113582,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -113798,6 +114130,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -113825,14 +114161,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          1260
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -114146,6 +114474,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:132",
@@ -114194,7 +114526,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -114480,6 +114814,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -115024,6 +115362,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -115051,14 +115393,6 @@
         "size": [
           200,
           40
-        ],
-        "position": [
-          80,
-          780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -115372,6 +115706,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:141",
@@ -115420,7 +115758,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/large/space/paddingStart",
                       "paddingRight": "textField/large/space/paddingEnd",
-                      "height": "textField/large/size/height"
+                      "height": "textField/large/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -115706,6 +116046,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -116250,6 +116594,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/large/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -116277,14 +116625,6 @@
         "size": [
           200,
           36
-        ],
-        "position": [
-          340,
-          780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -116598,6 +116938,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:150",
@@ -116646,7 +116990,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/medium/space/paddingStart",
                       "paddingRight": "textField/medium/space/paddingEnd",
-                      "height": "textField/medium/size/height"
+                      "height": "textField/medium/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -116932,6 +117278,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -117476,6 +117826,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/medium/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -117503,14 +117857,6 @@
         "size": [
           200,
           28
-        ],
-        "position": [
-          600,
-          780
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -117824,6 +118170,10 @@
                 ],
                 "strokeWeight": 2,
                 "strokeAlign": "OUTSIDE",
+                "variables": {
+                  "cornerRadius": "textField/radius",
+                  "strokeWeight": "field/ring/borderWidth"
+                },
                 "children": [
                   {
                     "id": "13855:159",
@@ -117872,7 +118222,9 @@
                       "itemSpacing": "textField/space/gap",
                       "paddingLeft": "textField/small/space/paddingStart",
                       "paddingRight": "textField/small/space/paddingEnd",
-                      "height": "textField/small/size/height"
+                      "height": "textField/small/size/height",
+                      "cornerRadius": "textField/radius",
+                      "strokeWeight": "textField/borderWidth"
                     },
                     "children": [
                       {
@@ -118158,6 +118510,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#2392:6"
+                            },
+                            "variables": {
+                              "cornerRadius": "focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -118702,6 +119058,10 @@
                 "propRefs": {
                   "visible": "showFocus#2569:65"
                 },
+                "variables": {
+                  "cornerRadius": "textField/small/focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -119117,6 +119477,15 @@
       "key": "20a2ce29385074854c85223ad6d074354973d30b"
     },
     {
+      "figma": "field/ring/borderWidth",
+      "css": "--field-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "16a33a94443a8e64b0a297dcb6e1491674b0d9ef"
+    },
+    {
       "figma": "field/ring/color/border/default",
       "css": "--field-ring-color-border-default",
       "collection": "Component",
@@ -119207,6 +119576,15 @@
       "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -119214,6 +119592,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/caption/12/400/family",
@@ -119513,6 +119900,15 @@
       "key": "85de4cd779aba391c08b6a064d1e8a829a6ed3d6"
     },
     {
+      "figma": "textField/borderWidth",
+      "css": "--text-field-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "77d485da698a6b856b8d9d2059782b31be1c46cd"
+    },
+    {
       "figma": "textField/helper/space/gap",
       "css": "--text-field-helper-space-gap",
       "collection": "Component",
@@ -119529,6 +119925,15 @@
       "value": 8,
       "alias": "space/8",
       "key": "486cbc26fbfbe583dfb700ffc023602f2b7fec7e"
+    },
+    {
+      "figma": "textField/large/focusRing/radius",
+      "css": "--text-field-large-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "92f0aa2b631296c9b1b856dd3d44c7c5a155b4cb"
     },
     {
       "figma": "textField/large/size/height",
@@ -119558,6 +119963,15 @@
       "key": "60e44762a471c3c6b12a3ba3e116a15061a4b05b"
     },
     {
+      "figma": "textField/medium/focusRing/radius",
+      "css": "--text-field-medium-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "fb389390548bbdc33b51e69687b269c50ac70bb6"
+    },
+    {
       "figma": "textField/medium/size/height",
       "css": "--text-field-medium-size-height",
       "collection": "Component",
@@ -119583,6 +119997,24 @@
       "value": 14,
       "alias": "space/14",
       "key": "b34c3123293f294a5283b2835d125cc315081d2e"
+    },
+    {
+      "figma": "textField/radius",
+      "css": "--text-field-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "681bc7e8ccd762334918a0df58782a2a78d60c52"
+    },
+    {
+      "figma": "textField/small/focusRing/radius",
+      "css": "--text-field-small-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "0bfcec5e90b385fa8717168f92c056bb10a7a295"
     },
     {
       "figma": "textField/small/size/height",

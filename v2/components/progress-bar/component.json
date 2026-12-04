@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -63,14 +63,6 @@
           160,
           8
         ],
-        "position": [
-          81,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -115,7 +107,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -162,7 +155,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -189,14 +183,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          301,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -242,7 +228,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -288,7 +275,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -315,14 +303,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          521,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -368,7 +348,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -414,7 +395,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -441,14 +423,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          741,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -494,7 +468,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -540,7 +515,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -567,14 +543,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          961,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -620,7 +588,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -666,7 +635,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -693,14 +663,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          81,
-          109
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -746,7 +708,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -793,7 +756,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -820,14 +784,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          301,
-          109
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -873,7 +829,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -919,7 +876,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -946,14 +904,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          521,
-          109
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -999,7 +949,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1045,7 +996,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1072,14 +1024,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          741,
-          109
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1125,7 +1069,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1171,7 +1116,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1198,14 +1144,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          961,
-          109
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1251,7 +1189,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1297,7 +1236,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1324,14 +1264,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          81,
-          157
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1377,7 +1309,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1424,7 +1357,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1451,14 +1385,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          301,
-          157
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1504,7 +1430,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1550,7 +1477,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1577,14 +1505,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          521,
-          157
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1630,7 +1550,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1676,7 +1597,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1703,14 +1625,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          741,
-          157
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1756,7 +1670,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1802,7 +1717,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1829,14 +1745,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          961,
-          157
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1882,7 +1790,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -1928,7 +1837,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -1955,14 +1865,6 @@
         "size": [
           160,
           8
-        ],
-        "position": [
-          961,
-          205
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2008,7 +1910,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "progressBar/size/height"
+              "height": "progressBar/size/height",
+              "cornerRadius": "progressBar/radius"
             },
             "children": [
               {
@@ -2054,7 +1957,8 @@
                   }
                 ],
                 "variables": {
-                  "height": "progressBar/size/height"
+                  "height": "progressBar/size/height",
+                  "cornerRadius": "progressBar/radius"
                 },
                 "children": []
               }
@@ -2100,6 +2004,15 @@
       "value": "#ED3B3E",
       "alias": "color/bg/danger/strongest",
       "key": "550a8a7541ec887d4ad57022fad835be5560af6c"
+    },
+    {
+      "figma": "progressBar/radius",
+      "css": "--progress-bar-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "b60871980d8680c1dcebd5354bcea43b277fe88f"
     },
     {
       "figma": "progressBar/size/height",

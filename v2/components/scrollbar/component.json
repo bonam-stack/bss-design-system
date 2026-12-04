@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -69,14 +69,6 @@
         "size": [
           200,
           12
-        ],
-        "position": [
-          80,
-          56
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -144,7 +136,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/large/size"
+              "height": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -170,14 +163,6 @@
         "size": [
           200,
           8
-        ],
-        "position": [
-          380,
-          58
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -245,7 +230,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/medium/size"
+              "height": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -271,14 +257,6 @@
         "size": [
           12,
           200
-        ],
-        "position": [
-          174,
-          332
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -346,7 +324,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/large/size"
+              "width": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -372,14 +351,6 @@
         "size": [
           8,
           200
-        ],
-        "position": [
-          476,
-          332
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -447,7 +418,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/medium/size"
+              "width": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -473,14 +445,6 @@
         "size": [
           200,
           12
-        ],
-        "position": [
-          80,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -548,7 +512,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/large/size"
+              "height": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -574,14 +539,6 @@
         "size": [
           200,
           12
-        ],
-        "position": [
-          80,
-          224
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -649,7 +606,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/large/size"
+              "height": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -675,14 +633,6 @@
         "size": [
           200,
           8
-        ],
-        "position": [
-          380,
-          142
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -750,7 +700,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/medium/size"
+              "height": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -776,14 +727,6 @@
         "size": [
           200,
           8
-        ],
-        "position": [
-          380,
-          226
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -851,7 +794,8 @@
             ],
             "clips": true,
             "variables": {
-              "height": "scrollbar/medium/size"
+              "height": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -877,14 +821,6 @@
         "size": [
           12,
           200
-        ],
-        "position": [
-          174,
-          572
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -952,7 +888,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/large/size"
+              "width": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -978,14 +915,6 @@
         "size": [
           12,
           200
-        ],
-        "position": [
-          174,
-          812
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -1053,7 +982,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/large/size"
+              "width": "scrollbar/large/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -1079,14 +1009,6 @@
         "size": [
           8,
           200
-        ],
-        "position": [
-          476,
-          572
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -1154,7 +1076,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/medium/size"
+              "width": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -1180,14 +1103,6 @@
         "size": [
           8,
           200
-        ],
-        "position": [
-          476,
-          812
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -1255,7 +1170,8 @@
             ],
             "clips": true,
             "variables": {
-              "width": "scrollbar/medium/size"
+              "width": "scrollbar/medium/size",
+              "cornerRadius": "scrollbar/thumb/radius"
             },
             "children": []
           }
@@ -1344,6 +1260,15 @@
       "value": "#03182E80",
       "alias": "color/grayAlpha/50",
       "key": "b608fb7a38707c87e86e387d3856be74148a7506"
+    },
+    {
+      "figma": "scrollbar/thumb/radius",
+      "css": "--scrollbar-thumb-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "5ced6b4e96e3214655218c47de8e6b3a0e38cf0e"
     },
     {
       "figma": "scrollbar/track/color/bg/default",

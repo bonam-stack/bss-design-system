@@ -14,13 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
-  },
-  "ds": {
-    "specs": [
-      "chip-filter"
-    ],
-    "structure": "37. FilterChip"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -89,14 +83,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          583,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -187,11 +173,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -276,14 +262,6 @@
           74,
           40
         ],
-        "position": [
-          271,
-          58
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -363,11 +341,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -451,14 +429,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          427,
-          212
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -549,11 +519,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -637,14 +607,6 @@
         "size": [
           74,
           40
-        ],
-        "position": [
-          115,
-          210
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -735,11 +697,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -823,14 +785,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          427,
-          288
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -921,11 +875,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1009,14 +963,6 @@
         "size": [
           74,
           40
-        ],
-        "position": [
-          115,
-          286
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1107,11 +1053,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1195,14 +1141,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          583,
-          136
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1293,11 +1231,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1382,14 +1320,6 @@
           74,
           40
         ],
-        "position": [
-          271,
-          134
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -1469,11 +1399,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1557,14 +1487,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          583,
-          212
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -1655,11 +1577,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1744,14 +1666,6 @@
           74,
           40
         ],
-        "position": [
-          271,
-          210
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -1831,11 +1745,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -1919,14 +1833,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          583,
-          288
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2017,11 +1923,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -2106,14 +2012,6 @@
           74,
           40
         ],
-        "position": [
-          271,
-          286
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "HORIZONTAL",
           "gap": 0,
@@ -2193,11 +2091,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -2281,14 +2179,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          751.5,
-          64
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2379,11 +2269,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -2467,14 +2357,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          907.5,
-          64
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2565,11 +2447,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -2653,14 +2535,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          751.5,
-          216
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2751,11 +2625,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -2839,14 +2713,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          751.5,
-          292
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -2937,11 +2803,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -3025,14 +2891,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          907.5,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3123,11 +2981,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -3211,14 +3069,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          907.5,
-          216
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3309,11 +3159,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -3397,14 +3247,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          907.5,
-          292
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3495,11 +3337,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -3583,14 +3425,6 @@
         "size": [
           49,
           28
-        ],
-        "position": [
-          751.5,
-          140
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3681,11 +3515,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/12/500/letterSpacing",
-              "fontSize[0]": "font/label/12/500/size",
-              "fontFamily[0]": "font/label/12/500/family",
               "lineHeight[0]": "font/label/12/500/lineHeight",
-              "fontWeight[0]": "font/label/12/500/weight"
+              "letterSpacing[0]": "font/label/12/500/letterSpacing",
+              "fontWeight[0]": "font/label/12/500/weight",
+              "fontFamily[0]": "font/label/12/500/family",
+              "fontSize[0]": "font/label/12/500/size"
             }
           },
           {
@@ -3769,14 +3603,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          427,
-          136
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -3867,11 +3693,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -3955,14 +3781,6 @@
         "size": [
           74,
           40
-        ],
-        "position": [
-          115,
-          134
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4053,11 +3871,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -4141,14 +3959,6 @@
         "size": [
           74,
           36
-        ],
-        "position": [
-          427,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4239,11 +4049,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {
@@ -4327,14 +4137,6 @@
         "size": [
           74,
           40
-        ],
-        "position": [
-          115,
-          58
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "HORIZONTAL",
@@ -4425,11 +4227,11 @@
               "characters": "label#4163:4"
             },
             "variables": {
-              "letterSpacing[0]": "font/label/14/500/letterSpacing",
-              "fontSize[0]": "font/label/14/500/size",
-              "fontFamily[0]": "font/label/14/500/family",
               "lineHeight[0]": "font/label/14/500/lineHeight",
-              "fontWeight[0]": "font/label/14/500/weight"
+              "letterSpacing[0]": "font/label/14/500/letterSpacing",
+              "fontWeight[0]": "font/label/14/500/weight",
+              "fontFamily[0]": "font/label/14/500/family",
+              "fontSize[0]": "font/label/14/500/size"
             }
           },
           {

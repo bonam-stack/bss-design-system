@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -82,14 +82,6 @@
           400,
           64
         ],
-        "position": [
-          81,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 12,
@@ -130,7 +122,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap"
+          "itemSpacing": "accordion/basic/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -351,7 +344,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -753,6 +747,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -781,14 +779,6 @@
         "size": [
           400,
           160
-        ],
-        "position": [
-          81,
-          165
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -830,7 +820,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap"
+          "itemSpacing": "accordion/basic/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -1051,7 +1042,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -1453,6 +1445,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -1677,14 +1673,6 @@
           400,
           52
         ],
-        "position": [
-          541,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 12,
@@ -1725,7 +1713,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap"
+          "itemSpacing": "accordion/basic/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -1946,7 +1935,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -2348,6 +2338,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -2376,14 +2370,6 @@
         "size": [
           400,
           140
-        ],
-        "position": [
-          541,
-          165
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -2425,7 +2411,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap"
+          "itemSpacing": "accordion/basic/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -2646,7 +2633,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -3048,6 +3036,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -3272,14 +3264,6 @@
           400,
           48
         ],
-        "position": [
-          1001,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 4,
@@ -3320,7 +3304,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/compact/space/gap"
+          "itemSpacing": "accordion/compact/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -3539,7 +3524,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -3941,6 +3927,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -3969,14 +3959,6 @@
         "size": [
           400,
           116
-        ],
-        "position": [
-          1001,
-          165
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -4018,7 +4000,8 @@
         ],
         "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/compact/space/gap"
+          "itemSpacing": "accordion/compact/space/gap",
+          "strokeBottomWeight": "accordion/borderWidth"
         },
         "children": [
           {
@@ -4237,7 +4220,8 @@
                           "itemSpacing": "badge/basic/space/gap",
                           "paddingLeft": "badge/basic/space/paddingX",
                           "paddingRight": "badge/basic/space/paddingX",
-                          "height": "badge/basic/size/height"
+                          "height": "badge/basic/size/height",
+                          "cornerRadius": "badge/basic/radius"
                         },
                         "children": [
                           {
@@ -4639,6 +4623,10 @@
                     "propRefs": {
                       "visible": "showFocus#9843:75"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -4861,14 +4849,6 @@
           49,
           20
         ],
-        "position": [
-          1461,
-          61
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 0,
@@ -5067,7 +5047,8 @@
                       "itemSpacing": "badge/basic/space/gap",
                       "paddingLeft": "badge/basic/space/paddingX",
                       "paddingRight": "badge/basic/space/paddingX",
-                      "height": "badge/basic/size/height"
+                      "height": "badge/basic/size/height",
+                      "cornerRadius": "badge/basic/radius"
                     },
                     "children": [
                       {
@@ -5469,6 +5450,10 @@
                 "propRefs": {
                   "visible": "showFocus#9843:75"
                 },
+                "variables": {
+                  "cornerRadius": "focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -5495,14 +5480,6 @@
         "size": [
           49,
           20
-        ],
-        "position": [
-          1461,
-          165
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -5702,7 +5679,8 @@
                       "itemSpacing": "badge/basic/space/gap",
                       "paddingLeft": "badge/basic/space/paddingX",
                       "paddingRight": "badge/basic/space/paddingX",
-                      "height": "badge/basic/size/height"
+                      "height": "badge/basic/size/height",
+                      "cornerRadius": "badge/basic/radius"
                     },
                     "children": [
                       {
@@ -6104,6 +6082,10 @@
                 "propRefs": {
                   "visible": "showFocus#9843:75"
                 },
+                "variables": {
+                  "cornerRadius": "focusRing/radius",
+                  "strokeWeight": "focusRing/borderWidth"
+                },
                 "children": []
               }
             ]
@@ -6202,6 +6184,15 @@
       "value": 12,
       "alias": "space/12",
       "key": "8419769557f99d6dd05e04947f1f9bc01c68d7d9"
+    },
+    {
+      "figma": "accordion/borderWidth",
+      "css": "--accordion-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "eb468e9ea340ca80677e4bb6172c389480b9af95"
     },
     {
       "figma": "accordion/color/bg/default",
@@ -6339,6 +6330,15 @@
       "key": "e244d30ba22a38270112e013ffa0cfe1c0ff31be"
     },
     {
+      "figma": "badge/basic/radius",
+      "css": "--badge-basic-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "0682f9db53786312d932e74744d9fed4caf8333b"
+    },
+    {
       "figma": "badge/basic/size/height",
       "css": "--badge-basic-size-height",
       "collection": "Component",
@@ -6390,6 +6390,15 @@
       "key": "bb8e59d2adada7690ae12da4c2baa3466841186a"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -6397,6 +6406,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/label/12/600/family",

@@ -59,14 +59,6 @@
           284,
           424
         ],
-        "position": [
-          80,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
-        ],
         "layout": {
           "mode": "VERTICAL",
           "gap": 16,
@@ -118,7 +110,9 @@
           "paddingLeft": "calendar/space/paddingX",
           "paddingTop": "calendar/space/paddingY",
           "paddingRight": "calendar/space/paddingX",
-          "paddingBottom": "calendar/space/paddingY"
+          "paddingBottom": "calendar/space/paddingY",
+          "cornerRadius": "calendar/radius",
+          "strokeWeight": "calendar/borderWidth"
         },
         "children": [
           {
@@ -206,7 +200,9 @@
                 },
                 "variables": {
                   "width": "button/iconOnly/small/size",
-                  "height": "button/iconOnly/small/size"
+                  "height": "button/iconOnly/small/size",
+                  "cornerRadius": "button/iconOnly/radius",
+                  "strokeWeight": "button/iconOnly/borderWidth"
                 },
                 "children": [
                   {
@@ -350,6 +346,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/iconOnly/small/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -491,7 +491,9 @@
                 },
                 "variables": {
                   "width": "button/iconOnly/small/size",
-                  "height": "button/iconOnly/small/size"
+                  "height": "button/iconOnly/small/size",
+                  "cornerRadius": "button/iconOnly/radius",
+                  "strokeWeight": "button/iconOnly/borderWidth"
                 },
                 "children": [
                   {
@@ -634,6 +636,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#2392:6"
+                    },
+                    "variables": {
+                      "cornerRadius": "button/iconOnly/small/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -1448,7 +1454,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -1552,7 +1559,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -1609,6 +1617,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -1659,7 +1671,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -1763,7 +1776,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -1820,6 +1834,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -1870,7 +1888,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -1974,7 +1993,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -2031,6 +2051,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -2081,7 +2105,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -2185,7 +2210,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -2242,6 +2268,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -2292,7 +2322,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -2396,7 +2427,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -2453,6 +2485,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -2503,7 +2539,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -2607,7 +2644,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -2664,6 +2702,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -2714,7 +2756,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -2818,7 +2861,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -2874,6 +2918,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -2954,7 +3002,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -3058,7 +3107,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -3115,6 +3165,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -3165,7 +3219,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -3269,7 +3324,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -3326,6 +3382,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -3376,7 +3436,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -3480,7 +3541,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -3537,6 +3599,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -3587,7 +3653,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -3691,7 +3758,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -3748,6 +3816,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -3798,7 +3870,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -3901,7 +3974,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -3958,6 +4032,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -4008,7 +4086,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -4112,7 +4191,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -4169,6 +4249,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -4219,7 +4303,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -4323,7 +4408,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -4379,6 +4465,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -4459,7 +4549,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -4563,7 +4654,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -4620,6 +4712,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -4670,7 +4766,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -4774,7 +4871,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -4831,6 +4929,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -4881,7 +4983,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -4985,7 +5088,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -5042,6 +5146,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -5092,7 +5200,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -5196,7 +5305,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -5253,6 +5363,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -5303,7 +5417,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -5407,7 +5522,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -5464,6 +5580,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -5514,7 +5634,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -5618,7 +5739,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -5675,6 +5797,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -5725,7 +5851,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -5829,7 +5956,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -5885,6 +6013,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -5965,7 +6097,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -6069,7 +6202,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -6126,6 +6260,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -6176,7 +6314,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -6280,7 +6419,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -6337,6 +6477,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -6387,7 +6531,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -6491,7 +6636,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -6548,6 +6694,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -6598,7 +6748,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -6702,7 +6853,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -6759,6 +6911,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -6809,7 +6965,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -6913,7 +7070,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -6970,6 +7128,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -7020,7 +7182,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -7124,7 +7287,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -7181,6 +7345,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -7231,7 +7399,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -7335,7 +7504,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -7391,6 +7561,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -7471,7 +7645,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -7575,7 +7750,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -7632,6 +7808,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -7682,7 +7862,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -7786,7 +7967,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -7843,6 +8025,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -7893,7 +8079,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -7997,7 +8184,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -8054,6 +8242,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -8104,7 +8296,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -8208,7 +8401,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -8265,6 +8459,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -8315,7 +8513,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -8419,7 +8618,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -8476,6 +8676,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -8526,7 +8730,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -8630,7 +8835,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -8687,6 +8893,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -8737,7 +8947,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -8841,7 +9052,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -8897,6 +9109,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -8977,7 +9193,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -9081,7 +9298,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -9138,6 +9356,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -9188,7 +9410,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -9292,7 +9515,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -9349,6 +9573,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -9399,7 +9627,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -9503,7 +9732,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -9560,6 +9790,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -9610,7 +9844,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -9714,7 +9949,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -9771,6 +10007,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -9821,7 +10061,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -9925,7 +10166,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -9982,6 +10224,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -10032,7 +10278,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -10136,7 +10383,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -10193,6 +10441,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -10243,7 +10495,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -10347,7 +10600,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -10403,6 +10657,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -10928,6 +11186,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17696;13603:6956;12292:133741",
@@ -10980,7 +11242,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -11704,6 +11968,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -12150,6 +12418,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17696;13603:6958;12292:133741",
@@ -12202,7 +12474,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -12926,6 +13200,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -13372,6 +13650,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17696;13603:6960;12292:133741",
@@ -13424,7 +13706,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -14148,6 +14432,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -14262,7 +14550,9 @@
                   "paddingLeft": "button/action/medium/space/paddingX",
                   "paddingRight": "button/action/medium/space/paddingX",
                   "minWidth": "button/action/medium/size/minWidth",
-                  "height": "button/action/medium/size/height"
+                  "height": "button/action/medium/size/height",
+                  "cornerRadius": "button/action/medium/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -14555,6 +14845,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -14612,7 +14906,9 @@
                   "paddingLeft": "button/action/medium/space/paddingX",
                   "paddingRight": "button/action/medium/space/paddingX",
                   "minWidth": "button/action/medium/size/minWidth",
-                  "height": "button/action/medium/size/height"
+                  "height": "button/action/medium/size/height",
+                  "cornerRadius": "button/action/medium/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -14905,6 +15201,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -14931,14 +15231,6 @@
         "size": [
           284,
           504
-        ],
-        "position": [
-          424,
-          60
-        ],
-        "constraints": [
-          "MIN",
-          "MIN"
         ],
         "layout": {
           "mode": "VERTICAL",
@@ -14991,7 +15283,9 @@
           "paddingLeft": "calendar/space/paddingX",
           "paddingTop": "calendar/space/paddingY",
           "paddingRight": "calendar/space/paddingX",
-          "paddingBottom": "calendar/space/paddingY"
+          "paddingBottom": "calendar/space/paddingY",
+          "cornerRadius": "calendar/radius",
+          "strokeWeight": "calendar/borderWidth"
         },
         "children": [
           {
@@ -15080,7 +15374,9 @@
                 "variables": {
                   "paddingLeft": "chip/filter/small/space/paddingX",
                   "paddingRight": "chip/filter/small/space/paddingX",
-                  "height": "chip/filter/small/size/height"
+                  "height": "chip/filter/small/size/height",
+                  "cornerRadius": "chip/filter/radius",
+                  "strokeWeight": "chip/filter/borderWidth"
                 },
                 "children": [
                   {
@@ -15189,6 +15485,10 @@
                     "propRefs": {
                       "visible": "showFocus#4163:5"
                     },
+                    "variables": {
+                      "cornerRadius": "chip/filter/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -15249,7 +15549,9 @@
                 "variables": {
                   "paddingLeft": "chip/filter/small/space/paddingX",
                   "paddingRight": "chip/filter/small/space/paddingX",
-                  "height": "chip/filter/small/size/height"
+                  "height": "chip/filter/small/size/height",
+                  "cornerRadius": "chip/filter/radius",
+                  "strokeWeight": "chip/filter/borderWidth"
                 },
                 "children": [
                   {
@@ -15358,6 +15660,10 @@
                     "propRefs": {
                       "visible": "showFocus#4163:5"
                     },
+                    "variables": {
+                      "cornerRadius": "chip/filter/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -15418,7 +15724,9 @@
                 "variables": {
                   "paddingLeft": "chip/filter/small/space/paddingX",
                   "paddingRight": "chip/filter/small/space/paddingX",
-                  "height": "chip/filter/small/size/height"
+                  "height": "chip/filter/small/size/height",
+                  "cornerRadius": "chip/filter/radius",
+                  "strokeWeight": "chip/filter/borderWidth"
                 },
                 "children": [
                   {
@@ -15527,6 +15835,10 @@
                     "propRefs": {
                       "visible": "showFocus#4163:5"
                     },
+                    "variables": {
+                      "cornerRadius": "chip/filter/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -15587,7 +15899,9 @@
                 "variables": {
                   "paddingLeft": "chip/filter/small/space/paddingX",
                   "paddingRight": "chip/filter/small/space/paddingX",
-                  "height": "chip/filter/small/size/height"
+                  "height": "chip/filter/small/size/height",
+                  "cornerRadius": "chip/filter/radius",
+                  "strokeWeight": "chip/filter/borderWidth"
                 },
                 "children": [
                   {
@@ -15696,6 +16010,10 @@
                     "propRefs": {
                       "visible": "showFocus#4163:5"
                     },
+                    "variables": {
+                      "cornerRadius": "chip/filter/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -15787,7 +16105,9 @@
                 },
                 "variables": {
                   "width": "button/iconOnly/small/size",
-                  "height": "button/iconOnly/small/size"
+                  "height": "button/iconOnly/small/size",
+                  "cornerRadius": "button/iconOnly/radius",
+                  "strokeWeight": "button/iconOnly/borderWidth"
                 },
                 "children": [
                   {
@@ -15930,6 +16250,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#2392:6"
+                    },
+                    "variables": {
+                      "cornerRadius": "button/iconOnly/small/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -16101,7 +16425,9 @@
                 },
                 "variables": {
                   "width": "button/iconOnly/small/size",
-                  "height": "button/iconOnly/small/size"
+                  "height": "button/iconOnly/small/size",
+                  "cornerRadius": "button/iconOnly/radius",
+                  "strokeWeight": "button/iconOnly/borderWidth"
                 },
                 "children": [
                   {
@@ -16244,6 +16570,10 @@
                     },
                     "propRefs": {
                       "visible": "showFocus#2392:6"
+                    },
+                    "variables": {
+                      "cornerRadius": "button/iconOnly/small/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
                     },
                     "children": []
                   }
@@ -17058,7 +17388,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -17162,7 +17493,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -17219,6 +17551,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -17269,7 +17605,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -17373,7 +17710,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -17430,6 +17768,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -17480,7 +17822,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -17584,7 +17927,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -17641,6 +17985,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -17691,7 +18039,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -17795,7 +18144,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -17852,6 +18202,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -17902,7 +18256,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -18006,7 +18361,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -18063,6 +18419,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -18113,7 +18473,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -18217,7 +18578,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -18274,6 +18636,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -18324,7 +18690,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -18428,7 +18795,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -18484,6 +18852,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -18564,7 +18936,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -18668,7 +19041,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -18725,6 +19099,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -18775,7 +19153,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -18879,7 +19258,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -18936,6 +19316,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -18986,7 +19370,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -19090,7 +19475,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -19147,6 +19533,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -19197,7 +19587,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -19301,7 +19692,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -19358,6 +19750,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -19408,7 +19804,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -19511,7 +19908,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -19568,6 +19966,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -19618,7 +20020,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -19722,7 +20125,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -19779,6 +20183,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -19829,7 +20237,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -19933,7 +20342,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -19989,6 +20399,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -20069,7 +20483,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -20173,7 +20588,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -20230,6 +20646,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -20285,7 +20705,9 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "topLeftRadius": "calendar/date/radius",
+                          "bottomLeftRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -20318,7 +20740,8 @@
                             ],
                             "variables": {
                               "width": "calendar/date/size/width",
-                              "height": "calendar/date/size/height"
+                              "height": "calendar/date/size/height",
+                              "cornerRadius": "calendar/date/radius"
                             }
                           },
                           {
@@ -20422,7 +20845,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -20478,6 +20902,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -20632,7 +21060,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -20688,6 +21117,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -20842,7 +21275,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -20898,6 +21332,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -21052,7 +21490,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -21108,6 +21547,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -21262,7 +21705,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -21318,6 +21762,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -21472,7 +21920,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -21528,6 +21977,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -21613,7 +22066,9 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "topRightRadius": "calendar/date/radius",
+                          "bottomRightRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -21646,7 +22101,8 @@
                             ],
                             "variables": {
                               "width": "calendar/date/size/width",
-                              "height": "calendar/date/size/height"
+                              "height": "calendar/date/size/height",
+                              "cornerRadius": "calendar/date/radius"
                             }
                           },
                           {
@@ -21750,7 +22206,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -21807,6 +22264,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -21857,7 +22318,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -21961,7 +22423,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -22018,6 +22481,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22068,7 +22535,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -22172,7 +22640,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -22229,6 +22698,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22279,7 +22752,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -22383,7 +22857,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -22440,6 +22915,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22490,7 +22969,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -22594,7 +23074,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -22651,6 +23132,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22701,7 +23186,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -22805,7 +23291,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -22862,6 +23349,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -22912,7 +23403,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -23016,7 +23508,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -23072,6 +23565,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -23152,7 +23649,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -23256,7 +23754,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -23313,6 +23812,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -23363,7 +23866,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -23467,7 +23971,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -23524,6 +24029,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -23574,7 +24083,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -23678,7 +24188,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -23735,6 +24246,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -23785,7 +24300,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -23889,7 +24405,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -23946,6 +24463,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -23996,7 +24517,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -24100,7 +24622,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -24157,6 +24680,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -24207,7 +24734,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -24311,7 +24839,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -24368,6 +24897,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -24418,7 +24951,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -24522,7 +25056,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -24578,6 +25113,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -24658,7 +25197,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -24762,7 +25302,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -24819,6 +25360,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -24869,7 +25414,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -24973,7 +25519,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -25030,6 +25577,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25080,7 +25631,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -25184,7 +25736,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -25241,6 +25794,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25291,7 +25848,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -25395,7 +25953,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -25452,6 +26011,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25502,7 +26065,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -25606,7 +26170,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -25663,6 +26228,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25713,7 +26282,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -25817,7 +26387,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -25874,6 +26445,10 @@
                             "propRefs": {
                               "visible": "showFocus#4712:0"
                             },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
+                            },
                             "children": []
                           }
                         ]
@@ -25924,7 +26499,8 @@
                         },
                         "variables": {
                           "width": "calendar/date/size/width",
-                          "height": "calendar/date/size/height"
+                          "height": "calendar/date/size/height",
+                          "cornerRadius": "calendar/date/radius"
                         },
                         "children": [
                           {
@@ -26028,7 +26604,8 @@
                             },
                             "variables": {
                               "width": "calendar/dot/size",
-                              "height": "calendar/dot/size"
+                              "height": "calendar/dot/size",
+                              "cornerRadius": "calendar/dot/radius"
                             },
                             "children": []
                           },
@@ -26084,6 +26661,10 @@
                             },
                             "propRefs": {
                               "visible": "showFocus#4712:0"
+                            },
+                            "variables": {
+                              "cornerRadius": "calendar/focusRing/radius",
+                              "strokeWeight": "focusRing/borderWidth"
                             },
                             "children": []
                           }
@@ -26612,6 +27193,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6928;12292:133741",
@@ -26664,7 +27249,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -27388,6 +27975,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -27834,6 +28425,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6946;12292:133741",
@@ -27886,7 +28481,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -28610,6 +29207,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -29056,6 +29657,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6948;12292:133741",
@@ -29108,7 +29713,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -29832,6 +30439,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -30316,6 +30927,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6950;12292:133741",
@@ -30368,7 +30983,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -31092,6 +31709,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -31538,6 +32159,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6952;12292:133741",
@@ -31590,7 +32215,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -32314,6 +32941,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -32760,6 +33391,10 @@
                                     ],
                                     "strokeWeight": 2,
                                     "strokeAlign": "OUTSIDE",
+                                    "variables": {
+                                      "cornerRadius": "select/radius",
+                                      "strokeWeight": "field/ring/borderWidth"
+                                    },
                                     "children": [
                                       {
                                         "id": "I5711:17768;13603:6954;12292:133741",
@@ -32812,7 +33447,9 @@
                                           "itemSpacing": "select/space/gap",
                                           "paddingLeft": "select/small/space/paddingStart",
                                           "paddingRight": "select/small/space/paddingEnd",
-                                          "height": "select/small/size/height"
+                                          "height": "select/small/size/height",
+                                          "cornerRadius": "select/radius",
+                                          "strokeWeight": "select/borderWidth"
                                         },
                                         "children": [
                                           {
@@ -33536,6 +34173,10 @@
                                 "propRefs": {
                                   "visible": "showFocus#3115:162"
                                 },
+                                "variables": {
+                                  "cornerRadius": "select/small/focusRing/radius",
+                                  "strokeWeight": "focusRing/borderWidth"
+                                },
                                 "children": []
                               }
                             ]
@@ -33650,7 +34291,9 @@
                   "paddingLeft": "button/action/medium/space/paddingX",
                   "paddingRight": "button/action/medium/space/paddingX",
                   "minWidth": "button/action/medium/size/minWidth",
-                  "height": "button/action/medium/size/height"
+                  "height": "button/action/medium/size/height",
+                  "cornerRadius": "button/action/medium/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -33943,6 +34586,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -34000,7 +34647,9 @@
                   "paddingLeft": "button/action/medium/space/paddingX",
                   "paddingRight": "button/action/medium/space/paddingX",
                   "minWidth": "button/action/medium/size/minWidth",
-                  "height": "button/action/medium/size/height"
+                  "height": "button/action/medium/size/height",
+                  "cornerRadius": "button/action/medium/radius",
+                  "strokeWeight": "button/action/borderWidth"
                 },
                 "children": [
                   {
@@ -34293,6 +34942,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "button/action/medium/focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -34305,6 +34958,24 @@
   ],
   "tokens": [
     {
+      "figma": "button/action/borderWidth",
+      "css": "--button-action-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
+    },
+    {
+      "figma": "button/action/medium/focusRing/radius",
+      "css": "--button-action-medium-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "0bb301661fe9ef1f64b05fb459ee328a69e10e5a"
+    },
+    {
       "figma": "button/action/medium/icon/size",
       "css": "--button-action-medium-icon-size",
       "collection": "Component",
@@ -34312,6 +34983,15 @@
       "value": 16,
       "alias": "size/icon/medium",
       "key": "bd9dddf873622e698e9b42ff7945233f9ebf030d"
+    },
+    {
+      "figma": "button/action/medium/radius",
+      "css": "--button-action-medium-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "885049df9bb268a86569efee48a08cb705aa10b9"
     },
     {
       "figma": "button/action/medium/size/height",
@@ -34377,6 +35057,15 @@
       "key": "2c9e79af3bc360d4f24f2855e172797a0690ffc9"
     },
     {
+      "figma": "button/iconOnly/borderWidth",
+      "css": "--button-icon-only-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "33babcd15e0483c45d189217c3b8c643214e8ff0"
+    },
+    {
       "figma": "button/iconOnly/plain/color/fg/default",
       "css": "--button-icon-only-plain-color-fg-default",
       "collection": "Component",
@@ -34384,6 +35073,24 @@
       "value": "#454F59",
       "alias": "color/fg/neutral/strong/default",
       "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "button/iconOnly/radius",
+      "css": "--button-icon-only-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "a30c9f74119b5e6618bd62983df2408eed6a5351"
+    },
+    {
+      "figma": "button/iconOnly/small/focusRing/radius",
+      "css": "--button-icon-only-small-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "01b83dc375156fda9d64aa55b958d5b6cee91d4f"
     },
     {
       "figma": "button/iconOnly/small/icon/size",
@@ -34431,6 +35138,15 @@
       "key": "0b6e004a982430844ab7c06b03f11c206e0f5589"
     },
     {
+      "figma": "calendar/borderWidth",
+      "css": "--calendar-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "859c0d657043eb0326fb766708b5b7510135ce7a"
+    },
+    {
       "figma": "calendar/color/bg/default",
       "css": "--calendar-color-bg-default",
       "collection": "Component",
@@ -34467,6 +35183,15 @@
       "key": "ba9ce27d60559257188f379cfca8dd851398bd2f"
     },
     {
+      "figma": "calendar/date/radius",
+      "css": "--calendar-date-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "6875466e51509bf67b36d94e02e7ecd775c4ad5d"
+    },
+    {
       "figma": "calendar/date/size/height",
       "css": "--calendar-date-size-height",
       "collection": "Component",
@@ -34485,6 +35210,15 @@
       "key": "56273348cd1d636dd68e3719d0efa24aff2f6115"
     },
     {
+      "figma": "calendar/dot/radius",
+      "css": "--calendar-dot-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "3f22813d23ed2e675348910bf47b454b7445cec1"
+    },
+    {
       "figma": "calendar/dot/size",
       "css": "--calendar-dot-size",
       "collection": "Component",
@@ -34492,6 +35226,15 @@
       "value": 4,
       "alias": "size/dot/small",
       "key": "f1a79c2ed67111cb6a6833bb9632674a04ffd281"
+    },
+    {
+      "figma": "calendar/focusRing/radius",
+      "css": "--calendar-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "d4aa14b895350b35c322d0c62800ed82f43a27a9"
     },
     {
       "figma": "calendar/group/space/gap",
@@ -34528,6 +35271,15 @@
       "value": 12,
       "alias": "space/12",
       "key": "9d39159ab6d1088390419ace496f9182e91423cd"
+    },
+    {
+      "figma": "calendar/radius",
+      "css": "--calendar-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "42c8114ad1077caf0f097231d533c4119d61a13b"
     },
     {
       "figma": "calendar/rangeMiddle/date/color/bg/default",
@@ -34692,6 +35444,15 @@
       "key": "2ae8ba8c657c67e41e25cdf5d7681ae38b2e4592"
     },
     {
+      "figma": "chip/filter/borderWidth",
+      "css": "--chip-filter-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "eba11643e2891caf43a78d3b3f429b43e1ceb329"
+    },
+    {
       "figma": "chip/filter/color/bg/default",
       "css": "--chip-filter-color-bg-default",
       "collection": "Component",
@@ -34717,6 +35478,24 @@
       "value": "#1C1F23",
       "alias": "color/fg/neutral/strongest",
       "key": "836a0f55d5793a89f70f2b16b4ce8563e1a26674"
+    },
+    {
+      "figma": "chip/filter/focusRing/radius",
+      "css": "--chip-filter-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "b0f998025589d6d70dc8de75430a34fba01572dd"
+    },
+    {
+      "figma": "chip/filter/radius",
+      "css": "--chip-filter-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "573e7005b7c52f0eaa0492767b1115fc356d3a99"
     },
     {
       "figma": "chip/filter/small/size/height",
@@ -34764,6 +35543,15 @@
       "key": "aed7a4409e7ad202d35f6891b6ded88592af39d0"
     },
     {
+      "figma": "field/ring/borderWidth",
+      "css": "--field-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "16a33a94443a8e64b0a297dcb6e1491674b0d9ef"
+    },
+    {
       "figma": "field/ring/color/border/default",
       "css": "--field-ring-color-border-default",
       "collection": "Component",
@@ -34807,6 +35595,15 @@
       "value": "#697582",
       "alias": "color/fg/neutral/muted/default",
       "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
+    },
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
     },
     {
       "figma": "focusRing/color/border",
@@ -35232,6 +36029,15 @@
       "key": "85de4cd779aba391c08b6a064d1e8a829a6ed3d6"
     },
     {
+      "figma": "select/borderWidth",
+      "css": "--select-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "bab67469cd8221da8e280e31f73b5073e4c1f30c"
+    },
+    {
       "figma": "select/helper/space/gap",
       "css": "--select-helper-space-gap",
       "collection": "Component",
@@ -35248,6 +36054,24 @@
       "value": 8,
       "alias": "space/8",
       "key": "b4eba070593f20bc9bef874d27a084a89837600e"
+    },
+    {
+      "figma": "select/radius",
+      "css": "--select-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "d982de1132346a6bd28c5106d97007b8595eaeac"
+    },
+    {
+      "figma": "select/small/focusRing/radius",
+      "css": "--select-small-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "radius/8",
+      "key": "d1240d1f09b458f76895c8b3930e4fc28d1ae3e8"
     },
     {
       "figma": "select/small/icon/size",

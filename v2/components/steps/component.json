@@ -168,7 +168,8 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size"
+                      "height": "steps/indicator/size",
+                      "cornerRadius": "steps/indicator/radius"
                     },
                     "children": [
                       {
@@ -365,7 +366,8 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size"
+                      "height": "steps/indicator/size",
+                      "cornerRadius": "steps/indicator/radius"
                     },
                     "children": [
                       {
@@ -527,7 +529,8 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size"
+                      "height": "steps/indicator/size",
+                      "cornerRadius": "steps/indicator/radius"
                     },
                     "children": [
                       {
@@ -689,7 +692,8 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size"
+                      "height": "steps/indicator/size",
+                      "cornerRadius": "steps/indicator/radius"
                     },
                     "children": [
                       {
@@ -851,7 +855,8 @@
                     ],
                     "variables": {
                       "width": "steps/indicator/size",
-                      "height": "steps/indicator/size"
+                      "height": "steps/indicator/size",
+                      "cornerRadius": "steps/indicator/radius"
                     },
                     "children": [
                       {
@@ -1064,6 +1069,15 @@
       "value": 14,
       "alias": "size/icon/small",
       "key": "47d9dad8ec6e91be35b06657af863fcd2a3dfa3b"
+    },
+    {
+      "figma": "steps/indicator/radius",
+      "css": "--steps-indicator-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "47687141de75e88ad45251a57168bf4795ed69aa"
     },
     {
       "figma": "steps/indicator/size",

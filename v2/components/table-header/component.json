@@ -14,7 +14,7 @@
     "type": "COMPONENT",
     "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
     "requestedFrom": null,
-    "extractedAt": "2026-12-01"
+    "extractedAt": "2026-12-04"
   },
   "props": [
     {
@@ -119,7 +119,9 @@
           "paddingTop": "table/formHeader/space/paddingY",
           "paddingRight": "table/formHeader/space/paddingX",
           "paddingBottom": "table/formHeader/space/paddingY",
-          "minHeight": "table/formHeader/size/minHeight"
+          "minHeight": "table/formHeader/size/minHeight",
+          "strokeRightWeight": "table/borderWidth",
+          "strokeBottomWeight": "table/borderWidth"
         },
         "children": [
           {
@@ -550,6 +552,10 @@
                     "propRefs": {
                       "visible": "showFocus#2392:6"
                     },
+                    "variables": {
+                      "cornerRadius": "focusRing/radius",
+                      "strokeWeight": "focusRing/borderWidth"
+                    },
                     "children": []
                   }
                 ]
@@ -727,6 +733,15 @@
       "key": "69bacd94eb0ca68447b02fb0d88fa870972eeffa"
     },
     {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
       "figma": "focusRing/color/border",
       "css": "--focus-ring-color-border",
       "collection": "Component",
@@ -734,6 +749,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/label/13/400/family",
