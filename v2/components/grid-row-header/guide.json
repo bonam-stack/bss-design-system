@@ -18,7 +18,8 @@
       "size": "medium",
       "state": "default",
       "invalid": "false",
-      "depth": "2"
+      "depth": "2",
+      "active": "none"
     },
     "parts": [
       {
@@ -62,7 +63,8 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "none"
+              "depth": "none",
+              "active": "none"
             },
             "desc": "행 선택 체크박스를 가운데에 둡니다."
           },
@@ -95,7 +97,8 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "1"
+              "depth": "1",
+              "active": "none"
             },
             "desc": "하위 행이 있는 그룹 행입니다. 펼침 버튼과 그룹 이름(건수)을 표시합니다."
           },
@@ -106,7 +109,8 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "2"
+              "depth": "2",
+              "active": "none"
             },
             "desc": "그룹에 속한 실제 항목으로 하위 행이 없는 마지막 단계 행입니다. 펼침 버튼 자리를 비우고 내용 슬롯에 글자를 넣습니다."
           }
@@ -123,7 +127,8 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "1"
+              "depth": "1",
+              "active": "none"
             },
             "desc": "맨 위 단계입니다(들여쓰기 없음)."
           },
@@ -134,7 +139,8 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "2"
+              "depth": "2",
+              "active": "none"
             },
             "desc": "두 번째 단계입니다(32 들여쓰기)."
           },
@@ -145,9 +151,88 @@
               "size": "medium",
               "state": "default",
               "invalid": "false",
-              "depth": "3"
+              "depth": "3",
+              "active": "none"
             },
             "desc": "세 번째 단계입니다(64 들여쓰기)."
+          }
+        ]
+      },
+      {
+        "title": "Active",
+        "lead": "행의 액션으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행을 바탕색으로 표시합니다. 사용 불가 · 오류 바탕이 활성보다 앞섭니다. (Figma ❖ Grid 활성 상태 테스트)",
+        "rows": [
+          {
+            "name": "None",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "none"
+            },
+            "desc": "활성이 아닌 기본 행입니다."
+          },
+          {
+            "name": "New",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "new"
+            },
+            "desc": "신규 등록 액션으로 패널 · 팝업이 열린 행입니다(초록)."
+          },
+          {
+            "name": "Edit",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "edit"
+            },
+            "desc": "수정 액션으로 패널 · 팝업이 열린 행입니다(주황)."
+          },
+          {
+            "name": "View",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "view"
+            },
+            "desc": "조회 액션으로 상세가 열린 행입니다(회색)."
+          },
+          {
+            "name": "Search",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "search"
+            },
+            "desc": "검색 액션으로 패널이 열린 행입니다(파랑)."
+          },
+          {
+            "name": "Delete",
+            "props": {
+              "type": "tree",
+              "size": "medium",
+              "state": "default",
+              "invalid": "false",
+              "depth": "1",
+              "active": "delete"
+            },
+            "desc": "삭제 액션으로 확인 팝업이 열린 행입니다(빨강)."
           }
         ]
       }
@@ -164,7 +249,8 @@
           "size": "medium",
           "state": "default",
           "invalid": "false",
-          "depth": "1"
+          "depth": "1",
+          "active": "none"
         },
         "desc": "조작하지 않은 기본 상태입니다."
       },
@@ -175,7 +261,8 @@
           "size": "medium",
           "state": "hover",
           "invalid": "false",
-          "depth": "1"
+          "depth": "1",
+          "active": "none"
         },
         "desc": "마우스 커서가 행 위에 올라간 상태입니다."
       },
@@ -186,7 +273,8 @@
           "size": "medium",
           "state": "selected",
           "invalid": "false",
-          "depth": "1"
+          "depth": "1",
+          "active": "none"
         },
         "desc": "선택된 행입니다."
       },
@@ -197,7 +285,8 @@
           "size": "medium",
           "state": "disabled",
           "invalid": "false",
-          "depth": "1"
+          "depth": "1",
+          "active": "none"
         },
         "desc": "사용할 수 없는 행입니다. 되도록 쓰지 않습니다(지양)."
       },
@@ -208,7 +297,8 @@
           "size": "medium",
           "state": "default",
           "invalid": "true",
-          "depth": "1"
+          "depth": "1",
+          "active": "none"
         },
         "desc": "오류가 있는 행입니다."
       }

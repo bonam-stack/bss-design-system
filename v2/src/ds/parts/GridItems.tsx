@@ -37,11 +37,16 @@ const ALIAS: Record<string, string> = {
 export const gridToken = (name: string) => tok(ALIAS[name] ?? name);
 
 export type GridState = 'default' | 'hover' | 'selected' | 'disabled';
+/** 행 활성: 행의 액션(신규 · 수정 · 조회 · 검색 · 삭제)으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행을 표시 (Figma 테스트 ❖ Grid 활성 상태 18448:1118) */
+export type GridActive = 'none' | 'new' | 'edit' | 'view' | 'search' | 'delete';
+/** 활성 바탕: Figma가 기본 색 50을 바로 쓴다 (컴포넌트 토큰 없음) */
+const ACTIVE_BG: Record<Exclude<GridActive, 'none'>, string> = { new: 'color-green-50', edit: 'color-orange-50', view: 'color-gray-50', search: 'color-blue-50', delete: 'color-red-50' };
 
-/** 셀 바탕: 오류 > 사용 불가 > 선택 > 마우스 > 주의 > 기본 (Figma GridCell · GridRowHeader 변형 표) */
-export function cellBackground(look: GridState, importance: 'none' | 'attention', invalid: boolean) {
+/** 셀 바탕: 사용 불가 > 오류 > 활성 > 선택 > 주의 > 마우스 > 기본 (Figma GridCell · GridRowHeader 변형 표) */
+export function cellBackground(look: GridState, importance: 'none' | 'attention', invalid: boolean, active: GridActive = 'none') {
   if (look === 'disabled') return tok('table-cell-color-bg-disabled');
   if (invalid) return tok('table-cell-color-bg-error');
+  if (active !== 'none') return tok(ACTIVE_BG[active]);
   if (look === 'selected') return tok('table-selected-cell-color-bg-default');
   if (importance === 'attention') return tok('table-attention-cell-color-bg-default');
   return look === 'hover' ? tok('table-cell-color-bg-hover') : tok('table-cell-color-bg-default');

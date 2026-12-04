@@ -20,7 +20,8 @@
       "importance": "none",
       "state": "default",
       "invalid": "false",
-      "showLeadingSpace": true
+      "showLeadingSpace": true,
+      "active": "none"
     },
     "parts": [
       {
@@ -55,7 +56,8 @@
           "align": "left",
           "importance": "none",
           "state": "default",
-          "invalid": "false"
+          "invalid": "false",
+          "active": "none"
         },
         "desc": "조작하지 않은 기본 상태입니다. 데이터를 표시하며 별도 강조가 없습니다."
       },
@@ -67,7 +69,8 @@
           "align": "left",
           "importance": "none",
           "state": "hover",
-          "invalid": "false"
+          "invalid": "false",
+          "active": "none"
         },
         "desc": "마우스 커서가 행 위에 올라간 상태입니다. 현재 보고 있는 행을 구분합니다."
       },
@@ -79,7 +82,8 @@
           "align": "left",
           "importance": "none",
           "state": "selected",
-          "invalid": "false"
+          "invalid": "false",
+          "active": "none"
         },
         "desc": "선택된 상태입니다. Checkbox 선택이나 행 클릭으로 선택된 행을 바탕색으로 구분합니다."
       },
@@ -91,7 +95,8 @@
           "align": "left",
           "importance": "none",
           "state": "disabled",
-          "invalid": "false"
+          "invalid": "false",
+          "active": "none"
         },
         "desc": "사용할 수 없는 상태입니다. 값을 확인할 수 있지만 변경·선택할 수 없습니다."
       },
@@ -103,7 +108,8 @@
           "align": "left",
           "importance": "none",
           "state": "default",
-          "invalid": "true"
+          "invalid": "true",
+          "active": "none"
         },
         "desc": "입력값이 규칙에 맞지 않아 오류를 표시하는 상태입니다. 칸에 오류를 표시합니다. 오류를 표시하고 해제하는 시점은 Field(입력 필드 공통) 문서를 따릅니다."
       }
@@ -125,7 +131,8 @@
               "align": "left",
               "importance": "none",
               "state": "default",
-              "invalid": "false"
+              "invalid": "false",
+              "active": "none"
             },
             "desc": "강조하지 않는 기본 셀입니다."
           },
@@ -137,7 +144,8 @@
               "align": "left",
               "importance": "attention",
               "state": "default",
-              "invalid": "false"
+              "invalid": "false",
+              "active": "none"
             },
             "desc": "확인이 필요한 값을 노란색 바탕으로 강조합니다."
           }
@@ -155,7 +163,8 @@
               "align": "left",
               "importance": "none",
               "state": "default",
-              "invalid": "false"
+              "invalid": "false",
+              "active": "none"
             },
             "desc": "일반 데이터 칸입니다. 내용 슬롯에 글자(GridText) · 숫자(GridNumber) 등을 넣습니다."
           },
@@ -182,6 +191,90 @@
               "invalid": "false"
             },
             "desc": "합계 행 값 칸입니다(어두운 바탕 · 흰 글자). 표 본문 위쪽은 medium(40), 아래 요약 영역은 large(48). 아래 구분선은 showBottomDivider."
+          }
+        ]
+      },
+      {
+        "title": "Active",
+        "lead": "행의 액션으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행을 바탕색으로 표시합니다. 사용 불가 · 오류 바탕이 활성보다 앞섭니다. (Figma ❖ Grid 활성 상태 테스트)",
+        "rows": [
+          {
+            "name": "None",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "none"
+            },
+            "desc": "활성이 아닌 기본 행입니다."
+          },
+          {
+            "name": "New",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "new"
+            },
+            "desc": "신규 등록 액션으로 패널 · 팝업이 열린 행입니다(초록)."
+          },
+          {
+            "name": "Edit",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "edit"
+            },
+            "desc": "수정 액션으로 패널 · 팝업이 열린 행입니다(주황)."
+          },
+          {
+            "name": "View",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "view"
+            },
+            "desc": "조회 액션으로 상세가 열린 행입니다(회색)."
+          },
+          {
+            "name": "Search",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "search"
+            },
+            "desc": "검색 액션으로 패널이 열린 행입니다(파랑)."
+          },
+          {
+            "name": "Delete",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "align": "left",
+              "importance": "none",
+              "state": "default",
+              "invalid": "false",
+              "active": "delete"
+            },
+            "desc": "삭제 액션으로 확인 팝업이 열린 행입니다(빨강)."
           }
         ]
       }

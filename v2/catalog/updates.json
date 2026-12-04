@@ -189,18 +189,6 @@
       "note": "Figma ❖ Data Grid › GridHeader 레이어 데이터로 다시 추가"
     },
     {
-      "code": "c-grid-cell",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Data Grid › GridCell 레이어 데이터로 다시 추가 (평균 · 합계 행 값 칸)"
-    },
-    {
-      "code": "c-grid-row-header",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Data Grid › GridRowHeader 새 컴포넌트 (행 선택 · 평균 · 합계 · 트리)"
-    },
-    {
       "code": "c-filter-chip",
       "flag": "new",
       "at": "2026-12-01",
@@ -253,6 +241,18 @@
       "flag": "new",
       "at": "2026-12-02",
       "note": "Figma ❖ Select / Dropdown › Select 레이어 데이터로 다시 추가"
+    },
+    {
+      "code": "c-grid-cell",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "행 활성(active: new · edit · view · search · delete) 추가 · Figma ❖ Grid 활성 상태 테스트(18448:1118) 데이터"
+    },
+    {
+      "code": "c-grid-row-header",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "행 활성(active: new · edit · view · search · delete) 추가 · Figma ❖ Grid 활성 상태 테스트(18448:1118) 데이터"
     }
   ]
 }

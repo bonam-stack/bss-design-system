@@ -1,12 +1,13 @@
 // GridCell: 그리드 한 행의 열별 데이터 칸 (role=gridcell). 최소 높이 40, 위아래 4 · 좌우 12 여백을 지키며 내용 높이만큼 늘고 아래 1px 선을 쓴다.
 // type basic 일반 칸(children에 GridText · GridNumber 등), average 평균 행 값(높이 48 · 위 구분선), total 합계 행 값(어두운 바탕 · 아래 구분선).
 // average · total은 GridNumber가 고정으로 들어가고 value · trend · emphasis만 바꾼다. 행 제목 칸은 GridRowHeader.
-// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › GridCell (9264:10041) · type 3 × size 2 × align 3 × importance 2 × state 4 × invalid 2 (51 변형)
+// active: 행의 액션으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행 바탕을 바꾼다 (new 초록 · edit 주황 · view 회색 · search 파랑 · delete 빨강). 사용 불가 · 오류가 앞선다.
+// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › ❖ Grid 활성 상태 테스트 › _GridCell (18448:1119) · 291 변형 (정식 GridCell 9264:10041에 active를 더한 시험판)
 // 토큰: table/gridCell/* · table/cell/* (전달본에 없는 평균 · 합계 토큰은 parts/GridItems의 별칭)
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { bool, tok, useInteraction } from '../shared';
 import { GridDivider, GridNumber, GridText, cellBackground, gridToken } from '../parts/GridItems';
-import type { GridState } from '../parts/GridItems';
+import type { GridActive, GridState } from '../parts/GridItems';
 
 export interface GridCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** basic 일반 · average 평균 행 · total 합계 행 */
@@ -19,6 +20,8 @@ export interface GridCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   /** 모양을 이 상태로 고정 (selected는 행 선택). 비우면 마우스 상태를 그린다 */
   state?: GridState;
   invalid?: boolean | 'true' | 'false';
+  /** 행 활성 (basic만) */
+  active?: GridActive;
   /** align=left에서 앞 12 여백 */
   showLeadingSpace?: boolean;
   /** align=right · 평균 · 합계에서 뒤 12 여백 */
@@ -40,7 +43,7 @@ export interface GridCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
 
 const JUSTIFY = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;
 
-export function GridCell({ type = 'basic', size = 'medium', align = 'left', importance = 'none', state = 'default', invalid = false, showLeadingSpace = false, showTrailingSpace = false, showTopDivider = false, showBottomDivider = false, children, value = '0,000', trend = 'none', emphasis, width = `calc(${tok('size-20')} * 13)`, style, ...rest }: GridCellProps) {
+export function GridCell({ type = 'basic', size = 'medium', align = 'left', importance = 'none', state = 'default', invalid = false, active = 'none', showLeadingSpace = false, showTrailingSpace = false, showTopDivider = false, showBottomDivider = false, children, value = '0,000', trend = 'none', emphasis, width = `calc(${tok('size-20')} * 13)`, style, ...rest }: GridCellProps) {
   const it = useInteraction();
   const basic = type === 'basic';
   const bad = basic && bool(invalid);
@@ -56,7 +59,7 @@ export function GridCell({ type = 'basic', size = 'medium', align = 'left', impo
     width,
     minHeight: size === 'large' ? gridToken('table-grid-cell-large-size-min-height') : tok('table-grid-cell-size-min-height'),
     padding: `${tok('table-grid-cell-space-padding-y')} ${tok('table-grid-cell-space-padding-x')}`,
-    background: type === 'average' ? gridToken('table-average-cell-color-bg-default') : type === 'total' ? gridToken('table-total-cell-color-bg-default') : cellBackground(look, importance, bad),
+    background: type === 'average' ? gridToken('table-average-cell-color-bg-default') : type === 'total' ? gridToken('table-total-cell-color-bg-default') : cellBackground(look, importance, bad, active),
     borderBottom: basic ? `${tok('table-border-width')} solid ${tok('table-grid-cell-color-border-default')}` : undefined,
     ...style,
   };
@@ -68,6 +71,7 @@ export function GridCell({ type = 'basic', size = 'medium', align = 'left', impo
       aria-invalid={bad || undefined}
       aria-disabled={look === 'disabled' || undefined}
       data-state={look}
+      data-active={basic && active !== 'none' ? active : undefined}
       {...(basic ? it.pointer : {})}
       {...rest}
       style={cellStyle}
