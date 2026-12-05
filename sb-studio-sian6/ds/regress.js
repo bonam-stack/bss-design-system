@@ -2,7 +2,7 @@
 // 폭 × 테마별로 SB 열기 → 두 보기 전환 → 디스크립션 고정/띄움 → UI 교체 → 저장 전 묶음 · 펼침 · 항목 이동 · 되돌리기
 //           → 확대 · 에이전트 → 내보내기 메뉴 → GNB 메뉴 화면들 → 다시 스토리보드 → 계정 메뉴 다크 모드(DS Switch). 페이지 오류 · 콘솔 오류 수집
 const { chromium } = require('playwright');
-const U = 'http://127.0.0.1:8765/sian6/wrapped/index.html';
+const U = 'http://127.0.0.1:8765/' + (process.env.OUTD || 'sian' + (process.env.SIAN || '6')) + '/wrapped/index.html'; // 시안 7: SIAN=7 python3 ds/srv.py node ds/regress.js
 (async () => { const b = await chromium.launch(); let total = 0;
   for (const W of (process.argv[2] || '1600,1280,1024,900,390').split(',').map(Number)) for (const TH of ['light', 'dark']) {
     const c = await b.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 });

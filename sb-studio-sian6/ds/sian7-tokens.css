@@ -1,0 +1,95 @@
+
+/* ── 9. 시안 7 — 포인트 색: 보라 → 검정 (ds/sian7-tokens.css · 빌드가 tokens.css 끝에 붙임)
+   시안 6과 다른 곳은 이 구역과, studio.css · layout.css에서 '포인트 바탕 위 글자'를 --sb-fg-on-brand로,
+   SB 화면 위 편집 표시의 브랜드 토큰을 --sb-mark로 바꾼 줄뿐이다(ds/sian7.py).
+   - 바꾸는 범위: 쉘(:root)과 SB 화면 위 편집 표시. SB 화면(.screen) 안 DS 보라는 기획 화면의 색이라 1번 구역 값 그대로다.
+   - 라이트: 보라 단계는 밝기가 같은 DS 회색 단계로, 진한 포인트(버튼 · 선택 · 포인트 글자 · 선)는 gray-900(검정).
+     누르면 바탕 쪽으로 밝아짐(gray-800 · gray-700). 비활성은 gray-400.
+   - 다크: 검정의 짝인 밝은 색(#F5F5F5 = 다크 본문 글자)이 포인트. 그 위 글자 · 아이콘은 어두운 바탕색(--color-bg-base).
+     비활성은 회색(#6B6B6B) 바탕에 같은 어두운 글자 — 켠 버튼이 흐려진 모양.
+   - 쉘 바탕의 연보라(2번 구역 lavender)도 같은 밝기의 회색으로. 포커스 링(파랑) · 상태 색(성공 · 위험 · 정보)은 그대로. */
+
+/* 9-1. 라이트 */
+:root {
+  --color-bg-brand-faint-default: var(--color-gray-80);
+  --color-bg-brand-faint-hover: var(--color-gray-100);
+  --color-bg-brand-faint-pressed: var(--color-gray-200);
+  --color-bg-brand-muted: var(--color-gray-100);
+  --color-bg-brand-strong: var(--color-gray-100);
+  --color-bg-brand-strongest-default: var(--color-gray-900);
+  --color-bg-brand-strongest-hover: var(--color-gray-800);
+  --color-bg-brand-strongest-pressed: var(--color-gray-700);
+  --color-bg-brand-disabled: var(--color-gray-400);
+  --color-fg-brand-muted: var(--color-gray-700);
+  --color-fg-brand-strong-default: var(--color-gray-900);
+  --color-fg-brand-strong-hover: var(--color-gray-800);
+  --color-fg-brand-strong-pressed: var(--color-gray-700);
+  --color-fg-brand-faintest: var(--color-gray-400);
+  --color-fg-brand-strongest-default: var(--color-gray-900);
+  --color-fg-brand-strongest-hover: var(--color-gray-800);
+  --color-fg-brand-strongest-pressed: var(--color-gray-700);
+  --color-fg-brand-disabled: var(--color-gray-400);
+  --color-border-brand-strong-default: var(--color-gray-900);
+  --color-border-brand-strong-hover: var(--color-gray-800);
+  --color-border-brand-strong-pressed: var(--color-gray-700);
+  --color-border-brand-disabled: var(--color-gray-400);
+  --tag-keyword-highlight-color-fg-default: var(--color-fg-brand-strong-default);  /* DS가 원색(t-blue-600)을 바로 씀 */
+  --sb-bg-neutral-faint: var(--color-t-gray-50);  /* 연보라 25 → 같은 밝기 회색 */
+  --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
+  --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
+  --sb-fg-on-brand: var(--color-fg-on-strongest);  /* 포인트 바탕 위 글자 · 아이콘(라이트는 흰색 그대로) */
+  --sb-mark: var(--color-gray-900);  /* SB 화면 위 편집 표시(SB 화면은 다크에서도 라이트라 테마와 무관) */
+  --sb-mark-faint: var(--color-gray-80);
+}
+
+/* 9-2. 다크 — 6번 구역의 보라 값을 덮어씀 */
+:root[data-theme="dark"] {
+  --color-bg-brand-faint-default: #383838;
+  --color-bg-brand-faint-hover: #3D3D3D;
+  --color-bg-brand-faint-pressed: #444444;
+  --color-bg-brand-muted: #3D3D3D;
+  --color-bg-brand-strong: #3D3D3D;
+  --color-bg-brand-strongest-default: #F5F5F5;
+  --color-bg-brand-strongest-hover: #E0E0E0;
+  --color-bg-brand-strongest-pressed: #CCCCCC;
+  --color-bg-brand-disabled: #6B6B6B;  /* 고른 채 비활성(칩 · 쪽 번호 · 날짜): DS 비활성 주 버튼과 같은 회색. 위 글자는 켠 상태처럼 어두운 색 */
+  --color-fg-brand-muted: #8C8C8C;
+  --color-fg-brand-strong-default: #F5F5F5;
+  --color-fg-brand-strong-hover: #E0E0E0;
+  --color-fg-brand-strong-pressed: #CCCCCC;
+  --color-fg-brand-faintest: #8C8C8C;
+  --color-fg-brand-strongest: #F5F5F5;
+  --color-fg-brand-strongest-default: #F5F5F5;
+  --color-fg-brand-strongest-hover: #E0E0E0;
+  --color-fg-brand-strongest-pressed: #CCCCCC;
+  --color-fg-brand-disabled: #6B6B6B;
+  --color-border-brand-strong-default: #F5F5F5;
+  --color-border-brand-strong-hover: #E0E0E0;
+  --color-border-brand-strong-pressed: #CCCCCC;
+  --color-border-brand-disabled: #4F4F4F;
+  --brand: var(--color-bg-brand-strongest-default);
+  --brand-contrast: var(--color-bg-brand-strongest-hover);
+  --sb-fg-on-brand: var(--color-bg-base);
+  /* 밝은 포인트 위 글자 · 아이콘: 흰색 → 어두운 바탕색(DS 컴포넌트 토큰) */
+  --button-primary-color-fg-default: var(--color-bg-base);
+  --checkbox-checked-indicator-color-fg-default: var(--color-bg-base);
+  --pagination-current-color-fg-default: var(--color-bg-base);
+  --chip-remove-filled-selected-color-fg-default: var(--color-bg-base);
+  --chip-remove-filled-selected-clear-button-color-fg-default: var(--color-bg-base);
+  --chip-filter-filled-selected-color-fg-default: var(--color-bg-base);
+  --badge-counter-highlight-color-fg-default: var(--color-bg-base);
+  --calendar-selected-date-color-fg-default: var(--color-bg-base);
+  --calendar-selected-today-dot-color-bg-default: var(--color-bg-base);
+  --steps-current-indicator-color-fg-default: var(--color-bg-base);
+}
+
+/* 9-3. 부분 범위 (다크)
+   - 켠 스위치의 손잡이: DS는 켜고 끔이 같은 흰 손잡이 토큰 하나라, 밝은 포인트 위에서만 어둡게
+   - SB 화면 밖 SB 버튼 미리보기(UI 교체 등 .btn-s): 시안 6 다크처럼 짙은 회색 바탕(--dm-solid-bg)이라 글자는 흰색 그대로.
+     버튼 속성 타일(.bp68)은 포인트 바탕을 쓰므로 빼고 */
+:root[data-theme="dark"] .ds-switch__root:has(> input:checked:not(:disabled)) {
+  --switch-thumb-color-bg-default: var(--color-bg-base);
+}
+:root[data-theme="dark"] .btn-s:not(.screen *):not(.bp68) {
+  --button-primary-color-fg-default: var(--color-fg-on-strongest);
+}

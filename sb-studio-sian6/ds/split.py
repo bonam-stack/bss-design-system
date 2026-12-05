@@ -1,5 +1,5 @@
-# python3 ds/split.py  (env OUTD, 기본 sian6)
-# 빌드된 한 파일 시안(<OUTD>/sbstudio-sian6.html)의 CSS를 공통 파일로 나눈다.
+# python3 ds/split.py  (env SIAN · OUTD, 기본 6 · sian6 — ds/sian.py)
+# 빌드된 한 파일 시안(<OUTD>/sbstudio-sian<번호>.html)의 CSS를 공통 파일로 나눈다.
 #   css/fonts.css      Pretendard 글꼴(@font-face)
 #   css/tokens.css     색 · 크기 · 글꼴 값을 적는 유일한 파일(라이트 · 다크 · SB 화면 · 옛 이름 · 내보내기 문서 색)
 #   css/components.css DS 컴포넌트(포털 v2 React에서 뽑은 CSS, layer ds)
@@ -14,9 +14,9 @@ from cssspan import scan, dscan, walk, apply
 from colors import Mapper, HEX, RGB, rgba_of, key, find_literals
 from _tokinv import resolve, norm
 
-OUTD = os.environ.get('OUTD', 'sian6')
+from sian import OUTD, PAGE  # ds/sian.py
 from paths import V2  # 디자인 포털 v2 폴더(읽기만) — ds/paths.py
-P = B + OUTD + '/sbstudio-sian6.html'
+P = B + OUTD + '/' + PAGE
 CSSD = B + OUTD + '/css/'
 VERBOSE = os.environ.get('V')
 

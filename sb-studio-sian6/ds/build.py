@@ -1,4 +1,4 @@
-# 시안 6 빌드: python3 ds/build.py
+# 시안 6 빌드: python3 ds/build.py   · 시안 7(포인트 검정): SIAN=7 python3 ds/build.py → sian7/ (ds/sian.py · ds/sian7.py)
 # s5.html(시안 5 본체) → convert(창을 DS 컴포넌트로) → patch6(시안 6 연결) → s6-layer(시안 6 층) → 토큰 · CSS 격리 → sian6/
 # DS CSS 원본: harvest/out/gen2.css(포털 v2 React에서 생성 · harvest/verify.cjs로 React와 같음 확인) → sian6/ds/ds-components.css
 import re, sys, json, os, shutil
@@ -6,10 +6,11 @@ B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'  # 시안 
 sys.path.insert(0, B + 'ds')
 from paths import V2  # 디자인 포털 v2 폴더(읽기만) — ds/paths.py
 import convert, patch6, css_iso, dsm
+from sian import SIAN, OUTD, PAGE  # 시안 번호 · 빌드 폴더 · 파일 이름(env SIAN · OUTD) — ds/sian.py
 
 s = open(B + 's5.html').read()
 s = convert.run(s)
-s = s.replace('<title>BSS SB Studio POC · 시안 5</title>', '<title>BSS SB Studio POC · 시안 6</title>', 1)
+s = s.replace('<title>BSS SB Studio POC · 시안 5</title>', '<title>BSS SB Studio POC · 시안 %s</title>' % SIAN, 1)
 
 
 def _ic(n):
@@ -320,23 +321,27 @@ i = s.index('</head>')
 s = s[:i] + '<script id="sb-dsm">\n' + dsmjs + '</script>\n' + s[i:]
 
 # ── 파일: DS 전달본 토큰 · DS 컴포넌트 CSS(생성) · 시안 배치
-OUTD = os.environ.get('OUTD', 'sian6')  # 점검이 돌고 있을 때 다른 폴더로 빌드
 os.makedirs(B + OUTD, exist_ok=True)
 shutil.rmtree(B + OUTD + '/ds', ignore_errors=True)   # 예전 ds/ 파일은 css/로 옮김
 shutil.copy(B + 'harvest/out/gen2.css', B + 'ds/ds-components.css')  # 점검 도구(t113 등)가 읽는 사본
 s += ('\n<!-- BSS DS v2 컴포넌트 CSS (개발 전달용 파일): ds/tokens.css(DS 전달본 · 페이지에는 이미 들어 있음) → ds/ds-components.css(포털 v2 React에서 생성) → ds/sb-placement.css(시안 전용) -->\n'
       '<style id="sb-ds-layer">/* DS 컴포넌트 CSS는 파일 그대로 · 계층(layer ds)으로만 불러옴: 시안 배치 규칙(숨김 · 위치 · 바깥 여백)이 DS 기본값보다 앞서게. 모양 규칙은 빌드 때 DS 부품에서 빠짐 */\n@import url("ds/ds-components.css") layer(ds);\n</style>\n<link rel="stylesheet" href="ds/sb-placement.css">\n')
-open(B + OUTD + '/sbstudio-sian6.html', 'w').write(s)
+open(B + OUTD + '/' + PAGE, 'w').write(s)
 print('dark-mode token overrides', len(DARK)); print('bytes', len(s), 'style blocks isolated', nb, 'fake ds- renamed', FAKE, 'icons', len(icons))
 
 # ── CSS를 공통 파일로 나눔: css/fonts · tokens(색 · 크기 값의 유일한 출처) · components · studio · layout — ds/split.py
 import runpy
 runpy.run_path(B + 'ds/split.py', run_name='__main__')
 
-# ── 게시본(OUTD=sian6)만: 개발용 화면 목록 삭제(사용자 요청 · 12-04). 어떤 주소(#dev · #dev/번호 포함)로 열어도 일반 화면 · 대문부터.
+# ── 시안 7만: 시안 6과 같은 결과물 위에 포인트 색(보라 → 검정)만 덮어씀 — ds/sian7.py
+if SIAN == '7':
+    import sian7
+    sian7.run(B + OUTD)
+
+# ── 게시본(OUTD=sian6 · sian7)만: 개발용 화면 목록 삭제(사용자 요청 · 12-04). 어떤 주소(#dev · #dev/번호 포함)로 열어도 일반 화면 · 대문부터.
 #    예시 SB 상태 자료(mk-dev-data)는 왼쪽 목록 예시 SB 열기(23차)가 쓰므로 그대로 둠. 점검용 빌드(OUTD=sian6n)는 개발용 목록 유지
-if OUTD == 'sian6':
-    P_ = B + OUTD + '/sbstudio-sian6.html'
+if OUTD == 'sian' + SIAN:
+    P_ = B + OUTD + '/' + PAGE
     pg = open(P_).read()
     def sub1(rx, new, n=1):
         global pg
