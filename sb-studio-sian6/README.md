@@ -121,6 +121,6 @@ node verify.cjs
 ## 게시본 재현 기준
 
 - 포털 main `1708c83`(2026-12-05) 상태에서 이 폴더를 빌드한 결과는 게시본 v45로 올린 파일과 바이트까지 같다(HTML 1개 · CSS 5개). 게시 서비스는 HTML 앞에 기본 틀을, 끝에 닫는 태그(`</body></html>`, v45부터)를 붙여 저장한다 — `ds/wrap.py`의 시험본이 게시본 `index.html`과 바이트까지 같다. harvest를 다시 돌려 만든 `gen2.css`도 같다.
-- 시안 7 게시본(둘째 판 · 게시 버전 3)도 같은 상태에서 `SIAN=7`로 빌드한 결과와 바이트까지 같다(HTML 1개 · CSS 5개, 시험본 `sian7/wrapped/index.html` = 게시본 `index.html`). 시안 6과 다른 것은 `tokens.css` · `studio.css` · `layout.css`와 HTML 제목뿐이다.
+- 시안 7 게시본(셋째 판 · 게시 버전 4)도 같은 상태에서 `SIAN=7`로 빌드한 결과와 바이트까지 같다(HTML 1개 · CSS 5개, 시험본 `sian7/wrapped/index.html` = 게시본 `index.html`). 시안 6과 다른 것은 `tokens.css` · `studio.css` · `layout.css`와 HTML 제목뿐이다.
 - `harvest/out/gen2.css`는 v45 생성본(v43 생성본에 Switch만 더해짐 · 다른 규칙은 그대로), `select-rows.json`은 v43 생성본이다. 포털이 바뀌어도 harvest를 다시 돌리기 전까지는 이 DS CSS를 쓴다. 토큰(`v2/tokens/ds/tokens.css`)과 아이콘은 빌드할 때마다 포털에서 바로 읽는다.
 - Playwright는 Node가 찾는 첫 판을 쓴다. 저장소 루트에서 `npm install`을 해 판이 다른 Playwright가 생기면 브라우저를 못 찾을 수 있다.
