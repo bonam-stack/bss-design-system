@@ -1,5 +1,5 @@
 // 시안 6 · 7 색 차이 찾기: python3 ds/srv.py node ds/_s7same.js [테마들=light,dark] [폭=1600] [항목] [결과 json]  (env PORT=8765 · MODE=sb|all)
-//   항목: 비우면 개발용 화면 목록 전부 + bp + node + area · blk · gap. '3-9' · '3,9,60' · 'bp,node'처럼 고를 수 있음
+//   항목: 비우면 개발용 화면 목록 전부 + bp + area · blk · gap + node(노드형을 연 뒤에는 일반 SB 화면으로 못 돌아가 맨 끝). '3-9' · '3,9,60' · 'bp,node'처럼 고를 수 있음
 //     bp   = UI 교체 창(목록 23)에서 첫 후보의 '속성 ›' → 버튼 속성 창(큰 미리보기 · variants 비교 · 고르기 타일)
 //     node = 노드형 SB 확인 시연(부가서비스 가입) → 노드형 SB 화면 확대
 //     area · blk · gap = SB 화면(목록 20)에서 보기 설정 '배지 연결영역' · '패턴/컴포넌트 보기' · '패턴 간격보기'를 차례로 켬(켠 채로 다음 것)
@@ -72,7 +72,7 @@ function grab(arg) {
     const [p6, p7] = [await mk(6), await mk(7)];
     const N = await p6.evaluate(() => document.querySelectorAll('[data-dv-go]').length);
     const items = [{ n: 0 }];
-    for (const t of (RANGE || `1-${N},bp,node,area,blk,gap`).split(',')) {
+    for (const t of (RANGE || `1-${N},bp,area,blk,gap,node`).split(',')) {
       if (GO[t]) { items.push({ n: t }); continue; }
       let [a, z] = t.split('-').map(Number); z = z || a; for (let i = a; i <= z; i++) items.push({ n: i });
     }
