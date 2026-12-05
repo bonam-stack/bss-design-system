@@ -6,7 +6,7 @@
 # DS 부품 = ds- 클래스가 있는 요소 · Dim(data-part="dim") · 잎 컴포넌트(Button · Tabs · Checkbox …) 안의 모든 요소
 import re
 
-LEAF = ['button', 'snackbar', 'tabs', 'checkbox', 'radio', 'text-field', 'search-field', 'text-area', 'password-field', 'filter-chip', 'tag', 'badge', 'tooltip', 'toast', 'select', 'date-field', 'date-picker', 'calendar']
+LEAF = ['button', 'snackbar', 'tabs', 'checkbox', 'radio', 'switch', 'text-field', 'search-field', 'text-area', 'password-field', 'filter-chip', 'tag', 'badge', 'tooltip', 'toast', 'select', 'date-field', 'date-picker', 'calendar']
 _IN = ':is(' + ','.join('.ds-%s__root' % x for x in LEAF) + ') *'
 # 모양 선언이 빠지는 곳: ds- 클래스가 있는 요소 · Dim · 잎 컴포넌트 안 모든 요소
 LOOK_EXC = ':where(:not([class^="ds-"],[class*=" ds-"],[data-part="dim"],%s))' % _IN

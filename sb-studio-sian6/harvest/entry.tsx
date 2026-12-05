@@ -3,6 +3,7 @@ export { Tabs } from '@v2/src/ds/components/Tabs';
 export { Checkbox } from '@v2/src/ds/components/Checkbox';
 export { Radio } from '@v2/src/ds/components/Radio';
 export { RadioGroup } from '@v2/src/ds/components/RadioGroup';
+export { Switch } from '@v2/src/ds/components/Switch';
 export { TextField } from '@v2/src/ds/components/TextField';
 export { TextArea } from '@v2/src/ds/components/TextArea';
 export { PasswordField } from '@v2/src/ds/components/PasswordField';

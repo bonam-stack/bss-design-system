@@ -1,7 +1,7 @@
 /* BSS DS v2 컴포넌트 CSS — 자동 생성 파일(손으로 고치지 않음)
    만든 방법: 디자인 포털 v2 React 컴포넌트(v2/src/ds/components)를 props 조합마다 실제로 그려(renderToStaticMarkup)
    인라인 스타일을 모으고, 값이 어느 props에 따라 바뀌는지 찾아 클래스 규칙으로 옮김(harvest/gen2.cjs).
-   검사: 같은 조합을 React 인라인 스타일로 그린 것과 이 CSS로 그린 것의 계산값이 모든 요소 · 속성에서 같음(harvest/verify.cjs, 3514개 조합)
+   검사: 같은 조합을 React 인라인 스타일로 그린 것과 이 CSS로 그린 것의 계산값이 모든 요소 · 속성에서 같음(harvest/verify.cjs, 3562개 조합)
    값: DS 토큰(v2/tokens/ds/tokens.css)만. 이 파일 앞에 tokens.css를 불러야 한다. 헥스 없음. px는 포털 코드에 적힌 값뿐
      (shared.tsx visuallyHidden의 1px 숨김 입력 · Snackbar.tsx의 Figma 예시 폭 506 — 쓰는 쪽이 style로 바꾸는 값,
       DateField.tsx 모드 · 사이즈별 최소 너비 136 · 132 · 120 · 212 · 200 · 188 · 248 · 236 · 220 · 396 · 376 · 352 — DS 명세 dateFieldWidth 구현값, 너비 토큰 없음)
@@ -356,6 +356,36 @@
 .ds-radio__root:active:has(> input:not(:disabled)) > .ds-radio__radio > span:not([class]):not([data-part]):not([role]):not([aria-hidden]){background:var(--radio-checked-dot-color-bg-pressed)}
 .ds-radio__root:has(> input:disabled) > .ds-radio__radio > span:not([class]):not([data-part]):not([role]):not([aria-hidden]){background:var(--radio-checked-dot-color-bg-disabled)}
 .ds-radio__root:has(> input:not(:checked)) > .ds-radio__radio > span:not([class]):not([data-part]):not([role]):not([aria-hidden]){display:none}
+
+/* ── Switch */
+.ds-switch__root{position:relative;display:inline-flex;align-items:center;flex-shrink:0;box-sizing:border-box;padding:var(--switch-space-padding-y) var(--switch-space-padding-x);border-radius:var(--switch-radius);user-select:none}
+.ds-switch__root:has(> input:not(:checked)){justify-content:flex-start}
+.ds-switch__root:has(> input:checked){justify-content:flex-end}
+.ds-switch__root.ds-switch--large{width:var(--switch-large-size-width);height:var(--switch-large-size-height)}
+.ds-switch__root.ds-switch--medium{width:var(--switch-medium-size-width);height:var(--switch-medium-size-height)}
+.ds-switch__root.ds-switch--small{width:var(--switch-small-size-width);height:var(--switch-small-size-height)}
+.ds-switch__root:not(:hover):not(:active):has(> input:not(:disabled)),
+.ds-switch__root:hover:not(:active):has(> input:not(:disabled)),
+.ds-switch__root:active:has(> input:not(:disabled)){cursor:pointer}
+.ds-switch__root:has(> input:disabled){cursor:not-allowed}
+.ds-switch__root:has(> input:not(:checked)):not(:hover):not(:active):has(> input:not(:disabled)){background:var(--switch-color-bg-default)}
+.ds-switch__root:has(> input:not(:checked)):hover:not(:active):has(> input:not(:disabled)){background:var(--switch-color-bg-hover)}
+.ds-switch__root:has(> input:not(:checked)):active:has(> input:not(:disabled)){background:var(--switch-color-bg-pressed)}
+.ds-switch__root:has(> input:not(:checked)):has(> input:disabled){background:var(--switch-color-bg-disabled)}
+.ds-switch__root:has(> input:checked):not(:hover):not(:active):has(> input:not(:disabled)){background:var(--switch-checked-color-bg-default)}
+.ds-switch__root:has(> input:checked):hover:not(:active):has(> input:not(:disabled)){background:var(--switch-checked-color-bg-hover)}
+.ds-switch__root:has(> input:checked):active:has(> input:not(:disabled)){background:var(--switch-checked-color-bg-pressed)}
+.ds-switch__root:has(> input:checked):has(> input:disabled){background:var(--switch-checked-color-bg-disabled)}
+.ds-switch__root > input[role="switch"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ds-switch__root > span[data-part="thumb"]{flex-shrink:0;border-radius:var(--switch-thumb-radius);background:var(--switch-thumb-color-bg-default);box-shadow:var(--shadow-xsmall)}
+.ds-switch__root.ds-switch--large > span[data-part="thumb"]{width:var(--switch-large-thumb-size);height:var(--switch-large-thumb-size)}
+.ds-switch__root.ds-switch--medium > span[data-part="thumb"]{width:var(--switch-medium-thumb-size);height:var(--switch-medium-thumb-size)}
+.ds-switch__root.ds-switch--small > span[data-part="thumb"]{width:var(--switch-small-thumb-size);height:var(--switch-small-thumb-size)}
+.ds-switch__root > span[data-part="focusRing"]{position:absolute;inset:calc(-1 * var(--focus-ring-space-offset));outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);pointer-events:none}
+.ds-switch__root.ds-switch--large > span[data-part="focusRing"]{border-radius:var(--switch-large-focus-ring-radius)}
+.ds-switch__root.ds-switch--medium > span[data-part="focusRing"]{border-radius:var(--switch-medium-focus-ring-radius)}
+.ds-switch__root.ds-switch--small > span[data-part="focusRing"]{border-radius:var(--switch-small-focus-ring-radius)}
+.ds-switch__root:not(:has(> input:focus-visible)) > span[data-part="focusRing"]{display:none}
 
 /* ── TextField */
 .ds-text-field__root{display:inline-flex;flex-direction:column;gap:var(--text-field-label-space-gap);width:100%;min-width:calc(var(--size-40) * 3)}

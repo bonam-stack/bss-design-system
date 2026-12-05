@@ -21,6 +21,7 @@ function samples() {
   // 탭: 1~6개 · 고른 탭 아무 자리 · 개수 표시 켬/끔 · 개수 있는 탭 아무 조합
   for (let n = 1; n <= 6; n++) for (let v = 0; v < n; v++) for (const sc of [false, true]) for (let m = 0; m < (sc ? 1 << n : 1); m++) push(R('Tabs', { items: Array.from({ length: n }, (_, i) => ({ value: String(i), label: 'T' + i, ...(sc && (m >> i & 1) ? { count: 3 } : {}) })), value: String(v), showCount: sc, className: 'ds-tabs__root ds-tabs--underline ds-tabs--medium' }));
   for (const [C, c] of [['Checkbox', 'checkbox'], ['Radio', 'radio']]) for (const sel of ['unchecked', 'checked']) for (const sl of [true, false]) push(R(C, { selection: sel, label: 'L', showLabel: sl, className: `ds-${c}__root ds-${c}--medium` }));
+  for (const sz of ['large', 'medium', 'small']) for (const sel of ['unchecked', 'checked']) push(R('Switch', { selection: sel, size: sz, className: `ds-switch__root ds-switch--${sz}` }));
   for (const [C, c] of [['TextField', 'text-field'], ['SearchField', 'search-field'], ['TextArea', 'text-area'], ['PasswordField', 'password-field']]) for (const v of ['', 'V']) for (const sl of [false, true]) for (const sh of [false, true]) push(R(C, { defaultValue: v, showLabel: sl, label: 'L', showHelperText: sh, helperText: 'H', width: '100%', className: `ds-${c}__root` + (c === 'text-area' ? '' : ` ds-${c}--medium`) + ` ds-${c}--none` }));
   for (const sz of ['large', 'medium', 'small']) for (const sl of [false, true]) for (const sh of [false, true]) push(R('Select', { size: sz, options: ['A', 'B'], defaultValue: 'A', showLabel: sl, label: 'L', showHelperText: sh, helperText: 'H', width: '100%', className: `ds-select__root ds-select--${sz} ds-select--none` }));
   push(R('FilterChip', { label: 'L', size: 'medium', className: 'ds-filter-chip__root ds-filter-chip--medium' }));
@@ -44,7 +45,7 @@ function samples() {
 }
 // 페이지 안에서 도는 뼈대 함수
 const SK = function () {
-  const KINDS = ['modal', 'dialog', 'popover', 'viewer-modal', 'side-panel', 'snackbar', 'tabs', 'checkbox', 'radio', 'text-field', 'search-field', 'text-area', 'password-field', 'filter-chip', 'tag', 'badge', 'tooltip', 'toast', 'select', 'progress-bar'];
+  const KINDS = ['modal', 'dialog', 'popover', 'viewer-modal', 'side-panel', 'snackbar', 'tabs', 'checkbox', 'radio', 'switch', 'text-field', 'search-field', 'text-area', 'password-field', 'filter-chip', 'tag', 'badge', 'tooltip', 'toast', 'select', 'progress-bar'];
   function kindOf(el) {
     if (!el || !el.classList) return null;
     if (el.matches('div[data-part="dim"]')) return 'dim';
@@ -75,7 +76,7 @@ const SK = function () {
   function parts(el, k) {
     const miss = [];
     const fr = x => [...x.children].filter(c => c.matches('[data-part="focusRing"]'));
-    if (/^button-/.test(k) || k === 'filter-chip' || k === 'checkbox' || k === 'radio') { const f = fr(el); if (f.length !== 1 || el.lastElementChild !== f[0]) miss.push('포커스 링(마지막 자식 1개)'); }
+    if (/^button-/.test(k) || k === 'filter-chip' || k === 'checkbox' || k === 'radio' || k === 'switch') { const f = fr(el); if (f.length !== 1 || el.lastElementChild !== f[0]) miss.push('포커스 링(마지막 자식 1개)'); }
     if (k === 'tabs') [...el.children].forEach((t, i) => { const f = fr(t); if (f.length !== 1 || t.lastElementChild !== f[0]) miss.push('탭' + (i + 1) + ' 포커스 링'); });
     if (k === 'checkbox' && !el.querySelector(':scope>.ds-checkbox__checkbox>span[aria-hidden="true"]>svg')) miss.push('체크 표시');
     if (k === 'radio' && !el.querySelector(':scope>.ds-radio__radio>span')) miss.push('라디오 점');
@@ -98,7 +99,7 @@ const SK = function () {
     if (k === 'tooltip' || k === 'toast') { }
     return miss;
   }
-  const SEL = '.ds-progress-bar__root,.ds-snackbar__root,.ds-modal__root,.ds-dialog__root,.ds-popover__root,.ds-viewer-modal__root,.ds-side-panel__root,.ds-tabs__root,.ds-checkbox__root,.ds-radio__root,.ds-text-field__root,.ds-search-field__root,.ds-text-area__root,.ds-password-field__root,.ds-filter-chip__root,.ds-select__root,.ds-tag__root,.ds-badge__root,.ds-tooltip__root,.ds-toast__root,.ds-button__root,div[data-part="dim"]';
+  const SEL = '.ds-progress-bar__root,.ds-snackbar__root,.ds-modal__root,.ds-dialog__root,.ds-popover__root,.ds-viewer-modal__root,.ds-side-panel__root,.ds-tabs__root,.ds-checkbox__root,.ds-radio__root,.ds-switch__root,.ds-text-field__root,.ds-search-field__root,.ds-text-area__root,.ds-password-field__root,.ds-filter-chip__root,.ds-select__root,.ds-tag__root,.ds-badge__root,.ds-tooltip__root,.ds-toast__root,.ds-button__root,div[data-part="dim"]';
   function scan(root) {
     return [...(root || document).querySelectorAll(SEL)].filter(e => !e.closest('#mk-dv,#mk-dv-btn,#s4-nods-lg') && !(e.hidden && !e.firstElementChild)).map(e => { // 열기 전 빈 자리(hidden · 자식 없음)는 React에서 그리지 않는 상태라 뺌
       const k = kindOf(e); const id = e.id || (e.closest('[id]') || {}).id || '';
@@ -135,7 +136,7 @@ const SK = function () {
     const py = JSON.parse(require('child_process').execSync(`python3 -c "import sys,json;sys.path.insert(0,'${__dirname}');import dsm;print(json.dumps([dsm.button('L','square','primary','xlarge'),dsm.button('L','round','base','large',lead='line/search'),dsm.button('L','text','accent',trail='line/search'),dsm.button(type='icon',app='base',size='large',aria='x'),dsm.button(type='iconPlain',size='medium',aria='x'),dsm.field('text','medium','none','id=a','p'),dsm.field('search','medium','none','','p'),dsm.field('area','medium','none','','p'),dsm.checkbox('L','checked'),dsm.checkbox('L','',kind='radio'),dsm.tabs([('A','',True),('B','',False),('C','',False)]),dsm.filter_chip('L'),dsm.tag('L'),dsm.modal('small',dsm.title('modal','T','t'),'x','', dsm.button('a'),dsm.close('modal')),dsm.modal('small',dsm.title('modal','T','t'),'x',close_html=dsm.close('modal'),footer=False),dsm.dialog('t','T','m','M','a','b'),dsm.popover('top',dsm.title('popover','T','t','h3'),'x',dsm.close('popover',size='small')),dsm.popover('bottom',dsm.title('popover','T','t','h3'),'x',arrow=False),dsm.modal(None,dsm.title('viewer-modal','T','t'),'x','',dsm.button('a'),dsm.close('viewer-modal'),comp='viewer-modal'),dsm.snackbar('T','A'),dsm.snackbar('T','A',close_attrs=''),dsm.snackbar('T',None),dsm.tooltip('T'),dsm.toast('M')]))"`).toString());
     const dsmjs = fs.readFileSync(__dirname + '/dsm.js', 'utf8').replace('"@@DSICONS@@"', JSON.stringify(Object.fromEntries(['line/close', 'line/search', 'filled/close-circle', 'line/drag-handle', 'line/check-box'].map(n => [n, global.__ICONS[`../../icons/svg/${n}.svg`].replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"')]))));
     await p.evaluate(dsmjs);
-    const js = await p.evaluate(() => [DSM.button({ type: 'square', app: 'primary', label: 'L' }), DSM.button({ type: 'round', size: 'large', lead: 'line/search', label: 'L' }), DSM.button({ type: 'text', app: 'accent', trail: 'line/search', label: 'L' }), DSM.button({ type: 'icon', size: 'large', aria: 'x' }), DSM.button({ type: 'iconPlain', size: 'medium', aria: 'x' }), DSM.field('text', { placeholder: 'p' }), DSM.field('search', { placeholder: 'p' }), DSM.field('area', { placeholder: 'p' }), DSM.checkbox('L', 'checked'), DSM.radio('L', ''), DSM.tabs([{ label: 'A', selected: true }, { label: 'B' }, { label: 'C' }]), DSM.filterChip('L'), DSM.tag('L'), DSM.close('modal'), DSM.snackbar('T', 'A'), DSM.snackbar('T', 'A', '', ''), DSM.snackbar('T', null), DSM.tooltip('T'), DSM.toast('M')]);
+    const js = await p.evaluate(() => [DSM.button({ type: 'square', app: 'primary', label: 'L' }), DSM.button({ type: 'round', size: 'large', lead: 'line/search', label: 'L' }), DSM.button({ type: 'text', app: 'accent', trail: 'line/search', label: 'L' }), DSM.button({ type: 'icon', size: 'large', aria: 'x' }), DSM.button({ type: 'iconPlain', size: 'medium', aria: 'x' }), DSM.field('text', { placeholder: 'p' }), DSM.field('search', { placeholder: 'p' }), DSM.field('area', { placeholder: 'p' }), DSM.checkbox('L', 'checked'), DSM.radio('L', ''), DSM.switch('aria-labelledby="x"', 'medium', true), DSM.switch('', 'small', false), DSM.tabs([{ label: 'A', selected: true }, { label: 'B' }, { label: 'C' }]), DSM.filterChip('L'), DSM.tag('L'), DSM.close('modal'), DSM.snackbar('T', 'A'), DSM.snackbar('T', 'A', '', ''), DSM.snackbar('T', null), DSM.tooltip('T'), DSM.toast('M')]);
     let n = 0;
     for (const [lab, list] of [['dsm.py', py], ['dsm.js', js]]) { const items = []; for (const h of list) items.push(...await p.evaluate(h => { const x = document.getElementById('h'); x.innerHTML = h; return __sk.scan(x); }, h)); n += report(items, lab); }
     console.log('\nReact 뼈대 종류:', Object.fromEntries(Object.entries(allowed).map(([k, v]) => [k, v.size])));

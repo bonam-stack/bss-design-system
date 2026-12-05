@@ -71,8 +71,7 @@ _nods = [
     ['#vw-b .vw-r.flt > .dsc-head', '떠 있는 디스크립션 창', '끌어 옮기는 떠 있는 창 없음(SidePanel은 옆 고정)'],
     ['.box.gen .g-rail, .box.gen .gf-ck, .box.gen .gf-st, #vw-b .mk-sx-info, #mk-new .mk-bar', '생성 단계 줄 · 숫자 칸 · 화면 정보 · 상태 줄', 'Steps에 단계 이름 칸 없음 · DataItem 컴포넌트 없음'],
     ['#mk-nw-dom > .mk-dom', '업무 영역 표시 · 변경', '값 표시 + 변경 단추 조합 없음(Select와 다름)'],
-    ['#bp68-pane .bpg-t, #bp68-pane .bp68-case', '버튼 속성 고르기 타일(미리보기 · 이름 · 설명)', '미리보기를 품은 선택 타일 없음(FilterChip 라벨은 글자만)'],
-    ['#acc64-p .acc64-sw', '다크 모드 토글(계정 메뉴)', 'Switch 컴포넌트 없음(DS 토큰 --switch-*로 그림)']
+    ['#bp68-pane .bpg-t, #bp68-pane .bp68-case', '버튼 속성 고르기 타일(미리보기 · 이름 · 설명)', '미리보기를 품은 선택 타일 없음(FilterChip 라벨은 글자만)']
   ];"""),
     ("""  var TODO = [
     ['#sk-ov input[type="text"]',""", """  var TODO = [

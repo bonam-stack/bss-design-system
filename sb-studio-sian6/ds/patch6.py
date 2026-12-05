@@ -246,4 +246,21 @@ def run(s, delete_svg):
     s = _one(s, "  agB.addEventListener('click', () => {", "  if (agB) agB.addEventListener('click', () => {")
     s = _one(s, "    const v = String(chatOpen()); if (agB.getAttribute('aria-pressed') !== v) agB.setAttribute('aria-pressed', v);",
              "    if (agB) { const v = String(chatOpen()); if (agB.getAttribute('aria-pressed') !== v) agB.setAttribute('aria-pressed', v); }")
+    # 15) v45 · 12/05
+    #  a) 계정 메뉴 다크 모드 토글 = 포털 DS Switch(채팅 '도글은 디자인 포탈에 있는걸로 바꿔죠'). v33 때는 포털에 Switch가 없어 토큰으로 그렸음(13b).
+    #     크기 medium(50×28) = v33 토글과 같은 크기(포털 기본값은 large 58×32). 글자 '다크 모드'는 컴포넌트 밖 옆 글(aria-labelledby) — 포털 가이드대로
+    #     마크업 DSM.switch(React Switch.tsx와 같은 구조 · ds/t112.js 대조), 모양 harvest 생성 CSS(.ds-switch__root, React 계산값 대조)
+    s = _one(s, "  const myBtn = ([id, nm]) => window.DSM ? DSM.button({ type: 'text', app: 'base', label: esc(nm), attrs: `data-acc64-go=\"${id}\"` }) : `<button type=\"button\" data-acc64-go=\"${id}\">${esc(nm)}</button>`;",
+             "  const myBtn = ([id, nm]) => window.DSM ? DSM.button({ type: 'text', app: 'base', label: esc(nm), attrs: `data-acc64-go=\"${id}\"` }) : `<button type=\"button\" data-acc64-go=\"${id}\">${esc(nm)}</button>`;\n"
+             "  /* v45: 다크 모드 = 포털 DS Switch medium(v33 토글과 같은 50×28). 켬 = 지금 다크 */\n"
+             "  const darkSw = () => { const on = document.documentElement.getAttribute('data-theme') === 'dark', at = 'data-acc64=\"dark\" aria-labelledby=\"acc64-dm-l\"'; return window.DSM && DSM.switch ? DSM.switch(at, 'medium', on) : `<input type=\"checkbox\" role=\"switch\" ${at}${on ? ' checked' : ''}>`; };")
+    s = _one(s, "<span class=\"acc64-dm-l\" id=\"acc64-dm-l\">다크 모드</span><button type=\"button\" role=\"switch\" class=\"acc64-sw\" data-acc64=\"dark\" aria-labelledby=\"acc64-dm-l\" aria-checked=\"${document.documentElement.getAttribute('data-theme') === 'dark'}\"><span aria-hidden=\"true\"></span></button></div>",
+             "<span class=\"acc64-dm-l\" id=\"acc64-dm-l\">다크 모드</span>${darkSw()}</div>")
+    #  b) 켜고 끄기는 click이 아니라 change로: Switch 뿌리가 label이라 트랙을 누르면 click이 두 번(label → 안쪽 input) 옴. Space 키도 change
+    s = _one(s, "    const dk = e.target.closest('[data-acc64=\"dark\"]');\n"
+                "    if(dk){ const on = dk.getAttribute('aria-checked') !== 'true'; if(window.sbTheme) window.sbTheme.set(on ? 'dark' : 'light'); dk.setAttribute('aria-checked', String(on)); return; }\n", "")
+    s = _one(s, "  document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#acc64-p') && !$('#acc64-p').hidden){ open(false); $('#acc64').focus(); } });\n",
+             "  document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#acc64-p') && !$('#acc64-p').hidden){ open(false); $('#acc64').focus(); } });\n"
+             "  document.addEventListener('change', e => { const dk = e.target.closest && e.target.closest('#acc64-p input[data-acc64=\"dark\"]'); if(dk && window.sbTheme) window.sbTheme.set(dk.checked ? 'dark' : 'light'); }); /* v45: DS Switch 켬 · 끔 = 다크 · 라이트 */\n")
+    #  c) 옛 토글 CSS(.acc64-sw)는 sb-placement.css에서 지움 · DS 미사용 표시 목록(build.py _nods)에서 '다크 모드 토글' 줄 뺌
     return s

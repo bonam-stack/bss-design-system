@@ -190,15 +190,7 @@ html.s4-nods-on svg[data-nods="todo"]{outline:2px dashed var(--color-bg-warning-
 #acc64-p .acc64-go{display:flex;flex-wrap:wrap;gap:var(--space-16)}
 #acc64-p .acc64-dm{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
 #acc64-p .acc64-dm-l{font:var(--font-label-14-600);letter-spacing:var(--font-label-14-600-letter-spacing);color:var(--color-fg-neutral-strongest)}
-.acc64-sw{position:relative;display:inline-flex;align-items:center;flex:none;box-sizing:border-box;width:var(--switch-medium-size-width);height:var(--switch-medium-size-height);margin:0;padding:var(--switch-space-padding-y) var(--switch-space-padding-x);border:0;border-radius:var(--switch-radius);background:var(--switch-color-bg-default);cursor:pointer}
-.acc64-sw:hover{background:var(--switch-color-bg-hover)}
-.acc64-sw:active{background:var(--switch-color-bg-pressed)}
-.acc64-sw[aria-checked="true"]{background:var(--switch-checked-color-bg-default)}
-.acc64-sw[aria-checked="true"]:hover{background:var(--switch-checked-color-bg-hover)}
-.acc64-sw[aria-checked="true"]:active{background:var(--switch-checked-color-bg-pressed)}
-.acc64-sw>span{width:var(--switch-medium-thumb-size);height:var(--switch-medium-thumb-size);border-radius:var(--switch-thumb-radius);background:var(--switch-thumb-color-bg-default)}
-.acc64-sw[aria-checked="true"]>span{margin-left:auto}
-.acc64-sw:focus-visible{outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);outline-offset:var(--focus-ring-border-width)}
+/* v45: 다크 모드 토글 = 포털 DS Switch(.ds-switch__root, 생성 CSS) — 옛 토큰 그림(.acc64-sw) 규칙 지움 */
 /* v33 SB 화면 이름 줄 펼치기 단추(채팅 캡처): 넘칠 때만. 앞에 세로 구분선, 누름 영역 28(아이콘 20) · 첫 칩 줄 가운데 */
 #vw-b .stx>.sb-stx-fw{display:none;flex:none;align-self:flex-start;align-items:center;gap:var(--space-8);margin-left:var(--space-4);padding-left:var(--space-8);border-left:var(--border-width-thin) solid var(--color-border-neutral-faint)}
 #vw-b .stx.sb-stx-has>.sb-stx-fw{display:inline-flex}

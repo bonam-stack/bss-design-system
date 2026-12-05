@@ -286,6 +286,17 @@ for (const [C, comp] of [['Checkbox', 'checkbox'], ['Radio', 'radio']]) {
   });
 }
 
+// Switch(v45): 뿌리 label[data-part=switch] > 숨은 input[role=switch] + 손잡이(thumb) + 포커스 링. 켬 · 상태 · 포커스는 안쪽 input으로(:has)
+// 글자 칸 없음(컴포넌트 밖 옆 글 · aria-label). 손잡이 자리(justify-content) · 바탕색이 켬 · 상태에 따라 바뀜
+{
+  const dims = { size: ['large', 'medium', 'small'], selection: ['unchecked', 'checked'], state: ['default', 'hover', 'pressed', 'disabled'], focus: [false, true] };
+  const rows = combos(dims).map(asg => { const t = R('Switch', { size: asg.size, selection: asg.selection, state: asg.state, showFocus: asg.focus, className: `ds-switch__root ds-switch--${asg.size}` }); return { asg, html: LAST, parts: harvest(t) }; });
+  units.push({
+    title: 'Switch', comp: 'switch', name: 'switch', dims: Object.keys(dims), dyn: new Set(['selection', 'state', 'focus']), rows,
+    sel: a => '.ds-switch__root' + (a.size ? `.ds-switch--${a.size}` : '') + (a.selection ? (a.selection === 'checked' ? ':has(> input:checked)' : ':has(> input:not(:checked))') : '') + (a.state ? CST[a.state] : '') + (a.focus === undefined ? '' : a.focus ? ':has(> input:focus-visible)' : ':not(:has(> input:focus-visible))'),
+  });
+}
+
 // 입력 칸(TextField · SearchField · TextArea): 상태 우선순위 disabled > readOnly > focus > hover > (값 있음 entered) > default
 // 값 있음 = input:not(:placeholder-shown) (정적 HTML에서는 input에 placeholder=" "를 두어 판정. 보이는 자리표시 글은 React처럼 span)
 const F = (tag) => {

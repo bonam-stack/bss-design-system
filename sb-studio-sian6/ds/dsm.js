@@ -33,6 +33,14 @@
   function radio(label, attrs, size) {
     return '<label data-part="radio" class="ds-radio__root ds-radio--' + (size || 'medium') + '"><input type="radio"' + a(attrs) + '><span class="ds-radio__radio"><span></span></span><span class="ds-radio__label">' + label + '</span>' + FR + '</label>';
   }
+  /* Switch(v45): 뿌리 label[data-part=switch] > 숨은 input[role=switch] + 손잡이(thumb) + 포커스 링 — React Switch.tsx와 같은 구조.
+     글자는 컴포넌트 밖: attrs에 aria-labelledby(옆 글 id) 또는 aria-label. 둘 다 없으면 React 기본값 aria-label '설정' */
+  function switchEl(attrs, size, on) {
+    var at = a(attrs);
+    return '<label data-part="switch" class="ds-switch__root ds-switch--' + (size || 'large') + '"><input' + (/\saria-label(ledby)?=/.test(at) ? '' : ' aria-label="설정"') + at + ' type="checkbox" role="switch"' + (on ? ' checked' : '') + ' aria-checked="' + (on ? 'true' : 'false') + '"><span data-part="thumb" aria-hidden="true"></span>' + FR + '</label>';
+  }
+  /* 켬 · 끔이 바뀌면 aria-checked를 checked와 맞춤(React: aria-checked={on}) */
+  document.addEventListener('change', function (e) { var t = e.target; if (t && t.matches && t.matches('.ds-switch__root > input[role="switch"]')) t.setAttribute('aria-checked', t.checked ? 'true' : 'false'); }, true);
   /* items: [{label, attrs, selected}] */
   function tabs(items, type, size, attrs) {
     var n = items.length;
@@ -296,5 +304,5 @@
     var i = e.target; if (!i || !i.matches || !i.matches('.ds-date-field__root input[data-key]')) return;
     var f = fmtDigits(i.value, /time$|Time$/.test(i.getAttribute('data-key')) ? 'time' : 'date'); if (i.value !== f) i.value = f;
   }, true);
-  window.DSM = { badge: badge, tooltip: tooltip, toast: toast, snackbar: snackbar,  svg: svg, icon: icon, button: button, close: close, setLabel: setLabel, checkbox: checkbox, radio: radio, tabs: tabs, selectTab: selectTab, filterChip: filterChip, tag: tag, field: field, setPlaceholder: setPlaceholder, esc: esc, dateField: dateField, calendar: calendar, datePicker: datePicker, dateOk: function (x) { return !!dparse(x); } };
+  window.DSM = { badge: badge, tooltip: tooltip, toast: toast, snackbar: snackbar,  svg: svg, icon: icon, button: button, close: close, setLabel: setLabel, checkbox: checkbox, radio: radio, switch: switchEl, tabs: tabs, selectTab: selectTab, filterChip: filterChip, tag: tag, field: field, setPlaceholder: setPlaceholder, esc: esc, dateField: dateField, calendar: calendar, datePicker: datePicker, dateOk: function (x) { return !!dparse(x); } };
 })();

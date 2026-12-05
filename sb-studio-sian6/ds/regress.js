@@ -1,6 +1,6 @@
-// 회귀 점검(v42~v44): python3 ds/srv.py node ds/regress.js [폭,폭…] — 기본 1600,1280,1024,900,390 × 라이트 · 다크
+// 회귀 점검(v42~v45): python3 ds/srv.py node ds/regress.js [폭,폭…] — 기본 1600,1280,1024,900,390 × 라이트 · 다크
 // 폭 × 테마별로 SB 열기 → 두 보기 전환 → 디스크립션 고정/띄움 → UI 교체 → 저장 전 묶음 · 펼침 · 항목 이동 · 되돌리기
-//           → 확대 · 에이전트 → 내보내기 메뉴 → GNB 메뉴 화면들 → 다시 스토리보드. 페이지 오류 · 콘솔 오류 수집
+//           → 확대 · 에이전트 → 내보내기 메뉴 → GNB 메뉴 화면들 → 다시 스토리보드 → 계정 메뉴 다크 모드(DS Switch). 페이지 오류 · 콘솔 오류 수집
 const { chromium } = require('playwright');
 const U = 'http://127.0.0.1:8765/sian6/wrapped/index.html';
 (async () => { const b = await chromium.launch(); let total = 0;
@@ -58,6 +58,13 @@ const U = 'http://127.0.0.1:8765/sian6/wrapped/index.html';
       log.push(`   접힌 GNB로 ${n}곳 이동`);
       await p.locator('header.top .mk-gnb-m').click(); await p.waitForTimeout(400); const sb = p.locator('.mk-gnb-cb:visible', { hasText: '스토리보드' }).first(); if ((await sb.getAttribute('aria-expanded')) !== 'true') { await sb.click(); await p.waitForTimeout(300); }
       await p.locator('.mk-gnb-i:visible', { hasText: '목록' }).first().click(); await p.waitForTimeout(700); });
+    await step('계정 메뉴 다크 모드(DS Switch)', async () => { await p.locator('#acc64').click(); await p.waitForTimeout(400);
+      const sw = p.locator('#acc64-p .acc64-dm > label.ds-switch__root'); if (!(await sw.count())) throw new Error('DS Switch 없음(v45)');
+      const now = () => p.evaluate(() => { const i = document.querySelector('#acc64-p input[role="switch"]'); return { th: document.documentElement.getAttribute('data-theme') || 'light', on: !!i && i.checked, aria: i && i.getAttribute('aria-checked'), open: !document.getElementById('acc64-p').hidden }; });
+      const a = await now(); if (a.on !== (a.th === 'dark')) throw new Error('처음 ' + JSON.stringify(a));
+      await sw.click(); await p.waitForTimeout(300); const b2 = await now(); if (b2.th === a.th || b2.on === a.on || b2.aria !== String(b2.on) || !b2.open) throw new Error('누름 뒤 ' + JSON.stringify(b2));
+      await sw.click(); await p.waitForTimeout(300); const c2 = await now(); if (c2.th !== a.th || c2.on !== a.on) throw new Error('다시 누름 뒤 ' + JSON.stringify(c2));
+      log.push(`   테마 ${a.th} → ${b2.th} → ${c2.th} · 메뉴 열림 유지`); await p.keyboard.press('Escape'); await p.waitForTimeout(300); });
     total += errs.length;
     console.log(`[${W} ${TH}] 오류 ${errs.length}${errs.length ? ' ' + errs.slice(0, 3).join(' | ') : ''}\n  ` + log.join('\n  '));
     await c.close(); }

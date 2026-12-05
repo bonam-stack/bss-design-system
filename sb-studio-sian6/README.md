@@ -2,7 +2,7 @@
 
 BSS SB Studio POC 시안 6을 만드는 원본과 도구다. 결과물은 아티팩트로 게시돼 있다.
 
-- 게시본: https://claude.ai/artifact/Lid4qEwC4i9vkUWhqhggYz (v44, 2026-12-05)
+- 게시본: https://claude.ai/artifact/Lid4qEwC4i9vkUWhqhggYz (v45, 2026-12-05)
 - 이 폴더는 작업 브랜치(`claude/vibrant-mccarthy-ix5xtz`)에만 둔다. **main에 합치지 않는다.**
 - 디자인 포털 빌드(v1 · v2)와 상관없다. 포털 빌드 · 타입 검사는 이 폴더를 읽지 않는다.
 - 포털 v2 폴더(`../v2`)는 **읽기만** 한다(토큰 · 아이콘 · React 컴포넌트). 포털 파일은 고치지 않는다.
@@ -54,7 +54,7 @@ python3 ds/srv.py node ds/regress.js
 ## 게시
 
 1. 같은 아티팩트 주소에 덮어 게시한다. 페이지는 `sian6/sbstudio-sian6.html`, 함께 올릴 파일은 `sian6/css/*.css` 5개(게시 경로 `css/…`)다.
-2. 게시한 뒤 `bash ds/quick.sh pub 'v44 메모'`를 돌린다. 바뀐 CSS 규칙을 `ds/css-log.txt`에 적고 비교 기준을 새로 맞춘다.
+2. 게시한 뒤 `bash ds/quick.sh pub 'v번호 메모'`를 돌린다. 바뀐 CSS 규칙을 `ds/css-log.txt`에 적고 비교 기준을 새로 맞춘다.
 
 ## 포털이 바뀌었을 때 (DS CSS 다시 만들기)
 
@@ -76,6 +76,6 @@ node verify.cjs
 
 ## 게시본 재현 기준
 
-- 포털 main `1708c83`(2026-12-05) 상태에서 이 폴더를 빌드한 결과는 게시본 v44로 올린 파일과 바이트까지 같다(HTML 1개 · CSS 5개). 게시 서비스는 HTML 앞에 기본 틀을 붙여 저장한다(`ds/wrap.py`의 시험본과 같은 틀). harvest를 다시 돌려 만든 `gen2.css`도 같다.
-- `harvest/out/gen2.css` · `select-rows.json`은 v43 때 생성본이다(v44도 같은 것을 씀). 포털이 바뀌어도 harvest를 다시 돌리기 전까지는 v43의 DS CSS를 쓴다. 토큰(`v2/tokens/ds/tokens.css`)과 아이콘은 빌드할 때마다 포털에서 바로 읽는다.
+- 포털 main `1708c83`(2026-12-05) 상태에서 이 폴더를 빌드한 결과는 게시본 v45로 올린 파일과 바이트까지 같다(HTML 1개 · CSS 5개). 게시 서비스는 HTML 앞에 기본 틀을, 끝에 닫는 태그(`</body></html>`, v45부터)를 붙여 저장한다 — `ds/wrap.py`의 시험본이 게시본 `index.html`과 바이트까지 같다. harvest를 다시 돌려 만든 `gen2.css`도 같다.
+- `harvest/out/gen2.css`는 v45 생성본(v43 생성본에 Switch만 더해짐 · 다른 규칙은 그대로), `select-rows.json`은 v43 생성본이다. 포털이 바뀌어도 harvest를 다시 돌리기 전까지는 이 DS CSS를 쓴다. 토큰(`v2/tokens/ds/tokens.css`)과 아이콘은 빌드할 때마다 포털에서 바로 읽는다.
 - Playwright는 Node가 찾는 첫 판을 쓴다. 저장소 루트에서 `npm install`을 해 판이 다른 Playwright가 생기면 브라우저를 못 찾을 수 있다.

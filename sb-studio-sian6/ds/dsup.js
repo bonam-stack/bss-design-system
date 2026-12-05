@@ -281,7 +281,7 @@
   /* ── Checkbox · Radio(medium): 실제 input은 그대로 두고(동작 · 이벤트 연결 유지) 둘레를 React 구조로.
      input이 글자와 함께 label 안에 있으면 그 label이 뿌리, 글자 없는 input이면 새 label로 감싸고 이름은 aria-label로(React showLabel=false와 같음).
      role="radiogroup" 묶음(안이 라디오 label뿐)은 RadioGroup 뿌리로 */
-  var CK_SKIP = '.mk-cv-node, .sb-context-menu';
+  var CK_SKIP = '.mk-cv-node, .sb-context-menu, .ds-switch__root'; /* v45: DS Switch 안 숨은 input(role=switch)은 Checkbox로 바꾸지 않음 */
   var FR2 = '<span aria-hidden="true" data-part="focusRing"></span>';
   function ckIntact(root, comp, inp) {
     var k = root.children; if (k[0] !== inp) return false;

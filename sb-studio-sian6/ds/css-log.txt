@@ -13028,3 +13028,85 @@
 +  
 -  /* 767 이하(같은 채팅): 상단 '에이전트' · ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js) 대화를 바로 쓸 수 있게
 +  /* 767 이하(같은 채팅): ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js · v44에 GNB '에이전트' 단추 삭제) 대화를 바로 쓸 수 있게
+## 2026-12-05 v45 계정 메뉴 다크 모드 토글 → 포털 DS Switch(medium) · 생성 CSS에 Switch 추가 · 옛 .acc64-sw 규칙 삭제 · components.css
+-     검사: 같은 조합을 React 인라인 스타일로 그린 것과 이 CSS로 그린 것의 계산값이 모든 요소 · 속성에서 같음(harvest/verify.cjs, 3514개 조합)
++     검사: 같은 조합을 React 인라인 스타일로 그린 것과 이 CSS로 그린 것의 계산값이 모든 요소 · 속성에서 같음(harvest/verify.cjs, 3562개 조합)
++  
++  
++  /* ── Switch */
++  .ds-switch__root{position:relative;display:inline-flex;align-items:center;flex-shrink:0;box-sizing:border-box;padding:var(--switch-space-padding-y) var(--switch-space-padding-x);border-radius:var(--switch-radius);user-select:none
++  
++  .ds-switch__root:has(> input:not(:checked)){justify-content:flex-start
++  
++  .ds-switch__root:has(> input:checked){justify-content:flex-end
++  
++  .ds-switch__root.ds-switch--large{width:var(--switch-large-size-width);height:var(--switch-large-size-height)
++  
++  .ds-switch__root.ds-switch--medium{width:var(--switch-medium-size-width);height:var(--switch-medium-size-height)
++  
++  .ds-switch__root.ds-switch--small{width:var(--switch-small-size-width);height:var(--switch-small-size-height)
++  
++  .ds-switch__root:not(:hover):not(:active):has(> input:not(:disabled)),
++  .ds-switch__root:hover:not(:active):has(> input:not(:disabled)),
++  .ds-switch__root:active:has(> input:not(:disabled)){cursor:pointer
++  
++  .ds-switch__root:has(> input:disabled){cursor:not-allowed
++  
++  .ds-switch__root:has(> input:not(:checked)):not(:hover):not(:active):has(> input:not(:disabled)){background:var(--switch-color-bg-default)
++  
++  .ds-switch__root:has(> input:not(:checked)):hover:not(:active):has(> input:not(:disabled)){background:var(--switch-color-bg-hover)
++  
++  .ds-switch__root:has(> input:not(:checked)):active:has(> input:not(:disabled)){background:var(--switch-color-bg-pressed)
++  
++  .ds-switch__root:has(> input:not(:checked)):has(> input:disabled){background:var(--switch-color-bg-disabled)
++  
++  .ds-switch__root:has(> input:checked):not(:hover):not(:active):has(> input:not(:disabled)){background:var(--switch-checked-color-bg-default)
++  
++  .ds-switch__root:has(> input:checked):hover:not(:active):has(> input:not(:disabled)){background:var(--switch-checked-color-bg-hover)
++  
++  .ds-switch__root:has(> input:checked):active:has(> input:not(:disabled)){background:var(--switch-checked-color-bg-pressed)
++  
++  .ds-switch__root:has(> input:checked):has(> input:disabled){background:var(--switch-checked-color-bg-disabled)
++  
++  .ds-switch__root > input[role="switch"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap
++  
++  .ds-switch__root > span[data-part="thumb"]{flex-shrink:0;border-radius:var(--switch-thumb-radius);background:var(--switch-thumb-color-bg-default);box-shadow:var(--shadow-xsmall)
++  
++  .ds-switch__root.ds-switch--large > span[data-part="thumb"]{width:var(--switch-large-thumb-size);height:var(--switch-large-thumb-size)
++  
++  .ds-switch__root.ds-switch--medium > span[data-part="thumb"]{width:var(--switch-medium-thumb-size);height:var(--switch-medium-thumb-size)
++  
++  .ds-switch__root.ds-switch--small > span[data-part="thumb"]{width:var(--switch-small-thumb-size);height:var(--switch-small-thumb-size)
++  
++  .ds-switch__root > span[data-part="focusRing"]{position:absolute;inset:calc(-1 * var(--focus-ring-space-offset));outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);pointer-events:none
++  
++  .ds-switch__root.ds-switch--large > span[data-part="focusRing"]{border-radius:var(--switch-large-focus-ring-radius)
++  
++  .ds-switch__root.ds-switch--medium > span[data-part="focusRing"]{border-radius:var(--switch-medium-focus-ring-radius)
++  
++  .ds-switch__root.ds-switch--small > span[data-part="focusRing"]{border-radius:var(--switch-small-focus-ring-radius)
++  
++  .ds-switch__root:not(:has(> input:focus-visible)) > span[data-part="focusRing"]{display:none
+## 2026-12-05 v45 계정 메뉴 다크 모드 토글 → 포털 DS Switch(medium) · 생성 CSS에 Switch 추가 · 옛 .acc64-sw 규칙 삭제 · studio.css
+  (기계적 변경이라 줄 목록 대신 요약) 격리 선택자 :where(:not(… :is(잎 컴포넌트 뿌리) *))에 Switch 뿌리 '.ds-switch__root,'가 7,073곳 들어감 — ds/css_iso.py LEAF에 'switch' 추가.
+  선언 · 다른 선택자 변화 없음. 확인: v45 studio.css에서 '.ds-radio__root,.ds-switch__root,' → '.ds-radio__root,'로 되돌리면 v44 게시본과 sha256 같음(c325be0d…)
+## 2026-12-05 v45 계정 메뉴 다크 모드 토글 → 포털 DS Switch(medium) · 생성 CSS에 Switch 추가 · 옛 .acc64-sw 규칙 삭제 · layout.css
+-  .acc64-sw{position:relative;display:inline-flex;align-items:center;flex:none;box-sizing:border-box;width:var(--switch-medium-size-width);height:var(--switch-medium-size-height);margin:0;padding:var(--switch-space-padding-y) var(--switch-space-padding-x);border:0;border-radius:var(--switch-radius)
+-  
+-  .acc64-sw:hover{background:var(--switch-color-bg-hover)
+-  
+-  .acc64-sw:active{background:var(--switch-color-bg-pressed)
+-  
+-  .acc64-sw[aria-checked="true"]{background:var(--switch-checked-color-bg-default)
+-  
+-  .acc64-sw[aria-checked="true"]:hover{background:var(--switch-checked-color-bg-hover)
+-  
+-  .acc64-sw[aria-checked="true"]:active{background:var(--switch-checked-color-bg-pressed)
+-  
+-  .acc64-sw>span{width:var(--switch-medium-thumb-size);height:var(--switch-medium-thumb-size);border-radius:var(--switch-thumb-radius);background:var(--switch-thumb-color-bg-default)
+-  
+-  .acc64-sw[aria-checked="true"]>span{margin-left:auto
+-  
+-  .acc64-sw:focus-visible{outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);outline-offset:var(--focus-ring-border-width)
+-  
++  /* v45: 다크 모드 토글 = 포털 DS Switch(.ds-switch__root, 생성 CSS) — 옛 토큰 그림(.acc64-sw) 규칙 지움 */

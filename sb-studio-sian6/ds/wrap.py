@@ -13,6 +13,8 @@ if os.path.exists(ref):
     assert open(ref).read().startswith(SKEL), '게시본 기본 틀이 달라짐 — wrap.py의 SKEL 갱신 필요'
 W = B + OUTD + '/wrapped/'
 os.makedirs(W, exist_ok=True)
-open(W + 'index.html', 'w').write(SKEL + open(B + OUTD + '/sbstudio-sian6.html').read())
+# v45(2026-12-05)부터 게시 서비스가 문서 끝에 닫는 태그를 붙여 저장함(화면 영향 없음 · 파서가 끝에서 어차피 닫음)
+TAIL = '\n</body></html>'
+open(W + 'index.html', 'w').write(SKEL + open(B + OUTD + '/sbstudio-sian6.html').read() + TAIL)
 shutil.rmtree(W + 'css', ignore_errors=True); shutil.copytree(B + OUTD + '/css', W + 'css')
 print('[wrap]', W + 'index.html')
