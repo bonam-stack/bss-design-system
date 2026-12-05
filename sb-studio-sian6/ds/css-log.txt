@@ -13011,3 +13011,20 @@
 +  /* v42(댓글 7da7b607 도구 줄 넘침 → 가로 스크롤): 스크롤 칸(.sb-ovx)은 줄 밖을 자름 → 탭 포커스 링 아래 끝을 줄 안으로
 +     (탭 밑줄이 줄 아래 구분선에 붙어 있어 링 아래쪽이 줄 밖 · 링 두께 2배만큼 올려 고른 탭 밑줄이 링 아래로 보이게 · DS Tabs 부품 안쪽이라 여기 둠) */
 +  #vw-b>.mk-sx-bar.sb-ovx .ds-tabs__root>[role="tab"]>span[data-part="focusRing"]{bottom:calc(var(--focus-ring-border-width) * 2)
+## 2026-12-05 v44 GNB 에이전트 단추 삭제 · 767 이하 SB 화면 ✦ · 빈 오른쪽 묶음 숨김 · studio.css
++  /* v44(채팅 '에이전트 따로 필요없을것 같아' · GNB '에이전트' 단추 삭제): 767 이하는 대화가 바탕 화면이라 대화가 열린 상태(mk-cx 없음)에서도 SB 화면 창이 대화를 덮음
++     → 그때 대화로 갈 단추가 GNB '에이전트'뿐이었음 → SB 화면이 보이면 늘 ✦(누르면 SB 화면 창을 닫고 대화로 · 대화 ✕로 그 SB 화면에 돌아옴, 아래 s6-v42-js) */
++  @media (max-width: 767px) {
++    html body #shell.shell > section#viewer.viewer > .sb-vfab:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):where(:not([class^="ds-"],[class*=" ds-"],[data-part="dim"],:is(.ds-button__root,.ds-snackbar
++  
++    html body #shell.shell > section#viewer.viewer > .sb-vfab > .sb-fab--ai:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):where(:not([class^="ds-"],[class*=" ds-"],[data-part="dim"],:is(.ds-button__roo
++  html body #shell.shell > section#viewer.viewer > .sb-vfab > .sb-fab--ai:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):where([class*="__root"]:is([class^="ds-"],[class*=" ds-"]):not(:is(.ds-button__ro
++  
++  
++  
++  /* v44: GNB 오른쪽 묶음(.mk-gr)에는 늘 숨은 카탈로그 판 글자(#mk-gr-cat)만 남음 → 빈 칸이 줄 간격(2px)을 한 번 더 먹고 767 이하는 6px 자리까지 차지해
++     알림(🔔)과 계정(홍길동) 사이가 벌어졌음 → 묶음째 숨겨 홍길동 왼쪽 간격을 v43(에이전트 단추 → 홍길동)과 같게 */
++  html body header.top .mk-gr:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):where(:not(:is([class^="ds-"],[class*=" ds-"]):not([class*="__root"]),:is(.ds-button__root,.ds-snackbar__root,.ds-tabs__root,
++  
+-  /* 767 이하(같은 채팅): 상단 '에이전트' · ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js) 대화를 바로 쓸 수 있게
++  /* 767 이하(같은 채팅): ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js · v44에 GNB '에이전트' 단추 삭제) 대화를 바로 쓸 수 있게

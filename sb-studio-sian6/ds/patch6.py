@@ -237,4 +237,13 @@ def run(s, delete_svg):
     s = _one(s, "    return `<div class=\"mk-cv-view\" role=\"group\" aria-label=\"SB 화면 보기 방식\"><button type=\"button\" data-cv-view=\"one\" aria-pressed=\"${!CV.on}\">화면별</button>",
              "    if (window.DSM) return '<div class=\"mk-cv-view\">' + DSM.tabs([{ label: '화면별', attrs: 'data-cv-view=\"one\"', selected: !CV.on }, { label: '전체 화면 캔버스', attrs: 'data-cv-view=\"all\"', selected: CV.on }], 'underline', 'medium', 'aria-label=\"SB 화면 보기 방식\"') + '</div>'; /* v33 DS Tabs */\n"
              "    return `<div class=\"mk-cv-view\" role=\"group\" aria-label=\"SB 화면 보기 방식\"><button type=\"button\" data-cv-view=\"one\" aria-pressed=\"${!CV.on}\">화면별</button>")
+    # 14) v44 · 12/05
+    #  a) GNB '에이전트' 단추 삭제(채팅 '에이전트 따로 필요없을것 같아' · 질문 답 B안). 다른 메뉴(업무자료 · 게시판 · 디자인 포털 · 공통 관리)는 화면이
+    #     대화 칸을 덮어 눌러도 반응이 없던 단추. 에이전트는 스토리보드 작업 화면 안에서만: 대화 칸 ✕ · 오른쪽 아래 ✦ · SB 화면 ✦(767 이하 포함, s6-layer)
+    #     오른쪽 묶음(.mk-gr)의 카탈로그 판 글자(#mk-gr-cat) 갱신은 그대로 · agB를 쓰는 곳은 단추가 없으면 건너뜀
+    s = _one(s, "  gr.innerHTML = '<span class=\"mk-gr-cat\" id=\"mk-gr-cat\"></span>' +\n    `<button type=\"button\" class=\"mk-gr-ag\" id=\"mk-gr-ag\" aria-pressed=\"false\" title=\"에이전트 패널 열기/접기\">${AI_IC}<span class=\"mk-gr-agt\">에이전트</span></button>`;",
+             "  gr.innerHTML = '<span class=\"mk-gr-cat\" id=\"mk-gr-cat\"></span>'; /* v44: GNB '에이전트' 단추 삭제(에이전트는 스토리보드 안 ✦ · ✕로) */")
+    s = _one(s, "  agB.addEventListener('click', () => {", "  if (agB) agB.addEventListener('click', () => {")
+    s = _one(s, "    const v = String(chatOpen()); if (agB.getAttribute('aria-pressed') !== v) agB.setAttribute('aria-pressed', v);",
+             "    if (agB) { const v = String(chatOpen()); if (agB.getAttribute('aria-pressed') !== v) agB.setAttribute('aria-pressed', v); }")
     return s

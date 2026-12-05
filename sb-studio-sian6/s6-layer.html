@@ -38,6 +38,15 @@ html body #viewer > .sb-vfab§ { position: absolute !important; z-index: 950 !im
    → SB 화면이 없을 때는 원래 버튼만, 크기를 보기 버튼과 같게(56 · 아이콘 24) · 마우스 올림 · 누름 그림자와 초점 테두리도 보기 버튼과 같게 */
 html body #shell.shell.mk-cx > section#viewer.viewer > .sb-vfab§ { padding-bottom: calc(var(--size-56) + var(--space-12)) !important; }
 html body #shell.shell.mk-cx > section#viewer.viewer > .sb-vfab > .sb-fab--ai§ { display: inline-flex !important; }
+/* v44(채팅 '에이전트 따로 필요없을것 같아' · GNB '에이전트' 단추 삭제): 767 이하는 대화가 바탕 화면이라 대화가 열린 상태(mk-cx 없음)에서도 SB 화면 창이 대화를 덮음
+   → 그때 대화로 갈 단추가 GNB '에이전트'뿐이었음 → SB 화면이 보이면 늘 ✦(누르면 SB 화면 창을 닫고 대화로 · 대화 ✕로 그 SB 화면에 돌아옴, 아래 s6-v42-js) */
+@media (max-width: 767px) {
+  html body #shell.shell > section#viewer.viewer > .sb-vfab§ { padding-bottom: calc(var(--size-56) + var(--space-12)) !important; }
+  html body #shell.shell > section#viewer.viewer > .sb-vfab > .sb-fab--ai§ { display: inline-flex !important; }
+}
+/* v44: GNB 오른쪽 묶음(.mk-gr)에는 늘 숨은 카탈로그 판 글자(#mk-gr-cat)만 남음 → 빈 칸이 줄 간격(2px)을 한 번 더 먹고 767 이하는 6px 자리까지 차지해
+   알림(🔔)과 계정(홍길동) 사이가 벌어졌음 → 묶음째 숨겨 홍길동 왼쪽 간격을 v43(에이전트 단추 → 홍길동)과 같게 */
+html body header.top .mk-gr§ { display: none !important; }
 html body #shell.shell.mk-cx.s6-vfab > #mk-cfab.mk-cfab§ { display: none !important; }
 html body #shell.shell.mk-cx > #mk-cfab.mk-cfab§ { width: var(--size-56) !important; height: var(--size-56) !important; }
 html body #shell.shell.mk-cx > #mk-cfab.mk-cfab > svg§ { width: var(--size-24) !important; height: var(--size-24) !important; }
@@ -263,7 +272,7 @@ html body #vw-b .screen > .mk-sx-info§ { margin: var(--space-12) var(--space-12
 @media (min-width: 1024px) {
   html body #shell.shell:not(.mk-cx) > section#viewer.viewer.max§, html body #shell.shell:not(.mk-cx) > #vw-dim.vw-dim§ { right: var(--mk-cw, 340px) !important; }
 }
-/* 767 이하(같은 채팅): 상단 '에이전트' · ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js) 대화를 바로 쓸 수 있게
+/* 767 이하(같은 채팅): ✦로 대화로 오면(SB 화면 창은 닫힘, 아래 s6-v42-js · v44에 GNB '에이전트' 단추 삭제) 대화를 바로 쓸 수 있게
    · 대화 칸은 상단 바 아래 줄 흐름(relative)인데 'top: 상단 바 높이'가 걸려 88 아래로 밀림 → 위 빈칸 · 아래 입력 칸 잘림 → top 없앰
    · 대화가 길면 머리 줄(에이전트 대화 · 상태 · ✕)이 11px로 눌려 글자가 겹침 → 머리 줄은 줄지 않게
    · 위 '버전 SB v1' 줄은 SB 화면 제목과 중복(넓은 화면과 같게 숨김) */
@@ -1539,7 +1548,7 @@ html body :is(#modal, .pw-copy, #scn, #swc, #lk-ov, #df-ov, #hx-pop) .ds-modal__
    · 1024 이상: 대화 칸이 SB 화면 옆 칸 → 크게 보기도 대화 칸 앞까지(위 CSS)
    · 768~1023: 대화 칸이 오른쪽에 떠 있는 칸(시안 5: SB 화면 위 z 37). 떠 있는 디스크립션 창 때문에 SB 화면 창이 창 쌓기(v39)로 1000대에 올라가 대화 칸을 덮었음
      → 대화 칸이 열려 있는 동안은 늘 SB 화면 창 바로 위(다른 떠 있는 창 · 대화상자는 그보다 위 그대로)
-   · 767 이하: 대화와 SB 화면이 둘 다 화면 전체 → 상단 '에이전트' · ✦를 누르면 SB 화면 창을 닫고 대화로(SB 화면은 대화 카드 'SB 화면 보기' · 업무 목록에서 다시 엶)
+   · 767 이하: 대화와 SB 화면이 둘 다 화면 전체 → ✦(SB 화면 · 화면 오른쪽 아래)를 누르면 SB 화면 창을 닫고 대화로(v44: GNB '에이전트' 단추는 삭제)(SB 화면은 대화 카드 'SB 화면 보기' · 업무 목록에서 다시 엶)
      그렇게 넘어온 대화에서 ✕(에이전트 대화 닫기) → 그 SB 화면으로 돌아감(767 이하는 대화가 바탕 화면이라 ✕가 아무 일도 안 했음 · 'SB 화면 확인'과 같은 동작 · 보던 화면 그대로) */
 (function () {
   'use strict';
@@ -1561,10 +1570,10 @@ html body :is(#modal, .pw-copy, #scn, #swc, #lk-ov, #df-ov, #hx-pop) .ds-modal__
   new MutationObserver(sync).observe(sh, { attributes: true, attributeFilter: ['class'] });
   [push, phone].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', sync); });
   sync();
-  /* 767 이하: 에이전트를 부르는 단추(상단 '에이전트' · SB 화면 ✦ · 화면 오른쪽 아래 ✦) → 원래 동작(대화 열기 · '대화' 보기) 뒤 SB 화면 창 닫기 */
+  /* 767 이하: 에이전트를 부르는 단추(SB 화면 ✦ · 화면 오른쪽 아래 ✦) → 원래 동작(대화 열기 · '대화' 보기) 뒤 SB 화면 창 닫기 */
   document.addEventListener('click', function (e) {
     if (!phone.matches || !shown(vw)) return;
-    var b = e.target.closest && e.target.closest('#mk-gr-ag, #viewer .sb-fab--ai, #mk-cfab'); if (!b) return;
+    var b = e.target.closest && e.target.closest('#viewer .sb-fab--ai, #mk-cfab'); if (!b) return;
     setTimeout(function () {
       if (sh.classList.contains('mk-cx')) document.dispatchEvent(new CustomEvent('mk:chat', { detail: true }));
       var x = vw.querySelector('[data-act="viewer-close"]'); if (x && shown(vw)) { x.click(); back = !shown(vw); }

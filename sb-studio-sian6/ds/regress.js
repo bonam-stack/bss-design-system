@@ -1,4 +1,4 @@
-// 회귀 점검(v42~v43): python3 ds/srv.py node ds/regress.js [폭,폭…] — 기본 1600,1280,1024,900,390 × 라이트 · 다크
+// 회귀 점검(v42~v44): python3 ds/srv.py node ds/regress.js [폭,폭…] — 기본 1600,1280,1024,900,390 × 라이트 · 다크
 // 폭 × 테마별로 SB 열기 → 두 보기 전환 → 디스크립션 고정/띄움 → UI 교체 → 저장 전 묶음 · 펼침 · 항목 이동 · 되돌리기
 //           → 확대 · 에이전트 → 내보내기 메뉴 → GNB 메뉴 화면들 → 다시 스토리보드. 페이지 오류 · 콘솔 오류 수집
 const { chromium } = require('playwright');
@@ -24,10 +24,18 @@ const U = 'http://127.0.0.1:8765/sian6/wrapped/index.html';
       const r = await p.evaluate(() => { const q = document.querySelector('.sb-chg__pop').getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth + 0.5; }); if (!r) throw new Error('펼침 창이 화면 밖'); });
     await step('캔버스에서 묶음', async () => { await jsClick('#vw-b [data-cv-view="all"]'); await p.waitForTimeout(700); const ok = await p.evaluate(() => !!document.querySelector('#viewer > header.vw-top > .sb-chg')); if (!ok) throw new Error('캔버스에서 묶음 없음'); await jsClick('#vw-b [data-cv-view="one"]'); await p.waitForTimeout(700); });
     await step('항목 되돌리기', async () => { await jsClick('.sb-chg [data-sbc="list"]'); await p.waitForTimeout(300); await jsClick('.sb-chg__undo'); await p.waitForTimeout(1500); const n = await p.evaluate(() => !!document.querySelector('.sb-chg')); if (n) throw new Error('되돌린 뒤에도 묶음 남음'); });
-    await step('확대 · 에이전트', async () => { await jsClick('#vw-max'); await p.waitForTimeout(700); const ag = await p.$('#mk-gr-ag'); if (ag && await ag.isVisible()) { await ag.click(); await p.waitForTimeout(700); }
-      if (W < 768) { const st = await p.evaluate(() => [getComputedStyle(document.querySelector('#viewer')).display, !!document.querySelector('#view-chat') && document.querySelector('#view-chat').getClientRects().length > 0]); log.push(`   767 이하: 에이전트 뒤 SB 화면 display=${st[0]} 대화 보임=${st[1]}`);
-        await p.click('#mk-ch-x'); await p.waitForTimeout(900); const back = await p.evaluate(() => { const v = document.querySelector('#viewer'); return getComputedStyle(v).display !== 'none' && v.getClientRects().length > 0; }); log.push(`   ✕ 뒤 SB 화면으로 돌아옴=${back}`); if (!back) throw new Error('✕로 SB 화면에 못 돌아옴'); }
-      else { await jsClick('#vw-max'); await p.waitForTimeout(600); } });
+    await step('확대 · 에이전트(SB 화면 ✦)', async () => { await jsClick('#vw-max'); await p.waitForTimeout(700);
+      if (await p.evaluate(() => !!document.querySelector('#mk-gr-ag'))) throw new Error('GNB 에이전트 단추가 남아 있음(v44에 삭제)');
+      if (W >= 768) { await p.evaluate(() => { if (!document.getElementById('shell').classList.contains('mk-cx')) document.dispatchEvent(new CustomEvent('mk:chat', { detail: false })); }); await p.waitForTimeout(400); }
+      const fab = p.locator('#viewer .sb-fab--ai'); if (!(await fab.isVisible())) throw new Error('SB 화면 ✦가 안 보임');
+      await fab.click(); await p.waitForTimeout(800);
+      const chatOn = await p.evaluate(() => { const v = document.querySelector('#view-chat'); if (!v || !v.getClientRects().length) return false; const q = v.getBoundingClientRect(); const t = document.elementFromPoint(q.left + q.width / 2, q.top + Math.min(q.height / 2, 300)); return !!t && v.contains(t); });
+      if (W < 768) { const vd = await p.evaluate(() => getComputedStyle(document.querySelector('#viewer')).display); log.push(`   767 이하: ✦ 뒤 SB 화면 display=${vd} 대화 보임=${chatOn}`); }
+      else log.push(`   ✦ 뒤 대화 보임=${chatOn}`);
+      if (!chatOn) throw new Error('✦로 대화가 안 열림');
+      await p.click('#mk-ch-x'); await p.waitForTimeout(900);
+      if (W < 768) { const back = await p.evaluate(() => { const v = document.querySelector('#viewer'); return getComputedStyle(v).display !== 'none' && v.getClientRects().length > 0; }); log.push(`   ✕ 뒤 SB 화면으로 돌아옴=${back}`); if (!back) throw new Error('✕로 SB 화면에 못 돌아옴'); }
+      else { const again = await fab.isVisible(); log.push(`   ✕ 뒤 SB 화면 ✦ 다시 보임=${again}`); if (!again) throw new Error('✕ 뒤 SB 화면 ✦가 안 보임'); await jsClick('#vw-max'); await p.waitForTimeout(600); } });
     await step('내보내기 메뉴 · 줄 밀기', async () => { if (W >= 768 && W < 1024) await p.evaluate(() => { const x = document.querySelector('#mk-ch .mk-ch-x'); x && x.click(); }); const ob = p.locator('#vw-b .s5-outb'); if (!(await ob.count())) return; await ob.scrollIntoViewIfNeeded(); await ob.click(); await p.waitForTimeout(300);
       const o1 = await p.evaluate(() => !!document.querySelector('.s5-menu:not([hidden])')); await p.evaluate(() => { const b = document.querySelector('#vw-b > .mk-sx-bar'); if (b.classList.contains('sb-ovx')) { b.scrollLeft = 0; b.dispatchEvent(new Event('scroll')); } }); await p.waitForTimeout(200);
       const o2 = await p.evaluate(() => [!!document.querySelector('.s5-menu:not([hidden])'), document.querySelector('#vw-b > .mk-sx-bar').classList.contains('sb-ovx')]); log.push(`   메뉴 열림=${o1} 밀기 뒤 열림=${o2[0]} (스크롤 칸=${o2[1]})`); await p.keyboard.press('Escape'); });
