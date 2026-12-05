@@ -3,7 +3,7 @@
 BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으로 바꾼 시안 7을 만드는 원본과 도구다. 결과물은 아티팩트로 게시돼 있다.
 
 - 시안 6 게시본: https://claude.ai/artifact/Lid4qEwC4i9vkUWhqhggYz (v45, 2026-12-05)
-- 시안 7 게시본: https://claude.ai/artifact/3UXxJmaPQGqxudqYV4mLyG (2026-12-05 첫 판 · 시안 6 v45 + 포인트 색 검정)
+- 시안 7 게시본: https://claude.ai/artifact/3UXxJmaPQGqxudqYV4mLyG (2026-12-05 · 시안 6 v45 + 포인트 색 검정. 둘째 판부터 SB 시안 미리보기는 시안 6 색 그대로)
 - 이 폴더는 작업 브랜치(`claude/vibrant-mccarthy-ix5xtz`)에만 둔다. **main에 합치지 않는다.**
 - 디자인 포털 빌드(v1 · v2)와 상관없다. 포털 빌드 · 타입 검사는 이 폴더를 읽지 않는다.
 - 포털 v2 폴더(`../v2`)는 **읽기만** 한다(토큰 · 아이콘 · React 컴포넌트). 포털 파일은 고치지 않는다.
@@ -20,10 +20,11 @@ BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으
 | `ds/paths.py` · `harvest/v2dir.cjs` | 포털 v2 폴더 찾기 |
 | `ds/wrap.py` | 게시 서비스와 같은 틀을 씌운 시험본(`sian6/wrapped/index.html`)을 만든다 |
 | `ds/sian.py` | 어떤 시안을 빌드하나: env `SIAN`(6 · 7, 기본 6) · `OUTD`(기본 `sian<번호>`). `build.py` · `split.py` · `wrap.py`가 함께 읽는다 |
-| `ds/sian7.py` · `ds/sian7-tokens.css` | 시안 7: 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰과 SB 화면 위 편집 표시 색을 바꾼다 |
+| `ds/sian7.py` · `ds/sian7-tokens.css` | 시안 7: 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰과 SB 화면 위 편집 표시 색을 바꾼다. SB 시안은 그대로 — SB 화면 카드 밖 SB 미리보기(`SB_PV`: UI 교체 후보 · 버튼 속성 · 노드형 화면 · 화면 정보 표)에는 시안 6 토큰 값을 다시 적는다(9-4) |
 | `ds/quick.sh` · `ds/srv.py` · `ds/_smoke.js` · `ds/regress.js` | 빠른 점검 · 회귀 점검 |
 | `ds/t112.js` · `ds/t113.js` · `ds/_devgone.js` | DS 구조 대조 · 계산 스타일 대조 · 게시본에서 개발용 화면이 막혔는지 확인 |
-| `ds/_s7scan.js` | 시안 6 · 7 개발용 빌드의 같은 화면을 나란히 열어 글자 대비 · 아이콘 대비 · 남은 보라를 비교 |
+| `ds/_s7scan.js` | 시안 6 · 7 개발용 빌드의 같은 화면을 나란히 열어 글자 대비 · 아이콘 대비 · 남은 보라(SB 시안 범위 밖)를 비교 |
+| `ds/_s7same.js` | 시안 6 · 7 개발용 빌드에서 SB 시안 범위(SB 화면 카드 + `SB_PV`)의 계산된 색이 하나하나 같은지 비교하고, SB 조각(블록 템플릿 클래스)이 범위 밖에 보이는 곳을 센다 |
 | `ds/css-log.txt` | 게시할 때마다 바뀐 CSS 규칙 기록 |
 | `harvest/` | 포털 v2 React 컴포넌트를 상태별로 그려 DS CSS(`out/gen2.css`)를 만든다 |
 | `package.json` | 이 폴더의 `.js`를 CommonJS로 돌리기 위한 것. 저장소 루트가 ES 모듈이라 지우면 점검 스크립트가 멈춘다 |
@@ -81,8 +82,13 @@ SIAN=7 OUTD=sian7n python3 ds/build.py && python3 ds/wrap.py sian7n
 python3 ds/srv.py node ds/_s7scan.js light,dark 1600
 ```
 
-- 개발용 화면 목록(`#dev/번호`)은 `OUTD`가 기본값(`sian6` · `sian7`)일 때만 지운다. 개발용 빌드(`sian6n` · `sian7n`)에는 남아 있어 점검이 화면 115개를 차례로 연다.
-- 결과: 시안 7에서 글자 대비가 3:1 아래로 떨어진 곳(시안 6은 3:1 이상), 아이콘 · 점이 바탕과 2:1 아래가 된 곳, SB 화면 밖에 남은 보라. 비활성 버튼은 따로 센다.
+```bash
+python3 ds/srv.py node ds/_s7same.js light,dark 1600
+```
+
+- 개발용 화면 목록(`#dev/번호`)은 `OUTD`가 기본값(`sian6` · `sian7`)일 때만 지운다. 개발용 빌드(`sian6n` · `sian7n`)에는 남아 있어 점검이 화면 115개를 차례로 연다. 목록에 없는 두 상태도 함께 연다: `bp`(UI 교체 창에서 '속성 ›' → 버튼 속성 창), `node`(노드형 SB 확인 시연 → 노드형 SB 화면).
+- `_s7scan.js` 결과: 시안 7에서 글자 대비가 3:1 아래로 떨어진 곳(시안 6은 3:1 이상), 아이콘 · 점이 바탕과 2:1 아래가 된 곳, SB 시안 범위 밖에 남은 보라. 비활성 버튼은 따로 센다.
+- `_s7same.js` 결과: SB 시안 범위에서 색이 다른 곳(0이 정상. SB 화면 위 편집 표시 — UI 교체 대상에 마우스를 올린 테두리 등 — 는 도구 표시라 검정으로 다르다)과 범위 밖 SB 조각 수(0이 정상. 0이 아니면 그 자리를 `ds/sian7.py`의 `SB_PV`에 더한다). `SB_PV`는 두 점검 도구가 그대로 읽는다.
 - 새로 생긴 화면이 '포인트 바탕 위 흰 글자'인데 바탕을 부모 규칙이 칠하면 자동으로 못 찾는다. 점검에 걸리면 `ds/sian7.py`의 `ON_BRAND` 목록에 더한다.
 
 ## 게시

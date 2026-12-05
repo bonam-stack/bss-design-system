@@ -2,7 +2,8 @@
 /* ── 9. 시안 7 — 포인트 색: 보라 → 검정 (ds/sian7-tokens.css · 빌드가 tokens.css 끝에 붙임)
    시안 6과 다른 곳은 이 구역과, studio.css · layout.css에서 '포인트 바탕 위 글자'를 --sb-fg-on-brand로,
    SB 화면 위 편집 표시의 브랜드 토큰을 --sb-mark로 바꾼 줄뿐이다(ds/sian7.py).
-   - 바꾸는 범위: 쉘(:root)과 SB 화면 위 편집 표시. SB 화면(.screen) 안 DS 보라는 기획 화면의 색이라 1번 구역 값 그대로다.
+   - 바꾸는 범위: 쉘(:root)과 SB 화면 위 편집 표시. SB 시안은 시안 6 그대로다 — SB 화면(.screen) 안은 1번 구역 값을 다시 받고,
+     카드 밖 SB 미리보기(UI 교체 후보 · 버튼 속성 · 노드형 화면 등)는 9-4(빌드가 만듦)가 시안 6 값으로 되돌린다.
    - 라이트: 보라 단계는 밝기가 같은 DS 회색 단계로, 진한 포인트(버튼 · 선택 · 포인트 글자 · 선)는 gray-900(검정).
      누르면 바탕 쪽으로 밝아짐(gray-800 · gray-700). 비활성은 gray-400.
    - 다크: 검정의 짝인 밝은 색(#F5F5F5 = 다크 본문 글자)이 포인트. 그 위 글자 · 아이콘은 어두운 바탕색(--color-bg-base).
@@ -85,11 +86,7 @@
 
 /* 9-3. 부분 범위 (다크)
    - 켠 스위치의 손잡이: DS는 켜고 끔이 같은 흰 손잡이 토큰 하나라, 밝은 포인트 위에서만 어둡게
-   - SB 화면 밖 SB 버튼 미리보기(UI 교체 등 .btn-s): 시안 6 다크처럼 짙은 회색 바탕(--dm-solid-bg)이라 글자는 흰색 그대로.
-     버튼 속성 타일(.bp68)은 포인트 바탕을 쓰므로 빼고 */
+     (SB 미리보기 안에서는 9-4가 짝 규칙으로 시안 6 값을 다시 적음) */
 :root[data-theme="dark"] .ds-switch__root:has(> input:checked:not(:disabled)) {
   --switch-thumb-color-bg-default: var(--color-bg-base);
-}
-:root[data-theme="dark"] .btn-s:not(.screen *):not(.bp68) {
-  --button-primary-color-fg-default: var(--color-fg-on-strongest);
 }
