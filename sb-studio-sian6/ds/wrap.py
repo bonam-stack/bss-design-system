@@ -1,0 +1,18 @@
+# python3 ds/wrap.py [OUTD] → 게시 서비스가 하듯 기본 틀을 앞에 붙인 시험본: <OUTD>/wrapped/index.html (+ css/)
+# 게시본은 <!doctype html><html><head>…기본 스타일…</head><body> 뒤에 우리 문서가 통째로 붙음 → 우리 <head> 안 링크 · 스크립트가 <body> 안에 놓임
+import os, sys, shutil
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+OUTD = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('OUTD', 'sian6')
+SKEL = ('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        '<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
+        'html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}'
+        'img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n')
+# 게시본에서 가져온 틀과 같은지 확인(있으면)
+ref = B + 'artifact-files/9fad5b09-5d07-430f-b6f8-e9a7e46d63d3/index.html'
+if os.path.exists(ref):
+    assert open(ref).read().startswith(SKEL), '게시본 기본 틀이 달라짐 — wrap.py의 SKEL 갱신 필요'
+W = B + OUTD + '/wrapped/'
+os.makedirs(W, exist_ok=True)
+open(W + 'index.html', 'w').write(SKEL + open(B + OUTD + '/sbstudio-sian6.html').read())
+shutil.rmtree(W + 'css', ignore_errors=True); shutil.copytree(B + OUTD + '/css', W + 'css')
+print('[wrap]', W + 'index.html')

@@ -1,0 +1,211 @@
+/* SB Studio 시안 전용 CSS — DS 컴포넌트 CSS(ds-components.css)는 건드리지 않는다
+   1) 배치: DS 컴포넌트를 실제 화면에 띄우는 자리 · 겹침 순서 · 화면 높이 맞춤 (포털 컴포넌트에는 없는 부분 = React에서 쓰는 쪽이 className · style로 주는 것)
+      - 뿌리(ds-*__root · Dim)에만 위치 · z-index · 폭 제한을 준다
+      - 예외(화면 높이 맞춤): 긴 창은 상자 높이를 화면 안으로 제한하고 내용 칸만 스크롤 → .ds-modal__contents · __content · __viewport · .ds-popover__contents에 flex · min-height · overflow
+      - 예외(폭): 시안 Popover(내 알림 · 출처 원문 · 계정 정보)는 폭 360 (DS Popover 기본 240 → React style={{ width }})
+   2) sb-* : DS에 없는 시안 요소(보기 버튼 · 메뉴 · 저장 전 변경 줄 · 간격 표시 등). 값은 DS 토큰만 */
+
+/* ── HTML hidden: DS 뿌리 · 부품의 display가 hidden보다 세서, 숨긴 것은 숨김(React에서는 그리지 않는 것) */
+:is([class^="ds-"],[class*=" ds-"],[data-part])[hidden]{display:none!important}
+
+/* ── 겹창: Dim(OverlayBackdrop · data-part="dim")을 화면에 고정 */
+.sb-overlay{position:fixed;inset:0;z-index:1000}
+.sb-dlg{z-index:10001}
+/* 화면 높이 맞춤(예외): 상자는 Dim 안 높이까지, 내용 칸만 스크롤 */
+.sb-overlay>.ds-modal__root,.sb-overlay>.ds-viewer-modal__root,.sb-overlay>.ds-dialog__root{max-height:100%}
+.sb-overlay .ds-modal__contents,.sb-overlay .ds-viewer-modal__contents{flex:1;min-height:0}
+.sb-overlay .ds-modal__content{flex:1;min-height:0;overflow:auto}
+.sb-overlay .ds-viewer-modal__viewport{flex:1;min-height:0}
+/* 큰 창: 화면 높이를 채움(문서 미리보기 · 버전 비교) */
+#dc-ov .ds-viewer-modal__root,#df-ov .ds-modal__root{height:100%}
+
+/* ── Popover: 트리거 근처 고정 자리 · 폭 360(예외) · 내용이 길면 상자 안 스크롤(예외) */
+.sb-pop{position:fixed;z-index:950;width:var(--size-360);max-width:calc(100vw - var(--space-32))}
+.sb-pop .ds-popover__contents{max-height:calc(100vh - var(--space-32) * 3);overflow:auto}
+
+/* ── Tooltip(아이콘 버튼 설명): 화면 고정 · 자리는 스크립트가 left · top으로 */
+#sb-tooltip{position:fixed;z-index:10000;left:0;top:0;pointer-events:none}
+
+/* ── Snackbar(SB 삭제 뒤 되돌리기): 화면 아래 가운데 · 좁은 화면에서는 화면 폭까지 */
+.sb-snack{position:fixed;left:var(--space-16);right:var(--space-16);bottom:var(--space-24);z-index:10001;display:flex;justify-content:center;pointer-events:none}
+.sb-snack>.ds-snackbar__root{max-width:100%;pointer-events:auto}
+
+/* ── 시안 글(창 내용 칸 안): 부제 · 개수 */
+.sb-sub{margin:0;font-family:var(--font-label-14-400-family),sans-serif;font-weight:var(--font-label-14-400-weight);font-size:var(--font-label-14-400-size);line-height:var(--font-label-14-400-line-height);letter-spacing:var(--font-label-14-400-letter-spacing);color:var(--color-fg-neutral-muted-default)}
+.sb-count{color:var(--color-fg-neutral-muted-default)}
+#dc-ov .dc-fr{flex:1;width:100%;min-height:0;border:0}
+/* 연계 · 버전 비교 · 버전 목록 창의 시안 내용은 DS 내용 칸(.ds-modal__content) 안 감싸개(.sb-lk-body · .sb-df-body · .sb-hx)에 담음 — DS 부품에는 클래스 · 스타일을 붙이지 않음 */
+.sb-df-body .df-main{flex:1;min-height:0}
+/* 현업 확인 공유(Modal small): 부제 · 입력 칸 · 확인 화면 · 안내를 세로로(칸 사이 16) */
+.sb-rv-body{display:flex;flex-direction:column;gap:var(--space-16)}
+
+/* ── Steps(진행 상태 카드의 단계 줄 · 펼친 단계 목록의 원): 포털 Steps(v2/src/ds/components/Steps.tsx)와 같은 DOM · 같은 토큰(--steps-*)
+   ol[data-part=content] > li[data-part=step] > span[data-part=indicator](완료 = check-box 아이콘 · 지금 · 남은 = 번호 label-12-600) + span[data-part=connector]
+   React Steps는 단계 상태(completed · current · upcoming)를 인라인 스타일로만 그려 생성기(harvest)로 옮길 수 없어 sb- 접두어 + li[data-status]로 받음 */
+.sb-steps{display:inline-flex;align-items:center;margin:0;padding:0;list-style:none}
+.sb-steps > [data-part="step"]{display:flex;align-items:center;flex-shrink:0}
+:is(.sb-steps,.sb-steps-list) [data-part="indicator"]{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;width:var(--steps-indicator-size);height:var(--steps-indicator-size);border-radius:var(--steps-indicator-radius);background:var(--steps-upcoming-indicator-color-bg-default);color:var(--steps-upcoming-indicator-color-fg-default)}
+:is(.sb-steps,.sb-steps-list) [data-status="current"] [data-part="indicator"]{background:var(--steps-current-indicator-color-bg-default);color:var(--steps-current-indicator-color-fg-default)}
+:is(.sb-steps,.sb-steps-list) [data-status="completed"] [data-part="indicator"]{background:var(--steps-completed-indicator-color-bg-default);color:var(--steps-completed-indicator-color-fg-default)}
+:is(.sb-steps,.sb-steps-list) [data-part="indicator"] > .sb-steps__num{font-family:var(--font-label-12-600-family),sans-serif;font-weight:var(--font-label-12-600-weight);font-size:var(--font-label-12-600-size);line-height:var(--font-label-12-600-line-height);letter-spacing:var(--font-label-12-600-letter-spacing);text-align:center;white-space:nowrap}
+:is(.sb-steps,.sb-steps-list) [data-part="indicator"] > .sb-steps__ic{display:block;flex-shrink:0;width:var(--steps-icon-size);height:var(--steps-icon-size)}
+:is(.sb-steps,.sb-steps-list) [data-part="indicator"] > .sb-steps__ic > svg{display:block}
+.sb-steps [data-part="connector"]{flex-shrink:0;width:var(--steps-connector-size-width);height:0;border-top:var(--steps-connector-border-width) solid var(--steps-connector-color-border-default)}
+/* 화면에는 안 보이고 읽기 프로그램만 읽는 글(React visuallyHidden과 같음) */
+.sb-vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── SB 화면 '보기' 플로팅 버튼 + 메뉴 (툴바의 '표시' 드롭다운을 대신함) ──
+   메뉴 = DS Context Menu 토큰(--context-menu-*)으로 그린 메뉴 · 포털에 Context Menu 컴포넌트 문서가 아직 없어 sb- 접두어
+   버튼 = 원형 아이콘 버튼(포털 Button에 원형이 없어 sb- 접두어) · 어두운 원 + 조정(customize) 아이콘 = '보기를 바꿀 수 있음' */
+.sb-vfab{position:absolute;right:var(--space-24);bottom:var(--space-24);z-index:60;display:flex;align-items:flex-end;gap:var(--space-12);pointer-events:none}
+.sb-vfab > *{pointer-events:auto} /* 묶음의 빈 자리(메뉴 · 버튼 사이, ✦ 자리 옆)는 아래 SB 화면을 누를 수 있게 */
+.sb-vfab--up > .sb-context-menu{position:absolute;right:0;bottom:calc(100% + var(--space-12))}
+.sb-vfab--start > .sb-context-menu{right:auto;left:0}
+.sb-fab{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--size-56);height:var(--size-56);padding:0;border:0;border-radius:var(--radius-full);background:var(--color-bg-neutral-strongest-default);color:var(--color-fg-on-inverse);box-shadow:var(--shadow-medium);cursor:pointer}
+.sb-fab:hover,.sb-fab[aria-expanded="true"]{box-shadow:var(--shadow-large)}
+.sb-fab:active{box-shadow:var(--shadow-small)}
+.sb-fab:focus-visible{outline:var(--border-width-thick) solid var(--color-border-focus-ring);outline-offset:var(--space-2)}
+.sb-fab > svg{width:var(--size-24);height:var(--size-24)}
+.sb-fab > .sb-fab__x{display:none}
+.sb-fab[aria-expanded="true"] > .sb-fab__x{display:block}
+.sb-fab[aria-expanded="true"] > .sb-fab__on{display:none}
+/* 기본값과 다른 보기 설정이 하나라도 켜져 있으면 오른쪽 위 점(브랜드색) */
+/* 에이전트 대화 열기(✦) · AI 대화를 닫고 SB 화면이 보일 때만(보이기는 시안 6 CSS) 보기 버튼 아래 모서리에 같은 크기로 · 색은 시안 5 둥근 버튼(브랜드) 그대로 */
+.sb-vfab > .sb-fab--ai{display:none;position:absolute;right:0;bottom:0;background:var(--color-bg-brand-strongest-default);color:var(--color-fg-on-strongest)}
+.sb-vfab > .sb-fab--ai:hover{background:var(--color-bg-brand-strongest-hover)}
+.sb-fab.is-on:not([aria-expanded="true"])::after{content:"";position:absolute;top:var(--space-2);right:var(--space-2);box-sizing:border-box;width:var(--size-14);height:var(--size-14);border:var(--border-width-thick) solid var(--color-bg-base);border-radius:var(--radius-full);background:var(--color-bg-brand-strongest-default)}
+
+.sb-context-menu{display:flex;flex-direction:column;gap:var(--context-menu-menu-item-space-gap);box-sizing:border-box;width:var(--context-menu-size-width);padding:var(--context-menu-space-padding-y) var(--context-menu-space-padding-x);border:var(--context-menu-border-width) solid var(--context-menu-color-border-default);border-radius:var(--context-menu-radius);background:var(--context-menu-color-bg-default);box-shadow:var(--context-menu-shadow)}
+.sb-context-menu[hidden]{display:none}
+.sb-context-menu__label{padding:var(--space-4) var(--context-menu-menu-item-space-padding-x);color:var(--context-menu-sub-label-color-fg-default);font-family:var(--font-caption-12-400-family),sans-serif;font-weight:var(--font-caption-12-400-weight);font-size:var(--font-caption-12-400-size);line-height:var(--font-caption-12-400-line-height)}
+.sb-context-menu__item{display:flex;align-items:center;gap:var(--space-8);width:100%;box-sizing:border-box;padding:var(--context-menu-menu-item-space-padding-y) var(--context-menu-menu-item-space-padding-x);border:0;border-radius:var(--context-menu-menu-item-radius);background:var(--context-menu-menu-item-color-bg-default);color:var(--context-menu-menu-item-color-fg-default);font-family:var(--font-label-14-400-family),sans-serif;font-weight:var(--font-label-14-400-weight);font-size:var(--font-label-14-400-size);line-height:var(--font-label-14-400-line-height);letter-spacing:var(--font-label-14-400-letter-spacing);text-align:left;cursor:pointer}
+.sb-context-menu__item:hover{background:var(--context-menu-menu-item-color-bg-hover);color:var(--context-menu-menu-item-color-fg-hover)}
+.sb-context-menu__item:active{background:var(--context-menu-menu-item-color-bg-pressed);color:var(--context-menu-menu-item-color-fg-pressed)}
+.sb-context-menu__item:focus-visible{outline:var(--border-width-thick) solid var(--color-border-focus-ring);outline-offset:calc(var(--space-2) * -1);border-radius:var(--context-menu-menu-item-focus-ring-radius)}
+.sb-context-menu__item > svg{flex-shrink:0;width:var(--size-20);height:var(--size-20)}
+.sb-context-menu__t{flex:1;min-width:0}
+.sb-context-menu__ck{display:inline-flex;flex-shrink:0;color:var(--color-fg-neutral-strongest);visibility:hidden}
+.sb-context-menu__ck > svg{width:var(--size-20);height:var(--size-20)}
+.sb-context-menu__item[aria-checked="true"] > .sb-context-menu__ck{visibility:visible}
+
+/* 패턴 간격보기 값 표시: 간격 자리에 선 + 값(설계 기준) · 배율이 바뀌어도 글자 크기는 그대로(--sb-k = 1 ÷ 배율, 스크립트가 넣음) */
+.sb-gapo__m{position:absolute;display:block;background:var(--color-bg-attention-strongest)}
+.sb-gapo__m--v{width:var(--border-width-thin);transform:translateX(-50%)}
+.sb-gapo__m--h{height:var(--border-width-thin);transform:translateY(-50%)}
+.sb-gapo__m > b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--sb-k,1));padding:0 var(--space-4);border-radius:var(--radius-xsmall);background:var(--color-bg-attention-strongest);color:var(--color-fg-neutral-strongest);font-style:normal;font-family:var(--font-caption-12-500-family),sans-serif;font-weight:var(--font-caption-12-500-weight);font-size:var(--font-caption-12-500-size);line-height:var(--font-caption-12-500-line-height);letter-spacing:var(--font-caption-12-500-letter-spacing);white-space:nowrap}
+.sb-gapo__m--s > b{left:0;transform:translate(0,-50%) scale(var(--sb-k,1));transform-origin:left center}
+.sb-gapo__m--e > b{left:auto;right:0;transform:translate(0,-50%) scale(var(--sb-k,1));transform-origin:right center}
+/* ── 저장 전 UI 변경(v42 댓글 f6a097d0 '너무 큰데'): 도구 줄 아래 한 줄(높이 46 · 바탕 칠한 상자) → SB 화면 머리 오른쪽(아이콘 앞) 작은 묶음
+   [UI 변경 n건 ∨] = DS Badge basic warning을 DS Button text(꺾쇠)로 감쌈 · [저장] = DS Button primary small. '저장 전 · SB 화면에만 반영' · 변경 목록 · 전체 취소는 펼침 창 안 */
+.sb-chg{position:relative;flex:none;display:flex;align-items:center;gap:var(--space-8)}
+/* 펼침 창 첫 줄: 저장 전 안내(전에는 줄 안 글자) */
+.sb-chg__t{margin:var(--space-4) var(--space-8) var(--space-6);color:var(--color-fg-neutral-muted);font:var(--font-caption-12-400);letter-spacing:var(--font-caption-12-400-letter-spacing)}
+/* 변경 목록 · 'UI 변경 n건 ∨' 아래로 펼침(컨텍스트 메뉴 모양) · 묶음 오른쪽 끝에 맞춤(화면 왼쪽 밖으로 나가면 s6-chg-js가 안으로 밂) */
+.sb-chg__pop{position:absolute;top:calc(100% + var(--space-6));right:0;z-index:960;box-sizing:border-box;width:var(--size-360);max-width:calc(100vw - var(--space-32));max-height:60vh;overflow:auto;padding:var(--context-menu-space-gap);border:var(--context-menu-border-width) solid var(--context-menu-color-border-default);border-radius:var(--context-menu-radius);background:var(--context-menu-color-bg-default);box-shadow:var(--shadow-large)}
+.sb-chg__pop[hidden]{display:none}
+.sb-chg__list{margin:0;padding:0;list-style:none}
+.sb-chg__item{display:flex;align-items:center;gap:var(--space-4)}
+.sb-chg__item + .sb-chg__item{border-top:var(--border-width-thin) solid var(--color-border-neutral-faint)}
+.sb-chg__go{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);flex:1 1 auto;min-width:0;box-sizing:border-box;margin:var(--space-2) 0;padding:var(--context-menu-menu-item-space-padding-y) var(--context-menu-menu-item-space-padding-x);border:0;border-radius:var(--context-menu-menu-item-radius);background:var(--context-menu-menu-item-color-bg-default);color:var(--context-menu-menu-item-color-fg-default);text-align:left;cursor:pointer}
+.sb-chg__go:hover{background:var(--context-menu-menu-item-color-bg-hover)}
+.sb-chg__go:active{background:var(--context-menu-menu-item-color-bg-pressed)}
+.sb-chg__sc{color:var(--color-fg-neutral-muted);font:var(--font-caption-12-400);letter-spacing:var(--font-caption-12-400-letter-spacing)}
+.sb-chg__loc{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--font-label-13-500);letter-spacing:var(--font-label-13-500-letter-spacing)}
+.sb-chg__ft{color:var(--color-fg-warning-strongest);font:var(--font-label-12-600);letter-spacing:var(--font-label-12-600-letter-spacing)}
+.sb-chg__more{margin:var(--space-4) var(--space-8) var(--space-2);color:var(--color-fg-neutral-muted);font:var(--font-caption-12-400);letter-spacing:var(--font-caption-12-400-letter-spacing)}
+/* 펼침 창 아래 줄: 안내(왼쪽) · 전체 취소(오른쪽) */
+.sb-chg__foot{display:flex;align-items:center;gap:var(--space-8);margin-top:var(--space-4);padding:var(--space-8) var(--space-4) var(--space-4) var(--space-8);border-top:var(--border-width-thin) solid var(--color-border-neutral-faint)}
+.sb-chg__hint{flex:1 1 auto;min-width:0;margin:0;color:var(--color-fg-neutral-muted);font:var(--font-caption-12-400);letter-spacing:var(--font-caption-12-400-letter-spacing)}
+/* 목록에서 고른 위치 잠깐 강조(SB 화면 요소 · 디스크립션 번호) */
+.sb-flash{outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border) !important;outline-offset:var(--space-2) !important;animation:sbFlash 1.8s ease-out 1}
+@keyframes sbFlash{0%,30%{outline-color:var(--focus-ring-color-border)}100%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.sb-flash{animation:none}}
+
+/* ── 내 업무 · 전체 업무 SB 삭제(댓글 3f0c95c7 · 98df109c): 두 탭 모두 탭 줄 '삭제'를 눌러야 휴지통(DS Button iconPlain). 남이 만든 SB는 단추 없음 */
+#mk-sb-tree .mk-sbl{display:flex;align-items:center;gap:var(--space-2)}
+#mk-sb-tree .mk-sbl>.mk-sbi{flex:1 1 auto;min-width:0}
+#mk-sb-tree .sb-del-rs{list-style:none;padding:var(--space-8) var(--space-8) var(--space-4)}
+/* ── 왼쪽 업무 목록 탭(v31 · 12/04): '내 업무 · 전체 업무' 묶음(아코디언) → DS Tabs underline medium. 탭 줄 아래 구분선(새 SB 만들기 탭과 같은 선)
+   내 업무 '삭제' 텍스트 버튼(댓글 3f0c95c7)은 탭 줄 오른쪽 끝 · 내 업무 탭에서만. 묶음 상자 · 머리는 없앰(고른 탭의 목록만 보임) */
+/* 탭 아래 구분선은 줄 안쪽 맨 아래 1줄(inset): 고른 탭 밑줄(탭 안쪽 맨 아래)이 구분선 위에 겹침(v33 · 댓글 f6cec922) */
+.mk-sb-tabbar{display:flex;align-items:center;gap:var(--space-8);box-shadow:inset 0 calc(-1 * var(--border-width-thin)) 0 var(--color-border-neutral-faint)}
+.mk-sb-tabbar>.sb-delmode-b{margin-left:auto}
+#drawer .mk-tts{gap:0}
+#drawer .mk-tt.mk-tt{border:0;border-radius:0 !important;background:none}
+#drawer .mk-tt:not(.is-on){display:none}
+/* 휴지통(두 탭 같음): 삭제 모드가 아니면 숨김(올리거나 초점이 가도), 삭제 모드면 늘 보임 */
+.mk-tt:not(.sb-delmode) #mk-sb-tree .mk-sbl>.sb-del-b{display:none}
+.mk-tt.sb-delmode #mk-sb-tree .mk-sbl>.sb-del-b{display:inline-flex}
+/* 내 업무 진행 상태 거름(v32 · 댓글 361f82d5): 전체 · 진행중 · 완료(DS FilterChip small · v33 medium → v36 small로 되돌림, 댓글 01b84150) · 칩 사이 6(v38 8 → 6, 댓글 6e6a28bf) · 내 업무 탭에서만 */
+.mk-sb-stf{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+.mk-sb-stf[hidden]{display:none}
+/* SB 줄 휴지통: 아이콘 14 → 16(DS icon-plain medium), 클릭 영역 28×28(DS control small) · 아이콘은 가운데(댓글 4b88dbed · 12/04) */
+#mk-sb-tree .mk-sbl>.sb-del-b{width:var(--size-control-small);height:var(--size-control-small)}
+
+/* ── 화면 목록 확인 줄 끌어 옮기기(댓글 0414f670). 마우스는 줄 어디서나(입력 칸 · 단추 밖), 터치 · 펜은 순서 칸에서 */
+#mk-sl21 .mk-sl21-t tbody tr[data-sl-r]{cursor:grab}
+#mk-sl21 .mk-sl21-t tbody tr[data-sl-r] input{cursor:text}
+#mk-sl21 .mk-sl21-t tbody tr[data-sl-r] button:not(.ds-button__root){cursor:pointer}
+#mk-sl21 .mk-sl21-t tbody td.mk-sl21-no{touch-action:none}
+#mk-sl21 .mk-sl21-t tbody tr.sb-drag-src{position:relative;z-index:2;cursor:grabbing;outline:var(--border-width-thick) solid var(--color-border-brand-strong-default);outline-offset:calc(var(--border-width-thick) * -1)}
+#mk-sl21 .mk-sl21-t tbody tr.sb-drag-src>td{background:var(--color-bg-brand-faint-default)}
+#mk-sl21 .mk-sl21-t tbody tr.sb-drop-before>td{box-shadow:inset 0 var(--border-width-thick) 0 0 var(--color-border-brand-strong-default)}
+#mk-sl21 .mk-sl21-t tbody tr.sb-drop-after>td{box-shadow:inset 0 calc(var(--border-width-thick) * -1) 0 0 var(--color-border-brand-strong-default)}
+html.sb-dragging,html.sb-dragging *{cursor:grabbing !important;user-select:none !important}
+/* 화면 목록 확인 표 위 도구 줄(v31 · 12/04): 왼쪽 끌기 안내 · 삭제한 화면 되돌리기, 오른쪽 끝 '+ 화면 추가'(표 기능) */
+#mk-sl21 .mk-sl21-ad>[data-sl="add"]{margin-left:auto}
+.sb-sl-hint{color:var(--color-fg-neutral-muted-default);font:var(--font-label-13-400);letter-spacing:var(--font-label-13-400-letter-spacing)}
+
+/* ── 입력 칸 자리(배치): DS 입력 칸 뿌리는 폭 100%라, 시안에서 한 줄에 다른 요소와 나란히 놓였던 칸은 그때의 폭 · 늘어남을 뿌리에 줌(React className · style) */
+.mk-ws>.ds-search-field__root{flex:1 1 calc(var(--size-40) * 5);width:auto}
+.pt-fl>.ds-search-field__root{width:min(calc(var(--size-40) * 7),100%);margin-right:var(--space-6)}
+/* ── FilterChip 글 옆 새 항목 배지(버전업만 N): 글과 배지 사이 간격(자리) */
+.ds-filter-chip__root>[data-part="label"]>.ds-badge__root{margin-left:var(--space-4)}
+/* ── 셀렉트 자리(배치): DS Select는 바깥 틀이 놓인 줄을 채움(React width="100%"). 한 줄에 다른 조작과 나란히 놓이는 곳은 내용 폭(최소 칸 폭은 DS 그대로) */
+:is(.mk-ws,.pg-hda)>div:has(>.ds-select__root){width:auto;flex:none}
+/* ── 머리줄 아이콘 단추(iconPlain large · 상자 = 아이콘 20): 옆 단추와 띄우는 바깥 여백(시안 머리줄의 40 칸 간격과 같게) */
+header.top .top-r>.ds-button--icon-plain{margin-inline:var(--space-10)}
+/* ── 아틀라스 결과 확인 창: DS 내용 칸 안 시안 감싸개(부제 · 점검 줄 · 표 · 안내) 세로 간격 */
+.sb-atl21-body{display:flex;flex-direction:column;gap:var(--space-12)}
+/* 'DS 미사용 표시' 임시 아이콘: DS 버튼 안 아이콘(svg)에도 주황 점선. 시안 CSS(studio.css)는 DS 안쪽에 닿지 않게 막혀 있어 여기 둠(12/04) */
+html.s4-nods-on svg[data-nods="todo"]{outline:2px dashed var(--color-bg-warning-strongest);outline-offset:2px}
+/* 'DS 미사용 표시' 패널 옮기기(s6-nods-drag-js · 12/04): 머리를 잡아 끎. 손잡이 점 6개 · 끄는 중 손 모양 */
+#s4-nods-lg .s4-nods-h{cursor:grab;touch-action:none;user-select:none}
+#s4-nods-lg .s4-nods-h button{cursor:pointer}
+#s4-nods-lg.is-drag,#s4-nods-lg.is-drag .s4-nods-h{cursor:grabbing}
+#s4-nods-lg.is-drag{box-shadow:var(--shadow-large)}
+#s4-nods-lg .s6-grip{display:inline-block;vertical-align:middle;width:var(--size-icon-xsmall);height:var(--size-icon-xsmall);margin-right:var(--space-4);fill:var(--color-fg-neutral-muted-default)}
+#s4-nods-lg .s4-nods-h b:focus-visible{outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);outline-offset:var(--focus-ring-space-offset);border-radius:var(--radius-small)}
+/* SB 화면 창 머리 아이콘(v32 · 댓글 98c1a9fd): 아이콘 20은 그대로, 누르는 칸 28×28(DS control small) · 칸 사이 8 → 아이콘 사이 16 */
+#viewer>header.vw-top>.vw-act>button{width:var(--size-control-small);height:var(--size-control-small)}
+/* v33 계정(홍길동) 메뉴: '내 정보' 이동 단추 줄 · 다크 모드 토글(DS Switch 컴포넌트가 없어 DS 토큰 --switch-* medium으로 그림, 댓글 66bc01f3) */
+/* v34 계정 메뉴 구분선 위아래 여백 같게(댓글 e5e8d0bb) → v38 간격 넓힘(댓글 d76bfb77): 구분선 위아래 12 → 16(같게 유지) · SSO 안내 글 위 8 → 12
+   · 창 안쪽 여백 12 → 16(DS Popover 기본 12, 이 창만 · 구역 사이 16과 맞춤) · 이름 묶음 ↔ 정보 목록 0 → 12 · 목록 줄 사이 6 → 8
+   · 두 목록 이름 칸 최소 72로 같게(값 시작 줄 맞춤 · 가장 긴 '참여 프로젝트' 69, 글꼴에 따라 길면 그 목록만 늘어남) */
+#acc64-p{--popover-space-padding-x:var(--space-16);--popover-space-padding-y:var(--space-16)}
+#acc64-p .acc64-h{margin-bottom:var(--space-12)}
+#acc64-p dl{grid-template-columns:minmax(var(--size-72),max-content) minmax(0,1fr);gap:var(--space-8) var(--space-12)}
+#acc64-p .acc64-sec{margin-top:var(--space-16);padding-top:var(--space-16)}
+#acc64-p .ds-popover__content>p{margin-top:var(--space-12)}
+#acc64-p .acc64-go{display:flex;flex-wrap:wrap;gap:var(--space-16)}
+#acc64-p .acc64-dm{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
+#acc64-p .acc64-dm-l{font:var(--font-label-14-600);letter-spacing:var(--font-label-14-600-letter-spacing);color:var(--color-fg-neutral-strongest)}
+.acc64-sw{position:relative;display:inline-flex;align-items:center;flex:none;box-sizing:border-box;width:var(--switch-medium-size-width);height:var(--switch-medium-size-height);margin:0;padding:var(--switch-space-padding-y) var(--switch-space-padding-x);border:0;border-radius:var(--switch-radius);background:var(--switch-color-bg-default);cursor:pointer}
+.acc64-sw:hover{background:var(--switch-color-bg-hover)}
+.acc64-sw:active{background:var(--switch-color-bg-pressed)}
+.acc64-sw[aria-checked="true"]{background:var(--switch-checked-color-bg-default)}
+.acc64-sw[aria-checked="true"]:hover{background:var(--switch-checked-color-bg-hover)}
+.acc64-sw[aria-checked="true"]:active{background:var(--switch-checked-color-bg-pressed)}
+.acc64-sw>span{width:var(--switch-medium-thumb-size);height:var(--switch-medium-thumb-size);border-radius:var(--switch-thumb-radius);background:var(--switch-thumb-color-bg-default)}
+.acc64-sw[aria-checked="true"]>span{margin-left:auto}
+.acc64-sw:focus-visible{outline:var(--focus-ring-border-width) solid var(--focus-ring-color-border);outline-offset:var(--focus-ring-border-width)}
+/* v33 SB 화면 이름 줄 펼치기 단추(채팅 캡처): 넘칠 때만. 앞에 세로 구분선, 누름 영역 28(아이콘 20) · 첫 칩 줄 가운데 */
+#vw-b .stx>.sb-stx-fw{display:none;flex:none;align-self:flex-start;align-items:center;gap:var(--space-8);margin-left:var(--space-4);padding-left:var(--space-8);border-left:var(--border-width-thin) solid var(--color-border-neutral-faint)}
+#vw-b .stx.sb-stx-has>.sb-stx-fw{display:inline-flex}
+#vw-b .stx>.sb-stx-fw>.sb-stx-fold{width:var(--size-control-small);height:var(--size-control-small)}
+#vw-b .stx>.sb-stx-fw{margin-top:calc((var(--chip-filter-medium-size-height) - var(--size-control-small)) / 2)}
+/* v35 DS 달력(DatePicker): 창(모달) 안 넘침 스크롤에 잘리지 않게 화면에 고정. 자리(top · left)는 DSM이 React와 같게(칸 아래 date-picker-space-offset · 왼쪽 맞춤), 아래가 모자라면 칸 위로 */
+.ds-date-picker__root>div[data-part="calendarAnchor"]>.ds-calendar__root{position:fixed;z-index:1001}
+/* v42(댓글 7da7b607 도구 줄 넘침 → 가로 스크롤): 스크롤 칸(.sb-ovx)은 줄 밖을 자름 → 탭 포커스 링 아래 끝을 줄 안으로
+   (탭 밑줄이 줄 아래 구분선에 붙어 있어 링 아래쪽이 줄 밖 · 링 두께 2배만큼 올려 고른 탭 밑줄이 링 아래로 보이게 · DS Tabs 부품 안쪽이라 여기 둠) */
+#vw-b>.mk-sx-bar.sb-ovx .ds-tabs__root>[role="tab"]>span[data-part="focusRing"]{bottom:calc(var(--focus-ring-border-width) * 2)}
