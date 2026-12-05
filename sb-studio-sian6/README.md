@@ -3,7 +3,7 @@
 BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으로 바꾼 시안 7을 만드는 원본과 도구다. 결과물은 아티팩트로 게시돼 있다.
 
 - 시안 6 게시본: https://claude.ai/artifact/Lid4qEwC4i9vkUWhqhggYz (v45, 2026-12-05)
-- 시안 7 게시본: https://claude.ai/artifact/3UXxJmaPQGqxudqYV4mLyG (2026-12-05 · 시안 6 v45 + 포인트 색 검정. 둘째 판부터 SB 시안 미리보기는 시안 6 색 그대로)
+- 시안 7 게시본: https://claude.ai/artifact/3UXxJmaPQGqxudqYV4mLyG (2026-12-05 · 시안 6 v45 + 포인트 색 검정. 둘째 판부터 SB 시안 미리보기는 시안 6 색 그대로, 셋째 판부터 토스트 · 스낵바 바탕도 검정 톤)
 - 이 폴더는 작업 브랜치(`claude/vibrant-mccarthy-ix5xtz`)에만 둔다. **main에 합치지 않는다.**
 - 디자인 포털 빌드(v1 · v2)와 상관없다. 포털 빌드 · 타입 검사는 이 폴더를 읽지 않는다.
 - 포털 v2 폴더(`../v2`)는 **읽기만** 한다(토큰 · 아이콘 · React 컴포넌트). 포털 파일은 고치지 않는다.
@@ -20,7 +20,7 @@ BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으
 | `ds/paths.py` · `harvest/v2dir.cjs` | 포털 v2 폴더 찾기 |
 | `ds/wrap.py` | 게시 서비스와 같은 틀을 씌운 시험본(`sian6/wrapped/index.html`)을 만든다 |
 | `ds/sian.py` | 어떤 시안을 빌드하나: env `SIAN`(6 · 7, 기본 6) · `OUTD`(기본 `sian<번호>`). `build.py` · `split.py` · `wrap.py`가 함께 읽는다 |
-| `ds/sian7.py` · `ds/sian7-tokens.css` | 시안 7: 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰을 바꾼다. SB 시안은 그대로 — SB 화면 카드(.screen) 안은 겹쳐 그리는 표시까지 시안 6 색이고, 카드 밖 SB 미리보기(`SB_PV`: UI 교체 후보 · 버튼 속성 · 노드형 화면 · 화면 정보 표)에는 시안 6 토큰 값을 다시 적는다(9-4) |
+| `ds/sian7.py` · `ds/sian7-tokens.css` | 시안 7: 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역(포인트 색 · 쉘 연보라 · 토스트 · 스낵바 바탕)을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰을 바꾼다. SB 시안은 그대로 — SB 화면 카드(.screen) 안은 겹쳐 그리는 표시까지 시안 6 색이고, 카드 밖 SB 미리보기(`SB_PV`: UI 교체 후보 · 버튼 속성 · 노드형 화면 · 화면 정보 표)에는 시안 6 토큰 값을 다시 적는다(9-4) |
 | `ds/quick.sh` · `ds/srv.py` · `ds/_smoke.js` · `ds/regress.js` | 빠른 점검 · 회귀 점검 |
 | `ds/t112.js` · `ds/t113.js` · `ds/_devgone.js` | DS 구조 대조 · 계산 스타일 대조 · 게시본에서 개발용 화면이 막혔는지 확인 |
 | `ds/_s7scan.js` | 시안 6 · 7 개발용 빌드의 같은 화면을 나란히 열어 글자 대비 · 아이콘 대비 · 남은 보라(SB 시안 범위 밖)를 비교 |

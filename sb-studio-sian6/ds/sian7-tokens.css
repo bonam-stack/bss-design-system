@@ -8,7 +8,9 @@
      누르면 바탕 쪽으로 밝아짐(gray-800 · gray-700). 비활성은 gray-400.
    - 다크: 검정의 짝인 밝은 색(#F5F5F5 = 다크 본문 글자)이 포인트. 그 위 글자 · 아이콘은 어두운 바탕색(--color-bg-base).
      비활성은 회색(#6B6B6B) 바탕에 같은 어두운 글자 — 켠 버튼이 흐려진 모양.
-   - 쉘 바탕의 연보라(2번 구역 lavender)도 같은 밝기의 회색으로. 포커스 링(파랑) · 상태 색(성공 · 위험 · 정보)은 그대로. */
+   - 쉘 바탕의 연보라(2번 구역 lavender)도 같은 밝기의 회색으로. 포커스 링(파랑) · 상태 색(성공 · 위험 · 정보)은 그대로.
+   - 반전 바탕(토스트 · 스낵바): 라이트는 남색(#03182E) 90% → 같은 90%의 gray-900(검정 톤). 다크는 DS 값(#4F4F4F 90%)이
+     이미 무채색이라 그대로. 툴팁(gray-800)도 DS 회색이라 그대로. */
 
 /* 9-1. 라이트 */
 :root {
@@ -35,6 +37,7 @@
   --color-border-brand-strong-pressed: var(--color-gray-700);
   --color-border-brand-disabled: var(--color-gray-400);
   --tag-keyword-highlight-color-fg-default: var(--color-fg-brand-strong-default);  /* DS가 원색(t-blue-600)을 바로 씀 */
+  --color-bg-inverse: color-mix(in srgb, var(--color-gray-900) 90%, transparent);  /* 토스트 · 스낵바 바탕: 남색 gray-alpha-90 → 검정 톤 */
   --sb-bg-neutral-faint: var(--color-t-gray-50);  /* 연보라 25 → 같은 밝기 회색 */
   --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
   --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
