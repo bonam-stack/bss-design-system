@@ -1,7 +1,8 @@
 // 시안 6 · 7 색 차이 찾기: python3 ds/srv.py node ds/_s7same.js [테마들=light,dark] [폭=1600] [항목] [결과 json]  (env PORT=8765 · MODE=sb|all)
-//   항목: 비우면 개발용 화면 목록 전부 + bp + node. '3-9' · '3,9,60' · 'bp,node'처럼 고를 수 있음
+//   항목: 비우면 개발용 화면 목록 전부 + bp + node + area · blk · gap. '3-9' · '3,9,60' · 'bp,node'처럼 고를 수 있음
 //     bp   = UI 교체 창(목록 23)에서 첫 후보의 '속성 ›' → 버튼 속성 창(큰 미리보기 · variants 비교 · 고르기 타일)
 //     node = 노드형 SB 확인 시연(부가서비스 가입) → 노드형 SB 화면 확대
+//     area · blk · gap = SB 화면(목록 20)에서 보기 설정 '배지 연결영역' · '패턴/컴포넌트 보기' · '패턴 간격보기'를 차례로 켬(켠 채로 다음 것)
 // 개발용 빌드(sian6n · sian7n)의 같은 화면을 나란히 열어, 요소(::before · ::after · svg 도형 포함)의 계산된 색을 하나하나 비교한다.
 //   MODE=sb(기본): SB 시안 범위(SB 화면 .screen + 카드 밖 SB 미리보기)만 — 시안 7에서도 시안 6과 같아야 함(0이 정상).
 //     같이 'SB 조각(블록 템플릿 클래스)이 SB 범위 밖에 보이는 곳'도 센다 — 0이 아니면 ds/sian7.py SB_PV에 자리가 빠진 것
@@ -17,7 +18,8 @@ const SB_PV = fs.readFileSync(__dirname + '/sian7.py', 'utf8').match(/^SB_PV = \
 const SB = ['.screen', ...SB_PV].join(', ');
 // SB 시안 조각: 블록 템플릿(TPL) · 노드형 화면이 쓰는 클래스
 const ATOM = '.btn-s, .fld, .fl, .pl, .mtw, .note-bar, .cmp2, .txl, [class^="nd-"], [class*=" nd-"]';
-const GO = { bp: [23, '.bp68-dr'], node: [20, '[data-act="scn-go"][data-id="node"]'] };
+const GO = { bp: [23, '.bp68-dr'], node: [20, '[data-act="scn-go"][data-id="node"]'],
+  area: [20, '[data-sbv="area"]'], blk: [20, '[data-sbv="blk"]'], gap: [20, '[data-sbv="gap"]'] };
 
 function grab(arg) {
   const { SB, ATOM, MODE, ROOT } = arg;
@@ -70,7 +72,7 @@ function grab(arg) {
     const [p6, p7] = [await mk(6), await mk(7)];
     const N = await p6.evaluate(() => document.querySelectorAll('[data-dv-go]').length);
     const items = [{ n: 0 }];
-    for (const t of (RANGE || `1-${N},bp,node`).split(',')) {
+    for (const t of (RANGE || `1-${N},bp,node,area,blk,gap`).split(',')) {
       if (GO[t]) { items.push({ n: t }); continue; }
       let [a, z] = t.split('-').map(Number); z = z || a; for (let i = a; i <= z; i++) items.push({ n: i });
     }

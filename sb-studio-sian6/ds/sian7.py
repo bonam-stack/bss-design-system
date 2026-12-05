@@ -4,10 +4,9 @@
 #      라이트는 흰색 그대로(시안 6과 같은 색), 다크는 포인트가 밝은 색이 되므로 어두운 바탕색.
 #      (a) 같은 규칙이 포인트 바탕을 칠하는 곳: 자동으로 찾음
 #      (b) 바탕은 다른 규칙(부모)이 칠하는 곳: ON_BRAND 목록 — 화면 점검(ds/_s7scan.js)으로 찾은 것
-#   3) SB 화면(.screen) 위 편집 표시(옮길 자리 선 · 영역 보기 점선 · 교체 테두리 등): .screen은 1번 구역 보라를 다시 받으므로
-#      이 규칙들의 브랜드 토큰만 --sb-mark(검정) · --sb-mark-faint로 바꿈. SB 화면 내용(DS 부품)의 보라는 그대로
-#   4) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
-#      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다. 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
+#   3) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
+#      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다 — SB 화면 위에 겹쳐 그리는 표시(배지 연결영역 점선 ·
+#      옮길 자리 선 · 교체 테두리 등)도 시안 6 그대로 둔다(첫 판은 검정으로 바꿨었음). 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
 #      9번 구역이 바꾼 토큰과 그 토큰을 쓰는 토큰(컴포넌트 토큰 등)을 시안 6 tokens.css 글 그대로 그 자리에 다시 적는다(9-4, 라이트 · 다크).
 #      9-3처럼 요소에 바로 토큰을 적는 규칙도 SB 미리보기 안에서는 시안 6 값으로 되돌리는 규칙을 짝으로 만든다.
 #      내보내기(SB 산출물 HTML)는 원색 · 문서 색 토큰만 풀어 넣으므로 9번 구역과 겹치지 않는다(시안 6과 같음)
@@ -117,37 +116,6 @@ ON_BRAND = [
 ]
 
 
-# SB 화면 위 편집 표시: 선택자가 모두 .screen 안을 고르는 규칙의 브랜드 토큰 → 도구 표시 색
-MARK = [(re.compile(r'var\(--(brand|brand-contrast|color-border-brand-strong-default|color-bg-brand-strongest-default)\)'), 'var(--sb-mark)'),
-        (re.compile(r'var\(--(brand-weak|color-bg-brand-faint-default)\)'), 'var(--sb-mark-faint)')]
-NOT = re.compile(r':not\((?:[^()]|\([^()]*\))*\)')
-
-
-def _in_screen(sel):
-    return bool(re.search(r'\.screen(?![\w-])', NOT.sub('', sel)))
-
-
-def marks(css):
-    from cssp import split_sel
-    edits, hits = [], []
-    for ctx, nd in walk(scan(css)):
-        if nd['k'] != 'rule':
-            continue
-        sels = split_sel(nd['head'])
-        inside = [_in_screen(x) for x in sels]
-        ds = dscan(css, nd['o'] + 1, nd['c'])
-        uses = [d for d in ds if any(rx.search(css[d[4]:d[5]]) for rx, _ in MARK)]
-        if not uses or not any(inside):
-            continue
-        assert all(inside), ('.screen 안 · 밖 선택자가 섞인 규칙 — 따로 처리 필요', nd['head'][:120])
-        for d in uses:
-            v = css[d[4]:d[5]]
-            for rx, to in MARK:
-                v = rx.sub(to, v)
-            edits.append((d[4], d[5], v)); hits.append((nd['head'][:70], d[3]))
-    return apply(css, edits), hits
-
-
 def _solid(v):
     return bool(SOLID.search(MIX.sub('', v)))
 
@@ -198,12 +166,10 @@ def run(outd):
     for nm in ('studio', 'layout'):
         p = os.path.join(cssd, nm + '.css')
         css, hits, used = rewrite(open(p).read(), nm, ON_BRAND)
-        css, mh = marks(css)
         open(p, 'w').write(css)
-        used_all |= used; n[nm] = len(hits); n[nm + ' 편집 표시'] = len(mh)
+        used_all |= used; n[nm] = len(hits)
         if os.environ.get('V'):
             for h in hits: print('  [sian7]', nm, h)
-            for h in mh: print('  [sian7 표시]', nm, h)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
     print('[sian7] 토큰 9번 구역 붙임 · 포인트 바탕 위 글자 토큰 교체', n, '· 목록(부모 바탕)', len(ON_BRAND))

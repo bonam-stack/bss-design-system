@@ -1,8 +1,8 @@
 
 /* ── 9. 시안 7 — 포인트 색: 보라 → 검정 (ds/sian7-tokens.css · 빌드가 tokens.css 끝에 붙임)
-   시안 6과 다른 곳은 이 구역과, studio.css · layout.css에서 '포인트 바탕 위 글자'를 --sb-fg-on-brand로,
-   SB 화면 위 편집 표시의 브랜드 토큰을 --sb-mark로 바꾼 줄뿐이다(ds/sian7.py).
-   - 바꾸는 범위: 쉘(:root)과 SB 화면 위 편집 표시. SB 시안은 시안 6 그대로다 — SB 화면(.screen) 안은 1번 구역 값을 다시 받고,
+   시안 6과 다른 곳은 이 구역과, studio.css · layout.css에서 '포인트 바탕 위 글자'를 --sb-fg-on-brand로 바꾼 줄뿐이다(ds/sian7.py).
+   - 바꾸는 범위: 쉘(:root)뿐. SB 시안은 시안 6 그대로다 — SB 화면(.screen) 안(그 위에 겹쳐 그리는 배지 연결영역 · 편집 표시 포함)은
+     1번 구역 값을 다시 받고,
      카드 밖 SB 미리보기(UI 교체 후보 · 버튼 속성 · 노드형 화면 등)는 9-4(빌드가 만듦)가 시안 6 값으로 되돌린다.
    - 라이트: 보라 단계는 밝기가 같은 DS 회색 단계로, 진한 포인트(버튼 · 선택 · 포인트 글자 · 선)는 gray-900(검정).
      누르면 바탕 쪽으로 밝아짐(gray-800 · gray-700). 비활성은 gray-400.
@@ -39,8 +39,6 @@
   --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
   --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
   --sb-fg-on-brand: var(--color-fg-on-strongest);  /* 포인트 바탕 위 글자 · 아이콘(라이트는 흰색 그대로) */
-  --sb-mark: var(--color-gray-900);  /* SB 화면 위 편집 표시(SB 화면은 다크에서도 라이트라 테마와 무관) */
-  --sb-mark-faint: var(--color-gray-80);
 }
 
 /* 9-2. 다크 — 6번 구역의 보라 값을 덮어씀 */
