@@ -11,6 +11,8 @@
 #      9-3처럼 요소에 바로 토큰을 적는 규칙도 SB 미리보기 안에서는 시안 6 값으로 되돌리는 규칙을 짝으로 만든다.
 #      내보내기(SB 산출물 HTML)는 원색 · 문서 색 토큰만 풀어 넣으므로 9번 구역과 겹치지 않는다(시안 6과 같음)
 #   시안 6 파일 · 원본(s5 · s6-layer · patch6)은 건드리지 않는다. 바뀌는 것은 빌드 폴더(sian7/)의 css뿐.
+# 시안 8(SIAN=8)도 같은 단계 · 같은 SB_PV · ON_BRAND로 돌고 9번 구역만 ds/sian8-tokens.css(포인트 남색)를 붙인다.
+#   시안 8은 --sb-fg-on-brand가 라이트 · 다크 모두 흰색이라 2)의 교체는 색이 그대로다.
 import os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from cssspan import scan, dscan, walk, apply
@@ -147,17 +149,22 @@ def rewrite(css, where, extra):
     return apply(css, edits), hits, used
 
 
-def run(outd):
+TOC9 = {'7': '   9. 시안 7 — 포인트 색 검정(라이트 · 다크 · 부분 범위 · SB 시안 미리보기는 시안 6 그대로)\n',
+        '8': '   9. 시안 8 — 포인트 색 남색(라이트 · 다크 · SB 시안 미리보기는 시안 6 그대로)\n'}
+
+
+def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
     tp = os.path.join(cssd, 'tokens.css')
     tok = open(tp).read()
-    assert '/* ── 9. 시안 7' not in tok, '이미 시안 7 구역이 있음(두 번 덧붙임)'
+    assert '/* ── 9. 시안' not in tok, '이미 9번 구역이 있음(두 번 덧붙임)'
     toc = '   8. 부분 범위 토큰(.hx-pop · .shell)\n'
     assert tok.count(toc) == 1, '차례 줄이 바뀜'
-    add = open(os.path.join(D, 'sian7-tokens.css')).read()
+    add = open(os.path.join(D, 'sian%s-tokens.css' % sian)).read()
+    assert add.lstrip().startswith('/* ── 9. 시안 %s' % sian), ('토큰 파일 머리가 시안 번호와 다름', sian)
     rs, n1, nd = restore(tok, add)  # 시안 6 tokens.css(9번 구역 붙이기 전)에서 만듦
-    tok = tok.replace(toc, toc + '   9. 시안 7 — 포인트 색 검정(라이트 · 다크 · 부분 범위 · SB 시안 미리보기는 시안 6 그대로)\n')
+    tok = tok.replace(toc, toc + TOC9[sian])
     tok = tok.rstrip('\n') + '\n' + add + rs
     open(tp, 'w').write(tok)
     print('[sian7] SB 시안 미리보기 되돌림 토큰: 라이트 %d · 다크 %d' % (n1, nd))

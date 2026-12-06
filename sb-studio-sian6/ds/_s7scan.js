@@ -1,4 +1,5 @@
 // 시안 7 색 점검: python3 ds/srv.py node ds/_s7scan.js [테마들=light,dark] [폭=1600] [항목] [결과 json]  (env PORT=8765)
+// 시안 8(포인트 남색): env S2=8 (sian8n과 비교 · SIAN=8 OUTD=sian8n으로 빌드). 남색은 색상 약 235°라 (3) 보라는 240~300°만 셈(시안 6 보라 243~251°)
 //   항목: 비우면 개발용 화면 목록 전부 + bp(버튼 속성 창) + node(노드형 SB 화면). '3-9' · '3,9,60' · 'bp,node'처럼 고를 수 있음(ds/_s7same.js와 같음)
 // 개발용 빌드(OUTD=sian6n · SIAN=7 OUTD=sian7n — 개발용 화면 목록 #dev/번호가 살아 있음)의 같은 화면을 나란히 열어 비교:
 //  (1) 글자 대비가 나빠진 곳: 시안 7 < 3:1인데 시안 6 ≥ 3:1 (4.5 아래로 떨어진 곳은 참고로). 비활성(:disabled · aria-disabled) 요소는 따로 셈
@@ -9,11 +10,12 @@ const fs = require('fs');
 const THEMES = (process.argv[2] || 'light,dark').split(','), W = +(process.argv[3] || 1600);
 const RANGE = process.argv[4] || '', OUT = process.argv[5] || '';
 const BASE = n => `http://127.0.0.1:${process.env.PORT || 8765}/sian${n}n/wrapped/index.html`;
+const S2 = process.env.S2 || '7', H0 = S2 === '8' ? 240 : 228;  // 비교할 시안 · 보라로 셀 색상 아래 끝
 const SB_PV = fs.readFileSync(__dirname + '/sian7.py', 'utf8').match(/^SB_PV = \[(.*)\]/m)[1].match(/'[^']+'/g).map(x => x.slice(1, -1));
 const SB = ['.screen', ...SB_PV].join(', ');
 const GO = { bp: [23, '.bp68-dr'], node: [20, '[data-act="scn-go"][data-id="node"]'] };
 
-function scan(SB) {
+function scan([SB, H0]) {
   const P = s => { // 계산된 색 → [r,g,b,a] (0~255, a 0~1)
     if (!s || s === 'none' || s === 'transparent') return null;
     let m = s.match(/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
@@ -28,7 +30,7 @@ function scan(SB) {
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const hex = c => '#' + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
   const purple = c => { if (!c || c[3] < 0.15) return false; const [r, g, b] = c, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < 3) return false;
-    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; return h >= 228 && h <= 300; };
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; return h >= H0 && h <= 300; };
   const effBg = el => { // el 뒤(자기 포함) 바탕 겹을 위에서 아래로 모아 합성
     const layers = [];
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
@@ -88,7 +90,7 @@ function scan(SB) {
       await c.addInitScript(t => { try { if (!sessionStorage.getItem('x')) { localStorage.clear(); localStorage.setItem('sbstudio-theme', t); localStorage.setItem('s4-nods', 'off'); sessionStorage.setItem('x', '1'); } } catch (e) {} }, TH);
       const p = await c.newPage(); p.on('pageerror', e => console.log(`[${n} ${TH}] page error`, e.message.slice(0, 120)));
       await p.goto(BASE(n) + '#dev'); await p.waitForTimeout(2500); return p; };
-    const [p6, p7] = [await mk(6), await mk(7)];
+    const [p6, p7] = [await mk(6), await mk(S2)];
     const N = await p6.evaluate(() => document.querySelectorAll('[data-dv-go]').length);
     const items = [{ n: 0, name: '대문' }];
     for (const t of (RANGE || `1-${N},bp,node`).split(',')) {
@@ -103,7 +105,7 @@ function scan(SB) {
       await p6.waitForTimeout(dv ? 2600 : 300);
       if (click) { await Promise.all([p6, p7].map(p => p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); }, click))); await p6.waitForTimeout(3000); }
       const name = !dv ? '대문' : click ? String(it.n) : await p6.evaluate(() => (document.querySelector('.mk-dv-btn') || {}).textContent || '');
-      const [r6, r7] = await Promise.all([p6.evaluate(scan, SB), p7.evaluate(scan, SB)]);
+      const [r6, r7] = await Promise.all([p6.evaluate(scan, [SB, H0]), p7.evaluate(scan, [SB, H0])]);
       if (Math.abs(r6.n - r7.n) > Math.max(3, r6.n * 0.02)) rep.mismatch.push([it.n, r6.n, r7.n]);
       const m6 = new Map(r6.out.map(x => [x.t + '|' + x.k, x]));
       for (const x of r7.out) {

@@ -1,9 +1,11 @@
-# BSS SB Studio POC 시안 6 · 7 — 원본 · 빌드 도구
+# BSS SB Studio POC 시안 6 · 7 · 8 — 원본 · 빌드 도구
 
-BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으로 바꾼 시안 7을 만드는 원본과 도구다. 결과물은 아티팩트로 게시돼 있다.
+BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으로 바꾼 시안 7, 같은 방식으로 남색으로 바꾼 시안 8을 만드는 원본과 도구다. 결과물은 아티팩트로 게시돼 있다.
 
 - 시안 6 게시본: https://claude.ai/artifact/Lid4qEwC4i9vkUWhqhggYz (v45, 2026-12-05). 시안 7 넷째 판에서 고친 것(창 버튼 · 대문 문구 · IA 메뉴 화면 등)은 같은 원본을 쓰므로 지금 원본으로 시안 6을 빌드하면 v45와 다르다. 시안 6은 요청이 있을 때만 다시 게시한다.
 - 시안 7 게시본: https://claude.ai/artifact/3UXxJmaPQGqxudqYV4mLyG (2026-12-05 · 시안 6 v45 + 포인트 색 검정. 둘째 판부터 SB 시안 미리보기는 시안 6 색 그대로, 셋째 판부터 토스트 · 스낵바 바탕도 검정 톤. 넷째 판(게시 버전 5 · 2026-12-06): 창 닫기 X · 아래 버튼을 DS 종류별(Modal · SidePanel · Popover · 전체 화면 창)로 통일, '확인 필요' info 아이콘, 정보구조(IA) 메뉴 화면 전체 폭 · 메뉴 머리, 대문 제목 · 서브텍스트 문구. 다섯째 판(게시 버전 6 · 2026-12-06): small 칩(DS FilterChip small) 묶음의 칩 사이를 전부 4로 — 내 업무 진행 상태 · 캔버스 화면 미러/도형 · 포털 창 거름 칩 · 현업 확인 확인/의견. 여섯째 판(게시 버전 7 · 2026-12-06): 강조(highlight) Badge basic · Tag basic은 검정 대신 DS 원래 강조색(인디고 = 시안 6 값) — 뱃지 색 1안. 숫자 뱃지는 검정 그대로)
+- 시안 8 게시본: https://claude.ai/artifact/1M1VhD5VJpABuJ5R4eDvam (첫 판 · 2026-12-06 · 시안 7 여섯째 판과 같은 원본 + 포인트 색 남색. 12/06 '시안 7/8 두 안 컨펌' 요청). 키 컬러는 시안 1 · 2 · 3 컨펌 페이지 시안 3(신규 스타일)의 남색 — 라이트 #232750 · 올림 #1A1D3F · 누름 #14172F. 다크는 시안 6 6번 구역과 같은 짜임(채움 #5560C0 · 글자 · 선용 --brand #626ECB). 시안 7과 다른 곳은 토스트 · 스낵바 바탕(DS 남색 그대로)과 다크 포인트 위 글자(흰색 그대로)
+- 시안 7 · 8 컨펌 페이지: https://claude.ai/artifact/YcHFnx8fe11Jy21rmLxa7Q (2026-12-06 · 시안 1 · 2 · 3 컨펌 페이지와 같은 형식. 목록 + 두 안 사본 `s7.html` · `s8.html`, 주소 끝 `#p1`~`#p5`로 주요 화면 5종 자동 이동 · 왼쪽 아래 이동 막대). 만들기는 아래 '시안 7 · 8 컨펌 페이지'
 - 이 폴더는 작업 브랜치(`claude/vibrant-mccarthy-ix5xtz`)에만 둔다. **main에 합치지 않는다.**
 - 디자인 포털 빌드(v1 · v2)와 상관없다. 포털 빌드 · 타입 검사는 이 폴더를 읽지 않는다.
 - 포털 v2 폴더(`../v2`)는 **읽기만** 한다(토큰 · 아이콘 · React 컴포넌트). 포털 파일은 고치지 않는다.
@@ -19,12 +21,13 @@ BSS SB Studio POC 시안 6과, 시안 6에서 포인트 색(보라)만 검정으
 | `ds/dsm.py` · `ds/dsm.js` · `ds/dsup.js` | DS 마크업 도우미(파이썬 · 브라우저). 포털 React와 같은 구조를 낸다 |
 | `ds/paths.py` · `harvest/v2dir.cjs` | 포털 v2 폴더 찾기 |
 | `ds/wrap.py` | 게시 서비스와 같은 틀을 씌운 시험본(`sian6/wrapped/index.html`)을 만든다 |
-| `ds/sian.py` | 어떤 시안을 빌드하나: env `SIAN`(6 · 7, 기본 6) · `OUTD`(기본 `sian<번호>`). `build.py` · `split.py` · `wrap.py`가 함께 읽는다 |
-| `ds/sian7.py` · `ds/sian7-tokens.css` | 시안 7: 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역(포인트 색 · 쉘 연보라 · 토스트 · 스낵바 바탕)을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰을 바꾼다. SB 시안은 그대로 — SB 화면 카드(.screen) 안은 겹쳐 그리는 표시까지 시안 6 색이고, 카드 밖 SB 미리보기(`SB_PV`: UI 교체 후보 · 버튼 속성 · 노드형 화면 · 화면 정보 표)에는 시안 6 토큰 값을 다시 적는다(9-4) |
+| `ds/sian.py` | 어떤 시안을 빌드하나: env `SIAN`(6 · 7 · 8, 기본 6) · `OUTD`(기본 `sian<번호>`). `build.py` · `split.py` · `wrap.py`가 함께 읽는다 |
+| `ds/sian7.py` · `ds/sian7-tokens.css` · `ds/sian8-tokens.css` | 시안 7 · 8(`sian7.py`가 `SIAN` 번호의 `sian<번호>-tokens.css`를 붙임): 시안 6 빌드 결과의 CSS에 색만 덮어씀. `tokens.css` 끝에 9번 구역(포인트 색 · 쉘 연보라 · 토스트 · 스낵바 바탕)을 붙이고, 포인트 바탕 위 흰 글자 · 아이콘 토큰을 바꾼다. SB 시안은 그대로 — SB 화면 카드(.screen) 안은 겹쳐 그리는 표시까지 시안 6 색이고, 카드 밖 SB 미리보기(`SB_PV`: UI 교체 후보 · 버튼 속성 · 노드형 화면 · 화면 정보 표)에는 시안 6 토큰 값을 다시 적는다(9-4) |
 | `ds/quick.sh` · `ds/srv.py` · `ds/_smoke.js` · `ds/regress.js` | 빠른 점검 · 회귀 점검 |
 | `ds/t112.js` · `ds/t113.js` · `ds/_devgone.js` | DS 구조 대조 · 계산 스타일 대조 · 게시본에서 개발용 화면이 막혔는지 확인 |
-| `ds/_s7scan.js` | 시안 6 · 7 개발용 빌드의 같은 화면을 나란히 열어 글자 대비 · 아이콘 대비 · 남은 보라(SB 시안 범위 밖)를 비교 |
-| `ds/_s7same.js` | 시안 6 · 7 개발용 빌드에서 SB 시안 범위(SB 화면 카드 + `SB_PV`)의 계산된 색이 하나하나 같은지 비교하고, SB 조각(블록 템플릿 클래스)이 범위 밖에 보이는 곳을 센다 |
+| `ds/_s7scan.js` | (env `S2=8`이면 시안 8) 시안 6 · 7 개발용 빌드의 같은 화면을 나란히 열어 글자 대비 · 아이콘 대비 · 남은 보라(SB 시안 범위 밖)를 비교 |
+| `ds/_s7same.js` | (env `S2=8`이면 시안 8) 시안 6 · 7 개발용 빌드에서 SB 시안 범위(SB 화면 카드 + `SB_PV`)의 계산된 색이 하나하나 같은지 비교하고, SB 조각(블록 템플릿 클래스)이 범위 밖에 보이는 곳을 센다 |
+| `confirm/` | 시안 7 · 8 컨펌 페이지: `mkcf.py`(사본 · CSS 모으기) · `index.html`(목록) · `cf-hash.js` · `cf-share.js` · `cf-style.css`(시안 1 · 2 · 3 컨펌 페이지의 공유 모드 스크립트) · `thumbs.js`(대표 이미지) · `cfshots.js`(화면 5종 점검) |
 | `ds/css-log.txt` | 게시할 때마다 바뀐 CSS 규칙 기록 |
 | `harvest/` | 포털 v2 React 컴포넌트를 상태별로 그려 DS CSS(`out/gen2.css`)를 만든다 |
 | `package.json` | 이 폴더의 `.js`를 CommonJS로 돌리기 위한 것. 저장소 루트가 ES 모듈이라 지우면 점검 스크립트가 멈춘다 |
@@ -92,13 +95,61 @@ python3 ds/srv.py node ds/_s7same.js light,dark 1600
 - 디스크립션 칸(`#vw-b .vw-r`: 머리 · 'UI 변경' 줄 · 표 · 고른 줄 · 수정 칸)은 SB 시안이 아니라 도구 화면으로 본다 — 시안 7에서 고른 줄 바탕 · 수정 칸 테두리 · '개요' 줄 바탕이 검정 쪽(회색)이다. SB 화면 쪽 고른 요소 강조는 시안 6 그대로. 표까지 SB 시안으로 보려면 `SB_PV`에 `.desc`를 더한다(수정 칸의 저장 · 취소 단추도 같이 시안 6 색이 됨).
 - 새로 생긴 화면이 '포인트 바탕 위 흰 글자'인데 바탕을 부모 규칙이 칠하면 자동으로 못 찾는다. 점검에 걸리면 `ds/sian7.py`의 `ON_BRAND` 목록에 더한다.
 
+### 시안 8
+
+```bash
+SIAN=8 python3 ds/build.py && python3 ds/wrap.py sian8
+```
+
+```bash
+SIAN=8 python3 ds/srv.py node ds/regress.js
+```
+
+결과: `sian8/sbstudio-sian8.html`, `sian8/css/*.css`, 시험본 `sian8/wrapped/index.html`. 시안 7과 같은 `ds/sian7.py`가 돌고 9번 구역만 `ds/sian8-tokens.css`를 붙인다(SB 시안 되돌림 · `SB_PV` · `ON_BRAND`도 같음). 색 비교는 개발용 빌드 `SIAN=8 OUTD=sian8n`을 만든 뒤 `S2=8`을 붙여 돌린다:
+
+```bash
+SIAN=8 OUTD=sian8n python3 ds/build.py && python3 ds/wrap.py sian8n
+```
+
+```bash
+S2=8 python3 ds/srv.py node ds/_s7scan.js light,dark 1600
+```
+
+```bash
+S2=8 python3 ds/srv.py node ds/_s7same.js light,dark 1600
+```
+
+- `_s7scan.js`는 `S2=8`일 때 '남은 보라'를 색상 240~300°만 센다(남색은 약 235°, 시안 6 보라는 243~251°). 첫 판 결과: 글자 · 그림 대비 나빠짐 0, 남은 보라는 일부러 둔 강조 뱃지 · 태그 인디고뿐. `_s7same.js`(S2=8): SB 시안 범위 색이 시안 6과 다른 곳 0 · 범위 밖 SB 조각 0. 회귀 점검 오류 0.
+
+### 시안 7 · 8 컨펌 페이지
+
+시안 7 · 8 게시용 빌드(`sian7/` · `sian8/`)를 만든 뒤:
+
+```bash
+python3 confirm/mkcf.py
+```
+
+```bash
+cd confirm/out && python3 -m http.server 8767 --bind 127.0.0.1
+```
+
+다른 창에서(서버를 연 채):
+
+```bash
+node confirm/thumbs.js && node confirm/cfshots.js light && node confirm/cfshots.js dark
+```
+
+- 결과 `confirm/out/`: 목록 `index.html`, 사본 `s7.html` · `s8.html`(게시본 시안 HTML에 공유 모드 스크립트를 넣고 CSS 경로만 `css7/` · `css8/`로 바꿈), 공통 `css/fonts.css` · `css/components.css`(두 안이 바이트까지 같음), `css7/` · `css8/`의 `tokens` · `studio` · `layout`, 대표 이미지 `s7-2.jpg` · `s8-2.jpg`.
+- 공유 모드(`cf-share.js`)는 시안 1 · 2 · 3 컨펌 페이지의 것을 그대로 쓰고 바꾼 곳은 `mkcf.py`의 `R1`뿐: 시안 이름 · 목록(`s7` · `s8`), 막지 않는 GNB 단추(계정 메뉴 `#acc64` — 다크 모드 켜기), 03 화면(진행 상태의 '8단계 산출물 출력'을 눌러 가운데 단계 상세를 엶 — 이 시안은 가운데 보드 탭이 숨어 있음), 자동 이동 뒤 포커스 풀기. 컨펌 사본에서만 'DS 미사용 표시'는 끄고 패널을 숨긴다(열 때마다 저장값을 지우므로 켜진 채 열리고, 이동 막대와 자리가 겹침).
+- 게시: 페이지 `confirm/out/index.html`, 나머지는 `files`로 같은 경로에(`s7.html` · `s8.html` · `s7-2.jpg` · `s8-2.jpg` · `css/…` · `css7/…` · `css8/…`). 시안 7 · 8을 다시 게시하면 컨펌 페이지도 다시 만들어 함께 올린다.
+
 ## 게시
 
 1. 같은 아티팩트 주소에 덮어 게시한다. 페이지는 `sian6/sbstudio-sian6.html`, 함께 올릴 파일은 `sian6/css/*.css` 5개(게시 경로 `css/…`)다.
 2. 게시한 뒤 `bash ds/quick.sh pub 'v번호 메모'`를 돌린다. 바뀐 CSS 규칙을 `ds/css-log.txt`에 적고 비교 기준을 새로 맞춘다.
-3. 시안 7은 따로 된 아티팩트(위 시안 7 주소)에 같은 방식으로 올린다. 페이지 `sian7/sbstudio-sian7.html`, 파일 `sian7/css/*.css` 5개. `quick.sh` · `css-log.txt`는 시안 6 기준이다.
-   - 두 아티팩트 모두 다운로드 기능(`capabilities: downloads`)과 실행 판(contract 0.2.100)을 선언해 두었다. 다시 올릴 때 `capabilities`를 빼면 그대로 이어진다.
-4. 시안 6을 고치면 시안 7도 다시 빌드해 함께 올린다(같은 원본이라 시안 7은 시안 6 고친 내용 + 색).
+3. 시안 7 · 8은 각각 따로 된 아티팩트(위 주소)에 같은 방식으로 올린다(시안 8은 `sian8/…`). 페이지 `sian7/sbstudio-sian7.html`, 파일 `sian7/css/*.css` 5개. `quick.sh` · `css-log.txt`는 시안 6 기준이다.
+   - 세 아티팩트(시안 6 · 7 · 8) 모두 다운로드 기능(`capabilities: downloads`)과 실행 판(contract 0.2.100)을 선언해 두었다. 다시 올릴 때 `capabilities`를 빼면 그대로 이어진다.
+4. 시안 6을 고치면 시안 7 · 8도 다시 빌드해 함께 올린다(같은 원본이라 시안 7 · 8은 시안 6 고친 내용 + 색). 컨펌 페이지도 다시 만든다.
 
 ## 포털이 바뀌었을 때 (DS CSS 다시 만들기)
 
@@ -122,6 +173,7 @@ node verify.cjs
 
 - 포털 main `1708c83`(2026-12-05) 상태에서 이 폴더를 빌드한 결과는 게시본 v45로 올린 파일과 바이트까지 같다(HTML 1개 · CSS 5개). 게시 서비스는 HTML 앞에 기본 틀을, 끝에 닫는 태그(`</body></html>`, v45부터)를 붙여 저장한다 — `ds/wrap.py`의 시험본이 게시본 `index.html`과 바이트까지 같다. harvest를 다시 돌려 만든 `gen2.css`도 같다.
 - 시안 7 게시본(여섯째 판 · 게시 버전 7)도 같은 상태에서 `SIAN=7`로 빌드한 결과와 바이트까지 같다(HTML 1개 · CSS 5개, 시험본 `sian7/wrapped/index.html` = 게시본 `index.html`). 시안 6과 다른 것은 `tokens.css` · `studio.css` · `layout.css`와 HTML 제목뿐이다.
+- 시안 8 게시본(첫 판 · 게시 버전 1)도 같은 상태에서 `SIAN=8`로 빌드한 결과와 바이트까지 같다(HTML 1개 · CSS 5개). 시안 7과 다른 것은 `tokens.css`(9번 구역 · 9-4 되돌림 토큰 수)와 HTML 제목뿐이다(`studio.css` · `layout.css`는 시안 7과 같음).
 - 위 v45 재현은 시안 7 넷째 판 앞 커밋 기준이다. 넷째 판 커밋부터 이 폴더의 시안 6 빌드는 v45와 다르다(창 버튼 · 대문 문구 · IA 메뉴 화면이 시안 7과 같이 바뀜).
 - `harvest/out/gen2.css`는 v45 생성본(v43 생성본에 Switch만 더해짐 · 다른 규칙은 그대로), `select-rows.json`은 v43 생성본이다. 포털이 바뀌어도 harvest를 다시 돌리기 전까지는 이 DS CSS를 쓴다. 토큰(`v2/tokens/ds/tokens.css`)과 아이콘은 빌드할 때마다 포털에서 바로 읽는다.
 - Playwright는 Node가 찾는 첫 판을 쓴다. 저장소 루트에서 `npm install`을 해 판이 다른 Playwright가 생기면 브라우저를 못 찾을 수 있다.

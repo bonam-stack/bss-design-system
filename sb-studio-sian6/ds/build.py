@@ -1,4 +1,4 @@
-# 시안 6 빌드: python3 ds/build.py   · 시안 7(포인트 검정): SIAN=7 python3 ds/build.py → sian7/ (ds/sian.py · ds/sian7.py)
+# 시안 6 빌드: python3 ds/build.py   · 시안 7(포인트 검정): SIAN=7 python3 ds/build.py → sian7/ (ds/sian.py · ds/sian7.py)   · 시안 8(포인트 남색): SIAN=8 → sian8/
 # s5.html(시안 5 본체) → convert(창을 DS 컴포넌트로) → patch6(시안 6 연결) → s6-layer(시안 6 층) → 토큰 · CSS 격리 → sian6/
 # DS CSS 원본: harvest/out/gen2.css(포털 v2 React에서 생성 · harvest/verify.cjs로 React와 같음 확인) → sian6/ds/ds-components.css
 import re, sys, json, os, shutil
@@ -333,12 +333,12 @@ print('dark-mode token overrides', len(DARK)); print('bytes', len(s), 'style blo
 import runpy
 runpy.run_path(B + 'ds/split.py', run_name='__main__')
 
-# ── 시안 7만: 시안 6과 같은 결과물 위에 포인트 색(보라 → 검정)만 덮어씀 — ds/sian7.py
-if SIAN == '7':
+# ── 시안 7 · 8: 시안 6과 같은 결과물 위에 포인트 색(보라 → 검정 · 남색)만 덮어씀 — ds/sian7.py · ds/sian<번호>-tokens.css
+if SIAN in ('7', '8'):
     import sian7
-    sian7.run(B + OUTD)
+    sian7.run(B + OUTD, SIAN)
 
-# ── 게시본(OUTD=sian6 · sian7)만: 개발용 화면 목록 삭제(사용자 요청 · 12-04). 어떤 주소(#dev · #dev/번호 포함)로 열어도 일반 화면 · 대문부터.
+# ── 게시본(OUTD=sian6 · sian7 · sian8)만: 개발용 화면 목록 삭제(사용자 요청 · 12-04). 어떤 주소(#dev · #dev/번호 포함)로 열어도 일반 화면 · 대문부터.
 #    예시 SB 상태 자료(mk-dev-data)는 왼쪽 목록 예시 SB 열기(23차)가 쓰므로 그대로 둠. 점검용 빌드(OUTD=sian6n)는 개발용 목록 유지
 if OUTD == 'sian' + SIAN:
     P_ = B + OUTD + '/' + PAGE

@@ -13,6 +13,7 @@ const fs = require('fs');
 const THEMES = (process.argv[2] || 'light,dark').split(','), W = +(process.argv[3] || 1600);
 const RANGE = process.argv[4] || '', OUT = process.argv[5] || '', MODE = process.env.MODE || 'sb', ROOT = process.env.ROOT || 'body';
 const BASE = n => `http://127.0.0.1:${process.env.PORT || 8765}/sian${n}n/wrapped/index.html`;
+const S2 = process.env.S2 || '7';  // 시안 8: env S2=8(sian8n과 비교)
 // SB 범위 = SB 화면 카드 + 카드 밖 SB 미리보기(ds/sian7.py의 SB_PV를 그대로 읽음 — 두 곳 목록이 어긋나지 않게)
 const SB_PV = fs.readFileSync(__dirname + '/sian7.py', 'utf8').match(/^SB_PV = \[(.*)\]/m)[1].match(/'[^']+'/g).map(x => x.slice(1, -1));
 const SB = ['.screen', ...SB_PV].join(', ');
@@ -69,7 +70,7 @@ function grab(arg) {
       await c.addInitScript(t => { try { if (!sessionStorage.getItem('x')) { localStorage.clear(); localStorage.setItem('sbstudio-theme', t); localStorage.setItem('s4-nods', 'off'); sessionStorage.setItem('x', '1'); } } catch (e) {} }, TH);
       const p = await c.newPage(); p.on('pageerror', e => console.log(`[${n} ${TH}] page error`, e.message.slice(0, 120)));
       await p.goto(BASE(n) + '#dev'); await p.waitForTimeout(2500); return p; };
-    const [p6, p7] = [await mk(6), await mk(7)];
+    const [p6, p7] = [await mk(6), await mk(S2)];
     const N = await p6.evaluate(() => document.querySelectorAll('[data-dv-go]').length);
     const items = [{ n: 0 }];
     for (const t of (RANGE || `1-${N},bp,area,blk,gap,node`).split(',')) {
