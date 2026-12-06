@@ -1316,6 +1316,14 @@ html body #vw-b .vw-r.mk-cvr .mk-cv-pa§ { gap: var(--side-panel-header-space-ga
 html body #shell.shell > #mk-ia.mk-ia§ { grid-column: 1 / -1 !important; }
 html body #mk-ia > .mk-ia-pt§ { position: sticky !important; top: 0 !important; z-index: 2 !important; background: var(--color-bg-base) !important; }
 html body #mk-ia > .mk-ia-pt b:focus§ { outline: none !important; }
+/* 8) small 칩(DS FilterChip small) 묶음: 칩 사이 = 4(space-4)로 통일(12/06 채팅). 내 업무 진행 상태는 ds/sb-placement.css에서 6 → 4
+      · 캔버스 '화면 미러 · 도형'(.mk-cv-seg): 2 → 4
+      · 포털 창 2뎁스 · 규칙 거름 칩(.ch7): 줄 gap 4 + 칩 자체 오른쪽 · 아래 여백 4가 겹쳐 8 → 칩 여백 0(표 칸 안 칩은 gap 없는 칸이라 여백 4 그대로 = 4)
+      · 현업 확인 '확인 · 의견'(.rv-b): 줄 가로 gap 6 → 두 칩 사이만 4(라벨 · 상태 글자와의 사이는 그대로)
+      medium 칩(시연 설정 '진행 속도' · 버튼 속성 창 선택지)은 그대로 */
+html body .mk-cv-seg§ { gap: var(--space-4) !important; }
+html body #pt7-b :is(.pt-sub, .pt-fl) > .ch7§ { margin: 0 !important; }
+html body .cv-fl.rv-l > .rv-b + .rv-b§ { margin-left: calc(var(--space-4) - var(--space-6)) !important; }
 </style>
 <script id="s6-modal-js">
 /* 창 점검(시안 6)

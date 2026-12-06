@@ -143,8 +143,8 @@
 /* 휴지통(두 탭 같음): 삭제 모드가 아니면 숨김(올리거나 초점이 가도), 삭제 모드면 늘 보임 */
 .mk-tt:not(.sb-delmode) #mk-sb-tree .mk-sbl>.sb-del-b{display:none}
 .mk-tt.sb-delmode #mk-sb-tree .mk-sbl>.sb-del-b{display:inline-flex}
-/* 내 업무 진행 상태 거름(v32 · 댓글 361f82d5): 전체 · 진행중 · 완료(DS FilterChip small · v33 medium → v36 small로 되돌림, 댓글 01b84150) · 칩 사이 6(v38 8 → 6, 댓글 6e6a28bf) · 내 업무 탭에서만 */
-.mk-sb-stf{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+/* 내 업무 진행 상태 거름(v32 · 댓글 361f82d5): 전체 · 진행중 · 완료(DS FilterChip small · v33 medium → v36 small로 되돌림, 댓글 01b84150) · 칩 사이 6(v38 8 → 6, 댓글 6e6a28bf) → 4(12/06 채팅: small 칩 사이는 전부 4) · 내 업무 탭에서만 */
+.mk-sb-stf{display:flex;flex-wrap:wrap;gap:var(--space-4)}
 .mk-sb-stf[hidden]{display:none}
 /* SB 줄 휴지통: 아이콘 14 → 16(DS icon-plain medium), 클릭 영역 28×28(DS control small) · 아이콘은 가운데(댓글 4b88dbed · 12/04) */
 #mk-sb-tree .mk-sbl>.sb-del-b{width:var(--size-control-small);height:var(--size-control-small)}
