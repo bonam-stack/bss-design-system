@@ -263,4 +263,50 @@ def run(s, delete_svg):
              "  document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#acc64-p') && !$('#acc64-p').hidden){ open(false); $('#acc64').focus(); } });\n"
              "  document.addEventListener('change', e => { const dk = e.target.closest && e.target.closest('#acc64-p input[data-acc64=\"dark\"]'); if(dk && window.sbTheme) window.sbTheme.set(dk.checked ? 'dark' : 'light'); }); /* v45: DS Switch 켬 · 끔 = 다크 · 라이트 */\n")
     #  c) 옛 토글 CSS(.acc64-sw)는 sb-placement.css에서 지움 · DS 미사용 표시 목록(build.py _nods)에서 '다크 모드 토글' 줄 뺌
+    # 16) 12/06 · 시안 7 댓글 20eb3efa('ID 검색' 창 — 포털 Modal 디자인으로, X 버튼)
+    #  a) 'ID 검색' 창을 포털 Modal small 구조로(Modal.tsx: 머리 = 제목 h2 + 닫기 OverlayClose 28 · 내용 칸 · 아래 버튼 영역 없음).
+    #     시안 5는 같은 모양을 옛 상자(.sk-box)에 CSS로 흉내 냈고(제목 = .sk-in::before 글자 · 닫기 = 열 때 붙이는 .sk-x), 시안 6 DS 변환표가 그 닫기를
+    #     테두리 있는 icon base medium(36 · 흰 바탕 · 테두리)으로 바꿔 포털 Modal의 테두리 없는 X와 달랐음 · 검색 칸도 닫기 칸만큼 짧았음.
+    #     .sk-box · .sk-in · .sk-l · .sk-f · .sk-x 이름은 동작(창 끌기 · 목록 그리기 · 닫기 · DS 미사용 표시)용으로 남김. 옛 흉내 CSS는 s6-layer(s6-modal-css)가 끔
+    sk_close = '<span class="ds-modal__close">' + dsm.button(type='iconPlain', size='large', aria='닫기', attrs='data-act="sk-close"', icon_name='line/close', cls='sk-x') + '</span>'
+    sk_body = ('<div class="sk-in">${IC34.find}<input type="text" placeholder="화면 ID·정책 ID·요구사항 ID·화면 요소·문구 검색" aria-label="검색어"><kbd>Esc</kbd></div>'
+               '<ul class="sk-l" role="listbox"></ul><p class="sk-f">↑↓ 항목 이동 · Enter 선택 · Esc로 닫음 · ${MOD}+K로 열림</p>')
+    s = _one(s, '<div class="sk-box" role="dialog" aria-modal="true" aria-label="ID 검색">' + sk_body + '</div></div>`',
+             dsm.modal('small', dsm.title('modal', 'ID 검색', 'sk-t'), sk_body, close_html=sk_close,
+                       root_attrs='role="dialog" aria-modal="true" aria-labelledby="sk-t"', root_cls='sk-box', footer=False) + '</div>`')
+    #  b) 닫기가 틀(머리)에 생겼으므로, 열 때마다 검색 줄 kbd 뒤에 .sk-x를 붙이던 시안 5 덧코드는 뺌
+    s = _one(s, "const _sko55=skOpen;skOpen=function(){_sko55.apply(this,arguments);const o=$('#sk-ov');if(o&&!o.querySelector('.sk-x')){const k=o.querySelector('.sk-in kbd');if(k)k.insertAdjacentHTML('afterend','<button type=\"button\" class=\"gbtn sk-x\" data-act=\"sk-close\" aria-label=\"닫기\" title=\"닫기\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button>');}};",
+             "/* 12/06: ID 검색 닫기는 창 틀(포털 Modal 머리)에 있음 */")
+    #  c) 검색 줄 kbd 뒤에 붙던 때의 닫기 간격(.sk-x 왼쪽 4)도 뺌 — 바깥 여백은 배치로 DS 단추에 남아 머리 닫기 칸(28) 안에서 2 치우쳤음
+    s = _one(s, '.sk-x{margin-left:4px}', '')
+    # 17) 12/06 · 시안 7 댓글 c8ae0f6f('이 아이콘만 filled이지? … info로 하쟈'): SB 화면 도구 줄 '확인 필요' 아이콘 = 포털 아이콘 line/info.
+    #     시안 5는 경고 삼각형(포털 filled/warning)을 써서 도구 줄에서 혼자 채운 아이콘이었음. IC_INFO는 같은 묶음에 이미 있는 포털 line/info와 같은 모양
+    #     ('편집 방법'은 물음표 IC_Q 그대로 · 개수 표시 .td-n 그대로)
+    s = _one(s, "qb.innerHTML = IC_W + '<span class=\"td-n\" aria-hidden=\"true\">'", "qb.innerHTML = IC_INFO + '<span class=\"td-n\" aria-hidden=\"true\">'")
+    # 18) 12/06 · 시안 7 댓글 96931b02('멘트 한번 더 수정해주고 서브텍스트영역을 길게 잡아죠' · '원하시는 프로젝트를 선택해주세요 같은 워딩으로 해죠'):
+    #     대문 제목 = 사용자가 준 문구. 서브텍스트 = 세 줄 목록(짧은 줄 셋)을 같은 내용의 한 문단으로(컨테이너 폭 880만큼 넓게 흐름).
+    #     어투는 포털 UX 가이드처럼 '~합니다', '도구' → 제목과 같은 '프로젝트'. 내용(종류에 맞게 고르면 그 SB 목록으로 · 왼쪽 위 로고로 바꿈 · 첫 화면만 함께, 절차 · 설정 · 권한은 따로) 그대로
+    s = _one(s, '`<h1 id="mk-gate-t" tabindex="-1">만들 것을 고르세요</h1>`', '`<h1 id="mk-gate-t" tabindex="-1">원하시는 프로젝트를 선택해주세요</h1>`')
+    s = _one(s, '`<ul class="mk-gt-lead"><li>작성할 SB 종류에 맞는 도구 선택 → 그 도구의 SB 목록으로 이동</li><li>도구 변경: 위 왼쪽 로고(BSS SB Studio ⌄)를 눌러 BSS · BO 선택</li><li>첫 화면만 함께 쓰고 작업 절차·설정·권한은 도구별 관리</li></ul>`',
+             '`<p class="mk-gt-lead">작성할 SB 종류에 맞는 프로젝트를 선택하면 해당 프로젝트의 SB 목록으로 이동합니다. 프로젝트는 왼쪽 위 로고(BSS SB Studio ⌄)를 눌러 언제든 바꿀 수 있으며, 첫 화면만 함께 쓰고 작업 절차 · 설정 · 권한은 프로젝트별로 관리합니다.</p>`')
+    # 19) 12/06 · 시안 7 댓글 57fdc5f0('메뉴인데. 왜 이렇게 나오지? 지금 페이지에 대한 부분이 이상한것같아'): 정보구조(IA)는 GNB '스토리보드 › 정보구조(IA)' 메뉴 화면인데
+    #     창처럼 '머리(제목 · 설명 · 닫기)'만 있고 다른 메뉴 화면(업무자료 · 게시판 · 내 정보 = .pt-top 메뉴 머리)과 달랐음 → 같은 메뉴 머리로:
+    #     위 줄 = 메뉴 이름 '정보구조(IA)' · 경로 '스토리보드 › 정보구조(IA)' · 닫기(같은 .gbtn 닫기 = DS iconPlain large X). 'BSS IA' 제목 · 설명 · 'ID 규칙 보기'는 본문 첫 줄에 그대로.
+    #     ID 규칙 보기 화면도 같은 위 줄(경로 끝에 'ID 규칙'), 본문 머리는 돌아가기 · 'ID 규칙' · 설명 그대로. 폭(전체 덮기)은 s6-layer.
+    #     열 때 초점: 닫기 버튼(초점 테두리 · '화면 닫기' 툴팁이 바로 떠 보였음) → 대문 제목처럼 위 줄 제목(tabindex -1)
+    IA_TOP = ('`<div class="pt-top mk-ia-pt"><div><b id="mk-ia-t" tabindex="-1">정보구조(IA)</b><span>스토리보드 › 정보구조(IA)%s</span></div>'
+              '<button type="button" class="gbtn" data-ia="close" aria-label="정보구조(IA) 화면 닫기" title="닫기">${IC.x}</button></div>` + ')
+    s = _one(s, """    o.innerHTML = `<div class="mk-ia-in"><header class="mk-ia-hd"><div class="mk-ia-ht"><h2 id="mk-ia-t">BSS IA</h2><p>${h(DESC)}</p></div>`
+      + `<div class="mk-ia-ha"><button type="button" class="mk-btn" data-ia="rules">${IC.file}ID 규칙 보기</button><button type="button" class="mk-ia-x" data-ia="close" aria-label="정보구조(IA) 화면 닫기" title="닫기">${IC.x}</button></div></header>`""",
+             """    o.innerHTML = """ + IA_TOP % '' + """`<div class="mk-ia-in"><header class="mk-ia-hd"><div class="mk-ia-ht"><h2>BSS IA</h2><p>${h(DESC)}</p></div>`
+      + `<div class="mk-ia-ha"><button type="button" class="mk-btn" data-ia="rules">${IC.file}ID 규칙 보기</button></div></header>`""")
+    s = _one(s, """    return `<div class="mk-ia-in"><header class="mk-ia-hd"><button type="button" class="mk-ia-x" data-ia="rules-x" aria-label="IA 화면으로 이동" title="IA 화면으로 이동">${IC.back}</button>`
+      + `<div class="mk-ia-ht"><h2 id="mk-ia-t">ID 규칙</h2>""",
+             """    return """ + IA_TOP % ' › ID 규칙' + """`<div class="mk-ia-in"><header class="mk-ia-hd"><button type="button" class="mk-ia-x" data-ia="rules-x" aria-label="IA 화면으로 이동" title="IA 화면으로 이동">${IC.back}</button>`
+      + `<div class="mk-ia-ht"><h2>ID 규칙</h2>""")
+    s = _one(s, """      + `<div class="mk-ia-ha"><button type="button" class="mk-ia-x" data-ia="close" aria-label="정보구조(IA) 화면 닫기" title="닫기">${IC.x}</button></div></header>`
+      + `<p class="mk-ia-msg mk-m-info">""", """      + `</header>`
+      + `<p class="mk-ia-msg mk-m-info">""")
+    s = _one(s, """    const x = o.querySelector('[data-ia="close"]'); if (x) x.focus({ preventScroll: true });""",
+             """    const x = o.querySelector('#mk-ia-t'); if (x) x.focus({ preventScroll: true });""")
     return s

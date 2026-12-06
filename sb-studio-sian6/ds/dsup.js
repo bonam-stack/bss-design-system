@@ -21,6 +21,11 @@
     ['#mk-vw-empty .mk-sx-out.primary, .mk-gt-go:not(.is-sub)', 'square', 'primary', 'medium'],
     ['.mk-gt-go.is-sub', 'square', 'secondary', 'medium'],
     ['#mk-new .mk-btn.gh, .lnk7', 'text', 'accent'],
+    /* 12/06(A안): 모달 아래 버튼 = 포털 Modal 아래 버튼(xlarge 48 · 주 동작 primary, 나머지 secondary) — 새 SB 만들기(생성 · 취소) · 업무 미리보기(닫기) */
+    ['#mk-new .mk-nw-sub > .mk-btn.pri', 'square', 'primary', 'xlarge'],
+    ['#mk-new .mk-nw-sub > .mk-btn, .mk-pv-f > .mk-btn', 'square', 'secondary', 'xlarge'],
+    /* 같은 날: 입력 자료 창 아래 'SB 갱신' 버튼 셋(시안 테두리 단추 28) = DS Button square base small(28 · 크기 · 자리 그대로) */
+    ['.mk-sx-ub', 'square', 'base', 'small'],
     ['.mk-btn.pri', 'square', 'primary', 'medium'],
     ['.mk-btn.sm', 'square', 'base', 'small'],
     ['.mk-btn:not(.mk-ws-r)', 'square', 'base', 'medium'],
@@ -30,17 +35,27 @@
     /* 머리줄 · 도구 아이콘 */
     /* 머리줄 아이콘(ID 검색 · 새 SB · 테마): 테두리 없는 iconPlain large(시안 머리줄 모양 유지). 알림(.td-b)은 개수 배지를 품어 시안 */
     ['header.top .top-r > .gbtn:not(.td-b)', 'iconPlain', null, 'large'],
-    ['#swp .swp-h .gbtn, .sk-in .sk-x', 'icon', 'base', 'medium'],
+    /* 12/06(시안 7 댓글 20eb3efa): 'ID 검색' 창(모달) 닫기 = 포털 Modal 닫기와 같은 iconPlain large + line/close(전에는 테두리 있는 icon base medium 36) */
+    ['#sk-ov .sk-x', 'iconPlain', null, 'large', { close: 1 }],
+    /* 12/06(채팅 '모달버튼 다 통일' · A안 = DS 종류별): 떠 있는 창(UI 교체 · 디스크립션 · 입력 자료 · 상세 업무) 닫기 = 포털 SidePanel 닫기(iconPlain medium 16 + line/close) */
+    /*   전체 화면 캔버스 보기의 오른쪽 디스크립션 패널(.vw-r.mk-cvr) 닫기도 화면별 보기 디스크립션 닫기와 같은 medium(전에는 창 닫기 묶음 large에 섞여 있었음) */
+    ['#swp .swp-h .gbtn[data-act="swap-close"], .vw-r .dsc-head > button[aria-label$="닫기"], .mk-sx-x, .vw-r .mk-cv-x', 'iconPlain', null, 'medium', { close: 1 }],
+    /* 같은 날: 팝오버(확인 필요 · 편집 방법) 닫기 = 포털 Popover 닫기(iconPlain small 14 + line/close · 20 칸 가운데는 s6-layer) */
+    ['.s5-pop-x', 'iconPlain', null, 'small', { close: 1 }],
+    ['#swp .swp-h .gbtn', 'icon', 'base', 'medium'],
     ['.sb-top', 'icon', 'base', 'large'],
     ['.vw-r .dsc-head .dsc-mode', 'text', 'base'],
     ['#mk-ch-x, #mk-lcol, #mk-lexp, .mk-sl21-ib, .vw-act .gbtn, .vw-r .dsc-head > button[aria-label]', 'iconPlain', null, 'large'],
     /* 창 닫기(시안 창): DS 닫기와 같은 iconPlain large + line/close */
-    ['.nsb-x, .mk-atl21-x, .mk-pv-x, .mk-sx-x, .mk-ia-x[aria-label$="닫기"], .mk-cv-x', 'iconPlain', null, 'large', { close: 1 }],
+    ['.nsb-x, .mk-atl21-x, .mk-pv-x, .mk-ia-x[aria-label$="닫기"]', 'iconPlain', null, 'large', { close: 1 }],
     /* 둥근 글자 버튼 */
     ['header.top .acc64', 'round', 'base', 'medium', { drop: '.av' }],  /* 계정: 시안대로 이름만(사람 아이콘 없음) */
     ['.proj, .wk-mp button, .stx-b', 'round', 'base', 'small'],
     /* 창 닫기(포털 틀 · 단계 상세 · 화면 창): 위 창 닫기와 같은 iconPlain large + line/close */
     ['.pt-top .gbtn[aria-label$="닫기"], .gbtn[data-act="step-close"], .gbtn[data-pg="x"]', 'iconPlain', null, 'large', { close: 1 }],
+    /* 12/06(시안 7 댓글 b0e28dad '엑스버튼 다 통일'): SB 캔버스(전체 화면) 닫기도 같은 iconPlain large + line/close(전에는 테두리 상자 32 안 글자 '×').
+       옆 '단축키' · '댓글'은 켜고 끄는 단추(aria-pressed)라 위 원칙대로 시안 그대로 */
+    ['#cv .cv-x', 'iconPlain', null, 'large', { close: 1 }],
     /* 머리줄 '관리'(옆 계정 단추와 같은 줄): round base medium */
     ['#adm60-b', 'round', 'base', 'medium'],
     /* 글자 링크형 단추: 케이스 지정 · 속성 › */

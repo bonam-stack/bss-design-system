@@ -18,6 +18,13 @@
 .sb-overlay .ds-viewer-modal__viewport{flex:1;min-height:0}
 /* 큰 창: 화면 높이를 채움(문서 미리보기 · 버전 비교) */
 #dc-ov .ds-viewer-modal__root,#df-ov .ds-modal__root{height:100%}
+/* 'ID 검색' 창(#sk-ov · 시안 5 겹창 틀 · 시안 7 댓글 20eb3efa): 포털 Modal small 폭(720) · 좁은 화면은 창 틀 안(최대 100%).
+   시안 5 .sk-box{width:100%}가 배치로 남아 layer ds의 Modal 폭보다 앞서므로 여기서 Modal 폭으로 되돌림.
+   화면 높이 맞춤(예외, 위와 같음): 상자 높이(시안 5 76vh) 안에서 목록(.sk-l)만 스크롤 */
+#sk-ov .sk-box{width:var(--modal-small-size-width);max-width:100%}
+#sk-ov .ds-modal__contents,#sk-ov .ds-modal__content{flex:1;min-height:0}
+/* UI 교체 창 머리(#swp · 같은 댓글 · 12/06 A안): 닫기 = 포털 SidePanel 닫기(iconPlain medium 16), 옆 단추(요소 근거 · 최대 크기, 36)와 가운데 줄을 맞춤 */
+#swp .swp-h>[data-act="swap-close"]{margin-top:calc((var(--size-control-medium) - var(--button-icon-only-medium-icon-size)) / 2)}
 
 /* ── Popover: 트리거 근처 고정 자리 · 폭 360(예외) · 내용이 길면 상자 안 스크롤(예외) */
 .sb-pop{position:fixed;z-index:950;width:var(--size-360);max-width:calc(100vw - var(--space-32))}
