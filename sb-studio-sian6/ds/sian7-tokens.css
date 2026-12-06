@@ -10,7 +10,10 @@
      비활성은 회색(#6B6B6B) 바탕에 같은 어두운 글자 — 켠 버튼이 흐려진 모양.
    - 쉘 바탕의 연보라(2번 구역 lavender)도 같은 밝기의 회색으로. 포커스 링(파랑) · 상태 색(성공 · 위험 · 정보)은 그대로.
    - 반전 바탕(토스트 · 스낵바): 라이트는 남색(#03182E) 90% → 같은 90%의 gray-900(검정 톤). 다크는 DS 값(#4F4F4F 90%)이
-     이미 무채색이라 그대로. 툴팁(gray-800)도 DS 회색이라 그대로. */
+     이미 무채색이라 그대로. 툴팁(gray-800)도 DS 회색이라 그대로.
+   - 예외(12/06 채팅 · 뱃지 색 1안): 강조(highlight) Badge basic · Tag basic은 검정으로 바꾸면 기본(회색) 뱃지와 거의 같아져서
+     DS 원래 강조색(인디고 = 시안 6 값)을 그대로 둠. 라이트 t-blue-80 바탕 · t-blue-700 글자, 다크 시안 6 6번 구역 값.
+     숫자 뱃지(Badge count strong)는 검정 채움 그대로. */
 
 /* 9-1. 라이트 */
 :root {
@@ -42,6 +45,10 @@
   --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
   --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
   --sb-fg-on-brand: var(--color-fg-on-strongest);  /* 포인트 바탕 위 글자 · 아이콘(라이트는 흰색 그대로) */
+  /* 강조 뱃지 · 태그: DS 원래 강조색(인디고) 그대로 — 위 brand 검정을 따라가지 않게 원색 단계로 고정 */
+  --badge-basic-highlight-color-bg-default: var(--color-t-blue-80);
+  --badge-basic-highlight-color-fg-default: var(--color-t-blue-700);
+  --tag-basic-highlight-color-fg-default: var(--color-t-blue-700);
 }
 
 /* 9-2. 다크 — 6번 구역의 보라 값을 덮어씀 */
@@ -83,6 +90,10 @@
   --calendar-selected-date-color-fg-default: var(--color-bg-base);
   --calendar-selected-today-dot-color-bg-default: var(--color-bg-base);
   --steps-current-indicator-color-fg-default: var(--color-bg-base);
+  /* 강조 뱃지 · 태그: 시안 6 다크 값(6번 구역 brand-strong · fg-brand-strongest) 그대로 */
+  --badge-basic-highlight-color-bg-default: #3C376C;
+  --badge-basic-highlight-color-fg-default: #B8B3FF;
+  --tag-basic-highlight-color-fg-default: #B8B3FF;
 }
 
 /* 9-3. 부분 범위 (다크)
