@@ -63,7 +63,7 @@ def run(s, delete_svg):
              "        usr.del = (usr.del || []).filter(x => x !== key); if (byKey(key)) return;\n"
              "        const f = src.find(r => r.key === key); if (!f) return;\n"
              "        const r = Object.assign({}, f), o = usr.ovr[key];\n"
-             "        if (o && typeof o === 'object') { if (ST[o.st]) r.st = o.st; if (o.n != null && isFinite(+o.n)) r.n = +o.n; if (typeof o.private === 'boolean') r.private = o.private; }\n"
+             "        if (o && typeof o === 'object') { if (ST[o.st]) r.st = o.st; if (o.n != null && isFinite(+o.n)) r.n = +o.n; if (typeof o.private === 'boolean') r.private = o.private; if (typeof o.title === 'string' && o.title.trim()) r.title = o.title.trim(); }\n"
              "        SB.push(r); n++;\n"
              "      });\n"
              "      const L = src.map(r => r.key), ix = key => { const i = L.indexOf(key); return i < 0 ? L.length : i; };\n"
@@ -309,4 +309,103 @@ def run(s, delete_svg):
       + `<p class="mk-ia-msg mk-m-info">""")
     s = _one(s, """    const x = o.querySelector('[data-ia="close"]'); if (x) x.focus({ preventScroll: true });""",
              """    const x = o.querySelector('#mk-ia-t'); if (x) x.focus({ preventScroll: true });""")
+
+    # 20) 12/07 · 시안 A 댓글 74c13938('여기 편집할수있게 하고 싶어. 잘못 적을수가 있어서') · 채팅 '시안 7/8 다 적용해야해': SB 화면 머리의 SB 이름 바꾸기
+    #  a) 왼쪽 업무 목록(mk_tree): 이름도 덮어쓰기 값(usr.ovr[키].title, localStorage 'bss-poc01-sbusr')으로 저장 → 다시 열어도 · 지웠다 되돌려도(2번 restoreSB) 바뀐 이름
+    #     window.mkTree.setTitle(키, 이름): 공개 전환(setPrivate)과 같은 권한(소유자 · 관리자). 내가 볼 수 있는 다른 SB와 이름이 같으면 'dup'
+    #     (목록에서 SB를 고를 때 '지금 열린 SB인지'를 이름으로 맞춰 보므로(choose · 삭제 확인 openKey) 같은 이름 둘은 막음. 새 SB 만들기에는 이 검사가 없음)
+    s = _one(s, "    if (typeof o.private === 'boolean') r.private = o.private;",
+             "    if (typeof o.private === 'boolean') r.private = o.private;\n"
+             "    if (typeof o.title === 'string' && o.title.trim()) r.title = o.title.trim(); /* 시안 6: 바꾼 SB 이름 */")
+    s = _one(s, "    sb: info,\n    isAdmin,",
+             "    /* 시안 6(12/07 댓글 74c13938): SB 이름 바꾸기. 소유자 · 관리자만. true · 'dup'(볼 수 있는 다른 SB와 같은 이름) · false(권한 없음 · 없는 SB · 빈 이름) */\n"
+             "    setTitle(key, title) {\n"
+             "      const r = seeKey(key); title = String(title || '').trim().replace(/\\s+/g, ' ');\n"
+             "      if (!r || !title || !(mine(r) || isAdmin())) return false;\n"
+             "      if (r.title === title) return true;\n"
+             "      if (SB.some(x => x !== r && x.title === title && canSee(x))) return 'dup';\n"
+             "      r.title = title; ovr(r.key, { title }); render();\n"
+             "      if (sel === r.key) tellSB();\n"
+             "      return true;\n"
+             "    },\n"
+             "    sb: info,\n    isAdmin,")
+    #  b) SB 화면 머리: 제목 끝에 연필(DS Button iconPlain large · 포털 아이콘 line/edit · 툴팁 'SB 이름 바꾸기'). 자물쇠와 같은 권한(mkCanEdit)일 때만 보임
+    #     누르면 제목 자리(제목 · 상태 배지 · AI 질문 배지는 잠깐 숨김)에 DS TextField small(28 · 머리 버튼 28과 같은 높이) + 취소(Base) · 저장(Primary) DS Button square small
+    #     Enter 저장 · Esc 취소(한글 조합 중 Enter는 넘김 · Esc는 SB 화면 닫기 등 다른 단축키로 안 넘김) · 빈 이름 = 오류 도움말 'SB 이름 입력 필요' · 바뀐 것 없으면 그냥 닫음
+    #     저장 = 목록(a) · 이 SB 상태(S.title · S.mkName · 새로 만든 작업 메뉴 이름) → 머리 · 가운데 닫힘 안내 · 산출물 파일 이름 등 S.title을 쓰는 곳 다시 그림 · 토스트
+    #     편집 중에 SB 화면을 닫거나 다른 SB를 열면 저장하지 않고 닫음. 편집 칸 높이는 열 때의 제목 높이(390 두 줄 제목도 머리 높이가 안 흔들림). 배치 CSS는 s6-layer(s6-modal-css 10)
+    s = _one(s, "  window.mkSbKey = () => (S ? sbKey() : null);",
+             "  window.mkSbKey = () => (S ? sbKey() : null);\n" + r"""
+  /* ── 시안 6(12/07 시안 A 댓글 74c13938): SB 화면 머리 SB 이름 바꾸기(ds/patch6.py 20) */
+  const NM = { on: false, t0: '' };
+  const nmBtn = (app, label, k) => window.DSM ? DSM.button({ type: 'square', app, size: 'small', label, attrs: `data-s6-nm="${k}"` }) : `<button type="button" data-s6-nm="${k}">${label}</button>`;
+  function nmPaint() {
+    const ti = document.getElementById('vw-title'); if (!ti) return;
+    if (NM.on && (!S || !S.viewer || !S.screens.length || S.title !== NM.t0)) nmClose(false);
+    ti.querySelectorAll('.s6-nm-bw').forEach(x => x.remove());
+    if (!S || !S.viewer || !S.screens.length || NM.on || !mkCanEdit()) return;
+    ti.insertAdjacentHTML('beforeend', '<span class="s6-nm-bw">' + (window.DSM ? DSM.button({ type: 'iconPlain', size: 'large', aria: 'SB 이름 바꾸기', icon: 'line/edit', attrs: 'data-s6-nm="edit"' })
+      : '<button type="button" data-s6-nm="edit" aria-label="SB 이름 바꾸기">✎</button>') + '</span>');
+  }
+  function nmOpen() {
+    if (!S || !S.viewer || NM.on) return;
+    if (!mkCanEdit()) { toast('SB 이름을 바꿀 권한이 없습니다.'); return; }
+    const ti = document.getElementById('vw-title'), vt = ti && ti.parentElement; if (!vt) return;
+    const h = ti.offsetHeight;
+    NM.on = true; NM.t0 = S.title;
+    const f = window.DSM ? DSM.field('text', { size: 'small', value: S.title, placeholder: 'SB 이름', attrs: 'id="s6-nm-in" maxlength="200" aria-label="SB 이름" autocomplete="off" spellcheck="false"' })
+      : `<input id="s6-nm-in" maxlength="200" aria-label="SB 이름" value="${esc(S.title)}">`;
+    ti.insertAdjacentHTML('afterend', `<span class="s6-nm" role="group" aria-label="SB 이름 바꾸기"><span class="s6-nm-f">${f}</span><span class="s6-nm-a">${nmBtn('base', '취소', 'cancel')}${nmBtn('primary', '저장', 'save')}</span></span>`);
+    vt.classList.add('s6-nm-on');
+    const ed = vt.querySelector(':scope > .s6-nm'); if (ed && h) ed.style.minHeight = h + 'px';
+    const i = document.getElementById('s6-nm-in'); if (i) { i.focus({ preventScroll: true }); i.select(); }
+  }
+  function nmClose(back) {
+    NM.on = false;
+    document.querySelectorAll('#viewer .s6-nm').forEach(x => x.remove());
+    document.querySelectorAll('#viewer .vw-t.s6-nm-on').forEach(x => x.classList.remove('s6-nm-on'));
+    if (back) { nmPaint(); const b = document.querySelector('#viewer [data-s6-nm="edit"]'); if (b) b.focus({ preventScroll: true }); }
+  }
+  function nmErr(msg) {
+    const i = document.getElementById('s6-nm-in'); if (!i) return;
+    const g = i.closest('.ds-text-field__root'), w = g && g.firstElementChild; let hp = document.getElementById('s6-nm-help');
+    if (!msg) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (hp) hp.remove(); return; }
+    i.setAttribute('aria-invalid', 'true');
+    if (!hp && w) { w.insertAdjacentHTML('beforeend', '<div id="s6-nm-help" data-part="helperText"><div><span data-part="text"></span></div></div>'); hp = document.getElementById('s6-nm-help'); }
+    if (hp) hp.querySelector('[data-part="text"]').textContent = msg;
+    i.setAttribute('aria-describedby', 's6-nm-help'); i.focus({ preventScroll: true });
+  }
+  function nmSave() {
+    const i = document.getElementById('s6-nm-in'); if (!i || !S) return;
+    const v = i.value.trim().replace(/\s+/g, ' ');
+    if (!v) { nmErr('SB 이름 입력 필요'); return; }
+    if (v === S.title) { nmClose(true); return; }
+    const t = mkTreeSB(), tr = window.mkTree;
+    if (t && tr && typeof tr.setTitle === 'function') {
+      let r = false; try { r = tr.setTitle(t.key, v); } catch (e) { r = false; }
+      if (r === 'dup') { nmErr('같은 이름의 SB 있음'); return; }
+      if (r !== true) { nmErr('SB 이름을 바꾸지 못했습니다.'); return; }
+    }
+    const li = S.wkId && WI[S.wkId]; if (li && li.dataset.custom) li.dataset.nm = v; /* 새로 만든 작업 메뉴 이름(wkTitle)이 되돌리지 않게 */
+    S.title = v; if (S.mkName) S.mkName = v;
+    nmClose(false);
+    try { renderTeam(); } catch (e) { }
+    renderViewer();
+    try { renderOutputs(); } catch (e) { }
+    const b = document.querySelector('#viewer [data-s6-nm="edit"]'); if (b) b.focus({ preventScroll: true });
+    toast(`SB 이름 변경 · ${v}`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#viewer [data-s6-nm]'); if (!b) return;
+    const k = b.dataset.s6Nm; if (k === 'edit') nmOpen(); else if (k === 'save') nmSave(); else if (k === 'cancel') nmClose(true);
+  });
+  window.addEventListener('keydown', e => {
+    if (!NM.on || !e.target || e.target.id !== 's6-nm-in') return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); nmClose(true); return; }
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); e.stopImmediatePropagation(); nmSave(); return; }
+    if (e.key !== 'Tab') e.stopImmediatePropagation(); /* 입력 중 글자 · 화살표 · Ctrl+Z가 SB 화면 단축키(화면 이동 · 실행 취소)로 넘어가지 않게(입력 칸 안 기본 동작은 그대로) */
+  }, true);
+  document.addEventListener('input', e => { if (e.target && e.target.id === 's6-nm-in' && e.target.getAttribute('aria-invalid')) nmErr(''); });
+  const _rvNM = renderViewer;
+  renderViewer = function () { const r = _rvNM.apply(this, arguments); nmPaint(); return r; };""")
     return s

@@ -1332,6 +1332,17 @@ html body #mk-sl21§ table.mk-sl21-t th { height: var(--size-32) !important; pad
 html body #mk-sl21§ table.mk-sl21-t td { height: var(--size-32) !important; padding: 3px var(--space-10) !important; }
 html body #mk-sl21§ table.mk-sl21-t :is(th, td):first-child { padding-left: var(--space-20) !important; }
 html body #mk-sl21§ table.mk-sl21-t :is(th, td):last-child { padding-right: var(--space-20) !important; }
+/* 10) 12/07 시안 A 댓글 74c13938: SB 화면 머리 SB 이름 바꾸기(동작 · 설명은 ds/patch6.py 20)
+      · 연필: 제목 글자 끝에 붙는 DS Button iconPlain large(누르는 칸 28 · 머리 오른쪽 버튼과 같음) — 감싼 칸(.s6-nm-bw)으로 글자 줄 가운데 · 제목과 8 띄움
+      · 편집: 제목 줄 전체 폭(제목 · 상태 배지 · AI 질문 배지는 편집하는 동안만 숨김 · 머리 오른쪽 버튼 앞까지 늘어남) = DS TextField small(남는 폭 · 최대 600) + 취소 · 저장 DS Button small, 사이 8
+        입력 칸이 200보다 좁아지면(1024 대화 칸이 열린 SB 화면 등) 버튼은 아래 줄로(두 줄 제목 높이 64 = 칸 28 + 8 + 버튼 28이라 머리 높이 그대로) */
+html body #vw-title > .s6-nm-bw§ { display: inline-flex; vertical-align: middle; margin-left: var(--space-8); margin-top: calc(var(--space-2) * -1); }
+html body #viewer > header.vw-top > .vw-t.s6-nm-on > :not(.s6-nm)§ { display: none !important; }
+html body #viewer > header.vw-top > .vw-t.s6-nm-on§ { flex-grow: 1; }
+html body #viewer > header.vw-top > .vw-t > .s6-nm§ { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
+html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-f§ { flex: 1 1 calc(var(--size-40) * 5); min-width: 0; max-width: calc(var(--size-40) * 15); }
+html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-f > .ds-text-field__root§ { width: 100%; }
+html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-a§ { display: inline-flex; flex: none; gap: var(--space-8); }
 </style>
 <script id="s6-modal-js">
 /* 창 점검(시안 6)
