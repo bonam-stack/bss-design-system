@@ -44,6 +44,7 @@
   --sb-bg-neutral-faint: var(--color-t-gray-50);  /* 연보라 25 → 같은 밝기 회색 */
   --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
   --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
+  --s4-page: var(--color-gray-100);  /* 12/07 채팅 '시안 7 전체 bg는 그레이톤': 쉘 전체 바탕 t-gray-100(#EBEEF6 · 푸른 기) → 같은 밝기 무채 회색 gray-100(#E8ECEF). 다크는 이미 무채(#1A1A1A) */
   --sb-fg-on-brand: var(--color-fg-on-strongest);  /* 포인트 바탕 위 글자 · 아이콘(라이트는 흰색 그대로) */
   /* 강조 뱃지 · 태그: DS 원래 강조색(인디고) 그대로 — 위 brand 검정을 따라가지 않게 원색 단계로 고정 */
   --badge-basic-highlight-color-bg-default: var(--color-t-blue-80);
@@ -101,4 +102,13 @@
      (SB 미리보기 안에서는 9-4가 짝 규칙으로 시안 6 값을 다시 적음) */
 :root[data-theme="dark"] .ds-switch__root:has(> input:checked:not(:disabled)) {
   --switch-thumb-color-bg-default: var(--color-bg-base);
+}
+
+/* 9-3. 부분 범위 — 새 SB 만들기 '버전업만 (n)' 라운드 → 네모(12/07 컨펌 페이지 댓글 7baf0f83 · 시안 A · B 같음)
+   FilterChip 그대로(높이 36 · 여백 · 색 · 눌린 상태 DS 값), 모서리만 같은 줄의 '열기' 버튼 · 기준 Select와 같은 값
+   (button action medium 모서리 6 · 포커스 링 8). 시안 화면 CSS는 DS 부품 모양을 못 바꾸므로(css_iso) 이 버튼에서만 토큰을 바꿔 끼움.
+   다른 FilterChip(내 업무 진행 상태 · SB 화면 번호 등)은 알약 그대로 */
+#mk-nw-form .mk-ws-r {
+  --chip-filter-radius: var(--button-action-medium-radius);
+  --chip-filter-focus-ring-radius: var(--button-action-medium-focus-ring-radius);
 }

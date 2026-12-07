@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
     const c = await b.newContext({ viewport: { width: 1600, height: 1000 } });
     await c.addInitScript(() => { try { localStorage.setItem('sbstudio-theme', 'light'); } catch (e) {} });
     const p = await c.newPage(); await p.goto(`http://127.0.0.1:8767/${s}.html#p2`); await p.waitForTimeout(9000);
-    await p.addStyleTag({ content: '#cf-nav{display:none!important}' }); await p.waitForTimeout(200);
+    await p.addStyleTag({ content: '#cf-nav#cf-nav#cf-nav{display:none!important}' }); /* cf-style이 #cf-nav#cf-nav{display:flex!important}라 한 단계 더 높게 */ await p.waitForTimeout(200);
     await p.screenshot({ path: `${__dirname}/out/${s}-2.jpg`, type: 'jpeg', quality: 82 });
     await c.close();
   }

@@ -1324,6 +1324,14 @@ html body #mk-ia > .mk-ia-pt b:focus§ { outline: none !important; }
 html body .mk-cv-seg§ { gap: var(--space-4) !important; }
 html body #pt7-b :is(.pt-sub, .pt-fl) > .ch7§ { margin: 0 !important; }
 html body .cv-fl.rv-l > .rv-b + .rv-b§ { margin-left: calc(var(--space-4) - var(--space-6)) !important; }
+/* 9) 12/07 컨펌 페이지 댓글 f950ed90: 화면 목록 확인 표 간격 20% 줄임(시안 5 = DS table grid 값 기준)
+      · 머리 칸: 높이 40 → 32 · 안 여백 위아래 8 → 6 · 좌우 12 → 10
+      · 본문 칸: 최소 높이 40 → 32 · 안 여백 위아래 4 → 3 · 좌우 12 → 10 · 표 양 끝 24 → 20
+      표 위 '+ 화면 추가'는 ds/dsup.js에서 Button square base small(28) */
+html body #mk-sl21§ table.mk-sl21-t th { height: var(--size-32) !important; padding: var(--space-6) var(--space-10) !important; }
+html body #mk-sl21§ table.mk-sl21-t td { height: var(--size-32) !important; padding: 3px var(--space-10) !important; }
+html body #mk-sl21§ table.mk-sl21-t :is(th, td):first-child { padding-left: var(--space-20) !important; }
+html body #mk-sl21§ table.mk-sl21-t :is(th, td):last-child { padding-right: var(--space-20) !important; }
 </style>
 <script id="s6-modal-js">
 /* 창 점검(시안 6)

@@ -13,7 +13,10 @@ hashjs = hashjs.replace('</script>', 'try{localStorage.setItem("s4-nods","off")}
 # 컨펌 사본에서만: DS 미사용 표시 패널(DS 적용 점검 도구)은 숨김 — 이동 막대와 같은 자리
 style = style.replace('#main > header{cursor:default}', '#main > header{cursor:default}\n#s4-nods-lg{display:none!important}')
 R1 = [("var DRAFT = window.__CF_DRAFT || 's1'", "var DRAFT = window.__CF_DRAFT || 's7'"),
-      ("var DR = { s1: 'BSS DS 스타일', s2: 'FO Studio 스타일', s3: '신규 스타일' };", "var DR = { s7: '포인트 검정', s8: '포인트 남색' };"),
+      ("var DR = { s1: 'BSS DS 스타일', s2: 'FO Studio 스타일', s3: '신규 스타일' };", "var DR = { s7: 'A', s8: 'B' };"),
+      # 12/07 댓글 137d671b: 시안 7 → 시안 A · 시안 8 → 시안 B, '포인트 검정 · 남색' 이름은 뺌(이동 막대 글자 · 말풍선)
+      ("' title=\"시안 ' + x[1] + ' · ' + DR[x] + '\">시안 ' + x[1] + '</a>'", "' title=\"시안 ' + DR[x] + '\">시안 ' + DR[x] + '</a>'"),
+      ("<span>시안 ' + DRAFT[1] + ' · ' + DR[DRAFT] + '</span>", "<span>시안 ' + DR[DRAFT] + '</span>"),
       ("if (h && e.target.closest('.dm-b, .thm')) h = null; /* 시안 1 다크 모드 버튼만 허용 */", "if (h && e.target.closest('#acc64')) h = null; /* 계정 메뉴(다크 모드 켜기)만 허용 */"),
       ("var d = ['s1', 's2', 's3'].map(", "var d = ['s7', 's8'].map("),
       # 03 진행 상태 · 산출물 출력: 이 시안은 진행 상태가 에이전트 대화 위 단계 줄 → '8단계 산출물 출력'을 눌러 가운데 단계 상세(산출물 목록)를 엶.
@@ -37,6 +40,8 @@ for n in '78':
     for f in ('tokens', 'studio', 'layout'):
         a = '<link rel="stylesheet" href="css/%s.css">' % f
         assert s.count(a) == 1, a; s = s.replace(a, '<link rel="stylesheet" href="css%s/%s.css">' % (n, f))
+    t = '<title>BSS SB Studio POC · 시안 %s</title>' % n  # 컨펌 사본 탭 제목도 시안 A · B
+    assert s.count(t) == 1, t; s = s.replace(t, '<title>BSS SB Studio POC · 시안 %s</title>' % {'7': 'A', '8': 'B'}[n])
     assert s.count('<body>') >= 1
     i = s.find('<body>') + len('<body>'); s = s[:i] + hashjs + s[i:]
     j = s.rfind('</body>'); assert j > 0

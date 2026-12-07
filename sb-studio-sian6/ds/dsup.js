@@ -16,6 +16,8 @@
     ['.pill.dark', 'square', 'primary', 'large'],
     /* 새 SB 생성: 시안의 '＋'(CSS ::before 글자)를 DS 앞 아이콘(line/plus)으로 — 기획 내용 그대로 */
     ['.dr-new', 'square', 'primary', 'large', { lead: 'line/plus' }],
+    /* 12/07 컨펌 페이지 댓글 f950ed90: 표 위 버튼은 작게 — 화면 목록 확인 '+ 화면 추가' large 40 → small 28 */
+    ['#mk-sl21 .mk-sl21-ad > .pill', 'square', 'base', 'small'],
     ['.pill.sm, #acc64-p .s4-as-b', 'square', 'base', 'small'],
     ['.pill', 'square', 'base', 'large'],
     ['#mk-vw-empty .mk-sx-out.primary, .mk-gt-go:not(.is-sub)', 'square', 'primary', 'medium'],

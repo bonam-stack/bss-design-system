@@ -8,7 +8,8 @@
    - 바꾸는 범위: 쉘(:root)뿐. SB 시안(SB 화면 카드 · 카드 밖 SB 미리보기)은 시안 6 그대로(9-4가 되돌림 — ds/sian7.py).
    - 다크도 포인트 위 글자 · 아이콘은 흰색 그대로(남색 위 흰 글자가 읽힘 — 시안 7처럼 어두운 글자로 바꾸지 않음).
    - 시안 7과 같게 둔 것: 쉘 바탕 연보라 → 같은 밝기 회색, 강조 Badge · Tag는 DS 원래 강조색(인디고 · 12/06 뱃지 색 1안).
-   - 시안 7과 다른 것: 토스트 · 스낵바 바탕은 DS 값 그대로(라이트 남색 #03182E 90% — 남색 키 컬러와 같은 톤이라 바꾸지 않음). */
+   - 시안 7과 다른 것: 토스트 · 스낵바 바탕은 DS 값 그대로(라이트 남색 #03182E 90% — 남색 키 컬러와 같은 톤이라 바꾸지 않음),
+     머리 로고 마크 'SB'는 남색 포인트(9-3 · 12/07). */
 
 /* 9-1. 라이트 */
 :root {
@@ -102,4 +103,20 @@
   --badge-basic-highlight-color-bg-default: #3C376C;
   --badge-basic-highlight-color-fg-default: #B8B3FF;
   --tag-basic-highlight-color-fg-default: #B8B3FF;
+}
+
+/* 9-3. 부분 범위
+   - 머리(GNB) 로고 마크 'SB': 시안 6 · 시안 A는 중립 검정(neutral-strongest) 바탕, 시안 B는 남색 포인트 바탕(12/07 댓글 1a70aa6c '8 시안은 로고도 남색으로').
+     라이트 #232750 · 다크 #5560C0(채움 포인트), 글자는 흰색 그대로(fg-on-strongest — 라이트 · 다크 모두 흰색) */
+.mk-gl-m {
+  --color-bg-neutral-strongest-default: var(--color-bg-brand-strongest-default);
+}
+
+/* 9-3. 부분 범위 — 새 SB 만들기 '버전업만 (n)' 라운드 → 네모(12/07 컨펌 페이지 댓글 7baf0f83 · 시안 A · B 같음)
+   FilterChip 그대로(높이 36 · 여백 · 색 · 눌린 상태 DS 값), 모서리만 같은 줄의 '열기' 버튼 · 기준 Select와 같은 값
+   (button action medium 모서리 6 · 포커스 링 8). 시안 화면 CSS는 DS 부품 모양을 못 바꾸므로(css_iso) 이 버튼에서만 토큰을 바꿔 끼움.
+   다른 FilterChip(내 업무 진행 상태 · SB 화면 번호 등)은 알약 그대로 */
+#mk-nw-form .mk-ws-r {
+  --chip-filter-radius: var(--button-action-medium-radius);
+  --chip-filter-focus-ring-radius: var(--button-action-medium-focus-ring-radius);
 }
