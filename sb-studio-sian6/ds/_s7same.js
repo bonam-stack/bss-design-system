@@ -17,13 +17,15 @@ const S2 = process.env.S2 || '7';  // 시안 8: env S2=8(sian8n과 비교)
 // SB 범위 = SB 화면 카드 + 카드 밖 SB 미리보기(ds/sian7.py의 SB_PV를 그대로 읽음 — 두 곳 목록이 어긋나지 않게)
 const SB_PV = fs.readFileSync(__dirname + '/sian7.py', 'utf8').match(/^SB_PV = \[(.*)\]/m)[1].match(/'[^']+'/g).map(x => x.slice(1, -1));
 const SB = ['.screen', ...SB_PV].join(', ');
+// 카드 안 고정 요소(ds/sian7.py FIX — 블록 ID 플래그 · 화면 정보 표): 시안 7 · 8은 키 컬러가 맞으므로 비교에서 뺌
+const FIX = fs.readFileSync(__dirname + '/sian7.py', 'utf8').match(/^FIX = \[(.*)\]/m)[1].match(/'[^']+'/g).map(x => x.slice(1, -1)).join(', ');
 // SB 시안 조각: 블록 템플릿(TPL) · 노드형 화면이 쓰는 클래스
 const ATOM = '.btn-s, .fld, .fl, .pl, .mtw, .note-bar, .cmp2, .txl, [class^="nd-"], [class*=" nd-"]';
 const GO = { bp: [23, '.bp68-dr'], node: [20, '[data-act="scn-go"][data-id="node"]'],
   area: [20, '[data-sbv="area"]'], blk: [20, '[data-sbv="blk"]'], gap: [20, '[data-sbv="gap"]'] };
 
 function grab(arg) {
-  const { SB, ATOM, MODE, ROOT } = arg;
+  const { SB, ATOM, MODE, ROOT, FIX } = arg;
   const PROPS = ['color', 'backgroundColor', 'backgroundImage', 'boxShadow', 'fill', 'stroke', 'accentColor', 'caretColor'];
   const SIDES = ['Top', 'Right', 'Bottom', 'Left'];
   const vis = e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const cs = getComputedStyle(e); return cs.visibility === 'visible' && cs.display !== 'none'; };
@@ -43,7 +45,9 @@ function grab(arg) {
   const add = (e, pseudo) => {
     const cs = getComputedStyle(e, pseudo || null);
     if (pseudo && (cs.content === 'none' || cs.content === 'normal' || cs.display === 'none')) return;
-    res[path(e) + (pseudo || '')] = { c: colors(cs), box: box(e), near: near(e) + (pseudo || ''), scr: !!e.closest('.screen'), sb: !!e.closest(SB) };
+    const c = colors(cs);
+    if (!pseudo && e.matches('.screen:has(> .mk-sx-info), .screen:has(> .mk-sx-info) > .sc-main')) { delete c.backgroundColor; delete c.borderTop; }  // 9-5 고정 영역 띠 · 블록 영역 경계
+    res[path(e) + (pseudo || '')] = { c, box: box(e), near: near(e) + (pseudo || ''), scr: !!e.closest('.screen'), sb: !!e.closest(SB) };
   };
   const els = [...document.querySelectorAll(MODE === 'sb' ? SB : ROOT)].flatMap(r => [r, ...r.querySelectorAll('*')]);
   const done = new Set();
@@ -51,6 +55,7 @@ function grab(arg) {
     if (done.has(e)) continue; done.add(e);
     if (/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT|defs)$/i.test(e.tagName)) continue;
     if (e.closest('#mk-dv, .mk-dv-btn')) continue;
+    if (FIX && e.closest(FIX)) continue;
     const svgPart = e instanceof SVGElement && e.tagName.toLowerCase() !== 'svg';
     if (svgPart ? !vis(e.ownerSVGElement || e) : !vis(e)) continue;
     add(e);
@@ -86,7 +91,7 @@ function grab(arg) {
         if (!ok[0] || !ok[1]) console.log(`\n[${it.n}] 누를 것을 못 찾음`, click, ok); await p6.waitForTimeout(3000); }
       const name = !dv ? '대문' : click ? it.n : await p6.evaluate(() => (document.querySelector('.mk-dv-btn') || {}).textContent || '');
       const tag = `${it.n} ${String(name).replace('개발용 화면 목록 · ', '').slice(0, 30)}`;
-      const [r6, r7] = await Promise.all([p6.evaluate(grab, { SB, ATOM, MODE, ROOT }), p7.evaluate(grab, { SB, ATOM, MODE, ROOT })]);
+      const [r6, r7] = await Promise.all([p6.evaluate(grab, { SB, ATOM, MODE, ROOT, FIX }), p7.evaluate(grab, { SB, ATOM, MODE, ROOT, FIX })]);
       const g6 = r6.res, g7 = r7.res;
       for (const l of new Set([...r6.leak, ...r7.leak])) { const g = rep.leak[l] = rep.leak[l] || []; if (g.length < 4) g.push(it.n); }
       const k6 = Object.keys(g6), k7 = new Set(Object.keys(g7));

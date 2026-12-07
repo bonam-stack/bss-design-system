@@ -50,6 +50,12 @@
   --badge-basic-highlight-color-bg-default: var(--color-t-blue-80);
   --badge-basic-highlight-color-fg-default: var(--color-t-blue-700);
   --tag-basic-highlight-color-fg-default: var(--color-t-blue-700);
+  /* SB 화면 카드의 고정 요소(12/07 채팅 · 9-3 · 9-5): 카드는 다크에서도 밝은 바탕이라 테마와 상관없는 원색 단계로 */
+  --sb-fix-tint: var(--color-gray-80);  /* 카드 머리 고정 영역(화면 정보 표) 바탕 */
+  --sb-blk-key: var(--color-gray-900);  /* 블록 ID 플래그 채움 · '케이스 지정' 글자 */
+  --sb-blk-key-hover: var(--color-gray-800);
+  --sb-blk-key-pressed: var(--color-gray-700);
+  --sb-blk-faint: var(--color-gray-100);  /* 임시 블록 플래그 바탕 */
 }
 
 /* 9-2. 다크 — 6번 구역의 보라 값을 덮어씀 */
@@ -111,4 +117,26 @@
 #mk-nw-form .mk-ws-r {
   --chip-filter-radius: var(--button-action-medium-radius);
   --chip-filter-focus-ring-radius: var(--button-action-medium-focus-ring-radius);
+}
+
+/* 9-3. 부분 범위 — SB 화면 카드의 고정 요소(12/07 채팅 '플래그 컬러 시안에 맞게' · '블록과 화면명 고정인 애들은 구분')
+   SB 시안(블록 내용)은 시안 6 색 그대로이고, 스튜디오가 얹는 것만 시안 키 컬러: 블록 ID 플래그 · 카드 머리 화면 정보 표의 '케이스 지정'.
+   카드는 다크에서도 밝은 바탕이라 9-1의 --sb-blk-*(원색 단계)를 씀. 고정 영역 바탕 · 경계선은 9-5(layout.css 끝).
+   - 블록 ID 플래그(Tag basic 모양 · 크기 그대로): 블록 지정 = 키 컬러 채움 · 흰 글자,
+     임시 블록 = 옅은 키 컬러 바탕 · 키 컬러 글자, 블록 미지정 = 옅은 빨강 바탕(Badge basic danger 바탕) · 빨강 글자 */
+.screen .el > .s5-blk {
+  --tag-basic-color-bg-default: var(--sb-blk-key);
+  --tag-basic-neutral-color-fg-default: var(--color-fg-on-strongest);
+}
+.screen .el > .s5-blk[data-k="tmp"] {
+  --tag-basic-color-bg-default: var(--sb-blk-faint);
+  --tag-basic-highlight-color-fg-default: var(--sb-blk-key);
+}
+.screen .el > .s5-blk[data-k="none"] {
+  --tag-basic-color-bg-default: var(--badge-basic-danger-color-bg-default);
+}
+.screen .mk-sx-info {
+  --button-text-color-fg-default: var(--sb-blk-key);
+  --button-text-color-fg-hover: var(--sb-blk-key-hover);
+  --button-text-color-fg-pressed: var(--sb-blk-key-pressed);
 }

@@ -25,6 +25,10 @@ from cssp import split_sel, strip_comments
 #   .mk-sx-info          화면 정보 표(일반형은 .screen 안이라 그대로, 노드형은 카드 밖)
 SB_PV = ['.swp-pv', '.bpg-pv', '.bp68-pv', '.nd-zw', '.mk-sx-info']
 SBSEL = ':is(%s):not(.screen *)' % ', '.join(SB_PV)
+# SB 화면 카드 안이지만 스튜디오가 얹는 고정 요소(12/07 채팅 '블록과 화면명 고정인 애들은 구분'): 시안 키 컬러(9-3 · 9-5)라
+# 시안 6과 색이 달라도 맞음 — ds/_s7same.js가 이 줄을 읽어 비교에서 뺌(요소 안 전부). 카드 바탕(.screen) · 블록 영역(.sc-main)의
+# 바탕 · 위 선은 9-5가 바꾸므로 _s7same.js가 그 속성만 뺌
+FIX = ['.s5-blk', '.mk-sx-info']
 VAR = re.compile(r'var\(\s*(--[\w-]+)')
 
 
@@ -177,6 +181,12 @@ def run(outd, sian='7'):
         used_all |= used; n[nm] = len(hits)
         if os.environ.get('V'):
             for h in hits: print('  [sian7]', nm, h)
+    # 3) 9-5: SB 화면 카드 머리의 고정 영역(화면 정보 표)과 블록 영역 구분 — 시안 7 · 8 같은 글(색은 9-1 --sb-fix-tint), layout.css 끝에 붙임
+    lp = os.path.join(cssd, 'layout.css')
+    lay = open(lp).read()
+    assert '/* ── 9-5.' not in lay, '이미 9-5가 있음(두 번 덧붙임)'
+    fix = open(os.path.join(D, 'sian78-layout.css')).read().replace('§', ''.join(':not(#_%s)' % c for c in 'abcdefghijklmnop'))
+    open(lp, 'w').write(lay.rstrip('\n') + '\n' + fix)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
     print('[sian7] 토큰 9번 구역 붙임 · 포인트 바탕 위 글자 토큰 교체', n, '· 목록(부모 바탕)', len(ON_BRAND))
