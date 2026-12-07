@@ -9,6 +9,7 @@ import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
 import { Icon } from '../ds/shared';
+import { sbCategories, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
 
@@ -98,6 +99,8 @@ export function sections(role: Role): Section[] {
           const L = P.byBlockType(I.filter((i) => P.sbDomain(i) === dm)).map((i): NavItem => [i.code, i.name, `블록 › ${P.SB_GROUP[dm]} › ${P.blockType(i)}`]);
           return L.length ? L : [['', '—', `블록 › ${P.SB_GROUP[dm]}`] as NavItem];
         }),
+        // 등록 UI 패턴: Storyboard에 등록된 UI 패턴 50개 (미리보기는 DS 컴포넌트로 그린다)
+        ...sbCategories.flatMap((c) => sbPatterns.filter((p) => p.category === c).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › 등록 UI 패턴 › ${c}`])),
         // 임시 블록: 맞는 블록이 없을 때 AI가 임시로 만든 부품 (자동 동기화 · 관리하지 않음)
         ['', 'AI가 임시로 만든 부품 · 자동 동기화', '임시 블록'],
       ],

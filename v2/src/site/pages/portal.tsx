@@ -9,6 +9,8 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
+import { SbUsedBy } from './SbPatternPage';
+import { sbUsing } from '../sbp/data';
 import { SbSpec } from './SbSpec';
 import { compGroups, docGroup, hostOf } from '../nav';
 import { GuideEmbed } from './GuidePage';
@@ -468,6 +470,7 @@ function ItemPage({ it }: { it: Item }) {
   const parts = P.parts().filter((p) => p.block === it.code);
   const usedIn = [...new Set(P.parts().filter((p) => p.comp === it.code).map((p) => p.block))];
   const uses = usage.items.filter((u) => u.block === it.code);
+  const sbs = sbUsing(it.code);
   const ru = P.rulesFor(it.code);
   const slotsOf = P.slots().filter((s) => s.owner === it.code);
   const editing = ui.edit === `item:${it.code}`;
@@ -607,7 +610,7 @@ function ItemPage({ it }: { it: Item }) {
           <RulesBlock list={ru} />
         </>
       ) : null}
-      {usedIn.length || uses.length ? (
+      {usedIn.length || uses.length || sbs.length ? (
         <>
           <h2>Usage</h2>
           {usedIn.length ? (
@@ -617,6 +620,7 @@ function ItemPage({ it }: { it: Item }) {
             </>
           ) : null}
           {uses.length ? <UsagePanel code={it.code} /> : null}
+          <SbUsedBy list={sbs} />
         </>
       ) : null}
     </TextScope.Provider>

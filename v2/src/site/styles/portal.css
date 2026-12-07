@@ -756,3 +756,16 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .chip--accent { background: var(--shell-sel); color: var(--shell-ink); }
 .slot-tag.m-고정, .line-kind.k-rule { background: var(--shell-sel); color: var(--shell-ink); }
 .fd-box { background: var(--shell-sel); }
+/* SB라이브러리 › 블록 › 등록 UI 패턴 (미리보기 = DS 컴포넌트, 틀 = sbp/kit.tsx) */
+.sbp-preview { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow-x: auto; }
+.sbp-mock + .sbp-mock { margin-top: 24px; }
+.sbp-mock-body { min-width: 0; }
+.sbp-mock-note { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-muted); }
+.sbp-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
+.sbp-ds { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; }
+.sbp-ds--none { color: var(--fg-muted); border-style: dashed; }
+.sbp-sec { font-size: 14px; line-height: 1.65; }
+.sbp-sec ul { margin: 4px 0 10px; padding-left: 18px; }
+.sbp-sec li { margin: 3px 0; }
+.sbp-table { font-size: 12.5px; }
+.sbp-table th { white-space: nowrap; }

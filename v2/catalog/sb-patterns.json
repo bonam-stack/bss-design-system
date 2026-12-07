@@ -1,0 +1,984 @@
+{
+ "$description": "SB라이브러리 › 블록 › 등록 UI 패턴 (Storyboard 등록 UI 패턴 50개). 미리보기는 src/site/sbp/에서 DS 컴포넌트로 그린다. 본문은 sb-patterns-full.json",
+ "source": {
+  "name": "Storyboard 디자인 시스템 › 등록 UI 패턴",
+  "count": 50,
+  "imported": "2026-12-07"
+ },
+ "patterns": [
+  {
+   "id": "layout_content_basic",
+   "n": "01",
+   "kind": "영역 패턴",
+   "category": "영역·레이아웃",
+   "summary": "실제 업무 컨텐트가 놓이는 가장 큰 영역입니다.",
+   "subpatterns": [
+    "tab_anchor",
+    "search_sub_general",
+    "action_basic",
+    "table_basic",
+    "statusbar_paging"
+   ],
+   "components": [],
+   "keywords": [
+    "컨텐트",
+    "영역구분라인"
+   ]
+  },
+  {
+   "id": "layout_content_columns",
+   "n": "02",
+   "kind": "영역 패턴",
+   "category": "영역·레이아웃",
+   "summary": "기본 레이아웃의 마지막 영역인 컨텐트 영역을 여러 단으로 나눠, 컨텐트 묶음을 나란히 두는 다단 영역 패턴입니다.",
+   "subpatterns": [
+    "tab_content",
+    "search_sub_general",
+    "action_basic",
+    "table_basic",
+    "statusbar_paging"
+   ],
+   "components": [],
+   "keywords": [
+    "다단레이아웃",
+    "다단구조",
+    "다단",
+    "좌우레이아웃",
+    "좌우구조"
+   ]
+  },
+  {
+   "id": "layout_form_big",
+   "n": "03",
+   "kind": "영역 패턴",
+   "category": "영역·레이아웃",
+   "summary": "입력 모듈(form_input)과 결과·프리뷰 모듈(form_preview)을 좌우로 나란히 두는 폼 화면의 레이아웃(layout_form_big)입니다.",
+   "subpatterns": [
+    "form_input",
+    "form_preview"
+   ],
+   "components": [
+    "button",
+    "textField",
+    "label",
+    "select",
+    "dateField",
+    "accordion",
+    "badge",
+    "radio",
+    "lookupField",
+    "checkbox"
+   ],
+   "keywords": [
+    "폼레이아웃",
+    "편집레이아웃",
+    "좌우구조"
+   ]
+  },
+  {
+   "id": "layout_form_split",
+   "n": "04",
+   "kind": "영역 패턴",
+   "category": "영역·레이아웃",
+   "summary": "컨텐트 영역 안을 좌우로 나눠, 한쪽에 내비게이션(세로 탭·다단 탭·단계형)을 두고 다른 쪽에 그 항목의 컨텐트를 두는 조합 패턴입니다.",
+   "subpatterns": [],
+   "components": [],
+   "keywords": [
+    "폼레이아웃",
+    "편집레이아웃",
+    "분할모듈"
+   ]
+  },
+  {
+   "id": "layout_form_stack",
+   "n": "05",
+   "kind": "영역 패턴",
+   "category": "영역·레이아웃",
+   "summary": "입력 모듈(form_input)을 위에, 결과·프리뷰 모듈(form_preview)을 아래에 두는 폼 화면의 레이아웃입니다.",
+   "subpatterns": [
+    "form_input",
+    "form_preview"
+   ],
+   "components": [],
+   "keywords": [
+    "폼레이아웃",
+    "편집레이아웃",
+    "상하구조"
+   ]
+  },
+  {
+   "id": "contextbar_basic",
+   "n": "06",
+   "kind": "",
+   "category": "페이지 헤더·안내",
+   "summary": "일반형 화면 최상단(페이지 타이틀 모듈 바로 위)에서, GNB·LNB 메뉴로 직접 진입한 화면의 현재 위치 경로를 브레드크럼으로 보여 줄 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "breadcrumb"
+   ],
+   "keywords": [
+    "컨텍스트바",
+    "브레드크럼",
+    "메뉴위치",
+    "로케이션"
+   ]
+  },
+  {
+   "id": "contextbar_sub",
+   "n": "07",
+   "kind": "",
+   "category": "페이지 헤더·안내",
+   "summary": "목록에서 상세로 진입하거나 다른 화면의 버튼·링크로 진입한 하위 화면의 맨 위(페이지 타이틀 모듈 바로 위)에서, 진입 전 화면으로 돌아가는 경로와 현재 위치 경로를 함께 보여줍니다.",
+   "subpatterns": [],
+   "components": [
+    "button",
+    "breadcrumb"
+   ],
+   "keywords": [
+    "컨텍스트바",
+    "이전버튼",
+    "이전페이지로이동"
+   ]
+  },
+  {
+   "id": "page_title",
+   "n": "08",
+   "kind": "",
+   "category": "페이지 헤더·안내",
+   "summary": "해당 업무의 명칭을 명확하게 정의합니다.",
+   "subpatterns": [],
+   "components": [],
+   "keywords": [
+    "타이틀",
+    "페이지 타이틀",
+    "제목",
+    "메뉴명"
+   ]
+  },
+  {
+   "id": "page_callout",
+   "n": "09",
+   "kind": "",
+   "category": "페이지 헤더·안내",
+   "summary": "화면 기능을 사용할 때 알아야 할 주의·안내를 성격별 색으로 전하는 밴드입니다.",
+   "subpatterns": [],
+   "components": [
+    "callout",
+    "button"
+   ],
+   "keywords": [
+    "콜아웃",
+    "안내메시지"
+   ]
+  },
+  {
+   "id": "action_basic",
+   "n": "10",
+   "kind": "",
+   "category": "액션",
+   "summary": "컨텐트 전체 또는 선택 행에 대한 실행 버튼이 놓이는 영역입니다.",
+   "subpatterns": [],
+   "components": [
+    "button"
+   ],
+   "keywords": [
+    "액션",
+    "버튼영역",
+    "추가액션",
+    "보조버튼",
+    "보조기능",
+    "CTA"
+   ]
+  },
+  {
+   "id": "action_bottom",
+   "n": "11",
+   "kind": "",
+   "category": "액션",
+   "summary": "입력 항목이 많은 신청·제출 폼(빅 폼)의 하단에서, 제출 가능 여부(남은 미충족 필수 항목)를 요약해 알리고 임시저장과 최종 제출 액션을 한 줄로 제공할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "button"
+   ],
+   "keywords": [
+    "하단액션",
+    "하단버튼영역",
+    "하단추가액션",
+    "하단보조버튼",
+    "하단보조기능",
+    "하단CTA"
+   ]
+  },
+  {
+   "id": "form_input",
+   "n": "12",
+   "kind": "",
+   "category": "폼·입력",
+   "summary": "폼 중심 화면에서 사용자가 값을 입력하는 입력 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "button",
+    "textField",
+    "label",
+    "select",
+    "dateField",
+    "badge",
+    "radio",
+    "checkbox"
+   ],
+   "keywords": [
+    "입력폼",
+    "편집폼",
+    "입력모듈",
+    "입력영역"
+   ]
+  },
+  {
+   "id": "form_input_transfer",
+   "n": "13",
+   "kind": "",
+   "category": "폼·입력",
+   "summary": "담는 쪽 목록에서 고른 항목을 담기는 쪽으로 옮겨 입력값으로 받는 옮겨 담기 입력 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "button"
+   ],
+   "keywords": [
+    "옮겨담기"
+   ]
+  },
+  {
+   "id": "form_preview",
+   "n": "14",
+   "kind": "",
+   "category": "폼·입력",
+   "summary": "폼 중심 화면에서 입력 모듈(form_input)의 입력 결과나 처리 결과를 같은 화면에서 확인하는 결과·프리뷰 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "button",
+    "callout",
+    "tableHeader",
+    "tableCell"
+   ],
+   "keywords": [
+    "미리보기폼",
+    "확인폼",
+    "미리보기모듈",
+    "확인모듈"
+   ]
+  },
+  {
+   "id": "detail_info",
+   "n": "15",
+   "kind": "",
+   "category": "폼·입력",
+   "summary": "조회조건 입력 결과에 따라 조회되는 마스터 성격의 데이터를 노출하는 영역입니다.",
+   "subpatterns": [],
+   "components": [
+    "dataItem",
+    "accordion",
+    "divider"
+   ],
+   "keywords": [
+    "요약정보",
+    "대표정보",
+    "조회 대표정보"
+   ]
+  },
+  {
+   "id": "search_assist",
+   "n": "16",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "고객·계약처럼 검색해서 찾아야 하거나 여러 단계(조건 입력 → 고객 선택 → 계약 선택)를 거쳐 정해지는 업무 대상을 지정하는 입력 보조형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "searchField",
+    "button",
+    "textField",
+    "helperText"
+   ],
+   "keywords": [
+    "검색",
+    "보조검색형"
+   ]
+  },
+  {
+   "id": "search_input",
+   "n": "17",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "업무 화면이 다룰 업무 대상을 입력란 하나로 지정하는 최소형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "searchField",
+    "button",
+    "helperText"
+   ],
+   "keywords": [
+    "검색",
+    "싱글검색",
+    "단일검색"
+   ]
+  },
+  {
+   "id": "search_multi_toggle",
+   "n": "18",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "업무 대상을 정하는 필수 조건이 2개 이상이고, 필수 조건이 한 줄에 모두 들어가는 화면의 다중 필수 조건형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "helperText",
+    "accordion",
+    "button",
+    "searchField",
+    "dateField"
+   ],
+   "keywords": [
+    "검색",
+    "필수조건다수",
+    "다수조건선택",
+    "펼치기검색조건",
+    "펼치기검색"
+   ]
+  },
+  {
+   "id": "search_multi_wrap",
+   "n": "19",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "업무 대상을 정하는 필수 조건이 많아 한 줄에 담기지 않는 화면의 여러 줄 넘침형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "textField",
+    "button",
+    "helperText"
+   ],
+   "keywords": [
+    "검색",
+    "필수조건다수",
+    "다수조건선택",
+    "전체펼침상태"
+   ]
+  },
+  {
+   "id": "search_select",
+   "n": "20",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "분류 select로 입력값의 성격(서비스번호·고객명·계약번호 등)을 정한 뒤 그 값을 입력해 업무 대상을 지정하는 기본형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "searchField",
+    "button",
+    "helperText"
+   ],
+   "keywords": [
+    "검색",
+    "단일셀렉트검색",
+    "단일선택검색",
+    "선택검색"
+   ]
+  },
+  {
+   "id": "search_select_target",
+   "n": "21",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "조직·매장·상품처럼 정해진 목록에서 업무 대상을 고르는 업무대상형 조회조건 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "searchField",
+    "button",
+    "scrollbar",
+    "helperText"
+   ],
+   "keywords": [
+    "검색",
+    "업무대상선택검색"
+   ]
+  },
+  {
+   "id": "search_sub_assist",
+   "n": "22",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "컨텐트 유틸리티 영역에서 특정 테이블(목록)의 로우를 좁히되, 값 입력을 돕는 보조 UI가 필요한 조건이 있을 때 쓰는 상세검색 입력 보조형 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "searchField",
+    "button",
+    "textField",
+    "removeChip",
+    "select",
+    "filterChip"
+   ],
+   "keywords": [
+    "상세검색",
+    "컨텐트검색",
+    "상세보조검색형"
+   ]
+  },
+  {
+   "id": "search_sub_general",
+   "n": "23",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "컨텐트 유틸리티 영역에서 특정 테이블(목록)의 로우만 조건으로 좁혀 볼 때 쓰는 상세검색 기본형입니다.",
+   "subpatterns": [],
+   "components": [
+    "searchField",
+    "button",
+    "dateField",
+    "callout",
+    "select",
+    "scrollbar",
+    "helperText",
+    "removeChip",
+    "filterChip"
+   ],
+   "keywords": [
+    "상세검색",
+    "컨텐트검색"
+   ]
+  },
+  {
+   "id": "search_sub_instant",
+   "n": "24",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "상세조회 폼(필터 입력 영역) 없이, 결과 박스 상단 툴바 좌측의 즉시 적용 컨트롤만으로 특정 테이블(목록)의 로우를 좁히는 서브 필터입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "filterChip"
+   ],
+   "keywords": [
+    "상세조회필터",
+    "서브필터"
+   ]
+  },
+  {
+   "id": "search_sub_multi",
+   "n": "25",
+   "kind": "",
+   "category": "검색·조회조건",
+   "summary": "컨텐트 유틸리티 영역에서 특정 테이블(목록)의 로우만 조건으로 좁혀 볼 때 쓰는 상세검색 다중 필터형입니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "dateField",
+    "button",
+    "searchField",
+    "accordion",
+    "checkbox",
+    "helperText",
+    "removeChip",
+    "filterChip",
+    "callout"
+   ],
+   "keywords": [
+    "상세검색",
+    "컨텐트검색",
+    "상세다수조건검색"
+   ]
+  },
+  {
+   "id": "table_basic",
+   "n": "26",
+   "kind": "",
+   "category": "테이블",
+   "summary": "조건으로 조회한 여러 건의 데이터를 표로 나열해 확인하는 일반 목록·게시판 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridCell",
+    "itemGridCellText",
+    "badge"
+   ],
+   "keywords": [
+    "테이블",
+    "기본테이블",
+    "그리드",
+    "표",
+    "데이터테이블",
+    "일반형",
+    "일반형테이블",
+    "일반형표",
+    "기본표"
+   ]
+  },
+  {
+   "id": "table_big",
+   "n": "27",
+   "kind": "",
+   "category": "테이블",
+   "summary": "한 행의 컬럼이 많아 기준 해상도의 표 폭을 넘치는 목록 · 로그·거래내역·정산 등 속성이 많은 대량 데이터를 확인하는 화면 · 기준 정보(식별자·이름 등)를 고정해 두고 나머지 속성을 좌우로 비교해야 하는 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "gridCell",
+    "itemGridCellText",
+    "button",
+    "badge"
+   ],
+   "keywords": [
+    "테이블",
+    "가로스크롤테이블",
+    "고정열테이블",
+    "고정테이블"
+   ]
+  },
+  {
+   "id": "table_form_drag",
+   "n": "28",
+   "kind": "",
+   "category": "테이블",
+   "summary": "표시 순서·우선순위 자체가 업무 의미를 갖는 목록(메뉴 노출, 배너 노출, 상품 진열, 규칙 평가 우선순위)을 행 드래그로 재정렬하는 순서 편집 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "gridCell",
+    "button",
+    "itemGridCellText",
+    "badge"
+   ],
+   "keywords": [
+    "편집",
+    "수정",
+    "순서편집",
+    "순서수정"
+   ]
+  },
+  {
+   "id": "table_form_expand",
+   "n": "29",
+   "kind": "",
+   "category": "테이블",
+   "summary": "화면 이동 없이 목록 안에서 행을 펼쳐, 불러온 상세 정보를 같은 자리에서 확인·편집할 때 사용하는 행확장 편집 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridRowHeader",
+    "gridCell",
+    "itemGridCellText",
+    "badge",
+    "textField",
+    "label",
+    "lookupField",
+    "select"
+   ],
+   "keywords": [
+    "편집",
+    "수정",
+    "행확장편집",
+    "행확장수정",
+    "펼침수정"
+   ]
+  },
+  {
+   "id": "table_form_inline",
+   "n": "30",
+   "kind": "",
+   "category": "테이블",
+   "summary": "상세 화면·팝업으로 넘어가지 않고 목록 맥락 안에서 여러 행·여러 필드의 값을 표 셀에서 직접 편집하고, 저장으로 일괄 확정해야 할 때 사용하는 인라인 편집 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridCell",
+    "itemGridCellText",
+    "textField",
+    "select",
+    "lookupField"
+   ],
+   "keywords": [
+    "편집",
+    "수정",
+    "직접편집",
+    "직접수정",
+    "인라인편집",
+    "인라인수정"
+   ]
+  },
+  {
+   "id": "table_multi_select",
+   "n": "31",
+   "kind": "",
+   "category": "테이블",
+   "summary": "여러 행을 골라 한꺼번에 이동 · 삭제 · 승인 · 적용하는 화면 · 고른 항목을 모아 다음 단계로 넘기는 흐름(선택 → 적용) · 선택한 것들의 합계 · 개수 같은 집계를 보며 처리해야 하는 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "checkbox",
+    "button",
+    "gridRowHeader",
+    "gridCell",
+    "itemGridCellText",
+    "badge"
+   ],
+   "keywords": [
+    "테이블",
+    "다중선택테이블",
+    "멀티선택테이블",
+    "멀티선택"
+   ]
+  },
+  {
+   "id": "table_pivot",
+   "n": "32",
+   "kind": "",
+   "category": "테이블",
+   "summary": "카테고리별 묶음과 집계가 동시에 필요한 집계 리포트 · 그룹 기준을 바꿔가며 같은 데이터를 여러 축으로 분석하는 화면 · 총계 · 소계를 비교하며 규모와 비중을 읽어야 하는 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridRowHeader",
+    "itemGridCellTotalLabel",
+    "gridCell",
+    "itemGridCellNumber",
+    "itemGridCellGroupLabel",
+    "itemGridCellText"
+   ],
+   "keywords": [
+    "테이블",
+    "피벗형",
+    "집계형묶음",
+    "집계형테이블"
+   ]
+  },
+  {
+   "id": "table_sum",
+   "n": "33",
+   "kind": "",
+   "category": "테이블",
+   "summary": "재무·통계·정산 리포트 (예. 일/월별 매출, 상품별 수익, 정산 명세, 청구 집계) · 개별 항목을 나열·정렬해 순위·비중을 보고, 마지막에 전체 합·평균을 맞춰야 하는 화면 · 검색·필터로 부분집합을 고른 뒤 그 부분합을 즉시 확인해야 하는 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridCell",
+    "itemGridCellText",
+    "gridRowHeader",
+    "itemGridCellAverageLabel",
+    "itemGridCellNumber",
+    "itemGridCellTotalLabel"
+   ],
+   "keywords": [
+    "테이블",
+    "합계형",
+    "합계테이블"
+   ]
+  },
+  {
+   "id": "table_tree",
+   "n": "34",
+   "kind": "",
+   "category": "테이블",
+   "summary": "항목이 상위·하위로 묶여 깊이(계층)가 있는 목록 (분류 체계 · 계층 코드 등) · 그룹별 합계·개수를 함께 보며 묶음 단위로 규모를 파악해야 하는 화면의 테이블입니다.",
+   "subpatterns": [],
+   "components": [
+    "gridHeader",
+    "button",
+    "gridRowHeader",
+    "itemGridCellGroupLabel",
+    "gridCell",
+    "itemGridCellText",
+    "badge"
+   ],
+   "keywords": [
+    "테이블",
+    "트리형",
+    "묶음형테이블"
+   ]
+  },
+  {
+   "id": "table_vertical",
+   "n": "35",
+   "kind": "",
+   "category": "테이블",
+   "summary": "계약·가입 정보처럼 항목명(머리 칸)과 값(내용 칸)을 한 줄씩 짝지어 세로로 나열하는 폼형 상세 정보 표(항목-값 표)를 보여줄 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "tableHeader",
+    "tableCell",
+    "button"
+   ],
+   "keywords": [
+    "표",
+    "테이블형정보구성"
+   ]
+  },
+  {
+   "id": "tab_anchor",
+   "n": "36",
+   "kind": "",
+   "category": "탭",
+   "summary": "하나의 긴 화면(가입·신청 폼 등)을 여러 섹션으로 나누고, 상단에서 섹션 사이 이동(앵커 이동)을 돕는 가로 내비게이션 탭이다.",
+   "subpatterns": [],
+   "components": [
+    "tabs"
+   ],
+   "keywords": [
+    "탭",
+    "앵커탭",
+    "앵커",
+    "위치이동탭"
+   ]
+  },
+  {
+   "id": "tab_content",
+   "n": "37",
+   "kind": "",
+   "category": "탭",
+   "summary": "컨텐트 안에서 같은 대상을 성격별로 나눠, 한 자리에서 하나씩 갈아 끼우며 볼 때 쓰는 컨테이너 탭(Container의 탭 유형)입니다.",
+   "subpatterns": [],
+   "components": [
+    "tabs"
+   ],
+   "keywords": [
+    "탭",
+    "컨테이너탭"
+   ]
+  },
+  {
+   "id": "tab_page",
+   "n": "38",
+   "kind": "",
+   "category": "탭",
+   "summary": "하나의 조회조건으로 성격이 다른 여러 결과 묶음을 함께 조회하고, 그 묶음(컨텐트 모듈)을 바꿔 가며 볼 때 쓰는 탭 모듈입니다.",
+   "subpatterns": [],
+   "components": [
+    "tabs",
+    "badge"
+   ],
+   "keywords": [
+    "탭",
+    "페이지탭",
+    "전체탭"
+   ]
+  },
+  {
+   "id": "statusbar_paging",
+   "n": "39",
+   "kind": "",
+   "category": "스테이터스 바",
+   "summary": "페이지네이션 방식 테이블 하단에 두는 스테이터스 바로, 총 건수·페이지네이션·목록 개수 선택·테이블 전체보기를 구성할 때 사용합니다. 주로 일반형 테이블에서 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "pagination",
+    "select",
+    "button"
+   ],
+   "keywords": [
+    "페이지네이션",
+    "페이징",
+    "일반형 스테이터스바"
+   ]
+  },
+  {
+   "id": "statusbar_pivot",
+   "n": "40",
+   "kind": "",
+   "category": "스테이터스 바",
+   "summary": "데이터를 특정 기준(축)으로 묶고 그룹마다 소계와 최상단 총계를 보여 주는 집계형 표 패턴인 피벗형 테이블 패턴의 하단에 두는 스테이터스 바로, 전체 펼치기·접기, 그룹 수·건수 요약, 전체보기를 구성할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "button",
+    "divider"
+   ],
+   "keywords": [
+    "불러오기",
+    "스크롤투로드",
+    "더보기",
+    "전체펼침"
+   ]
+  },
+  {
+   "id": "statusbar_scroll",
+   "n": "41",
+   "kind": "",
+   "category": "스테이터스 바",
+   "summary": "스크롤 투 로드 방식으로 데이터를 이어 불러올 때, 표 하단에 표시 범위와 로딩 방식을 알리고 전체보기 진입점을 제공하는 스테이터스 바로, 표시 건수와 총 건수, 스크롤 투 로드 액션 문구, 테이블 전체보기를 구성할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "button"
+   ],
+   "keywords": [
+    "불러오기",
+    "스크롤투로드",
+    "더보기"
+   ]
+  },
+  {
+   "id": "statusbar_tree",
+   "n": "42",
+   "kind": "",
+   "category": "스테이터스 바",
+   "summary": "상위 그룹과 하위 항목으로 계층을 이루는 데이터를 접고 펼치는 트리형 테이블의 하단에 두는 스테이터스 바로, 상위 그룹을 펼치기 위한 펼침 레벨 선택·총 건수·스크롤 로드 안내·전체보기를 구성할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "select",
+    "button",
+    "skeleton"
+   ],
+   "keywords": [
+    "불러오기",
+    "스크롤투로드",
+    "더보기",
+    "펼침선택"
+   ]
+  },
+  {
+   "id": "popup_fixed",
+   "n": "43",
+   "kind": "",
+   "category": "팝업·사이드 패널",
+   "summary": "지금 보던 화면을 벗어나지 않고, 딤으로 뒤 화면을 막은 채 화면 가운데에 작은 창(고정 팝업)을 띄워 보조 정보를 확인하거나 가벼운 작업을 처리할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "modal",
+    "button",
+    "badge"
+   ],
+   "keywords": [
+    "팝업",
+    "일반팝업",
+    "기본팝업"
+   ]
+  },
+  {
+   "id": "popup_full",
+   "n": "44",
+   "kind": "",
+   "category": "팝업·사이드 패널",
+   "summary": "딤으로 뒤 화면을 막는 고정 팝업이되, 화면 거의 전체(약 96% × 92%)를 덮는 크기로 열어 대용량 목록·데이터를 넓게 펼쳐 지금 검토하고 처리할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "modal",
+    "button",
+    "badge"
+   ],
+   "keywords": [
+    "전체팝업",
+    "풀팝업"
+   ]
+  },
+  {
+   "id": "sidepanel_basic",
+   "n": "45",
+   "kind": "",
+   "category": "팝업·사이드 패널",
+   "summary": "기준 화면을 그대로 둔 채, 선택한 항목·대상의 상세를 맥락 안에서 확인·입력·편집해야 할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "sidePanel",
+    "badge",
+    "button",
+    "accordion",
+    "textField",
+    "label",
+    "helperText"
+   ],
+   "keywords": [
+    "사이드패널",
+    "옵션패널"
+   ]
+  },
+  {
+   "id": "sidepanel_search",
+   "n": "46",
+   "kind": "",
+   "category": "팝업·사이드 패널",
+   "summary": "고객·계약처럼 여러 단계를 거쳐 정해지는 업무 대상을 search_assist의 대상 필드에서 불러와 지정하는 검색용 사이드 패널입니다.",
+   "subpatterns": [],
+   "components": [
+    "sidePanel",
+    "button",
+    "accordion",
+    "textField"
+   ],
+   "keywords": [
+    "검색용사이드패널",
+    "단계별검색",
+    "입력보조패널",
+    "단계별조회",
+    "단계별조건검색"
+   ]
+  },
+  {
+   "id": "alert",
+   "n": "47",
+   "kind": "",
+   "category": "피드백",
+   "summary": "결정할 것은 없지만 그냥 지나치면 안 되는 내용을 사용자에게 인지시킬 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "alert",
+    "button"
+   ],
+   "keywords": [
+    "알럿",
+    "시스템알럿",
+    "확인용메시지"
+   ]
+  },
+  {
+   "id": "dialog",
+   "n": "48",
+   "kind": "",
+   "category": "피드백",
+   "summary": "뒤 화면을 딤으로 막고 화면 중앙에 띄워, 정보를 인지시키거나 되돌리기 어려운 동작 전에 의사를 확인받기 위해 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "dialog",
+    "button"
+   ],
+   "keywords": [
+    "다이얼로그",
+    "의사확인시스템팝업",
+    "컨펌시스템팝업"
+   ]
+  },
+  {
+   "id": "snackbar",
+   "n": "49",
+   "kind": "",
+   "category": "피드백",
+   "summary": "화면을 막지 않고, 사용자가 실행한 처리의 결과를 처리 현황(건수)과 함께 알리거나 결과에서 바로 이어지는 후속 동작 하나를 제공할 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "snackbar",
+    "button"
+   ],
+   "keywords": [
+    "스낵바"
+   ]
+  },
+  {
+   "id": "toast",
+   "n": "50",
+   "kind": "",
+   "category": "피드백",
+   "summary": "화면을 막지 않고, 사용자가 실행한 처리의 결과를 한 줄로 알리고 끝날 때 사용합니다.",
+   "subpatterns": [],
+   "components": [
+    "toast"
+   ],
+   "keywords": [
+    "토스트",
+    "토스트메시지",
+    "임시알림",
+    "알림메시지"
+   ]
+  }
+ ]
+}
