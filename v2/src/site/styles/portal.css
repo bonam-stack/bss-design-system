@@ -730,3 +730,9 @@ body::before { background: var(--shell-bg); }
 .ai-sum-tag { padding: 2px 8px; border-radius: 9999px; background: var(--shell-sel); color: var(--shell-muted); font-size: 12px; font-weight: 500; }
 .ai-sum-grid { gap: 10px 20px; }
 .ai-sum-grid dt { color: var(--shell-muted); font-weight: 500; }
+/* 겉틀 아이콘: 글자 기호(▾ › ↑ ☰) 대신 DS 아이콘 (시안과 같은 line/* SVG) */
+.nav-all button { display: inline-flex; align-items: center; gap: 2px; }
+.sidebar .nav-chev { display: inline-flex; align-items: center; justify-content: center; width: 14px; font-size: 0; }
+.role-btn { gap: 4px; }
+.nav-fold, .to-top { font-size: 0; }
+.menu-ic { position: relative; display: block; width: 16px; height: 2px; border-radius: 1px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }

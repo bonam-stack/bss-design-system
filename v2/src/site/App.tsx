@@ -7,6 +7,7 @@ import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
 import { Pager, PortalTabs, RoleMenu, SideNav, StudioNav, TextEditBar } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
+import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
 import { ComponentPage } from './pages/ComponentPage';
 import { SpecComponentPage } from './pages/SpecComponentPage';
@@ -199,7 +200,7 @@ export function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <button className="menu-btn" aria-label="메뉴 열기" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen((o) => !o)}>
-            ☰
+            <span className="menu-ic" aria-hidden="true" />
           </button>
           {/* BSS SB Studio 머리: 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
           <a href="#overview" className="brand">
@@ -241,7 +242,7 @@ export function App() {
             }
           }}
         >
-          <span aria-hidden="true">{navHidden ? '›' : '‹'}</span>
+          <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
         </button>
         <main className="content" id="content" tabIndex={-1} ref={content}>
           {redirect ? null : (
@@ -298,7 +299,7 @@ function TopButton() {
         document.getElementById('content')?.focus({ preventScroll: true });
       }}
     >
-      <span aria-hidden="true">↑</span>
+      <Icon name="line/arrow-up" size={18} />
     </button>
   );
 }

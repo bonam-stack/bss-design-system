@@ -8,6 +8,7 @@ import type { Role } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
+import { Icon } from '../ds/shared';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
 
@@ -368,7 +369,7 @@ export function SideNav({ route: here }: { route: string }) {
     return (
       <div key={k} className={`nav-grp d${depth}${on ? ' open' : ''}`}>
         <button type="button" className={`nav-acc${hasRoute(g, route) ? ' has' : ''}`} aria-expanded={on} aria-controls={id} onClick={() => toggle(k)}>
-          <span className="nav-chev" aria-hidden="true">›</span>
+          <span className="nav-chev" aria-hidden="true"><Icon name="line/chevron-right" size={14} /></span>
           <span className="nav-acc-l">{g.label}</span>
           {flagged(g) ? <i className="nv-flag-dot" title="최근 바뀐 항목 있음" /> : null}
           <span className="nav-cnt">{countOf(g)}</span>
@@ -391,10 +392,10 @@ export function SideNav({ route: here }: { route: string }) {
         {groups.length ? (
           <div className="nav-all">
             <button type="button" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
-              전체 펼침 <span aria-hidden="true">▾</span>
+              전체 펼침 <Icon name="line/chevron-down" size={12} />
             </button>
             <button type="button" onClick={() => setOpen(new Set())}>
-              전체 닫힘 <span aria-hidden="true">▴</span>
+              전체 닫힘 <Icon name="line/chevron-up" size={12} />
             </button>
           </div>
         ) : null}
@@ -493,7 +494,7 @@ export function RoleMenu() {
         {isEditor ? '✎ ' : ''}
         {P.ROLES[role]}
         {isEditor && mine ? <em className="role-badge" aria-label={`초안 ${mine}건`}>{mine}</em> : null}
-        <span aria-hidden="true"> ▾</span>
+        <Icon name="line/chevron-down" size={14} />
       </button>
       {open ? (
         <div className="role-pop" role="dialog" aria-label="역할 · 에디터 모드">
