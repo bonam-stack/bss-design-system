@@ -405,7 +405,7 @@ export const table: Record<string, FC> = {
       <Mock note="트리형. 상위·하위 계층(최대 3레벨), 그리드셀대표 행에 하위 합계·개수. 뎁스 들여쓰기·접기/펼치기.">
         <Card pad={0} style={{ overflow: 'hidden' }}>
           <Grid
-            cols={[W(5.5), W(2.75), W(2), W(2.5), W(2.25), W(2.5), FR]}
+            cols={[W(5), W(3.25), W(2), W(2.75), W(2.25), W(2.75), FR]}
             head={[H('조직', 'left', true), H('팀코드'), H('팀장'), H('구성원수', 'right', true), H('상태', 'center'), H('개설일'), H('예산(원)', 'right')]}
             rows={[
               group('1', '영업본부', '(9)', true, '142', '820,000,000'),
