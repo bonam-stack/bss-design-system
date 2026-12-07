@@ -30,3 +30,9 @@ html body #vw-b .screen:has(> .mk-sx-info) > .sc-main§ { background: var(--colo
   html body #shell.shell:not(.mk-cx) > section#viewer.viewer.max§ { right: calc(var(--mk-cw) + var(--space-16)) !important; bottom: var(--space-20) !important; height: auto !important; border-radius: 0 var(--s4-r-xl) var(--s4-r-xl) 0 !important; overflow: hidden; }
   html body #shell.shell:not(.mk-cx) > #vw-dim.vw-dim§ { display: none !important; }
 }
+
+/* 화면 정보 표 '제공 채널' 배지 — 연보라(12/07 컨펌 페이지 댓글 4e4db765 '여기 연보라색으로' → '더 연하게' → '다른 상태 뱃지랑 잘 어울리는 값')
+   모양은 DS Badge basic highlight(빌드 5단계가 success → highlight) 그대로, 색만 스튜디오 상태 뱃지 톤(--sb-st-purple-*, 9-1 · 9-2).
+   SB 화면 카드(.screen)는 다크에서도 밝은 바탕이라 원색(-l-), 카드 밖(노드형)은 테마를 따름 */
+html body .mk-sx-info .s5-chb.ds-badge--highlight§ { --badge-basic-highlight-color-bg-default: var(--sb-st-purple-bg); --badge-basic-highlight-color-fg-default: var(--sb-st-purple-fg); }
+html body .screen .mk-sx-info .s5-chb.ds-badge--highlight§ { --badge-basic-highlight-color-bg-default: var(--sb-st-purple-l-bg); --badge-basic-highlight-color-fg-default: var(--sb-st-purple-l-fg); }

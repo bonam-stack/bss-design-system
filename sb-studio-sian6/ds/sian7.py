@@ -4,6 +4,7 @@
 #      라이트는 흰색 그대로(시안 6과 같은 색), 다크는 포인트가 밝은 색이 되므로 어두운 바탕색.
 #      (a) 같은 규칙이 포인트 바탕을 칠하는 곳: 자동으로 찾음
 #      (b) 바탕은 다른 규칙(부모)이 칠하는 곳: ON_BRAND 목록 — 화면 점검(ds/_s7scan.js)으로 찾은 것
+#   (4 · 5) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 배지 연보라(highlight) — run() 안 설명
 #   3) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
 #      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다 — SB 화면 위에 겹쳐 그리는 표시(배지 연결영역 점선 ·
 #      옮길 자리 선 · 교체 테두리 등)도 시안 6 그대로 둔다(첫 판은 검정으로 바꿨었음). 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
@@ -193,6 +194,11 @@ def run(outd, sian='7'):
     assert 'id="s78-js"' not in pg, '이미 시안 A · B 스크립트가 있음(두 번 덧붙임)'
     i = pg.rindex('</body>')
     pg = pg[:i] + '<script id="s78-js">\n' + open(os.path.join(D, 'sian78.js')).read() + '</script>\n' + pg[i:]
+    # 5) 화면 정보 표 '제공 채널' 배지: DS Badge basic success(초록) → highlight(12/07 댓글 '여기 연보라색으로').
+    #    색은 9-5(ds/sian78-layout.css 끝)가 스튜디오 상태 뱃지 톤 연보라(--sb-st-purple-*)로 정함('더 연하게' · '다른 상태 뱃지랑 어울리게')
+    old5 = "['.s5-chb', 'badge', 'success'],"
+    assert pg.count(old5) == 1, ('제공 채널 배지 대응 줄을 못 찾음', pg.count(old5))
+    pg = pg.replace(old5, "['.s5-chb', 'badge', 'highlight'],")
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
