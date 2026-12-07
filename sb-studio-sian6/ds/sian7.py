@@ -4,7 +4,7 @@
 #      라이트는 흰색 그대로(시안 6과 같은 색), 다크는 포인트가 밝은 색이 되므로 어두운 바탕색.
 #      (a) 같은 규칙이 포인트 바탕을 칠하는 곳: 자동으로 찾음
 #      (b) 바탕은 다른 규칙(부모)이 칠하는 곳: ON_BRAND 목록 — 화면 점검(ds/_s7scan.js)으로 찾은 것
-#   (4 · 5) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 배지 연보라(highlight) — run() 안 설명
+#   (4 · 5 · 6) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 배지 연보라(highlight) · 모달 아래 CTA 버튼 40(large) — run() 안 설명
 #   3) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
 #      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다 — SB 화면 위에 겹쳐 그리는 표시(배지 연결영역 점선 ·
 #      옮길 자리 선 · 교체 테두리 등)도 시안 6 그대로 둔다(첫 판은 검정으로 바꿨었음). 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
@@ -199,6 +199,25 @@ def run(outd, sian='7'):
     old5 = "['.s5-chb', 'badge', 'success'],"
     assert pg.count(old5) == 1, ('제공 채널 배지 대응 줄을 못 찾음', pg.count(old5))
     pg = pg.replace(old5, "['.s5-chb', 'badge', 'highlight'],")
+    # 6) 모달 · 다이얼로그 아래 CTA 버튼 높이 48(DS Button xlarge = 포털 Modal · Dialog 규격) → 40(large) (12/07 요청 '모달 내 cta 버튼 40px · 시안 7 · 8 둘 다')
+    #    대상 = 창 아래 버튼뿐: 글로 적힌 버튼 17개(공통 안내 창 · UI 변경 저장 확인 · 기획 문서 4종 · 같은 메뉴 SB 연계 · 현업 확인 공유 · 스토리보드 가져오기
+    #    · 아틀라스 결과 확인 · IA 삭제 확인 · 케이스 ID 발급) + DS 대응 줄 2개(새 SB 만들기 · 업무 미리보기) + SB 삭제 확인 창(DSM.button 기본 xlarge → size 'large')
+    #    DSM 기본값 · 크기 표(SIZES · SZ · ALLOW_S) · 아이콘 크기 규칙 · CSS 선택자는 그대로. 시안 6 · 공용 원본(ds/convert.py · dsm.py · dsup.js)은 안 고침
+    n6 = len(re.findall(r'(?<= )ds-button--xlarge(?=["\\ ])', pg))
+    assert n6 == 17, ('모달 아래 xlarge 버튼 수가 다름', n6)
+    pg = re.sub(r'(?<= )ds-button--xlarge(?=["\\ ])', 'ds-button--large', pg)
+    for a in ("['#mk-new .mk-nw-sub > .mk-btn.pri', 'square', 'primary', 'xlarge'],",
+              "['#mk-new .mk-nw-sub > .mk-btn, .mk-pv-f > .mk-btn', 'square', 'secondary', 'xlarge'],"):
+        assert pg.count(a) == 1, ('모달 아래 버튼 DS 대응 줄을 못 찾음', a)
+        pg = pg.replace(a, a.replace("'xlarge'],", "'large'],"))
+    for a in ("DSM.button({ app: 'base', label: '취소', cls: 'ds-dialog__secondaryAction'",
+              "DSM.button({ app: 'danger', label: '삭제', cls: 'ds-dialog__primaryAction'"):
+        assert pg.count(a) == 1, ('SB 삭제 확인 창 버튼을 못 찾음', a)
+        pg = pg.replace(a, a.replace('DSM.button({ ', "DSM.button({ size: 'large', "))
+    for a, b in (("포털 Modal 아래 버튼(xlarge 48 · ", "포털 Modal 아래 버튼(시안 A · B는 large 40 — 12/07 요청 · "),
+                 ("취소(base) · 삭제(danger) xlarge 반반", "취소(base) · 삭제(danger) large 40 반반(시안 A · B · 12/07 요청)")):
+        assert pg.count(a) == 1, ('주석을 못 찾음', a)
+        pg = pg.replace(a, b)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
