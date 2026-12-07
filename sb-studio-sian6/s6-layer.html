@@ -1343,6 +1343,9 @@ html body #viewer > header.vw-top > .vw-t > .s6-nm§ { grid-column: 1 / -1; disp
 html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-f§ { flex: 1 1 calc(var(--size-40) * 5); min-width: 0; max-width: calc(var(--size-40) * 15); }
 html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-f > .ds-text-field__root§ { width: 100%; }
 html body #viewer > header.vw-top > .vw-t > .s6-nm > .s6-nm-a§ { display: inline-flex; flex: none; gap: var(--space-8); }
+/* 11) 12/07 채팅 '디스크립션 개요 부분의 bg빼죠': 디스크립션 맨 위 '개요' 줄(li.mk-ov)의 옅은 바탕(시안 5 = --color-bg-neutral-faint) 뺌 → 패널 바탕 그대로.
+       누르는 줄이 아니라(cursor default) 올려도 바탕 없음 — 다른 줄의 올림 바탕(table-cell hover)은 그대로. 줄 사이 선도 그대로 */
+html body li.mk-ov§, html body li.mk-ov:hover§ { background: transparent !important; }
 </style>
 <script id="s6-modal-js">
 /* 창 점검(시안 6)
