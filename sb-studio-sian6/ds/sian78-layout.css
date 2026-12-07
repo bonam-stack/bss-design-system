@@ -1,10 +1,14 @@
-/* ── 9-5. 시안 A · B — SB 화면 카드 머리의 고정 영역과 블록 영역 구분 (ds/sian78-layout.css · 빌드(ds/sian7.py)가 layout.css 끝에 붙임 · 시안 6에는 없음)
+/* ── 9-5. 시안 A · B — SB 화면 카드: 블록만 테두리로 감쌈 (ds/sian78-layout.css · 빌드(ds/sian7.py)가 layout.css 끝에 붙임 · 시안 6에는 없음)
    12/07 채팅: '블록이랑 화면명 테이블이랑 구분해야해 · 블록과 화면명 고정인 애들은 구분' → 답 '편집해도 안 바뀌는 영역'
-   (스크롤하면 같이 움직이는 지금 동작은 그대로, 보이는 모양만 나눔).
-   - 카드 바탕 = 고정 영역 색(--sb-fix-tint: 시안 A 회색 gray-80 · 시안 B 옅은 남색 navy-50). 화면 정보 표가 이 띠 안에 놓임
-   - 블록 영역(.sc-main: 화면 제목 줄 + 번호 붙은 블록들) = 흰 바탕 + 위 경계선(카드 테두리와 같은 선)
-   - 화면 정보 표 아래 여백을 위 여백과 같게(12) — 표가 띠 가운데 오게
+   12/07 댓글(시안 B 화면 정보 표): '블록만 감싸주면 좋을것같은데' → 화면 정보 표에 깔던 띠(카드 바탕색 · 블록 영역 위 경계선)는 뺌(시안 6 배치 그대로)
+   - 블록 ID 플래그(.s5-blk)가 붙은 요소(.el)마다 옅은 회색 실선 테두리(요소에 원래 있던 투명 점선 테두리 자리 · 크기 그대로)
+     번호 배지(왼쪽 위) · 블록 ID 플래그(오른쪽 위)가 이 테두리 윗변에 걸쳐 앉음
+   - 화면 정보 표 · 화면 제목 줄(화면명)은 감싸지 않음 → 고정 영역과 블록이 나뉨
+   - '블록 미지정' 요소는 블록이 아니므로 점선(감쌌지만 비어 있다는 뜻)
+   - 마우스를 올리면 한 단계 진한 회색. 선택(.sel) · 변경(.chg)은 원래 색 그대로(이 규칙에서 뺌)
+   - 보기 설정에서 '패턴/컴포넌트 보기'를 끄면(플래그 숨김) 테두리도 숨김. '배지 연결영역' · '패턴 간격보기' · 조립 보기는
+     자기 테두리 · 윤곽을 쓰므로 그때는 이 테두리를 안 그림(선이 두 겹으로 보이지 않게)
    색은 SB 화면 카드 안의 값(밝은 바탕)이라 라이트 · 다크 같음. 블록 ID 플래그 · '케이스 지정' 색은 tokens.css 9-3 */
-html body .screen:has(> .mk-sx-info)§ { background: var(--sb-fix-tint); }
-html body .screen:has(> .mk-sx-info) > .sc-main§ { background: var(--color-bg-base); border-top: var(--border-width-thin) solid var(--color-border-neutral-strong); }
-html body #vw-b .screen > .mk-sx-info§ { margin-bottom: var(--space-12) !important; }
+html body #vw-b:not(.s5-hide-blk):not(.sb-v-area):not(.sb-v-gap):not(.asm7-on) .screen > .sc-main > .el:has(> .s5-blk):not(.sel):not(.chg)§ { border-style: solid; border-color: var(--color-border-neutral-muted); }
+html body #vw-b:not(.s5-hide-blk):not(.sb-v-area):not(.sb-v-gap):not(.asm7-on) .screen > .sc-main > .el:has(> .s5-blk):not(.sel):not(.chg):hover§ { border-color: var(--color-border-neutral-strong); }
+html body #vw-b:not(.s5-hide-blk):not(.sb-v-area):not(.sb-v-gap):not(.asm7-on) .screen > .sc-main > .el:has(> .s5-blk[data-k="none"]):not(.sel):not(.chg)§ { border-style: dashed; }

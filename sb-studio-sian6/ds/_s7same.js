@@ -46,7 +46,7 @@ function grab(arg) {
     const cs = getComputedStyle(e, pseudo || null);
     if (pseudo && (cs.content === 'none' || cs.content === 'normal' || cs.display === 'none')) return;
     const c = colors(cs);
-    if (!pseudo && e.matches('.screen:has(> .mk-sx-info), .screen:has(> .mk-sx-info) > .sc-main')) { delete c.backgroundColor; delete c.borderTop; }  // 9-5 고정 영역 띠 · 블록 영역 경계
+    if (!pseudo && e.matches('#vw-b .screen > .sc-main > .el:has(> .s5-blk)')) for (const k of SIDES) delete c['border' + k];  // 9-5 블록 테두리(시안 A · B에만)
     res[path(e) + (pseudo || '')] = { c, box: box(e), near: near(e) + (pseudo || ''), scr: !!e.closest('.screen'), sb: !!e.closest(SB) };
   };
   const els = [...document.querySelectorAll(MODE === 'sb' ? SB : ROOT)].flatMap(r => [r, ...r.querySelectorAll('*')]);
