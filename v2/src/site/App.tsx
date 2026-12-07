@@ -203,7 +203,9 @@ export function App() {
           </button>
           {/* BSS SB Studio 머리: 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
           <a href="#overview" className="brand">
-            <span className="brand-mark" aria-hidden="true" />
+            <span className="brand-mark" aria-hidden="true">
+              SB
+            </span>
             BSS SB Studio
           </a>
           <nav className="top-nav" aria-label="BSS SB Studio 메뉴">

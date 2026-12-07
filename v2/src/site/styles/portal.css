@@ -667,3 +667,60 @@ table.data.slot-table td { vertical-align: middle; }
 .nav-res-l { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 .nav-res-p { font-size: 11px; color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-res-none { margin: 8px 12px; font-size: 12px; color: var(--fg-muted); }
+
+/* ========== 겉틀: SB Studio 시안 7 (2026-12-07) ==========
+   회색 바탕 위에 흰 알약 머리 막대(로고 · Studio 1뎁스 탭 | 오른쪽 도구), 선택 탭은 검정 알약.
+   그 아래 포털 2뎁스 탭 · 왼쪽 목록 · 본문은 흰 바탕. 왼쪽 목록은 회색 글 · 선택 항목은 회색 둥근 칸.
+   (본문 문서 스타일은 그대로. 구조는 머리 → 2뎁스 탭 → 왼쪽 목록 그대로) */
+:root {
+  --shell-bg: #e8ecef; --shell-pill: #ffffff; --shell-ink: #1c1f23; --shell-on-ink: #ffffff;
+  --shell-muted: #697582; --shell-line: #dce0e5; --shell-sel: #f1f3f5; --shell-btn-line: #b3b9c0;
+  --shell-bar-h: 88px; --topbar-h: 136px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --shell-bg: #0b0d10; --shell-pill: #181b21; --shell-ink: #e8ecef; --shell-on-ink: #111318; --shell-muted: #9aa2ad; --shell-line: #2a2f38; --shell-sel: #21252c; --shell-btn-line: #3a404a; }
+}
+:root[data-theme='dark'] { --shell-bg: #0b0d10; --shell-pill: #181b21; --shell-ink: #e8ecef; --shell-on-ink: #111318; --shell-muted: #9aa2ad; --shell-line: #2a2f38; --shell-sel: #21252c; --shell-btn-line: #3a404a; }
+body { letter-spacing: -0.2px; }
+body::before { background: var(--shell-bg); }
+.topbar { background: var(--shell-bg); backdrop-filter: none; border-bottom: 0; }
+.topbar-inner { height: var(--shell-bar-h); gap: 0; padding: 20px max(14px, env(safe-area-inset-right, 0px)) 20px max(14px, env(safe-area-inset-left, 0px)); }
+/* 왼쪽 알약: 로고 | 1뎁스 탭 */
+.brand { align-self: stretch; gap: 8px; padding: 0 16px; border-radius: 9999px 0 0 9999px; background: var(--shell-pill); font-size: 14px; font-weight: 700; position: relative; }
+.brand::after { content: ''; position: absolute; right: 0; top: 14px; bottom: 14px; width: 1px; background: var(--shell-line); }
+.brand-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 10px; font-weight: 800; letter-spacing: 0; }
+.top-nav { align-self: stretch; align-items: center; gap: 2px; margin-right: auto; padding: 0 16px; border-radius: 0 9999px 9999px 0; background: var(--shell-pill); }
+.top-nav a, .top-nav .off { height: 40px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--shell-muted); box-shadow: none; }
+.top-nav a:hover { color: var(--shell-ink); background: var(--shell-sel); }
+.top-nav a.on { background: var(--shell-ink); color: var(--shell-on-ink); box-shadow: none; }
+.top-nav a.on:hover { background: var(--shell-ink); color: var(--shell-on-ink); }
+.top-nav .off { color: var(--shell-muted); }
+/* 오른쪽 알약: 보기(역할) */
+.top-r { align-self: stretch; gap: 2px; padding: 0 6px; border-radius: 9999px; background: var(--shell-pill); }
+.role-btn { height: 36px; padding: 0 14px; border: 0; border-radius: 9999px; background: var(--shell-pill); box-shadow: inset 0 0 0 1px var(--shell-btn-line); color: var(--shell-ink); font-size: 14px; }
+.role-btn.on { box-shadow: none; }
+.menu-btn { align-self: center; margin-right: 8px; border-radius: 9999px; background: var(--shell-pill); border-color: transparent; }
+/* 포털 2뎁스 탭: 흰 바탕 · 검정 밑줄 */
+.portal-tabs { background: var(--bg); border-top: 0; border-bottom: 1px solid var(--shell-line); }
+.portal-tabs a { font-size: 14px; font-weight: 600; color: var(--shell-muted); }
+.portal-tabs a:hover { color: var(--shell-ink); }
+.portal-tabs a.on { color: var(--shell-ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--shell-ink); }
+.portal-tabs a.admin { color: var(--ed); }
+/* 왼쪽 목록 */
+.layout { background: var(--bg); }
+.sidebar { padding: 12px 8px; border-right: 1px solid var(--shell-line); }
+.sidebar .nav-title, .sidebar .nav-sub { margin: 0; padding: 4px 12px 2px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--shell-muted); }
+.sidebar .nav-head .nav-title { padding: 4px 12px; font-size: 16px; font-weight: 700; color: var(--fg); }
+.sidebar a, .sidebar .nav-acc { min-height: 38px; border-radius: 10px; color: var(--shell-muted); font-size: 14px; }
+.sidebar .nav-acc { font-weight: 500; }
+.sidebar .nav-grp.open > .nav-acc { color: var(--fg); }
+.sidebar a:hover, .sidebar .nav-acc:hover { background: var(--shell-sel); color: var(--fg); }
+.sidebar a.on { background: var(--shell-sel); color: var(--fg); font-weight: 700; }
+.nav-fold { top: calc(var(--topbar-h) + 14px); }
+@media (max-width: 860px) {
+  .topbar-inner { padding-inline: 10px; }
+  .brand { padding: 0 12px; }
+  .brand::after { display: none; }
+  .top-nav { padding: 0 6px; }
+  .top-nav a, .top-nav .off { padding: 0 12px; }
+}
