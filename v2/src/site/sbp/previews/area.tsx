@@ -8,7 +8,7 @@ const tag = (label: string) => <Badge type="basic" tone="info" emphasis="subtle"
 
 /** 영역 구조도 한 줄: 슬롯 이름표 + 들어가는 패턴 */
 const FlowRow = ({ name, children, tall }: { name: string; children: ReactNode; tall?: boolean }) => (
-  <Card pad={tall ? 20 : 10}>
+  <Card pad={10} style={tall ? { paddingTop: tok('space-20'), paddingBottom: tok('space-20') } : undefined}>
     <Row gap={8}>
       {tag(name)}
       <Text size={12}>{children}</Text>

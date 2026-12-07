@@ -3,6 +3,7 @@
 // 틀의 색 · 간격 · 글자도 DS 토큰(tok · font)만 쓴다.
 import type { CSSProperties, ReactNode } from 'react';
 import { GridCell, GridHeader, GridRowHeader, GridNumber, GridText, tok, font } from '../../ds';
+import { textStyle } from '../../ds/shared';
 import type { CheckboxSelection } from '../../ds';
 
 type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 | 40;
@@ -77,7 +78,8 @@ export function Slot({ children, h, style }: { children?: ReactNode; h?: 'small'
 /** 글자 (tone muted = 보조 글자) */
 export function Text({ children, size = 14, weight = 400, tone = 'strong', style }: { children?: ReactNode; size?: 12 | 14 | 16; weight?: 400 | 500 | 600; tone?: 'strong' | 'muted' | 'faint' | 'brand' | 'danger'; style?: CSSProperties }) {
   const color = { strong: 'color-fg-neutral-strong-default', muted: 'color-fg-neutral-muted-default', faint: 'color-fg-neutral-faint', brand: 'color-fg-brand-strong-default', danger: 'color-fg-danger-strong' }[tone];
-  return <span style={{ ...font(size === 12 ? 'caption' : 'body', size, weight), color: tok(color), minWidth: 0, ...style }}>{children}</span>;
+  // 글자 스타일 토큰: label-12/14/16 × 400/500/600은 모두 있다 (body · caption은 굵기가 빠진 것이 있어 쓰지 않는다)
+  return <span style={{ ...textStyle(`label-${size}-${weight}`), color: tok(color), minWidth: 0, ...style }}>{children}</span>;
 }
 
 /** 이름 · 값 한 쌍 (읽기 전용 정보) */
