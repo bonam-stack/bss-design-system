@@ -277,6 +277,138 @@
       "flag": "updated",
       "at": "2026-12-04",
       "note": "Figma 갱신 반영: type 변형(status · basic) · basic 설명 문구(message)"
+    },
+    {
+      "code": "b-content",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 2개 (layout_content_basic · layout_content_columns)"
+    },
+    {
+      "code": "b-form",
+      "flag": "new",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 6개 (layout_form_big · layout_form_split · layout_form_stack · form_input · form_input_transfer · form_preview)"
+    },
+    {
+      "code": "b-context-bar",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 2개 (contextbar_basic · contextbar_sub)"
+    },
+    {
+      "code": "b-top",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (page_title)"
+    },
+    {
+      "code": "b-callout",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (page_callout)"
+    },
+    {
+      "code": "b-action",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (action_basic)"
+    },
+    {
+      "code": "b-action-bottom",
+      "flag": "new",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (action_bottom)"
+    },
+    {
+      "code": "b-detail-info",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (detail_info)"
+    },
+    {
+      "code": "b-search-general",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 6개 (search_assist · search_input · search_multi_toggle · search_multi_wrap · search_select · search_select_target)"
+    },
+    {
+      "code": "b-search-detail",
+      "flag": "new",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 4개 (search_sub_assist · search_sub_general · search_sub_instant · search_sub_multi)"
+    },
+    {
+      "code": "b-table-basic",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (table_basic)"
+    },
+    {
+      "code": "b-table-big",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (table_big)"
+    },
+    {
+      "code": "b-table-edit",
+      "flag": "new",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 3개 (table_form_drag · table_form_expand · table_form_inline)"
+    },
+    {
+      "code": "b-table-variant",
+      "flag": "new",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 5개 (table_multi_select · table_pivot · table_sum · table_tree · table_vertical)"
+    },
+    {
+      "code": "c-tabs",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 3개 (tab_anchor · tab_content · tab_page)"
+    },
+    {
+      "code": "b-statusbar",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 4개 (statusbar_paging · statusbar_pivot · statusbar_scroll · statusbar_tree)"
+    },
+    {
+      "code": "c-modal",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 2개 (popup_fixed · popup_full)"
+    },
+    {
+      "code": "c-side-panel",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 2개 (sidepanel_basic · sidepanel_search)"
+    },
+    {
+      "code": "c-alert",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (alert)"
+    },
+    {
+      "code": "c-dialog",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (dialog)"
+    },
+    {
+      "code": "c-snackbar",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (snackbar)"
+    },
+    {
+      "code": "c-toast",
+      "flag": "updated",
+      "at": "2026-12-07",
+      "note": "Storyboard 등록 UI 패턴 1개 (toast)"
     }
   ]
 }

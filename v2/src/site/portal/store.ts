@@ -55,6 +55,8 @@ const BLOCK_TYPE: Record<string, (typeof BLOCK_TYPES)[number]> = {
   'b-content': '컨텐트', 'b-detail-info': '컨텐트',
   'b-table-basic': '컨텐트 본문', 'b-table-big': '컨텐트 본문',
   'b-action': '컨텐트 유틸리티', 'b-statusbar': '컨텐트 유틸리티',
+  'b-table-edit': '컨텐트 본문', 'b-table-variant': '컨텐트 본문', 'b-form': '컨텐트 본문',
+  'b-search-detail': '컨텐트 유틸리티', 'b-action-bottom': '컨텐트 유틸리티',
   'b-node': '노드', 'b-hud': '노드', 'b-actionbar': '노드',
 };
 /** 블록 성격: 정해 둔 것이 없으면 놓이는 슬롯으로 판단 (자동 생성 tb- 블록) */

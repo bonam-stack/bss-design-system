@@ -296,6 +296,23 @@
       ]
     },
     {
+      "code": "b-search-detail",
+      "kind": "block",
+      "name": "상세검색",
+      "status": "pub",
+      "design": false,
+      "ux": true,
+      "meaning": "현재 컨텐트에만 적용되는 검색 · 필터 조건 · 콜아웃을 함께 둘 수 있음",
+      "slot": "b-content.column.utility",
+      "policy": {
+        "use": [],
+        "avoid": [],
+        "do": [],
+        "dont": [],
+        "sources": []
+      }
+    },
+    {
       "code": "b-detail-info",
       "kind": "block",
       "name": "상세정보",
@@ -433,6 +450,23 @@
       ]
     },
     {
+      "code": "b-action-bottom",
+      "kind": "block",
+      "name": "하단 액션",
+      "status": "pub",
+      "design": false,
+      "ux": true,
+      "meaning": "폼 · 다단 화면 아래의 제출 영역 · 상태 메시지와 제출 버튼",
+      "slot": "b-content.column.action",
+      "policy": {
+        "use": [],
+        "avoid": [],
+        "do": [],
+        "dont": [],
+        "sources": []
+      }
+    },
+    {
       "code": "b-table-basic",
       "kind": "block",
       "name": "기본 테이블",
@@ -538,6 +572,57 @@
         "sources": [
           "grid-biggrid"
         ]
+      }
+    },
+    {
+      "code": "b-form",
+      "kind": "block",
+      "name": "폼",
+      "status": "pub",
+      "design": false,
+      "ux": true,
+      "meaning": "입력 · 담기 · 프리뷰 모듈과 폼 화면 배치(빅 폼 · 분할 · 쌓기)",
+      "slot": "b-content.column.body",
+      "policy": {
+        "use": [],
+        "avoid": [],
+        "do": [],
+        "dont": [],
+        "sources": []
+      }
+    },
+    {
+      "code": "b-table-variant",
+      "kind": "block",
+      "name": "테이블 변형",
+      "status": "pub",
+      "design": false,
+      "ux": true,
+      "meaning": "다중 선택 · 트리 · 합계 · 피벗 · 세로형처럼 보는 방식이 다른 테이블",
+      "slot": "b-content.column.body",
+      "policy": {
+        "use": [],
+        "avoid": [],
+        "do": [],
+        "dont": [],
+        "sources": []
+      }
+    },
+    {
+      "code": "b-table-edit",
+      "kind": "block",
+      "name": "편집 테이블",
+      "status": "pub",
+      "design": false,
+      "ux": true,
+      "meaning": "표 안에서 바로 고치는 테이블 · 인라인 편집 · 펼침 편집 · 순서 끌기",
+      "slot": "b-content.column.body",
+      "policy": {
+        "use": [],
+        "avoid": [],
+        "do": [],
+        "dont": [],
+        "sources": []
       }
     },
     {
