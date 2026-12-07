@@ -11,23 +11,9 @@ import { FocusRing, Icon, textStyle, tok, useInteraction } from '../shared';
 
 /** DS 전달본에 없는 table/* 토큰 → Figma 별칭 (전달본에 들어오면 이 표에서 지운다) */
 const ALIAS: Record<string, string> = {
-  'table-average-cell-color-bg-default': 'color-bg-neutral-faint',
-  'table-average-label-color-fg-default': 'color-fg-neutral-strong-default',
-  'table-content-space-gap': 'space-4',
-  'table-count-color-fg-default': 'color-fg-neutral-muted-default',
-  'table-grid-cell-large-size-min-height': 'size-48',
   'table-grid-cell-large-content-size-height': 'size-40',
-  'table-grid-row-header-expander-color-bg-default': 'color-bg-transparent',
-  'table-grid-row-header-expander-color-fg-default': 'color-fg-neutral-muted-default',
   'table-grid-row-header-expander-color-fg-hover': 'color-fg-neutral-muted-hover',
   'table-grid-row-header-expander-color-fg-pressed': 'color-fg-neutral-muted-pressed',
-  'table-grid-row-header-expander-color-fg-disabled': 'color-fg-neutral-disabled',
-  'table-grid-row-header-expander-size': 'size-20',
-  'table-grid-row-header-expander-space-gap': 'space-12',
-  'table-grid-row-header-space-indent': 'space-32',
-  'table-separator-size': 'size-8',
-  'table-total-cell-color-bg-default': 'color-gray-700',
-  'table-total-cell-color-fg-default': 'color-fg-on-inverse',
   'table-increase-color-fg-default': 'color-green-600',
   'table-decrease-color-fg-default': 'color-fg-danger-strong',
   'table-total-increase-color-fg-default': 'color-green-200',

@@ -76,8 +76,7 @@ export function Snackbar({ type = 'status', title = 'Title', message = '설명 �
       <div data-part="contentGroup" style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: tok('snackbar-content-space-gap') }}>
         <span data-part="title" style={{ ...textStyle('label-14-700'), color: tok('snackbar-title-color-fg-default'), overflowWrap: 'anywhere' }}>{title}</span>
         {type === 'basic' ? (
-          // DS 전달본에 snackbar-message-color-fg-default가 아직 없어 Figma 변수가 가리키는 시맨틱 토큰(color/fg/neutral/onInverse)을 쓴다
-          <span data-part="message" style={{ ...textStyle('label-13-500'), color: tok('color-fg-neutral-on-inverse'), overflowWrap: 'anywhere' }}>{message}</span>
+          <span data-part="message" style={{ ...textStyle('label-13-500'), color: tok('snackbar-message-color-fg-default'), overflowWrap: 'anywhere' }}>{message}</span>
         ) : null}
         {hasStatus ? <div data-part="statusContent" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tok('snackbar-group-space-gap') }}>{status}</div> : null}
       </div>

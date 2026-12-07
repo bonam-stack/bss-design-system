@@ -52,8 +52,8 @@ const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-la
 /** Figma open 변형의 스크롤 막대 길이 · 스크롤바 위아래 여백(scrollbar-medium-space-padding-y). 막대 비율(%) 계산에만 쓴다 */
 const FIGMA_THUMB = 60;
 const SCROLLBAR_PAD = 2;
-/** 옵션 좌우 여백: small만 따로 (Figma select/small/option/space/paddingX = space/8). DS 전달본에 이 토큰이 없어 space-8로 쓴다 */
-const OPTION_PAD = { large: tok('select-option-space-padding-x'), medium: tok('select-option-space-padding-x'), small: tok('space-8') };
+/** 옵션 좌우 여백: small만 따로 (Figma select/small/option/space/paddingX) */
+const OPTION_PAD = { large: tok('select-option-space-padding-x'), medium: tok('select-option-space-padding-x'), small: tok('select-small-option-space-padding-x') };
 const norm = (o: string | SelectOption): SelectOption => (typeof o === 'string' ? { value: o } : o);
 
 export function Select({ value, defaultValue = '', onChange, options = ['Option 1', 'Option 2', 'Option 3'], size = 'large', importance = 'none', invalid, state, readOnly, label = 'Label', showLabel = false, showRequired = false, placeholder = 'Placeholder', helperText = 'HelperText', showHelperText = false, showScrollbar = true, showFocus = false, width = 200, minWidth, valueText, disabled, id, className, style, onKeyDown, onClick, ...rest }: SelectProps) {

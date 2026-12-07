@@ -76,6 +76,12 @@ def main():
         "collections": {},
         "tokens": tokens,
     }
+    # Figma 보충(status patch): tokens.css 끝 "Figma 보충" 묶음에 손으로 넣은 토큰. 새 전달본에 아직 없으면 남기고,
+    # 들어왔으면 전달본 값을 쓴다 (그때 tokens.css의 보충 묶음도 지운다)
+    if OUT.exists():
+        for k, t in json.loads(OUT.read_text())["tokens"].items():
+            if t.get("status") == "patch" and k not in tokens:
+                tokens[k] = t
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     from collections import Counter
     print(f"v{meta['version']} · {len(tokens)}개", Counter(t["collection"] for t in tokens.values()), "· 값 없음", sum(1 for t in tokens.values() if not t["value"]))
