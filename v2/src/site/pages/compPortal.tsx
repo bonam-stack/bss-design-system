@@ -1,6 +1,8 @@
 // 컴포넌트 상세 페이지의 포털 조각: 확인 표시, 담당 편집 칸, 게시된 규칙, 쓰이는 곳, Figma에서만 읽은 컴포넌트 페이지.
 import type { FormEvent } from 'react';
 import * as P from '../portal/store';
+import { SbUsedBy } from './SbPatternPage';
+import { sbUsing } from '../sbp/data';
 import type { GuideRule } from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { patterns } from '../data';
@@ -159,7 +161,8 @@ export function CompUsage({ k }: { k: string }) {
   const r = P.itemByKey(k);
   const parts = r ? P.parts().filter((p) => p.comp === r.code) : [];
   const pats = patterns.filter((p) => (p.components || []).includes(k));
-  if (!parts.length && !pats.length) return null;
+  const sbs = r ? sbUsing(r.code) : [];
+  if (!parts.length && !pats.length && !sbs.length) return null;
   return (
     <>
       <h2 className="sec-n">Usage</h2>
@@ -193,6 +196,7 @@ export function CompUsage({ k }: { k: string }) {
           </p>
         </>
       ) : null}
+      <SbUsedBy list={sbs} />
     </>
   );
 }

@@ -22,6 +22,8 @@ import { PatternPage } from './pages/PatternPage';
 import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
 import { GlossaryPage } from './pages/GlossaryPage';
+import { SbPatternPage } from './pages/SbPatternPage';
+import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
 
 // BSS 디자인 포털: 저장소 JSON + SB Studio 카탈로그가 기준, 게시된 변경은 브라우저 저장소에서
@@ -141,6 +143,11 @@ export function App() {
   else if (route.startsWith('g-') && guideDoc(route.slice(2))) {
     page = <GuidePage key={route} id={route.slice(2)} />;
     withUpdated = false;
+  }
+  else if (sbPattern(route)) {
+    // SB라이브러리 › 블록 › 등록 UI 패턴
+    page = <SbPatternPage key={route} p={sbPattern(route)!} />;
+    withUpdated = true;
   }
   else if (route.startsWith('compare-') && componentByKey(route.slice(8))) page = <ComparePage sc={withPublished(componentByKey(route.slice(8)))!} />;
   else if (pattern) {
