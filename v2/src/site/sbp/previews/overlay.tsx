@@ -1,11 +1,11 @@
 // 등록 UI 패턴 미리보기 · 폼 · 탭 · 팝업 · 사이드 패널 · 피드백 (DS 컴포넌트 + sbp/kit 틀)
 import type { FC, ReactNode } from 'react';
-import { Alert, Badge, Button, Callout, Checkbox, DatePicker, Dialog, Modal, SearchField, Select, SidePanel, Snackbar, Tabs, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Alert, Badge, Button, Callout, Checkbox, DatePicker, Dialog, Modal, SearchField, Select, SidePanel, Snackbar, Tabs, TextArea, TextField, Toast, font, tok } from '../../../ds';
 import { Bar, Card, DataItem, Grow, Mock, Row, Slot, Stack, Stage, Text } from '../kit';
 
 /** 예시 위 캡션 한 줄 */
 const Cap = ({ children }: { children: ReactNode }) => (
-  <Text size={12} weight={600} tone="muted">
+  <Text size={12} style={font('label', 12, 600)} tone="muted">
     {children}
   </Text>
 );
@@ -24,14 +24,19 @@ const PanelBody = ({ children, gap = 12 }: { children: ReactNode; gap?: 8 | 12 |
   </Stack>
 );
 
+/** 카드 폭 (원본 약 420) */
+const CARD_W = `calc(${tok('size-360')} + ${tok('size-64')})`;
+/** 결합 역할 선택 칸 폭 */
+const ROLE_W = `calc(${tok('size-64')} * 2)`;
+
 const tabs = (labels: string[]) => labels.map((label, i) => ({ value: String(i), label }));
 
 export const overlay: Record<string, FC> = {
   form_input: () => (
     <Mock note="단순형: 카드 헤더(제목+처리버튼) → 한 열 입력 본문(모든 컨트롤 전체 폭) → 하단 스테이터스 바. 그룹형은 폼 그룹·그룹 바로가기로 확장.">
-      <Card pad={0} style={{ maxWidth: tok('size-420'), width: '100%' }}>
+      <Card pad={0} style={{ maxWidth: CARD_W, width: '100%' }}>
         <Bar top={false} bottom>
-          <Text size={16} weight={600}>
+          <Text size={16} style={font('label', 16, 600)}>
             발급 정보 입력
           </Text>
           <Grow />
@@ -46,7 +51,7 @@ export const overlay: Record<string, FC> = {
           <Text size={12} tone="muted">
             담당자 연락처
           </Text>
-          <Text size={12} weight={600}>
+          <Text size={12} style={font('label', 12, 600)}>
             010-1234-5678
           </Text>
         </Bar>
@@ -58,7 +63,7 @@ export const overlay: Record<string, FC> = {
     const side = (head: string, body: ReactNode) => (
       <Card pad={0} style={{ flex: '1 1 0' }}>
         <Bar top={false} bottom pad={10} style={{ background: tok('color-bg-neutral-faint') }}>
-          <Text size={12} weight={600} tone="muted">
+          <Text size={12} style={font('label', 12, 600)} tone="muted">
             {head}
           </Text>
         </Bar>
@@ -90,14 +95,14 @@ export const overlay: Record<string, FC> = {
                 <>
                   <Text size={14}>010-1111-0003</Text>
                   <Grow />
-                  <Select size="small" options={['대표회선', '일반']} defaultValue="대표회선" width={tok('size-120')} />
+                  <Select size="small" options={['대표회선', '일반']} defaultValue="대표회선" width={ROLE_W} minWidth={0} />
                 </>,
               )}
               {line(
                 <>
                   <Text size={14}>010-1111-0005</Text>
                   <Grow />
-                  <Select size="small" options={['대표회선', '일반']} defaultValue="일반" width={tok('size-120')} />
+                  <Select size="small" options={['대표회선', '일반']} defaultValue="일반" width={ROLE_W} minWidth={0} />
                 </>,
               )}
             </>,
@@ -109,9 +114,9 @@ export const overlay: Record<string, FC> = {
 
   form_preview: () => (
     <Mock note="입력 결과·요약·미충족 확인 모듈. 처리 결과형 / 실시간 프리뷰형 두 변형. 미충족 항목 클릭 시 해당 입력 필드로 이동.">
-      <Card pad={0} style={{ maxWidth: tok('size-420'), width: '100%' }}>
+      <Card pad={0} style={{ maxWidth: CARD_W, width: '100%' }}>
         <Bar top={false} bottom>
-          <Text size={16} weight={600}>
+          <Text size={16} style={font('label', 16, 600)}>
             신청 요약
           </Text>
           <Badge type="basic" tone="attention" label="미충족 2건" />
@@ -121,7 +126,7 @@ export const overlay: Record<string, FC> = {
             <Text size={14} tone="muted">
               월 예상 요금
             </Text>
-            <Text size={16} weight={600}>
+            <Text size={16} style={font('label', 16, 600)}>
               59,000원
             </Text>
           </Row>
@@ -226,7 +231,7 @@ export const overlay: Record<string, FC> = {
         style={{
           padding: `${tok('space-8')} ${tok('space-10')}`,
           borderRadius: tok('radius-6'),
-          background: on ? tok('color-bg-brand-faint') : undefined,
+          background: on ? tok('color-bg-brand-faint-default') : undefined,
         }}
       >
         <Text size={14} weight={on ? 500 : 400} tone={on ? 'brand' : 'strong'}>

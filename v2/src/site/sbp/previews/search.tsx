@@ -25,7 +25,7 @@ export const search: Record<string, FC> = {
           <Text size={12} weight={600} tone="muted" style={{ alignSelf: 'center' }}>
             조회조건
           </Text>
-          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <div style={{ flex: `1 1 calc(${tok('size-44')} * 5)`, minWidth: 0 }}>
             <TextField label="사업자등록번호" showLabel defaultValue="000-00-00000" helperText="입력값 형식으로 대상을 판별합니다." showHelperText width="100%" />
           </div>
           <Button appearance="secondary" size="medium" label="초기화" />
@@ -44,7 +44,7 @@ export const search: Record<string, FC> = {
             <Fill min={6}>
               <SearchField size="medium" importance="required" placeholder="고객명·회선번호 검색(자동완성)" width="100%" />
             </Fill>
-            <LookupField size="medium" importance="required" state="selected" defaultValue="계약 ABC-2026-001" width={`calc(${tok('size-40')} * 5)`} />
+            <LookupField size="medium" importance="required" state="selected" defaultValue="계약 ABC-2026-001" width={`calc(${tok('size-40')} * 6)`} />
           </Row>
           <Button appearance="primary" size="medium" label="조회" />
         </Row>
@@ -57,7 +57,7 @@ export const search: Record<string, FC> = {
       <Card tone="faint" pad={14}>
         <Row gap={12} wrap align="flex-end" justify="space-between">
           <Row gap={12} wrap align="flex-end">
-            <Select size="medium" label="조회기준" showLabel importance="required" state="selected" options={['계약', '고객', '회선']} defaultValue="계약" />
+            <Select size="medium" label="조회기준" showLabel showRequired importance="required" state="selected" options={['계약', '고객', '회선']} defaultValue="계약" />
             <SearchField size="medium" label="대상" showLabel importance="required" placeholder="검색" />
             <div style={{ display: 'flex', alignItems: 'center', height: tok('size-40') }}>
               <Accordion type="text" size="fixed" title="상세조건" defaultListState="collapsed" />
@@ -76,7 +76,7 @@ export const search: Record<string, FC> = {
     <Mock note="필수 조건이 여러 개이고 조건 수가 많아 여러 줄로 감싸 배치(wrap)하는 조회조건.">
       <Card tone="faint" pad={14}>
         <Row gap={12} wrap align="flex-end">
-          <Select size="medium" label="상품군" showLabel importance="required" state="selected" options={['모바일', '인터넷', 'TV']} defaultValue="모바일" />
+          <Select size="medium" label="상품군" showLabel showRequired importance="required" state="selected" options={['모바일', '인터넷', 'TV']} defaultValue="모바일" />
           <Select size="medium" label="상태" showLabel state="selected" options={['전체', '운영중', '대기', '종료']} defaultValue="전체" />
           <DateField size="medium" mode="dateRange" label="기간" showLabel importance="required" defaultValue={{ date: '2026.10.01', endDate: '2026.10.31' }} />
           <SearchField size="medium" label="검색어" showLabel placeholder="명칭·코드" />
@@ -94,7 +94,7 @@ export const search: Record<string, FC> = {
       <Card tone="faint" pad={14}>
         <Row gap={16} wrap align="flex-end">
           <Title style={{ alignSelf: 'center' }} />
-          <Select size="medium" label="대상 선택" showLabel importance="required" state="selected" options={['전체 상품', '모바일', '인터넷', 'TV']} defaultValue="전체 상품" />
+          <Select size="medium" label="대상 선택" showLabel showRequired importance="required" state="selected" options={['전체 상품', '모바일', '인터넷', 'TV']} defaultValue="전체 상품" />
           <Button appearance="primary" size="medium" label="조회" />
         </Row>
       </Card>
@@ -124,7 +124,7 @@ export const search: Record<string, FC> = {
           {reset}
           <Button appearance="secondary" size="medium" label="상세조회" />
         </Row>
-        <Callout tone="info" showTitle={false} showClose={false} description="자동완성으로 대상을 찾아 바로 목록을 좁힙니다." style={{ marginTop: tok('space-10') }} />
+        <Callout tone="info" title="안내" showClose={false} description="자동완성으로 대상을 찾아 바로 목록을 좁힙니다." style={{ marginTop: tok('space-10') }} />
       </Card>
     </Mock>
   ),
@@ -169,7 +169,7 @@ export const search: Record<string, FC> = {
     <Mock note="상세검색 다중 필터형. 콜아웃 + 조건 입력 + 필터 상태 줄. 조건 4개↑·멀티셀렉트·펼치기가 필요할 때.">
       <Card tone="faint" pad={0} style={{ overflow: 'hidden' }}>
         <Bar top={false} bottom style={{ padding: 0 }}>
-          <Callout tone="info" showTitle={false} showClose={false} showBackground={false} description="이 목록에만 적용되는 상세 검색입니다." />
+          <Callout tone="info" title="안내" showClose={false} showBackground={false} description="이 목록에만 적용되는 상세 검색입니다." />
         </Bar>
         <Row gap={12} wrap style={{ padding: `${tok('space-12')} ${tok('space-14')}` }}>
           <Select size="medium" placeholder="상태" options={['운영중', '대기', '종료']} width={`calc(${tok('size-40')} * 3)`} />
