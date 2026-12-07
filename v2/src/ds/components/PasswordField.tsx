@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ PasswordField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, bool, font, tok, tokState, useInteraction } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -116,9 +116,12 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => setShown((x) => !x)}
           {...tg.pointer}
-          style={{ display: 'flex', flexShrink: 0, margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
+          {...tg.focus}
+          style={{ position: 'relative', display: 'flex', flexShrink: 0, outline: 'none', margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
         >
           <Icon name={shown ? 'line/visibility-off' : 'line/visibility'} size={tok(size === 'small' ? 'size-icon-small' : 'size-icon-medium')} />
+          {/* 키보드 포커스 링 (Figma _Item/PasswordField/VisibilityToggle › _FocusRing, focusRing/radius) */}
+          {tg.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
         </button>
       </div>
     </FieldFrame>

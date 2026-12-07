@@ -160,7 +160,7 @@ export function GridExpander({ listState = 'collapsed', state, showFocus = false
       style={{ position: 'relative', display: 'flex', padding: 0, border: 0, margin: 0, background: gridToken('table-grid-row-header-expander-color-bg-default'), cursor: off ? 'not-allowed' : 'pointer', outline: 'none', ...style }}
     >
       <Icon name={listState === 'expanded' ? 'line/chevron-down' : 'line/chevron-right'} size={tok('size-icon-large')} color={gridToken(`table-grid-row-header-expander-color-fg-${look}`)} />
-      {showFocus || it.focusVisible ? <FocusRing radius={tok('radius-4')} /> : null}
+      {showFocus || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
     </button>
   );
 }
