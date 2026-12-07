@@ -47,6 +47,7 @@ function grab(arg) {
     if (pseudo && (cs.content === 'none' || cs.content === 'normal' || cs.display === 'none')) return;
     const c = colors(cs);
     if (!pseudo && e.matches('#vw-b .screen > .sc-main > .el:has(> .s5-blk)')) for (const k of SIDES) delete c['border' + k];  // 9-5 블록 테두리(시안 A · B에만)
+    if (!pseudo && e.matches('#vw-b .screen:has(> .mk-sx-info), #vw-b .screen:has(> .mk-sx-info) > .sc-main')) { delete c.backgroundColor; for (const k of SIDES) delete c['border' + k]; }  // 9-5 표는 바탕 위, 카드 모양은 화면 본문으로
     res[path(e) + (pseudo || '')] = { c, box: box(e), near: near(e) + (pseudo || ''), scr: !!e.closest('.screen'), sb: !!e.closest(SB) };
   };
   const els = [...document.querySelectorAll(MODE === 'sb' ? SB : ROOT)].flatMap(r => [r, ...r.querySelectorAll('*')]);
