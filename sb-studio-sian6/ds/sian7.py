@@ -187,6 +187,13 @@ def run(outd, sian='7'):
     assert '/* ── 9-5.' not in lay, '이미 9-5가 있음(두 번 덧붙임)'
     fix = open(os.path.join(D, 'sian78-layout.css')).read().replace('§', ''.join(':not(#_%s)' % c for c in 'abcdefghijklmnop'))
     open(lp, 'w').write(lay.rstrip('\n') + '\n' + fix)
+    # 4) 시안 A · B 전용 동작(ds/sian78.js · 12/07 댓글 'SB 화면 확대 시 에이전트 닫고 전체로') — 페이지 끝(</body> 앞)에 붙임
+    hp = os.path.join(outd, 'sbstudio-sian%s.html' % sian)
+    pg = open(hp).read()
+    assert 'id="s78-js"' not in pg, '이미 시안 A · B 스크립트가 있음(두 번 덧붙임)'
+    i = pg.rindex('</body>')
+    pg = pg[:i] + '<script id="s78-js">\n' + open(os.path.join(D, 'sian78.js')).read() + '</script>\n' + pg[i:]
+    open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
     print('[sian7] 토큰 9번 구역 붙임 · 포인트 바탕 위 글자 토큰 교체', n, '· 목록(부모 바탕)', len(ON_BRAND))
