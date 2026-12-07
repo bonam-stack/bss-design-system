@@ -724,3 +724,9 @@ body::before { background: var(--shell-bg); }
   .top-nav { padding: 0 6px; }
   .top-nav a, .top-nav .off { padding: 0 12px; }
 }
+/* 핵심 요약: 시안 톤 (보라 줄 · 보라 배지 없이 회색 테두리 카드) */
+.ai-sum { padding: 20px 24px; border: 1px solid var(--shell-line); border-radius: 12px; background: var(--bg); }
+.content .ai-sum-head h2 { font-size: 17px; font-weight: 700; }
+.ai-sum-tag { padding: 2px 8px; border-radius: 9999px; background: var(--shell-sel); color: var(--shell-muted); font-size: 12px; font-weight: 500; }
+.ai-sum-grid { gap: 10px 20px; }
+.ai-sum-grid dt { color: var(--shell-muted); font-weight: 500; }
