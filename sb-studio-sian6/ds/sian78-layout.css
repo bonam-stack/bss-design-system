@@ -41,3 +41,16 @@ html body .screen .mk-sx-info .s5-chb.ds-badge--highlight§ { --badge-basic-high
    12/07 컨펌 페이지 댓글 19a0d56b '위쪽으로 좀 더 올라와질까? 뒤에 백라인이랑 안 맞아 보여서'(전: 머리 + 8 → 카드보다 8 아래)
    아래 끝은 그대로(화면 아래에서 16) */
 html body #acc64-p§, html body .td-pn§, html body #as-pn§ { top: var(--s4-hd) !important; max-height: calc(100vh - var(--s4-hd) - var(--space-16)) !important; }
+
+/* 배지 밖 상태 표시를 스튜디오 상태 배지 색(--sb-st-*)에 맞춤(12/07 채팅 '전부 맞춰죠' — 미리보기 studio-status-rest 1안)
+   ① 진행 상태 머리 아이콘: 완료 = 배지 '완료'(파랑) · 확인 필요 = '확인 필요'(노랑) · 오류 = '오류'(빨강) — 연한 바탕 + 진한 기호(전: 진한 바탕 + 흰 기호)
+   ② 진행 상태 글자(확인 필요 · 오류) ③ 적용할 자료 '부족:' 안내(충족 = 완료 파랑) ④ 업무 영역 확인 안내 글자
+   그대로: 진행 중(돌아가는 원 · 키 컬러) · 대기(회색) · 단계 원(포털 DS Steps) · '이대로 사용'(DS 텍스트 버튼) */
+html body .s6-pg[data-st="done"] .s6-pg-ic§ { background: var(--sb-st-blue-bg); color: var(--sb-st-blue-fg); }
+html body .s6-pg[data-st="hold"] .s6-pg-ic§ { background: var(--sb-st-yellow-bg); color: var(--sb-st-yellow-fg); }
+html body .s6-pg[data-st="ng"] .s6-pg-ic§ { background: var(--sb-st-red-bg); color: var(--sb-st-red-fg); }
+html body .s6-pg[data-st="hold"] .s6-pg-now§ { color: var(--sb-st-yellow-fg); }
+html body .s6-pg[data-st="ng"] .s6-pg-now§ { color: var(--sb-st-red-fg); }
+html body .mk-lack§ { color: var(--sb-st-yellow-fg); }
+html body .mk-lack.ok§ { color: var(--sb-st-blue-fg); }
+html body .mk-dom-cf > span§ { color: var(--sb-st-yellow-fg); }
