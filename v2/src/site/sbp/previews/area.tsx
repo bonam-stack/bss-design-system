@@ -150,7 +150,7 @@ export const area: Record<string, FC> = {
               ['채널', '옵션 3', '금액', '10,000원'],
               ['담당자', '홍길동', '건수', '000'],
             ].map(([a, b, c, d]) => (
-              <Stack key={a} gap={12} style={{ flex: '1 1 120px' }}>
+              <Stack key={a} gap={12} style={{ flex: `1 1 calc(${tok('size-40')} * 3)` }}>
                 <DataItem k={a} v={b} />
                 <DataItem k={c} v={d} />
               </Stack>

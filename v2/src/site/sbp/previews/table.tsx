@@ -68,7 +68,7 @@ const T = (v: ReactNode, o: { align?: Align; state?: CellState; strong?: boolean
 };
 
 /** 숫자 칸 (오른쪽 정렬 · 음수는 trend negative) */
-const N = (v: string, o: { state?: CellState; strong?: boolean; trend?: 'negative' | 'positive' } = {}) => (
+const N = (v: string, o: { state?: CellState; strong?: boolean; trend?: 'none' | 'negative' | 'positive' } = {}) => (
   <GridCell align="right" state={o.state} showTrailingSpace width="100%">
     <GridNumber value={v} emphasis={o.strong ? 'strong' : 'default'} trend={o.trend ?? (v.startsWith('-') ? 'negative' : 'none')} />
   </GridCell>
@@ -90,6 +90,29 @@ const Em = ({ children }: { children: ReactNode }) => (
 /** 표 아래 스테이터스 바 (높이 56 · 좌우 24) */
 const StatusBar = ({ children }: { children: ReactNode }) => (
   <Bar style={{ minHeight: tok('size-56'), boxSizing: 'border-box', padding: `${tok('space-12')} ${tok('space-24')}` }}>{children}</Bar>
+);
+
+/** 드래그 손잡이 (DS 아이콘에 grip-vertical이 없어 점 2 × 3을 토큰으로 그린다) */
+const Grip = ({ lifted }: { lifted?: boolean }) => (
+  <span
+    role="button"
+    tabIndex={0}
+    aria-label="끌어서 순서 변경"
+    title="끌어서 순서 변경"
+    style={{
+      display: 'grid',
+      gridTemplateColumns: `${tok('size-dot-small')} ${tok('size-dot-small')}`,
+      gap: `${tok('space-4')} ${tok('space-4')}`,
+      padding: tok('space-6'),
+      borderRadius: tok('radius-6'),
+      cursor: lifted ? 'grabbing' : 'grab',
+      background: lifted ? tok('color-bg-neutral-muted') : undefined,
+    }}
+  >
+    {Array.from({ length: 6 }, (_, i) => (
+      <span key={i} style={{ width: tok('size-dot-small'), height: tok('size-dot-small'), borderRadius: tok('radius-full'), background: tok(lifted ? 'color-fg-brand-strong-default' : 'color-fg-neutral-muted-default') }} />
+    ))}
+  </span>
 );
 
 /** 고정 열 오른쪽 경계선 */
@@ -181,7 +204,7 @@ export const table: Record<string, FC> = {
           style={{ display: 'grid', gridTemplateColumns: cols.join(' '), position: 'relative', zIndex: lifted ? 1 : undefined, boxShadow: lifted ? tok('shadow-medium') : undefined }}
         >
           <GridCell align="center" state={state} showLeadingSpace width="100%">
-            <Button type="iconPlain" appearance="base" size="small" icon="line/drag-handle" label="끌어서 순서 변경" title="끌어서 순서 변경" state={lifted ? 'pressed' : undefined} style={{ cursor: lifted ? 'grabbing' : 'grab' }} />
+            <Grip lifted={lifted} />
           </GridCell>
           {T(no, { align: 'center', state })}
           {T(label, { state })}
@@ -253,7 +276,7 @@ export const table: Record<string, FC> = {
                 T(<LookupField size="small" defaultValue="010-1111-0002" width="100%" />),
                 T(sel(['대표회선', '일반'], '대표회선')),
                 T(sel(['-', '가족결합'], '가족결합')),
-                N('-11,000', { trend: undefined }),
+                N('-11,000', { trend: 'none' }),
                 T(del, { align: 'center' }),
               ],
               [
