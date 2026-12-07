@@ -9,7 +9,6 @@ import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
 import { docsIn, guideDoc, guideRoute } from './guide';
-import { uiPatternsOf } from './pages/UiPatterns';
 import type { Place } from './guide';
 
 /** [경로, 이름, 왼쪽 목록 소제목] */
@@ -259,9 +258,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
           const i = P.item(r);
           const g = r.startsWith('g-') ? guideDoc(r.slice(2)) : null;
           const name = norm(`${label} ${i?.nameKo || ''} ${i?.key || ''}`);
-          // Storyboard UI 패턴 아이디(action_basic 등)로도 그 패턴이 놓인 문서를 찾는다
-          const pats = uiPatternsOf(r).map((x) => `${x.id} ${x.keywords.join(' ')}`).join(' ');
-          const hay = norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''} ${pats}`);
+          const hay = norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''}`);
           // 이름이 맞으면 앞에, 설명만 맞으면 뒤에
           return hit(hay) ? { it, rank: hit(name) ? (name.startsWith(words[0]) ? 0 : 1) : 2 } : null;
         })

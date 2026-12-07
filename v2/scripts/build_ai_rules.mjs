@@ -20,7 +20,6 @@ const docs = Object.fromEntries(docIds.map((id) => [id, json(`guides/ux-pattern/
 const release = structure.source.replace(/^.*release\/(\d+)\/?$/, '$1');
 const docTitle = (id) => docs[id]?.title || id;
 const itemByCode = Object.fromEntries(catalog.items.map((i) => [i.code, i]));
-const uip = json('catalog/ui-patterns-full.json');
 
 // ---------- markdown ----------
 /** 가이드 본문 안 링크(<id>.html)를 묶음 안 문서(<id>.md)로 */
@@ -88,7 +87,6 @@ const allRules = [
   ...catalog.rules.map((r) => ({ id: r.id, kind: r.kind, text: r.text, source: '포털 카탈로그', doc: r.doc, section: r.section, targets: r.targets || [] })),
   ...structure.rules.map((r) => ({ id: r.id, kind: r.kind, text: r.text, source: `UX 패턴 가이드 ${release}`, doc: r.doc, section: r.section, targets: r.targets || [] })),
   ...comps.flatMap((c) => c.rules.map((r) => ({ ...r, source: `컴포넌트 ${c.name} 사용 정책`, doc: null, section: c.name, targets: [c.code] }))),
-  ...uip.patterns.flatMap((p) => p.rules.map((r) => ({ id: r.id, kind: '필수', text: r.text, source: `UI 패턴 ${p.id}`, doc: null, section: p.id, targets: [p.host] }))),
 ];
 
 // ---------- 파일 ----------
@@ -96,19 +94,18 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'guides'), { recursive: true });
 const write = (f, s) => writeFileSync(join(OUT, f), s.replace(/\n{3,}/g, '\n\n').trimEnd() + '\n');
 const today = new Date().toISOString().slice(0, 10);
-const basis = `만든 날 ${today} · UX 패턴 가이드 ${release} 릴리스 · 규칙 ${allRules.length}개 · 컴포넌트 ${comps.length}개 · UI 패턴 ${uip.patterns.length}개 · 가이드 문서 ${docIds.length}개`;
+const basis = `만든 날 ${today} · UX 패턴 가이드 ${release} 릴리스 · 규칙 ${allRules.length}개 · 컴포넌트 ${comps.length}개 · 가이드 문서 ${docIds.length}개`;
 
 const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 
-1. **먼저 읽는다**: 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 UI 패턴([ui-patterns.md](ui-patterns.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
+1. **먼저 읽는다**: 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
 2. **규칙은 어기지 않는다**: "DON'T · 금지" 규칙은 하나도 어기지 않는다. 지킬 수 없으면 목업을 만들기 전에 어떤 규칙과 왜 충돌하는지 먼저 말한다.
 3. **근거를 남긴다**: 화면 구조 · 레이어 · 흐름을 정한 곳마다 HTML 주석으로 규칙 번호를 단다. 예) \`<!-- LAYOUT-LAYER-05: 팝업 트리거는 화면 안 요소에 둔다 -->\`
-4. **UI 패턴을 먼저 쓴다**: 화면의 각 영역은 [ui-patterns.md](ui-patterns.md)의 등록 패턴으로 만든다. 패턴 이름을 \`data-uipattern-name="action_basic"\`처럼 달고, 패턴이 정한 슬롯(\`data-slot\`) 순서 · 구성 · \`UIP-\` 규칙을 지킨다. 맞는 패턴이 없을 때만 컴포넌트로 직접 짠다.
-5. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
-6. **색 · 치수 · 글자는 토큰으로만**: [tokens.css](tokens.css)를 \`<link>\`로 불러 \`var(--토큰-이름)\`만 쓴다. 헥스 색 · 임의 px 값을 적지 않는다. 컴포넌트 토큰(예: \`--select-large-size-height\`)이 있으면 그것을 먼저 쓴다.
-7. **화면 위에 뜨는 요소는 밴드를 단다**: 팝업 · 사이드 패널 · 다이얼로그 · 토스트 등은 [레이어 구조](guides/layout-layer.md)의 밴드 이름을 \`data-band="팝업"\`처럼 달고, 같은 문서의 흐름 표(✓ · ✕)를 지킨다. 겹침 순서는 밴드 순위대로만 정한다(드롭다운 · 툴팁은 밴드 없음).
-8. **용어는 용어사전대로**: 화면 문구 · 항목 이름은 [glossary.md](glossary.md)의 대표어를 쓴다.
-9. **끝에 스스로 검사한다**: 목업 마지막에 \`<!-- 검사: ... -->\` 주석으로 확인한 규칙 번호와 결과(지킴 · 해당 없음)를 남긴다. 특히 이 화면에 해당하는 "DON'T · 금지" 규칙은 빠짐없이 적는다.`;
+4. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
+5. **색 · 치수 · 글자는 토큰으로만**: [tokens.css](tokens.css)를 \`<link>\`로 불러 \`var(--토큰-이름)\`만 쓴다. 헥스 색 · 임의 px 값을 적지 않는다. 컴포넌트 토큰(예: \`--select-large-size-height\`)이 있으면 그것을 먼저 쓴다.
+6. **화면 위에 뜨는 요소는 밴드를 단다**: 팝업 · 사이드 패널 · 다이얼로그 · 토스트 등은 [레이어 구조](guides/layout-layer.md)의 밴드 이름을 \`data-band="팝업"\`처럼 달고, 같은 문서의 흐름 표(✓ · ✕)를 지킨다. 겹침 순서는 밴드 순위대로만 정한다(드롭다운 · 툴팁은 밴드 없음).
+7. **용어는 용어사전대로**: 화면 문구 · 항목 이름은 [glossary.md](glossary.md)의 대표어를 쓴다.
+8. **끝에 스스로 검사한다**: 목업 마지막에 \`<!-- 검사: ... -->\` 주석으로 확인한 규칙 번호와 결과(지킴 · 해당 없음)를 남긴다. 특히 이 화면에 해당하는 "DON'T · 금지" 규칙은 빠짐없이 적는다.`;
 
 const README = `# BSS 디자인 시스템 · 거버넌스 규칙 (AI용)
 
@@ -118,7 +115,6 @@ ${basis}
 ## 파일
 - [rules.md](rules.md): 모든 규칙(번호 · 종류 · 대상 · 근거 문서). 기계로 읽을 때는 [rules.json](rules.json)
 - [components.md](components.md): DS 컴포넌트 목록 · 속성 · 사용 정책 · 쓰는 토큰
-- [ui-patterns.md](ui-patterns.md): 등록 UI 패턴 ${uip.patterns.length}개(${uip.source.name}). 화면을 만들 때 기본으로 적용하는 구조 · 슬롯 · 규칙
 - [guides/index.md](guides/index.md): UX 패턴 가이드 전체 문서(화면 구조 · 화면 가이드 · 작성 가이드)
 - [glossary.md](glossary.md): 용어사전(대표어 · 영문 · 약어)
 - [tokens.css](tokens.css): DS 토큰(CSS 변수). 목업에서 그대로 불러 쓴다
@@ -126,7 +122,7 @@ ${basis}
 ## 규칙 종류
 - **판정**: 어느 화면 유형 · 구조를 쓸지 정하는 기준. 가장 먼저 적용한다
 - **배치 · 구성 · 동작 · 표기**: 화면 구성 규칙(포털 카탈로그 \`R-\`)의 세부 종류. 판정과 같이 그대로 따른다
-- **MUST · 필수**: 컴포넌트 규격 · UI 패턴 규칙(\`UX-\` · \`UIP-\`). 그대로 따른다
+- **MUST · 필수**: 컴포넌트 규격(정렬 · 크기 · 동작). 그대로 따른다
 - **DO · 권장**: 이렇게 만든다
 - **DON'T · 금지**: 이렇게 만들지 않는다. 어기면 안 된다
 
@@ -158,31 +154,7 @@ for (const id of [...new Set(structure.rules.map((r) => r.doc))]) {
 }
 parts.push('## 3. 컴포넌트 사용 정책');
 for (const c of comps.filter((x) => x.rules.length)) parts.push(`### ${c.name} \`${c.code}\`\n\n${c.rules.map((r) => ruleLine({ ...r, targets: [] })).join('\n')}`);
-parts.push('## 4. UI 패턴 규칙 (등록 UI 패턴)');
-for (const p of uip.patterns.filter((x) => x.rules.length)) parts.push(`### ${p.id} · [패턴](ui-patterns.md#${p.id}) · 놓이는 곳 \`${p.host}\`${itemByCode[p.host] ? ` ${itemByCode[p.host].name}` : ''}\n\n${p.rules.map((r) => ruleLine({ ...r, kind: '필수', targets: [] })).join('\n')}`);
 write('rules.md', parts.join('\n\n'));
-
-// ui-patterns.md: 패턴 전문 (놓이는 포털 블록 · 컴포넌트 순)
-/** 패턴 본문의 '| 칸 |' 줄 묶음을 마크다운 표로 (첫 줄 다음에 구분선) */
-const mdTables = (t) => t.split('\n').reduce((acc, l, i, L) => {
-  acc.push(l);
-  const row = (x) => /^\|.*\|$/.test((x || '').trim());
-  if (row(l) && !row(L[i - 1])) acc.push(`|${l.trim().slice(1, -1).split('|').map(() => ' --- ').join('|')}|`);
-  return acc;
-}, []).join('\n');
-const hostName = (h) => itemByCode[h]?.name || comps.find((c) => c.code === h)?.name || h;
-const up = [`# 등록 UI 패턴 (${uip.patterns.length})\n\n${uip.source.name} · 가져온 날 ${uip.source.imported}\n\n화면을 만들 때 따로 지정하지 않아도 기본으로 적용하는 패턴입니다. 패턴 이름을 \`data-uipattern-name\`으로 달고 슬롯(\`data-slot\`) 순서와 \`UIP-\` 규칙을 지킵니다. 포털에서는 \`놓이는 곳\`의 블록 · 컴포넌트 문서 안 "UI 패턴"에 있습니다.`];
-up.push(table(['패턴', '분류', '놓이는 곳', '요약'], uip.patterns.map((p) => [`[${p.id}](#${p.id})`, p.category, `${p.host} ${hostName(p.host)}`, p.summary])));
-for (const p of uip.patterns) {
-  const L = [`## ${p.id}`, `분류: ${p.category}${p.kind ? ` · ${p.kind}` : ''} · 놓이는 곳: \`${p.host}\` ${hostName(p.host)}`, p.summary];
-  if (p.subpatterns.length) L.push(`하위 패턴: ${p.subpatterns.map((x) => `\`${x}\``).join(' → ')}`);
-  if (p.components.length) L.push(`쓰는 컴포넌트: ${p.components.map((x) => `\`${x}\``).join(' · ')}`);
-  if (p.keywords.length) L.push(`키워드: ${p.keywords.join(' · ')}`);
-  if (p.rules.length) L.push(`### UX 사용 규칙\n\n${p.rules.map((r) => `- **[${r.id}]** ${r.text}`).join('\n')}`);
-  for (const sec of p.sections) if (!sec.title.startsWith('UX 사용 규칙') && sec.text.trim()) L.push(`### ${sec.title || '패턴을 사용하는 상황'}\n\n${mdTables(sec.text)}`);
-  up.push(L.join('\n\n'));
-}
-write('ui-patterns.md', up.join('\n\n'));
 writeFileSync(join(OUT, 'rules.json'), JSON.stringify({ basis, kinds: KIND, rules: allRules }, null, 2) + '\n');
 
 // components.md

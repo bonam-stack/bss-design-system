@@ -20,7 +20,6 @@ import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextSco
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
-import { UiPatterns, uiPatternsOf } from './UiPatterns';
 
 type Sel = Record<string, string>;
 
@@ -281,7 +280,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
             </tbody>
           </table>
         </div>
-        {g || ru.length || uiPatternsOf(P.itemByKey(key)?.code || `c-${key}`).length ? (
+        {g || ru.length ? (
           <>
             <h2 className="sec-n">Guidelines</h2>
             {g?.overview ? <GuideIntro g={g} c={c} /> : null}
@@ -297,7 +296,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
               </ul>
             ) : null}
             <CompRules k={key} />
-            <UiPatterns host={P.itemByKey(key)?.code || `c-${key}`} heading="h3" />
           </>
         ) : null}
         <UsageExamples k={key} />
