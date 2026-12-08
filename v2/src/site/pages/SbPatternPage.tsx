@@ -1,15 +1,14 @@
 // SB라이브러리 › 블록 › 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadMarks, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
-import { PREVIEWS, VARS } from '../sbp/previews';
-import { SbViewer } from '../sbp/Viewer';
-import type { SbMarks } from '../sbp/Viewer';
+import { PREVIEWS } from '../sbp/previews';
+import { Icon } from '../../ds/shared';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
 const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
@@ -131,16 +130,34 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
     };
   }, [p.id]);
   const Preview = PREVIEWS[p.id];
+  const [active, setActive] = useState<string | null>(null);
+  const [nums, setNumsState] = useState(() => {
+    try {
+      return localStorage.getItem('bss-ds-v2.sbp-nums') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const setNums = (v: boolean) => {
+    setNumsState(v);
+    try {
+      localStorage.setItem('bss-ds-v2.sbp-nums', v ? '1' : '0');
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
   const base = sbBase(p.id);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
-      <SbBlockView id={p.id} Preview={Preview} />
-      <p className="note">
-        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다(원본: {sbSource.name}). 디스크립션은 BSS/BO 통합 디스크립션 가이드 v0.5 형식의 1차 초안이고, 번호 배지는 디스크립션 번호와 같은 요소를 가리킵니다. <span className="sbv-ai">AI 판단</span>은 스펙에 근거가 없어 AI가 정한 줄, <span className="sbv-tbd">추후 결정</span>은 (TBD) 줄이 있는 항목입니다.
-      </p>
+      <div className={`sbp-preview${nums ? ' nums-on' : ''}`}>
+        {Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}
+        <NumMarks show={nums} active={active} />
+      </div>
+      <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
+      <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
       <h2>설명</h2>
       {secs === null ? (
@@ -148,6 +165,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       ) : (
         <Description id={p.id} secs={secs} />
       )}
+
 
       <h2>DS라이브러리 연결</h2>
       <dl className="kv">
@@ -184,37 +202,222 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   );
 }
 
-/** 미리보기(번호 배지) + 번호 · 디스크립션 (SB Studio 화면 보기와 같은 짜임) */
-function SbBlockView({ id, Preview }: { id: string; Preview?: React.ComponentType }) {
+/** 번호 고르기: 미리보기 배지 · 본문 [@번호] → 서랍을 열어 그 번호 행으로 (SbDescription이 받는다) */
+const pickNum = (n: string) => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: n }));
+/** 줄 안의 [@번호]는 그 번호 행으로 가는 단추 */
+const refs = (t: string): ReactNode[] =>
+  t.split(/\[@([\d-]+)\]/).map((x, i) =>
+    i % 2 ? (
+      <button key={i} type="button" className="sbp-ref" onClick={() => pickNum(x)}>
+        [@{x}]
+      </button>
+    ) : (
+      x
+    ),
+  );
+
+/** 디스크립션 줄: 태그 줄 · 서브태그 · [버튼] · '값' · "문구" · (TBD)를 구분해 보이게 */
+function DescLine({ l }: { l: string }) {
+  const s = l.trim();
+  if (!s) return <div className="sbp-d-gap" />;
+  if (/^<[^>]+>$/.test(s)) return <div className="sbp-d-tag">{s}</div>;
+  const depth = l.length - l.trimStart().length >= 2 ? ' sbp-d-sub' : '';
+  const tbd = /\(TBD\)/.test(s) ? ' sbp-d-tbd' : '';
+  const ai = s.match(/^(.*?)\s*\(AI 판단(?::\s*(묶음 전체))?\)$/);
+  if (ai)
+    return (
+      <div className={`sbp-d-line sbp-d-ailine${depth}${tbd}`}>
+        {refs(ai[1])} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
+      </div>
+    );
+  return <div className={`sbp-d-line${depth}${tbd}`}>{refs(s)}</div>;
+}
+
+/** 미리보기 위 디스크립션 번호: [data-sbp-n] 영역(자식들의 합친 상자)에 점선 테두리와 번호 배지 */
+function NumMarks({ show, active }: { show: boolean; active: string | null }) {
+  // 자기 부모(미리보기 상자)를 잰다 (부모 ref는 자식 효과보다 늦게 붙어 쓰지 않는다)
+  const layer = useRef<HTMLDivElement>(null);
+  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number }[]>([]);
+  useLayoutEffect(() => {
+    const el = layer.current?.parentElement;
+    if (!el || !show) {
+      setMarks([]);
+      return;
+    }
+    const measure = () => {
+      const base = el.getBoundingClientRect();
+      const out: { n: string; x: number; y: number; w: number; h: number }[] = [];
+      el.querySelectorAll<HTMLElement>('[data-sbp-n]').forEach((m) => {
+        const rs = [...m.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width || r.height);
+        if (!rs.length) return;
+        const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+        const r = Math.max(...rs.map((q) => q.right)), b = Math.max(...rs.map((q) => q.bottom));
+        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t });
+      });
+      setMarks(out);
+    };
+    // 크기 바뀜 · 늦게 그려지는 조각(Pin 등 재어서 붙이는 상자) · 글꼴 로드 뒤에 다시 잰다 (한 프레임에 한 번)
+    let raf = 0;
+    const later = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
+    measure();
+    const ro = new ResizeObserver(later);
+    ro.observe(el);
+    const mo = new MutationObserver((list) => {
+      if (list.some((m) => !layer.current?.contains(m.target))) later();
+    });
+    mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'aria-expanded'] });
+    document.fonts?.ready.then(later);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [show]);
+  return (
+    <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
+      {marks.map((m, i) => (
+        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`}>{m.n}</b>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** 디스크립션 1차 초안 행 (없으면 null, 불러오는 중이면 undefined) */
+function useDescRows(id: string) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
-  const [marks, setMarks] = useState<SbMarks>({});
   useEffect(() => {
     let on = true;
     setRows(undefined);
-    setMarks({});
     loadDescriptions().then((m) => on && setRows(m[id] || null));
-    loadMarks().then((m) => on && setMarks((m[id] || {}) as SbMarks));
     return () => {
       on = false;
     };
   }, [id]);
-  const p = sbPatterns.find((x) => x.id === id);
+  return rows;
+}
+
+const DRAWER_KEY = 'bss-ds-v2.sbp-desc-open';
+/** 처음 상태: 고른 적이 있으면 그대로, 없으면 넓은 화면(본문을 밀어 나란히 보이는 폭)에서만 열어 둔다 */
+const drawerDefault = () => {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(DRAWER_KEY);
+  } catch {
+    /* 저장소를 못 쓰면 화면 폭으로 */
+  }
+  return saved ? saved === '1' : window.matchMedia('(min-width: 1280px)').matches;
+};
+
+/** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 오른쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
+function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
+  const rows = useDescRows(id);
+  const [open, setOpenState] = useState(drawerDefault);
+  const [sel, setSel] = useState<string | null>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const setOpen = (v: boolean) => {
+    setOpenState(v);
+    try {
+      localStorage.setItem(DRAWER_KEY, v ? '1' : '0');
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
+  // 넓은 화면에서는 서랍이 본문을 오른쪽으로 밀어 미리보기와 나란히 보인다 (CSS: body.sbp-drawer-on)
+  useEffect(() => {
+    const on = open && rows !== null;
+    document.body.classList.toggle('sbp-drawer-on', on);
+    return () => document.body.classList.remove('sbp-drawer-on');
+  }, [open, rows]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  });
+  // 배지 · [@번호]를 누르면: 서랍을 열고 그 행을 고른 채 보이는 곳으로
+  useEffect(() => {
+    const on = (e: Event) => {
+      const n = (e as CustomEvent<string>).detail;
+      setOpen(true);
+      setSel(n);
+      setActive(n);
+      requestAnimationFrame(() => {
+        const b = body.current, row = b?.querySelector<HTMLElement>(`[data-num="${n}"]`);
+        if (b && row) b.scrollTo({ top: b.scrollTop + row.getBoundingClientRect().top - b.getBoundingClientRect().top - 8, behavior: 'smooth' });
+      });
+    };
+    window.addEventListener('sbp-pick', on);
+    return () => window.removeEventListener('sbp-pick', on);
+  });
+  useEffect(() => setSel(null), [id]);
+  if (rows === null) return null;
+  const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (rows) copyText(descText(rows), e.currentTarget.closest('aside'));
+  };
   return (
-    <SbViewer
-      key={id}
-      Preview={Preview}
-      name={id}
-      vars={VARS[id]}
-      rows={rows}
-      marks={marks}
-      head={
-        <>
+    <>
+      <p className="sbp-desc-open">
+        <button type="button" className="btn2 sm" aria-expanded={open} aria-controls="sbp-desc-drawer" onClick={() => setOpen(!open)}>
+          <Icon name="line/side-panel" size={14} />
+          디스크립션{rows ? ` ${rows.length}행` : ''} {open ? '닫기' : '열기'}
+        </button>
+      </p>
+      <aside id="sbp-desc-drawer" className={`sbp-drawer${open ? ' open' : ''}`} aria-label="디스크립션" hidden={!open}>
+        <div className="sbp-drawer-head">
           <b>디스크립션</b>
-          <span className="mono">{p?.id}</span>
-        </>
-      }
-      onCopy={(el) => rows && copyText(descText(rows), el.closest('section, div'))}
-    />
+          <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
+          <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
+            번호 {nums ? '켬' : '끔'}
+          </button>
+          <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
+            복사
+          </button>
+          <button type="button" className="sbp-drawer-x" aria-label="디스크립션 닫기" onClick={() => setOpen(false)}>
+            <Icon name="line/close" size={16} />
+          </button>
+        </div>
+        <div className="sbp-drawer-body" ref={body}>
+          <p className="note">
+            BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요. <span className="sbp-d-tbdb">추후 결정</span>은 (TBD) 줄이 있는 행입니다. 미리보기 번호 배지나 [@번호]를 누르면 그 행으로 갑니다.
+          </p>
+          {rows === undefined ? (
+            <p className="note">불러오는 중…</p>
+          ) : (
+            <table className="data sbp-desc">
+              <thead>
+                <tr>
+                  <th>Num.</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.num} data-num={r.num} className={r.num === sel ? 'on' : undefined} onClick={() => { setSel(r.num); setActive(r.num); }} onMouseEnter={() => setActive(r.num)} onMouseLeave={() => setActive(sel)}>
+                    <td className="mono">
+                      <span className="sbp-num">{r.num}</span>
+                    </td>
+                    <td>
+                      <b className="sbp-d-title">
+                        {r.title}
+                        {/\(TBD\)/.test(r.body) ? <span className="sbp-d-tbdb">추후 결정</span> : null}
+                      </b>
+                      {r.body.split('\n').map((l, i) => (
+                        <DescLine key={i} l={l} />
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </aside>
+    </>
   );
 }
 

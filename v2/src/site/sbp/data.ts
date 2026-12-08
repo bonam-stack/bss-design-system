@@ -78,7 +78,3 @@ export const loadDescriptions = () =>
   (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
 /** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
 export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');
-
-/** 디스크립션 번호 → 미리보기 요소 (번호 배지 자리). scripts로 뽑고 사람이 고친다 */
-let marks: Promise<Record<string, Record<string, unknown>>> | null = null;
-export const loadMarks = () => (marks ??= import('../../../catalog/sb-marks.json').then((m) => m.default as Record<string, Record<string, unknown>>));
