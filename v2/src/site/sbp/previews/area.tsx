@@ -1,4 +1,5 @@
 // 등록 UI 패턴 미리보기 · 영역 · 레이아웃 · 페이지 헤더 · 액션 · 상세정보 (DS 컴포넌트 + sbp/kit 틀)
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { Badge, Breadcrumb, Button, Callout, Divider, Icon, LookupField, TextField, tok } from '../../../ds';
 import { Bar, Card, DataItem, Grow, Mock, Row, Slot, Stack, Text } from '../kit';
@@ -103,6 +104,40 @@ const MenuPanel = () => (
     ))}
   </div>
 );
+
+/** '관련 기능' 버튼: 누르면 메뉴가 열리고, 다시 누르거나 바깥을 누르거나 Esc로 닫힌다 */
+function RelatedMenu() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+  return (
+    <span ref={box} style={{ position: 'relative', display: 'inline-flex' }}>
+      <Button
+        appearance="accent"
+        size="medium"
+        label="관련 기능"
+        showLeadingIcon
+        leadingIcon="line/layers"
+        showTrailingIcon
+        trailingIcon={open ? 'line/chevron-up' : 'line/chevron-down'}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      />
+      {open ? <MenuPanel /> : null}
+    </span>
+  );
+}
 
 /** 제출 바 (action_bottom) */
 const SubmitBar = ({ unmet }: { unmet?: number }) => (
@@ -323,7 +358,7 @@ export const area: Record<string, FC> = {
   ),
 
   action_basic: () => (
-    <Mock note="좌측 = 선택 상태·선택 묶음 액션 / 우측 = 집계·비선택 액션·대표 CTA. 높이 60px 고정, ‘관련 기능’ 메뉴 열린 상태.">
+    <Mock note="좌측 = 선택 상태·선택 묶음 액션 / 우측 = 집계·비선택 액션·대표 CTA. 높이 60px 고정. ‘관련 기능’을 누르면 메뉴가 열린다.">
       <Card pad={0}>
         <Bar top={false} bottom style={actionBar}>
           <Row gap={12} wrap>
@@ -344,10 +379,7 @@ export const area: Record<string, FC> = {
                 636,000원
               </Text>
             </Text>
-            <span style={{ position: 'relative', display: 'inline-flex' }}>
-              <Button appearance="accent" size="medium" label="관련 기능" showLeadingIcon leadingIcon="line/layers" />
-              <MenuPanel />
-            </span>
+            <RelatedMenu />
             <Button appearance="secondary" size="medium" label="엑셀 다운로드" showLeadingIcon leadingIcon="line/download" />
             <Button appearance="primary" size="medium" label="저장" />
           </Row>
