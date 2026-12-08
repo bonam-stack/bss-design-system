@@ -1,6 +1,7 @@
 // 등록 UI 패턴 미리보기 · 테이블 · 스테이터스 바 (DS 컴포넌트 + sbp/kit 틀)
 // 디스크립션 번호(1 · 1-1 …)는 kit의 N으로 감싸 붙인다. 같은 그림이 여러 상태에 나오면 대표 상태 한 곳에만 붙인다.
 // 표 안의 열 · 행은 Area(CSS grid 영역에 겹친 투명 상자)로, DS 컴포넌트 안쪽 요소(정렬 · 필수 표시 · 정보 버튼 등)는 Pin으로 그 자리를 재어 번호를 붙인다.
+// 표 블록 번호: 보이는 컬럼마다 하나씩 왼쪽 → 오른쪽으로 1-1, 1-2 …(열 전체 = 헤더 칸 + 본문 칸), 컬럼이 아닌 요소(헤더 정렬 · 집계 행 · 확장 영역 · 버튼)는 그 뒤에 잇는다.
 import { Fragment, isValidElement, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import {
@@ -65,8 +66,11 @@ const States = ({ note, items }: { note: string; items: [string, ReactNode][] })
 );
 
 type Rect = { x: number; y: number; w: number; h: number };
-/** [번호, 안쪽 요소 선택자, 작은 요소면 true(번호 배지가 들어가게 상자를 위아래 space-6 · 좌우 space-8 넓힌다)] */
-type Mark = [string, string, boolean?];
+/**
+ * [번호, 안쪽 요소 선택자, 작은 요소면 true(번호 배지가 들어가게 상자를 위아래 space-6 · 좌우 space-8 넓힌다)
+ *  · 'sort'면 헤더 정렬 버튼(상자는 버튼 자리 그대로, 4글자 배지가 한 줄로 들어가게 너비만 size-40 이상 · 헤더 제목 글자에 테두리가 걸리지 않게)]
+ */
+type Mark = [string, string, (boolean | 'sort')?];
 /**
  * DS 컴포넌트 안쪽 요소에 번호 붙이기: 감싼 상자 안에서 안쪽 요소(CSS 선택자, 처음 맞는 것)의 자리를 재고,
  * 같은 자리에 투명 상자를 겹쳐 그 상자를 N으로 감싼다 (작은 버튼 · 표시는 번호 배지가 들어가게 넓힌다).
@@ -103,7 +107,7 @@ function Pin({ marks, children, style }: { marks: Mark[]; children: ReactNode; s
       {marks.map(([n, , small], i) => {
         const r = rects[i];
         // 작은 표시(필수 별표 · 정보 버튼)는 배지(3글자)가 한 줄로 들어가게 가로를 조금 더 넓힌다
-        const grow = small ? { boxSizing: 'content-box' as const, padding: `${tok('space-6')} ${tok('space-8')}`, margin: `calc(-1 * ${tok('space-6')}) calc(-1 * ${tok('space-8')})` } : null;
+        const grow = small === 'sort' ? { minWidth: tok('size-40') } : small ? { boxSizing: 'content-box' as const, padding: `${tok('space-6')} ${tok('space-8')}`, margin: `calc(-1 * ${tok('space-6')}) calc(-1 * ${tok('space-8')})` } : null;
         return r ? (
           <N key={n} n={n}>
             <span aria-hidden="true" style={{ position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, ...grow, pointerEvents: 'none' }} />
@@ -125,6 +129,15 @@ const Area = ({ n, col, row, out }: { n: string; col: string; row: string; out?:
 );
 /** 절대 위치 grid 자식은 끝 줄을 안 주면 표 끝까지 늘어나므로 한 칸이면 'span 1'을 붙인다 */
 const span = (v: string) => (v.includes('/') ? v : `${v} / span 1`);
+
+/** 컬럼 번호: ns[i]는 왼쪽에서 i+1번째 열의 번호(빈 값은 번호 없음), 상자는 그 열의 헤더 칸 + 본문 칸 전체(rows로 줄 범위를 바꿀 수 있다) */
+const ColMarks = ({ ns, rows = '1 / -1' }: { ns: string[]; rows?: string }) => (
+  <>
+    {ns.map((n, i) => (n ? <Area key={n} n={n} col={String(i + 1)} row={rows} /> : null))}
+  </>
+);
+/** 헤더 정렬 번호 자리: 정렬 중인 열(헤더 제목)의 정렬 버튼 */
+const sortAt = (n: string, label: string): Mark => [n, `[data-col="${label}"] [data-part="sortButton"]`, 'sort'];
 
 // ---------- 표 조각 (GridHeader · GridCell · GridRowHeader를 CSS grid에 직접 배치) ----------
 
@@ -203,7 +216,7 @@ function Table({ cols, rows, marks, extra, style }: { cols: Col[]; rows: RowDef[
   return (
     <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), gridTemplateRows: `repeat(${lines}, auto)`, minWidth: 0, ...style }}>
       {cols.map((c, i) => (
-        <Fragment key={`h${i}`}>{c.head ?? <GridHeader label={c.label} align={c.align ?? 'left'} showSort={!!c.sort} showInfo={!!c.info} showLeadingSpace={i === 0} showTrailingSpace={i === last} width="100%" />}</Fragment>
+        <Fragment key={`h${i}`}>{c.head ?? <GridHeader data-col={c.label} label={c.label} align={c.align ?? 'left'} showSort={!!c.sort} showInfo={!!c.info} showLeadingSpace={i === 0} showTrailingSpace={i === last} width="100%" />}</Fragment>
       ))}
       {rows.map((r, ri) => (
         <Fragment key={ri}>
@@ -395,21 +408,23 @@ export const table: Record<string, FC> = {
   table_basic: () => {
     // 스펙 기본 예시: No.(가운데, 정렬 없음) → 코드 → 상품명(가변) → 담당자 → 상태(가운데, 배지) → 등록일(내림차순 정렬 중) → 월 요금(원)(오른쪽)
     const basic = (
-      <Card pad={0} style={{ overflow: 'hidden' }}>
-        <Table
-          cols={[
-            { label: 'No.', align: 'center', w: 'max-content' },
-            { label: '코드', sort: true, w: 'max-content' },
-            { label: '상품명', sort: true, w: 'minmax(max-content, 1fr)' },
-            { label: '담당자', sort: true, w: 'max-content' },
-            { label: '상태', align: 'center', sort: true, w: 'max-content' },
-            { label: '등록일', sort: true, w: 'max-content' },
-            { label: '월 요금(원)', align: 'right', sort: true, w: 'max-content' },
-          ]}
-          rows={BASIC_NAMES.map((name, i) => ({ cells: [String(i + 1), `CODE-000${i + 1}`, name, '홍길동', st(...BASIC_ST[i]), '0000.00.00', `#${BASIC_FEES[i]}`] }))}
-          marks={<Area n="1-1" col="2 / -1" row="1" />}
-        />
-      </Card>
+      <Pin marks={[sortAt('1-10', '등록일')]}>
+        <Card pad={0} style={{ overflow: 'hidden' }}>
+          <Table
+            cols={[
+              { label: 'No.', align: 'center', w: 'max-content' },
+              { label: '코드', sort: true, w: 'max-content' },
+              { label: '상품명', sort: true, w: 'minmax(max-content, 1fr)' },
+              { label: '담당자', sort: true, w: 'max-content' },
+              { label: '상태', align: 'center', sort: true, w: 'max-content' },
+              { label: '등록일', sort: true, w: 'max-content' },
+              { label: '월 요금(원)', align: 'right', sort: true, w: 'max-content' },
+            ]}
+            rows={BASIC_NAMES.map((name, i) => ({ cells: [String(i + 1), `CODE-000${i + 1}`, name, '홍길동', st(...BASIC_ST[i]), '0000.00.00', `#${BASIC_FEES[i]}`] }))}
+            marks={<ColMarks ns={['1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8']} />}
+          />
+        </Card>
+      </Pin>
     );
     // 선택 체크박스 열(맨 왼쪽) + 액션 칼럼형 행 액션(맨 오른쪽: 조회 · 삭제 아이콘 칩). 조회로 사이드 패널을 연 행은 활성 표시
     const act = (
@@ -435,12 +450,7 @@ export const table: Record<string, FC> = {
             active: i === 1 ? 'view' : undefined,
             cells: [checkCell(sel[i], sel[i] ? 'selected' : undefined), String(i + 1), name, st(...BASIC_ST[i]), `#${BASIC_FEES[i]}`, act],
           }))}
-          marks={
-            <>
-              <Area n="1-2" col="1" row="1 / -1" />
-              <Area n="1-3" col="-2 / -1" row="1 / -1" />
-            </>
-          }
+          marks={<ColMarks ns={['1-1', '', '', '', '', '1-9']} />}
         />
       </Card>
     );
@@ -457,6 +467,13 @@ export const table: Record<string, FC> = {
 
   table_big: () => {
     // 스펙: 고정열(No. · 코드, 오른쪽 실선 경계) + 스크롤열(발생시각 내림차순 … 월 요금(원)) · 가로 스크롤바는 스크롤열 아래. 2행 마우스 오버 → 퀵 액션
+    // 컬럼 번호는 디스크립션 서랍을 연 좁은 미리보기에서도 늘 보이는 열(고정열 2개 + 스크롤열 앞 2개)에만 붙인다. 나머지 스크롤열은 스크롤열 영역 번호로 설명한다
+    // 고정열 · 스크롤열 영역 번호 상자는 위로 space-24 늘려 배지가 컬럼 번호 배지 줄보다 위에 앉게 한다 (그만큼 카드 위 여백)
+    const region = (n: string) => (
+      <N n={n}>
+        <span aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: `calc(-1 * ${tok('space-24')})`, pointerEvents: 'none' }} />
+      </N>
+    );
     const data = [
       ['2025.03.04 09:12', ['INFO', 'info'], '로그인', '인증', '조회', 'hong01', '홍길동', '영업팀', '211.234.18.42', '85', '70,000'],
       ['2025.03.04 09:08', ['WARN', 'warning'], '상품조회', '상품', '조회', 'kim02', '김서연', '마케팅팀', '211.234.18.57', '1,240', '107,000'],
@@ -466,15 +483,16 @@ export const table: Record<string, FC> = {
     const HOVER = 1;
     const rowState = (i: number): CellState => (i === HOVER ? 'hover' : undefined);
     const fixed = (
-      <div style={{ flexShrink: 0, borderRight: line }}>
+      <div style={{ position: 'relative', flexShrink: 0, borderRight: line }}>
         <Table
           cols={[
             { label: 'No.', align: 'center', w: W(1.5) },
             { label: '코드', sort: true, w: W(2.75) },
           ]}
           rows={data.map((_, i) => ({ state: rowState(i), cells: [String(i + 1), `LOG-000${i + 1}`] }))}
-          marks={<Area n="1-3" col="2" row="1" />}
+          marks={<ColMarks ns={['1-1', '1-2']} />}
         />
+        {region('1-5')}
       </div>
     );
     const scroll = (
@@ -500,9 +518,11 @@ export const table: Record<string, FC> = {
               qa: i === HOVER,
               cells: [time, st(lv, tone as BadgeTone), ev, svc, ac, id, nm, dep, ip, `#${ms}`, `#${fee}`],
             }))}
+            marks={<ColMarks ns={['1-3', '1-4']} />}
           />
         </div>
-        <QuickAction n="1-4">
+        {region('1-6')}
+        <QuickAction n="1-8">
           <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
           <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
         </QuickAction>
@@ -517,12 +537,14 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 기본 · 로그 조회 · 고정열 2개 + 스크롤열(발생시각 내림차순 정렬 중), 2행 마우스 오버 시 보이는 오른쪽 끝에 퀵 액션',
-            <Card pad={0} style={{ overflow: 'hidden' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
-                <N n="1-1">{fixed}</N>
-                <N n="1-2">{scroll}</N>
-              </div>
-            </Card>,
+            <Pin marks={[sortAt('1-7', '발생시각')]} style={{ marginTop: tok('space-32') }}>
+              <Card pad={0} style={{ overflow: 'hidden' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
+                  {fixed}
+                  {scroll}
+                </div>
+              </Card>
+            </Pin>,
           ],
         ]}
       />
@@ -565,12 +587,12 @@ export const table: Record<string, FC> = {
       });
       return (
         <Card pad={0} style={{ overflow: 'hidden' }}>
-          <ActionBar>{n('1-2', <Button type="square" appearance="primary" size="medium" label="순서 저장" disabled={!moved} />)}</ActionBar>
+          <ActionBar roomy>{n('1-9', <Button type="square" appearance="primary" size="medium" label="순서 저장" disabled={!moved} />)}</ActionBar>
           <Table
             cols={cols}
             rows={rows}
             extra={moved ? { 0: <span aria-hidden="true" style={{ gridColumn: '1 / -1', height: tok('border-width-2'), marginTop: `calc(-1 * ${tok('border-width-2')})`, background: tok('color-fg-brand-strong-default'), position: 'relative', zIndex: 1 }} /> } : undefined}
-            marks={has(on, '1-1') ? <Area n="1-1" col="1" row="1 / -1" /> : null}
+            marks={has(on, '1-1') ? <ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8']} /> : null}
           />
         </Card>
       );
@@ -621,7 +643,7 @@ export const table: Record<string, FC> = {
         style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: tok('space-24'), padding: `${tok('space-24')} ${tok('space-24')} ${tok('space-16')}`, background: tok('color-bg-base'), borderBottom: line }}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: tok('space-40') }}>
-          <N n="1-2">
+          <N n="1-7">
             <Stack gap={12} style={{ flex: '1 1 0', minWidth: 0 }}>
               <Row gap={8}>
                 <Text size={14} weight={600}>
@@ -637,7 +659,7 @@ export const table: Record<string, FC> = {
               {sub}
             </Stack>
           </N>
-          <N n="1-3">
+          <N n="1-8">
             <Stack gap={12} style={{ width: W(7), flexShrink: 0 }}>
               <Text size={14} weight={600}>
                 수령정보
@@ -650,10 +672,10 @@ export const table: Record<string, FC> = {
           </N>
         </div>
         <Row gap={8} justify="flex-end">
-          <N n="1-4">
+          <N n="1-9">
             <Button type="square" appearance="base" size="medium" label="취소" />
           </N>
-          <N n="1-5">
+          <N n="1-10">
             <Button type="square" appearance="primary" size="medium" label="저장" disabled />
           </N>
         </Row>
@@ -676,7 +698,8 @@ export const table: Record<string, FC> = {
                   }),
                 ]}
                 extra={{ 0: detail }}
-                marks={<Area n="1-1" col="1" row="1 / 3" />}
+                // 컬럼 번호 상자는 헤더 + 펼친 부모 행까지 (그 아래 전체 폭 확장 영역은 자기 번호가 따로 있어 열 상자가 가로지르지 않게)
+                marks={<ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6']} rows="1 / 3" />}
               />
             </Card>,
           ],
@@ -715,7 +738,7 @@ export const table: Record<string, FC> = {
             '1. 편집 중 · 맨 위 신규 행(이름 칸 포커스), 2행 이름 필수 오류, 3행 삭제 예정(흐림 · 취소선 · 삭제 취소), 변경이 있어 [저장] 활성',
             <Card pad={0} style={{ overflow: 'hidden' }}>
               <ActionBar roomy>
-                <N n="1-4">
+                <N n="1-7">
                   <Button type="square" appearance="primary" size="medium" label="저장" />
                 </N>
               </ActionBar>
@@ -728,18 +751,15 @@ export const table: Record<string, FC> = {
                   { label: '행 액션', align: 'center', w: 'max-content' },
                 ]}
                 rows={rows}
-                marks={
-                  <>
-                    <Area n="1-1" col="2 / 5" row="1 / -1" />
-                    <Area n="1-2" col="-2 / -1" row="1 / -1" />
-                  </>
-                }
+                marks={<ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5']} />}
               />
-              <N n="1-3">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: tok('space-8'), background: tok('color-bg-neutral-faint'), borderBottom: line }}>
-                  <Button type="text" appearance="base" size="fixed" label="행 추가" showLeadingIcon leadingIcon="line/plus" />
-                </div>
-              </N>
+              {/* 행 추가 바 번호: 배지가 바로 윗행(삭제 예정 행 No.) 글자를 가리지 않게 상자 왼쪽을 표 바깥으로 늘려 배지를 표 왼쪽 바깥에 앉힌다 */}
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: tok('space-8'), background: tok('color-bg-neutral-faint'), borderBottom: line }}>
+                <Button type="text" appearance="base" size="fixed" label="행 추가" showLeadingIcon leadingIcon="line/plus" />
+                <N n="1-6">
+                  <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: `calc(-1 * ${tok('space-16')})`, pointerEvents: 'none' }} />
+                </N>
+              </div>
             </Card>,
           ],
         ]}
@@ -760,30 +780,27 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 부분 선택 · 2건 선택(헤더 부분 선택), 4행은 선택 불가(비활성), 등록일 내림차순 정렬 중',
-            <Card pad={0} style={{ overflow: 'hidden' }}>
-              <Table
-                cols={[
-                  { label: '', head: checkHead('indeterminate'), w: tok('size-44') },
-                  { label: 'No.', align: 'center', w: 'max-content' },
-                  { label: '코드', sort: true, w: 'max-content' },
-                  { label: '상품명', sort: true, w: 'minmax(max-content, 1fr)' },
-                  { label: '담당자', sort: true, w: 'max-content' },
-                  { label: '상태', align: 'center', sort: true, w: 'max-content' },
-                  { label: '등록일', sort: true, w: 'max-content' },
-                  { label: '월 요금(원)', align: 'right', sort: true, w: 'max-content' },
-                ]}
-                rows={names.map((name, i) => {
-                  const s: CellState = off[i] ? 'disabled' : sel[i] ? 'selected' : undefined;
-                  return { state: s, cells: [checkCell(sel[i], s), String(i + 1), `CODE-000${i + 1}`, name, '홍길동', st(`상태 ${(i % 3) + 1}`, tones[i % 3]), '0000.00.00', `#${fees[i]}`] };
-                })}
-                marks={
-                  <>
-                    <Area n="1-1" col="1" row="1" />
-                    <Area n="1-2" col="1" row="2 / -1" out />
-                  </>
-                }
-              />
-            </Card>,
+            <Pin marks={[sortAt('1-9', '등록일')]}>
+              <Card pad={0} style={{ overflow: 'hidden' }}>
+                <Table
+                  cols={[
+                    { label: '', head: checkHead('indeterminate'), w: tok('size-44') },
+                    { label: 'No.', align: 'center', w: 'max-content' },
+                    { label: '코드', sort: true, w: 'max-content' },
+                    { label: '상품명', sort: true, w: 'minmax(max-content, 1fr)' },
+                    { label: '담당자', sort: true, w: 'max-content' },
+                    { label: '상태', align: 'center', sort: true, w: 'max-content' },
+                    { label: '등록일', sort: true, w: 'max-content' },
+                    { label: '월 요금(원)', align: 'right', sort: true, w: 'max-content' },
+                  ]}
+                  rows={names.map((name, i) => {
+                    const s: CellState = off[i] ? 'disabled' : sel[i] ? 'selected' : undefined;
+                    return { state: s, cells: [checkCell(sel[i], s), String(i + 1), `CODE-000${i + 1}`, name, '홍길동', st(`상태 ${(i % 3) + 1}`, tones[i % 3]), '0000.00.00', `#${fees[i]}`] };
+                  })}
+                  marks={<ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8']} />}
+                />
+              </Card>
+            </Pin>,
           ],
         ]}
       />
@@ -826,30 +843,32 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 그룹 하나 펼침 · A2 펼침(항목 4개), A3 · A4 · A1 접힘, 합계 내림차순 정렬 중, 증감 열은 부호 + 색',
-            <Card pad={0} style={{ overflow: 'hidden' }}>
-              <Table
-                cols={cols}
-                rows={[
-                  { cells: [<GridRowHeader type="total" label="총계" showSecondLabel={false} showLeadingSpace width="100%" />, ...['1,284,500', '862,300', '+42,180', '2,146,800'].map(tot)] },
-                  group('A2', ['412,600', '286,400', '+18,420', '699,000'], true),
-                  leaf('항목 14', 'B4 · C2', ['180,200', '120,400', '+9,120', '300,600']),
-                  leaf('항목 06', 'B1 · C3', ['120,500', '86,300', '+5,400', '206,800']),
-                  leaf('항목 10', 'B2 · C1', ['62,900', '45,200', '-125', '108,100']),
-                  leaf('항목 02', 'B3 · C2', ['48,000', '34,500', '+4,025', '83,500']),
-                  group('A3', ['356,200', '241,800', '+12,960', '598,000']),
-                  group('A4', ['298,400', '198,600', '-3,240', '497,000']),
-                  group('A1', ['217,300', '135,500', '+14,140', '352,800']),
-                ]}
-                marks={
-                  <>
-                    <Area n="1-4" col="2 / -1" row="1" />
-                    <Area n="1-1" col="1 / -1" row="2" out />
-                    <Area n="1-2" col="1 / -1" row="3" out />
-                    <Area n="1-3" col="1 / -1" row="4 / 8" out />
-                  </>
-                }
-              />
-            </Card>,
+            <Pin marks={[sortAt('1-9', '합계')]}>
+              <Card pad={0} style={{ overflow: 'hidden' }}>
+                <Table
+                  cols={cols}
+                  rows={[
+                    { cells: [<GridRowHeader type="total" label="총계" showSecondLabel={false} showLeadingSpace width="100%" />, ...['1,284,500', '862,300', '+42,180', '2,146,800'].map(tot)] },
+                    group('A2', ['412,600', '286,400', '+18,420', '699,000'], true),
+                    leaf('항목 14', 'B4 · C2', ['180,200', '120,400', '+9,120', '300,600']),
+                    leaf('항목 06', 'B1 · C3', ['120,500', '86,300', '+5,400', '206,800']),
+                    leaf('항목 10', 'B2 · C1', ['62,900', '45,200', '-125', '108,100']),
+                    leaf('항목 02', 'B3 · C2', ['48,000', '34,500', '+4,025', '83,500']),
+                    group('A3', ['356,200', '241,800', '+12,960', '598,000']),
+                    group('A4', ['298,400', '198,600', '-3,240', '497,000']),
+                    group('A1', ['217,300', '135,500', '+14,140', '352,800']),
+                  ]}
+                  marks={
+                    <>
+                      <ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5']} />
+                      <Area n="1-6" col="1 / -1" row="2" out />
+                      <Area n="1-7" col="1 / -1" row="3" out />
+                      <Area n="1-8" col="1 / -1" row="4 / 8" out />
+                    </>
+                  }
+                />
+              </Card>
+            </Pin>,
           ],
         ]}
       />
@@ -877,40 +896,42 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 기본 · 유형 A 필터 적용 5개 항목, 금액 내림차순 정렬 중, 금액 정보 아이콘 마우스 오버(집계 기준 툴팁)',
-            <Card pad={0} style={{ overflow: 'visible' }}>
-              <Table
-                cols={[
-                  { label: '항목명', sort: true, w: 'minmax(max-content, 1.5fr)' },
-                  { label: '수량', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)' },
-                  { label: '금액', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1.25fr)' },
-                  { label: '증감률', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)', trend: true },
-                  { label: '구성비', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)' },
-                ]}
-                rows={[
-                  ...data.map(([name, ...v]) => ({ cells: [name, ...v.map((x) => `#${x}`)] })),
-                  {
-                    cells: [
-                      <GridRowHeader type="average" size="large" label="평균" showTopDivider showLeadingSpace width="100%" />,
-                      ...['632', '19,125,600', '+3.9%', '20.0%'].map((v, i) => <GridCell type="average" size="large" value={v} showTopDivider showTrailingSpace={i === 3} width="100%" />),
-                    ],
-                  },
-                  {
-                    cells: [
-                      <GridRowHeader type="total" size="large" label="총계" secondLabel="유형 A · 5개 항목" showLeadingSpace width="100%" />,
-                      ...['3,158', '95,628,000', '+5.8%', '100.0%'].map((v, i) => <GridCell type="total" size="large" value={v} showTrailingSpace={i === 3} width="100%" />),
-                    ],
-                  },
-                ]}
-                marks={
-                  <>
-                    {tip}
-                    <Area n="1-1" col="1 / -1" row="1" />
-                    <Area n="1-2" col="1 / -1" row={String(n + 2)} out />
-                    <Area n="1-3" col="1 / -1" row={String(n + 3)} out />
-                  </>
-                }
-              />
-            </Card>,
+            <Pin marks={[['1-6', '[data-col="금액"] [data-part="infoButton"]', true]]}>
+              <Card pad={0} style={{ overflow: 'visible' }}>
+                <Table
+                  cols={[
+                    { label: '항목명', sort: true, w: 'minmax(max-content, 1.5fr)' },
+                    { label: '수량', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)' },
+                    { label: '금액', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1.25fr)' },
+                    { label: '증감률', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)', trend: true },
+                    { label: '구성비', align: 'right', sort: true, info: true, w: 'minmax(max-content, 1fr)' },
+                  ]}
+                  rows={[
+                    ...data.map(([name, ...v]) => ({ cells: [name, ...v.map((x) => `#${x}`)] })),
+                    {
+                      cells: [
+                        <GridRowHeader type="average" size="large" label="평균" showTopDivider showLeadingSpace width="100%" />,
+                        ...['632', '19,125,600', '+3.9%', '20.0%'].map((v, i) => <GridCell type="average" size="large" value={v} showTopDivider showTrailingSpace={i === 3} width="100%" />),
+                      ],
+                    },
+                    {
+                      cells: [
+                        <GridRowHeader type="total" size="large" label="총계" secondLabel="유형 A · 5개 항목" showLeadingSpace width="100%" />,
+                        ...['3,158', '95,628,000', '+5.8%', '100.0%'].map((v, i) => <GridCell type="total" size="large" value={v} showTrailingSpace={i === 3} width="100%" />),
+                      ],
+                    },
+                  ]}
+                  marks={
+                    <>
+                      {tip}
+                      <ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5']} />
+                      <Area n="1-7" col="1 / -1" row={String(n + 2)} out />
+                      <Area n="1-8" col="1 / -1" row={String(n + 3)} out />
+                    </>
+                  }
+                />
+              </Card>
+            </Pin>,
           ],
         ]}
       />
@@ -944,38 +965,40 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 일부 펼침 · 영업본부 › 수도권지사 · 중부지사 펼침, 영남지사 · 기술본부 · 고객경험본부 접힘, 구성원수 내림차순 정렬 중',
-            <Card pad={0} style={{ overflow: 'hidden' }}>
-              <Table
-                cols={[
-                  { label: '조직', sort: true, w: mc(3) },
-                  { label: '팀코드', w: mc(1) },
-                  { label: '팀장', w: mc(1) },
-                  { label: '구성원수', align: 'right', sort: true, w: mc(1) },
-                  { label: '상태', align: 'center', w: mc(1) },
-                  { label: '예산(원)', align: 'right', w: mc(2) },
-                ]}
-                rows={[
-                  group('1', '영업본부', '(9)', true, '142', '820,000,000'),
-                  group('2', '수도권지사', '(2)', true, '48', '280,000,000'),
-                  leaf('수도권1팀', '김영업', '26'),
-                  leaf('수도권2팀', '이영업', '22'),
-                  group('2', '중부지사', '(3)', true, '58', '300,000,000'),
-                  leaf('중부1팀', '박영업', '21'),
-                  leaf('중부2팀', '최영업', '18', true),
-                  leaf('중부3팀', '정영업', '19'),
-                  group('2', '영남지사', '(4)', false, '36', '240,000,000'),
-                  group('1', '기술본부', '(9)', false, '96', '540,000,000'),
-                  group('1', '고객경험본부', '(9)', false, '88', '460,000,000'),
-                ]}
-                marks={
-                  <>
-                    <Area n="1-3" col="1 / -1" row="1" />
-                    <Area n="1-1" col="1 / -1" row="2" out />
-                    <Area n="1-2" col="1 / -1" row="4 / 6" out />
-                  </>
-                }
-              />
-            </Card>,
+            <Pin marks={[sortAt('1-9', '구성원수')]}>
+              <Card pad={0} style={{ overflow: 'hidden' }}>
+                <Table
+                  cols={[
+                    { label: '조직', sort: true, w: mc(3) },
+                    { label: '팀코드', w: mc(1) },
+                    { label: '팀장', w: mc(1) },
+                    { label: '구성원수', align: 'right', sort: true, w: mc(1) },
+                    { label: '상태', align: 'center', w: mc(1) },
+                    { label: '예산(원)', align: 'right', w: mc(2) },
+                  ]}
+                  rows={[
+                    group('1', '영업본부', '(9)', true, '142', '820,000,000'),
+                    group('2', '수도권지사', '(2)', true, '48', '280,000,000'),
+                    leaf('수도권1팀', '김영업', '26'),
+                    leaf('수도권2팀', '이영업', '22'),
+                    group('2', '중부지사', '(3)', true, '58', '300,000,000'),
+                    leaf('중부1팀', '박영업', '21'),
+                    leaf('중부2팀', '최영업', '18', true),
+                    leaf('중부3팀', '정영업', '19'),
+                    group('2', '영남지사', '(4)', false, '36', '240,000,000'),
+                    group('1', '기술본부', '(9)', false, '96', '540,000,000'),
+                    group('1', '고객경험본부', '(9)', false, '88', '460,000,000'),
+                  ]}
+                  marks={
+                    <>
+                      <ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6']} />
+                      <Area n="1-7" col="1 / -1" row="2" out />
+                      <Area n="1-8" col="1 / -1" row="4 / 6" out />
+                    </>
+                  }
+                />
+              </Card>
+            </Pin>,
           ],
         ]}
       />
