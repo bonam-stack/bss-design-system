@@ -403,8 +403,35 @@ const winSave = (r: Win | null) => {
   }
 };
 
+const MODE_KEY = 'bss-ds-v2.sbp-desc-mode';
+const DOCKW_KEY = 'bss-ds-v2.sbp-desc-dockw';
+const lsGet = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const lsSet = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {
+    /* 저장 못 해도 지금 화면에는 적용 */
+  }
+};
+/** 오른쪽에 붙인 폭: 320 이상, 본문(왼쪽 메뉴 제외)이 640 이상 남게, 최대 720 */
+const clampDock = (w: number) => {
+  const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-w')) || 240;
+  const max = Math.max(320, Math.min(720, window.innerWidth - side - 640));
+  return Math.round(Math.max(320, Math.min(w, max)));
+};
+/** 떠 있는 창을 이만큼 화면 오른쪽 끝에 가까이 놓으면 오른쪽에 붙는다 */
+const SNAP = 24;
+
 /**
- * 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 떠 있는 창. 본문 폭을 줄이지 않고 위에 뜬다.
+ * 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 떠 있는 창.
+ * 오른쪽에 붙이면 본문을 그 폭만큼 밀어 나란히 보인다(왼쪽 끝을 끌어 폭 조절, 화면이 좁으면 밀지 않고 겹쳐 붙는다).
+ * 떠 있는 창을 화면 오른쪽 끝으로 끌어 놓아도 붙고, 붙은 창의 머리 줄을 끌어 내면 다시 뜬다. 본문 폭을 줄이지 않고 위에 뜬다.
  * 머리 줄을 끌어 옮기고, 아래 두 모서리를 끌어 크기를 바꾸며, 접으면 머리 줄만 남는다. 머리 줄을 두 번 누르면 처음 자리로. 위치 · 크기는 브라우저에 기억
  */
 function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
@@ -415,25 +442,70 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
   const box = useRef<HTMLElement>(null);
   const [win, setWin] = useState<Win | null>(winSaved);
   const [folded, setFolded] = useState(false);
+  const [dock, setDockState] = useState(() => lsGet(MODE_KEY) === 'dock');
+  const [dockW, setDockW] = useState(() => Number(lsGet(DOCKW_KEY)) || 420);
+  const [snap, setSnap] = useState(false);
+  const setDock = (v: boolean) => {
+    setDockState(v);
+    lsSet(MODE_KEY, v ? 'dock' : 'float');
+    if (v) setFolded(false);
+  };
+  // 오른쪽에 붙어 열려 있으면 본문을 그 폭만큼 민다 (CSS: body.sbp-dock-on · --sbp-dock-w, 화면 폭이 바뀌면 폭을 다시 맞춘다)
+  const docked = open && dock && rows !== null;
+  useEffect(() => {
+    if (!docked) return;
+    const root = document.documentElement;
+    const fit = () => root.style.setProperty('--sbp-dock-w', `${clampDock(dockW)}px`);
+    fit();
+    document.body.classList.add('sbp-dock-on');
+    window.addEventListener('resize', fit);
+    return () => {
+      window.removeEventListener('resize', fit);
+      document.body.classList.remove('sbp-dock-on');
+    };
+  }, [docked, dockW]);
   // 창 폭이 바뀌면 화면 안으로 다시 맞춘다
   useEffect(() => {
     const fit = () => setWin((r) => (r ? clampWin(r) : r));
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
   }, []);
-  /** 끌기: 'move' = 옮기기, 'sw' · 'se' = 왼쪽 아래 · 오른쪽 아래 모서리로 크기 바꾸기 */
-  const drag = (mode: 'move' | 'sw' | 'se') => (e: React.PointerEvent<HTMLElement>) => {
+  /** 끌기: 'move' = 옮기기(붙은 창은 끌어 내면 뜬다), 'sw' · 'se' = 떠 있는 창 아래 모서리로 크기, 'w' = 붙은 창 왼쪽 끝으로 폭 */
+  const drag = (mode: 'move' | 'sw' | 'se' | 'w') => (e: React.PointerEvent<HTMLElement>) => {
     if (e.button !== 0 || (mode === 'move' && (e.target as HTMLElement).closest('button'))) return;
     const el = box.current;
     if (!el) return;
     e.preventDefault();
     const a = el.getBoundingClientRect();
-    const start: Win = { x: a.left, y: a.top, w: a.width, h: a.height };
-    const sx = e.clientX, sy = e.clientY;
+    let start: Win = { x: a.left, y: a.top, w: a.width, h: a.height };
+    let sx = e.clientX, sy = e.clientY;
     const t = e.currentTarget;
     t.setPointerCapture(e.pointerId);
     let last = start;
+    let floating = !dock;
+    let dw = a.width;
+    const near = (x: number) => x >= window.innerWidth - SNAP;
     const move = (ev: PointerEvent) => {
+      if (mode === 'w') {
+        dw = clampDock(window.innerWidth - ev.clientX);
+        setDockW(dw);
+        return;
+      }
+      if (mode === 'move' && !floating) {
+        // 붙은 창: 30 넘게 끌면 떼어 내 손 아래에 떠 있는 창으로
+        if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 30) return;
+        const prev = winSaved();
+        const w = prev?.w ?? 432, h = prev?.h ?? Math.min(736, window.innerHeight - 160);
+        start = clampWin({ x: ev.clientX - Math.min(120, w / 2), y: ev.clientY - 20, w, h });
+        sx = ev.clientX;
+        sy = ev.clientY;
+        floating = true;
+        setDock(false);
+        setWin(start);
+        last = start;
+        return;
+      }
+      if (mode === 'move') setSnap(near(ev.clientX));
       const dx = ev.clientX - sx, dy = ev.clientY - sy;
       const r =
         mode === 'move'
@@ -454,11 +526,19 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
       last = clampWin(r);
       setWin(last);
     };
-    const up = () => {
+    const up = (ev: PointerEvent) => {
       t.removeEventListener('pointermove', move);
       t.removeEventListener('pointerup', up);
       t.removeEventListener('pointercancel', up);
+      setSnap(false);
+      if (mode === 'w') {
+        lsSet(DOCKW_KEY, String(dw));
+        return;
+      }
+      if (!floating) return;
       winSave(last);
+      // 오른쪽 끝에 놓으면 붙인다
+      if (mode === 'move' && ev.type === 'pointerup' && near(ev.clientX)) setDock(true);
     };
     t.addEventListener('pointermove', move);
     t.addEventListener('pointerup', up);
@@ -514,12 +594,17 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
       <aside
         id="sbp-desc-drawer"
         ref={box}
-        className={`sbp-drawer${open ? ' open' : ''}${folded ? ' folded' : ''}`}
+        className={`sbp-drawer${open ? ' open' : ''}${dock ? ' docked' : ''}${folded && !dock ? ' folded' : ''}${snap ? ' snap' : ''}`}
         aria-label="디스크립션"
         hidden={!open}
-        style={win ? { left: win.x, top: win.y, width: win.w, height: folded ? undefined : win.h, right: 'auto', bottom: 'auto' } : undefined}
+        style={!dock && win ? { left: win.x, top: win.y, width: win.w, height: folded ? undefined : win.h, right: 'auto', bottom: 'auto' } : undefined}
       >
-        <div className="sbp-drawer-head" onPointerDown={drag('move')} onDoubleClick={(e) => !(e.target as HTMLElement).closest('button') && resetWin()} title="끌어서 옮기기 · 두 번 누르면 처음 자리로">
+        <div
+          className="sbp-drawer-head"
+          onPointerDown={drag('move')}
+          onDoubleClick={(e) => !dock && !(e.target as HTMLElement).closest('button') && resetWin()}
+          title={dock ? '끌어 내면 떠 있는 창으로' : '끌어서 옮기기 · 오른쪽 끝에 놓으면 붙이기 · 두 번 누르면 처음 자리로'}
+        >
           <b>디스크립션</b>
           <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
           <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
@@ -528,9 +613,14 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
           <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
             복사
           </button>
-          <button type="button" className="sbp-drawer-x" aria-label={folded ? '디스크립션 펼치기' : '디스크립션 접기'} aria-expanded={!folded} title={folded ? '펼치기' : '접기'} onClick={() => setFolded(!folded)}>
-            <Icon name={folded ? 'line/chevron-down' : 'line/chevron-up'} size={16} />
+          <button type="button" className={`sbp-drawer-x${dock ? ' on' : ''}`} aria-pressed={dock} aria-label={dock ? '떠 있는 창으로' : '오른쪽에 붙이기'} title={dock ? '떠 있는 창으로' : '오른쪽에 붙이기'} onClick={() => setDock(!dock)}>
+            <Icon name="line/side-panel" size={16} />
           </button>
+          {dock ? null : (
+            <button type="button" className="sbp-drawer-x" aria-label={folded ? '디스크립션 펼치기' : '디스크립션 접기'} aria-expanded={!folded} title={folded ? '펼치기' : '접기'} onClick={() => setFolded(!folded)}>
+              <Icon name={folded ? 'line/chevron-down' : 'line/chevron-up'} size={16} />
+            </button>
+          )}
           <button type="button" className="sbp-drawer-x" aria-label="디스크립션 닫기" onClick={() => setOpen(false)}>
             <Icon name="line/close" size={16} />
           </button>
@@ -570,8 +660,14 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
             </table>
           )}
         </div>
-        <span className="sbp-drawer-grip sw" aria-hidden="true" onPointerDown={drag('sw')} />
-        <span className="sbp-drawer-grip se" aria-hidden="true" onPointerDown={drag('se')} />
+        {dock ? (
+          <span className="sbp-drawer-grip w" aria-hidden="true" title="끌어서 폭 조절" onPointerDown={drag('w')} />
+        ) : (
+          <>
+            <span className="sbp-drawer-grip sw" aria-hidden="true" onPointerDown={drag('sw')} />
+            <span className="sbp-drawer-grip se" aria-hidden="true" onPointerDown={drag('se')} />
+          </>
+        )}
       </aside>
     </>
   );
