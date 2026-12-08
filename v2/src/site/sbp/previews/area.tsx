@@ -163,29 +163,35 @@ const ActionBasic = ({ sel, open, n = off }: { sel: number; open?: boolean; n?: 
       {n(
         '1-1',
         <Row gap={12} wrap>
-          <Text size={14}>
-            <Text size={14} weight={600} tone="brand">
-              {sel}건
-            </Text>{' '}
-            선택됨
-          </Text>
-          <Button type="text" appearance="base" label={sel ? '선택 해제' : '전체 선택'} />
-          <Button appearance="secondary" size="medium" label="일괄 적용" disabled={!sel} />
-          <Button appearance="danger" size="medium" label="선택 삭제" showLeadingIcon leadingIcon="line/delete" disabled={!sel} />
+          {n(
+            '1-1-1',
+            <Text size={14}>
+              <Text size={14} weight={600} tone="brand">
+                {sel}건
+              </Text>{' '}
+              선택됨
+            </Text>,
+          )}
+          {n('1-1-2', <Button type="text" appearance="base" label={sel ? '선택 해제' : '전체 선택'} />)}
+          {n('1-1-3', <Button appearance="secondary" size="medium" label="일괄 적용" disabled={!sel} />)}
+          {n('1-1-4', <Button appearance="danger" size="medium" label="선택 삭제" showLeadingIcon leadingIcon="line/delete" disabled={!sel} />)}
         </Row>,
       )}
       {n(
         '1-2',
         <Row gap={12} wrap justify="flex-end" style={{ marginLeft: 'auto' }}>
-          <Text size={14} tone="muted">
-            선택 합계{' '}
-            <Text size={14} weight={600}>
-              {sel ? '636,000원' : '0원'}
-            </Text>
-          </Text>
-          {n('1-3', <RelatedMenu defaultOpen={open} />)}
-          <Button appearance="secondary" size="medium" label="엑셀 다운로드" showLeadingIcon leadingIcon="line/download" />
-          <Button appearance="primary" size="medium" label="저장" />
+          {n(
+            '1-2-1',
+            <Text size={14} tone="muted">
+              선택 합계{' '}
+              <Text size={14} weight={600}>
+                {sel ? '636,000원' : '0원'}
+              </Text>
+            </Text>,
+          )}
+          {n('1-2-2', <RelatedMenu defaultOpen={open} />)}
+          {n('1-2-3', <Button appearance="secondary" size="medium" label="엑셀 다운로드" showLeadingIcon leadingIcon="line/download" />)}
+          {n('1-2-4', <Button appearance="primary" size="medium" label="저장" />)}
         </Row>,
       )}
     </Bar>,
@@ -389,7 +395,7 @@ const InputGroup = () => (
 );
 
 /** 슬롯 2 · form_preview 실시간 프리뷰형 (입력 중 · 미충족 2건): 요약 · 제출 전 확인 → 제출 바(count: 미충족 건수 · 결과 보조 · 임시저장 · 제출 비활성) */
-const ResultGroup = ({ n, count }: { n: Nf; count?: boolean }) => (
+const ResultGroup = ({ n, k = '1-3', count }: { n: Nf; k?: string; count?: boolean }) => (
   <>
     <SlotHead title="신청 요약">
       <Badge type="basic" tone="attention" label="미충족 2건" />
@@ -424,10 +430,10 @@ const ResultGroup = ({ n, count }: { n: Nf; count?: boolean }) => (
       <Row gap={8} wrap justify="flex-end" style={{ marginLeft: 'auto' }}>
         <Button appearance="base" size="medium" label="예상청구서" />
         {n(
-          '1-3',
+          k,
           <>
-            <Button appearance="base" size="medium" label="임시저장" />
-            <Button appearance="primary" size="medium" label="제출" disabled />
+            {n(`${k}-1`, <Button appearance="base" size="medium" label="임시저장" />)}
+            {n(`${k}-2`, <Button appearance="primary" size="medium" label="제출" disabled />)}
           </>,
         )}
       </Row>
@@ -785,8 +791,8 @@ export const area: Record<string, FC> = {
             >
               <Bar top={false} bottom style={actionBar}>
                 <Row gap={12} style={{ marginLeft: 'auto' }}>
-                  <Button appearance="secondary" size="medium" label="이전" />
-                  <Button appearance="primary" size="medium" label="다음 단계" showTrailingIcon trailingIcon="line/arrow-right" />
+                  {n('1-3-1', <Button appearance="secondary" size="medium" label="이전" />)}
+                  {n('1-3-2', <Button appearance="primary" size="medium" label="다음 단계" showTrailingIcon trailingIcon="line/arrow-right" />)}
                 </Row>
               </Bar>
               <SplitTable edit />
@@ -823,7 +829,7 @@ export const area: Record<string, FC> = {
                 <InputGroup />
               </SlotCard>
               <SlotCard>
-                <ResultGroup n={off} count />
+                <ResultGroup n={mk(['1-2-1', '1-2-2'])} k="1-2" count />
               </SlotCard>
             </Stack>
           </N>,

@@ -567,9 +567,13 @@ export const search: Record<string, FC> = {
               sf('갤럭시 S24'),
               tf('서울시 강남구 외 2건'),
               <>
-                <Applied label="상품: 갤럭시 S24" name="상품" />
-                <Applied label="주소: 서울시 강남구 외 2건" name="주소" />
-                <ClearAll />
+                <N n="1-6-1">
+                  <Applied label="상품: 갤럭시 S24" name="상품" />
+                  <Applied label="주소: 서울시 강남구 외 2건" name="주소" />
+                </N>
+                <N n="1-6-2">
+                  <ClearAll />
+                </N>
               </>,
               { filterNum: true },
             ),
@@ -580,8 +584,10 @@ export const search: Record<string, FC> = {
               sf(),
               tf(),
               <>
-                <InstantSelect />
-                <ChipGroup items={['전체', '미확인', '확인']} />
+                <N n="1-6-3">
+                  <InstantSelect />
+                  <ChipGroup items={['전체', '미확인', '확인']} />
+                </N>
               </>,
             ),
           ],
@@ -642,9 +648,13 @@ export const search: Record<string, FC> = {
             mod(<>{sf()}{df({ from: '2026.10.01', to: '2026.10.31' })}{status('처리중')}</>, {
               filter: (
                 <>
-                  <Applied label="등록일: 2026.10.01 - 2026.10.31" name="등록일" />
-                  <Applied label="상태: 처리중" name="상태" />
-                  <ClearAll />
+                  <N n="1-5-1">
+                    <Applied label="등록일: 2026.10.01 - 2026.10.31" name="등록일" />
+                    <Applied label="상태: 처리중" name="상태" />
+                  </N>
+                  <N n="1-5-2">
+                    <ClearAll />
+                  </N>
                 </>
               ),
               filterNum: true,
@@ -655,8 +665,10 @@ export const search: Record<string, FC> = {
             mod(<>{sf()}{df()}</>, {
               filter: (
                 <>
-                  <InstantSelect />
-                  <ChipGroup items={['전체', '미확인', '확인']} />
+                  <N n="1-5-3">
+                    <InstantSelect />
+                    <ChipGroup items={['전체', '미확인', '확인']} />
+                  </N>
                 </>
               ),
             }),
@@ -777,8 +789,12 @@ export const search: Record<string, FC> = {
             mod({
               filter: (
                 <>
-                  <Applied label="유형: 개인, 법인, 외국인" name="유형" />
-                  <ClearAll />
+                  <N n="1-6-1">
+                    <Applied label="유형: 개인, 법인, 외국인" name="유형" />
+                  </N>
+                  <N n="1-6-2">
+                    <ClearAll />
+                  </N>
                 </>
               ),
               filterNum: true,
@@ -789,8 +805,10 @@ export const search: Record<string, FC> = {
             mod({
               filter: (
                 <>
-                  <InstantSelect />
-                  <ChipGroup items={['전체', '미확인', '확인']} />
+                  <N n="1-6-3">
+                    <InstantSelect />
+                    <ChipGroup items={['전체', '미확인', '확인']} />
+                  </N>
                 </>
               ),
             }),
