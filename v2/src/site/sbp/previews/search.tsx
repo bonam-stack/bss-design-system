@@ -1,4 +1,5 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { Accordion, Button, Callout, DatePicker, FilterChip, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
 import { Card, Mock, N, Row, Stack, Text, VLine } from '../kit';
@@ -15,6 +16,78 @@ const Title = ({ style }: { style?: CSSProperties }) => (
 
 /** 디스크립션 번호: on이면 N으로 감싸고, 아니면 그대로 (번호는 그 그림이 처음 나오는 상태에만 붙인다) */
 const mk = (on: boolean) => (k: string, el: ReactNode) => (on ? <N n={k}>{el}</N> : el);
+/** 디스크립션 번호: 고른 번호(ks)만 N으로 감싼다 (기능 번호를 여러 상태 그림에 나눠 한 번씩 붙일 때) */
+const pick = (ks: string[]) => (k: string, el: ReactNode) => (ks.includes(k) ? <N n={k}>{el}</N> : el);
+type Num = ReturnType<typeof pick>;
+
+type Rect = { x: number; y: number; w: number; h: number };
+/** [번호, 안쪽 요소 선택자, 몇 번째(querySelectorAll 순서)] */
+type Mark = [string, string, number];
+/**
+ * DS 컴포넌트 안쪽 요소(펼친 목록의 옵션 · 입력란 안 지우기 버튼)에 번호 붙이기 (table.tsx · overlay.tsx의 Pin을 옮겨 고침).
+ * 감싼 상자 안에서 선택자에 맞는 i번째 요소의 자리를 재고 투명 상자를 겹쳐 N으로 감싼다.
+ * wide면 작은 요소(지우기 버튼)의 상자 폭을 배지 글자가 한 줄로 들어가게 넓힌다.
+ * beside면 상자를 요소 오른쪽 바깥(아래 절반 높이 · 배지 글자가 한 줄로 들어가는 폭)에 두어, 배지가 위 옵션 글자를 가리지 않고 목록 오른쪽에 선다.
+ */
+function Pin({ marks, beside, wide, children, style }: { marks: Mark[]; beside?: boolean; wide?: boolean; children: ReactNode; style?: CSSProperties }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [rects, setRects] = useState<(Rect | null)[]>([]);
+  const key = marks.map((m) => m.join('=')).join('|');
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el || !marks.length) return;
+    const place = () => {
+      const base = el.getBoundingClientRect();
+      setRects(
+        marks.map(([, sel, i]) => {
+          const t = el.querySelectorAll(sel)[i];
+          if (!t) return null;
+          const r = t.getBoundingClientRect();
+          return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
+        }),
+      );
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // marks는 key로 비교한다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return (
+    <div ref={root} style={{ position: 'relative', minWidth: 0, ...style }}>
+      {children}
+      {marks.map(([n], i) => {
+        const r = rects[i];
+        const box: CSSProperties | null = !r
+          ? null
+          : beside
+            ? { left: `calc(${r.x + r.w}px + ${tok('space-12')})`, top: r.y + r.h / 2, width: `calc(${tok('size-40')} + ${tok('space-12')})`, height: r.h / 2 }
+            : { left: r.x, top: r.y, width: r.w, height: r.h, ...(wide ? { minWidth: `calc(${tok('size-40')} + ${tok('space-12')})` } : null) };
+        return box ? (
+          <N key={n} n={n}>
+            <span aria-hidden="true" style={{ position: 'absolute', ...box, pointerEvents: 'none' }} />
+          </N>
+        ) : null;
+      })}
+    </div>
+  );
+}
+/** 펼친 목록 옵션 번호 marks: {앞부분}-1 … (옵션 순서대로) */
+const optMarks = (head: string, count: number, sel = '[data-part="option"]'): Mark[] => Array.from({ length: count }, (_, i) => [`${head}-${i + 1}`, sel, i]);
+
+/**
+ * 칩 목록 번호: 칩들을 한 줄(gap-2 · 줄바꿈)로 묶고, 목록 번호 상자는 왼쪽으로 size-40만큼 넓혀
+ * 목록 배지가 첫 칩 배지(동작 번호)와 겹치지 않게 한다
+ */
+const ChipList = ({ n, children }: { n: string; children: ReactNode }) => (
+  <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tok('space-8') }}>
+    {children}
+    <N n={n}>
+      <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: `calc(-1 * ${tok('size-40')})`, pointerEvents: 'none' }} />
+    </N>
+  </div>
+);
 
 /** 컨트롤 한 줄 높이 (medium 입력 칸) */
 const ctrlH = tok('text-field-medium-size-height');
@@ -37,7 +110,7 @@ const ClearAll = () => <Button type="text" appearance="base" label="전체 해�
 
 /** 액션 영역 (초기화 → 다음 버튼, gap-x-4). 컨트롤 한 줄 높이 안에서 세로 가운데.
  *  폭이 좁아 다음 줄로 넘어가도 오른쪽 끝(우하단)에 붙는다 (margin-left auto) */
-const Actions = ({ n, k, last, style }: { n: ReturnType<typeof mk>; k: [string, string]; last: ReactNode; style?: CSSProperties }) => (
+const Actions = ({ n, k, last, style }: { n: Num; k: [string, string]; last: ReactNode; style?: CSSProperties }) => (
   <Row gap={16} style={{ flexShrink: 0, height: ctrlH, marginLeft: 'auto', ...style }}>
     {n(k[0], <Reset />)}
     {n(k[1], last)}
@@ -107,9 +180,15 @@ const listRoom = (n: number) =>
 /** 상세검색 한 줄 (컴포넌트 미정의 · 바탕 패널 없음, 안쪽 여백 py-3 · px-6) */
 const subPad = `${tok('space-12')} ${tok('space-24')}`;
 /** 상세검색 콜아웃 영역: callout(layout horizontal · 바탕 투명 · 닫기 없음, 기본 tone highlight) + 아래 입력 줄과의 구분선 */
-const SubCallout = () => (
-  <div style={{ display: 'flex', alignItems: 'center', padding: `0 ${tok('space-24')}`, borderBottom: `${tok('border-width-1')} solid ${tok('color-border-neutral-muted')}` }}>
+/** n이 있으면 번호 상자를 콜아웃 왼쪽 여백(폭 size-40)에 위에서 space-20 내려 그려, 배지가 위 캡션 · 콜아웃 글자를 가리지 않는다 */
+const SubCallout = ({ n }: { n?: string }) => (
+  <div style={{ position: 'relative', display: 'flex', alignItems: 'center', padding: `0 ${tok('space-24')}`, borderBottom: `${tok('border-width-1')} solid ${tok('color-border-neutral-muted')}` }}>
     <Callout tone="highlight" layout="horizontal" showBackground={false} showClose={false} title="안내" description="이 목록에만 적용되는 상세 검색입니다." />
+    {n ? (
+      <N n={n}>
+        <span aria-hidden="true" style={{ position: 'absolute', top: tok('space-20'), bottom: 0, left: 0, width: tok('size-40'), pointerEvents: 'none' }} />
+      </N>
+    ) : null}
   </div>
 );
 /** 적용 상태 칩: removeChip(outlined · selected · 앞 아이콘 · 개수 없음) */
@@ -117,13 +196,23 @@ const Applied = ({ label, name }: { label: string; name: string }) => (
   <RemoveChip appearance="outlined" defaultSelection="selected" label={label} showLeadingIcon={false} showCount={false} removeLabel={`${name} 조건 해제`} />
 );
 /** 즉시 적용 filterChip 묶음 (개별 칩 나란히 · 단일 선택) */
-const ChipGroup = ({ items, on = 0, label = '확인 상태' }: { items: string[]; on?: number; label?: string }) => (
-  <div role="radiogroup" aria-label={label} style={{ display: 'flex', alignItems: 'center', gap: tok('space-8') }}>
-    {items.map((t, i) => (
-      <FilterChip key={t} size="medium" label={t} defaultSelection={i === on ? 'selected' : 'unselected'} />
-    ))}
-  </div>
-);
+const ChipGroup = ({ items, on = 0, label = '확인 상태', n }: { items: string[]; on?: number; label?: string; n?: string }) => {
+  const chips = items.map((t, i) => {
+    const c = <FilterChip key={t} size="medium" label={t} defaultSelection={i === on ? 'selected' : 'unselected'} />;
+    return n ? (
+      <N key={t} n={`${n}-${i + 1}`}>
+        {c}
+      </N>
+    ) : (
+      c
+    );
+  });
+  return (
+    <div role="radiogroup" aria-label={label} style={{ display: 'flex', alignItems: 'center', gap: tok('space-8') }}>
+      {n ? <ChipList n={n}>{chips}</ChipList> : chips}
+    </div>
+  );
+};
 /** 필터 상태 줄 (flex-wrap · gap-2 · py-3 px-6) */
 const FilterRow = ({ children }: { children: ReactNode }) => (
   <Row gap={8} wrap style={{ padding: subPad }}>
@@ -182,6 +271,7 @@ export const search: Record<string, FC> = {
   search_assist: () => {
     // 스펙: 타이틀 → 자동완성 searchField(required) → 값 표시 textField(required · readOnly) + 패널 열기(icon · side-panel),
     // 액션 = 초기화(text · base) → 조회(primary). 라벨 없음 · 안내는 placeholder, 오류는 필드 아래 helperText만
+    // 디스크립션 번호: 1-1 자동완성 입력란 · 1-1-1~4 후보(2번 그림) · 1-2 값 표시란 · 1-3 검색 패널 열기 · 1-4 초기화 · 1-5 조회
     const panel = (field: ReactNode, value: ReactNode, error: boolean, num = false) => {
       const n = mk(num);
       return n(
@@ -226,10 +316,10 @@ export const search: Record<string, FC> = {
             '2. 자동완성 후보 노출 · 후보 목록은 최상위 레이어, 검색영역 높이는 그대로',
             <div style={{ marginBottom: listRoom(4) }}>
               {panel(
-                <div style={{ position: 'relative' }}>
+                <Pin beside marks={optMarks('1-1', 4, '[role="option"]')}>
                   {sf({ entered: '갤럭시' })}
                   <Candidates items={['갤럭시 S24', '갤럭시 S24 울트라', '갤럭시 Z플립6', '갤럭시 Z폴드6']} />
-                </div>,
+                </Pin>,
                 tf(),
                 false,
               )}
@@ -265,23 +355,21 @@ export const search: Record<string, FC> = {
         <Accordion type="text" size="fixed" title={open ? '접기' : '펼치기'} listState={open ? 'expanded' : 'collapsed'} />
       </div>
     );
-    const collapsed = (ctrls: ReactNode, error: boolean, num = false) => {
-      const n = mk(num);
+    // 디스크립션 번호: 1-1 지사 · 1-2 매장 · 1-3 기간(4번 그림) · 1-4 펼치기/접기 · 1-5 초기화 · 1-6 조회 · 펼친 줄(2번 그림) 1-7 · 1-8 선택 드롭다운 · 1-9 통합검색어
+    const collapsed = (ctrls: (n: Num) => ReactNode, error: boolean, nums: string[] = []) => {
+      const n = pick(nums);
       return n(
         '1',
         <Panel>
           <Row gap={16} wrap align={error ? 'flex-start' : 'center'} justify="space-between">
             <Row gap={16} align={error ? 'flex-start' : 'center'} style={{ minWidth: 0 }}>
               <Title style={{ alignSelf: 'flex-start' }} />
-              {n(
-                '1-1',
-                <Row gap={10} align="flex-start" style={{ minWidth: 0 }}>
-                  {ctrls}
-                </Row>,
-              )}
-              {n('1-2', toggle(false))}
+              <Row gap={10} align="flex-start" style={{ minWidth: 0 }}>
+                {ctrls(n)}
+              </Row>
+              {n('1-4', toggle(false))}
             </Row>
-            <Actions n={n} k={['1-4', '1-5']} last={<Query />} style={{ alignSelf: 'flex-start' }} />
+            <Actions n={n} k={['1-5', '1-6']} last={<Query />} style={{ alignSelf: 'flex-start' }} />
           </Row>
         </Panel>,
       );
@@ -300,15 +388,12 @@ export const search: Record<string, FC> = {
               {toggle(true)}
             </Row>
             <Row gap={16} wrap justify="space-between">
-              {n2(
-                '1-3',
-                <Row gap={10} style={{ minWidth: 0 }}>
-                  <Select size="medium" state="selected" options={['전체', '오프라인', '온라인']} defaultValue="전체" showScrollbar={false} />
-                  <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} showScrollbar={false} />
-                  <SearchField size="medium" placeholder="통합검색어 입력" width={w(5)} />
-                </Row>,
-              )}
-              <Actions n={mk(false)} k={['1-4', '1-5']} last={<Query />} style={{ alignSelf: 'flex-end' }} />
+              <Row gap={10} style={{ minWidth: 0 }}>
+                {n2('1-7', <Select size="medium" state="selected" options={['전체', '오프라인', '온라인']} defaultValue="전체" showScrollbar={false} />)}
+                {n2('1-8', <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} showScrollbar={false} />)}
+                {n2('1-9', <SearchField size="medium" placeholder="통합검색어 입력" width={w(5)} />)}
+              </Row>
+              <Actions n={mk(false)} k={['1-5', '1-6']} last={<Query />} style={{ alignSelf: 'flex-end' }} />
             </Row>
           </Stack>
         </Row>
@@ -318,18 +403,33 @@ export const search: Record<string, FC> = {
       <States
         note="필수 조건이 2개 이상이고 한 줄에 들어가는 조회. 첫 줄에 필수 조건, 자주 쓰지 않는 선택 조건은 펼치기로 접어 둔다."
         items={[
-          ['1. 접힌 상태 + 필수 미입력 오류 · 비어 있는 필수 select 아래 오류 문구, 위쪽 기준선 정렬', collapsed(<>{req('강남지사', '지사 선택')}{req(null, '매장 선택', '매장을 선택해 주세요.')}</>, true, true)],
-          ['2. 펼친 상태 + 필수 입력 완료 · 둘째 줄에 선택 조건, 액션은 우하단', expanded],
-          ['3. 업무세션 값으로 진입(접힌 상태) · 진입과 함께 조회', collapsed(<>{req('강남지사', '지사 선택')}{req('강남역점', '매장 선택')}</>, false)],
           [
-            '4. 접힌 상태 + 필수 미입력 오류(기간 포함) · 비어 있는 필수 조건마다 오류 문구',
+            '1. 접힌 상태 + 필수 미입력 오류 · 비어 있는 필수 select 아래 오류 문구, 위쪽 기준선 정렬',
             collapsed(
-              <>
-                {req('강남지사', '지사 선택')}
-                <DatePicker showCalendar={false} size="medium" mode="dateRange" importance="required" invalid showHelperText helperText="조회 기간을 입력해 주세요." />
-                {req(null, '매장 선택', '매장을 선택해 주세요.')}
-              </>,
+              (n) => (
+                <>
+                  {n('1-1', req('강남지사', '지사 선택'))}
+                  {n('1-2', req(null, '매장 선택', '매장을 선택해 주세요.'))}
+                </>
+              ),
               true,
+              ['1', '1-1', '1-2', '1-4', '1-5', '1-6'],
+            ),
+          ],
+          ['2. 펼친 상태 + 필수 입력 완료 · 둘째 줄에 선택 조건, 액션은 우하단', expanded],
+          ['3. 업무세션 값으로 진입(접힌 상태) · 진입과 함께 조회', collapsed(() => <>{req('강남지사', '지사 선택')}{req('강남역점', '매장 선택')}</>, false)],
+          [
+            '4. 접힌 상태 + 필수 미입력 오류(기간 포함) · 기간은 드롭다운 뒤 · 펼치기 앞, 비어 있는 필수 조건마다 오류 문구',
+            collapsed(
+              (n) => (
+                <>
+                  {req('강남지사', '지사 선택')}
+                  {req(null, '매장 선택', '매장을 선택해 주세요.')}
+                  {n('1-3', <DatePicker showCalendar={false} size="medium" mode="dateRange" importance="required" invalid showHelperText helperText="조회 기간을 입력해 주세요." />)}
+                </>
+              ),
+              true,
+              ['1-3'],
             ),
           ],
         ]}
@@ -358,6 +458,7 @@ export const search: Record<string, FC> = {
     const tf = (v?: string, err?: string) => (
       <TextField size="medium" importance="required" state={v ? 'entered' : undefined} defaultValue={v} placeholder="계약번호 입력" invalid={!!err} showHelperText={!!err} helperText={err} width={w(5)} />
     );
+    // 디스크립션 번호: 1-1 지사 · 1-2 매장 · 1-3 상품 · 1-4 요금제 · 1-5 판매유형 선택란 · 1-6 계약번호 입력란 · 1-6-1 지우기 · 1-7 초기화 · 1-8 조회
     const panel = (sels: ReactNode[], field: ReactNode, num = false) => {
       const n = mk(num);
       return n(
@@ -366,10 +467,14 @@ export const search: Record<string, FC> = {
           <Row gap={16} align="flex-start">
             <Title style={{ alignSelf: 'flex-start' }} />
             <Row gap={10} wrap align="flex-start" style={{ flex: '1 1 0', rowGap: tok('space-12') }}>
-              {sels.map((s, i) => (i === 0 ? <span key={i} style={{ display: 'contents' }}>{n('1-1', s)}</span> : <span key={i} style={{ display: 'contents' }}>{s}</span>))}
-              {n('1-2', field)}
+              {sels.map((s, i) => (
+                <span key={i} style={{ display: 'contents' }}>
+                  {n(`1-${i + 1}`, s)}
+                </span>
+              ))}
+              {num ? <Pin wide marks={[['1-6-1', '[data-part="clearButton"]', 0]]}>{n('1-6', field)}</Pin> : n('1-6', field)}
             </Row>
-            <Actions n={n} k={['1-3', '1-4']} last={<Query />} style={{ alignSelf: 'flex-end' }} />
+            <Actions n={n} k={['1-7', '1-8']} last={<Query />} style={{ alignSelf: 'flex-end' }} />
           </Row>
         </Panel>,
       );
@@ -425,7 +530,13 @@ export const search: Record<string, FC> = {
             <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
               <Title style={{ alignSelf: 'flex-start' }} />
               <Row gap={10} align="flex-start" style={{ minWidth: 0 }}>
-                {n('1-1', <Select size="medium" state={p.open ? 'open' : 'selected'} options={opts} defaultValue={kind} showScrollbar={false} />)}
+                {p.open ? (
+                  <Pin beside marks={optMarks('1-1', opts.length)}>
+                    <Select size="medium" state="open" options={opts} defaultValue={kind} showScrollbar={false} />
+                  </Pin>
+                ) : (
+                  n('1-1', <Select size="medium" state="selected" options={opts} defaultValue={kind} showScrollbar={false} />)
+                )}
                 {n('1-2', field)}
               </Row>
             </Row>
@@ -486,6 +597,7 @@ export const search: Record<string, FC> = {
         </Panel>,
       );
     };
+    // 2번 그림: 펼친 매장 목록의 옵션마다 1-2-1 ~ 1-2-4
     const store = (p: { v?: string; open?: boolean; err?: boolean; focus?: boolean } = {}) => (
       <Select
         size="medium"
@@ -508,7 +620,15 @@ export const search: Record<string, FC> = {
           ['1. 값 없이 진입 · 필수 select에 포커스, 컨텐트는 조회 전', panel('전체', store({ focus: true }), false, true)],
           [
             '2. 후행 옵션 목록 펼침 · 강남지사 소속 매장만, 선택 항목 강조',
-            <div style={{ marginBottom: listRoom(4) }}>{panel('강남지사', store({ v: '역삼점', open: true }), false)}</div>,
+            <div style={{ marginBottom: listRoom(4) }}>
+              {panel(
+                '강남지사',
+                <Pin beside marks={optMarks('1-2', stores.length)}>
+                  {store({ v: '역삼점', open: true })}
+                </Pin>,
+                false,
+              )}
+            </div>,
           ],
           ['3. 업무세션 값으로 진입 · 진입과 함께 조회', panel('강남지사', store({ v: '강남역점' }), false)],
           ['4. 필수 미입력 오류 · 필수 select 아래 오류 문구, 액션 위치 · 정렬은 그대로', panel('강남지사', store({ err: true }), true)],
@@ -522,7 +642,9 @@ export const search: Record<string, FC> = {
     // 버튼 = 초기화(text · base) → 상세조회(square · base). 필터 상태 줄 = 적용 상태 칩 + 전체 해제, 또는 즉시 적용
     const sf = (v?: string) => <SearchField size="medium" placeholder="상품명∙코드 검색" state={v ? 'entered' : undefined} defaultValue={v} width={w(5)} />;
     const tf = (v?: string) => <TextField size="medium" state="readOnly" readOnly placeholder="주소 검색" defaultValue={v} showClear={false} width={w(6)} />;
-    const mod = (field: ReactNode, value: ReactNode, filter: ReactNode, p: { num?: boolean; filterNum?: boolean } = {}) => {
+    // 디스크립션 번호: 1-1 자동완성 입력란 · 1-1-1~3 후보(2번 그림) · 1-2 값 표시란 · 1-3 검색 패널 열기 · 1-4 초기화 · 1-5 상세조회
+    // · 필터 상태 줄: 1-6 적용 상태 칩 목록 · 1-6-n 칩 · 1-7 전체 해제(5번 그림) · 1-8 즉시 적용 선택란 · 1-9 즉시 적용 칩 목록 · 1-9-n 칩(6번 그림)
+    const mod = (field: ReactNode, value: ReactNode, filter: ReactNode, p: { num?: boolean } = {}) => {
       const n = mk(!!p.num);
       return n(
         '1',
@@ -537,7 +659,7 @@ export const search: Record<string, FC> = {
             </Row>
             <Actions n={n} k={['1-4', '1-5']} last={<Detail />} style={{ marginLeft: 'auto' }} />
           </Row>
-          {filter ? mk(!!p.filterNum)('1-6', <FilterRow>{filter}</FilterRow>) : null}
+          {filter ? <FilterRow>{filter}</FilterRow> : null}
         </div>,
       );
     };
@@ -550,10 +672,10 @@ export const search: Record<string, FC> = {
             '2. 자동완성 후보 노출 · 후보 목록은 필드와 같은 폭의 최상위 레이어',
             <div style={{ marginBottom: listRoom(3) }}>
               {mod(
-                <div style={{ position: 'relative' }}>
+                <Pin beside marks={optMarks('1-1', 3, '[role="option"]')}>
                   {sf('갤럭시')}
                   <Candidates items={['갤럭시 S24', '갤럭시 Z플립6', '갤럭시 Z폴드6']} />
-                </div>,
+                </Pin>,
                 tf(),
                 null,
               )}
@@ -567,11 +689,18 @@ export const search: Record<string, FC> = {
               sf('갤럭시 S24'),
               tf('서울시 강남구 외 2건'),
               <>
-                <Applied label="상품: 갤럭시 S24" name="상품" />
-                <Applied label="주소: 서울시 강남구 외 2건" name="주소" />
-                <ClearAll />
+                <ChipList n="1-6">
+                  <N n="1-6-1">
+                    <Applied label="상품: 갤럭시 S24" name="상품" />
+                  </N>
+                  <N n="1-6-2">
+                    <Applied label="주소: 서울시 강남구 외 2건" name="주소" />
+                  </N>
+                </ChipList>
+                <N n="1-7">
+                  <ClearAll />
+                </N>
               </>,
-              { filterNum: true },
             ),
           ],
           [
@@ -580,8 +709,10 @@ export const search: Record<string, FC> = {
               sf(),
               tf(),
               <>
-                <InstantSelect />
-                <ChipGroup items={['전체', '미확인', '확인']} />
+                <N n="1-8">
+                  <InstantSelect />
+                </N>
+                <ChipGroup items={['전체', '미확인', '확인']} n="1-9" />
               </>,
             ),
           ],
@@ -608,22 +739,21 @@ export const search: Record<string, FC> = {
     const status = (v?: string, open?: boolean) => (
       <Select size="medium" state={open ? 'open' : v ? 'selected' : 'default'} options={['전체', '접수', '처리중', '완료']} defaultValue={v} placeholder="상태 선택" showScrollbar={false} />
     );
-    const mod = (ctrls: ReactNode, p: { callout?: boolean; filter?: ReactNode; num?: boolean; calloutNum?: boolean; filterNum?: boolean; error?: boolean } = {}) => {
+    // 디스크립션 번호: 1-1 안내 콜아웃(9번 그림) · 1-2 검색어 · 1-3 기간 · 1-4 상태 선택란(2번 그림) · 1-4-n 옵션(5번 그림) · 1-5 초기화 · 1-6 상세조회
+    // · 필터 상태 줄: 1-7 적용 상태 칩 목록 · 1-7-n 칩 · 1-8 전체 해제(7번 그림) · 1-9 즉시 적용 선택란 · 1-10 즉시 적용 칩 목록 · 1-10-n 칩(8번 그림)
+    const mod = (ctrls: ReactNode, p: { callout?: boolean; filter?: ReactNode; num?: boolean; calloutNum?: boolean; error?: boolean } = {}) => {
       const n = mk(!!p.num);
       return n(
         '1',
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-          {p.callout ? mk(!!p.calloutNum)('1-1', <SubCallout />) : null}
+          {p.callout ? <SubCallout n={p.calloutNum ? '1-1' : undefined} /> : null}
           <Row gap={16} wrap align={p.error ? 'flex-start' : 'center'} style={{ padding: subPad }}>
-            {n(
-              '1-2',
-              <Row gap={12} align="flex-start" style={{ minWidth: 0 }}>
-                {ctrls}
-              </Row>,
-            )}
-            <Actions n={n} k={['1-3', '1-4']} last={<Detail />} style={{ marginLeft: 'auto', alignSelf: 'flex-start' }} />
+            <Row gap={12} align="flex-start" style={{ minWidth: 0 }}>
+              {ctrls}
+            </Row>
+            <Actions n={n} k={['1-5', '1-6']} last={<Detail />} style={{ marginLeft: 'auto', alignSelf: 'flex-start' }} />
           </Row>
-          {p.filter ? mk(!!p.filterNum)('1-5', <FilterRow>{p.filter}</FilterRow>) : null}
+          {p.filter ? <FilterRow>{p.filter}</FilterRow> : null}
         </div>,
       );
     };
@@ -631,23 +761,30 @@ export const search: Record<string, FC> = {
       <States
         note="컨텐트 유틸리티 상세검색(기본형). 대상 테이블 바로 위에 두며 바탕 패널 · 타이틀 없이 검색어 → 조건 순서, [상세조회]로 적용한다."
         items={[
-          ['1. 검색어 + 기간(기본 예시) · 모두 빈 값', mod(<>{sf()}{df()}</>, { num: true })],
-          ['2. 검색어 + 기간 + 분류 · 기간 입력, 분류는 빈 값', mod(<>{sf()}{df({ from: '2026.10.01', to: '2026.10.31' })}{status()}</>)],
+          ['1. 검색어 + 기간(기본 예시) · 모두 빈 값', mod(<><N n="1-2">{sf()}</N><N n="1-3">{df()}</N></>, { num: true })],
+          ['2. 검색어 + 기간 + 분류 · 기간 입력, 분류는 빈 값', mod(<>{sf()}{df({ from: '2026.10.01', to: '2026.10.31' })}<N n="1-4">{status()}</N></>)],
           ['3. 검색어 단독', mod(sf('이름∙번호 검색'))],
           ['4. 조건 단독', mod(status('전체'))],
-          ['5. select 옵션 목록 펼침 · 목록은 select 레이어, 모듈 높이는 그대로', <div style={{ marginBottom: listRoom(4) }}>{mod(<>{sf()}{status('처리중', true)}</>)}</div>],
+          ['5. select 옵션 목록 펼침 · 목록은 select 레이어, 모듈 높이는 그대로', <div style={{ marginBottom: listRoom(4) }}>{mod(<>{sf()}<Pin beside marks={optMarks('1-4', 4)}>{status('처리중', true)}</Pin></>)}</div>],
           ['6. 기간 오류 · 입력란 아래 오류 문구, 버튼은 첫 줄 라인 유지', mod(<>{sf()}{df({ from: '2026.10.31', to: '2026.10.01', err: '시작일은 마감일보다 늦을 수 없습니다.' })}</>, { error: true })],
           [
             '7. 필터 적용 상태 · 적용한 조건마다 칩 + 전체 해제',
             mod(<>{sf()}{df({ from: '2026.10.01', to: '2026.10.31' })}{status('처리중')}</>, {
               filter: (
                 <>
-                  <Applied label="등록일: 2026.10.01 - 2026.10.31" name="등록일" />
-                  <Applied label="상태: 처리중" name="상태" />
-                  <ClearAll />
+                  <ChipList n="1-7">
+                    <N n="1-7-1">
+                      <Applied label="등록일: 2026.10.01 - 2026.10.31" name="등록일" />
+                    </N>
+                    <N n="1-7-2">
+                      <Applied label="상태: 처리중" name="상태" />
+                    </N>
+                  </ChipList>
+                  <N n="1-8">
+                    <ClearAll />
+                  </N>
                 </>
               ),
-              filterNum: true,
             }),
           ],
           [
@@ -655,8 +792,10 @@ export const search: Record<string, FC> = {
             mod(<>{sf()}{df()}</>, {
               filter: (
                 <>
-                  <InstantSelect />
-                  <ChipGroup items={['전체', '미확인', '확인']} />
+                  <N n="1-9">
+                    <InstantSelect />
+                  </N>
+                  <ChipGroup items={['전체', '미확인', '확인']} n="1-10" />
                 </>
               ),
             }),
@@ -675,7 +814,7 @@ export const search: Record<string, FC> = {
         '1',
         <FilterRow>
           {sel ? n('1-1', sel) : null}
-          {n('1-2', chips)}
+          {chips}
         </FilterRow>,
       );
     };
@@ -683,7 +822,7 @@ export const search: Record<string, FC> = {
       <States
         note="입력 · 선택 즉시 대상 테이블 1개에 반영되는 상세검색(즉시 적용형). 각 컨트롤의 첫 선택지 '전체'가 해제 수단."
         items={[
-          ['1. 기본 · select "전체 보기", filterChip "전체" 선택', row(<InstantSelect />, <ChipGroup items={['전체', '미확인', '확인']} />, true)],
+          ['1. 기본 · select "전체 보기", filterChip "전체" 선택', row(<InstantSelect />, <ChipGroup items={['전체', '미확인', '확인']} n="1-2" />, true)],
           ['2. 조건 적용 · select "내 담당만", filterChip "미확인" 선택, 선택과 동시에 반영', row(<InstantSelect v="내 담당만" />, <ChipGroup items={['전체', '미확인', '확인']} on={1} />)],
           ['3. filterChip 단독 · select 없이 칩 묶음만', row(null, <ChipGroup items={['전체', '접수', '처리중', '완료']} label="처리 상태" />)],
         ]}
@@ -708,15 +847,15 @@ export const search: Record<string, FC> = {
         helperText={p.err}
       />
     );
-    const first = (date: ReactNode) => (
+    const first = (date: ReactNode, n: Num) => (
       <>
-        {sel('유형 선택')}
+        {n('1-2', sel('유형 선택'))}
         <VLine />
-        {sel('구분 선택')}
+        {n('1-3', sel('구분 선택'))}
         <VLine />
-        {date}
+        {n('1-4', date)}
         <VLine />
-        <SearchField size="medium" placeholder="명칭 검색" width={w(3)} />
+        {n('1-5', <SearchField size="medium" placeholder="명칭 검색" width={w(3)} />)}
       </>
     );
     const toggle = (open: boolean) => (
@@ -724,32 +863,32 @@ export const search: Record<string, FC> = {
         <Accordion type="text" size="fixed" title="상세 조건" listState={open ? 'expanded' : 'collapsed'} />
       </div>
     );
-    const mod = (p: { date?: ReactNode; open?: boolean; callout?: boolean; filter?: ReactNode; num?: boolean; calloutNum?: boolean; filterNum?: boolean } = {}) => {
+    // 디스크립션 번호: 1-1 안내 콜아웃(6번 그림) · 1-2 유형 · 1-3 구분 드롭다운 · 1-4 기간 · 1-5 검색어 · 1-6 상세 조건 · 1-7 초기화 · 1-8 상세조회
+    // · 접힌 줄(2번 그림) 1-9 유형 멀티 선택란 · 1-10 상태 선택란 · 필터 상태 줄: 1-11 적용 상태 칩 목록 · 1-11-1 칩 · 1-12 전체 해제(4번 그림) · 1-13 즉시 적용 선택란 · 1-14 즉시 적용 칩 목록 · 1-14-n 칩(5번 그림)
+    const mod = (p: { date?: ReactNode; open?: boolean; callout?: boolean; filter?: ReactNode; num?: boolean; openNum?: boolean; calloutNum?: boolean } = {}) => {
       const n = mk(!!p.num);
+      const n2 = mk(!!p.openNum);
       const line1 = (
         <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
-          {n(
-            '1-2',
-            <Row gap={10} align="flex-start" style={{ flexShrink: 0 }}>
-              {first(p.date ?? df())}
-            </Row>,
-          )}
-          {n('1-3', toggle(!!p.open))}
+          <Row gap={10} align="flex-start" style={{ flexShrink: 0 }}>
+            {first(p.date ?? df(), n)}
+          </Row>
+          {n('1-6', toggle(!!p.open))}
         </Row>
       );
-      const actions = <Actions n={n} k={['1-4', '1-5']} last={<Detail />} style={{ marginLeft: 'auto', alignSelf: p.open ? 'flex-end' : 'flex-start' }} />;
+      const actions = <Actions n={n} k={['1-7', '1-8']} last={<Detail />} style={{ marginLeft: 'auto', alignSelf: p.open ? 'flex-end' : 'flex-start' }} />;
       return n(
         '1',
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-          {p.callout ? mk(!!p.calloutNum)('1-1', <SubCallout />) : null}
+          {p.callout ? <SubCallout n={p.calloutNum ? '1-1' : undefined} /> : null}
           <div style={{ padding: subPad }}>
             {p.open ? (
               <Stack gap={12}>
                 {line1}
                 <Row gap={32} wrap>
                   <Row gap={10}>
-                    {sel('유형 선택', '개인', '개인 외 2')}
-                    {sel('상태 선택')}
+                    {n2('1-9', sel('유형 선택', '개인', '개인 외 2'))}
+                    {n2('1-10', sel('상태 선택'))}
                   </Row>
                   {actions}
                 </Row>
@@ -761,7 +900,7 @@ export const search: Record<string, FC> = {
               </Row>
             )}
           </div>
-          {p.filter ? mk(!!p.filterNum)('1-6', <FilterRow>{p.filter}</FilterRow>) : null}
+          {p.filter ? <FilterRow>{p.filter}</FilterRow> : null}
         </div>,
       );
     };
@@ -770,18 +909,23 @@ export const search: Record<string, FC> = {
         note="상세검색 다중 필터형. 자주 쓰는 조건은 첫 줄(4개 이하 · 사이마다 세로 구분선), 부가 조건은 [상세 조건]으로 접어 둔다. [상세조회]로 적용."
         items={[
           ['1. 접힘(기본) · 모든 조건 빈 값, 우측 끝에 초기화 → 상세조회', mod({ num: true })],
-          ['2. 펼침 · 둘째 줄에 접힌 조건(멀티 셀렉트 "개인 외 2"), 버튼은 우하단', mod({ open: true })],
+          ['2. 펼침 · 둘째 줄에 접힌 조건(멀티 셀렉트 "개인 외 2"), 버튼은 우하단', mod({ open: true, openNum: true })],
           ['3. 기간 오류 · 입력란 아래 오류 문구, 버튼은 컨트롤 본체 줄에 맞춤', mod({ date: df({ from: '2026.10.31', to: '2026.10.01', err: '시작일은 마감일보다 늦을 수 없습니다.' }) })],
           [
             '4. 필터 적용 상태 · 유형 멀티 셀렉트를 적용한 칩 + 전체 해제',
             mod({
               filter: (
                 <>
-                  <Applied label="유형: 개인, 법인, 외국인" name="유형" />
-                  <ClearAll />
+                  <ChipList n="1-11">
+                    <N n="1-11-1">
+                      <Applied label="유형: 개인, 법인, 외국인" name="유형" />
+                    </N>
+                  </ChipList>
+                  <N n="1-12">
+                    <ClearAll />
+                  </N>
                 </>
               ),
-              filterNum: true,
             }),
           ],
           [
@@ -789,8 +933,10 @@ export const search: Record<string, FC> = {
             mod({
               filter: (
                 <>
-                  <InstantSelect />
-                  <ChipGroup items={['전체', '미확인', '확인']} />
+                  <N n="1-13">
+                    <InstantSelect />
+                  </N>
+                  <ChipGroup items={['전체', '미확인', '확인']} n="1-14" />
                 </>
               ),
             }),
