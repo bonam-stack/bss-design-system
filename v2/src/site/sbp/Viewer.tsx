@@ -225,7 +225,7 @@ export function SbViewer({ Preview, rows, marks, head, name, vars, onCopy }: { P
           </p>
         </>
       ) : (
-        <p className="note">이 블록은 케이스가 아직 없습니다.</p>
+        <p className="note">디스크립션에 상태를 나누는 조건이 없어 케이스가 하나입니다.</p>
       )}
     </div>
   );
