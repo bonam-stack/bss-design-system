@@ -9,6 +9,7 @@ import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
 import { Icon } from '../ds/shared';
+import { SearchField } from '../ds';
 import { sbCategories, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
@@ -235,7 +236,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
       return '';
     }
   });
-  const input = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try {
       sessionStorage.setItem('bss-ds-v2.lib-q', q);
@@ -247,7 +248,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
       const t = e.target as HTMLElement;
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
       e.preventDefault();
-      input.current?.focus();
+      box.current?.querySelector('input')?.focus();
     };
     document.addEventListener('keydown', on);
     return () => document.removeEventListener('keydown', on);
@@ -274,19 +275,22 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
   const first = docs[0]?.it[0];
   return (
     <div className="nav-search">
-      <input
-        ref={input}
-        type="search"
-        className="search"
-        placeholder="DS라이브러리 검색  /"
-        aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setQ('');
-          if (e.key === 'Enter' && first) location.hash = `#${first}`;
-        }}
-      />
+      <div ref={box}>
+        <SearchField
+          size="small"
+          width="100%"
+          placeholder="DS라이브러리 검색  /"
+          aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
+          value={q}
+          onChange={setQ}
+          onSearch={() => {
+            if (first) location.hash = `#${first}`;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setQ('');
+          }}
+        />
+      </div>
       {words.length ? (
         <div className="nav-results" aria-live="polite">
           <p className="nav-res-h">

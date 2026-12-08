@@ -661,7 +661,7 @@ table.data.slot-table td { vertical-align: middle; }
 .slot-ex code { margin-left: 10px; }
 /* DS라이브러리 검색 (왼쪽 목록 위) */
 .nav-search { display: grid; gap: 6px; }
-.nav-search > .search { height: 34px; margin: 0 0 6px; font-size: 13px; }
+.nav-search > div:first-child { margin: 0 4px 6px; }
 .nav-res-h { margin: 2px 12px 4px; font-size: 12px; color: var(--fg-muted); }
 .sidebar .nav-results a { display: grid; gap: 2px; padding: 7px 12px; }
 .nav-res-l { display: flex; align-items: center; gap: 6px; font-size: 14px; }
