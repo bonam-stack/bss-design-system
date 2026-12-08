@@ -152,7 +152,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
-      <div className="sbp-preview">
+      <div className={`sbp-preview${nums ? ' nums-on' : ''}`}>
         {Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}
         <NumMarks show={nums} active={active} />
       </div>
