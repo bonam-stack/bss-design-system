@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadMarks, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
+import { SbViewer } from '../sbp/Viewer';
+import type { SbMarks } from '../sbp/Viewer';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
 const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
@@ -135,8 +137,10 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
-      <div className="sbp-preview">{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</div>
-      <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
+      <SbBlockView id={p.id} Preview={Preview} />
+      <p className="note">
+        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다(원본: {sbSource.name}). 디스크립션은 BSS/BO 통합 디스크립션 가이드 v0.5 형식의 1차 초안이고, 번호 배지는 디스크립션 번호와 같은 요소를 가리킵니다. <span className="sbv-ai">AI 판단</span>은 스펙에 근거가 없어 AI가 정한 줄, <span className="sbv-tbd">추후 결정</span>은 (TBD) 줄이 있는 항목입니다.
+      </p>
 
       <h2>설명</h2>
       {secs === null ? (
@@ -144,8 +148,6 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       ) : (
         <Description id={p.id} secs={secs} />
       )}
-
-      <SbDescription id={p.id} />
 
       <h2>DS라이브러리 연결</h2>
       <dl className="kv">
@@ -182,75 +184,34 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   );
 }
 
-/** 디스크립션 줄: 태그 줄 · 서브태그 · [버튼] · '값' · "문구" · (TBD)를 구분해 보이게 */
-function DescLine({ l }: { l: string }) {
-  const s = l.trim();
-  if (!s) return <div className="sbp-d-gap" />;
-  if (/^<[^>]+>$/.test(s)) return <div className="sbp-d-tag">{s}</div>;
-  const depth = l.length - l.trimStart().length >= 2 ? ' sbp-d-sub' : '';
-  const tbd = /\(TBD\)/.test(s) ? ' sbp-d-tbd' : '';
-  const ai = s.match(/^(.*?)\s*\(AI 판단(?::\s*(묶음 전체))?\)$/);
-  if (ai)
-    return (
-      <div className={`sbp-d-line sbp-d-ailine${depth}${tbd}`}>
-        {ai[1]} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
-      </div>
-    );
-  return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
-}
-
-/** 디스크립션 1차 초안 표 (Num. / Description) + 복사 */
-function SbDescription({ id }: { id: string }) {
+/** 미리보기(번호 배지) + 번호 · 디스크립션 (SB Studio 화면 보기와 같은 짜임) */
+function SbBlockView({ id, Preview }: { id: string; Preview?: React.ComponentType }) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
+  const [marks, setMarks] = useState<SbMarks>({});
   useEffect(() => {
     let on = true;
     setRows(undefined);
+    setMarks({});
     loadDescriptions().then((m) => on && setRows(m[id] || null));
+    loadMarks().then((m) => on && setMarks((m[id] || {}) as SbMarks));
     return () => {
       on = false;
     };
   }, [id]);
-  if (rows === null) return null;
-  const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (rows) copyText(descText(rows), e.currentTarget.closest('section, div'));
-  };
+  const p = sbPatterns.find((x) => x.id === id);
   return (
-    <>
-      <h2>디스크립션</h2>
-      <p className="note">
-        1차 초안입니다. BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요.{' '}
-        <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
-          복사
-        </button>
-      </p>
-      {rows === undefined ? (
-        <p className="note">불러오는 중…</p>
-      ) : (
-        <div className="table-wrap">
-          <table className="data sbp-desc">
-            <thead>
-              <tr>
-                <th>Num.</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.num}>
-                  <td className="mono">{r.num}</td>
-                  <td>
-                    <b className="sbp-d-title">{r.title}</b>
-                    {r.body.split('\n').map((l, i) => (
-                      <DescLine key={i} l={l} />
-                    ))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
+    <SbViewer
+      Preview={Preview}
+      rows={rows}
+      marks={marks}
+      head={
+        <>
+          <b>디스크립션</b>
+          <span className="mono">{p?.id}</span>
+        </>
+      }
+      onCopy={(el) => rows && copyText(descText(rows), el.closest('section, div'))}
+    />
   );
 }
 
