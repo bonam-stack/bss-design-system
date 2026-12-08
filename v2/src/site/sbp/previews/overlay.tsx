@@ -9,7 +9,7 @@ import {
   Badge,
   Button,
   Callout,
-  DateField,
+  DatePicker,
   Dialog,
   GridCell,
   GridHeader,
@@ -249,7 +249,7 @@ export const overlay: Record<string, FC> = {
           <Stack gap={20} style={{ padding: tok('space-16') }}>
             <TextField size="large" label="신청자명" showLabel importance="required" showRequired placeholder="신청자명 입력" width="100%" />
             <Select size="large" label="증빙자료 유형" showLabel importance="required" showRequired state="selected" options={['사업자등록증', '법인등기부등본', '신분증 사본']} defaultValue="사업자등록증" width="100%" showScrollbar={false} />
-            <DateField mode="date" size="large" label="발급일" showLabel importance="required" placeholder="YYYY.MM.DD" width="100%" />
+            <DatePicker showCalendar={false} mode="date" size="large" label="발급일" showLabel importance="required" width="100%" style={{ width: '100%' }} />
           </Stack>
           {n(
             '1-4',
@@ -278,7 +278,7 @@ export const overlay: Record<string, FC> = {
             <FieldLabel>성별</FieldLabel>
             <RadioGroup size="medium" defaultValue="f" options={[{ value: 'm', label: '남' }, { value: 'f', label: '여' }]} aria-label="성별" />
           </Stack>
-          <DateField mode="date" size="medium" label="생년월일" showLabel importance="required" defaultValue={{ date: '2026.08.12' }} width="100%" />
+          <DatePicker showCalendar={false} mode="date" size="medium" label="생년월일" showLabel importance="required" defaultValue={{ date: '2026.08.12' }} width="100%" style={{ width: '100%' }} />
           <TextField size="medium" label="휴대폰" showLabel placeholder="'-' 없이 입력" width="100%" />
         </div>
       ),

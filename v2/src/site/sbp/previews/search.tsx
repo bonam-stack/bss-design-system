@@ -1,6 +1,6 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Button, Callout, DateField, FilterChip, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
+import { Accordion, Button, Callout, DatePicker, FilterChip, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
 import { Card, Mock, N, Row, Stack, Text, VLine } from '../kit';
 
 /** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,
@@ -326,7 +326,7 @@ export const search: Record<string, FC> = {
             collapsed(
               <>
                 {req('강남지사', '지사 선택')}
-                <DateField size="medium" mode="dateRange" importance="required" invalid showHelperText helperText="조회 기간을 입력해 주세요." />
+                <DatePicker showCalendar={false} size="medium" mode="dateRange" importance="required" invalid showHelperText helperText="조회 기간을 입력해 주세요." />
                 {req(null, '매장 선택', '매장을 선택해 주세요.')}
               </>,
               true,
@@ -595,10 +595,10 @@ export const search: Record<string, FC> = {
     // → 필터 상태 줄(적용 상태 칩 + 전체 해제, 또는 즉시 적용). 오류는 해당 컨트롤 아래 helperText
     const sf = (ph = '명칭∙코드 검색') => <SearchField size="medium" placeholder={ph} width={w(5)} />;
     const df = (p: { from?: string; to?: string; err?: string } = {}) => (
-      <DateField
+      <DatePicker
+        showCalendar={false}
         size="medium"
         mode="dateRange"
-        state={p.from ? 'entered' : undefined}
         defaultValue={p.from ? { date: p.from, endDate: p.to } : undefined}
         invalid={!!p.err}
         showHelperText={!!p.err}
@@ -698,10 +698,10 @@ export const search: Record<string, FC> = {
       <Select size="medium" state={v ? 'selected' : 'default'} options={['개인', '법인', '외국인', '공공기관']} defaultValue={v} valueText={text} placeholder={ph} width={w(3)} showScrollbar={false} />
     );
     const df = (p: { from?: string; to?: string; err?: string } = {}) => (
-      <DateField
+      <DatePicker
+        showCalendar={false}
         size="medium"
         mode="dateRange"
-        state={p.from ? 'entered' : undefined}
         defaultValue={p.from ? { date: p.from, endDate: p.to } : undefined}
         invalid={!!p.err}
         showHelperText={!!p.err}
