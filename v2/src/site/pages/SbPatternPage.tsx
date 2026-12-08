@@ -223,10 +223,10 @@ const drawerDefault = () => {
   } catch {
     /* 저장소를 못 쓰면 화면 폭으로 */
   }
-  return saved ? saved === '1' : window.matchMedia('(min-width: 1100px)').matches;
+  return saved ? saved === '1' : window.matchMedia('(min-width: 1280px)').matches;
 };
 
-/** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 왼쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
+/** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 오른쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
 function SbDescription({ id }: { id: string }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
