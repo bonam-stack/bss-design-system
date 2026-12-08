@@ -256,11 +256,25 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       });
       setMarks(out);
     };
+    // 크기 바뀜 · 늦게 그려지는 조각(Pin 등 재어서 붙이는 상자) · 글꼴 로드 뒤에 다시 잰다 (한 프레임에 한 번)
+    let raf = 0;
+    const later = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
     measure();
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(later);
     ro.observe(el);
-    document.fonts?.ready.then(measure);
-    return () => ro.disconnect();
+    const mo = new MutationObserver((list) => {
+      if (list.some((m) => !layer.current?.contains(m.target))) later();
+    });
+    mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'aria-expanded'] });
+    document.fonts?.ready.then(later);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+    };
   }, [show]);
   return (
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
