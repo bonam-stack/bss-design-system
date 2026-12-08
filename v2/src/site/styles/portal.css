@@ -778,3 +778,7 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-d-sub { padding-left: 14px; color: var(--fg-muted); }
 .sbp-d-tbd { color: var(--warn, #b45309); }
 .sbp-d-gap { height: 8px; }
+.sbp-d-ailine { background: #f4f1ff; border-radius: 4px; margin: 0 -4px; padding-left: 4px; padding-right: 4px; }
+.sbp-d-ailine.sbp-d-sub { padding-left: 18px; }
+.sbp-d-ai { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #5b3fd6; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 1px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .sbp-d-ailine { background: #24234a; } .sbp-d-ai { background: #a9a6ff; color: #111318; } }
