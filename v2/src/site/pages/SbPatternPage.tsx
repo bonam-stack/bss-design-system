@@ -284,7 +284,7 @@ const caseName = (cap: string) => cap.split(/ · | — /)[0];
 function NumMarks({ show, active }: { show: boolean; active: string | null }) {
   // 자기 부모(미리보기 상자)를 잰다 (부모 ref는 자식 효과보다 늦게 붙어 쓰지 않는다)
   const layer = useRef<HTMLDivElement>(null);
-  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number; dx: number }[]>([]);
+  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number; dx: number; dy: number }[]>([]);
   useLayoutEffect(() => {
     const el = layer.current?.parentElement;
     if (!el || !show) {
@@ -293,7 +293,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     }
     const measure = () => {
       const base = el.getBoundingClientRect();
-      const out: { n: string; x: number; y: number; w: number; h: number; dx: number }[] = [];
+      const out: { n: string; x: number; y: number; w: number; h: number; dx: number; dy: number }[] = [];
       el.querySelectorAll<HTMLElement>('[data-sbp-n]').forEach((m) => {
         // 자식이 상자 없는 번호 표시(display: contents)면 그 안까지 들어가 잰다 (번호 안에 하위 번호를 둔 경우)
         const boxes = (p: Element): DOMRect[] => [...p.children].flatMap((c) => (getComputedStyle(c).display === 'contents' ? boxes(c) : [c.getBoundingClientRect()]));
@@ -301,20 +301,50 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
         if (!rs.length) return;
         const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
         const r = Math.max(...rs.map((q) => q.right)), b = Math.max(...rs.map((q) => q.bottom));
-        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t, dx: 0 });
+        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t, dx: 0, dy: 0 });
       });
-      // 배지가 앞 배지(상위 번호 등)와 같은 자리에 겹치면 오른쪽으로 비켜 놓는다 (배지 폭은 글자 수로 어림)
-      const bw = (n: string) => Math.max(18, 8 + n.length * 7);
-      const placed: { l: number; r: number; t: number }[] = [];
+      // 배지 자리 정하기: 기본은 상자 왼쪽 위. 다른 배지 · 글자 · 아이콘 · 입력 요소를 가리면
+      // 위 줄에서 오른쪽으로 밀기 → 상자 왼쪽 바깥 → 오른쪽 바깥 → 한 줄 더 위 순서로 빈 자리를 찾는다 (배지 폭은 글자 수로 어림)
+      type R = { l: number; t: number; r: number; b: number };
+      const BH = 18, bw = (n: string) => Math.max(18, 8 + n.length * 7);
+      const hitArea = (a: R, c: R) => Math.max(0, Math.min(a.r, c.r) - Math.max(a.l, c.l)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.t, c.t));
+      const rel = (q: DOMRect): R => ({ l: q.left - base.left, t: q.top - base.top, r: q.right - base.left, b: q.bottom - base.top });
+      // 가리면 안 되는 것: 글자 줄 · 아이콘 · 입력 요소 (번호 층은 뺀다)
+      const ink: R[] = [];
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let tn = walk.nextNode(); tn; tn = walk.nextNode()) {
+        if (!tn.textContent?.trim() || layer.current?.contains(tn)) continue;
+        const rg = document.createRange();
+        rg.selectNodeContents(tn);
+        for (const q of rg.getClientRects()) if (q.width && q.height) ink.push(rel(q));
+      }
+      el.querySelectorAll('svg, input, img, textarea, select').forEach((x) => {
+        if (layer.current?.contains(x)) return;
+        const q = x.getBoundingClientRect();
+        if (q.width && q.height) ink.push(rel(q));
+      });
+      const boxR = (m: (typeof out)[number]): R => ({ l: m.x, t: m.y, r: m.x + m.w, b: m.y + m.h });
+      const inside = (a: R, c: R) => c.l <= a.l + 1 && c.t <= a.t + 1 && c.r >= a.r - 1 && c.b >= a.b - 1;
+      const placed: R[] = out.filter((m) => !m.n.includes('-')).map((m) => ({ l: m.x - 30, t: m.y - 1, r: m.x - 30 + bw(m.n), b: m.y - 1 + BH }));
       for (const mk of out) {
         if (!mk.n.includes('-')) continue;
-        for (;;) {
-          const l = mk.x + mk.dx, r = l + bw(mk.n);
-          const hit = placed.find((q) => Math.abs(q.t - mk.y) < 18 && l < q.r + 2 && r > q.l - 2);
-          if (!hit) break;
-          mk.dx = hit.r + 4 - mk.x;
+        const me = boxR(mk), w = bw(mk.n);
+        const cands: [number, number][] = [[0, 0]];
+        for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
+        cands.push([-w - 4 + 1, BH + 2], [mk.w + 4 + 1, BH + 2], [0, -BH - 2]);
+        let best: [number, number] = [0, 0], bestCost = Infinity;
+        for (const [dx, dy] of cands) {
+          const a: R = { l: mk.x - 1 + dx, t: mk.y - 20 + dy, r: mk.x - 1 + dx + w, b: mk.y - 20 + dy + BH };
+          const pad: R = { l: a.l - 2, t: a.t - 2, r: a.r + 2, b: a.b + 2 };
+          let cost = 0;
+          for (const q of placed) cost += hitArea(pad, q) * 100;
+          for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
+          if (a.l < 0 || a.t < 0 || a.r > base.width) cost += 1e6;
+          if (cost < bestCost) [best, bestCost] = [[dx, dy], cost];
+          if (!cost) break;
         }
-        placed.push({ l: mk.x + mk.dx, r: mk.x + mk.dx + bw(mk.n), t: mk.y });
+        [mk.dx, mk.dy] = best;
+        placed.push({ l: mk.x - 1 + best[0], t: mk.y - 20 + best[1], r: mk.x - 1 + best[0] + w, b: mk.y - 20 + best[1] + BH });
       }
       setMarks(out);
     };
@@ -342,7 +372,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
       {marks.map((m, i) => (
         <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
-          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx ? { left: m.dx - 1 } : undefined}>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx || m.dy ? { left: m.dx - 1, top: m.dy - 20 } : undefined}>
             {m.n}
           </b>
         </span>
