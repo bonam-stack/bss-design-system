@@ -68,8 +68,6 @@
   --sb-st-orange-bg: #FFF2EB;  --sb-st-orange-fg: #C2531F;
   --sb-st-yellow-bg: #FFF7DD;  --sb-st-yellow-fg: #625337;
   --sb-st-red-bg: #FCEFEF;     --sb-st-red-fg: #A23E33;
-  --sb-st-purple-l-bg: #F4F0FC;  --sb-st-purple-l-fg: #5E3B9B;  /* 연보라 원색 — 다크에서도 밝은 SB 화면 카드 안에서 씀 */
-  --sb-st-purple-bg: var(--sb-st-purple-l-bg);  --sb-st-purple-fg: var(--sb-st-purple-l-fg);  /* 화면 정보 표 '제공 채널'(12/07 댓글 '연보라 · 다른 상태 뱃지랑 어울리게') */
   --badge-basic-success-color-bg-default: var(--sb-st-blue-bg);  /* 완료 · 독립 검수 충족 */
   --badge-basic-success-color-fg-default: var(--sb-st-blue-fg);
   --badge-basic-info-color-bg-default: var(--sb-st-orange-bg);  /* 진행 중 · AI · 검수 중 */
@@ -135,7 +133,6 @@
   --sb-st-orange-bg: #3A2A21;  --sb-st-orange-fg: #F2A57C;
   --sb-st-yellow-bg: #35301F;  --sb-st-yellow-fg: #E5D29B;
   --sb-st-red-bg: #3B2424;     --sb-st-red-fg: #E79C93;
-  --sb-st-purple-bg: #2C2640;  --sb-st-purple-fg: #B9A3E8;
 }
 
 /* 9-3. 부분 범위

@@ -31,12 +31,6 @@ html body #vw-b .screen:has(> .mk-sx-info) > .sc-main§ { background: var(--colo
   html body #shell.shell:not(.mk-cx) > #vw-dim.vw-dim§ { display: none !important; }
 }
 
-/* 화면 정보 표 '제공 채널' 배지 — 연보라(12/07 컨펌 페이지 댓글 4e4db765 '여기 연보라색으로' → '더 연하게' → '다른 상태 뱃지랑 잘 어울리는 값')
-   모양은 DS Badge basic highlight(빌드 5단계가 success → highlight) 그대로, 색만 스튜디오 상태 뱃지 톤(--sb-st-purple-*, 9-1 · 9-2).
-   SB 화면 카드(.screen)는 다크에서도 밝은 바탕이라 원색(-l-), 카드 밖(노드형)은 테마를 따름 */
-html body .mk-sx-info .s5-chb.ds-badge--highlight§ { --badge-basic-highlight-color-bg-default: var(--sb-st-purple-bg); --badge-basic-highlight-color-fg-default: var(--sb-st-purple-fg); }
-html body .screen .mk-sx-info .s5-chb.ds-badge--highlight§ { --badge-basic-highlight-color-bg-default: var(--sb-st-purple-l-bg); --badge-basic-highlight-color-fg-default: var(--sb-st-purple-l-fg); }
-
 /* 머리에 붙는 창(계정 정보 · 내 알림 · 자동 저장)의 윗선을 뒤 카드(SB 화면 · 에이전트 대화) 윗선 = 머리 아래(--s4-hd)에 맞춤
    12/07 컨펌 페이지 댓글 19a0d56b '위쪽으로 좀 더 올라와질까? 뒤에 백라인이랑 안 맞아 보여서'(전: 머리 + 8 → 카드보다 8 아래)
    아래 끝은 그대로(화면 아래에서 16) */
