@@ -783,27 +783,31 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-d-ai { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #5b3fd6; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 1px; white-space: nowrap; }
 @media (prefers-color-scheme: dark) { .sbp-d-ailine { background: #24234a; } .sbp-d-ai { background: #a9a6ff; color: #111318; } }
 /* SB 블록 디스크립션: 오른쪽 서랍 (미리보기를 보며 번호별 설명을 나란히) */
-:root { --sbp-drawer-w: clamp(360px, 34vw, 520px); }
+:root { --sbp-drawer-w: clamp(340px, 30vw, 460px); }
 .sbp-desc-open { margin: 8px 0 0; }
 .sbp-desc-open .btn2 { display: inline-flex; align-items: center; gap: 6px; }
-.sbp-drawer { position: fixed; z-index: 40; right: 0; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); bottom: 0; width: min(var(--sbp-drawer-w), 92vw); display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--shell-line); box-shadow: -8px 0 32px rgb(0 0 0 / 0.12); animation: sbp-drawer-in .18s ease-out; }
+/* 디스크립션: 본문 위에 떠 있는 창 (본문 폭은 그대로). 처음 자리 = 오른쪽 위, 끌어 옮기면 left · top · width · height를 직접 준다 */
+.sbp-drawer { position: fixed; z-index: 40; right: 16px; top: calc(var(--topbar-h) + 12px + env(safe-area-inset-top, 0px)); bottom: 16px; width: min(var(--sbp-drawer-w), calc(100vw - 32px)); display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--shell-line); border-radius: 12px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08); overflow: hidden; animation: sbp-drawer-in .18s ease-out; }
 .sbp-drawer[hidden] { display: none; }
-@keyframes sbp-drawer-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sbp-drawer.folded { bottom: auto; height: auto; }
+@keyframes sbp-drawer-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sbp-drawer { animation: none; } }
-.sbp-drawer-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--shell-line); }
-.sbp-drawer-head b { font-size: 16px; }
-.sbp-drawer-sub { margin-right: auto; font-size: 12px; color: var(--shell-muted); }
-.sbp-drawer-x { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px; background: none; color: var(--fg); cursor: pointer; }
+.sbp-drawer-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--shell-line); cursor: move; user-select: none; touch-action: none; }
+.sbp-drawer.folded .sbp-drawer-head { border-bottom: 0; }
+.sbp-drawer-head button { cursor: pointer; }
+.sbp-drawer-head b { font-size: 16px; white-space: nowrap; flex-shrink: 0; }
+.sbp-drawer-sub { margin-right: auto; font-size: 12px; color: var(--shell-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sbp-drawer-x { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px; background: none; color: var(--fg); cursor: pointer; }
 .sbp-drawer-x:hover { background: var(--shell-sel); }
 .sbp-drawer-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 24px; }
+.sbp-drawer-body[hidden] { display: none; }
 .sbp-drawer-body .sbp-desc { width: 100%; }
-/* 넓은 화면: 서랍이 목차 자리를 차지하고 본문은 그 왼쪽에 (왼쪽 메뉴는 그대로) */
-@media (min-width: 1280px) {
-  body.sbp-drawer-on .layout { margin-right: var(--sbp-drawer-w); grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
-  body.sbp-drawer-on .layout.nav-hidden { grid-template-columns: 0 minmax(0, 1fr); }
-  body.sbp-drawer-on .toc { display: none; }
-  body.sbp-drawer-on .sbp-drawer { box-shadow: none; }
-}
+/* 크기 바꾸기: 아래 두 모서리 */
+.sbp-drawer-grip { position: absolute; bottom: 0; width: 16px; height: 16px; touch-action: none; z-index: 1; }
+.sbp-drawer-grip.sw { left: 0; cursor: nesw-resize; }
+.sbp-drawer-grip.se { right: 0; cursor: nwse-resize; }
+.sbp-drawer-grip.se::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px; border-right: 2px solid var(--shell-muted); border-bottom: 2px solid var(--shell-muted); border-bottom-right-radius: 2px; opacity: .6; }
+.sbp-drawer.folded .sbp-drawer-grip { display: none; }
 /* 미리보기 위 디스크립션 번호 (서랍의 '번호 켬'). 배지는 영역 테두리 바로 위(바깥)에 앉혀 첫 글자를 가리지 않는다 */
 .sbp-preview { position: relative; }
 .sbp-marks { position: absolute; inset: 0; pointer-events: none; }

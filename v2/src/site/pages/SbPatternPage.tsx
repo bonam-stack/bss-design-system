@@ -366,7 +366,7 @@ function useDescRows(id: string) {
 }
 
 const DRAWER_KEY = 'bss-ds-v2.sbp-desc-open';
-/** 처음 상태: 고른 적이 있으면 그대로, 없으면 넓은 화면(본문을 밀어 나란히 보이는 폭)에서만 열어 둔다 */
+/** 처음 상태: 고른 적이 있으면 그대로, 없으면 떠 있는 창이 미리보기를 거의 가리지 않는 넓은 화면에서만 열어 둔다 */
 const drawerDefault = () => {
   let saved: string | null = null;
   try {
@@ -374,15 +374,100 @@ const drawerDefault = () => {
   } catch {
     /* 저장소를 못 쓰면 화면 폭으로 */
   }
-  return saved ? saved === '1' : window.matchMedia('(min-width: 1280px)').matches;
+  return saved ? saved === '1' : window.matchMedia('(min-width: 1680px)').matches;
 };
 
-/** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 오른쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
+const WIN_KEY = 'bss-ds-v2.sbp-desc-win';
+type Win = { x: number; y: number; w: number; h: number };
+const WIN_MIN = { w: 320, h: 200 };
+/** 창 전체가 화면 안에 있게 (크기 바꾸는 모서리까지 늘 손이 닿게) */
+const clampWin = (r: Win): Win => {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const w = Math.max(WIN_MIN.w, Math.min(r.w, vw - 16)), h = Math.max(WIN_MIN.h, Math.min(r.h, vh - 16));
+  return { w, h, x: Math.max(8, Math.min(r.x, vw - w - 8)), y: Math.max(8, Math.min(r.y, vh - h - 8)) };
+};
+const winSaved = (): Win | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(WIN_KEY) || 'null');
+    return v && [v.x, v.y, v.w, v.h].every((n) => typeof n === 'number') ? clampWin(v) : null;
+  } catch {
+    return null;
+  }
+};
+const winSave = (r: Win | null) => {
+  try {
+    if (r) localStorage.setItem(WIN_KEY, JSON.stringify(r));
+    else localStorage.removeItem(WIN_KEY);
+  } catch {
+    /* 저장 못 해도 지금 화면에는 적용 */
+  }
+};
+
+/**
+ * 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 떠 있는 창. 본문 폭을 줄이지 않고 위에 뜬다.
+ * 머리 줄을 끌어 옮기고, 아래 두 모서리를 끌어 크기를 바꾸며, 접으면 머리 줄만 남는다. 머리 줄을 두 번 누르면 처음 자리로. 위치 · 크기는 브라우저에 기억
+ */
 function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
   const [sel, setSel] = useState<string | null>(null);
   const body = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLElement>(null);
+  const [win, setWin] = useState<Win | null>(winSaved);
+  const [folded, setFolded] = useState(false);
+  // 창 폭이 바뀌면 화면 안으로 다시 맞춘다
+  useEffect(() => {
+    const fit = () => setWin((r) => (r ? clampWin(r) : r));
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+  /** 끌기: 'move' = 옮기기, 'sw' · 'se' = 왼쪽 아래 · 오른쪽 아래 모서리로 크기 바꾸기 */
+  const drag = (mode: 'move' | 'sw' | 'se') => (e: React.PointerEvent<HTMLElement>) => {
+    if (e.button !== 0 || (mode === 'move' && (e.target as HTMLElement).closest('button'))) return;
+    const el = box.current;
+    if (!el) return;
+    e.preventDefault();
+    const a = el.getBoundingClientRect();
+    const start: Win = { x: a.left, y: a.top, w: a.width, h: a.height };
+    const sx = e.clientX, sy = e.clientY;
+    const t = e.currentTarget;
+    t.setPointerCapture(e.pointerId);
+    let last = start;
+    const move = (ev: PointerEvent) => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      const r =
+        mode === 'move'
+          ? { ...start, x: start.x + dx, y: start.y + dy }
+          : mode === 'se'
+            ? { ...start, w: start.w + dx, h: start.h + dy }
+            : { ...start, x: start.x + Math.min(dx, start.w - WIN_MIN.w), w: start.w - dx, h: start.h + dy };
+      if (mode !== 'move') {
+        // 크기를 바꿀 때는 자리를 밀지 않고 화면 끝까지만 늘린다
+        const vw = window.innerWidth, vh = window.innerHeight;
+        r.h = Math.max(WIN_MIN.h, Math.min(r.h, vh - r.y - 8));
+        if (mode === 'se') r.w = Math.max(WIN_MIN.w, Math.min(r.w, vw - r.x - 8));
+        else if (r.x < 8) {
+          r.w -= 8 - r.x;
+          r.x = 8;
+        }
+      }
+      last = clampWin(r);
+      setWin(last);
+    };
+    const up = () => {
+      t.removeEventListener('pointermove', move);
+      t.removeEventListener('pointerup', up);
+      t.removeEventListener('pointercancel', up);
+      winSave(last);
+    };
+    t.addEventListener('pointermove', move);
+    t.addEventListener('pointerup', up);
+    t.addEventListener('pointercancel', up);
+  };
+  const resetWin = () => {
+    setWin(null);
+    winSave(null);
+  };
   const setOpen = (v: boolean) => {
     setOpenState(v);
     try {
@@ -391,12 +476,6 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
       /* 저장 못 해도 지금 화면에는 적용 */
     }
   };
-  // 넓은 화면에서는 서랍이 본문을 오른쪽으로 밀어 미리보기와 나란히 보인다 (CSS: body.sbp-drawer-on)
-  useEffect(() => {
-    const on = open && rows !== null;
-    document.body.classList.toggle('sbp-drawer-on', on);
-    return () => document.body.classList.remove('sbp-drawer-on');
-  }, [open, rows]);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -408,6 +487,7 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
     const on = (e: Event) => {
       const n = (e as CustomEvent<string>).detail;
       setOpen(true);
+      setFolded(false);
       setSel(n);
       setActive(n);
       requestAnimationFrame(() => {
@@ -431,8 +511,15 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
           디스크립션{rows ? ` ${rows.length}행` : ''} {open ? '닫기' : '열기'}
         </button>
       </p>
-      <aside id="sbp-desc-drawer" className={`sbp-drawer${open ? ' open' : ''}`} aria-label="디스크립션" hidden={!open}>
-        <div className="sbp-drawer-head">
+      <aside
+        id="sbp-desc-drawer"
+        ref={box}
+        className={`sbp-drawer${open ? ' open' : ''}${folded ? ' folded' : ''}`}
+        aria-label="디스크립션"
+        hidden={!open}
+        style={win ? { left: win.x, top: win.y, width: win.w, height: folded ? undefined : win.h, right: 'auto', bottom: 'auto' } : undefined}
+      >
+        <div className="sbp-drawer-head" onPointerDown={drag('move')} onDoubleClick={(e) => !(e.target as HTMLElement).closest('button') && resetWin()} title="끌어서 옮기기 · 두 번 누르면 처음 자리로">
           <b>디스크립션</b>
           <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
           <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
@@ -441,11 +528,14 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
           <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
             복사
           </button>
+          <button type="button" className="sbp-drawer-x" aria-label={folded ? '디스크립션 펼치기' : '디스크립션 접기'} aria-expanded={!folded} title={folded ? '펼치기' : '접기'} onClick={() => setFolded(!folded)}>
+            <Icon name={folded ? 'line/chevron-down' : 'line/chevron-up'} size={16} />
+          </button>
           <button type="button" className="sbp-drawer-x" aria-label="디스크립션 닫기" onClick={() => setOpen(false)}>
             <Icon name="line/close" size={16} />
           </button>
         </div>
-        <div className="sbp-drawer-body" ref={body}>
+        <div className="sbp-drawer-body" ref={body} hidden={folded}>
           <p className="note">
             BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요. <span className="sbp-d-tbdb">추후 결정</span>은 (TBD) 줄이 있는 행입니다. 미리보기 번호 배지나 [@번호]를 누르면 그 행으로 갑니다.
           </p>
@@ -480,6 +570,8 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
             </table>
           )}
         </div>
+        <span className="sbp-drawer-grip sw" aria-hidden="true" onPointerDown={drag('sw')} />
+        <span className="sbp-drawer-grip se" aria-hidden="true" onPointerDown={drag('se')} />
       </aside>
     </>
   );
