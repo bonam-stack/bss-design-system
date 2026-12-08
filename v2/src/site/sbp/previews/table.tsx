@@ -136,8 +136,6 @@ const ColMarks = ({ ns, rows = '1 / -1' }: { ns: string[]; rows?: string }) => (
     {ns.map((n, i) => (n ? <Area key={n} n={n} col={String(i + 1)} row={rows} /> : null))}
   </>
 );
-/** 헤더 정렬 번호 자리: 정렬 중인 열(헤더 제목)의 정렬 버튼 */
-const sortAt = (n: string, label: string): Mark => [n, `[data-col="${label}"] [data-part="sortButton"]`, 'sort'];
 
 // ---------- 표 조각 (GridHeader · GridCell · GridRowHeader를 CSS grid에 직접 배치) ----------
 
@@ -408,7 +406,7 @@ export const table: Record<string, FC> = {
   table_basic: () => {
     // 스펙 기본 예시: No.(가운데, 정렬 없음) → 코드 → 상품명(가변) → 담당자 → 상태(가운데, 배지) → 등록일(내림차순 정렬 중) → 월 요금(원)(오른쪽)
     const basic = (
-      <Pin marks={[sortAt('1-10', '등록일')]}>
+      <Pin marks={[]}>
         <Card pad={0} style={{ overflow: 'hidden' }}>
           <Table
             cols={[
@@ -522,7 +520,7 @@ export const table: Record<string, FC> = {
           />
         </div>
         {region('1-6')}
-        <QuickAction n="1-8">
+        <QuickAction n="1-7">
           <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
           <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
         </QuickAction>
@@ -537,7 +535,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 기본 · 로그 조회 · 고정열 2개 + 스크롤열(발생시각 내림차순 정렬 중), 2행 마우스 오버 시 보이는 오른쪽 끝에 퀵 액션',
-            <Pin marks={[sortAt('1-7', '발생시각')]} style={{ marginTop: tok('space-32') }}>
+            <Pin marks={[]} style={{ marginTop: tok('space-32') }}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
                   {fixed}
@@ -780,7 +778,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 부분 선택 · 2건 선택(헤더 부분 선택), 4행은 선택 불가(비활성), 등록일 내림차순 정렬 중',
-            <Pin marks={[sortAt('1-9', '등록일')]}>
+            <Pin marks={[]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={[
@@ -843,7 +841,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 그룹 하나 펼침 · A2 펼침(항목 4개), A3 · A4 · A1 접힘, 합계 내림차순 정렬 중, 증감 열은 부호 + 색',
-            <Pin marks={[sortAt('1-9', '합계')]}>
+            <Pin marks={[]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={cols}
@@ -965,7 +963,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 일부 펼침 · 영업본부 › 수도권지사 · 중부지사 펼침, 영남지사 · 기술본부 · 고객경험본부 접힘, 구성원수 내림차순 정렬 중',
-            <Pin marks={[sortAt('1-9', '구성원수')]}>
+            <Pin marks={[]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={[
