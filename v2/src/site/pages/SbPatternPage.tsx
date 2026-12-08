@@ -2,7 +2,7 @@
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CodeLink, Head, joinNodes } from '../ui';
+import { CodeLink, CopyBtn, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
 import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
@@ -173,6 +173,26 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
         <dt>쓰는 DS 컴포넌트</dt>
         <dd>{comps.length ? <span className="sbp-chips">{comps.map((c) => <DsComp key={c} name={c} />)}</span> : '없음 (다른 SB 블록을 조합)'}</dd>
+        {p.figmaKeys ? (
+          <>
+            <dt>컴포넌트 키</dt>
+            <dd>
+              <ul className="sbp-keys">
+                {Object.entries(p.figmaKeys.components).map(([n, c]) => (
+                  <li key={n}>
+                    <span>{c.name}</span> <CopyBtn value={c.key} />
+                  </li>
+                ))}
+                {p.figmaKeys.block ? (
+                  <li>
+                    <span>블록 마스터 {p.figmaKeys.block.name}</span> <CopyBtn value={p.figmaKeys.block.key} />
+                  </li>
+                ) : null}
+              </ul>
+              <span className="note">{p.figmaKeys.verified}</span>
+            </dd>
+          </>
+        ) : null}
         {p.subpatterns.length ? (
           <>
             <dt>안에 넣는 SB 블록</dt>

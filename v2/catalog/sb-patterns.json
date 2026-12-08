@@ -121,7 +121,16 @@
     "브레드크럼",
     "메뉴위치",
     "로케이션"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "breadcrumb": {
+      "name": "Breadcrumb",
+      "key": "20b86f71ddf1b569c84ef5d3b40a786996227b1f"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/contextbar_basic 카드와 화면 비교: 문구만 다름"
+   }
   },
   {
    "id": "contextbar_sub",
@@ -138,7 +147,20 @@
     "컨텍스트바",
     "이전버튼",
     "이전페이지로이동"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "breadcrumb": {
+      "name": "Breadcrumb",
+      "key": "20b86f71ddf1b569c84ef5d3b40a786996227b1f"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/contextbar_sub 카드와 화면 비교: 문구만 다름"
+   }
   },
   {
    "id": "page_title",
@@ -153,7 +175,15 @@
     "페이지 타이틀",
     "제목",
     "메뉴명"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {},
+    "block": {
+     "name": "[#b-ps-pageTitle]",
+     "key": "631b8c661f13de4948981262022afc01d2dc511e"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/page_title 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "page_callout",
@@ -207,7 +237,16 @@
     "하단보조버튼",
     "하단보조기능",
     "하단CTA"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/action_bottom 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "form_input",
@@ -245,7 +284,16 @@
    ],
    "keywords": [
     "옮겨담기"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/form_input_transfer 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "form_preview",
@@ -265,7 +313,28 @@
     "확인폼",
     "미리보기모듈",
     "확인모듈"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "callout": {
+      "name": "Callout",
+      "key": "8de3cf1a79035fb829f509c51d417d8d509a4c1d"
+     },
+     "tableHeader": {
+      "name": "TableHeader",
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b"
+     },
+     "tableCell": {
+      "name": "TableCell",
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/form_preview 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "detail_info",
@@ -283,7 +352,24 @@
     "요약정보",
     "대표정보",
     "조회 대표정보"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "dataItem": {
+      "name": "DataItem",
+      "key": "4972b862d9ec273602880a162a584f6233b8e9aa"
+     },
+     "accordion": {
+      "name": "Accordion",
+      "key": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f"
+     },
+     "divider": {
+      "name": "Divider",
+      "key": "dd7ec6d7821aedbceb2196e892a752da111d28f0"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/detail_info 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_assist",
@@ -319,7 +405,24 @@
     "검색",
     "싱글검색",
     "단일검색"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "searchField": {
+      "name": "SearchField",
+      "key": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "helperText": {
+      "name": "HelperText",
+      "key": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_input 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_multi_toggle",
@@ -342,7 +445,36 @@
     "다수조건선택",
     "펼치기검색조건",
     "펼치기검색"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "helperText": {
+      "name": "HelperText",
+      "key": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42"
+     },
+     "accordion": {
+      "name": "Accordion",
+      "key": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "searchField": {
+      "name": "SearchField",
+      "key": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d"
+     },
+     "dateField": {
+      "name": "DateField",
+      "key": "dbf8bb30d9f374a7db4dc97299e8d49453e29e79"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_multi_toggle 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_multi_wrap",
@@ -382,7 +514,28 @@
     "단일셀렉트검색",
     "단일선택검색",
     "선택검색"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "searchField": {
+      "name": "SearchField",
+      "key": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "helperText": {
+      "name": "HelperText",
+      "key": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_select 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_select_target",
@@ -401,7 +554,32 @@
    "keywords": [
     "검색",
     "업무대상선택검색"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "searchField": {
+      "name": "SearchField",
+      "key": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "scrollbar": {
+      "name": "Scrollbar",
+      "key": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c"
+     },
+     "helperText": {
+      "name": "HelperText",
+      "key": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_select_target 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_sub_assist",
@@ -422,7 +600,36 @@
     "상세검색",
     "컨텐트검색",
     "상세보조검색형"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "searchField": {
+      "name": "SearchField",
+      "key": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "textField": {
+      "name": "TextField",
+      "key": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36"
+     },
+     "removeChip": {
+      "name": "RemoveChip",
+      "key": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3"
+     },
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "filterChip": {
+      "name": "FilterChip",
+      "key": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_sub_assist 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_sub_general",
@@ -461,7 +668,20 @@
    "keywords": [
     "상세조회필터",
     "서브필터"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "filterChip": {
+      "name": "FilterChip",
+      "key": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/search_sub_instant 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "search_sub_multi",
@@ -533,7 +753,32 @@
     "가로스크롤테이블",
     "고정열테이블",
     "고정테이블"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_big 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_form_drag",
@@ -581,7 +826,52 @@
     "행확장편집",
     "행확장수정",
     "펼침수정"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridRowHeader": {
+      "name": "GridRowHeader",
+      "key": "6a0ef9d476ff631b3f7a14c127de6ddb1e3d5648"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     },
+     "textField": {
+      "name": "TextField",
+      "key": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36"
+     },
+     "label": {
+      "name": "Label",
+      "key": "182d9de6180485dd1159a4adf03ec378e4a8a3f4"
+     },
+     "lookupField": {
+      "name": "LookupField",
+      "key": "0114c843699d7f204bdc3200976e629b62cc206f"
+     },
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_form_expand 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_form_inline",
@@ -606,7 +896,40 @@
     "직접수정",
     "인라인편집",
     "인라인수정"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "textField": {
+      "name": "TextField",
+      "key": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36"
+     },
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "lookupField": {
+      "name": "LookupField",
+      "key": "0114c843699d7f204bdc3200976e629b62cc206f"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_form_inline 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_multi_select",
@@ -629,7 +952,44 @@
     "다중선택테이블",
     "멀티선택테이블",
     "멀티선택"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "checkbox": {
+      "name": "Checkbox",
+      "key": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridRowHeader": {
+      "name": "GridRowHeader",
+      "key": "6a0ef9d476ff631b3f7a14c127de6ddb1e3d5648"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "block": {
+     "name": "table-multiSelect",
+     "key": "252aa9969905c86ea34a8c72295769b317e7c2d9"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_multi_select 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_pivot",
@@ -653,7 +1013,44 @@
     "피벗형",
     "집계형묶음",
     "집계형테이블"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridRowHeader": {
+      "name": "GridRowHeader",
+      "key": "6a0ef9d476ff631b3f7a14c127de6ddb1e3d5648"
+     },
+     "itemGridCellTotalLabel": {
+      "name": "Item/GridCell/TotalLabel",
+      "key": "dbd0bd096527b3d48a2380e84b5c791aecb06c84"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellNumber": {
+      "name": "Item/GridCell/Number",
+      "key": "198b0a15a30b61ffd1057609bfdd2816a4933259"
+     },
+     "itemGridCellGroupLabel": {
+      "name": "Item/GridCell/GroupLabel",
+      "key": "4b15e83daa499d0a657b242482d490631a9ba2a5"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_pivot 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_sum",
@@ -676,7 +1073,44 @@
     "테이블",
     "합계형",
     "합계테이블"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "gridRowHeader": {
+      "name": "GridRowHeader",
+      "key": "6a0ef9d476ff631b3f7a14c127de6ddb1e3d5648"
+     },
+     "itemGridCellAverageLabel": {
+      "name": "Item/GridCell/AverageLabel",
+      "key": "ac4c1d0714f81e79ba7acb560f7323859d9b86c6"
+     },
+     "itemGridCellNumber": {
+      "name": "Item/GridCell/Number",
+      "key": "198b0a15a30b61ffd1057609bfdd2816a4933259"
+     },
+     "itemGridCellTotalLabel": {
+      "name": "Item/GridCell/TotalLabel",
+      "key": "dbd0bd096527b3d48a2380e84b5c791aecb06c84"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_sum 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_tree",
@@ -698,7 +1132,40 @@
     "테이블",
     "트리형",
     "묶음형테이블"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "gridHeader": {
+      "name": "GridHeader",
+      "key": "58bc4c44be7d590ccd76fd5d2533453403167dc1"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "gridRowHeader": {
+      "name": "GridRowHeader",
+      "key": "6a0ef9d476ff631b3f7a14c127de6ddb1e3d5648"
+     },
+     "itemGridCellGroupLabel": {
+      "name": "Item/GridCell/GroupLabel",
+      "key": "4b15e83daa499d0a657b242482d490631a9ba2a5"
+     },
+     "gridCell": {
+      "name": "GridCell",
+      "key": "e7820b35b9d7bdedb14fe5f289f368d4d2c5b257"
+     },
+     "itemGridCellText": {
+      "name": "Item/GridCell/Text",
+      "key": "458b078c1b799b9c3c07b07a55588c8b1d97fcee"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_tree 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "table_vertical",
@@ -715,7 +1182,24 @@
    "keywords": [
     "표",
     "테이블형정보구성"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "tableHeader": {
+      "name": "TableHeader",
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b"
+     },
+     "tableCell": {
+      "name": "TableCell",
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/table_vertical 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "tab_anchor",
@@ -764,7 +1248,20 @@
     "탭",
     "페이지탭",
     "전체탭"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "tabs": {
+      "name": "Tabs",
+      "key": "2873d2dfb4937e1649377919bb4c18906b6718e0"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/tab_page 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "statusbar_paging",
@@ -800,7 +1297,20 @@
     "스크롤투로드",
     "더보기",
     "전체펼침"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "divider": {
+      "name": "Divider",
+      "key": "dd7ec6d7821aedbceb2196e892a752da111d28f0"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/statusbar_pivot 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "statusbar_scroll",
@@ -816,7 +1326,16 @@
     "불러오기",
     "스크롤투로드",
     "더보기"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/statusbar_scroll 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "statusbar_tree",
@@ -835,7 +1354,24 @@
     "스크롤투로드",
     "더보기",
     "펼침선택"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "select": {
+      "name": "Select",
+      "key": "5407b25f45acc42c65c379ddd441be69527b5c58"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "skeleton": {
+      "name": "Skeleton",
+      "key": "34867945f3362adce25948bfdc4d1e24c76315d4"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/statusbar_tree 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "popup_fixed",
@@ -853,7 +1389,24 @@
     "팝업",
     "일반팝업",
     "기본팝업"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "modal": {
+      "name": "Modal",
+      "key": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/popup_fixed 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "popup_full",
@@ -870,7 +1423,24 @@
    "keywords": [
     "전체팝업",
     "풀팝업"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "modal": {
+      "name": "Modal",
+      "key": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     },
+     "badge": {
+      "name": "Badge",
+      "key": "c548cfb920533937d99520be8f159be652be0bac"
+     }
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/popup_full 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "sidepanel_basic",
@@ -929,7 +1499,24 @@
     "알럿",
     "시스템알럿",
     "확인용메시지"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "alert": {
+      "name": "Alert",
+      "key": "f4fb66e0cfedabf8a7dd7dbe0af1cf174664fa4b"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "block": {
+     "name": "[#b-ps-alert]",
+     "key": "a32161a15e6320e35e9bcbd937466c561b40a087"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/alert 카드와 화면 비교: 같음"
+   }
   },
   {
    "id": "dialog",
@@ -946,7 +1533,24 @@
     "다이얼로그",
     "의사확인시스템팝업",
     "컨펌시스템팝업"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "dialog": {
+      "name": "Dialog",
+      "key": "120bda9de7ae7a62215adb2f17d6fe1978769b4c"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "block": {
+     "name": "[#b-ps-dialog]",
+     "key": "aa4ec4eb9c05b9344269bef15c35320569de3859"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/dialog 카드와 화면 비교: 문구만 다름"
+   }
   },
   {
    "id": "snackbar",
@@ -961,7 +1565,24 @@
    ],
    "keywords": [
     "스낵바"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "snackbar": {
+      "name": "Snackbar",
+      "key": "691c9f5c65847fa6e41b1862a741ae1fa66c7c01"
+     },
+     "button": {
+      "name": "Button",
+      "key": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a"
+     }
+    },
+    "block": {
+     "name": "[#b-ps-snackbar]",
+     "key": "a4ded410fb506bcb176ca9c8c85e74b1ccfa1391"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/snackbar 카드와 화면 비교: 문구만 다름"
+   }
   },
   {
    "id": "toast",
@@ -978,7 +1599,21 @@
     "토스트메시지",
     "임시알림",
     "알림메시지"
-   ]
+   ],
+   "figmaKeys": {
+    "components": {
+     "toast": {
+      "name": "Toast",
+      "key": "b55ca564347c9c947811a59e70543a80e3d95435"
+     }
+    },
+    "block": {
+     "name": "[#b-ps-toast]",
+     "key": "74eff6365a2feef40e198a5ba4b02433b6ffb163"
+    },
+    "verified": "2026-12-08 · Figma [임시] Block 확인용 sb/toast 카드와 화면 비교: 같음"
+   }
   }
- ]
+ ],
+ "$keys": "figmaKeys: 화면 비교로 Figma와 같다고 확인한 패턴에만. components = 패턴이 쓰는 DS 컴포넌트의 DS 라이브러리(WcoI745J38TaON7iCKcutW) 게시 키, block = Figma [임시] Block 확인용(KYJANg4ttKnVWzJPC9Csge)의 같은 이름 블록 마스터 키"
 }
