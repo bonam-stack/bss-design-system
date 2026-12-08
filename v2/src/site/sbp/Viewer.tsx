@@ -142,12 +142,15 @@ export function SbViewer({ Preview, rows, marks, head, name, vars, onCopy }: { P
     };
   }, [measure]);
 
-  // 배지가 겹치면 옆으로 민다 (같은 모서리에서 시작하는 블록 · 하위 요소)
+  // 배지가 겹치면 먼저 한 줄 위로 쌓고(영역 · 하위 요소가 같은 모서리에서 시작할 때), 그래도 겹치면 옆으로 민다
   const placed: { num: string; x: number; y: number }[] = [];
   for (const b of boxes) {
-    let x = b.x - 6, y = b.y - 10;
     const w = 10 + b.num.length * 7;
-    while (placed.some((p) => Math.abs(p.y - y) < 18 && x < p.x + 10 + p.num.length * 7 + 4 && p.x < x + w)) x += 6;
+    const hit = (x: number, y: number) => placed.find((p) => Math.abs(p.y - y) < 18 && x < p.x + 10 + p.num.length * 7 + 4 && p.x < x + w);
+    let x = b.x - 6, y = b.y - 10;
+    const under = hit(x, y);
+    if (under && !hit(x, under.y - 20)) y = under.y - 20;
+    while (hit(x, y)) x += 6;
     placed.push({ num: b.num, x, y });
   }
 

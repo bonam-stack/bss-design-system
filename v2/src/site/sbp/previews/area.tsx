@@ -431,23 +431,27 @@ export const area: Record<string, FC> = {
         <Card pad={0}>
           <Bar top={false} bottom style={actionBar}>
             <Row gap={12} wrap>
-              <Text size={14}>
-                <Text size={14} weight={600} tone="brand">
-                  {none ? '0건' : '8건'}
-                </Text>{' '}
-                선택됨
-              </Text>
-              {none ? null : <Button type="text" appearance="base" label="선택 해제" />}
+              <span data-mark="count">
+                <Text size={14}>
+                  <Text size={14} weight={600} tone="brand">
+                    {none ? '0건' : '8건'}
+                  </Text>{' '}
+                  선택됨
+                </Text>
+              </span>
+              <Button data-mark="toggle" type="text" appearance="base" label={none ? '전체 선택' : '선택 해제'} />
               <Button appearance="secondary" size="medium" label="일괄 적용" disabled={none} />
               <Button appearance="danger" size="medium" label="선택 삭제" showLeadingIcon leadingIcon="line/delete" disabled={none} />
             </Row>
             <Row gap={12} wrap justify="flex-end">
-              <Text size={14} tone="muted">
-                선택 합계{' '}
-                <Text size={14} weight={600}>
-                  {none ? '0원' : '636,000원'}
+              <span data-mark="sum">
+                <Text size={14} tone="muted">
+                  선택 합계{' '}
+                  <Text size={14} weight={600}>
+                    {none ? '0원' : '636,000원'}
+                  </Text>
                 </Text>
-              </Text>
+              </span>
               <RelatedMenu defaultOpen={v('관련 기능') === '메뉴 열림'} />
               <Button appearance="secondary" size="medium" label="엑셀 다운로드" showLeadingIcon leadingIcon="line/download" />
               <Button appearance="primary" size="medium" label="저장" />
