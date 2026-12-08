@@ -14,6 +14,8 @@ export interface SbPattern {
   keywords: string[];
   /** 화면 비교로 Figma와 같다고 확인한 패턴에만: 쓰는 DS 컴포넌트의 게시 키 · 같은 이름 블록 마스터 키 */
   figmaKeys?: { components: Record<string, { name: string; key: string }>; block?: { name: string; key: string }; verified: string };
+  /** 키를 아직 넣지 않은 이유 (화면 비교 결과) */
+  figmaKeysPending?: string;
 }
 export interface SbSection {
   title: string;

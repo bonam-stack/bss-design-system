@@ -157,6 +157,19 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <NumMarks show={nums} active={active} />
       </div>
       <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
+      {p.figmaKeys ? (
+        <div className="sbp-keybar">
+          <b>Figma 키</b>
+          <span>컴포넌트 {Object.keys(p.figmaKeys.components).length}개{p.figmaKeys.block ? ` · 블록 마스터 ${p.figmaKeys.block.name}` : ''}</span>
+          <span className="note">{p.figmaKeys.verified}</span>
+          <a href="#sbp-keys" onClick={(e) => { e.preventDefault(); document.getElementById('sbp-keys')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>키 보기</a>
+        </div>
+      ) : (
+        <div className="sbp-keybar sbp-keybar--none">
+          <b>Figma 키 없음</b>
+          <span className="note">{p.figmaKeysPending ?? '아직 Figma와 화면 비교를 하지 않았습니다.'}</span>
+        </div>
+      )}
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
       <h2>설명</h2>
@@ -175,7 +188,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <dd>{comps.length ? <span className="sbp-chips">{comps.map((c) => <DsComp key={c} name={c} />)}</span> : '없음 (다른 SB 블록을 조합)'}</dd>
         {p.figmaKeys ? (
           <>
-            <dt>컴포넌트 키</dt>
+            <dt id="sbp-keys">컴포넌트 키</dt>
             <dd>
               <ul className="sbp-keys">
                 {Object.entries(p.figmaKeys.components).map(([n, c]) => (

@@ -101,7 +101,7 @@ export function sections(role: Role): Section[] {
           return L.length ? L : [['', '—', `블록 › ${P.SB_GROUP[dm]}`] as NavItem];
         }),
         // 등록 UI 패턴: Storyboard에 등록된 UI 패턴 50개 (미리보기는 DS 컴포넌트로 그린다)
-        ...sbCategories.flatMap((c) => sbPatterns.filter((p) => p.category === c).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › 등록 UI 패턴 › ${c}`])),
+        ...sbCategories.flatMap((c) => sbPatterns.filter((p) => p.category === c).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › 등록 UI 패턴 › ${c}`, p.figmaKeys ? 'Figma 키' : undefined])),
         // 임시 블록: 맞는 블록이 없을 때 AI가 임시로 만든 부품 (자동 동기화 · 관리하지 않음)
         ['', 'AI가 임시로 만든 부품 · 자동 동기화', '임시 블록'],
       ],
