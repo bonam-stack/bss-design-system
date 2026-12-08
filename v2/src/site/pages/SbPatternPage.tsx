@@ -7,7 +7,7 @@ import * as P from '../portal/store';
 import { descText, dsCode, loadDescriptions, loadMarks, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
-import { PREVIEWS } from '../sbp/previews';
+import { PREVIEWS, VARS } from '../sbp/previews';
 import { SbViewer } from '../sbp/Viewer';
 import type { SbMarks } from '../sbp/Viewer';
 
@@ -201,7 +201,10 @@ function SbBlockView({ id, Preview }: { id: string; Preview?: React.ComponentTyp
   const p = sbPatterns.find((x) => x.id === id);
   return (
     <SbViewer
+      key={id}
       Preview={Preview}
+      name={id}
+      vars={VARS[id]}
       rows={rows}
       marks={marks}
       head={

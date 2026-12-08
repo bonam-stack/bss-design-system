@@ -3,6 +3,9 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import type { SbDescRow } from './data';
+import { CtlSelect } from '../controls';
+import { VarCtx, defaultsOf } from './vars';
+import type { VarDef, VarValues } from './vars';
 
 /** 요소 찾는 법: '@' = 블록 전체, t = 글자(또는 aria-label)가 같은 요소, q = CSS 선택자(i번째 · all이면 모두), up = 위로 올라갈 단계 수,
  *  row · col = 찾은 칸과 같은 줄(행) · 같은 열의 표 칸 모두 */
@@ -86,8 +89,13 @@ function Line({ l, go }: { l: string; go: (num: string) => void }) {
   );
 }
 
-export function SbViewer({ Preview, rows, marks, head, onCopy }: { Preview?: ComponentType; rows: SbDescRow[] | null | undefined; marks: SbMarks; head: ReactNode; onCopy?: (el: HTMLElement) => void }) {
+export function SbViewer({ Preview, rows, marks, head, name, vars, onCopy }: { Preview?: ComponentType; rows: SbDescRow[] | null | undefined; marks: SbMarks; head: ReactNode; name: string; vars?: VarDef[]; onCopy?: (el: HTMLElement) => void }) {
   const stage = useRef<HTMLDivElement>(null);
+  // 전체 보기 = 기본 케이스 + 디스크립션, 케이스별 보기 = 베리언트를 골라 케이스마다 (디스크립션은 그 위에 두고 닫을 수 있음)
+  const [mode, setMode] = useState<'all' | 'case'>('all');
+  const [open, setOpen] = useState(true);
+  const [vals, setVals] = useState<VarValues>(() => defaultsOf(vars));
+  const shown = mode === 'case' ? vals : defaultsOf(vars);
   const panel = useRef<HTMLDivElement>(null);
   const [boxes, setBoxes] = useState<Box[]>([]);
   const [sel, setSel] = useState<string | null>(null);
@@ -154,67 +162,125 @@ export function SbViewer({ Preview, rows, marks, head, onCopy }: { Preview?: Com
   const hl = boxes.find((b) => b.num === on);
   const has = new Set(boxes.map((b) => b.num));
 
-  return (
-    <div className="sbv">
-      <div className="sbv-canvas">
-        <div className="sbv-stage" ref={stage}>
-          {Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}
-          {hl ? <span className="sbv-hl" style={{ left: hl.x - 4, top: hl.y - 4, width: hl.w + 8, height: hl.h + 8 }} /> : null}
-          {placed.map((p) => (
-            <button
-              key={p.num}
-              type="button"
-              className={`sbv-badge${p.num === on ? ' on' : ''}`}
-              style={{ left: p.x, top: p.y }}
-              onClick={() => pick(p.num, 'badge')}
-              onMouseEnter={() => setHov(p.num)}
-              onMouseLeave={() => setHov(null)}
-              aria-label={`${p.num}번 디스크립션 보기`}
-            >
-              {p.num}
-            </button>
-          ))}
-        </div>
+  const side = open || mode === 'case';
+  const rowsView = (
+    <div className="sbv-panel">
+      <div className="sbv-head">
+        {head}
+        <button type="button" className="sbv-x" aria-label="디스크립션 닫기" title="디스크립션 닫기" onClick={() => setOpen(false)}>
+          ✕
+        </button>
       </div>
-      <div className="sbv-panel">
-        <div className="sbv-head">{head}</div>
-        <div className="sbv-cols" aria-hidden="true">
-          <span>번호</span>
-          <span>디스크립션</span>
-        </div>
-        <div className="sbv-rows" ref={panel}>
-          {rows === undefined ? <p className="note sbv-pad">불러오는 중…</p> : null}
-          {rows === null ? <p className="note sbv-pad">이 블록은 디스크립션이 아직 없습니다.</p> : null}
-          {(rows || []).map((r) => (
-            <div
-              key={r.num}
-              data-num={r.num}
-              className={`sbv-row${r.num === on ? ' on' : ''}`}
-              onClick={() => pick(r.num, 'row')}
-              onMouseEnter={() => has.has(r.num) && setHov(r.num)}
-              onMouseLeave={() => setHov(null)}
-            >
-              <span className="sbv-n">{r.num}</span>
-              <div className="sbv-d">
-                <b>
-                  {r.title}
-                  {/\(TBD\)/.test(r.body) ? <span className="sbv-tbd">추후 결정</span> : null}
-                </b>
-                {has.has(r.num) || !rows?.length ? null : <span className="sbv-none">미리보기에 없는 요소</span>}
-                <span className="sbv-dl">
-                  {r.body.split('\n').map((l, i) => (
-                    <Line key={i} l={l} go={(n) => pick(n, 'badge')} />
-                  ))}
-                </span>
-              </div>
+      <div className="sbv-cols" aria-hidden="true">
+        <span>번호</span>
+        <span>디스크립션</span>
+      </div>
+      <div className="sbv-rows" ref={panel}>
+        {rows === undefined ? <p className="note sbv-pad">불러오는 중…</p> : null}
+        {rows === null ? <p className="note sbv-pad">이 블록은 디스크립션이 아직 없습니다.</p> : null}
+        {(rows || []).map((r) => (
+          <div
+            key={r.num}
+            data-num={r.num}
+            className={`sbv-row${r.num === on ? ' on' : ''}`}
+            onClick={() => pick(r.num, 'row')}
+            onMouseEnter={() => has.has(r.num) && setHov(r.num)}
+            onMouseLeave={() => setHov(null)}
+          >
+            <span className="sbv-n">{r.num}</span>
+            <div className="sbv-d">
+              <b>
+                {r.title}
+                {/\(TBD\)/.test(r.body) ? <span className="sbv-tbd">추후 결정</span> : null}
+              </b>
+              {has.has(r.num) || !rows?.length ? null : <span className="sbv-none">미리보기에 없는 요소</span>}
+              <span className="sbv-dl">
+                {r.body.split('\n').map((l, i) => (
+                  <Line key={i} l={l} go={(n) => pick(n, 'badge')} />
+                ))}
+              </span>
             </div>
+          </div>
+        ))}
+      </div>
+      {onCopy && rows ? (
+        <div className="sbv-foot">
+          <button type="button" className="btn2 sm" onClick={(e) => onCopy(e.currentTarget)}>
+            디스크립션 복사
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+  const varsView = (
+    <div className={`sb-controls sbv-vars${open ? '' : ' grow'}`}>
+      <p className="ctl2-title">{name}</p>
+      {vars?.length ? (
+        <>
+          {vars.map((d) => (
+            <CtlSelect key={d.name} name={d.name} value={vals[d.name] ?? d.options[0]} options={d.options} onChange={(o) => setVals({ ...vals, [d.name]: o })} />
+          ))}
+          <p className="sbv-vnote">
+            <span className="sbv-ai">AI 판단</span>스펙에 베리언트 정의가 없어 디스크립션의 조건으로 케이스를 정했습니다.
+          </p>
+        </>
+      ) : (
+        <p className="note">이 블록은 케이스가 아직 없습니다.</p>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="sbv-wrap">
+      <div className="sbv-bar">
+        <div className="sbv-seg" role="tablist" aria-label="보기 방식">
+          {(['all', 'case'] as const).map((m) => (
+            <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}>
+              {m === 'all' ? '전체 보기' : '케이스별 보기'}
+            </button>
           ))}
         </div>
-        {onCopy && rows ? (
-          <div className="sbv-foot">
-            <button type="button" className="btn2 sm" onClick={(e) => onCopy(e.currentTarget)}>
-              디스크립션 복사
-            </button>
+        <button type="button" className="sbv-toggle" aria-pressed={open} onClick={() => setOpen((o) => !o)}>
+          {open ? '디스크립션 닫기' : '디스크립션 열기'}
+        </button>
+      </div>
+      <div className={`sbv${side ? '' : ' solo'}`}>
+        <div className="sbv-canvas">
+          <div className="sbv-stage" ref={stage}>
+            {Preview ? (
+              <VarCtx.Provider value={shown}>
+                <Preview key={JSON.stringify(shown)} />
+              </VarCtx.Provider>
+            ) : (
+              <p className="note">미리보기 준비 중</p>
+            )}
+            {hl ? <span className="sbv-hl" style={{ left: hl.x - 4, top: hl.y - 4, width: hl.w + 8, height: hl.h + 8 }} /> : null}
+            {placed.map((p) => (
+              <button
+                key={p.num}
+                type="button"
+                className={`sbv-badge${p.num === on ? ' on' : ''}`}
+                style={{ left: p.x, top: p.y }}
+                onClick={() => pick(p.num, 'badge')}
+                onMouseEnter={() => setHov(p.num)}
+                onMouseLeave={() => setHov(null)}
+                aria-label={`${p.num}번 디스크립션 보기`}
+              >
+                {p.num}
+              </button>
+            ))}
+          </div>
+        </div>
+        {side ? (
+          <div className="sbv-side">
+            {open ? (
+              rowsView
+            ) : (
+              <button type="button" className="sbv-reopen" onClick={() => setOpen(true)}>
+                디스크립션 열기
+              </button>
+            )}
+            {mode === 'case' ? varsView : null}
           </div>
         ) : null}
       </div>

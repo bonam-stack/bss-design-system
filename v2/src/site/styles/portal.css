@@ -769,7 +769,14 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-table { font-size: 12.5px; }
 .sbp-table th { white-space: nowrap; }
 /* SB 블록 보기 (SB Studio 화면 보기 짜임): 왼쪽 미리보기 캔버스 + 번호 배지, 오른쪽 번호 · 디스크립션 */
-.sbv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 46%); height: max(560px, calc(100vh - var(--topbar-h) - 140px)); margin: 8px 0 10px; border: 1px solid var(--shell-line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.sbv-wrap { margin: 8px 0 10px; }
+.sbv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sbv-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--shell-bg); }
+.sbv-seg button { padding: 6px 14px; border: 0; border-radius: 8px; background: none; color: var(--fg-muted); font: 500 13px/20px var(--font); cursor: pointer; }
+.sbv-seg button[aria-selected='true'] { background: var(--bg); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.sbv-toggle { padding: 6px 12px; border: 1px solid var(--shell-line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 500 13px/20px var(--font); cursor: pointer; }
+.sbv-toggle:hover, .sbv-seg button:hover { color: var(--fg); }
+.sbv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); height: max(560px, calc(100vh - var(--topbar-h) - 180px)); border: 1px solid var(--shell-line); border-radius: 12px; overflow: hidden; background: var(--bg); }
 .sbv-canvas { min-width: 0; min-height: 0; overflow: auto; padding: 40px 32px; background: var(--shell-bg); }
 .sbv-stage { position: relative; width: max-content; min-width: 100%; box-sizing: border-box; padding: 24px; border-radius: 12px; background: var(--bg); }
 .sbv-stage .sbp-mock + .sbp-mock { margin-top: 24px; }
@@ -777,7 +784,17 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbv-badge:hover, .sbv-badge.on { background: #d66400; }
 .sbv-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sbv-hl { position: absolute; z-index: 2; border: 1.5px dashed #e8710a; border-radius: 4px; pointer-events: none; }
-.sbv-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--shell-line); }
+.sbv.solo { grid-template-columns: minmax(0, 1fr); }
+.sbv-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--shell-line); }
+.sbv-panel { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.sbv-x { margin-left: auto; align-self: center; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--fg-muted); font-size: 14px; cursor: pointer; }
+.sbv-x:hover { background: var(--shell-sel); color: var(--fg); }
+.sbv-reopen { padding: 12px 16px; border: 0; border-bottom: 1px solid var(--shell-line); background: none; color: var(--fg); font: 600 14px/20px var(--font); text-align: left; cursor: pointer; }
+.sbv-reopen:hover { background: var(--shell-sel); }
+.sbv-vars { flex: 0 0 auto; max-height: 45%; overflow-y: auto; border-left: 0; border-top: 1px solid var(--shell-line); }
+.sbv-vars.grow { flex: 1 1 auto; max-height: none; border-top: 0; }
+.sbv-vnote { margin: 8px 0 0; color: var(--fg-muted); font-size: 12px; line-height: 1.6; }
+.sbv-vnote .sbv-ai { margin: 0 4px 0 0; }
 .sbv-head { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 12px; }
 .sbv-head b { font-size: 16px; font-weight: 700; }
 .sbv-head .mono { color: var(--fg-muted); font-size: 13px; }
@@ -819,7 +836,7 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 @media (max-width: 1100px) {
   .sbv { grid-template-columns: 1fr; height: auto; }
   .sbv-canvas { max-height: 70vh; padding: 28px 16px; }
-  .sbv-panel { border-left: 0; border-top: 1px solid var(--shell-line); }
+  .sbv-side { border-left: 0; border-top: 1px solid var(--shell-line); }
   .sbv-rows { max-height: 75vh; }
 }
 /* SB 블록 페이지: 보기(캔버스 + 디스크립션)가 넓게 쓰도록 오른쪽 목차를 접고 본문 폭을 연다. 글 부분은 그대로 960 */
@@ -829,4 +846,4 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
   .layout:has(.sbv) .toc { display: none; }
 }
 .content:has(.sbv) { max-width: none; padding-right: 32px; }
-.content:has(.sbv) > :not(.sbv) { max-width: 960px; }
+.content:has(.sbv) > :not(.sbv-wrap) { max-width: 960px; }
