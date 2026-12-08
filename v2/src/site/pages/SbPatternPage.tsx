@@ -8,12 +8,42 @@ import { dsCode, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../
 import type { SbPattern, SbSection } from '../sbp/data';
 import { PREVIEWS } from '../sbp/previews';
 
-// ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만 ----------
+// ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
+const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
+function linkIds(t: string, k: number): ReactNode[] {
+  return t.split(ID_RX).map((x, i) => (i % 2 ? <a key={`${k}-${i}`} href={`#${sbRoute(x)}`} className="mono">{x}</a> : x));
+}
 function inline(t: string): ReactNode[] {
-  return t.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((x, i) =>
-    x.startsWith('`') && x.endsWith('`') && x.length > 1 ? <code key={i}>{x.slice(1, -1)}</code> : x.startsWith('**') && x.endsWith('**') && x.length > 3 ? <b key={i}>{x.slice(2, -2)}</b> : x,
+  return t.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).flatMap<ReactNode>((x, i) =>
+    x.startsWith('`') && x.endsWith('`') && x.length > 1 ? [<code key={i}>{x.slice(1, -1)}</code>] : x.startsWith('**') && x.endsWith('**') && x.length > 3 ? [<b key={i}>{x.slice(2, -2)}</b>] : linkIds(x, i),
   );
 }
+
+// ---------- 설명: 스펙의 '패턴을 사용하는 상황'과 'UX 사용 규칙'에서 뽑는다 (새로 지어 쓰지 않음) ----------
+const USE = '패턴을 사용하는 상황';
+const isRules = (t: string) => t.startsWith('UX 사용 규칙');
+/** 다른 SB 블록 이름이 나오는 문장인가 */
+const mentionsOther = (sentence: string, self: string) => [...sentence.matchAll(ID_RX)].some((m) => m[1] !== self);
+function describe(id: string, secs: SbSection[]) {
+  const use = secs.find((x) => x.title === USE)?.text || '';
+  const keep: string[] = [];
+  const related: string[] = [];
+  for (const line of use.split('\n')) {
+    const l = line.trim();
+    if (!l || l.startsWith('|')) {
+      keep.push(line);
+      continue;
+    }
+    const pre = l.startsWith('- ') ? '- ' : '';
+    const sentences = (pre ? l.slice(2) : l).split(/(?<=\.)\s+/).filter((x) => !/^패턴 이름은 /.test(x));
+    const own = sentences.filter((x) => !mentionsOther(x, id));
+    related.push(...sentences.filter((x) => mentionsOther(x, id)));
+    if (own.length) keep.push(pre + own.join(' '));
+  }
+  const rules = (secs.find((x) => isRules(x.title))?.text || '').split('\n').filter((l) => l.trim().startsWith('- ')).map((l) => l.trim().slice(2));
+  return { text: keep.join('\n'), related, rules };
+}
+
 function blocks(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let list: string[] = [];
@@ -107,6 +137,13 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       <div className="sbp-preview">{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</div>
       <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
 
+      <h2>설명</h2>
+      {secs === null ? (
+        <p className="note">불러오는 중…</p>
+      ) : (
+        <Description id={p.id} secs={secs} />
+      )}
+
       <h2>DS라이브러리 연결</h2>
       <dl className="kv">
         <dt>바탕 DS</dt>
@@ -131,7 +168,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       {secs === null ? (
         <p className="note">불러오는 중…</p>
       ) : (
-        secs.map((s, i) => (
+        secs.filter((s) => s.title !== USE).map((s, i) => (
           <div key={i} className="sbp-sec">
             {s.title ? <h3>{s.title}</h3> : null}
             {blocks(s.text)}
@@ -139,6 +176,30 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         ))
       )}
     </>
+  );
+}
+
+/** 블록 설명: 언제 쓰나(스펙 원문) · 관련 블록 · 핵심 규칙 (스펙에서 뽑음) */
+function Description({ id, secs }: { id: string; secs: SbSection[] }) {
+  const d = describe(id, secs);
+  const top = d.rules.slice(0, 5);
+  return (
+    <div className="sbp-sec">
+      {blocks(d.text)}
+      {d.related.length ? (
+        <>
+          <h3>관련 블록</h3>
+          <ul>{d.related.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+        </>
+      ) : null}
+      {top.length ? (
+        <>
+          <h3>핵심 규칙</h3>
+          <ul>{top.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+          {d.rules.length > top.length ? <p className="note">전체 {d.rules.length}개는 아래 스펙 › UX 사용 규칙에 있습니다.</p> : null}
+        </>
+      ) : null}
+    </div>
   );
 }
 
