@@ -1165,7 +1165,7 @@ export const table: Record<string, FC> = {
           ['2. 부가 정보 사용 · 우측 목록 개수 앞에 문의 연락처 · 관련 업무 링크', bar(false, '42', <Pagination total={5} defaultPage={1} showBoundaryControls={false} />, <><Extra n={['1-3', '1-3-1']} />{size()}<FullView /></>)],
           [
             '3. 6페이지 이상 · 총 120건(전체 12페이지) · 처음 · 마지막 버튼 노출, 번호는 10개 묶음(1~10)',
-            // 페이지네이션 안 버튼 번호: 나란한 작은 버튼이라 이전 · 다음 배지는 한 줄 위로 올려 번갈아 앉힌다 (그만큼 위 여백)
+            // 페이지네이션 안 버튼 번호: 나란한 작은 버튼이라 배지는 번호 층이 겹치지 않는 자리로 비켜 놓는다 (그만큼 위 여백)
             <div style={{ paddingTop: tok('space-24') }}>
               {bar(
                 false,
@@ -1173,9 +1173,9 @@ export const table: Record<string, FC> = {
                 <Pin
                   marks={[
                     ['1-2-1', '[aria-label="처음 쪽"]', true],
-                    ['1-2-2', '[aria-label="이전 쪽"]', 'up'],
+                    ['1-2-2', '[aria-label="이전 쪽"]', true],
                     ['1-2-3', '[data-part="pageItems"]'],
-                    ['1-2-4', '[aria-label="다음 쪽"]', 'up'],
+                    ['1-2-4', '[aria-label="다음 쪽"]', true],
                     ['1-2-5', '[aria-label="마지막 쪽"]', true],
                   ]}
                 >
