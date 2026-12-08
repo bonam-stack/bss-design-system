@@ -189,6 +189,13 @@ function DescLine({ l }: { l: string }) {
   if (/^<[^>]+>$/.test(s)) return <div className="sbp-d-tag">{s}</div>;
   const depth = l.length - l.trimStart().length >= 2 ? ' sbp-d-sub' : '';
   const tbd = /\(TBD\)/.test(s) ? ' sbp-d-tbd' : '';
+  const ai = s.match(/^(.*?)\s*\(AI 판단(?::\s*(묶음 전체))?\)$/);
+  if (ai)
+    return (
+      <div className={`sbp-d-line sbp-d-ailine${depth}${tbd}`}>
+        {ai[1]} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
+      </div>
+    );
   return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
 }
 
@@ -211,7 +218,7 @@ function SbDescription({ id }: { id: string }) {
     <>
       <h2>디스크립션</h2>
       <p className="note">
-        1차 초안입니다. BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다.{' '}
+        1차 초안입니다. BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요.{' '}
         <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
           복사
         </button>
