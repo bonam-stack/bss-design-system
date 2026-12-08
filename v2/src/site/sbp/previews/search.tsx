@@ -1,6 +1,6 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Button, Callout, DateField, FilterChip, LookupField, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
+import { Accordion, Button, Callout, DateField, FilterChip, LookupField, RemoveChip, SearchField, Select, tok } from '../../../ds';
 import { Bar, Card, Grow, Mock, Row, Text, VLine } from '../kit';
 
 /** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,
@@ -11,10 +11,6 @@ const Title = ({ style }: { style?: CSSProperties }) => (
   </Text>
 );
 
-/** 도움말이 붙은 필드 옆 요소(타이틀 · 버튼)를 입력 칸 줄에 맞춘다: 위에서 라벨 높이 + 라벨 간격만큼 내려 입력 칸 높이로 */
-const AtInput = ({ children, gap = 8 }: { children: ReactNode; gap?: number }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap, alignSelf: 'flex-start', flexShrink: 0, height: tok('text-field-medium-size-height'), marginTop: `calc(${tok('font-label-14-500-line-height')} + ${tok('text-field-label-space-gap')})` }}>{children}</div>
-);
 
 /** 남는 폭을 채우되 최소 폭(size-40 × n) 아래로 줄지 않는 자리 */
 const Fill = ({ min = 5, children }: { min?: number; children: ReactNode }) => (
@@ -24,24 +20,43 @@ const Fill = ({ min = 5, children }: { min?: number; children: ReactNode }) => (
 const reset = <Button type="text" appearance="accent" size="small" label="초기화" showLeadingIcon leadingIcon="line/retry" />;
 
 export const search: Record<string, FC> = {
-  search_input: () => (
-    <Mock note="입력값 패턴만으로 대상이 판별되는 조회(사업자번호 · 회선번호 등). 목록 선택 · 보조 검색이 필요 없을 때.">
-      <Card tone="faint">
-        <Row gap={16} wrap align="flex-start">
-          <AtInput>
-            <Title style={{ alignSelf: 'auto' }} />
-          </AtInput>
-          <div style={{ flex: `1 1 calc(${tok('size-44')} * 5)`, minWidth: 0 }}>
-            <TextField size="medium" label="사업자등록번호" showLabel defaultValue="000-00-00000" helperText="입력값 형식으로 대상을 판별합니다." showHelperText width="100%" />
-          </div>
-          <AtInput>
-            <Button appearance="secondary" size="medium" label="초기화" />
+  search_input: () => {
+    // 스펙(Storyboard › 등록 UI 패턴 search_input): searchField 하나(required · medium · 라벨 없음 · 안내는 placeholder),
+    // 초기화 = text · base · fixed + 앞 아이콘 retry, 조회 = square · primary · medium. 패널 바탕 neutral 80 · 큰 모서리.
+    // 평소 한 줄 가운데 정렬, 오류 문구가 나오면 위쪽 맞춤 · 타이틀은 입력 줄 가운데 · 액션은 우하단(self-end).
+    const ph = '서비스번호, 고객명, 계약번호 입력';
+    const panel = (field: ReactNode, error: boolean) => (
+      <Card style={{ background: tok('color-bg-neutral-muted'), borderRadius: tok('radius-large') }}>
+        <Row gap={16} wrap align={error ? 'flex-start' : 'center'} justify="space-between">
+          <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
+            <Title style={{ alignSelf: 'flex-start' }} />
+            {field}
+          </Row>
+          <Row gap={16} style={{ alignSelf: error ? 'flex-end' : 'center', height: tok('text-field-medium-size-height') }}>
+            <Button type="text" appearance="base" label="초기화" showLeadingIcon leadingIcon="line/retry" />
             <Button appearance="primary" size="medium" label="조회" />
-          </AtInput>
+          </Row>
         </Row>
       </Card>
-    </Mock>
-  ),
+    );
+    const w = `calc(${tok('size-40')} * 7)`;
+    const states: [string, ReactNode, boolean][] = [
+      ['1. 값 없이 진입 · 플레이스홀더 표시, 포커스', <SearchField size="medium" importance="required" placeholder={ph} showFocus width={w} />, false],
+      ['2. 업무세션 값으로 진입 · 채워진 값으로 바로 조회', <SearchField size="medium" importance="required" state="entered" defaultValue="010-1234-5678" placeholder={ph} width={w} />, false],
+      ['3. 필수 미입력 오류 · 입력란 아래 오류 문구, 액션은 우하단', <SearchField size="medium" importance="required" invalid placeholder={ph} helperText="조회할 값을 입력해 주세요." showHelperText width={w} />, true],
+      ['4. 형식 판별 실패 · 입력란 아래 오류 문구, 액션은 우하단', <SearchField size="medium" importance="required" invalid state="entered" defaultValue="12ab" placeholder={ph} helperText="입력한 값의 형식을 확인해 주세요." showHelperText width={w} />, true],
+    ];
+    return (
+      <Mock note="입력값 패턴만으로 대상 종류가 판별되는 최소형 조회조건(서비스번호 · 고객명 · 계약번호 등). 분류 셀렉트 · 목록 선택 · 보조 검색이 필요 없을 때.">
+        {states.map(([cap, field, error]) => (
+          <div key={cap} style={{ display: 'flex', flexDirection: 'column', gap: tok('space-6') }}>
+            <Text size={12} weight={500} tone="muted">{cap}</Text>
+            {panel(field, error)}
+          </div>
+        ))}
+      </Mock>
+    );
+  },
 
   search_assist: () => (
     <Mock note="검색해서 찾는 대상 지정(입력 보조형). searchField(자동완성) + 사이드 패널에서 확정한 값 표시 필드.">
