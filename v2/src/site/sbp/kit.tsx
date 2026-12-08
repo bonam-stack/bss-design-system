@@ -1,6 +1,7 @@
 // SB라이브러리 › 블록 › 등록 UI 패턴 미리보기의 공통 틀.
 // 미리보기는 DS 컴포넌트(src/ds)로만 그리고, 컴포넌트가 없는 자리(카드 · 값 쌍 · 자리표시)는 여기 틀로 그린다.
 // 틀의 색 · 간격 · 글자도 DS 토큰(tok · font)만 쓴다.
+import { createContext, useContext, useLayoutEffect } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { GridCell, GridHeader, GridRowHeader, GridNumber, GridText, tok, font } from '../../ds';
 import { textStyle } from '../../ds/shared';
@@ -9,6 +10,20 @@ import type { CheckboxSelection } from '../../ds';
 type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 | 40;
 const sp = (g?: Gap) => (g === undefined ? undefined : tok(`space-${g}`));
 const line = `${tok('border-width-1')} solid ${tok('color-border-neutral-muted')}`;
+
+/** 케이스별 보기: 페이지가 정한 보기 방식(전체 나열 · 하나씩)과 고른 케이스. 미리보기는 자기 케이스 캡션 목록을 알려 준다 */
+export const CaseCtx = createContext<{ one: boolean; sel: number; setCaps: (caps: string[]) => void }>({ one: false, sel: 0, setCaps: () => {} });
+
+/** 상태(케이스) 목록에서 지금 보여 줄 것: 전체 나열이면 모두, 하나씩 보기면 고른 것 하나 */
+export function useCases<T>(items: [string, T][]): [string, T][] {
+  const { one, sel, setCaps } = useContext(CaseCtx);
+  const key = items.map(([c]) => c).join('\n');
+  useLayoutEffect(() => {
+    setCaps(key ? key.split('\n') : []);
+    return () => setCaps([]);
+  }, [key, setCaps]);
+  return one && items.length > 1 ? [items[Math.min(sel, items.length - 1)]] : items;
+}
 
 /** 디스크립션 번호 자리: 감싼 영역에 번호(1 · 1-1 …)를 붙인다. 페이지가 영역 위치를 재서 번호 배지를 겹쳐 그린다 (레이아웃에는 영향 없음) */
 export function N({ n, children }: { n: string; children: ReactNode }) {

@@ -1,6 +1,6 @@
 // SB라이브러리 › 블록 › 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
@@ -8,6 +8,7 @@ import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, s
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
+import { CaseCtx } from '../sbp/kit';
 import { Icon } from '../../ds/shared';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
@@ -146,14 +147,57 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       /* 저장 못 해도 지금 화면에는 적용 */
     }
   };
+  // 케이스별 보기: 미리보기가 알려 준 케이스(상태) 캡션 목록 · 보기 방식(전체 나열 · 하나씩, 브라우저에 기억) · 고른 케이스
+  const [caps, setCaps] = useState<string[]>([]);
+  const [one, setOneState] = useState(() => {
+    try {
+      return localStorage.getItem('bss-ds-v2.sbp-cases') === 'one';
+    } catch {
+      return false;
+    }
+  });
+  const setOne = (v: boolean) => {
+    setOneState(v);
+    try {
+      localStorage.setItem('bss-ds-v2.sbp-cases', v ? 'one' : 'all');
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
+  const [sel, setSel] = useState(0);
+  useEffect(() => setSel(0), [p.id]);
+  const caseCtx = useMemo(() => ({ one, sel, setCaps }), [one, sel]);
   const base = sbBase(p.id);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
+      {caps.length > 1 ? (
+        <div className="sbp-cases">
+          <span className="sbp-cases-mode" role="group" aria-label="케이스 보기 방식">
+            <button type="button" className={`btn2 sm${one ? '' : ' on'}`} aria-pressed={!one} onClick={() => setOne(false)}>
+              전체 나열
+            </button>
+            <button type="button" className={`btn2 sm${one ? ' on' : ''}`} aria-pressed={one} onClick={() => setOne(true)}>
+              하나씩 보기
+            </button>
+          </span>
+          {one ? (
+            <span className="sbp-case-list" role="group" aria-label="케이스 고르기">
+              {caps.map((c, i) => (
+                <button key={c} type="button" className={`sbp-case${i === sel ? ' on' : ''}`} aria-pressed={i === sel} title={c} onClick={() => setSel(i)}>
+                  {caseName(c)}
+                </button>
+              ))}
+            </span>
+          ) : (
+            <span className="note">케이스 {caps.length}개</span>
+          )}
+        </div>
+      ) : null}
       <div className={`sbp-preview${nums ? ' nums-on' : ''}`}>
-        {Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}
+        <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
         <NumMarks show={nums} active={active} />
       </div>
       <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
@@ -232,6 +276,9 @@ function DescLine({ l }: { l: string }) {
     );
   return <div className={`sbp-d-line${depth}${tbd}`}>{refs(s)}</div>;
 }
+
+/** 케이스 칩 이름: 캡션 "{번호}. {상태명} · {설명}"에서 설명 앞까지 */
+const caseName = (cap: string) => cap.split(/ · | — /)[0];
 
 /** 미리보기 위 디스크립션 번호: [data-sbp-n] 영역(자식들의 합친 상자)에 점선 테두리와 번호 배지 */
 function NumMarks({ show, active }: { show: boolean; active: string | null }) {

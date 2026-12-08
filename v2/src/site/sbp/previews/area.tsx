@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { Accordion, Badge, Breadcrumb, Button, Callout, Divider, Icon, LookupField, Pagination, SearchField, Tabs, TextField, tok } from '../../../ds';
 import type { CalloutProps } from '../../../ds';
-import { Bar, Card, DataGrid, Grow, Mock, N, Row, Slot, Stack, Text } from '../kit';
+import { Bar, Card, DataGrid, Grow, Mock, N, Row, Slot, Stack, Text, useCases } from '../kit';
 
 // ---------- 공통 도우미 ----------
 
@@ -36,7 +36,7 @@ const State = ({ cap, children }: { cap: string; children: ReactNode }) => (
 
 /** 상태 여러 개를 세로 나열. all이면 번호 '1'(블록 전체)을 모든 상태를 합친 영역에 붙인다 */
 const States = ({ note, items, all }: { note: string; items: [string, ReactNode][]; all?: boolean }) => {
-  const list = items.map(([cap, el]) => (
+  const list = useCases(items).map(([cap, el]) => (
     <State key={cap} cap={cap}>
       {el}
     </State>

@@ -28,7 +28,7 @@ import {
 } from '../../../ds';
 import type { CheckboxSelection, GridCellProps } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
-import { Card, Mock, N, Row, Slot, Stack, Text } from '../kit';
+import { Card, Mock, N, Row, Slot, Stack, Text, useCases } from '../kit';
 
 // ---------- 공통 도우미 (overlay.tsx와 같은 방식) ----------
 
@@ -55,7 +55,7 @@ const States = ({ note, items }: { note: string; items: [string, ReactNode][] })
   <Mock note={note}>
     <N n="1">
       <div style={{ display: 'flex', flexDirection: 'column', gap: tok('space-24'), padding: `${tok('space-12')} ${tok('space-12')} ${tok('space-12')} ${tok('space-24')}`, minWidth: 0 }}>
-        {items.map(([cap, el]) => (
+        {useCases(items).map(([cap, el]) => (
           <State key={cap} cap={cap}>
             {el}
           </State>

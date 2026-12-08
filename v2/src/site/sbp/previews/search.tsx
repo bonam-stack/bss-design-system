@@ -1,7 +1,7 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { Accordion, Button, Callout, DatePicker, FilterChip, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
-import { Card, Mock, N, Row, Stack, Text, VLine } from '../kit';
+import { Card, Mock, N, Row, Stack, Text, VLine, useCases } from '../kit';
 
 /** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,
  *  라벨이 위에 붙은 필드와 한 줄(align flex-end)에 두어도 입력 칸과 같은 줄에 선다 */
@@ -47,7 +47,7 @@ const Actions = ({ n, k, last, style }: { n: ReturnType<typeof mk>; k: [string, 
 /** 상태 여러 개를 캡션("{번호}. {상태명} · {설명}")과 함께 세로 나열 */
 const States = ({ note, items }: { note: string; items: [string, ReactNode][] }) => (
   <Mock note={note}>
-    {items.map(([cap, el]) => (
+    {useCases(items).map(([cap, el]) => (
       <div key={cap} style={{ display: 'flex', flexDirection: 'column', gap: tok('space-6') }}>
         <Text size={12} weight={500} tone="muted">
           {cap}
