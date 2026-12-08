@@ -202,6 +202,20 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   );
 }
 
+/** 번호 고르기: 미리보기 배지 · 본문 [@번호] → 서랍을 열어 그 번호 행으로 (SbDescription이 받는다) */
+const pickNum = (n: string) => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: n }));
+/** 줄 안의 [@번호]는 그 번호 행으로 가는 단추 */
+const refs = (t: string): ReactNode[] =>
+  t.split(/\[@([\d-]+)\]/).map((x, i) =>
+    i % 2 ? (
+      <button key={i} type="button" className="sbp-ref" onClick={() => pickNum(x)}>
+        [@{x}]
+      </button>
+    ) : (
+      x
+    ),
+  );
+
 /** 디스크립션 줄: 태그 줄 · 서브태그 · [버튼] · '값' · "문구" · (TBD)를 구분해 보이게 */
 function DescLine({ l }: { l: string }) {
   const s = l.trim();
@@ -213,10 +227,10 @@ function DescLine({ l }: { l: string }) {
   if (ai)
     return (
       <div className={`sbp-d-line sbp-d-ailine${depth}${tbd}`}>
-        {ai[1]} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
+        {refs(ai[1])} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
       </div>
     );
-  return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
+  return <div className={`sbp-d-line${depth}${tbd}`}>{refs(s)}</div>;
 }
 
 /** 미리보기 위 디스크립션 번호: [data-sbp-n] 영역(자식들의 합친 상자)에 점선 테두리와 번호 배지 */
@@ -252,7 +266,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
       {marks.map((m, i) => (
         <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
-          <b>{m.n}</b>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`}>{m.n}</b>
         </span>
       ))}
     </div>
@@ -289,6 +303,8 @@ const drawerDefault = () => {
 function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
+  const [sel, setSel] = useState<string | null>(null);
+  const body = useRef<HTMLDivElement>(null);
   const setOpen = (v: boolean) => {
     setOpenState(v);
     try {
@@ -309,6 +325,22 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   });
+  // 배지 · [@번호]를 누르면: 서랍을 열고 그 행을 고른 채 보이는 곳으로
+  useEffect(() => {
+    const on = (e: Event) => {
+      const n = (e as CustomEvent<string>).detail;
+      setOpen(true);
+      setSel(n);
+      setActive(n);
+      requestAnimationFrame(() => {
+        const b = body.current, row = b?.querySelector<HTMLElement>(`[data-num="${n}"]`);
+        if (b && row) b.scrollTo({ top: b.scrollTop + row.getBoundingClientRect().top - b.getBoundingClientRect().top - 8, behavior: 'smooth' });
+      });
+    };
+    window.addEventListener('sbp-pick', on);
+    return () => window.removeEventListener('sbp-pick', on);
+  });
+  useEffect(() => setSel(null), [id]);
   if (rows === null) return null;
   const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (rows) copyText(descText(rows), e.currentTarget.closest('aside'));
@@ -335,9 +367,9 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
             <Icon name="line/close" size={16} />
           </button>
         </div>
-        <div className="sbp-drawer-body">
+        <div className="sbp-drawer-body" ref={body}>
           <p className="note">
-            BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요.
+            BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요. <span className="sbp-d-tbdb">추후 결정</span>은 (TBD) 줄이 있는 행입니다. 미리보기 번호 배지나 [@번호]를 누르면 그 행으로 갑니다.
           </p>
           {rows === undefined ? (
             <p className="note">불러오는 중…</p>
@@ -351,12 +383,15 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.num} onMouseEnter={() => setActive(r.num)} onMouseLeave={() => setActive(null)}>
+                  <tr key={r.num} data-num={r.num} className={r.num === sel ? 'on' : undefined} onClick={() => { setSel(r.num); setActive(r.num); }} onMouseEnter={() => setActive(r.num)} onMouseLeave={() => setActive(sel)}>
                     <td className="mono">
                       <span className="sbp-num">{r.num}</span>
                     </td>
                     <td>
-                      <b className="sbp-d-title">{r.title}</b>
+                      <b className="sbp-d-title">
+                        {r.title}
+                        {/\(TBD\)/.test(r.body) ? <span className="sbp-d-tbdb">추후 결정</span> : null}
+                      </b>
                       {r.body.split('\n').map((l, i) => (
                         <DescLine key={i} l={l} />
                       ))}

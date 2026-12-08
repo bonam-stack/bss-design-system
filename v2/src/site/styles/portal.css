@@ -818,3 +818,10 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 /* 번호를 켜면: 최상위 '1' 배지는 영역 왼쪽 바깥(위쪽 캡션 · 상자 끝에 걸리지 않게), 그 자리만큼 미리보기 여백을 넓힌다 */
 .sbp-preview.nums-on { padding-left: 40px; padding-top: 28px; }
 .sbp-mark.top b { left: -30px; top: -1px; }
+/* 디스크립션 ↔ 번호 서로 찾기: 미리보기 배지 · [@번호] 누르면 서랍의 그 행, 고른 행 표시, 추후 결정 표시 */
+.sbp-mark b { pointer-events: auto; cursor: pointer; }
+.sbp-drawer-body tbody tr { cursor: pointer; scroll-margin-top: 8px; }
+.sbp-drawer-body tbody tr.on { background: var(--shell-sel); box-shadow: inset 3px 0 0 var(--shell-ink); }
+.sbp-ref { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--chip-line); text-underline-offset: 2px; cursor: pointer; }
+.sbp-ref:hover { text-decoration-color: currentColor; }
+.sbp-d-tbdb { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--shell-sel); color: var(--warn, #b45309); font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 1px; white-space: nowrap; }
