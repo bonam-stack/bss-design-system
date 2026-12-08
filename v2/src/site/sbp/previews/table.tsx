@@ -2,6 +2,7 @@
 // 디스크립션 번호(1 · 1-1 …)는 kit의 N으로 감싸 붙인다. 같은 그림이 여러 상태에 나오면 대표 상태 한 곳에만 붙인다.
 // 표 안의 열 · 행은 Area(CSS grid 영역에 겹친 투명 상자)로, DS 컴포넌트 안쪽 요소(정렬 · 필수 표시 · 정보 버튼 등)는 Pin으로 그 자리를 재어 번호를 붙인다.
 // 표 블록 번호: 보이는 컬럼마다 하나씩 왼쪽 → 오른쪽으로 1-1, 1-2 …(열 전체 = 헤더 칸 + 본문 칸), 컬럼이 아닌 요소(헤더 정렬 · 집계 행 · 확장 영역 · 버튼)는 그 뒤에 잇는다.
+// 3단 번호(1-n-1 …)는 부품 안에서 동작이 있는 하위 요소(체크박스 · 행 액션 버튼 · 입력란 · 페이지 이동 버튼 · 링크)에만 붙이고, 동작 없는 글자 · 구분선은 상위 번호 본문에 둔다.
 import { Fragment, isValidElement, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import {
@@ -68,9 +69,11 @@ const States = ({ note, items }: { note: string; items: [string, ReactNode][] })
 type Rect = { x: number; y: number; w: number; h: number };
 /**
  * [번호, 안쪽 요소 선택자, 작은 요소면 true(번호 배지가 들어가게 상자를 위아래 space-6 · 좌우 space-8 넓힌다)
- *  · 'sort'면 헤더 정렬 버튼(상자는 버튼 자리 그대로, 4글자 배지가 한 줄로 들어가게 너비만 size-40 이상 · 헤더 제목 글자에 테두리가 걸리지 않게)]
+ *  · 'sort'면 헤더 정렬 버튼(상자는 버튼 자리 그대로, 4글자 배지가 한 줄로 들어가게 너비만 size-40 이상 · 헤더 제목 글자에 테두리가 걸리지 않게)
+ *  · 'up'이면 상자를 위로 space-24 늘려 배지를 한 줄 위에 앉힌다(나란한 작은 버튼의 배지가 서로 겹치지 않게 번갈아 올린다),
+ *  선택자에 맞는 요소 중 몇 번째(0부터, 기본 0)]
  */
-type Mark = [string, string, (boolean | 'sort')?];
+type Mark = [string, string, (boolean | 'sort' | 'up')?, number?];
 /**
  * DS 컴포넌트 안쪽 요소에 번호 붙이기: 감싼 상자 안에서 안쪽 요소(CSS 선택자, 처음 맞는 것)의 자리를 재고,
  * 같은 자리에 투명 상자를 겹쳐 그 상자를 N으로 감싼다 (작은 버튼 · 표시는 번호 배지가 들어가게 넓힌다).
@@ -86,8 +89,8 @@ function Pin({ marks, children, style }: { marks: Mark[]; children: ReactNode; s
     const place = () => {
       const base = el.getBoundingClientRect();
       setRects(
-        marks.map(([, sel]) => {
-          const t = el.querySelector(sel);
+        marks.map(([, sel, , idx]) => {
+          const t = el.querySelectorAll(sel)[idx ?? 0];
           if (!t) return null;
           const r = t.getBoundingClientRect();
           return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
@@ -107,7 +110,7 @@ function Pin({ marks, children, style }: { marks: Mark[]; children: ReactNode; s
       {marks.map(([n, , small], i) => {
         const r = rects[i];
         // 작은 표시(필수 별표 · 정보 버튼)는 배지(3글자)가 한 줄로 들어가게 가로를 조금 더 넓힌다
-        const grow = small === 'sort' ? { minWidth: tok('size-40') } : small ? { boxSizing: 'content-box' as const, padding: `${tok('space-6')} ${tok('space-8')}`, margin: `calc(-1 * ${tok('space-6')}) calc(-1 * ${tok('space-8')})` } : null;
+        const grow = small === 'sort' ? { minWidth: tok('size-40') } : small === 'up' ? { boxSizing: 'content-box' as const, minWidth: tok('size-44'), paddingTop: tok('space-24'), marginTop: `calc(-1 * ${tok('space-24')})` } : small ? { boxSizing: 'content-box' as const, minWidth: tok('size-28'), padding: `${tok('space-6')} ${tok('space-8')}`, margin: `calc(-1 * ${tok('space-6')}) calc(-1 * ${tok('space-8')})` } : null;
         return r ? (
           <N key={n} n={n}>
             <span aria-hidden="true" style={{ position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, ...grow, pointerEvents: 'none' }} />
@@ -121,11 +124,20 @@ function Pin({ marks, children, style }: { marks: Mark[]; children: ReactNode; s
 /**
  * 표(CSS grid) 안 열 · 행 영역에 번호: 절대 위치 자식은 자동 배치에 끼지 않고 지정한 칸 영역(col · row, 1부터)을 기준 상자로 삼는다.
  * out: 표 가운데 행이면 번호 배지가 윗행 글자를 가리지 않게 상자 왼쪽을 표 바깥(space-16)으로 늘려 배지를 표 왼쪽 바깥에 앉힌다.
+ * 'far'면 size-48만큼 늘려 배지(3단 번호)가 표 왼쪽 바깥에 통째로 앉는다 (같은 줄의 컬럼 번호 배지와 겹치지 않게).
  */
-const Area = ({ n, col, row, out }: { n: string; col: string; row: string; out?: boolean }) => (
+const Area = ({ n, col, row, out }: { n: string; col: string; row: string; out?: boolean | 'far' }) => (
   <N n={n}>
-    <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: out ? `calc(-1 * ${tok('space-16')})` : 0, gridColumn: span(col), gridRow: span(row), pointerEvents: 'none' }} />
+    <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: out ? `calc(-1 * ${tok(out === 'far' ? 'size-48' : 'space-16')})` : 0, gridColumn: span(col), gridRow: span(row), pointerEvents: 'none' }} />
   </N>
+);
+/** 작은 버튼의 번호 상자를 오른쪽으로 size-32 넓힌다 (레이아웃은 그대로): 상자 폭에 갇힌 3단 번호 배지가 줄바꿈되지 않게 */
+const Roomy = ({ children }: { children: ReactNode }) => (
+  <span style={{ display: 'inline-flex', paddingRight: tok('size-32'), marginRight: `calc(-1 * ${tok('size-32')})` }}>{children}</span>
+);
+/** 번호 상자만 왼쪽으로 space-40 넓힌다 (레이아웃은 그대로): 배지가 바로 위 제목 글자를 가리지 않게 왼쪽 여백에 앉힌다 */
+const Wide = ({ children }: { children: ReactNode }) => (
+  <div style={{ paddingLeft: tok('space-40'), marginLeft: `calc(-1 * ${tok('space-40')})` }}>{children}</div>
 );
 /** 절대 위치 grid 자식은 끝 줄을 안 주면 표 끝까지 늘어나므로 한 칸이면 'span 1'을 붙인다 */
 const span = (v: string) => (v.includes('/') ? v : `${v} / span 1`);
@@ -136,8 +148,6 @@ const ColMarks = ({ ns, rows = '1 / -1' }: { ns: string[]; rows?: string }) => (
     {ns.map((n, i) => (n ? <Area key={n} n={n} col={String(i + 1)} row={rows} /> : null))}
   </>
 );
-/** 헤더 정렬 번호 자리: 정렬 중인 열(헤더 제목)의 정렬 버튼 */
-const sortAt = (n: string, label: string): Mark => [n, `[data-col="${label}"] [data-part="sortButton"]`, 'sort'];
 
 // ---------- 표 조각 (GridHeader · GridCell · GridRowHeader를 CSS grid에 직접 배치) ----------
 
@@ -280,18 +290,22 @@ const StatusBar = ({ children, top = true }: { children: ReactNode; top?: boolea
 const Side = ({ children, end }: { children?: ReactNode; end?: boolean }) => (
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: end ? 'flex-end' : 'flex-start', gap: tok('space-8'), flex: '1 1 0', minWidth: 'max-content' }}>{children}</div>
 );
-/** 부가 정보 한 줄 (문의 연락처 · 관련 업무 링크) */
-const Extra = ({ accent }: { accent?: boolean }) => (
-  <Row gap={8} style={{ flexShrink: 0 }}>
-    <Text size={14} weight={500} style={{ whiteSpace: 'nowrap' }}>
-      문의 1234-5678
-    </Text>
-    <Text size={14} tone="faint">
-      ·
-    </Text>
-    <Button type="text" appearance={accent ? 'accent' : 'base'} size="fixed" label="관련 업무 바로가기" />
-  </Row>
-);
+/** 부가 정보 한 줄 (문의 연락처 · 관련 업무 링크). n: [부가 정보 번호, 관련 업무 링크 번호] (대표 상태 한 곳에만) */
+const Extra = ({ accent, n }: { accent?: boolean; n?: [string, string] }) => {
+  const link = <Button type="text" appearance={accent ? 'accent' : 'base'} size="fixed" label="관련 업무 바로가기" />;
+  const row = (
+    <Row gap={8} style={{ flexShrink: 0 }}>
+      <Text size={14} weight={500} style={{ whiteSpace: 'nowrap' }}>
+        문의 1234-5678
+      </Text>
+      <Text size={14} tone="faint">
+        ·
+      </Text>
+      {n ? <N n={n[1]}>{link}</N> : link}
+    </Row>
+  );
+  return n ? <N n={n[0]}>{row}</N> : row;
+};
 /** 표 자리 (스테이터스 바 위에 붙는 표) */
 const TableSlot = ({ name }: { name: string }) => (
   <Slot h="small" style={{ border: 0, borderRadius: 0 }}>
@@ -408,7 +422,7 @@ export const table: Record<string, FC> = {
   table_basic: () => {
     // 스펙 기본 예시: No.(가운데, 정렬 없음) → 코드 → 상품명(가변) → 담당자 → 상태(가운데, 배지) → 등록일(내림차순 정렬 중) → 월 요금(원)(오른쪽)
     const basic = (
-      <Pin marks={[sortAt('1-10', '등록일')]}>
+      <Pin marks={[]}>
         <Card pad={0} style={{ overflow: 'hidden' }}>
           <Table
             cols={[
@@ -427,10 +441,27 @@ export const table: Record<string, FC> = {
       </Pin>
     );
     // 선택 체크박스 열(맨 왼쪽) + 액션 칼럼형 행 액션(맨 오른쪽: 조회 · 삭제 아이콘 칩). 조회로 사이드 패널을 연 행은 활성 표시
-    const act = (
+    // 행 액션 버튼 번호: [상세 조회]는 1행, [삭제]는 3행에 붙여 두 배지가 같은 줄에서 겹치지 않게 한다
+    const act = (i: number) => (
       <Row gap={4} justify="center">
-        <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
-        <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
+        {i === 0 ? (
+          <N n="1-9-1">
+            <Roomy>
+              <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
+            </Roomy>
+          </N>
+        ) : (
+          <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
+        )}
+        {i === 2 ? (
+          <N n="1-9-2">
+            <Roomy>
+              <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
+            </Roomy>
+          </N>
+        ) : (
+          <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
+        )}
       </Row>
     );
     const sel = [true, false, true, false];
@@ -448,9 +479,15 @@ export const table: Record<string, FC> = {
           rows={BASIC_NAMES.slice(0, 4).map((name, i) => ({
             state: sel[i] ? 'selected' : undefined,
             active: i === 1 ? 'view' : undefined,
-            cells: [checkCell(sel[i], sel[i] ? 'selected' : undefined), String(i + 1), name, st(...BASIC_ST[i]), `#${BASIC_FEES[i]}`, act],
+            cells: [checkCell(sel[i], sel[i] ? 'selected' : undefined), String(i + 1), name, st(...BASIC_ST[i]), `#${BASIC_FEES[i]}`, act(i)],
           }))}
-          marks={<ColMarks ns={['1-1', '', '', '', '', '1-9']} />}
+          marks={
+            <>
+              <ColMarks ns={['1-1', '', '', '', '', '1-9']} />
+              <Area n="1-1-1" col="1" row="1" out="far" />
+              <Area n="1-1-2" col="1" row="2" out="far" />
+            </>
+          }
         />
       </Card>
     );
@@ -522,7 +559,7 @@ export const table: Record<string, FC> = {
           />
         </div>
         {region('1-6')}
-        <QuickAction n="1-8">
+        <QuickAction n="1-7">
           <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" />
           <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" />
         </QuickAction>
@@ -537,7 +574,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 기본 · 로그 조회 · 고정열 2개 + 스크롤열(발생시각 내림차순 정렬 중), 2행 마우스 오버 시 보이는 오른쪽 끝에 퀵 액션',
-            <Pin marks={[sortAt('1-7', '발생시각')]} style={{ marginTop: tok('space-32') }}>
+            <Pin marks={[]} style={{ marginTop: tok('space-32') }}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
                   {fixed}
@@ -653,7 +690,9 @@ export const table: Record<string, FC> = {
                   <Em>2</Em>건
                 </Text>
                 <span style={{ marginLeft: 'auto' }}>
-                  <Button type="square" appearance="base" size="medium" label="항목추가" />
+                  <N n="1-7-1">
+                    <Button type="square" appearance="base" size="medium" label="항목추가" />
+                  </N>
                 </span>
               </Row>
               {sub}
@@ -664,10 +703,27 @@ export const table: Record<string, FC> = {
               <Text size={14} weight={600}>
                 수령정보
               </Text>
-              <TextField size="medium" showLabel label="수령인" importance="required" showRequired={false} defaultValue="홍길동" width="100%" />
-              <TextField size="medium" showLabel label="휴대폰" placeholder="'-' 없이 입력" width="100%" />
-              <LookupField size="medium" showLabel label="주소" actionType="round" showActionButton actionLabel="주소검색" defaultValue="부산광역시 해운대구 센텀중앙로 55(우동)" width="100%" />
-              <Select size="medium" showLabel label="상태" state="selected" options={['상태 1', '상태 2']} defaultValue="상태 1" width="100%" />
+              {/* 필드 번호 상자는 왼쪽 여백(space-40)까지 넓혀 배지가 바로 위 제목 · 입력란 글자를 가리지 않게 한다 */}
+              <N n="1-8-1">
+                <Wide>
+                  <TextField size="medium" showLabel label="수령인" importance="required" showRequired={false} defaultValue="홍길동" width="100%" />
+                </Wide>
+              </N>
+              <N n="1-8-2">
+                <Wide>
+                  <TextField size="medium" showLabel label="휴대폰" placeholder="'-' 없이 입력" width="100%" />
+                </Wide>
+              </N>
+              <N n="1-8-3">
+                <Wide>
+                  <LookupField size="medium" showLabel label="주소" actionType="round" showActionButton actionLabel="주소검색" defaultValue="부산광역시 해운대구 센텀중앙로 55(우동)" width="100%" />
+                </Wide>
+              </N>
+              <N n="1-8-4">
+                <Wide>
+                  <Select size="medium" showLabel label="상태" state="selected" options={['상태 1', '상태 2']} defaultValue="상태 1" width="100%" />
+                </Wide>
+              </N>
             </Stack>
           </N>
         </div>
@@ -712,7 +768,13 @@ export const table: Record<string, FC> = {
     // 스펙: No. → 코드(읽기 전용) → 이름(textField 필수) → 담당자(select 필수) → 주소(lookupField 읽기 전용 값) → 행 액션(삭제). 맨 위 신규 행, 오류 셀, 삭제 예정 행
     // 미리보기 폭에 맞춰 코드 · 번호 · 연락처 · 일시 열은 뺐다 (삭제 예정 행의 읽기 값 취소선은 No.로 보인다)
     const del = <Button type="icon" appearance="danger" size="medium" icon="line/delete" label="삭제" />;
-    const undo = <Button type="icon" appearance="danger" size="medium" icon="line/retry" label="삭제 취소" />;
+    const undo = (
+      <N n="1-5-2">
+        <Roomy>
+          <Button type="icon" appearance="danger" size="medium" icon="line/retry" label="삭제 취소" />
+        </Roomy>
+      </N>
+    );
     const who = (v?: string, invalid?: boolean, off?: boolean) => (
       <Select size="medium" importance="required" state={off ? 'disabled' : v ? 'selected' : 'default'} invalid={invalid} placeholder="담당자 선택" options={['박민준', '최지우', '김서연']} defaultValue={v} width="100%" minWidth={0} />
     );
@@ -721,7 +783,8 @@ export const table: Record<string, FC> = {
     );
     const rows: RowDef[] = [
       { cells: ['', <TextField size="medium" importance="required" state="focus" placeholder="이름" width="100%" />, who(), addr(), del] },
-      { cells: ['1', <TextField size="medium" importance="required" defaultValue="김서연" width="100%" />, who('박민준'), addr('강남구 테헤란로 152'), del] },
+      // [삭제] 번호는 2번째 행에 (첫 행에 붙이면 배지가 헤더 '행 액션' 글자를 가린다)
+      { cells: ['1', <TextField size="medium" importance="required" defaultValue="김서연" width="100%" />, who('박민준'), addr('강남구 테헤란로 152'), <N n="1-5-1"><Roomy>{del}</Roomy></N>] },
       { invalid: [1], cells: ['2', <TextField size="medium" importance="required" invalid defaultValue="" placeholder="이름" width="100%" />, who('최지우'), addr('해운대구 센텀중앙로 55'), del] },
       {
         state: 'disabled',
@@ -736,6 +799,8 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 편집 중 · 맨 위 신규 행(이름 칸 포커스), 2행 이름 필수 오류, 3행 삭제 예정(흐림 · 취소선 · 삭제 취소), 변경이 있어 [저장] 활성',
+            // 주소 검색 아이콘 번호는 맨 위 신규 행 칸에 (배지가 헤더 아래쪽 빈 자리에 앉는다)
+            <Pin marks={[['1-4-1', '[data-part="searchButton"]', true]]}>
             <Card pad={0} style={{ overflow: 'hidden' }}>
               <ActionBar roomy>
                 <N n="1-7">
@@ -760,7 +825,8 @@ export const table: Record<string, FC> = {
                   <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: `calc(-1 * ${tok('space-16')})`, pointerEvents: 'none' }} />
                 </N>
               </div>
-            </Card>,
+            </Card>
+            </Pin>,
           ],
         ]}
       />
@@ -780,7 +846,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 부분 선택 · 2건 선택(헤더 부분 선택), 4행은 선택 불가(비활성), 등록일 내림차순 정렬 중',
-            <Pin marks={[sortAt('1-9', '등록일')]}>
+            <Pin marks={[]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={[
@@ -797,7 +863,13 @@ export const table: Record<string, FC> = {
                     const s: CellState = off[i] ? 'disabled' : sel[i] ? 'selected' : undefined;
                     return { state: s, cells: [checkCell(sel[i], s), String(i + 1), `CODE-000${i + 1}`, name, '홍길동', st(`상태 ${(i % 3) + 1}`, tones[i % 3]), '0000.00.00', `#${fees[i]}`] };
                   })}
-                  marks={<ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8']} />}
+                  marks={
+                    <>
+                      <ColMarks ns={['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8']} />
+                      <Area n="1-1-1" col="1" row="1" out="far" />
+                      <Area n="1-1-2" col="1" row="2" out="far" />
+                    </>
+                  }
                 />
               </Card>
             </Pin>,
@@ -843,7 +915,7 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 그룹 하나 펼침 · A2 펼침(항목 4개), A3 · A4 · A1 접힘, 합계 내림차순 정렬 중, 증감 열은 부호 + 색',
-            <Pin marks={[sortAt('1-9', '합계')]}>
+            <Pin marks={[]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={cols}
@@ -965,7 +1037,8 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 일부 펼침 · 영업본부 › 수도권지사 · 중부지사 펼침, 영남지사 · 기술본부 · 고객경험본부 접힘, 구성원수 내림차순 정렬 중',
-            <Pin marks={[sortAt('1-9', '구성원수')]}>
+            // 펼침 아이콘 번호는 두 번째 그룹 행(수도권지사)에 붙여 그룹 행 번호(1-7, 첫 그룹 행) 배지와 겹치지 않게 한다
+            <Pin marks={[['1-7-1', '[data-part="expanderBox"]', true, 1]]}>
               <Card pad={0} style={{ overflow: 'hidden' }}>
                 <Table
                   cols={[
@@ -1067,11 +1140,14 @@ export const table: Record<string, FC> = {
           {slot ? <TableSlot name="table_basic" /> : null}
           <StatusBar top={!!slot}>
             <Side>
-              <Count>
-                총 <Em>{total}</Em>건
-              </Count>
+              {n(
+                '1-1',
+                <Count>
+                  총 <Em>{total}</Em>건
+                </Count>,
+              )}
             </Side>
-            {pager ? n('1-1', <div style={{ flexShrink: 0 }}>{pager}</div>) : null}
+            {pager ? n('1-2', <div style={{ flexShrink: 0 }}>{pager}</div>) : null}
             {right ? <Side end>{right}</Side> : null}
           </StatusBar>
         </Card>
@@ -1084,21 +1160,34 @@ export const table: Record<string, FC> = {
         items={[
           [
             '1. 기본 · 총 42건, 10개씩 보기, 1페이지(전체 5페이지: 처음 · 마지막 버튼 없음, 이전 비활성)',
-            bar(true, '42', <Pagination total={5} defaultPage={1} showBoundaryControls={false} />, <>{n1('1-2', size())}{n1('1-3', <FullView />)}</>, true),
+            bar(true, '42', <Pagination total={5} defaultPage={1} showBoundaryControls={false} />, <>{n1('1-4', size())}{n1('1-5', <FullView />)}</>, true),
           ],
-          ['2. 부가 정보 사용 · 우측 목록 개수 앞에 문의 연락처 · 관련 업무 링크', bar(false, '42', <Pagination total={5} defaultPage={1} showBoundaryControls={false} />, <><Extra />{size()}<FullView /></>)],
+          ['2. 부가 정보 사용 · 우측 목록 개수 앞에 문의 연락처 · 관련 업무 링크', bar(false, '42', <Pagination total={5} defaultPage={1} showBoundaryControls={false} />, <><Extra n={['1-3', '1-3-1']} />{size()}<FullView /></>)],
           [
             '3. 6페이지 이상 · 총 120건(전체 12페이지) · 처음 · 마지막 버튼 노출, 번호는 10개 묶음(1~10)',
-            bar(
-              false,
-              '120',
-              <Pagination total={12} defaultPage={1} showBoundaryControls>
-                {Array.from({ length: 10 }, (_, i) => (
-                  <PaginationPage key={i} page={i + 1} selected={i === 0} />
-                ))}
-              </Pagination>,
-              <>{size()}<FullView /></>,
-            ),
+            // 페이지네이션 안 버튼 번호: 나란한 작은 버튼이라 이전 · 다음 배지는 한 줄 위로 올려 번갈아 앉힌다 (그만큼 위 여백)
+            <div style={{ paddingTop: tok('space-24') }}>
+              {bar(
+                false,
+                '120',
+                <Pin
+                  marks={[
+                    ['1-2-1', '[aria-label="처음 쪽"]', true],
+                    ['1-2-2', '[aria-label="이전 쪽"]', 'up'],
+                    ['1-2-3', '[data-part="pageItems"]'],
+                    ['1-2-4', '[aria-label="다음 쪽"]', 'up'],
+                    ['1-2-5', '[aria-label="마지막 쪽"]', true],
+                  ]}
+                >
+                  <Pagination total={12} defaultPage={1} showBoundaryControls>
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <PaginationPage key={i} page={i + 1} selected={i === 0} />
+                    ))}
+                  </Pagination>
+                </Pin>,
+                <>{size()}<FullView /></>,
+              )}
+            </div>,
           ],
           ['4. 10건 이하 · 총 7건 · 번호 1만, 이전 · 다음 비활성, 목록 개수 비활성', bar(false, '7', <Pagination total={1} defaultPage={1} showBoundaryControls={false} />, <>{size('10개씩 보기', true)}<FullView /></>)],
           ['5. 결과 없음 · 총 0건만 표시, 페이지네이션 · 우측 영역 숨김', bar(false, '0', null, null)],
@@ -1126,20 +1215,25 @@ export const table: Record<string, FC> = {
                   <Dot />
                   {n('1-2', <Button type="text" appearance="base" size="fixed" label="전체 접기" state={state === 'collapsed' ? 'disabled' : undefined} disabled={state === 'collapsed'} />)}
                   <Divider direction="vertical" type="solid" length={tok('size-16')} />
-                  <Count>
-                    총 <Em>4</Em>개 기준 A
-                  </Count>
-                  <Dot />
-                  <Count>
-                    <Em>16</Em>건
-                  </Count>
+                  {n(
+                    '1-3',
+                    <Row gap={8} style={{ flexShrink: 0 }}>
+                      <Count>
+                        총 <Em>4</Em>개 기준 A
+                      </Count>
+                      <Dot />
+                      <Count>
+                        <Em>16</Em>건
+                      </Count>
+                    </Row>,
+                  )}
                 </>
               )}
             </Side>
             {state === 'empty' ? null : (
               <Side end>
-                {extra ? <Extra /> : null}
-                {n('1-3', <FullView />)}
+                {extra ? <Extra n={['1-4', '1-4-1']} /> : null}
+                {n('1-5', <FullView />)}
               </Side>
             )}
           </StatusBar>
@@ -1160,43 +1254,48 @@ export const table: Record<string, FC> = {
 
   statusbar_scroll: () => {
     // 스펙: 좌 "표시 n건 | 총 N건"(표시 건수만 강조) → 가운데 로드 상태 안내(항상 가운데) → 우 부가 정보 · 전체보기. 페이지네이션 · 목록 개수 없음
-    const bar = (on: boolean, shown: string, total: string, msg: string | null, extra?: boolean, slot?: boolean) => (
+    const bar = (on: boolean | string[], shown: string, total: string, msg: string | null, extra?: boolean, slot?: boolean) => {
+      const n = mk(on);
+      return (
       <Card pad={0} style={{ overflow: 'hidden' }}>
         {slot ? <TableSlot name="스크롤 로딩 테이블" /> : null}
         <StatusBar top={!!slot}>
           <Side>
-            <Count>
-              표시 <Em>{shown}</Em>건
-            </Count>
-            <Divider direction="vertical" type="solid" length={tok('size-16')} />
-            <Count>총 {total}건</Count>
+            {n(
+              '1-1',
+              <Row gap={8} style={{ flexShrink: 0 }}>
+                <Count>
+                  표시 <Em>{shown}</Em>건
+                </Count>
+                <Divider direction="vertical" type="solid" length={tok('size-16')} />
+                <Count>총 {total}건</Count>
+              </Row>,
+            )}
           </Side>
-          {msg ? (
-            <Text size={14} tone="faint" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
-              {msg}
-            </Text>
-          ) : null}
+          {msg
+            ? n(
+                '1-2',
+                <Text size={14} tone="faint" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
+                  {msg}
+                </Text>,
+              )
+            : null}
           {msg ? (
             <Side end>
-              {extra ? <Extra accent /> : null}
-              {on ? (
-                <N n="1-1">
-                  <FullView />
-                </N>
-              ) : (
-                <FullView />
-              )}
+              {extra ? <Extra accent n={['1-3', '1-3-1']} /> : null}
+              {n('1-4', <FullView />)}
             </Side>
           ) : null}
         </StatusBar>
       </Card>
-    );
+      );
+    };
     return (
       <States
         note="스크롤로 이어 불러오는 표 아래 스테이터스 바. 페이지네이션 대신 표시 건수와 로드 상태 안내를 보인다."
         items={[
-          ['1. 기본 · 이어 불러오기 가능 · 표시 42건 | 총 142건, 가운데 이어서 불러오기 안내', bar(true, '42', '142', '아래로 스크롤하면 이어서 불러옵니다', false, true)],
-          ['2. 부가 정보 사용 · 우측 문의 연락처 · 관련 업무 바로가기(강조 링크) → 전체보기', bar(false, '42', '142', '아래로 스크롤하면 이어서 불러옵니다', true)],
+          ['1. 기본 · 이어 불러오기 가능 · 표시 42건 | 총 142건, 가운데 이어서 불러오기 안내', bar(['1-1', '1-2', '1-4'], '42', '142', '아래로 스크롤하면 이어서 불러옵니다', false, true)],
+          ['2. 부가 정보 사용 · 우측 문의 연락처 · 관련 업무 바로가기(강조 링크) → 전체보기', bar(['1-3'], '42', '142', '아래로 스크롤하면 이어서 불러옵니다', true)],
           ['3. 추가 로드 중 · 가운데 안내 "불러오는 중입니다"', bar(false, '42', '142', '불러오는 중입니다')],
           ['4. 모두 불러옴 · 표시 142건 | 총 142건, "모든 데이터를 불러왔습니다"', bar(false, '142', '142', '모든 데이터를 불러왔습니다')],
           ['5. 결과 없음 · 표시 0건 | 총 0건만 표시', bar(false, '0', '0', null)],
@@ -1219,13 +1318,21 @@ export const table: Record<string, FC> = {
           </Count>
         ) : (
           <>
-            <Text size={14} tone="muted" style={{ whiteSpace: 'nowrap' }}>
-              펼침 레벨
-            </Text>
-            {n('1-1', <Select size="medium" importance="none" state="selected" options={['1레벨', '2레벨', '전체']} defaultValue={k === 'done' ? '전체' : '1레벨'} width={W(3)} minWidth={0} />)}
-            <Count>
-              총 <Em>72</Em>건
-            </Count>
+            {n(
+              '1-1',
+              <>
+                <Text size={14} tone="muted" style={{ whiteSpace: 'nowrap' }}>
+                  펼침 레벨
+                </Text>
+                <Select size="medium" importance="none" state="selected" options={['1레벨', '2레벨', '전체']} defaultValue={k === 'done' ? '전체' : '1레벨'} width={W(3)} minWidth={0} />
+              </>,
+            )}
+            {n(
+              '1-2',
+              <Count>
+                총 <Em>72</Em>건
+              </Count>,
+            )}
           </>
         );
       const full = k !== 'loading' && k !== 'empty';
@@ -1236,15 +1343,18 @@ export const table: Record<string, FC> = {
             <Side>
               <Row gap={12}>{left}</Row>
             </Side>
-            {full ? (
-              <Text size={14} tone="faint" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
-                {k === 'done' ? '모두 불러왔습니다' : '아래로 스크롤하면 이어서 불러옵니다'}
-              </Text>
-            ) : null}
+            {full
+              ? n(
+                  '1-3',
+                  <Text size={14} tone="faint" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
+                    {k === 'done' ? '모두 불러왔습니다' : '아래로 스크롤하면 이어서 불러옵니다'}
+                  </Text>,
+                )
+              : null}
             {full ? (
               <Side end>
-                {k === 'extra' ? <Extra accent /> : null}
-                {n('1-2', <FullView />)}
+                {k === 'extra' ? <Extra accent n={['1-4', '1-4-1']} /> : null}
+                {n('1-5', <FullView />)}
               </Side>
             ) : null}
           </StatusBar>
