@@ -170,9 +170,18 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   const base = sbBase(p.id);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
+  // DS라이브러리에 아직 없는 컴포넌트: 미리보기에서 포털이 임시로 그린 것이라 확인이 필요하다고 위에 알린다
+  const noDs = comps.filter((c) => { const k = dsCode(c); return !k || !P.item(k); });
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
+      {noDs.length ? (
+        <p className="sbp-nods">
+          <b>DS에 없는 컴포넌트</b>
+          <span>{noDs.join(' · ')}</span>
+          <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
+        </p>
+      ) : null}
       {caps.length > 1 ? (
         <div className="sbp-cases">
           <span className="sbp-cases-mode" role="group" aria-label="케이스 보기 방식">

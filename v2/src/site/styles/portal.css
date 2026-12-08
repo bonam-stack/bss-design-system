@@ -764,6 +764,9 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
 .sbp-ds { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; }
 .sbp-ds--none { color: var(--fg-muted); border-style: dashed; }
+.sbp-nods { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-fg); font-size: 13px; }
+.sbp-nods span:not(.note) { font-family: var(--mono, monospace); }
+.sbp-nods .note { margin: 0; color: inherit; opacity: .85; }
 .sbp-sec { font-size: 14px; line-height: 1.65; }
 .sbp-sec ul { margin: 4px 0 10px; padding-left: 18px; }
 .sbp-sec li { margin: 3px 0; }
