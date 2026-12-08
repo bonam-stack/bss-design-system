@@ -200,7 +200,8 @@ export const search: Record<string, FC> = {
               <Text size={12} tone="faint">
                 적용:
               </Text>
-              <RemoveChip appearance="outlined" label="검색어 강남" showLeadingIcon={false} showCount={false} />
+              <RemoveChip appearance="outlined" label="검색어: 강남" removeLabel="검색어 조건 해제" showLeadingIcon={false} showCount={false} />
+              <Button type="text" appearance="base" size="small" label="전체 해제" />
             </Bar>
           ) : null}
           <Bar pad={6}>
@@ -269,8 +270,9 @@ export const search: Record<string, FC> = {
               <Text size={12} tone="faint">
                 적용:
               </Text>
-              <RemoveChip appearance="outlined" label="상태 운영중" showLeadingIcon={false} showCount={false} />
-              <RemoveChip appearance="outlined" label="기간 10월" showLeadingIcon={false} showCount={false} />
+              <RemoveChip appearance="outlined" label="상태: 운영중" removeLabel="상태 조건 해제" showLeadingIcon={false} showCount={false} />
+              <RemoveChip appearance="outlined" label="기간: 2026.10.01 - 2026.10.31" removeLabel="기간 조건 해제" showLeadingIcon={false} showCount={false} />
+              <Button type="text" appearance="base" size="small" label="전체 해제" />
             </Bar>
           ) : null}
         </Card>

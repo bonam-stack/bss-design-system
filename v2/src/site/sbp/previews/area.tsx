@@ -298,6 +298,7 @@ export const area: Record<string, FC> = {
               {r === '있음' ? <Callout tone="attention" title="미충족 2건" showDescription={false} showClose={false} /> : null}
               {done ? null : (
                 <Row justify="flex-end">
+                  <Button appearance="secondary" size="medium" label="임시저장" />
                   <Button appearance="primary" size="medium" label="제출" disabled={r === '있음'} />
                 </Row>
               )}
@@ -329,7 +330,7 @@ export const area: Record<string, FC> = {
               {err ? <Callout tone="danger" title="입력값을 확인해 주세요." showDescription={false} showClose={false} /> : null}
               <Row justify="flex-end">
                 {at > 1 ? <Button appearance="secondary" size="medium" label="이전" /> : null}
-                <Button appearance="primary" size="medium" label={at === 4 ? '완료' : '다음 단계'} />
+                <Button data-mark="next" appearance="primary" size="medium" label={at === 4 ? '완료' : '다음 단계'} />
               </Row>
             </Stack>
           </div>
