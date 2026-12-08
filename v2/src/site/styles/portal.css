@@ -807,11 +807,11 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 /* 미리보기 위 디스크립션 번호 (서랍의 '번호 켬') */
 .sbp-preview { position: relative; }
 .sbp-marks { position: absolute; inset: 0; pointer-events: none; }
-.sbp-mark { position: absolute; box-sizing: border-box; border: 1px dashed #e5484d; border-radius: 4px; }
-.sbp-mark.top { border-color: rgb(229 72 77 / 0.5); }
-.sbp-mark b { position: absolute; left: -9px; top: -9px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px; background: #e5484d; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg); }
-.sbp-mark.on { border-width: 2px; border-style: solid; background: rgb(229 72 77 / 0.06); }
+.sbp-mark { position: absolute; box-sizing: border-box; border: 1px dashed var(--shell-ink); border-radius: 4px; }
+.sbp-mark.top { border-color: var(--shell-muted); }
+.sbp-mark b { position: absolute; left: -9px; top: -9px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg); }
+.sbp-mark.on { border-width: 2px; border-style: solid; background: rgb(28 31 35 / 0.05); }
 .sbp-mark.on b { transform: scale(1.15); }
-.sbp-num { display: inline-block; min-width: 22px; padding: 0 5px; border-radius: 9999px; background: #e5484d; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.sbp-num { display: inline-block; min-width: 22px; padding: 0 5px; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .sbp-num-t.on { box-shadow: inset 0 0 0 1px var(--shell-ink); background: var(--shell-sel); }
 .sbp-drawer-body tbody tr:hover { background: var(--shell-sel); }
