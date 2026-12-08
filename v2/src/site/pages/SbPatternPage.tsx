@@ -8,6 +8,7 @@ import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, s
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
+import { Icon } from '../../ds/shared';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
 const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
@@ -137,6 +138,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
       <div className="sbp-preview">{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</div>
       <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
+      <SbDescription id={p.id} />
 
       <h2>설명</h2>
       {secs === null ? (
@@ -145,7 +147,6 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <Description id={p.id} secs={secs} />
       )}
 
-      <SbDescription id={p.id} />
 
       <h2>DS라이브러리 연결</h2>
       <dl className="kv">
@@ -199,8 +200,8 @@ function DescLine({ l }: { l: string }) {
   return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
 }
 
-/** 디스크립션 1차 초안 표 (Num. / Description) + 복사 */
-function SbDescription({ id }: { id: string }) {
+/** 디스크립션 1차 초안 행 (없으면 null, 불러오는 중이면 undefined) */
+function useDescRows(id: string) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
   useEffect(() => {
     let on = true;
@@ -210,46 +211,99 @@ function SbDescription({ id }: { id: string }) {
       on = false;
     };
   }, [id]);
+  return rows;
+}
+
+const DRAWER_KEY = 'bss-ds-v2.sbp-desc-open';
+/** 처음 상태: 고른 적이 있으면 그대로, 없으면 넓은 화면(본문을 밀어 나란히 보이는 폭)에서만 열어 둔다 */
+const drawerDefault = () => {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(DRAWER_KEY);
+  } catch {
+    /* 저장소를 못 쓰면 화면 폭으로 */
+  }
+  return saved ? saved === '1' : window.matchMedia('(min-width: 1100px)').matches;
+};
+
+/** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 왼쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
+function SbDescription({ id }: { id: string }) {
+  const rows = useDescRows(id);
+  const [open, setOpenState] = useState(drawerDefault);
+  const setOpen = (v: boolean) => {
+    setOpenState(v);
+    try {
+      localStorage.setItem(DRAWER_KEY, v ? '1' : '0');
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
+  // 넓은 화면에서는 서랍이 본문을 오른쪽으로 밀어 미리보기와 나란히 보인다 (CSS: body.sbp-drawer-on)
+  useEffect(() => {
+    const on = open && rows !== null;
+    document.body.classList.toggle('sbp-drawer-on', on);
+    return () => document.body.classList.remove('sbp-drawer-on');
+  }, [open, rows]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  });
   if (rows === null) return null;
   const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (rows) copyText(descText(rows), e.currentTarget.closest('section, div'));
+    if (rows) copyText(descText(rows), e.currentTarget.closest('aside'));
   };
   return (
     <>
-      <h2>디스크립션</h2>
-      <p className="note">
-        1차 초안입니다. BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요.{' '}
-        <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
-          복사
+      <p className="sbp-desc-open">
+        <button type="button" className="btn2 sm" aria-expanded={open} aria-controls="sbp-desc-drawer" onClick={() => setOpen(!open)}>
+          <Icon name="line/side-panel" size={14} />
+          디스크립션{rows ? ` ${rows.length}행` : ''} {open ? '닫기' : '열기'}
         </button>
       </p>
-      {rows === undefined ? (
-        <p className="note">불러오는 중…</p>
-      ) : (
-        <div className="table-wrap">
-          <table className="data sbp-desc">
-            <thead>
-              <tr>
-                <th>Num.</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.num}>
-                  <td className="mono">{r.num}</td>
-                  <td>
-                    <b className="sbp-d-title">{r.title}</b>
-                    {r.body.split('\n').map((l, i) => (
-                      <DescLine key={i} l={l} />
-                    ))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <aside id="sbp-desc-drawer" className={`sbp-drawer${open ? ' open' : ''}`} aria-label="디스크립션" hidden={!open}>
+        <div className="sbp-drawer-head">
+          <b>디스크립션</b>
+          <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
+          <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
+            복사
+          </button>
+          <button type="button" className="sbp-drawer-x" aria-label="디스크립션 닫기" onClick={() => setOpen(false)}>
+            <Icon name="line/close" size={16} />
+          </button>
         </div>
-      )}
+        <div className="sbp-drawer-body">
+          <p className="note">
+            BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요.
+          </p>
+          {rows === undefined ? (
+            <p className="note">불러오는 중…</p>
+          ) : (
+            <table className="data sbp-desc">
+              <thead>
+                <tr>
+                  <th>Num.</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.num}>
+                    <td className="mono">{r.num}</td>
+                    <td>
+                      <b className="sbp-d-title">{r.title}</b>
+                      {r.body.split('\n').map((l, i) => (
+                        <DescLine key={i} l={l} />
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </aside>
     </>
   );
 }
