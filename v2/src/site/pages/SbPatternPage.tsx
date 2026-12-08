@@ -237,7 +237,7 @@ function DescLine({ l }: { l: string }) {
 function NumMarks({ show, active }: { show: boolean; active: string | null }) {
   // 자기 부모(미리보기 상자)를 잰다 (부모 ref는 자식 효과보다 늦게 붙어 쓰지 않는다)
   const layer = useRef<HTMLDivElement>(null);
-  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number }[]>([]);
+  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number; dx: number }[]>([]);
   useLayoutEffect(() => {
     const el = layer.current?.parentElement;
     if (!el || !show) {
@@ -246,14 +246,29 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     }
     const measure = () => {
       const base = el.getBoundingClientRect();
-      const out: { n: string; x: number; y: number; w: number; h: number }[] = [];
+      const out: { n: string; x: number; y: number; w: number; h: number; dx: number }[] = [];
       el.querySelectorAll<HTMLElement>('[data-sbp-n]').forEach((m) => {
-        const rs = [...m.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width || r.height);
+        // 자식이 상자 없는 번호 표시(display: contents)면 그 안까지 들어가 잰다 (번호 안에 하위 번호를 둔 경우)
+        const boxes = (p: Element): DOMRect[] => [...p.children].flatMap((c) => (getComputedStyle(c).display === 'contents' ? boxes(c) : [c.getBoundingClientRect()]));
+        const rs = boxes(m).filter((r) => r.width || r.height);
         if (!rs.length) return;
         const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
         const r = Math.max(...rs.map((q) => q.right)), b = Math.max(...rs.map((q) => q.bottom));
-        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t });
+        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t, dx: 0 });
       });
+      // 배지가 앞 배지(상위 번호 등)와 같은 자리에 겹치면 오른쪽으로 비켜 놓는다 (배지 폭은 글자 수로 어림)
+      const bw = (n: string) => Math.max(18, 8 + n.length * 7);
+      const placed: { l: number; r: number; t: number }[] = [];
+      for (const mk of out) {
+        if (!mk.n.includes('-')) continue;
+        for (;;) {
+          const l = mk.x + mk.dx, r = l + bw(mk.n);
+          const hit = placed.find((q) => Math.abs(q.t - mk.y) < 18 && l < q.r + 2 && r > q.l - 2);
+          if (!hit) break;
+          mk.dx = hit.r + 4 - mk.x;
+        }
+        placed.push({ l: mk.x + mk.dx, r: mk.x + mk.dx + bw(mk.n), t: mk.y });
+      }
       setMarks(out);
     };
     // 크기 바뀜 · 늦게 그려지는 조각(Pin 등 재어서 붙이는 상자) · 글꼴 로드 뒤에 다시 잰다 (한 프레임에 한 번)
@@ -280,7 +295,9 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
       {marks.map((m, i) => (
         <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
-          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`}>{m.n}</b>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx ? { left: m.dx - 1 } : undefined}>
+            {m.n}
+          </b>
         </span>
       ))}
     </div>
