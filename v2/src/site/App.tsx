@@ -189,7 +189,10 @@ export function App() {
           .join('')
           .trim();
       const items = hs.length > 1 ? hs.map((h) => ({ id: h.id, label: label(h), sub: h.tagName === 'H3' })) : [];
-      const title = el.querySelector('h1')?.textContent?.trim() || '';
+      // 제목 옆 new · updated 표시(.nv-flag)는 목차 제목에 넣지 않는다
+      const h1 = el.querySelector('h1')?.cloneNode(true) as HTMLElement | undefined;
+      h1?.querySelectorAll('.nv-flag').forEach((f) => f.remove());
+      const title = h1?.textContent?.trim() || '';
       setToc((cur) => (JSON.stringify(cur) === JSON.stringify({ title, items }) ? cur : { title, items }));
     };
     build();

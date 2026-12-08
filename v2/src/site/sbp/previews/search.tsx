@@ -3,11 +3,17 @@ import type { CSSProperties, FC, ReactNode } from 'react';
 import { Accordion, Button, Callout, DateField, FilterChip, LookupField, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
 import { Bar, Card, Grow, Mock, Row, Text, VLine } from '../kit';
 
-/** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자) */
+/** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,
+ *  라벨이 위에 붙은 필드와 한 줄(align flex-end)에 두어도 입력 칸과 같은 줄에 선다 */
 const Title = ({ style }: { style?: CSSProperties }) => (
-  <Text size={12} weight={600} tone="muted" style={{ whiteSpace: 'nowrap', flexShrink: 0, ...style }}>
+  <Text size={12} weight={600} tone="muted" style={{ display: 'flex', alignItems: 'center', alignSelf: 'flex-end', height: tok('text-field-medium-size-height'), whiteSpace: 'nowrap', flexShrink: 0, ...style }}>
     조회조건
   </Text>
+);
+
+/** 도움말이 붙은 필드 옆 요소(타이틀 · 버튼)를 입력 칸 줄에 맞춘다: 위에서 라벨 높이 + 라벨 간격만큼 내려 입력 칸 높이로 */
+const AtInput = ({ children, gap = 8 }: { children: ReactNode; gap?: number }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap, alignSelf: 'flex-start', flexShrink: 0, height: tok('text-field-medium-size-height'), marginTop: `calc(${tok('font-label-14-500-line-height')} + ${tok('text-field-label-space-gap')})` }}>{children}</div>
 );
 
 /** 남는 폭을 채우되 최소 폭(size-40 × n) 아래로 줄지 않는 자리 */
@@ -21,15 +27,17 @@ export const search: Record<string, FC> = {
   search_input: () => (
     <Mock note="입력값 패턴만으로 대상이 판별되는 조회(사업자번호 · 회선번호 등). 목록 선택 · 보조 검색이 필요 없을 때.">
       <Card tone="faint">
-        <Row gap={16} wrap align="flex-end">
-          <Text size={12} weight={600} tone="muted" style={{ alignSelf: 'center' }}>
-            조회조건
-          </Text>
+        <Row gap={16} wrap align="flex-start">
+          <AtInput>
+            <Title style={{ alignSelf: 'auto' }} />
+          </AtInput>
           <div style={{ flex: `1 1 calc(${tok('size-44')} * 5)`, minWidth: 0 }}>
-            <TextField label="사업자등록번호" showLabel defaultValue="000-00-00000" helperText="입력값 형식으로 대상을 판별합니다." showHelperText width="100%" />
+            <TextField size="medium" label="사업자등록번호" showLabel defaultValue="000-00-00000" helperText="입력값 형식으로 대상을 판별합니다." showHelperText width="100%" />
           </div>
-          <Button appearance="secondary" size="medium" label="초기화" />
-          <Button appearance="primary" size="medium" label="조회" />
+          <AtInput>
+            <Button appearance="secondary" size="medium" label="초기화" />
+            <Button appearance="primary" size="medium" label="조회" />
+          </AtInput>
         </Row>
       </Card>
     </Mock>
@@ -93,7 +101,7 @@ export const search: Record<string, FC> = {
     <Mock note="정해진 목록에서 골라 대상을 지정하는 조회(셀렉트 중심).">
       <Card tone="faint" pad={14}>
         <Row gap={16} wrap align="flex-end">
-          <Title style={{ alignSelf: 'center' }} />
+          <Title />
           <Select size="medium" label="대상 선택" showLabel showRequired importance="required" state="selected" options={['전체 상품', '모바일', '인터넷', 'TV']} defaultValue="전체 상품" />
           <Button appearance="primary" size="medium" label="조회" />
         </Row>
@@ -105,7 +113,7 @@ export const search: Record<string, FC> = {
     <Mock note="조직·매장처럼 트리/목록에서 고르는 대상 선택형. 사이드 패널·팝업으로 대상을 고른다.">
       <Card tone="faint" pad={14}>
         <Row gap={16} wrap align="flex-end">
-          <Title style={{ alignSelf: 'center' }} />
+          <Title />
           <LookupField size="medium" label="조직·매장" showLabel importance="required" state="selected" defaultValue="수도권본부 / 강남지점" width={`calc(${tok('size-40')} * 6)`} />
           <Button appearance="secondary" size="medium" label="초기화" />
           <Button appearance="primary" size="medium" label="조회" />

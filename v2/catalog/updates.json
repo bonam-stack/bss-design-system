@@ -375,12 +375,6 @@
       "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
     },
     {
-      "code": "sbp-search_input",
-      "flag": "updated",
-      "at": "2026-12-08",
-      "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
-    },
-    {
       "code": "sbp-search_multi_toggle",
       "flag": "updated",
       "at": "2026-12-08",
@@ -388,18 +382,6 @@
     },
     {
       "code": "sbp-search_multi_wrap",
-      "flag": "updated",
-      "at": "2026-12-08",
-      "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
-    },
-    {
-      "code": "sbp-search_select",
-      "flag": "updated",
-      "at": "2026-12-08",
-      "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
-    },
-    {
-      "code": "sbp-search_select_target",
       "flag": "updated",
       "at": "2026-12-08",
       "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
@@ -577,6 +559,24 @@
       "flag": "updated",
       "at": "2026-12-08",
       "note": "디스크립션 1차 초안(가이드 v0.5: Num. · Description 표, 복사) · 설명 추가: 언제 쓰나 · 관련 블록 · 핵심 규칙(스펙 원문에서) · 글 속 SB 블록 이름 링크"
+    },
+    {
+      "code": "sbp-search_input",
+      "flag": "updated",
+      "at": "2026-12-08",
+      "note": "미리보기 정렬: 조회조건 · 초기화 · 조회를 입력 칸 줄에 맞춤 (도움말 줄에 내려가던 문제), 입력 칸 medium"
+    },
+    {
+      "code": "sbp-search_select",
+      "flag": "updated",
+      "at": "2026-12-08",
+      "note": "미리보기 정렬: 조회조건 타이틀을 입력 칸 줄에 맞춤"
+    },
+    {
+      "code": "sbp-search_select_target",
+      "flag": "updated",
+      "at": "2026-12-08",
+      "note": "미리보기 정렬: 조회조건 타이틀을 입력 칸 줄에 맞춤"
     }
   ]
 }
