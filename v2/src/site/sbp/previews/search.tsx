@@ -1,7 +1,7 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { Accordion, Button, Callout, DateField, FilterChip, LookupField, RemoveChip, SearchField, Select, tok } from '../../../ds';
-import { Bar, Card, Grow, Mock, Row, Text, VLine } from '../kit';
+import { Bar, Card, Grow, Mock, N, Row, Text, VLine } from '../kit';
 
 /** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,
  *  라벨이 위에 붙은 필드와 한 줄(align flex-end)에 두어도 입력 칸과 같은 줄에 선다 */
@@ -25,20 +25,25 @@ export const search: Record<string, FC> = {
     // 초기화 = text · base · fixed + 앞 아이콘 retry, 조회 = square · primary · medium. 패널 바탕 neutral 80 · 큰 모서리.
     // 평소 한 줄 가운데 정렬, 오류 문구가 나오면 위쪽 맞춤 · 타이틀은 입력 줄 가운데 · 액션은 우하단(self-end).
     const ph = '서비스번호, 고객명, 계약번호 입력';
-    const panel = (field: ReactNode, error: boolean) => (
-      <Card style={{ background: tok('color-bg-neutral-muted'), borderRadius: tok('radius-large') }}>
-        <Row gap={16} wrap align={error ? 'flex-start' : 'center'} justify="space-between">
-          <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
-            <Title style={{ alignSelf: 'flex-start' }} />
-            {field}
+    // 디스크립션 번호(1 패널 · 1-1 대상 입력 필드 · 1-2 초기화 · 1-3 조회)는 첫 상태에만 붙인다
+    const panel = (field: ReactNode, error: boolean, num = false) => {
+      const n = (k: string, el: ReactNode) => (num ? <N n={k}>{el}</N> : el);
+      return n(
+        '1',
+        <Card style={{ background: tok('color-bg-neutral-muted'), borderRadius: tok('radius-large') }}>
+          <Row gap={16} wrap align={error ? 'flex-start' : 'center'} justify="space-between">
+            <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
+              <Title style={{ alignSelf: 'flex-start' }} />
+              {n('1-1', field)}
+            </Row>
+            <Row gap={16} style={{ alignSelf: error ? 'flex-end' : 'center', height: tok('text-field-medium-size-height') }}>
+              {n('1-2', <Button type="text" appearance="base" label="초기화" showLeadingIcon leadingIcon="line/retry" />)}
+              {n('1-3', <Button appearance="primary" size="medium" label="조회" />)}
+            </Row>
           </Row>
-          <Row gap={16} style={{ alignSelf: error ? 'flex-end' : 'center', height: tok('text-field-medium-size-height') }}>
-            <Button type="text" appearance="base" label="초기화" showLeadingIcon leadingIcon="line/retry" />
-            <Button appearance="primary" size="medium" label="조회" />
-          </Row>
-        </Row>
-      </Card>
-    );
+        </Card>,
+      );
+    };
     const w = `calc(${tok('size-40')} * 7)`;
     const states: [string, ReactNode, boolean][] = [
       ['1. 값 없이 진입 · 플레이스홀더 표시, 포커스', <SearchField size="medium" importance="required" placeholder={ph} showFocus width={w} />, false],
@@ -48,10 +53,10 @@ export const search: Record<string, FC> = {
     ];
     return (
       <Mock note="입력값 패턴만으로 대상 종류가 판별되는 최소형 조회조건(서비스번호 · 고객명 · 계약번호 등). 분류 셀렉트 · 목록 선택 · 보조 검색이 필요 없을 때.">
-        {states.map(([cap, field, error]) => (
+        {states.map(([cap, field, error], i) => (
           <div key={cap} style={{ display: 'flex', flexDirection: 'column', gap: tok('space-6') }}>
             <Text size={12} weight={500} tone="muted">{cap}</Text>
-            {panel(field, error)}
+            {panel(field, error, i === 0)}
           </div>
         ))}
       </Mock>

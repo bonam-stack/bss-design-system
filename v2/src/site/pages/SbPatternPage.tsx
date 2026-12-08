@@ -1,6 +1,6 @@
 // SB라이브러리 › 블록 › 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
@@ -130,15 +130,34 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
     };
   }, [p.id]);
   const Preview = PREVIEWS[p.id];
+  const [active, setActive] = useState<string | null>(null);
+  const [nums, setNumsState] = useState(() => {
+    try {
+      return localStorage.getItem('bss-ds-v2.sbp-nums') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const setNums = (v: boolean) => {
+    setNumsState(v);
+    try {
+      localStorage.setItem('bss-ds-v2.sbp-nums', v ? '1' : '0');
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
   const base = sbBase(p.id);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
-      <div className="sbp-preview">{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</div>
+      <div className="sbp-preview">
+        {Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}
+        <NumMarks show={nums} active={active} />
+      </div>
       <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
-      <SbDescription id={p.id} />
+      <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
       <h2>설명</h2>
       {secs === null ? (
@@ -200,6 +219,46 @@ function DescLine({ l }: { l: string }) {
   return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
 }
 
+/** 미리보기 위 디스크립션 번호: [data-sbp-n] 영역(자식들의 합친 상자)에 점선 테두리와 번호 배지 */
+function NumMarks({ show, active }: { show: boolean; active: string | null }) {
+  // 자기 부모(미리보기 상자)를 잰다 (부모 ref는 자식 효과보다 늦게 붙어 쓰지 않는다)
+  const layer = useRef<HTMLDivElement>(null);
+  const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number }[]>([]);
+  useLayoutEffect(() => {
+    const el = layer.current?.parentElement;
+    if (!el || !show) {
+      setMarks([]);
+      return;
+    }
+    const measure = () => {
+      const base = el.getBoundingClientRect();
+      const out: { n: string; x: number; y: number; w: number; h: number }[] = [];
+      el.querySelectorAll<HTMLElement>('[data-sbp-n]').forEach((m) => {
+        const rs = [...m.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width || r.height);
+        if (!rs.length) return;
+        const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+        const r = Math.max(...rs.map((q) => q.right)), b = Math.max(...rs.map((q) => q.bottom));
+        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t });
+      });
+      setMarks(out);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [show]);
+  return (
+    <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
+      {marks.map((m, i) => (
+        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
+          <b>{m.n}</b>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** 디스크립션 1차 초안 행 (없으면 null, 불러오는 중이면 undefined) */
 function useDescRows(id: string) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
@@ -227,7 +286,7 @@ const drawerDefault = () => {
 };
 
 /** 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 오른쪽 서랍. 미리보기를 보며 번호별 설명을 나란히 읽는다 */
-function SbDescription({ id }: { id: string }) {
+function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
   const setOpen = (v: boolean) => {
@@ -266,6 +325,9 @@ function SbDescription({ id }: { id: string }) {
         <div className="sbp-drawer-head">
           <b>디스크립션</b>
           <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
+          <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
+            번호 {nums ? '켬' : '끔'}
+          </button>
           <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
             복사
           </button>
@@ -289,8 +351,10 @@ function SbDescription({ id }: { id: string }) {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.num}>
-                    <td className="mono">{r.num}</td>
+                  <tr key={r.num} onMouseEnter={() => setActive(r.num)} onMouseLeave={() => setActive(null)}>
+                    <td className="mono">
+                      <span className="sbp-num">{r.num}</span>
+                    </td>
                     <td>
                       <b className="sbp-d-title">{r.title}</b>
                       {r.body.split('\n').map((l, i) => (

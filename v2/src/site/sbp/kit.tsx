@@ -10,6 +10,15 @@ type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 | 40;
 const sp = (g?: Gap) => (g === undefined ? undefined : tok(`space-${g}`));
 const line = `${tok('border-width-1')} solid ${tok('color-border-neutral-muted')}`;
 
+/** 디스크립션 번호 자리: 감싼 영역에 번호(1 · 1-1 …)를 붙인다. 페이지가 영역 위치를 재서 번호 배지를 겹쳐 그린다 (레이아웃에는 영향 없음) */
+export function N({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <span data-sbp-n={n} style={{ display: 'contents' }}>
+      {children}
+    </span>
+  );
+}
+
 /** 미리보기 한 장: 그림 + 아래 설명 한 줄 */
 export function Mock({ note, children, maxWidth }: { note?: ReactNode; children: ReactNode; maxWidth?: string }) {
   return (
