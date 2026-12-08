@@ -65,3 +65,16 @@ export const sbBase = (id: string): string | null => BASE[id] || null;
 
 /** 이 DS 코드(컴포넌트 · 블록)를 쓰거나 바탕으로 하는 SB 블록 */
 export const sbUsing = (code: string) => sbPatterns.filter((p) => BASE[p.id] === code || p.components.some((c) => dsCode(c) === code));
+
+/** 디스크립션 1차 초안 (BSS/BO 통합 디스크립션 가이드 v0.5 형식 · catalog/sb-descriptions/*.json) */
+export interface SbDescRow {
+  num: string;
+  title: string;
+  body: string;
+}
+const descFiles = import.meta.glob<{ default: Record<string, { rows: SbDescRow[] }> }>('../../../catalog/sb-descriptions/*.json');
+let descs: Promise<Record<string, SbDescRow[]>> | null = null;
+export const loadDescriptions = () =>
+  (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
+/** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
+export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');

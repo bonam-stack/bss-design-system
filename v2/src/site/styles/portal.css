@@ -769,3 +769,12 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-sec li { margin: 3px 0; }
 .sbp-table { font-size: 12.5px; }
 .sbp-table th { white-space: nowrap; }
+/* SB 블록 디스크립션 (가이드 번호 행 형식) */
+.sbp-desc td { vertical-align: top; font-size: 13px; line-height: 1.6; }
+.sbp-desc td:first-child { width: 56px; white-space: nowrap; }
+.sbp-d-title { display: block; margin-bottom: 4px; font-size: 13.5px; }
+.sbp-d-tag { margin-top: 6px; font-weight: 600; color: var(--accent); font-family: var(--mono); font-size: 12px; }
+.sbp-d-line { white-space: pre-wrap; }
+.sbp-d-sub { padding-left: 14px; color: var(--fg-muted); }
+.sbp-d-tbd { color: var(--warn, #b45309); }
+.sbp-d-gap { height: 8px; }

@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { dsCode, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
-import type { SbPattern, SbSection } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
+import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
+import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
@@ -144,6 +145,8 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <Description id={p.id} secs={secs} />
       )}
 
+      <SbDescription id={p.id} />
+
       <h2>DS라이브러리 연결</h2>
       <dl className="kv">
         <dt>바탕 DS</dt>
@@ -174,6 +177,71 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
             {blocks(s.text)}
           </div>
         ))
+      )}
+    </>
+  );
+}
+
+/** 디스크립션 줄: 태그 줄 · 서브태그 · [버튼] · '값' · "문구" · (TBD)를 구분해 보이게 */
+function DescLine({ l }: { l: string }) {
+  const s = l.trim();
+  if (!s) return <div className="sbp-d-gap" />;
+  if (/^<[^>]+>$/.test(s)) return <div className="sbp-d-tag">{s}</div>;
+  const depth = l.length - l.trimStart().length >= 2 ? ' sbp-d-sub' : '';
+  const tbd = /\(TBD\)/.test(s) ? ' sbp-d-tbd' : '';
+  return <div className={`sbp-d-line${depth}${tbd}`}>{s}</div>;
+}
+
+/** 디스크립션 1차 초안 표 (Num. / Description) + 복사 */
+function SbDescription({ id }: { id: string }) {
+  const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
+  useEffect(() => {
+    let on = true;
+    setRows(undefined);
+    loadDescriptions().then((m) => on && setRows(m[id] || null));
+    return () => {
+      on = false;
+    };
+  }, [id]);
+  if (rows === null) return null;
+  const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (rows) copyText(descText(rows), e.currentTarget.closest('section, div'));
+  };
+  return (
+    <>
+      <h2>디스크립션</h2>
+      <p className="note">
+        1차 초안입니다. BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다.{' '}
+        <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
+          복사
+        </button>
+      </p>
+      {rows === undefined ? (
+        <p className="note">불러오는 중…</p>
+      ) : (
+        <div className="table-wrap">
+          <table className="data sbp-desc">
+            <thead>
+              <tr>
+                <th>Num.</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.num}>
+                  <td className="mono">{r.num}</td>
+                  <td>
+                    <b className="sbp-d-title">{r.title}</b>
+                    {r.body.split('\n').map((l, i) => (
+                      <DescLine key={i} l={l} />
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   );
