@@ -142,3 +142,12 @@ html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-24) !impo
 html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-24) !important; }
 /* 댓글 678beb4a '삭제'(홍길동 #acc64): 대문(프로젝트 선택) 오른쪽 위 계정 단추만 숨김. 작업 화면 GNB의 홍길동(계정 메뉴 · 다크 모드)은 그대로 */
 html body #shell.shell.mk-gate-on #acc64§ { display: none !important; }
+/* 댓글 bc1197b9 '검색 위 간격 50% 줄여죠': 새 SB 생성 단추 → 검색 칸 12 → 6 */
+html body #drawer > .dr-sec.mk-sb§ { margin-top: calc(var(--space-6) * -1) !important; }
+/* 댓글 bd9d035b '위계가 없는 거 같아 타이틀이랑 확인': 업무 목록(내 업무 · 전체 업무) 묶음 제목과 SB 줄이 둘 다 13px라 구분이 약함
+   - 묶음 제목(CTR · 계약·개통): 13/500 → title-14-700 · SB 줄: 13/400 회색(muted) → body-14-400 진한 회색(strong-default)
+   - 묶음 사이 8 띄움(첫 묶음 빼고). 고른 줄 · 마우스 올림 색은 그대로 */
+html body #drawer .mk-arn .wk-gn§ { font: var(--font-title-14-700) !important; letter-spacing: var(--font-title-14-700-letter-spacing) !important; }
+html body #drawer .mk-sbi .mk-sbt§ { font: var(--font-body-14-400) !important; letter-spacing: var(--font-body-14-400-letter-spacing) !important; }
+html body #drawer .mk-sbi:not(.is-on):not(:hover)§ { color: var(--color-fg-neutral-strong-default) !important; }
+html body #drawer li.wk-g.lv1 + li.wk-g.lv1§ { margin-top: var(--space-8) !important; }
