@@ -72,3 +72,5 @@ html body #shell.shell.s6-on.s6-solo > #main > section#view-chat.view§ { margin
 html body .mk-gt-num > div:not(.is-warn)§ { background: var(--color-bg-neutral-muted) !important; }
 /* 댓글 e1f58143 · e4b8a636 '삭제': 대문 프로젝트 카드 두 장의 작업 절차 줄(.mk-gt-flow: 새 SB 만들기 › … › 산출물 출력 / BO Studio 기존 작업 절차 › …) 삭제 */
 html body #mk-gate .mk-gt-card > .mk-gt-flow§ { display: none !important; }
+/* 댓글 92a73dd3 · e9b33411 · de152be9 · 484ae31b '삭제': 대문 프로젝트 카드 위 라벨(BSS Studio · BO Studio)과 제목 아래 한 줄(NEXT BSS 업무 화면 SB · 채널 BO admin 화면 SB) 삭제 */
+html body #mk-gate .mk-gt-card > .mk-gt-k§, html body #mk-gate .mk-gt-card > .mk-gt-sb§ { display: none !important; }
