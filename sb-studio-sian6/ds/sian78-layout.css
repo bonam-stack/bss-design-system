@@ -70,3 +70,6 @@ html body #shell.shell.s6-on.s6-solo > #main > section#view-chat.view§ { margin
 }
 /* 댓글 e9ab376b '대문 bg 더 잘보이게': 프로젝트 카드 안 숫자 칸(작성 중인 내 SB · 리뷰 진행 중) 바탕 faint(흰 카드 위에서 거의 안 보임) → muted. '확인 필요'(경고 바탕)는 그대로 */
 html body .mk-gt-num > div:not(.is-warn)§ { background: var(--color-bg-neutral-muted) !important; }
+/* 댓글 c28335f9 '삭제' · dddcfeab '중앙정렬': 대문 제목 아래 설명 문단(.mk-gt-lead) 삭제 · 제목 '원하시는 프로젝트를 선택해주세요' 가운데 정렬 */
+html body #mk-gate .mk-gt-in > .mk-gt-lead§ { display: none !important; }
+html body #mk-gate .mk-gt-in > h1§ { text-align: center !important; }
