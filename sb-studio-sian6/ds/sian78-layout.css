@@ -137,3 +137,6 @@ html body #shell.shell .dr-top .mk-lnb-lb§, html body #shell.shell .dr-top .mk-
   html body #shell.shell§ { --mk-cw: calc(340px + var(--space-20)); }
   html body #shell.shell > #main > section#view-chat.view§ { margin-right: var(--space-20) !important; border-radius: var(--s4-r-xl) !important; }
 }
+/* 댓글 aa65dc2d 두 번째 '버튼 위 여백 더 · 카드 전체 여백도 · 카드 높이 20 정도 높게': 카드 안쪽 여백 20 → 24(space-24) · 숫자 칸→시작 버튼 22 → 34(버튼 위 12 → 24). 카드 높이 230 → 250 */
+html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-24) !important; }
+html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-24) !important; }
