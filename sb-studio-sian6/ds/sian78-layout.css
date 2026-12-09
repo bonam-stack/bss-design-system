@@ -94,3 +94,8 @@ html body #mk-gate .mk-gt-recent .mk-gt-rr§ { min-height: var(--size-48) !impor
 /* 댓글 e9b5ffc9 '타이틀과 서브 22px → 16px, 타이틀 좀더 크게': 대문 프로젝트 카드 안쪽 여백 22 → 16(space-16) · 카드 제목 20 → 24(heading-24-700) */
 html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-16) !important; }
 html body #mk-gate .mk-gt-card > h2§ { font: var(--font-heading-24-700) !important; letter-spacing: var(--font-heading-24-700-letter-spacing) !important; }
+/* 댓글 9bb7fde5 'GNB 메뉴 위아래 좌우 패딩 맞춰죠': 메뉴 묶음(흰 알약 48) 안 메뉴 알약(40)이 위 · 아래 4인데 오른쪽 끝만 16 → 오른쪽도 4
+   - 둥근 끝 안에서 마지막 메뉴 알약이 위 · 아래 · 오른쪽 같은 4로 붙음. 로고와 메뉴 사이 구분선 양옆(16)은 그대로 */
+@media (min-width: 768px) {
+  html body #main > header.top nav.mk-gnb > ul.mk-gnb-l§ { padding-right: var(--space-4) !important; }
+}
