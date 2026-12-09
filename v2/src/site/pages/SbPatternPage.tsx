@@ -335,22 +335,32 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       const boxR = (m: (typeof out)[number]): R => ({ l: m.x, t: m.y, r: m.x + m.w, b: m.y + m.h });
       const inside = (a: R, c: R) => c.l <= a.l + 1 && c.t <= a.t + 1 && c.r >= a.r - 1 && c.b >= a.b - 1;
       const placed: R[] = out.filter((m) => !m.n.includes('-')).map((m) => ({ l: m.x - 30, t: m.y - 1, r: m.x - 30 + bw(m.n), b: m.y - 1 + BH }));
+      // 목록 항목 · 입력 필드처럼 같은 상위 번호의 형제 상자가 세로로 쌓였으면(사이 24 이하), 배지를 위 모서리가 아니라 그 줄 왼쪽 바깥 · 세로 가운데에 둔다
+      // (위 모서리에 두면 윗줄과 경계에 떠서 어느 줄 번호인지 헷갈린다. 선은 평소에 숨기므로 배지 자리만으로 알아보게)
+      const parentN = (n: string) => n.slice(0, n.lastIndexOf('-'));
+      const stacked = (m: (typeof out)[number]) =>
+        out.some((o) => o !== m && o.n.includes('-') && parentN(o.n) === parentN(m.n) && Math.abs(o.x - m.x) < 3 && (Math.abs(o.y - (m.y + m.h)) <= 24 || Math.abs(m.y - (o.y + o.h)) <= 24));
+      const sideDy = (m: (typeof out)[number]) => 20 + Math.round((m.h - BH) / 2);
+      const home = (m: (typeof out)[number]): R =>
+        stacked(m) ? { l: m.x - bw(m.n) - 4, t: m.y + Math.round((m.h - BH) / 2), r: m.x - 4, b: m.y + Math.round((m.h - BH) / 2) + BH } : { l: m.x - 1, t: m.y - 20, r: m.x - 1 + bw(m.n), b: m.y - 20 + BH };
       for (const mk of out) {
         if (!mk.n.includes('-')) continue;
         const me = boxR(mk), w = bw(mk.n);
-        const home = (m: (typeof out)[number]): R => ({ l: m.x - 1, t: m.y - 20, r: m.x - 1 + bw(m.n), b: m.y - 20 + BH });
         // 하위 번호 배지가 기본 자리에서 이 배지와 붙거나 겹치면(같은 줄에서 시작하는 상위 · 하위 상자) 상위 배지를 위로 올린다.
         // 한 줄 위가 글자에 걸리면 조금만(8) 올려 엇갈리게 둔다. 선과 겹치는 것은 괜찮다 (하위 배지는 제자리에 둔다)
         const near = (a: R, c: R) => a.l < c.r + 6 && a.r > c.l - 6 && a.t < c.b && a.b > c.t;
         const kids = out.filter((o) => o !== mk && o.n.startsWith(mk.n + '-')).map(home);
         const lift = kids.some((k) => near(home(mk), k));
-        const cands: [number, number][] = lift ? [[0, -BH - 2], [0, -8], [-w - 4 + 1, 0]] : [[0, 0]];
+        const side = !lift && stacked(mk);
+        // 줄 옆 자리: 왼쪽 바깥 → (좁은 줄이면) 줄 안 오른쪽 끝. 둘 다 막히면 아래 보통 자리(왼쪽 위부터)로
+        const sideCands: [number, number][] = side ? [[-w - 4 + 1, sideDy(mk)], ...(mk.w <= 240 ? [[mk.w - w - 6 + 1, sideDy(mk)] as [number, number]] : [])] : [];
+        const cands: [number, number][] = lift ? [[0, -BH - 2], [0, -8], [-w - 4 + 1, 0]] : [...sideCands, [0, 0]];
         if (!lift) {
           for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
           cands.push([-w - 4 + 1, BH + 2], [mk.w + 4 + 1, BH + 2], [0, -BH - 2]);
         }
         let best: [number, number] = [0, 0], bestCost = Infinity;
-        for (const [dx, dy] of cands) {
+        for (const [ci, [dx, dy]] of cands.entries()) {
           const a: R = { l: mk.x - 1 + dx, t: mk.y - 20 + dy, r: mk.x - 1 + dx + w, b: mk.y - 20 + dy + BH };
           const pad: R = { l: a.l - 2, t: a.t - 2, r: a.r + 2, b: a.b + 2 };
           let cost = 0;
@@ -358,6 +368,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
           if (lift) for (const q of kids) cost += hitArea(pad, q) * 100;
           // 올릴 때는 한 줄 위 자리만 글자를 따진다 (조금 올린 자리는 글자에 살짝 걸려도 쓴다)
           if (!lift || dy === -BH - 2) for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
+          // 줄 옆에 둘 때는 다른 번호 상자(제 상위 번호 상자는 빼고) 안에 들어가면 그 상자 번호로 읽히므로 피한다
+          if (ci < sideCands.length) for (const o of out) if (o !== mk && !mk.n.startsWith(o.n + '-')) cost += hitArea(a, boxR(o)) * 50;
           if (a.l < 0 || a.t < 0 || a.r > base.width) cost += 1e6;
           if (cost < bestCost) [best, bestCost] = [[dx, dy], cost];
           if (!cost) break;
