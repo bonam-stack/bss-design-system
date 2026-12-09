@@ -449,3 +449,12 @@ html body #vw-b .vw-l.mk-cvl > .mk-cv-view§ { margin-left: 0 !important; }
    댓글 c588a17e의 카드 그림자가 표까지 함께 감싸던 것 → 표는 그림자 없이 테두리만, 그림자는 아래 SB 화면 카드(.sc-main)에만(전체 화면 캔버스 썸네일은 그대로) */
 html body #viewer #vw-b > .vw-l:not(.mk-cvl) > .screen§ { box-shadow: none !important; }
 html body #viewer #vw-b > .vw-l:not(.mk-cvl) > .screen > .sc-main§ { box-shadow: var(--shadow-small) !important; }
+/* v62(12/09) 채팅 '탭 아래 선 넣어죠 · 구분이 없는 게 있어서 전부': DS 탭 줄(Tabs underline) 아래에 1px 구분선(color-border-neutral-faint).
+   업무 목록 탭 · 기획 문서 4종 · 새 SB · 단계 상세와 같은 inset 선이라 고른 탭의 밑줄(thick)은 선 위에 겹침.
+   빠져 있던 곳: 업무 영역(스토리보드 · 업무 정보 …) · 업무자료 등록 · BSS IA · UI 교체 창 탭(+ 보완 방식 · 계정 상태 · 가운데 보드 탭).
+   원래 시안에는 선이 있었는데 v16 DS 탭 변환 때 옛 모양 CSS와 함께 빠짐.
+   선이 탭 줄을 품은 칸에 이미 있는 곳(업무 목록 탭 바 · SB 화면 도구 줄 · 캔버스 무대 윗선)은 그 선 하나만 */
+html body .ds-tabs__root.ds-tabs--underline:not(:is(.mk-sb-tabbar, .mk-cv-view) > *)§ { box-shadow: inset 0 calc(var(--border-width-thin) * -1) 0 var(--color-border-neutral-faint) !important; }
+/* 글자 폭만 차지하던 탭 줄은 선이 탭 밑에만 생기므로 칸 너비로(UI 교체 창 · 보완 방식 · 계정 상태). UI 교체 창은 '요소 근거' 칸이 열리면 탭을 숨기는 규칙 그대로 */
+html body #swp:not(:has(#bp68-pane:not([hidden]))) .swp-tabs§, html body #adm55 .ac59-tabs§ { display: flex !important; }
+html body .fixp > .fx-tabs§ { align-self: stretch !important; }
