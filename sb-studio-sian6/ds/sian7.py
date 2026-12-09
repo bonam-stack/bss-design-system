@@ -4,7 +4,7 @@
 #      라이트는 흰색 그대로(시안 6과 같은 색), 다크는 포인트가 밝은 색이 되므로 어두운 바탕색.
 #      (a) 같은 규칙이 포인트 바탕을 칠하는 곳: 자동으로 찾음
 #      (b) 바탕은 다른 규칙(부모)이 칠하는 곳: ON_BRAND 목록 — 화면 점검(ds/_s7scan.js)으로 찾은 것
-#   (4 · 5 · 6 · 7 · 8) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 값을 배지 대신 글자로 · 모달 아래 CTA 버튼 40(large) · 대문 버튼 모두 면 · 업무 목록 '삭제'를 휴지통 아이콘으로 — run() 안 설명
+#   (4 · 5 · 6 · 7 · 8 · 9) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 값을 배지 대신 글자로 · 모달 아래 CTA 버튼 40(large) · 대문 버튼 모두 면 · 업무 목록 '삭제'를 휴지통 아이콘으로 · 대문 BO 카드 설명 글 — run() 안 설명
 #   3) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
 #      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다 — SB 화면 위에 겹쳐 그리는 표시(배지 연결영역 점선 ·
 #      옮길 자리 선 · 교체 테두리 등)도 시안 6 그대로 둔다(첫 판은 검정으로 바꿨었음). 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
@@ -239,6 +239,11 @@ def run(outd, sian='7'):
              "    var al = on ? '삭제 완료' : '내가 만든 SB 삭제';\n"
              "    if (mb.classList.contains('ds-button--text') !== on) { var t8 = document.createElement('div'); t8.innerHTML = on ? DSM.button({ type: 'text', app: 'accent', label: '완료', cls: 'sb-delmode-b' }) : DSM.button({ type: 'iconPlain', size: 'large', aria: al, icon: 'line/delete', cls: 'sb-delmode-b' }); mb.className = t8.firstChild.className; mb.innerHTML = t8.firstChild.innerHTML; }\n"
              "    if (mb.getAttribute('aria-label') !== al) mb.setAttribute('aria-label', al);")
+    # (9) 댓글 8313b180: 대문 BO admin 카드 설명 글 — '정책서에서 기능과 화면을 뽑아 BO(백오피스, 내부 운영 화면)·채널 화면 SB 작성'
+    #     → '정책서에서 기능과 화면을 뽑아 BO채널 화면 SB 작성'(댓글 글 그대로)
+    old9 = '<p class="mk-gt-d">정책서에서 기능과 화면을 뽑아 BO(백오피스, 내부 운영 화면)·채널 화면 SB 작성</p>'
+    assert pg.count(old9) == 1, ('대문 BO 카드 설명 글을 못 찾음', pg.count(old9))
+    pg = pg.replace(old9, '<p class="mk-gt-d">정책서에서 기능과 화면을 뽑아 BO채널 화면 SB 작성</p>')
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
