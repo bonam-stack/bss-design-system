@@ -178,9 +178,15 @@ export function App() {
     const el = content.current;
     if (!el) return;
     const build = () => {
-      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
-      hs.forEach((h, i) => {
-        if (!h.id) h.id = `s-${i}`;
+      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
+      // 늦게 그려진 제목도 이미 쓴 번호와 겹치지 않게 빈 번호를 준다
+      const used = new Set(hs.map((h) => h.id).filter(Boolean));
+      let n = 0;
+      hs.forEach((h) => {
+        if (h.id) return;
+        while (used.has(`s-${n}`)) n++;
+        h.id = `s-${n}`;
+        used.add(h.id);
       });
       const label = (h: Element) =>
         [...h.childNodes]

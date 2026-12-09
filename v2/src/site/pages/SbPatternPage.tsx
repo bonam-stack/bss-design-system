@@ -9,6 +9,7 @@ import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { CaseCtx } from '../sbp/kit';
+import { SpecNeat } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
@@ -244,12 +245,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       {secs === null ? (
         <p className="note">불러오는 중…</p>
       ) : (
-        secs.filter((s) => s.title !== USE).map((s, i) => (
-          <div key={i} className="sbp-sec">
-            {s.title ? <h3>{s.title}</h3> : null}
-            {blocks(s.text)}
-          </div>
-        ))
+        <SpecNeat secs={secs} inline={inline} skip={(s) => s.title === USE} />
       )}
     </>
   );
