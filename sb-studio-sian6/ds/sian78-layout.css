@@ -115,3 +115,5 @@ html body #s6-pg > .s6-pg-h§ { grid-template-columns: minmax(0, 1fr) auto !impo
 html body #view-chat #hello > .mark§, html body #view-chat #hello > h1§ { display: none !important; }
 /* 댓글 65073597 '삭제'(같은 자리 두 번째 사각형): 빈 에이전트 대화 가운데 '메뉴 경로 · 프로젝트 · 변경' 줄(.wk-mp) 삭제 — 빈 대화 가운데는 비고 아래 입력 칸만 */
 html body #view-chat #hello > .wk-mp§ { display: none !important; }
+/* 댓글 aa65dc2d '버튼 위 패딩값 좀 더' — 숫자 줄→버튼 10 → 22 (숫자 줄 아래 4 + 카드 간격 6 + 버튼 위 12) */
+html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-12) !important; }
