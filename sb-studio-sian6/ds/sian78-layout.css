@@ -119,3 +119,5 @@ html body #view-chat #hello > .wk-mp§ { display: none !important; }
 html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-12) !important; }
 /* 댓글 e071fbac '전체 패딩에서 16px > 20px' — 대문 두 카드 안쪽 여백 16 → 20 */
 html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-20) !important; }
+/* 댓글 2c244946 '흰색 bg 좀 약하게' — 라이트만: 대문 두 카드 · 최근 작업 SB 목록 바탕 흰색(#FFF) → gray-50(#F8F9FB). 다크는 그대로(#2C2C2C) */
+html:not([data-theme="dark"]) body #mk-gate .mk-gt-cards > .mk-gt-card§, html:not([data-theme="dark"]) body #mk-gate .mk-gt-recent ul§ { background-color: var(--color-gray-50) !important; }
