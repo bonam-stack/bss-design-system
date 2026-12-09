@@ -458,3 +458,7 @@ html body .ds-tabs__root.ds-tabs--underline:not(:is(.mk-sb-tabbar, .mk-cv-view) 
 /* 글자 폭만 차지하던 탭 줄은 선이 탭 밑에만 생기므로 칸 너비로(UI 교체 창 · 보완 방식 · 계정 상태). UI 교체 창은 '요소 근거' 칸이 열리면 탭을 숨기는 규칙 그대로 */
 html body #swp:not(:has(#bp68-pane:not([hidden]))) .swp-tabs§, html body #adm55 .ac59-tabs§ { display: flex !important; }
 html body .fixp > .fx-tabs§ { align-self: stretch !important; }
+/* v63(12/09) 채팅: v62 뒤 질문(UI 교체 창 새 탭 선과 아래 안내 '같은 속성 후보 n종 · BSS DS 포털 컴포넌트'가 붙어 보임)에 '응응 해죠' → 이어서 '안내문구 삭제해도 될것같아'.
+   안내 문구(#swp-src, AI 추천 탭에서만 보이던 것 · 버튼일 때 붙는 '후보를 고르면 교체 …'까지)를 숨기고, 탭 줄 아래 첫 내용을 12 띄움(업무 영역 · 업무자료 등록 탭 줄 아래와 같은 12) */
+html body #swp .swp-src§ { display: none !important; }
+html body #swp:not(:has(#bp68-pane:not([hidden]))) .swp-tabs ~ .swp-list§ { margin-top: var(--space-12) !important; }
