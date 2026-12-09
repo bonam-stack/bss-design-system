@@ -151,3 +151,13 @@ html body #drawer .mk-arn .wk-gn§ { font: var(--font-title-14-700) !important; 
 html body #drawer .mk-sbi .mk-sbt§ { font: var(--font-body-14-400) !important; letter-spacing: var(--font-body-14-400-letter-spacing) !important; }
 html body #drawer .mk-sbi:not(.is-on):not(:hover)§ { color: var(--color-fg-neutral-strong-default) !important; }
 html body #drawer li.wk-g.lv1 + li.wk-g.lv1§ { margin-top: var(--space-8) !important; }
+/* 댓글 a103dba0 '접었을 때 다르게 · 길게 이 형태가 유지': 업무 목록을 접으면 펼치기 단추(아이콘 하나)만 떠 있던 것 → 펼친 칸과 같은 높이의 좁은 흰 띠(폭 48 · 둥근 20 · 창 끝 20 · 가운데 칸과 20)로 남김
+   - 띠 전체가 펼치기 단추(누르면 업무 목록이 다시 펼쳐짐). 아이콘은 위쪽, 양옆 칸 제목 줄 높이 · 접힌 열 폭 44 → 88(20 + 48 + 20) */
+@media (min-width: 768px) {
+  html body #shell.shell:has(> aside#drawer.drawer.open)§ { grid-template-columns: calc(var(--size-48) + var(--space-20) * 2) minmax(0, 1fr) !important; }
+  html body #shell.shell:has(> aside#drawer.drawer.open) > .gbtn.mk-lexp§ { grid-column: 1 !important; grid-row: 2 / -1 !important; justify-self: stretch !important; align-self: stretch !important; width: auto !important; height: auto !important; min-height: var(--size-48) !important; margin: 0 var(--space-20) var(--space-20) var(--space-20) !important; padding: calc(var(--space-20) + var(--space-2)) 0 0 !important; display: flex !important; align-items: flex-start !important; justify-content: center !important; border-radius: var(--s4-r-xl) !important; background: var(--surface-default) !important; }
+}
+@media (min-width: 1024px) {
+  html body #shell.shell:has(> aside#drawer.drawer.open)§ { grid-template-columns: calc(var(--size-48) + var(--space-20) * 2) minmax(0, 1fr) var(--mk-cw, 340px) !important; }
+  html body #shell.shell.mk-cx:has(> aside#drawer.drawer.open)§ { grid-template-columns: calc(var(--size-48) + var(--space-20) * 2) minmax(0, 1fr) 0 !important; }
+}
