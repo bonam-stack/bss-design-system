@@ -79,3 +79,77 @@
   }
   if (!start()) document.addEventListener('DOMContentLoaded', start);
 })();
+/* v50(12/09) 아이콘 · 제목 — 피그마 시안 기준(아이콘은 포털 아이콘 그대로)
+   · 댓글 cefa97ca: GNB 계정 단추 = 사람 아이콘(filled/user) + 이름 + 펼침(line/chevron-down) · 회색 면 알약(ds/sian78-layout.css)
+   · 채팅 '다운로드 버튼은 앞에 아이콘이 다 있어야': 글자에 '다운로드'가 든 버튼 앞에 line/download, '업로드 · 파일 선택'은 line/upload
+     (이미 아이콘이 있는 버튼 · 글자가 긴 안내는 건드리지 않음)
+   · 댓글 3d201387 'SB 제목 2줄 처리': 제목 글자를 .mk-vt-tx로 감싸 2줄까지 보이고 넘으면 … (연필 단추는 늘 보임) */
+(function () {
+  'use strict';
+  function svg(d) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path ' + d + '/></svg>'; }
+  var IC = { user: svg('fill-rule="evenodd" clip-rule="evenodd" d="M14.5 12.0594C14.5 11.6663 14.3692 11.2833 14.1271 10.9653C14.1246 10.9622 14.1214 10.9591 14.1197 10.956C12.7263 9.20254 10.3677 8.30806 8.00167 8.30885C5.63485 8.3104 3.27781 9.20803 1.88838 10.9629C1.88676 10.9652 1.88513 10.9683 1.88269 10.9707C1.64302 11.2833 1.51302 11.6601 1.51056 12.047C1.50081 12.2103 1.5 12.4231 1.5 12.6429C1.5 13.1358 1.70556 13.6078 2.07119 13.956C2.43681 14.3042 2.93242 14.5 3.44999 14.5H12.5499C13.0675 14.5 13.5631 14.3042 13.9287 13.956C14.2944 13.6078 14.4999 13.1358 14.4999 12.6429L14.5 12.0594ZM8.00006 1.5C6.20607 1.5 4.75008 2.88666 4.75008 4.59523C4.75008 6.3038 6.20607 7.69046 8.00006 7.69046C9.79405 7.69046 11.25 6.3038 11.25 4.59523C11.25 2.88666 9.79405 1.5 8.00006 1.5Z" fill="currentColor"'), chev: svg('d="M7.72457 10.9179C7.91865 11.0461 8.18261 11.0243 8.35348 10.8535L13.3535 5.85348C13.5487 5.65822 13.5487 5.34171 13.3535 5.14645C13.1582 4.95118 12.8417 4.95118 12.6464 5.14645L7.99996 9.79293L3.35348 5.14645C3.15822 4.95118 2.84171 4.95118 2.64645 5.14645C2.45118 5.34171 2.45118 5.65822 2.64645 5.85348L7.64645 10.8535L7.72457 10.9179Z" fill="currentColor"'), down: svg('d="M1.5 13V11C1.5 10.7239 1.72386 10.5 2 10.5C2.27614 10.5 2.5 10.7239 2.5 11V13C2.5 13.5523 2.94772 14 3.5 14H12.5C13.0523 14 13.5 13.5523 13.5 13V11C13.5 10.7239 13.7239 10.5 14 10.5C14.2761 10.5 14.5 10.7239 14.5 11V13C14.5 14.1046 13.6046 15 12.5 15H3.5C2.39543 15 1.5 14.1046 1.5 13ZM7.5 1.5C7.5 1.22386 7.72386 1 8 1C8.27614 1 8.5 1.22386 8.5 1.5V10.333L11.1553 7.80469C11.3552 7.61425 11.6719 7.6223 11.8623 7.82227C12.0524 8.0222 12.0444 8.33797 11.8447 8.52832L8.34473 11.8623C8.15167 12.046 7.84833 12.046 7.65527 11.8623L4.15527 8.52832C3.95557 8.33797 3.94764 8.0222 4.1377 7.82227C4.32814 7.6223 4.64476 7.61425 4.84473 7.80469L7.5 10.333V1.5Z" fill="currentColor"'), up: svg('d="M1.5 13.0002V11.0002C1.5 10.7241 1.72386 10.5002 2 10.5002C2.27614 10.5002 2.5 10.7241 2.5 11.0002V13.0002C2.5 13.5521 2.94814 14.0002 3.5 14.0002H12.5C13.0519 14.0002 13.5 13.5521 13.5 13.0002V11.0002C13.5 10.7241 13.7239 10.5002 14 10.5002C14.2761 10.5002 14.5 10.7241 14.5 11.0002V13.0002C14.5 14.1043 13.6041 15.0002 12.5 15.0002H3.5C2.39586 15.0002 1.5 14.1043 1.5 13.0002ZM7.5 11.5002V2.66621L4.84473 5.1955C4.64474 5.38578 4.32808 5.37785 4.1377 5.17793C3.94741 4.97794 3.95535 4.66128 4.15527 4.4709L7.65527 1.13789L7.73242 1.07734C7.92241 0.956879 8.17584 0.977192 8.34473 1.13789L11.8447 4.4709C12.0447 4.66128 12.0526 4.97794 11.8623 5.17793C11.6719 5.37785 11.3553 5.38578 11.1553 5.1955L8.5 2.66621V11.5002C8.5 11.7763 8.27614 12.0002 8 12.0002C7.72386 12.0002 7.5 11.7763 7.5 11.5002Z" fill="currentColor"') };
+  function span(c, k) { var s = document.createElement('span'); s.className = c; s.setAttribute('aria-hidden', 'true'); s.innerHTML = c.indexOf('ds-button__iconslot') >= 0 ? '<span>' + IC[k] + '</span>' : IC[k]; return s; }
+  function acc() {
+    var b = document.getElementById('acc64'), n = b && b.querySelector('.acc64-n'); if (!n) return;
+    if (!b.querySelector('.mk-acc-ic')) n.parentNode.insertBefore(span('mk-acc-ic', 'user'), n);
+    if (!b.querySelector('.mk-acc-cv')) n.parentNode.insertBefore(span('mk-acc-cv', 'chev'), n.nextSibling);
+    b.classList.add('mk-acc-pill');
+  }
+  var RD = /다운로드/, RU = /업로드|파일 선택/;
+  function fi() {
+    [].forEach.call(document.querySelectorAll('button:not(.mk-fi-b), a[role="button"]:not(.mk-fi-b)'), function (b) {
+      if (b.querySelector('svg, img')) return;
+      var t = (b.textContent || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 30) return;
+      var k = RD.test(t) ? 'down' : RU.test(t) ? 'up' : ''; if (!k) return;
+      var lb = b.querySelector(':scope > .ds-button__label');
+      if (lb) b.insertBefore(span('mk-fi ds-button__iconslot', k), lb); else b.insertBefore(span('mk-fi', k), b.firstChild);
+      b.classList.add('mk-fi-b');
+    });
+  }
+  function title() {
+    var t = document.getElementById('vw-title'); if (!t) return;
+    var tx = [].filter.call(t.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }); if (!tx.length) return;
+    var w = t.querySelector(':scope > .mk-vt-tx');
+    if (!w) { w = document.createElement('span'); w.className = 'mk-vt-tx'; t.insertBefore(w, tx[0]); }
+    tx.forEach(function (n) { w.appendChild(n); });
+    [].forEach.call(t.childNodes, function (n) { if (n.nodeType === 3 && !n.nodeValue.trim()) n.remove(); });
+  }
+  var q = 0;
+  function run() { q = 0; acc(); fi(); title(); }
+  function later() { if (!q) q = requestAnimationFrame(run); }
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+
+/* v50-2 (12/09): 단계 상세 탭(채팅) · 기획 문서 4종 문서 왼쪽 시작선(댓글 1abc90a5) */
+(() => {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function stpTabs() {
+    const sp = document.getElementById('stpanel'); if (!sp || sp.hidden) return;
+    const hd = sp.querySelector(':scope > header.vw-top'); if (!hd) return;
+    const st = [...document.querySelectorAll('#s6-pg .s6-st[data-s6-step]')]; if (!st.length) return;
+    const m = /^(\d+)\s*\/\s*(\d+)/.exec(((document.getElementById('sp-sub') || {}).textContent || '').trim()); const cur = m ? +m[1] - 1 : -1;
+    const sig = st.map(x => x.dataset.s6Step).join(',') + '|' + cur;
+    let tl = sp.querySelector(':scope > .mk-stp-tabs'); if (tl && tl.dataset.sig === sig) return;
+    if (!tl) { tl = document.createElement('div'); tl.className = 'mk-stp-tabs ds-tabs__root ds-tabs--underline ds-tabs--medium'; tl.setAttribute('role', 'tablist'); tl.setAttribute('aria-label', '단계'); hd.after(tl); }
+    tl.innerHTML = st.map((x, i) => { const on = i === cur, nm = (x.getAttribute('title') || '').split(' · ')[0] || x.textContent.trim();
+      return `<button type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-act="step" data-id="${esc(x.dataset.s6Step)}"${on ? ' data-part="indicator"' : ''}${i === st.length - 1 ? ' data-last="true"' : ''}><span data-part="label">${esc(nm)}</span><span aria-hidden="true" data-part="focusRing"></span></button>`; }).join('');
+    tl.dataset.sig = sig;
+    const a = tl.querySelector('[aria-selected="true"]'); if (a) tl.scrollLeft = Math.max(0, a.offsetLeft - (tl.clientWidth - a.offsetWidth) / 2);
+  }
+  function dcfr() {
+    const f = document.getElementById('dc-fr'); if (!f || f.__mk50) return; f.__mk50 = 1;
+    const ap = () => { try { const d = f.contentDocument; if (!d || !d.head || d.getElementById('mk-dcfr')) return; const v = getComputedStyle(document.documentElement).getPropertyValue('--space-20').trim();
+      const s = d.createElement('style'); s.id = 'mk-dcfr'; s.textContent = 'html body{margin:0 !important;padding:0 0 ' + v + ' !important}'; d.head.appendChild(s); } catch (e) {} };
+    f.addEventListener('load', ap); ap();
+  }
+  let q = 0;
+  function sx0() { document.querySelectorAll('#vw-b .vw-l > .mk-sx-card').forEach(e => e.classList.toggle('mk-h0', e.offsetHeight === 0)); }
+  function cfab() { const f = document.getElementById('mk-cfab'); if (!f) return; const ch = document.getElementById('view-chat'); const open = !!(ch && ch.getClientRects().length);
+    const gate = !!document.querySelector('#mk-gate:not([hidden])') && !!(document.getElementById('mk-gate') || {}).getClientRects?.().length;
+    const other = [...document.querySelectorAll('.sb-fab--ai')].some(x => x.getClientRects().length);
+    f.classList.toggle('mk-cfab-force', !open && !other && !gate); }
+  function run() { q = 0; stpTabs(); dcfr(); sx0(); cfab(); }
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  run();
+})();
