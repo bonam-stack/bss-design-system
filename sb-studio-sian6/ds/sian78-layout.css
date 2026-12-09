@@ -125,3 +125,15 @@ html:not([data-theme="dark"]) body #mk-gate .mk-gt-cards > .mk-gt-card§, html:n
 html body #shell.shell #mk-ch .mk-ch-id > b§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
 /* 댓글 b2e431bb · d706184b · 25fc698e '--font-title-16-700': 업무 목록 머리 제목 title-14-700 · 화면 목록 확인 제목 · SB 화면 제목(SB 이름, 고치는 입력 칸 포함) heading-24-700 → title-16-700 */
 html body #shell.shell .dr-top .mk-lnb-lb§, html body #shell.shell .dr-top .mk-lnb-lb > span§, html body #mk-sl21 #mk-sl21-h§, html body #viewer #vw-title§, html body #viewer #s6-nm-in§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
+/* 12/09 채팅 '업무 목록 / 에이전트 대화 양쪽 사이드에 붙지 말고 라운드해서 띄우기': 두 칸을 창 끝에서 20 띄우고 네 귀퉁이 모두 둥글게(가운데 칸과 같은 r-xl)
+   - 칸 폭 320은 그대로: 열 폭 기본값 340 → 360(창 끝 20 + 칸 320 + 칸 사이 20). 가운데 칸이 40 좁아짐
+   - 사용자가 폭을 끌어 바꾸면 그 값(인라인 --mk-lw · --mk-cw)이 이김 — 그래서 !important 없이 둠
+   - 업무 목록 접힘(44 띠) · 좁은 화면(767 이하 겹침 서랍)은 그대로 */
+@media (min-width: 768px) {
+  html body #shell.shell§ { --mk-lw: calc(340px + var(--space-20)); }
+  html body #shell.shell > aside#drawer.drawer:not(.open)§ { margin-left: var(--space-20) !important; border-radius: var(--s4-r-xl) !important; }
+}
+@media (min-width: 1024px) {
+  html body #shell.shell§ { --mk-cw: calc(340px + var(--space-20)); }
+  html body #shell.shell > #main > section#view-chat.view§ { margin-right: var(--space-20) !important; border-radius: var(--s4-r-xl) !important; }
+}
