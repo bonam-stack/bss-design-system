@@ -88,11 +88,18 @@
   'use strict';
   function svg(d) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path ' + d + '/></svg>'; }
   var IC = { user: svg('fill-rule="evenodd" clip-rule="evenodd" d="M14.5 12.0594C14.5 11.6663 14.3692 11.2833 14.1271 10.9653C14.1246 10.9622 14.1214 10.9591 14.1197 10.956C12.7263 9.20254 10.3677 8.30806 8.00167 8.30885C5.63485 8.3104 3.27781 9.20803 1.88838 10.9629C1.88676 10.9652 1.88513 10.9683 1.88269 10.9707C1.64302 11.2833 1.51302 11.6601 1.51056 12.047C1.50081 12.2103 1.5 12.4231 1.5 12.6429C1.5 13.1358 1.70556 13.6078 2.07119 13.956C2.43681 14.3042 2.93242 14.5 3.44999 14.5H12.5499C13.0675 14.5 13.5631 14.3042 13.9287 13.956C14.2944 13.6078 14.4999 13.1358 14.4999 12.6429L14.5 12.0594ZM8.00006 1.5C6.20607 1.5 4.75008 2.88666 4.75008 4.59523C4.75008 6.3038 6.20607 7.69046 8.00006 7.69046C9.79405 7.69046 11.25 6.3038 11.25 4.59523C11.25 2.88666 9.79405 1.5 8.00006 1.5Z" fill="currentColor"'), chev: svg('d="M7.72457 10.9179C7.91865 11.0461 8.18261 11.0243 8.35348 10.8535L13.3535 5.85348C13.5487 5.65822 13.5487 5.34171 13.3535 5.14645C13.1582 4.95118 12.8417 4.95118 12.6464 5.14645L7.99996 9.79293L3.35348 5.14645C3.15822 4.95118 2.84171 4.95118 2.64645 5.14645C2.45118 5.34171 2.45118 5.65822 2.64645 5.85348L7.64645 10.8535L7.72457 10.9179Z" fill="currentColor"'), down: svg('d="M1.5 13V11C1.5 10.7239 1.72386 10.5 2 10.5C2.27614 10.5 2.5 10.7239 2.5 11V13C2.5 13.5523 2.94772 14 3.5 14H12.5C13.0523 14 13.5 13.5523 13.5 13V11C13.5 10.7239 13.7239 10.5 14 10.5C14.2761 10.5 14.5 10.7239 14.5 11V13C14.5 14.1046 13.6046 15 12.5 15H3.5C2.39543 15 1.5 14.1046 1.5 13ZM7.5 1.5C7.5 1.22386 7.72386 1 8 1C8.27614 1 8.5 1.22386 8.5 1.5V10.333L11.1553 7.80469C11.3552 7.61425 11.6719 7.6223 11.8623 7.82227C12.0524 8.0222 12.0444 8.33797 11.8447 8.52832L8.34473 11.8623C8.15167 12.046 7.84833 12.046 7.65527 11.8623L4.15527 8.52832C3.95557 8.33797 3.94764 8.0222 4.1377 7.82227C4.32814 7.6223 4.64476 7.61425 4.84473 7.80469L7.5 10.333V1.5Z" fill="currentColor"'), up: svg('d="M1.5 13.0002V11.0002C1.5 10.7241 1.72386 10.5002 2 10.5002C2.27614 10.5002 2.5 10.7241 2.5 11.0002V13.0002C2.5 13.5521 2.94814 14.0002 3.5 14.0002H12.5C13.0519 14.0002 13.5 13.5521 13.5 13.0002V11.0002C13.5 10.7241 13.7239 10.5002 14 10.5002C14.2761 10.5002 14.5 10.7241 14.5 11.0002V13.0002C14.5 14.1043 13.6041 15.0002 12.5 15.0002H3.5C2.39586 15.0002 1.5 14.1043 1.5 13.0002ZM7.5 11.5002V2.66621L4.84473 5.1955C4.64474 5.38578 4.32808 5.37785 4.1377 5.17793C3.94741 4.97794 3.95535 4.66128 4.15527 4.4709L7.65527 1.13789L7.73242 1.07734C7.92241 0.956879 8.17584 0.977192 8.34473 1.13789L11.8447 4.4709C12.0447 4.66128 12.0526 4.97794 11.8623 5.17793C11.6719 5.37785 11.3553 5.38578 11.1553 5.1955L8.5 2.66621V11.5002C8.5 11.7763 8.27614 12.0002 8 12.0002C7.72386 12.0002 7.5 11.7763 7.5 11.5002Z" fill="currentColor"') };
-  function span(c, k) { var s = document.createElement('span'); s.className = c; s.setAttribute('aria-hidden', 'true'); s.innerHTML = c.indexOf('ds-button__iconslot') >= 0 ? '<span>' + IC[k] + '</span>' : IC[k]; return s; }
+  /* v52(12/09): DS Button과 같은 구조 — iconslot > span[aria-hidden](크기는 DS 생성 CSS가 단추 크기 토큰으로) > svg */
+  function span(c, k) { var s = document.createElement('span'); s.className = c; s.setAttribute('aria-hidden', 'true'); s.innerHTML = c.indexOf('ds-button__iconslot') >= 0 ? '<span aria-hidden="true">' + IC[k] + '</span>' : IC[k]; return s; }
+  /* v52(12/09) 단추 전수 점검: 계정 단추 아이콘을 글자 칸 밖 DS 자리로 — 사람 = 앞 아이콘 칸(ds-button__iconslot) · ∨ = 뒤 아이콘 칸(ds-button__trailing).
+     크기는 DS round medium 아이콘 토큰(16) · 단추와 사이는 DS 간격. data-dsup = dsup.js가 다시 감싸지 않게 */
+  function slot(c, k) { var s = span(c + ' ds-button__iconslot', k); s.className = c; s.setAttribute('data-dsup', ''); return s; }
   function acc() {
-    var b = document.getElementById('acc64'), n = b && b.querySelector('.acc64-n'); if (!n) return;
-    if (!b.querySelector('.mk-acc-ic')) n.parentNode.insertBefore(span('mk-acc-ic', 'user'), n);
-    if (!b.querySelector('.mk-acc-cv')) n.parentNode.insertBefore(span('mk-acc-cv', 'chev'), n.nextSibling);
+    var b = document.getElementById('acc64'), n = b && b.querySelector('.acc64-n'), lb = b && b.querySelector(':scope > .ds-button__label'); if (!n || !lb) return;
+    var ic = b.querySelector('.mk-acc-ic'), cv = b.querySelector('.mk-acc-cv');
+    if (ic && (ic.parentNode !== b || !ic.classList.contains('ds-button__iconslot'))) { ic.remove(); ic = null; }
+    if (cv && (cv.parentNode !== b || !cv.classList.contains('ds-button__trailing'))) { cv.remove(); cv = null; }
+    if (!ic) b.insertBefore(slot('mk-acc-ic ds-button__iconslot', 'user'), lb);
+    if (!cv) b.insertBefore(slot('mk-acc-cv ds-button__trailing', 'chev'), lb.nextSibling);
     b.classList.add('mk-acc-pill');
   }
   var RD = /다운로드/, RU = /업로드|파일 선택/;
@@ -104,6 +111,19 @@
       var lb = b.querySelector(':scope > .ds-button__label');
       if (lb) b.insertBefore(span('mk-fi ds-button__iconslot', k), lb); else b.insertBefore(span('mk-fi', k), b.firstChild);
       b.classList.add('mk-fi-b');
+    });
+    /* v52(12/09) 사용자 '다운로드 단추가 DS 단추 맞아? 아이콘 때문에 틀어져 보여': DS 단추 정리
+       · 나중에 DS 단추로 바뀌며 아이콘이 글자 칸(.ds-button__label) 안으로 들어간 것 → 글자 칸 앞(단추 바로 아래)으로
+       · 예전 구조(안쪽 span에 aria-hidden 없음) → DS 생성 CSS가 크기를 잡도록 aria-hidden */
+    [].forEach.call(document.querySelectorAll('.mk-fi-b.ds-button__root'), function (b) {
+      var ic = b.querySelector('.mk-fi'), lb = b.querySelector(':scope > .ds-button__label'); if (!ic) return;
+      if (!ic.classList.contains('ds-button__iconslot')) ic.classList.add('ds-button__iconslot');
+      /* dsup.js는 단추 바로 아래 부품에 data-dsup가 없으면 단추를 다시 감싸 아이콘을 글자 칸에 넣음 → dsup가 만든 아이콘 칸과 같은 표시 */
+      if (!ic.hasAttribute('data-dsup')) ic.setAttribute('data-dsup', '');
+      var inn = ic.firstElementChild;
+      if (inn && inn.tagName === 'svg') { var w = document.createElement('span'); w.setAttribute('aria-hidden', 'true'); ic.insertBefore(w, inn); w.appendChild(inn); }
+      else if (inn && inn.tagName === 'SPAN' && inn.getAttribute('aria-hidden') !== 'true') inn.setAttribute('aria-hidden', 'true');
+      if (lb && ic.parentNode !== b) b.insertBefore(ic, lb);
     });
   }
   function title() {
@@ -151,5 +171,42 @@
     f.classList.toggle('mk-cfab-force', !open && !other && !gate); }
   function run() { q = 0; stpTabs(); dcfr(); sx0(); cfab(); }
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  run();
+})();
+
+/* v52 (12/09) 사용자 '지금 버튼 다 DS 포털 구조 쓰는지 확인': 점검에서 DS Button이 아니던 단추를 DS Button 구조로
+   · 업무자료 › 등록 '파일 선택' · '이미지 (선택, 여러 장)'(label.mk-btn, 파일 칸을 여는 label) → square · base · medium + 앞 line/upload
+     (옆 '예시 파일 넣기'와 같은 DS 단추. 글자 · 동작 그대로, 키보드 초점은 숨은 파일 칸이 받으므로 그 초점에 DS 포커스 링을 보임 — ds/sian78-layout.css)
+   · 진행 상태 아래 '진행 기록 크게 보기' · '단계 상세 보기(화면 목록 확인 보기)' 글자 단추 → square · secondary · small
+     (같은 줄 'SB 화면 보기'와 같은 DS 단추. '새 n' 배지는 DS Button에 배지 칸이 없어 뒤 칸(ds-button__trailing)에 둠 — 누르는 영역 그대로) */
+(() => {
+  const UP = '<svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 13.0002V11.0002C1.5 10.7241 1.72386 10.5002 2 10.5002C2.27614 10.5002 2.5 10.7241 2.5 11.0002V13.0002C2.5 13.5521 2.94814 14.0002 3.5 14.0002H12.5C13.0519 14.0002 13.5 13.5521 13.5 13.0002V11.0002C13.5 10.7241 13.7239 10.5002 14 10.5002C14.2761 10.5002 14.5 10.7241 14.5 11.0002V13.0002C14.5 14.1043 13.6041 15.0002 12.5 15.0002H3.5C2.39586 15.0002 1.5 14.1043 1.5 13.0002ZM7.5 11.5002V2.66621L4.84473 5.1955C4.64474 5.38578 4.32808 5.37785 4.1377 5.17793C3.94741 4.97794 3.95535 4.66128 4.15527 4.4709L7.65527 1.13789L7.73242 1.07734C7.92241 0.956879 8.17584 0.977192 8.34473 1.13789L11.8447 4.4709C12.0447 4.66128 12.0526 4.97794 11.8623 5.17793C11.6719 5.37785 11.3553 5.38578 11.1553 5.1955L8.5 2.66621V11.5002C8.5 11.7763 8.27614 12.0002 8 12.0002C7.72386 12.0002 7.5 11.7763 7.5 11.5002Z" fill="currentColor"/></svg>';
+  const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
+  const own = b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').replace(/\s+/g, ' ').trim();
+  const intact = b => { const l = b.lastElementChild; return !!l && l.getAttribute('data-part') === 'focusRing' && !!b.querySelector(':scope > .ds-button__label') && !own(b); };
+  function files() {
+    document.querySelectorAll('label.mk-btn[for]').forEach(l => {
+      const i = document.getElementById(l.htmlFor); if (!i || i.type !== 'file') return;
+      l.classList.add('ds-button__root', 'ds-button--square', 'ds-button--base', 'ds-button--medium', 'mk-fi-b');
+      if (intact(l)) return;
+      const t = own(l) || (l.querySelector('.ds-button__label') || {}).textContent || '';
+      l.innerHTML = '<span class="mk-fi ds-button__iconslot" aria-hidden="true" data-dsup=""><span aria-hidden="true">' + UP + '</span></span><span class="ds-button__label" data-dsup=""></span>' + FR;
+      l.querySelector('.ds-button__label').textContent = t;
+    });
+  }
+  function s6f() {
+    document.querySelectorAll('#s6-pg .s6-pg-f > button[data-s6="wide"], #s6-pg .s6-pg-f > button[data-s6="back"]').forEach(b => {
+      b.classList.add('ds-button__root', 'ds-button--square', 'ds-button--secondary', 'ds-button--small');
+      if (intact(b)) return;
+      const bd = b.querySelector('.s6-pg-new'), t = own(b) || ((b.querySelector('.ds-button__label') || {}).textContent || '').trim();
+      b.textContent = '';
+      const lb = document.createElement('span'); lb.className = 'ds-button__label'; lb.setAttribute('data-dsup', ''); lb.textContent = t; b.appendChild(lb);
+      if (bd) { const tr = document.createElement('span'); tr.className = 'ds-button__trailing mk-s6-bd'; tr.setAttribute('data-dsup', ''); tr.appendChild(bd); b.appendChild(tr); }
+      b.insertAdjacentHTML('beforeend', FR);
+    });
+  }
+  let q = 0;
+  function run() { q = 0; files(); s6f(); }
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   run();
 })();
