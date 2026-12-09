@@ -99,3 +99,5 @@ html body #mk-gate .mk-gt-card > h2§ { font: var(--font-heading-24-700) !import
 @media (min-width: 768px) {
   html body #main > header.top nav.mk-gnb > ul.mk-gnb-l§ { padding-right: var(--space-4) !important; }
 }
+/* 댓글 50c0762e '삭제': 화면 목록 확인 표 위 '줄을 끌어 순서 변경' 안내 글 삭제. 끌어서 순서 바꾸기 · '+ 화면 추가'(오른쪽) · 삭제한 화면 되돌리기는 그대로 */
+html body #mk-sl21 .mk-sl21-ad > .sb-sl-hint§ { display: none !important; }
