@@ -405,3 +405,20 @@ html body #acc64-p .acc64-sec > h4[hidden]§ { display: none !important; }
 html body #mk-new .mk-bar .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
 html body #drawer .mk-sbi.is-on .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
 html body #drawer .mk-sbi:hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
+/* v58(12/09) 채팅 캡처 '글자 줄이 안맞아 이런거 다 맞춰죠': 디스크립션 창(떠 있는 창 · 오른쪽 고정 둘 다) 표 글자 시작선을 창 제목 '디스크립션'(창 끝에서 24)에 맞춤.
+   번호 칸(Num · 개요 · 1 · 1-1 …) 왼쪽 12 → 24 · 'Description' 머리 글자를 본문 글자 시작에 맞춤(머리 칸 왼쪽 12 → 0) · 오른쪽 끝 16 → 24.
+   오른쪽 고정 창도 표를 창 끝까지(본문 양옆 24 → 0) 두어 떠 있는 창과 같은 모양. 번호 글자 폭(32) · 위아래 여백 · 기획 내용은 그대로 */
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc§ { --mk-dsc-c1: calc(var(--space-24) + var(--space-32) + var(--space-12)); }
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > .desc-h§, html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > ol > li§ { grid-template-columns: var(--mk-dsc-c1) 1fr !important; }
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > .desc-h > span:first-child§ { padding-left: var(--space-24) !important; padding-right: var(--space-12) !important; }
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > .desc-h > span:last-child§ { padding-left: 0 !important; padding-right: var(--space-24) !important; }
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > ol > li > .n§ { padding-left: var(--space-24) !important; padding-right: var(--space-12) !important; }
+html body #vw-b.mk-sx > .vw-r > .dsc-body > .desc > ol > li > .d§ { padding-right: var(--space-24) !important; }
+html body #vw-b.mk-sx.dsc-dock > .vw-r > .dsc-body§ { padding: 0 0 var(--space-24) !important; }
+/* v58 채팅 캡처 '검은색으로 표시된게 약간 그룹핑되어야해': 에이전트 대화 제목 줄 + 진행 상태 카드를 한 머리 묶음으로.
+   카드 아래 8 → 16 띄우고 패널 끝까지 구분선(다른 패널 머리 밑선과 같은 선) — 대화는 선 아래부터. 진행 상태 카드가 없을 때(빈 대화)는 그대로 */
+html body #shell.shell > #main > section#view-chat.view > #s6-pg:not([hidden])§ { margin-bottom: var(--space-16) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg:not([hidden]) + #scroll§ { border-top: var(--border-width-thin) solid var(--color-border-neutral-faint) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg:not([hidden]) + #scroll > :is(.thread, #mk-chat)§ { padding-top: var(--space-16) !important; }
+/* v58 같은 어긋남: 'UI 교체' 창 맨 아래 '근거·자리' 칸 — 칸 테두리선이 위 후보 카드(창 끝에서 24)보다 8 바깥(16)이던 것을 24에, 칸 안 글자(10)도 카드 안 글자(12)에 맞춤 · 창 아래 12 → 24 */
+html body #swp .sw43-l > #swp-why§ { margin: 0 var(--space-24) var(--space-24) !important; padding: var(--space-12) !important; }
