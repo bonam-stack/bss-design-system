@@ -828,11 +828,13 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 /* 미리보기 위 디스크립션 번호 (서랍의 '번호 켬'). 배지는 영역 테두리 바로 위(바깥)에 앉혀 첫 글자를 가리지 않는다 */
 .sbp-preview { position: relative; }
 .sbp-marks { position: absolute; inset: 0; pointer-events: none; }
-.sbp-mark { position: absolute; box-sizing: border-box; border: 1px dashed var(--shell-ink); border-radius: 4px; }
-.sbp-mark.top { border-color: var(--shell-muted); }
-.sbp-mark b { position: absolute; left: -1px; top: -20px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg); }
-.sbp-mark.on { border-width: 2px; border-style: solid; background: rgb(28 31 35 / 0.05); }
-.sbp-mark.on b { transform: scale(1.15); }
+/* 번호 표시는 미리보기(디자인)보다 눈에 덜 띄게: 옅은 회색 점선 · 회색 배지. 고른 번호만 조금 진하게(1px 실선 · 옅은 바탕) */
+.sbp-marks { --sbp-n-line: color-mix(in srgb, var(--shell-muted) 45%, transparent); --sbp-n-line-top: color-mix(in srgb, var(--shell-muted) 30%, transparent); --sbp-n-badge: var(--shell-muted); --sbp-n-on: var(--shell-muted); }
+.sbp-mark { position: absolute; box-sizing: border-box; border: 1px dashed var(--sbp-n-line); border-radius: 4px; }
+.sbp-mark.top { border-color: var(--sbp-n-line-top); }
+.sbp-mark b { position: absolute; left: -1px; top: -20px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px; background: var(--sbp-n-badge); color: var(--shell-on-ink); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg); }
+.sbp-mark.on { border-style: solid; border-color: var(--sbp-n-on); background: color-mix(in srgb, var(--shell-muted) 6%, transparent); }
+.sbp-mark.on b { background: var(--shell-ink); transform: scale(1.1); }
 .sbp-num { display: inline-block; min-width: 22px; padding: 0 5px; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .sbp-num-t.on { box-shadow: inset 0 0 0 1px var(--shell-ink); background: var(--shell-sel); }
 .sbp-drawer-body tbody tr:hover { background: var(--shell-sel); }

@@ -338,16 +338,26 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       for (const mk of out) {
         if (!mk.n.includes('-')) continue;
         const me = boxR(mk), w = bw(mk.n);
-        const cands: [number, number][] = [[0, 0]];
-        for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
-        cands.push([-w - 4 + 1, BH + 2], [mk.w + 4 + 1, BH + 2], [0, -BH - 2]);
+        const home = (m: (typeof out)[number]): R => ({ l: m.x - 1, t: m.y - 20, r: m.x - 1 + bw(m.n), b: m.y - 20 + BH });
+        // 하위 번호 배지가 기본 자리에서 이 배지와 붙거나 겹치면(같은 줄에서 시작하는 상위 · 하위 상자) 상위 배지를 위로 올린다.
+        // 한 줄 위가 글자에 걸리면 조금만(8) 올려 엇갈리게 둔다. 선과 겹치는 것은 괜찮다 (하위 배지는 제자리에 둔다)
+        const near = (a: R, c: R) => a.l < c.r + 6 && a.r > c.l - 6 && a.t < c.b && a.b > c.t;
+        const kids = out.filter((o) => o !== mk && o.n.startsWith(mk.n + '-')).map(home);
+        const lift = kids.some((k) => near(home(mk), k));
+        const cands: [number, number][] = lift ? [[0, -BH - 2], [0, -8], [-w - 4 + 1, 0]] : [[0, 0]];
+        if (!lift) {
+          for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
+          cands.push([-w - 4 + 1, BH + 2], [mk.w + 4 + 1, BH + 2], [0, -BH - 2]);
+        }
         let best: [number, number] = [0, 0], bestCost = Infinity;
         for (const [dx, dy] of cands) {
           const a: R = { l: mk.x - 1 + dx, t: mk.y - 20 + dy, r: mk.x - 1 + dx + w, b: mk.y - 20 + dy + BH };
           const pad: R = { l: a.l - 2, t: a.t - 2, r: a.r + 2, b: a.b + 2 };
           let cost = 0;
           for (const q of placed) cost += hitArea(pad, q) * 100;
-          for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
+          if (lift) for (const q of kids) cost += hitArea(pad, q) * 100;
+          // 올릴 때는 한 줄 위 자리만 글자를 따진다 (조금 올린 자리는 글자에 살짝 걸려도 쓴다)
+          if (!lift || dy === -BH - 2) for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
           if (a.l < 0 || a.t < 0 || a.r > base.width) cost += 1e6;
           if (cost < bestCost) [best, bestCost] = [[dx, dy], cost];
           if (!cost) break;
