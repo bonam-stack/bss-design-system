@@ -818,8 +818,8 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-drawer-x.on { background: var(--shell-sel); box-shadow: inset 0 0 0 1px var(--shell-ink); }
 .sbp-drawer-grip.w { top: 0; bottom: 0; left: 0; width: 6px; height: auto; cursor: ew-resize; }
 .sbp-drawer-grip.w:hover { background: var(--shell-line); }
-/* 넓은 화면: 붙인 창이 목차 자리를 차지하고 본문은 그 왼쪽에 (본문 폭은 붙인 폭을 조절해 640 이상 남긴다). 좁은 화면은 밀지 않고 겹쳐 붙는다 */
-@media (min-width: 1200px) {
+/* 붙인 창이 목차 자리를 차지하고 본문은 그 왼쪽에 (본문 폭은 붙인 폭을 조절해 되도록 640 이상 남긴다). 화면이 좁아도 겹치지 않고 밀어 본문이 잘리지 않게 한다 (휴대폰 폭만 겹쳐 붙음) */
+@media (min-width: 900px) {
   body.sbp-dock-on .layout { margin-right: var(--sbp-dock-w); grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
   body.sbp-dock-on .layout.nav-hidden { grid-template-columns: 0 minmax(0, 1fr); }
   body.sbp-dock-on .toc { display: none; }
