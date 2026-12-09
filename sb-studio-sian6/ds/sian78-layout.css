@@ -123,3 +123,5 @@ html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-20) !impo
 html:not([data-theme="dark"]) body #mk-gate .mk-gt-cards > .mk-gt-card§, html:not([data-theme="dark"]) body #mk-gate .mk-gt-recent ul§ { background-color: var(--color-gray-50) !important; }
 /* 댓글 01667d72 '--font-title-16-700 로 바꿔죠' — 에이전트 대화 머리 제목 title-14-700 → title-16-700 */
 html body #shell.shell #mk-ch .mk-ch-id > b§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
+/* 댓글 b2e431bb · d706184b · 25fc698e '--font-title-16-700': 업무 목록 머리 제목 title-14-700 · 화면 목록 확인 제목 · SB 화면 제목(SB 이름, 고치는 입력 칸 포함) heading-24-700 → title-16-700 */
+html body #shell.shell .dr-top .mk-lnb-lb§, html body #shell.shell .dr-top .mk-lnb-lb > span§, html body #mk-sl21 #mk-sl21-h§, html body #viewer #vw-title§, html body #viewer #s6-nm-in§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
