@@ -285,3 +285,23 @@
   new MutationObserver(accTitle).observe(document.body, { childList: true, subtree: true });
   accTitle();
 })();
+
+/* v59(12/09) 댓글 38fa0cf3 '삭제': 계정 메뉴 'SSO 로그인 때 시스템이 가져오는 계정 정보 · 시연용 예시 값' 안내 숨김.
+   댓글 b52b83a7 '마이페이지 알람 이용가이드는 하단에 버튼으로': 가운데 '내 정보' 묶음을 숨기고, 같은 세 단추(같은 순서 · 같은 동작 data-acc64-go)를
+   창 맨 아래 DS Popover footer(ds-popover__footer)에 DS 버튼(square · base · small)으로. 창을 열 때마다 다시 그려지므로(innerHTML) 그때마다 다시 붙임 */
+(() => {
+  function accFoot() {
+    const p = document.getElementById('acc64-p'); if (!p || p.hidden) return;
+    p.querySelectorAll('.ds-popover__content p').forEach(x => { if (/^SSO 로그인 때/.test(x.textContent.trim()) && !x.hidden) x.hidden = true; });
+    const my = p.querySelector('.acc64-my'), cs = p.querySelector('.ds-popover__contents'); if (!my || !cs) return;
+    const g = my.closest('.mk-acc-g'); if (g && !g.hidden) g.hidden = true;
+    if (!my.hidden) my.hidden = true;
+    if (cs.querySelector(':scope > .acc64-ft')) return;
+    const bs = [...my.querySelectorAll('[data-acc64-go]')]; if (!bs.length || !window.DSM) return;
+    const f = document.createElement('div'); f.className = 'ds-popover__footer acc64-ft';
+    f.innerHTML = bs.map(b => DSM.button({ type: 'square', app: 'base', size: 'small', label: DSM.esc(b.textContent.trim()), attrs: 'data-acc64-go="' + DSM.esc(b.dataset.acc64Go) + '"' })).join('');
+    cs.appendChild(f);
+  }
+  new MutationObserver(accFoot).observe(document.body, { childList: true, subtree: true });
+  accFoot();
+})();
