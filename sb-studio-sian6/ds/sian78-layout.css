@@ -48,3 +48,10 @@ html body .s6-pg[data-st="ng"] .s6-pg-now§ { color: var(--sb-st-red-fg); }
 html body .mk-lack§ { color: var(--sb-st-yellow-fg); }
 html body .mk-lack.ok§ { color: var(--sb-st-blue-fg); }
 html body .mk-dom-cf > span§ { color: var(--sb-st-yellow-fg); }
+/* 댓글 dfb8186c '타이틀 맞춰죠': 위쪽 세 칸 제목(업무 목록 · SB 화면 제목 · 에이전트 대화)의 세로 중심을 한 줄로
+   - 기준 = 가운데 SB 화면 머리(위 16 + 제목 줄 32의 가운데). 양옆 머리 위 여백 10 → 14(에이전트 대화 머리 높이도 46 → 50)로 같은 중심선
+   - 양옆 제목 글자를 같은 토큰으로: 에이전트 대화 600 → 업무 목록과 같은 title-14-700
+   - SB 화면 제목 크기(heading-24-700)는 표준화면 v2.0 페이지 제목 값이라 그대로 */
+html body #shell.shell > aside#drawer.drawer > .dr-top§ { padding-top: var(--space-14) !important; }
+html body #shell.shell > #main > section#view-chat.view > #mk-ch§ { padding-top: var(--space-14) !important; height: calc(var(--space-14) + var(--size-36)) !important; }
+html body #shell.shell #mk-ch .mk-ch-id > b§ { font: var(--font-title-14-700) !important; letter-spacing: var(--font-title-14-700-letter-spacing) !important; }
