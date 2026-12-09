@@ -282,3 +282,6 @@ html body #mk-sl21 .mk-sl21-t tr > :last-child§§ { padding-right: var(--space-
 /* 댓글 ac195fdf 대화를 닫았을 때 '에이전트 대화 열기' 플로팅 단추: 떠 있는 패널(디스크립션 901 · 보기 설정 950)보다 위, 오른쪽 아래 고정 · 어떤 화면에서도 하나는 보이게(sian78.js mk-cfab-force) */
 html body #shell #mk-cfab§ { z-index: 960 !important; }
 html body #shell #mk-cfab.mk-cfab-force§ { display: grid !important; position: fixed !important; }
+/* ===== v51 (12/09) ===== */
+/* 댓글 7f0a6a54 '탭과 칩 사이 12': 업무 목록 내 업무 · 전체 업무 탭 줄 → 전체 · 진행중 · 완료 칩 줄 = 부모 간격 8 + 4 */
+html body #drawer .dr-sec.mk-sb > .mk-sb-tabbar + .mk-sb-stf§ { margin-top: calc(var(--space-12) - var(--space-8)) !important; }
