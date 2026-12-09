@@ -104,3 +104,9 @@ html body #mk-sl21 .mk-sl21-ad > .sb-sl-hint§ { display: none !important; }
 /* 댓글 06f80739 '삭제': 진행 상태 머리 맨 앞 상태 아이콘(.s6-pg-ic — 진행 중 돌림 · 완료 체크 · 확인 필요 !) 삭제
    - 상태는 바로 옆 글('모든 단계 완료 · SB 화면 준비됨' 등)과 'n/n 단계'로 그대로 보임 */
 html body #s6-pg > .s6-pg-h > .s6-pg-ic§ { display: none !important; }
+/* 댓글 186f939c '삭제': 진행 상태 아래 버튼 줄 '완성 과정 다시 보기(시연)' 버튼 삭제. 진행 기록 크게 보기 · SB 화면 보기는 그대로 */
+html body #s6-pg > .s6-pg-f > button[data-s6="replay"]§ { display: none !important; }
+/* 댓글 df1a618f '삭제': 진행 상태 머리 오른쪽 'n/n 단계' 글(.s6-pg-c) 삭제. 펼침 꺾쇠 · 상태 글은 그대로 */
+html body #s6-pg > .s6-pg-h > .s6-pg-c§ { display: none !important; }
+/* 위 두 칸(상태 아이콘 · n/n 단계)을 지워 머리 칸이 글 · 꺾쇠 둘만 남음 → 칸 나눔을 [글(남는 폭) | 꺾쇠]로 (꺾쇠는 오른쪽 끝 그대로) */
+html body #s6-pg > .s6-pg-h§ { grid-template-columns: minmax(0, 1fr) auto !important; }
