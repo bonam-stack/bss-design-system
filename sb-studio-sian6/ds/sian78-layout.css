@@ -70,3 +70,5 @@ html body #shell.shell.s6-on.s6-solo > #main > section#view-chat.view§ { margin
 }
 /* 댓글 e9ab376b '대문 bg 더 잘보이게': 프로젝트 카드 안 숫자 칸(작성 중인 내 SB · 리뷰 진행 중) 바탕 faint(흰 카드 위에서 거의 안 보임) → muted. '확인 필요'(경고 바탕)는 그대로 */
 html body .mk-gt-num > div:not(.is-warn)§ { background: var(--color-bg-neutral-muted) !important; }
+/* 댓글 e1f58143 · e4b8a636 '삭제': 대문 프로젝트 카드 두 장의 작업 절차 줄(.mk-gt-flow: 새 SB 만들기 › … › 산출물 출력 / BO Studio 기존 작업 절차 › …) 삭제 */
+html body #mk-gate .mk-gt-card > .mk-gt-flow§ { display: none !important; }
