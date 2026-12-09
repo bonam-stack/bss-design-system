@@ -320,3 +320,18 @@ html body #acc64-p .mk-acc-g > .acc64-h§ { display: flex !important; align-item
 html body #acc64-p .mk-acc-g > .acc64-h > .av§ { width: var(--size-40) !important; height: var(--size-40) !important; flex: none !important; font: var(--font-title-16-700) !important; }
 html body #acc64-p .mk-acc-g > .acc64-h b§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
 html body #acc64-p .mk-acc-g > p§ { font: var(--font-caption-12-400) !important; color: var(--color-fg-neutral-muted-default) !important; }
+/* ===== v54 (12/09) 채팅 '에이전트 대화 · 업무 목록 · 화면 그리기 가운데에 나오는 모든 화면 패딩 20(패널 안 패딩)' =====
+   전수 측정(화면 상태 17가지)에서 20이 아니던 곳만: 가운데 SB 화면 아래 24 · 보기 설정 단추 아래 24 · 화면 목록 확인 위 16 · 아래 24 ·
+   업무 목록 트리 아래 6(+20=26) · 양옆 4(행 바탕이 24에서 시작) · 오른쪽 고정 디스크립션 표가 패널 오른쪽 · 아래 끝에 붙음 ·
+   떠 있는 창이 패널 아래로 4 넘침. 팝업(Modal · Dialog · ViewerModal)은 시스템 값(overlay-space-padding 24) 그대로 */
+html body #shell.shell #viewer.viewer > #vw-b.mk-sx > .vw-l§ { padding-bottom: var(--space-20) !important; }
+html body #shell.shell #viewer.viewer > #vw-b:not(.mk-sx)§ { padding-bottom: var(--space-20) !important; }
+html body #shell.shell #viewer.viewer > .sb-vfab§ { right: var(--space-20) !important; bottom: var(--space-20) !important; }
+html body #shell.shell section#mk-sl21.mk-sl21§ { padding: var(--space-20) !important; }
+html body #shell.shell #drawer .mk-tt.is-on > .mk-tt-b§ { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; }
+html body #vw-b.mk-sx.dsc-dock > .vw-r > .dsc-body§ { box-sizing: border-box !important; padding: 0 var(--space-20) var(--space-20) !important; }
+/* 떠 있는 창(상세 업무 · 디스크립션 · 입력 자료): 아래 끝이 가운데 패널 아래 20 안쪽에서 멈춤(패널 아래 = 화면 아래 20) · 최소 200 */
+html body #vw-b.mk-sx:not(.dsc-dock) > .flt§ { max-height: max(calc(var(--space-20) * 10), calc(100vh - var(--fy, 0px) - var(--space-20) - var(--space-20))) !important; }
+/* v54 채팅 '팝업은 시스템에서 설정한 팝업 사용': 팝업 전수 대조 — DS 틀(Modal · Dialog · ViewerModal)을 쓰는 창은 모두 바깥 여백 24 그대로.
+   DS 틀 밖 모달인 '새 SB 만들기'는 여백 24 · 모서리 · 그림자 · 제목 글자 · 닫기 · 아래 단추가 DS Modal과 같고 제목 ↔ 내용 사이만 20 → overlay-space-gap(24) */
+html body #mk-new .mk-nw-h > .mk-bar§ { margin-top: var(--overlay-space-gap) !important; }
