@@ -375,3 +375,33 @@ html body #swp .sw43-r§ { padding: var(--space-12) var(--space-24) var(--space-
    첫 묶음의 이름 줄은 숨김(ds/sian78.js) → 첫 묶음은 사번부터 */
 html body #acc64-p .ds-popover__title§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; color: var(--color-fg-neutral-strongest) !important; }
 html body #acc64-p .mk-acc-g > .acc64-h[hidden]§ { display: none !important; }
+
+/* ===== v57 (12/09) ===== */
+/* 채팅 '다 24로 해죠': 바깥 틀(화면 끝 · 패널 사이 · 위 메뉴 위아래 · 아래)도 20 → 24. 안쪽(v55)과 같은 값.
+   - 바깥 틀 규칙은 공통 원본과 위 규칙 여러 곳이 space-20을 바로 쓰므로, 틀 요소(셸 · 머리 · 세 패널 · 단계 상세 · 화면 목록 확인 · 업무 영역)에서만
+     space-20 자리에 space-24를 끼우고, 그 안쪽 내용은 원래 space-20으로 되돌림 → 안쪽 간격은 그대로. 토큰 값 자체는 바꾸지 않음
+   - 머리(GNB) 높이 --s4-hd = 24 + 48 + 24 · 아래 간격 --s4-gap-b 24 · 양옆 칸 폭 320 그대로(열 폭 = 24 + 320 + 24 → 가운데 칸이 16 좁아짐)
+   - 사용자가 칸 폭을 끌어 바꾸면 그 값(인라인 --mk-lw · --mk-cw)이 이기도록 열 폭에는 !important 없음
+   - 좁은 화면(767 이하 겹침 서랍)은 그대로 */
+:root { --mk-sp20: var(--space-20); }
+@media (min-width: 768px) {
+  html body #shell.shell§ { --space-20: var(--space-24); --s4-hd: calc(var(--space-24) * 2 + var(--size-control-xlarge)); --s4-gap-b: var(--space-24); --mk-lw: calc(320px + var(--space-24) * 2); }
+  html body #shell.shell *§ { --space-20: var(--mk-sp20); }
+  html body #shell.shell :is(#main, #main > header.top, #drawer, #viewer, #stpanel, #mk-sl21, #mk-biz, #view-chat, .gbtn)§ { --space-20: var(--space-24); }
+  html body #shell.shell :is(#main > header.top, #drawer, #viewer, #stpanel, #mk-sl21, #mk-biz, #view-chat, .gbtn) *§ { --space-20: var(--mk-sp20); }
+  html body #shell.shell > #main > header.top§ { padding-top: var(--space-24) !important; padding-bottom: var(--space-24) !important; }
+}
+@media (min-width: 1024px) {
+  html body #shell.shell§ { --mk-cw: calc(320px + var(--space-24) * 2); }
+}
+/* 셸 밖에 붙는 머리 팝오버(계정 메뉴 · 내 알림 · 자동 저장)도 같은 틀: 위 = 머리 아래(패널 윗선과 같은 줄), 오른쪽 = 머리 묶음 오른쪽 끝(24) */
+@media (min-width: 768px) {
+  html body #acc64-p§, html body .td-pn§, html body #as-pn§ { --s4-hd: calc(var(--space-24) * 2 + var(--size-control-xlarge)); right: var(--space-24) !important; }
+}
+/* 댓글 44584e5a '삭제': 계정 메뉴 'BSS SB Studio 역할' 소제목 삭제(아래 역할 · 소속 팀 · 권한 · 참여 프로젝트는 그대로) — ds/sian78.js가 숨김 */
+html body #acc64-p .acc64-sec > h4[hidden]§ { display: none !important; }
+/* 댓글 5f1f8b97 '플래그 수정해죠 안보여': 톤다운 회색 배지(입력 전 · 판정 전 · 대기) 바탕이 회색 면(새 SB 만들기 머리 정보 줄 · 업무 목록 고른 줄 · 올린 줄)과
+   거의 같은 색이라 안 보였음 → 회색 면 위에서만 흰 바탕(color-bg-base). 글자색 · 모양(DS Badge basic)은 그대로 */
+html body #mk-new .mk-bar .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
+html body #drawer .mk-sbi.is-on .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
+html body #drawer .mk-sbi:hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }

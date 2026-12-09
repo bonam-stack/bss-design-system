@@ -279,6 +279,8 @@
     const t = p.querySelector('.ds-popover__title'), nm = p.querySelector('.acc64-h b'); if (!t || !nm) return;
     const v = nm.textContent.trim(); if (v && t.textContent !== v) t.textContent = v;
     const h = nm.closest('.acc64-h'); if (h && !h.hidden) h.hidden = true;
+    /* v57 댓글 44584e5a '삭제': 'BSS SB Studio 역할' 소제목 숨김 */
+    p.querySelectorAll('.acc64-sec > h4').forEach(x => { if (x.textContent.trim() === 'BSS SB Studio 역할' && !x.hidden) x.hidden = true; });
   }
   new MutationObserver(accTitle).observe(document.body, { childList: true, subtree: true });
   accTitle();
