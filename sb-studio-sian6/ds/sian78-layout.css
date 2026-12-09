@@ -370,3 +370,8 @@ html body #swp .sw43-l > .swp-tabs§ { margin-left: var(--space-24) !important; 
 html body #swp .sw43-l > .swp-src§ { margin-left: var(--space-24) !important; margin-right: var(--space-24) !important; }
 html body #swp .sw43-l > .swp-list§ { padding: 0 var(--space-24) var(--space-24) !important; }
 html body #swp .sw43-r§ { padding: var(--space-12) var(--space-24) var(--space-24) !important; }
+
+/* v56(12/09) 댓글 0001282b: 계정 메뉴 제목 = 이름(홍길동). 글꼴은 패널 제목(업무 목록 · 에이전트 대화)과 같은 title-16-700 — 전에는 label-14-600이라 약했음.
+   첫 묶음의 이름 줄은 숨김(ds/sian78.js) → 첫 묶음은 사번부터 */
+html body #acc64-p .ds-popover__title§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; color: var(--color-fg-neutral-strongest) !important; }
+html body #acc64-p .mk-acc-g > .acc64-h[hidden]§ { display: none !important; }

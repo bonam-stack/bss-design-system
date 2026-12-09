@@ -270,3 +270,16 @@
   new MutationObserver(() => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; check(); }); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
   check();
 })();
+
+/* v56(12/09) 댓글 0001282b '계정 정보 대신 홍길동 · 글꼴은 다른 제목과 맞춤': 계정 메뉴 제목 줄에 '계정 정보' 대신 이름(홍길동)을 넣고,
+   첫 묶음의 이름 줄(.acc64-h)은 숨김(이름이 두 번 나오지 않게). 이름은 그려진 이름 줄에서 가져옴 · 창 이름(aria-label '계정 정보')은 그대로 */
+(() => {
+  function accTitle() {
+    const p = document.getElementById('acc64-p'); if (!p) return;
+    const t = p.querySelector('.ds-popover__title'), nm = p.querySelector('.acc64-h b'); if (!t || !nm) return;
+    const v = nm.textContent.trim(); if (v && t.textContent !== v) t.textContent = v;
+    const h = nm.closest('.acc64-h'); if (h && !h.hidden) h.hidden = true;
+  }
+  new MutationObserver(accTitle).observe(document.body, { childList: true, subtree: true });
+  accTitle();
+})();
