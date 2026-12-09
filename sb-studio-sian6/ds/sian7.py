@@ -4,7 +4,7 @@
 #      라이트는 흰색 그대로(시안 6과 같은 색), 다크는 포인트가 밝은 색이 되므로 어두운 바탕색.
 #      (a) 같은 규칙이 포인트 바탕을 칠하는 곳: 자동으로 찾음
 #      (b) 바탕은 다른 규칙(부모)이 칠하는 곳: ON_BRAND 목록 — 화면 점검(ds/_s7scan.js)으로 찾은 것
-#   (4 · 5 · 6) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 값을 배지 대신 글자로 · 모달 아래 CTA 버튼 40(large) — run() 안 설명
+#   (4 · 5 · 6 · 7) 시안 A · B 전용 동작(ds/sian78.js) · 화면 정보 표 '제공 채널' 값을 배지 대신 글자로 · 모달 아래 CTA 버튼 40(large) · 대문 버튼 모두 면 — run() 안 설명
 #   3) SB 시안을 그리는 곳은 시안 6 색 그대로(12-05 '미리보기 안에 SB 시안으로 되어 있는 건 바뀌는 게 아니야'):
 #      SB 화면 카드(.screen)는 1번 구역 값을 다시 받아 원래 그대로다 — SB 화면 위에 겹쳐 그리는 표시(배지 연결영역 점선 ·
 #      옮길 자리 선 · 교체 테두리 등)도 시안 6 그대로 둔다(첫 판은 검정으로 바꿨었음). 카드 밖 SB 미리보기(SB_PV)는 쉘(:root) 값을 물려받으므로,
@@ -220,6 +220,11 @@ def run(outd, sian='7'):
                  ("취소(base) · 삭제(danger) xlarge 반반", "취소(base) · 삭제(danger) large 40 반반(시안 A · B · 12/07 요청)")):
         assert pg.count(a) == 1, ('주석을 못 찾음', a)
         pg = pg.replace(a, b)
+    # 7) 대문 카드 버튼: 'BO Studio 시작'(DS Button secondary · 테두리)도 'BSS Studio 시작'처럼 primary(면)로
+    #    (12/09 시안 7 댓글 68ce6f3d '버튼 면으로 다 해죠'). 크기 medium · 누를 때 동작('PoC에 없는 화면' 안내)은 그대로
+    old7 = "['.mk-gt-go.is-sub', 'square', 'secondary', 'medium'],"
+    assert pg.count(old7) == 1, ('대문 BO Studio 시작 버튼 대응 줄을 못 찾음', pg.count(old7))
+    pg = pg.replace(old7, "['.mk-gt-go.is-sub', 'square', 'primary', 'medium'],")
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
