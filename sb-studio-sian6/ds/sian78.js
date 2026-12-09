@@ -210,3 +210,34 @@
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   run();
 })();
+
+/* v53 (12/09)
+   · 댓글 668bf6ae: 계정 정보 구역마다 묶음(mk-acc-g)으로 감쌈 — 프로필(아바타 · 이름 + 사번 등) / BSS SB Studio 역할(+ SSO 안내) / 내 정보 / 다크 모드 / 자동 저장.
+     홍길동 아래 '작성자' 글자 삭제(역할 '작성자'는 아래 'BSS SB Studio 역할'에 그대로)
+   · 댓글 dfcc51de: 새 SB 만들기 › 적용할 자료 '열기 · 닫기'(분류 묶음 모두 펼치기 · 접기)를 검색 줄에서 빼서 그 기능이 열리는 트리 상자 안 위쪽 줄로.
+     트리 목록은 다시 그려져도(innerHTML) 감싸개는 그대로 · 창 전체를 다시 그리면 다시 옮김. 그리기 전에 옮겨지도록 MutationObserver 콜백에서 바로 처리 */
+(() => {
+  function accGroup() {
+    const c = document.querySelector('#acc64-p .ds-popover__content'); if (!c) return;
+    const h = c.querySelector('.acc64-h');
+    if (h) [...h.querySelectorAll('div > span')].forEach(s => { if (s.textContent.trim() === '작성자') s.remove(); });
+    let g = null;
+    [...c.children].forEach(k => {
+      if (k.classList.contains('mk-acc-g')) { g = k; return; }
+      if (k.matches('.acc64-h, .acc64-sec') || !g) { g = document.createElement('div'); g.className = 'mk-acc-g'; c.insertBefore(g, k); }
+      g.appendChild(k);
+    });
+  }
+  function faBox() {
+    const b = document.getElementById('mk-nw-fa'), t = document.getElementById('mk-nw-tree'); if (!b || !t) return;
+    let w = t.parentElement;
+    if (!w.classList.contains('mk-nw-wbx')) { w = document.createElement('div'); w.className = 'mk-nw-wbx'; t.parentNode.insertBefore(w, t); w.appendChild(t); }
+    let hd = w.querySelector(':scope > .mk-nw-wbh');
+    if (!hd) { hd = document.createElement('div'); hd.className = 'mk-nw-wbh'; w.insertBefore(hd, t); }
+    if (b.parentNode !== hd) hd.appendChild(b);
+  }
+  let busy = false;
+  function run() { if (busy) return; busy = true; try { accGroup(); faBox(); } finally { busy = false; } }
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  run();
+})();

@@ -288,3 +288,35 @@ html body #drawer .dr-sec.mk-sb > .mk-sb-tabbar + .mk-sb-stf§ { margin-top: cal
 html body input[type="file"]:focus-visible + label.ds-button__root > span[data-part="focusRing"]§ { display: block !important; }
 /* · 진행 기록 '새 n' 배지 뒤 칸: 배지가 숨었을 때 빈 칸 사이(4)가 남지 않게 */
 html body #s6-pg .s6-pg-f > button > .mk-s6-bd:has(> .s6-pg-new[hidden])§ { display: none !important; }
+/* v53(12/09) 채팅 '삭제가 나올 때 아코디언 형태까지 쫘악 밀리게': 삭제 모드면 오른쪽에 휴지통 칸(28)이 밀려 들어오고,
+   묶음 머리(이름 · 펼침 ∨)와 SB 줄이 그만큼 왼쪽으로 밀림 → ∨가 휴지통 칸 위에 겹치지 않고 SB 줄 상태 배지 끝과 같은 세로줄.
+   휴지통은 display 대신 폭 0 ↔ 28로 바꿔 밀리는 움직임(0.2s) · 숨었을 때는 visibility hidden(초점 · 클릭 안 받음) */
+html body #mk-sb-tree .mk-sbl§ { gap: 0 !important; }
+html body #mk-sb-tree .mk-sbl > .mk-sbi§ { min-width: 0 !important; }
+html body #mk-sb-tree .mk-sbl > .sb-del-b§ { display: inline-flex !important; flex: none !important; width: 0 !important; min-width: 0 !important; margin-left: 0 !important; opacity: 0 !important; visibility: hidden !important; overflow: hidden !important; transition: width .2s ease, margin-left .2s ease, opacity .15s ease, visibility 0s linear .2s !important; }
+html body .mk-tt.sb-delmode #mk-sb-tree .mk-sbl > .sb-del-b§ { width: var(--size-control-small) !important; margin-left: var(--space-4) !important; opacity: 1 !important; visibility: visible !important; overflow: visible !important; transition: width .2s ease, margin-left .2s ease, opacity .15s ease .05s, visibility 0s !important; }
+html body #mk-sb-tree li.wk-g > .mk-arh§ { box-sizing: border-box !important; transition: padding-right .2s ease !important; }
+html body .mk-tt.sb-delmode #mk-sb-tree li.wk-g > .mk-arh§ { padding-right: calc(var(--size-control-small) + var(--space-4)) !important; }
+@media (prefers-reduced-motion: reduce) { html body #mk-sb-tree .mk-sbl > .sb-del-b§, html body #mk-sb-tree li.wk-g > .mk-arh§ { transition: none !important; } }
+/* v53(12/09) 채팅 '팝업에서 타이틀과 서브타이틀 간격 12': 제목 바로 아래 서브 글(sb-sub)이 오는 창(기획 문서 4종 · 버전 비교 · 링크 · 바뀐 내용 · 보기 전용 등)
+   DS 창 머리 ↔ 내용 사이(modal · viewer-modal content-space-gap 20)에서 서브 글만 12로 당김 */
+/*   서브 글을 감싼 내용 칸이 넘침을 숨기므로(서브 글에 음수 여백을 주면 위가 잘림) 내용 칸 자체를 당김 */
+html body .ds-viewer-modal__contents > .ds-viewer-modal__viewport:has(> .sb-sub:first-child)§ { margin-top: calc(var(--space-12) - var(--viewer-modal-content-space-gap)) !important; }
+html body .ds-modal__contents > .ds-modal__content:has(> .sb-sub:first-child, > :first-child > .sb-sub:first-child)§ { margin-top: calc(var(--space-12) - var(--modal-content-space-gap)) !important; }
+/* v53(12/09) 댓글 dfcc51de '열기는 그 기능이 열리는 아래 네모 상자 안으로': 업무자료 분류 트리 상자 테두리를 감싸개(mk-nw-wbx)로 옮기고
+   상자 안 위쪽 줄(mk-nw-wbh) 오른쪽에 '열기 · 닫기'(ds/sian78.js가 옮김). 트리 목록만 그 아래에서 스크롤 */
+html body .mk-nw-wbx§ { display: flex !important; flex-direction: column !important; border: var(--border-width-thin) solid var(--color-border-neutral-faint) !important; border-radius: var(--radius-8) !important; background: var(--color-bg-base) !important; overflow: hidden !important; }
+html body .mk-nw-wbx > .mk-nw-wbh§ { display: flex !important; justify-content: flex-end !important; align-items: center !important; padding: var(--space-8) var(--space-8) 0 !important; }
+html body .mk-nw-wbx > .mk-nw-wbh:not(:has(> :not([hidden])))§ { display: none !important; }
+html body .mk-nw-wbx > #mk-nw-tree§ { border: 0 !important; border-radius: 0 !important; background: none !important; }
+/* v53(12/09) 댓글 668bf6ae '계정 정보 전체로 볼륨 · 각각 그룹핑 · 홍길동 아래 작성자 삭제': 구역마다 회색 면 묶음(mk-acc-g, ds/sian78.js가 감쌈)
+   구분선 대신 묶음 사이 8 · 묶음 안쪽 16 · 모서리 12. 프로필 아바타 40 · 이름 16/700 */
+html body #acc64-p .ds-popover__content§ { display: flex !important; flex-direction: column !important; gap: var(--space-8) !important; }
+html body #acc64-p .mk-acc-g§ { display: flex !important; flex-direction: column !important; gap: var(--space-12) !important; margin: 0 !important; padding: var(--space-16) !important; border-radius: var(--radius-12) !important; background: var(--color-bg-neutral-faint) !important; }
+html body #acc64-p .mk-acc-g > *§ { margin: 0 !important; }
+html body #acc64-p .mk-acc-g > .acc64-sec§ { margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; }
+html body #acc64-p .mk-acc-g > .acc64-sec§::before, html body #acc64-p .mk-acc-g > .acc64-sec§::after { content: none !important; display: none !important; }
+html body #acc64-p .mk-acc-g > .acc64-h§ { display: flex !important; align-items: center !important; gap: var(--space-12) !important; margin: 0 !important; }
+html body #acc64-p .mk-acc-g > .acc64-h > .av§ { width: var(--size-40) !important; height: var(--size-40) !important; flex: none !important; font: var(--font-title-16-700) !important; }
+html body #acc64-p .mk-acc-g > .acc64-h b§ { font: var(--font-title-16-700) !important; letter-spacing: var(--font-title-16-700-letter-spacing) !important; }
+html body #acc64-p .mk-acc-g > p§ { font: var(--font-caption-12-400) !important; color: var(--color-fg-neutral-muted-default) !important; }
