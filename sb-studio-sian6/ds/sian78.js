@@ -242,8 +242,8 @@
   run();
 })();
 /* v54(12/09) 채팅 '가운데에 나오는 모든 화면 패딩 20': 떠 있는 창(상세 업무 · 디스크립션 · 입력 자료)의 처음 자리가
-   가운데 패널 가장자리에서 16 → 20. 처음 자리는 공통 원본이 정하므로, 창이 처음 나타날 때(또는 머리 두 번 눌러 처음 자리로 돌릴 때)
-   붙은 쪽 가장자리와 사이가 12~19면 그 창을 끌어 옮기는 것과 같은 신호로 20이 되게 옮김(옮긴 자리는 공통 원본이 기억, 끌어 옮긴 창은 건드리지 않음) */
+   가운데 패널 가장자리에서 16 → 20(v55부터 24, 아래 G). 처음 자리는 공통 원본이 정하므로, 창이 처음 나타날 때(또는 머리 두 번 눌러 처음 자리로 돌릴 때)
+   붙은 쪽 가장자리와 사이가 12~G 미만이면 그 창을 끌어 옮기는 것과 같은 신호로 G가 되게 옮김(옮긴 자리는 공통 원본이 기억, 끌어 옮긴 창은 건드리지 않음) */
 (function () {
   const seen = new WeakMap();
   function nudge(el, dx) {
@@ -255,7 +255,7 @@
   }
   function fit(el) {
     const V = document.getElementById('viewer'); if (!V) return; const vr = V.getBoundingClientRect(), r = el.getBoundingClientRect();
-    const gr = vr.right - r.right, gl = r.left - vr.left, G = 20;
+    const gr = vr.right - r.right, gl = r.left - vr.left, G = 24;
     if (gr >= 12 && gr < G) nudge(el, -(G - gr)); else if (gl >= 12 && gl < G) nudge(el, G - gl);
   }
   function check() {
