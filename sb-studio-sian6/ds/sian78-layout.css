@@ -74,3 +74,5 @@ html body .mk-gt-num > div:not(.is-warn)§ { background: var(--color-bg-neutral-
 html body #mk-gate .mk-gt-card > .mk-gt-flow§ { display: none !important; }
 /* 댓글 92a73dd3 · e9b33411 · de152be9 · 484ae31b '삭제': 대문 프로젝트 카드 위 라벨(BSS Studio · BO Studio)과 제목 아래 한 줄(NEXT BSS 업무 화면 SB · 채널 BO admin 화면 SB) 삭제 */
 html body #mk-gate .mk-gt-card > .mk-gt-k§, html body #mk-gate .mk-gt-card > .mk-gt-sb§ { display: none !important; }
+/* 댓글 146fb79c '삭제': 대문 BO 카드 버튼 위 'PoC에 없는 화면' 표시(.mk-gt-tbd) 삭제. 'BO Studio 시작'을 누를 때 안내 문구는 그대로 */
+html body #mk-gate .mk-gt-card > .mk-gt-tbd§ { display: none !important; }
