@@ -31,8 +31,8 @@ export function fieldColors(look: FieldState, importance: Importance, invalid: b
     error,
     background: tokState(`${pre}-color-bg`, bgKey),
     border: tokState(`${pre}-color-border`, borderKey),
-    /** 바깥 2px 띠 (오류일 때만 보인다) */
-    ring: `${tok('field-ring-border-width')} solid ${error ? tok('field-ring-color-border-error') : 'transparent'}`,
+    /** 바깥 2px 띠: 상태별 field-ring 토큰 (지금 DS 값은 오류만 색이 있고 나머지는 투명) */
+    ring: `${tok('field-ring-border-width')} solid ${tokState('field-ring-color-border', borderKey)}`,
     text: tokState(`field-color-fg`, fgKey),
     placeholder: tok('field-placeholder-color-fg-default'),
   };

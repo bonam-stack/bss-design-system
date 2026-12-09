@@ -607,6 +607,54 @@
       "flag": "updated",
       "at": "2026-12-09",
       "note": "번호 표시 정리: 상자 선은 평소에 숨기고 배지에 마우스를 올리거나 고른 번호에만 보임(1px) · 배지 회색 · 세로로 쌓인 목록 항목 배지는 그 줄 옆 가운데에 둠 · 상위 번호 배지가 하위 배지와 붙으면 위로 올림(1-2)"
+    },
+    {
+      "code": "text-field",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "password-field",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "text-area",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "search-field",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "select",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "stepper",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "lookup-field",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "date-picker",
+      "flag": "updated",
+      "at": "2026-12-09",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
     }
   ]
 }
