@@ -64,3 +64,9 @@ html body #shell.shell.s6-on:not(.mk-cx) > section#viewer.viewer:not(.max)§, ht
 html body #shell.shell.mk-cx > section#viewer.viewer:not(.max)§, html body #shell.shell.mk-cx > aside#stpanel.viewer§, html body #shell.shell.mk-cx > section#mk-sl21.mk-sl21§ { margin-left: 0 !important; margin-right: var(--space-20) !important; }
 html body #shell.shell.s6-on > #main > section#view-chat.view§ { margin-left: calc(100% - var(--mk-cw, 340px) + var(--space-20)) !important; }
 html body #shell.shell.s6-on.s6-solo > #main > section#view-chat.view§ { margin-left: 0 !important; }
+/* 댓글 4fb78115 'GNB 좌우상하 마진 동일하게': 머리 줄(로고 · 메뉴 · 오른쪽 묶음) 바깥 여백 위 20 · 아래 20 · 좌 14 · 우 14 → 모두 20(칸 사이 간격 20과 같음). 좁은 화면(767 이하)은 그대로 */
+@media (min-width: 768px) {
+  html body header.top.mk-gnb-t§, html body #main > header.top§ { padding-left: var(--space-20) !important; padding-right: var(--space-20) !important; }
+}
+/* 댓글 e9ab376b '대문 bg 더 잘보이게': 프로젝트 카드 안 숫자 칸(작성 중인 내 SB · 리뷰 진행 중) 바탕 faint(흰 카드 위에서 거의 안 보임) → muted. '확인 필요'(경고 바탕)는 그대로 */
+html body .mk-gt-num > div:not(.is-warn)§ { background: var(--color-bg-neutral-muted) !important; }
