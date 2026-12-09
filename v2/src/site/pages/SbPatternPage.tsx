@@ -624,12 +624,13 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
   };
   return (
     <>
-      <p className="sbp-desc-open">
-        <button type="button" className="btn2 sm" aria-expanded={open} aria-controls="sbp-desc-drawer" onClick={() => setOpen(!open)}>
-          <Icon name="line/side-panel" size={14} />
-          디스크립션{rows ? ` ${rows.length}행` : ''} {open ? '닫기' : '열기'}
+      {/* 디스크립션 열기: 화면 오른쪽 아래에 떠 있는 버튼 (창이 열리면 숨김, 닫기는 창 머리의 X) */}
+      {open ? null : (
+        <button type="button" className="sbp-desc-fab" aria-expanded={false} aria-controls="sbp-desc-drawer" onClick={() => setOpen(true)} title="디스크립션 열기">
+          <Icon name="line/side-panel" size={16} />
+          디스크립션{rows ? ` ${rows.length}행` : ''}
         </button>
-      </p>
+      )}
       <aside
         id="sbp-desc-drawer"
         ref={box}
@@ -666,7 +667,7 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
         </div>
         <div className="sbp-drawer-body" ref={body} hidden={folded}>
           <p className="note">
-            BSS/BO 통합 디스크립션 가이드 v0.5의 번호 행 형식으로 이 블록의 스펙에서 썼습니다. 화면에 넣을 때 번호를 화면 번호에 맞추고 (TBD) 줄을 채우며, BSS는 &lt;상세 Activity ID&gt; · &lt;L4 ID&gt;, BO는 &lt;정책&gt;을 더합니다. <span className="sbp-d-ai">AI 판단</span> 표시는 스펙에 근거가 없어 AI가 정한 줄이니 확인 후 확정하거나 고쳐 주세요. <span className="sbp-d-tbdb">추후 결정</span>은 (TBD) 줄이 있는 행입니다. 미리보기 번호 배지나 [@번호]를 누르면 그 행으로 갑니다.
+            <span className="sbp-d-ai">AI 판단</span> 스펙 근거 없이 AI가 정한 줄(확인 필요) · <span className="sbp-d-tbdb">추후 결정</span> (TBD) 줄이 있는 행 · 배지나 [@번호]를 누르면 그 행으로 이동
           </p>
           {rows === undefined ? (
             <p className="note">불러오는 중…</p>

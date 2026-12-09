@@ -787,8 +787,10 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 @media (prefers-color-scheme: dark) { .sbp-d-ailine { background: #24234a; } .sbp-d-ai { background: #a9a6ff; color: #111318; } }
 /* SB 블록 디스크립션: 오른쪽 서랍 (미리보기를 보며 번호별 설명을 나란히) */
 :root { --sbp-drawer-w: clamp(340px, 30vw, 460px); }
-.sbp-desc-open { margin: 8px 0 0; }
-.sbp-desc-open .btn2 { display: inline-flex; align-items: center; gap: 6px; }
+.sbp-desc-fab { position: fixed; z-index: 40; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.12); animation: sbp-drawer-in .18s ease-out; }
+.sbp-desc-fab:hover { transform: translateY(-1px); }
+.sbp-desc-fab:focus-visible { outline: 2px solid var(--shell-ink); outline-offset: 3px; }
+@media (max-width: 600px) { .sbp-desc-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
 /* 디스크립션: 본문 위에 떠 있는 창 (본문 폭은 그대로). 처음 자리 = 오른쪽 위, 끌어 옮기면 left · top · width · height를 직접 준다 */
 .sbp-drawer { position: fixed; z-index: 40; right: 16px; top: calc(var(--topbar-h) + 12px + env(safe-area-inset-top, 0px)); bottom: 16px; width: min(var(--sbp-drawer-w), calc(100vw - 32px)); display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--shell-line); border-radius: 12px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08); overflow: hidden; animation: sbp-drawer-in .18s ease-out; }
 .sbp-drawer[hidden] { display: none; }
