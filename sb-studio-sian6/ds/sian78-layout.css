@@ -462,3 +462,23 @@ html body .fixp > .fx-tabs§ { align-self: stretch !important; }
    안내 문구(#swp-src, AI 추천 탭에서만 보이던 것 · 버튼일 때 붙는 '후보를 고르면 교체 …'까지)를 숨기고, 탭 줄 아래 첫 내용을 12 띄움(업무 영역 · 업무자료 등록 탭 줄 아래와 같은 12) */
 html body #swp .swp-src§ { display: none !important; }
 html body #swp:not(:has(#bp68-pane:not([hidden]))) .swp-tabs ~ .swp-list§ { margin-top: var(--space-12) !important; }
+/* v64(12/09) 채팅 '타이틀과 서브타이틀 간격도 전부 검수': 제목 바로 아래 서브 글(설명 · 위치 · 문서 정보) 간격을 v53 팝업 기준 12로 통일
+   (대문 제목–안내 · 기획 문서 4종 · 아틀라스 결과 · Dialog 제목–메시지는 이미 12). 상자 기준(제목 글 상자 아래 → 서브 글 상자 위).
+   카드 · 목록 안 제목–설명(대문 프로젝트 카드 · 캔버스 화면 카드 · 진행 줄)과 구역 제목 아래 본문은 제목–서브가 아니라 그대로 */
+/*   창 머리: UI 교체 창 0 → 12 */
+html body #swp .swp-h #swp-t + #swp-sub:not(:empty)§ { display: block !important; margin-top: var(--space-12) !important; }
+/*   Modal: 케이스 ID 발급 · 스토리보드 가져오기 — 본문 첫 안내 글이 서브(20 → 12). v53 .sb-sub와 같은 방식(내용 칸을 당김) */
+html body .ds-modal__contents > .ds-modal__content:has(> .mk-ia-dlg-b:first-child > p:first-child)§ { margin-top: calc(var(--space-12) - var(--modal-content-space-gap)) !important; }
+/*   Popover: 정책 원문 — 제목 아래 문서 · 항목 줄(14 → 12, 말풍선 머리–내용 간격 8 + 4) */
+html body .ds-popover__content > .src-doc:first-child§ { margin-top: calc(var(--space-12) - var(--popover-space-gap)) !important; }
+/*   전체 화면 창 머리(정보구조(IA) · 업무자료 · 게시판 · BSS DS 포털 · 골든 샘플 · 관리 · 목업): 제목 아래 위치 줄 0 → 12 */
+html body .pt-top > div > b:first-child + span:not(:empty, .ds-badge__root)§ { display: block !important; margin-top: var(--space-12) !important; }
+/*   가운데 패널 머리: 단계 상세(산출물 출력 …) 3 → 12 · 화면 목록 확인 4 → 12 */
+html body .vw-top > .vw-t > #sp-title + #sp-sub:not(:empty)§ { display: block !important; margin-top: var(--space-12) !important; }
+html body .mk-sl21-hd§ { row-gap: var(--space-12) !important; }
+/*   페이지 머리: BSS IA 4 → 12 · 업무자료 등록 6 → 12 · 포털 페이지 제목(토큰 …)–안내 4 → 12 · 소제목–안내 8 → 12 · 골든 샘플 목록 머리 2 → 12 · 업무 분석 2 → 12 */
+html body .mk-ia-ht§ { gap: var(--space-12) !important; }
+html body .pg-hd > div > h3 + p§ { margin-top: var(--space-12) !important; }
+html body .pt-b > :is(h3, h4):has(+ p.pt-lead)§ { margin-bottom: var(--space-12) !important; }
+html body .mk-gs-hd > div > b:first-child + span§ { margin-top: calc(var(--space-12) - var(--space-2)) !important; } /* 머리 칸 간격 2 그대로(서브 두 줄 사이 2) + 10 */
+html body .mk-an-h > div > h4 + p§ { margin-top: var(--space-12) !important; }
