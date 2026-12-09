@@ -55,3 +55,12 @@ html body .mk-dom-cf > span§ { color: var(--sb-st-yellow-fg); }
 html body #shell.shell > aside#drawer.drawer > .dr-top§ { padding-top: var(--space-14) !important; }
 html body #shell.shell > #main > section#view-chat.view > #mk-ch§ { padding-top: var(--space-14) !important; height: calc(var(--space-14) + var(--size-36)) !important; }
 html body #shell.shell #mk-ch .mk-ch-id > b§ { font: var(--font-title-14-700) !important; letter-spacing: var(--font-title-14-700-letter-spacing) !important; }
+/* 댓글 00a5fa63 '우측좌측 간격': 양옆 칸 폭 · 칸 사이 간격을 좌우 같게
+   - 전: 업무 목록 320 · 간격 22(20 + 카드 왼쪽 2) · 가운데 · 간격 22(카드 오른쪽 16 + 대화 왼쪽 6) · 에이전트 대화 334
+   - 후: 업무 목록 320 · 간격 20 · 가운데 · 간격 20 · 에이전트 대화 320 (space-20 하나로)
+   - 가운데 칸 = SB 화면(#viewer) · 단계 결과(#stpanel) · 화면 목록 확인(#mk-sl21) 모두 */
+html body #shell.shell.s6-on:not(.mk-cx) > section#viewer.viewer:not(.max)§, html body #shell.shell.s6-on:not(.mk-cx) > aside#stpanel.viewer§, html body #shell.shell.s6-on:not(.mk-cx) > section#mk-sl21.mk-sl21§ { margin-left: 0 !important; margin-right: 0 !important; }
+/* 대화 칸을 닫았을 때: 업무 목록과 사이 20 · 창 오른쪽 끝과 20 */
+html body #shell.shell.mk-cx > section#viewer.viewer:not(.max)§, html body #shell.shell.mk-cx > aside#stpanel.viewer§, html body #shell.shell.mk-cx > section#mk-sl21.mk-sl21§ { margin-left: 0 !important; margin-right: var(--space-20) !important; }
+html body #shell.shell.s6-on > #main > section#view-chat.view§ { margin-left: calc(100% - var(--mk-cw, 340px) + var(--space-20)) !important; }
+html body #shell.shell.s6-on.s6-solo > #main > section#view-chat.view§ { margin-left: 0 !important; }
