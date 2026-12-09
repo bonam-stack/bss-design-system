@@ -89,3 +89,5 @@ html body #mk-gate .mk-gt-recent .mk-gt-rr§ { grid-template-columns: auto minma
 @media (max-width: 767px) {
   html body #mk-gate .mk-gt-recent .mk-gt-rr§ { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "tag name st" ". date date" !important; row-gap: var(--space-2) !important; }
 }
+/* 댓글 3ff6993e '최소 높이값 48로': 최근 작업 SB 줄(버튼) 최소 높이 48. 글자는 위아래 가운데 */
+html body #mk-gate .mk-gt-recent .mk-gt-rr§ { min-height: var(--size-48) !important; align-content: center !important; }
