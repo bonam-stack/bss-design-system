@@ -110,3 +110,6 @@ html body #s6-pg > .s6-pg-f > button[data-s6="replay"]§ { display: none !import
 html body #s6-pg > .s6-pg-h > .s6-pg-c§ { display: none !important; }
 /* 위 두 칸(상태 아이콘 · n/n 단계)을 지워 머리 칸이 글 · 꺾쇠 둘만 남음 → 칸 나눔을 [글(남는 폭) | 꺾쇠]로 (꺾쇠는 오른쪽 끝 그대로) */
 html body #s6-pg > .s6-pg-h§ { grid-template-columns: minmax(0, 1fr) auto !important; }
+/* 댓글 02de6525 '삭제'(제목 '기획자님, 오늘의 SB 작업' 자리): 빈 에이전트 대화 가운데 인사 — 네모 4개 표시(.mark) · 제목(h1) 삭제
+   - 아래 '메뉴 경로 · 프로젝트 · 변경' 줄(.wk-mp)은 고른 업무를 보여 주는 기능이라 그대로 */
+html body #view-chat #hello > .mark§, html body #view-chat #hello > h1§ { display: none !important; }
