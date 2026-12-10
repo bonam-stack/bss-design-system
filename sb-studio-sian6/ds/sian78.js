@@ -422,30 +422,41 @@
    방법: 단추를 새로 만들지 않고 원래 단추(같은 DOM 자리 · 같은 동작 · 같은 상태 · 같은 키보드 순서)를 막대 안 칸 위에 화면 위치만 고정(position: fixed).
    막대(#mk-ftb)는 칸만 가진 그림(aria-hidden). 막대가 SB 화면 폭에 다 들어가지 않으면(좁은 화면) 원래 도구 줄 그대로.
    아래쪽에 붙은 단추라 '확인 필요' · '편집 방법' · '내보내기' 창과 ⚙ 메뉴는 막대 위로 엶 */
+/* v82(12/10) 채팅 2건 + 댓글 ac14bcfa — 도구 막대 다시 정리
+   · 'SB 캔버스 막대(검은 막대)랑 다른데 맞춰줘 — 색은 지금(흰 막대)이 낫고, 아이콘 · 맞춤 글자 · 왼쪽으로 옮긴 건 좋아':
+     단추는 테두리 없는 아이콘(DS iconPlain small 28 · 누름 상태 = 토글 회색 바탕), 화면 맞춤은 아이콘 대신 '맞춤' 글자,
+     도구는 왼쪽 · 확대 · 축소 묶음은 오른쪽 끝(SB 캔버스 막대와 같은 차례). SB 캔버스 막대도 같은 흰 막대로(ds/sian78-layout.css)
+   · '보기 설정(⚙ 메뉴 4개)은 밖에 나와야 하고, 입력 자료 · 내보내기는 여기 없어도 돼 — 이 막대는 화면을 고치거나 보이는 기능':
+     ⚙ 메뉴의 배지 숨기기 · 배지 연결영역 · 패턴/컴포넌트 보기 · 패턴 간격보기를 막대에 바로 토글 단추로(누르면 원래 메뉴 항목을 대신 누름 — 같은 동작 · 같은 저장).
+     막대가 있는 동안 ⚙ 단추는 숨김(막대가 없는 좁은 화면 · 캔버스 탭에서는 그대로). 입력 자료 · 내보내기는 머리 줄 오른쪽(공개 자물쇠 앞)으로
+   · 댓글 ac14bcfa: 조립 구조 단추 삭제
+   묶음: 편집(실행 취소 · 다시 실행) | 보기(4) | 패널(디스크립션 · 확인 필요 · 편집 방법) | 비교 · 캔버스(SB 버전 비교 · SB 캔버스) | 확대 · 축소(− 100% + 맞춤) */
 (() => {
   const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ';
   const ITEMS = [
-    ['zoom', B + '.mk-sx-zm'],
     ['edit', H + '[data-act="ud-undo"]'], ['edit', H + '[data-act="ud-redo"]'],
-    ['struct', H + '[data-act="asm7"]'], ['struct', H + '[data-act="df-open"]'], ['struct', H + '[data-act="cv-open"]'],
-    ['panel', B + '.dsc-tg'], ['panel', B + '.s5-qb[data-s5="q"]'], ['panel', B + '.s5-qb[data-s5="h"]'], ['panel', B + '.mk-sx-tg[data-sx="inp"]'],
-    ['out', B + '.s5-outb'], ['out', '#viewer > .sb-vfab'],
+    ['view', '#viewer > .mk-ftb-vw'],
+    ['panel', B + '.dsc-tg'], ['panel', B + '.s5-qb[data-s5="q"]'], ['panel', B + '.s5-qb[data-s5="h"]'],
+    ['struct', H + '[data-act="df-open"]'], ['struct', H + '[data-act="cv-open"]'],
+    ['zoom', B + '.mk-sx-zm'],
   ];
-  const GL = { zoom: '보기', edit: '편집', struct: '구조 · 비교', panel: '패널', out: '내보내기 · 보기 설정' };
+  const HDR = [B + '.mk-sx-tg[data-sx="inp"]', B + '.s5-outb'];
+  const GL = { edit: '편집', view: '보기', panel: '패널', struct: '비교 · 캔버스', zoom: '확대 · 축소' };
   const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'margin', 'z-index', 'width', 'height'];
+  const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
   let pinned = new Set(), q = 0;
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
-  function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin'); }
+  function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
   function setI(e, k, v) { if (e.style.getPropertyValue(k) !== v || e.style.getPropertyPriority(k) !== 'important') e.style.setProperty(k, v, 'important'); }
-  function pin(e, r, wh) {
+  function pin(e, r, cls) {
     setI(e, 'position', 'fixed'); setI(e, 'left', Math.round(r.left) + 'px'); setI(e, 'top', Math.round(r.top) + 'px');
-    setI(e, 'right', 'auto'); setI(e, 'bottom', 'auto'); setI(e, 'margin', '0'); setI(e, 'z-index', '946');
-    if (wh) { setI(e, 'width', wh[0] + 'px'); setI(e, 'height', wh[1] + 'px'); }
-    if (!e.classList.contains('mk-ftb-pin')) e.classList.add('mk-ftb-pin');
+    setI(e, 'right', 'auto'); setI(e, 'bottom', 'auto'); setI(e, 'margin', '0'); setI(e, 'z-index', cls === 'mk-ftb-hpin' ? '945' : '946');
+    if (!e.classList.contains(cls)) e.classList.add(cls);
   }
   function off(v, bar) {
     pinned.forEach(unpin); pinned = new Set();
     if (bar && !bar.hidden) bar.hidden = true;
+    const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
     if (v && v.classList.contains('mk-ftb-on')) v.classList.remove('mk-ftb-on');
   }
   function make(v) {
@@ -453,43 +464,74 @@
     bar.innerHTML = Object.keys(GL).map(g => '<div class="mk-ftb-g" data-g="' + g + '" title="' + GL[g] + '"></div>').join('');
     v.appendChild(bar); return bar;
   }
+  /* 보기 4개: ⚙ 메뉴(#sb-vmenu) 항목을 본뜬 토글 단추 묶음. 상태는 메뉴 항목 aria-checked를 그대로 따름 */
+  function vwBox(v) {
+    const menu = document.getElementById('sb-vmenu');
+    let w = v.querySelector(':scope > .mk-ftb-vw');
+    if (!menu) { if (w) w.remove(); return; }
+    if (!w) {
+      w = document.createElement('div'); w.className = 'mk-ftb-vw'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'SB 화면 보기 설정');
+      menu.querySelectorAll('[data-sbv]').forEach(it => {
+        const k = it.dataset.sbv, t = ((it.querySelector('.sb-context-menu__t') || it).textContent || '').trim(), sv = it.querySelector('svg');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ds-button__root ds-button--icon-plain ds-button--small mk-ftb-vb';
+        b.dataset.ftbv = k; b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', 'false');
+        const sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true'); if (sv) sp.appendChild(sv.cloneNode(true)); b.appendChild(sp);
+        b.insertAdjacentHTML('beforeend', FR);
+        b.addEventListener('click', () => { const x = document.querySelector('#sb-vmenu [data-sbv="' + k + '"]'); if (x) x.click(); later(); });
+        w.appendChild(b);
+      });
+      v.appendChild(w);
+    }
+    w.querySelectorAll('[data-ftbv]').forEach(b => {
+      const x = menu.querySelector('[data-sbv="' + b.dataset.ftbv + '"]'), on = x && x.getAttribute('aria-checked') === 'true' ? 'true' : 'false';
+      if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+    });
+  }
+  function slotsFor(gEl, its, out) {
+    if (gEl.hidden !== !its.length) gEl.hidden = !its.length;
+    while (gEl.children.length < its.length) { const s = document.createElement('span'); s.className = 'mk-ftb-s'; gEl.appendChild(s); }
+    while (gEl.children.length > its.length) gEl.lastElementChild.remove();
+    its.forEach((e, i) => { const s = gEl.children[i], w = e.offsetWidth + 'px', h = e.offsetHeight + 'px'; if (s.style.width !== w) s.style.width = w; if (s.style.height !== h) s.style.height = h; out.push([e, s]); });
+  }
   function lay() {
     q = 0;
     const v = document.getElementById('viewer'), vb = document.getElementById('vw-b');
     let bar = v && v.querySelector(':scope > #mk-ftb');
     if (!v || !vis(v) || !v.getClientRects().length || !vb || !vb.classList.contains('mk-sx') || !vb.querySelector(':scope > .mk-sx-bar')) return off(v, bar);
     if (!bar) bar = make(v);
-    if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* ⚙ 단추가 막대 크기가 된 뒤에 잼 */
+    if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* 단추 모양(CSS)이 바뀐 뒤에 잼 */
+    vwBox(v);
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
-    const size = e => { if (e.classList.contains('sb-vfab')) { const b = e.querySelector(':scope > .sb-fab:not(.sb-fab--ai)'); return b ? [b.offsetWidth, b.offsetHeight] : [0, 0]; } return [e.offsetWidth, e.offsetHeight]; };
     const slots = [];
-    bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => {
-      const its = found.filter(([g]) => g === gEl.dataset.g);
-      if (gEl.hidden !== !its.length) gEl.hidden = !its.length;
-      while (gEl.children.length < its.length) { const s = document.createElement('span'); s.className = 'mk-ftb-s'; gEl.appendChild(s); }
-      while (gEl.children.length > its.length) gEl.lastElementChild.remove();
-      its.forEach(([, e], i) => { const s = gEl.children[i], wh = size(e); if (s.style.width !== wh[0] + 'px') s.style.width = wh[0] + 'px'; if (s.style.height !== wh[1] + 'px') s.style.height = wh[1] + 'px'; slots.push([e, s, wh]); });
-    });
+    bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots));
     if (bar.hidden) bar.hidden = false;
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
     const L = vb.querySelector(':scope > .vw-l'), lr = (L && L.getClientRects().length ? L : vb).getBoundingClientRect(), vr = v.getBoundingClientRect();
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
     const m = parseFloat(getComputedStyle(bar).bottom) || 0;
     if (!found.length || bar.offsetWidth + m * 2 > lr.width) return off(v, bar);
+    /* 머리 줄: 입력 자료 · 내보내기 칸(공개 자물쇠 앞, 없으면 확대 앞) */
+    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = HDR.map(s => v.querySelector(s)).filter(vis);
+    let hd = act && act.querySelector(':scope > .mk-ftb-hd');
+    if (act && hs.length) {
+      const ref = act.querySelector(':scope > .mk-lock') || act.querySelector(':scope > #vw-max');
+      if (!hd) { hd = document.createElement('span'); hd.className = 'mk-ftb-hd'; hd.setAttribute('aria-hidden', 'true'); }
+      if (ref ? hd.nextElementSibling !== ref : hd.parentNode !== act) act.insertBefore(hd, ref || null);
+      slotsFor(hd, hs, slots);
+    } else if (hd) hd.remove();
     const now = new Set();
-    slots.forEach(([e, s, wh]) => { pin(e, s.getBoundingClientRect(), e.classList.contains('sb-vfab') ? wh : null); now.add(e); });
+    slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
-    /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기(.s5-menu) · ⚙ 메뉴 */
+    /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) */
     const bt = bar.getBoundingClientRect().top;
-    document.querySelectorAll('.s5-pop, .s5-menu').forEach(p => {
+    document.querySelectorAll('.s5-pop').forEach(p => {
       if (!vis(p) || getComputedStyle(p).position !== 'fixed') return;
       const r = p.getBoundingClientRect(); if (r.bottom <= bt - 4) return;
       setI(p, 'top', Math.max(8, Math.round(bt - 8 - r.height)) + 'px');
     });
-    const fab = v.querySelector(':scope > .sb-vfab.mk-ftb-pin'); if (fab && !fab.classList.contains('sb-vfab--up')) fab.classList.add('sb-vfab--up');
   }
   function later() { if (!q) q = requestAnimationFrame(lay); }
-  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded', 'aria-pressed'] });
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded', 'aria-pressed', 'aria-checked'] });
   window.addEventListener('resize', later);
   document.addEventListener('transitionend', later, true);
   later();

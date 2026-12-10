@@ -186,7 +186,11 @@ html body #drawer .mk-sb-stf§ { gap: var(--space-6) !important; }
 html body header.top .mk-gnb-p:not([hidden])§ { margin-top: var(--context-menu-space-gap) !important; padding: var(--context-menu-space-padding-y) var(--context-menu-space-padding-x) !important; }
 html body header.top .mk-gnb-p:not(.mk-gnb-pt):not([hidden])§ { display: flex !important; flex-direction: column !important; gap: var(--context-menu-space-gap) !important; }
 html body header.top .mk-gnb-p.mk-gnb-pt:not([hidden])§ { display: flex !important; flex-direction: column !important; gap: var(--context-menu-space-gap) !important; }
-html body #mk-sw-p.mk-sw-p:not([hidden])§ { top: calc(100% + var(--context-menu-space-gap)) !important; padding: var(--context-menu-space-padding-y) var(--context-menu-space-padding-x) !important; gap: var(--context-menu-space-gap) !important; width: var(--context-menu-size-width) !important; min-width: var(--context-menu-size-width) !important; }
+/* v82 71686dfb: 로고 옆에 붙여 여는 경우(.s5-at-logo, position fixed · 스크립트가 top을 로고 아래로 넣음)에는 top을 덮어쓰지 않음.
+   덮어쓰면 top = 화면 높이 100% + 8 → 메뉴가 화면 아래 밖으로 나가 로고를 눌러도 안 보였음. 스크립트 top = 로고 아래 + 4, 여기서 4 더해 메뉴 간격 8 */
+html body #mk-sw-p.mk-sw-p:not([hidden]):not(.s5-at-logo)§ { top: calc(100% + var(--context-menu-space-gap)) !important; }
+html body #mk-sw-p.mk-sw-p.s5-at-logo:not([hidden])§ { margin-top: calc(var(--context-menu-space-gap) - var(--space-4)) !important; }
+html body #mk-sw-p.mk-sw-p:not([hidden])§ { padding: var(--context-menu-space-padding-y) var(--context-menu-space-padding-x) !important; gap: var(--context-menu-space-gap) !important; width: var(--context-menu-size-width) !important; min-width: var(--context-menu-size-width) !important; }
 html body #mk-sw-p .mk-sw-o§ { padding: var(--context-menu-menu-item-space-padding-y) var(--context-menu-menu-item-space-padding-x) !important; margin: 0 !important; }
 html body #mk-sw-p .mk-sw-o[data-sw="gate"]§ { position: relative !important; margin-top: var(--context-menu-space-gap) !important; border-top-width: 0 !important; border-radius: var(--context-menu-menu-item-radius) !important; overflow: visible !important; }
 html body #mk-sw-p .mk-sw-o[data-sw="gate"]§::before { content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: calc(var(--context-menu-space-gap) * -1) !important; height: var(--border-width-thin) !important; background: var(--color-border-neutral-faint) !important; pointer-events: none !important; }
@@ -593,7 +597,7 @@ html body #mk-sl21.mk-sl21-hit > .mk-slx-top§ { box-shadow: inset 0 var(--borde
    - 예전에 지운 것(머리 상태 아이콘 06f80739 · n/n 단계 df1a618f · 접힌 상태의 점 줄 f63ce02d)은 다시 넣지 않음. 버튼 줄은 대화 머리 아이콘 단추로 옮김(9c315271) */
 html body #shell.shell > #main > section#view-chat.view > #s6-pg§ { padding: 0 !important; border-radius: var(--radius-medium) !important; background: var(--sb-bg-neutral-faint) !important; box-shadow: none !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h§ { box-sizing: border-box !important; width: 100% !important; min-height: var(--size-control-large) !important; padding: 0 var(--space-12) 0 var(--space-16) !important; border-radius: var(--radius-medium) !important; cursor: pointer !important; }
-html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h:hover§ { background: var(--color-gray-alpha-8) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h:hover§ { background: var(--color-gray-alpha-5) !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h > .s6-pg-cv§ { display: block !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-f§ { display: none !important; }
 /* · 점 줄은 대화가 옆 칸이면 늘 숨김(펼치면 세로 Steps) */
@@ -602,7 +606,7 @@ html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-steps§
 html body #shell.shell > #main > section#view-chat.view > #s6-pg.is-open > ol.s6-pg-l§ { display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 !important; padding: 0 var(--space-12) var(--space-12) !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li§ { position: relative !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button§ { min-height: calc(var(--steps-indicator-size) + var(--steps-connector-size-width) + var(--space-4)) !important; padding: 0 var(--space-4) !important; column-gap: var(--space-10, 10px) !important; border-radius: var(--radius-6) !important; }
-html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button:hover§ { background: var(--color-gray-alpha-8) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button:hover§ { background: var(--color-gray-alpha-5) !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li:not(:last-child)§::after { content: "" !important; position: absolute !important; left: calc(var(--space-4) + var(--steps-indicator-size) / 2 - var(--steps-connector-border-width) / 2) !important; top: calc(50% + var(--steps-indicator-size) / 2 + var(--space-2)) !important; height: calc(100% - var(--steps-indicator-size) - var(--space-4)) !important; border-left: var(--steps-connector-border-width) solid var(--steps-connector-color-border-default) !important; pointer-events: none !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button > span:not([data-part]):not(.s)§ { font: var(--font-label-13-500, var(--font-label-12-600)) !important; color: var(--color-fg-neutral-strongest) !important; }
 html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li[data-s="wait"] > button > span:not([data-part]):not(.s)§ { color: var(--color-fg-neutral-muted-default) !important; }
@@ -750,3 +754,63 @@ html body .mk-nw-wbx > .mk-nw-wbh§ { padding: var(--space-12) var(--space-16) v
 html body #mk-gate .mk-gt-recent ul§ { border-radius: var(--s4-r-xl) !important; }
 html body #mk-gate .mk-gt-recent ul > li:first-child > .mk-gt-rr§ { border-top-left-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; border-top-right-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; }
 html body #mk-gate .mk-gt-recent ul > li:last-child > .mk-gt-rr§ { border-bottom-left-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; border-bottom-right-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; }
+/* v82(12/10) 댓글 ac14bcfa '조립 구조를 볼 필요가 있어? 안 보여도 될 것 같아 삭제해줘': SB 화면 머리 '조립 구조'(asm7) 단추 숨김
+   — 떠 있는 도구 막대 · 전체 화면 캔버스 탭 머리 모두. 켜는 곳이 이 단추뿐이라 조립 구조 띠(asm7-on)도 열리지 않음 */
+html body #viewer .vw-act > [data-act="asm7"]§ { display: none !important; }
+/* v82(12/10) 도구 막대 다시 정리(채팅 2건 · ds/sian78.js) — 'SB 캔버스 막대와 맞춰줘: 색은 지금(흰 막대), 아이콘 · 맞춤 글자 · 도구 왼쪽은 좋아'
+   · 막대 안 단추 = 테두리 없는 아이콘(DS iconPlain small 28 · 아이콘 16). 마우스 올림 · 켜짐(aria-pressed · aria-expanded)은 DS Toggle 바탕(hover · pressed)
+   · 화면 맞춤 = 아이콘 대신 '맞춤' 글자(SB 캔버스 막대와 같은 이름). '100%' 숫자는 그대로(누르면 100%)
+   · ⚙ 보기 설정 = 막대가 있는 동안 숨김(4개를 막대에 바로 꺼냄) · 입력 자료 · 내보내기 = 머리 줄 자물쇠 앞(막대에서 뺌) */
+html body #viewer:not(.mk-ftb-on) > .mk-ftb-vw§ { display: none !important; }
+html body #viewer.mk-ftb-on > .mk-ftb-vw§ { display: flex !important; width: max-content !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; }
+html body #viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai)§, html body #viewer.mk-ftb-on > .sb-vfab > #sb-vmenu§ { display: none !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-sx-zm.mk-ftb-pin > button, .mk-ftb-vw > button)§ { box-sizing: border-box !important; flex: none !important; width: var(--button-icon-only-small-size) !important; min-width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; padding: 0 !important; border: 0 !important; border-radius: var(--button-icon-only-radius) !important; box-shadow: none !important; background: var(--button-icon-only-plain-color-bg-default) !important; color: var(--button-icon-only-plain-color-fg-default) !important; display: inline-grid !important; place-items: center !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-sx-zm.mk-ftb-pin > button, .mk-ftb-vw > button):hover:not(:disabled)§ { background: var(--toggle-button-color-bg-hover) !important; color: var(--button-icon-only-plain-color-fg-hover) !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-ftb-vw > button):is([aria-pressed="true"], [aria-expanded="true"], .on)§ { background: var(--toggle-button-color-bg-pressed) !important; color: var(--toggle-button-color-fg-pressed) !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-sx-zm.mk-ftb-pin > button, .mk-ftb-vw > button):disabled§ { background: transparent !important; color: var(--button-icon-only-plain-color-fg-disabled) !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-sx-zm.mk-ftb-pin > button, .mk-ftb-vw > button) svg§ { width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-sx-zm.mk-ftb-pin > button, .mk-ftb-vw > button) > span[aria-hidden="true"]:not(.ds-button__focusring)§ { display: inline-flex !important; width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin§ { display: flex !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > [data-sx="fit"]§ { width: auto !important; padding: 0 var(--space-6) !important; font: var(--font-label-14-500) !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > [data-sx="fit"] > span[aria-hidden="true"]:not(.ds-button__focusring)§ { display: none !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > [data-sx="fit"]§::after { content: "맞춤" !important; }
+/* 100% 단추는 숨김: 가운데 배율 글자(.mk-sx-k, 단추 역할)를 누르면 100% — SB 캔버스 막대와 같은 방식 */
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > [data-sx="one"]§ { display: none !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > .mk-sx-k[role="button"]§ { cursor: pointer !important; border-radius: var(--button-icon-only-radius) !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > .mk-sx-k[role="button"]:hover§ { background: var(--toggle-button-color-bg-hover) !important; }
+html body #viewer.mk-ftb-on .mk-sx-zm.mk-ftb-pin > .mk-sx-k§ { min-width: calc(var(--space-24) * 2) !important; text-align: center !important; font: var(--font-label-14-600) !important; font-variant-numeric: tabular-nums !important; color: var(--toggle-button-color-fg-default) !important; }
+/* 머리 줄: 입력 자료 · 내보내기 칸(.mk-ftb-hd)과 그 위에 고정한 원래 단추(.mk-ftb-hpin) — 머리 줄 아이콘(공개 자물쇠 · 확대)과 같은 테두리 없는 아이콘 */
+html body #viewer.mk-ftb-on > header.vw-top .vw-act > .mk-ftb-hd§ { display: inline-flex !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; flex: none !important; }
+html body #viewer.mk-ftb-on > header.vw-top .vw-act > .mk-ftb-hd > .mk-ftb-s§ { display: block !important; flex: none !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin§ { box-sizing: border-box !important; width: var(--button-icon-only-small-size) !important; min-width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; padding: 0 !important; border: 0 !important; border-radius: var(--button-icon-only-radius) !important; box-shadow: none !important; background: var(--button-icon-only-plain-color-bg-default) !important; color: var(--button-icon-only-plain-color-fg-default) !important; display: inline-grid !important; place-items: center !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin:hover§ { background: var(--toggle-button-color-bg-hover) !important; color: var(--button-icon-only-plain-color-fg-hover) !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin:is([aria-pressed="true"], [aria-expanded="true"], .on)§ { background: var(--toggle-button-color-bg-pressed) !important; color: var(--toggle-button-color-fg-pressed) !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin svg§ { width: var(--button-icon-only-medium-icon-size) !important; height: var(--button-icon-only-medium-icon-size) !important; }
+/* SB 캔버스(#cv) 아래 도구 막대(이동 · 핸드 · 댓글 | − % + 맞춤): 검은 막대 · 파란 켜짐 → SB 화면 도구 막대와 같은 흰 막대(DS Toolbar 토큰) · 테두리 없는 아이콘 · 켜짐은 토글 회색 바탕 */
+html body #cv .cv-tools§ { gap: var(--toolbar-group-space-gap) !important; padding: var(--toolbar-space-padding-y) var(--toolbar-space-padding-x) !important; border-radius: var(--toolbar-radius) !important; background: var(--toolbar-color-bg-default) !important; box-shadow: var(--toolbar-shadow) !important; -webkit-backdrop-filter: var(--blur) !important; backdrop-filter: var(--blur) !important; }
+html body #cv .cv-tools > :is(.cv-tl, .cv-zv)§ { box-sizing: border-box !important; min-width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; padding: 0 !important; border: 0 !important; border-radius: var(--button-icon-only-radius) !important; background: var(--button-icon-only-plain-color-bg-default) !important; color: var(--button-icon-only-plain-color-fg-default) !important; font: var(--font-label-14-500) !important; }
+html body #cv .cv-tools > :is(.cv-tl, .cv-zv):hover§ { background: var(--toggle-button-color-bg-hover) !important; color: var(--button-icon-only-plain-color-fg-hover) !important; }
+html body #cv .cv-tools > .cv-tl:is(.on, [aria-pressed="true"])§ { background: var(--toggle-button-color-bg-pressed) !important; color: var(--toggle-button-color-fg-pressed) !important; }
+html body #cv .cv-tools > .cv-tl > svg§ { width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+html body #cv .cv-tools > .cv-fit§ { padding: 0 var(--space-6) !important; }
+html body #cv .cv-tools > .cv-zv§ { min-width: calc(var(--space-24) * 2) !important; font: var(--font-label-14-600) !important; font-variant-numeric: tabular-nums !important; color: var(--toggle-button-color-fg-default) !important; }
+html body #cv .cv-tools > .cv-sep§ { width: var(--border-width-thin) !important; height: var(--font-label-14-600-line-height) !important; margin: 0 var(--space-4) !important; background: var(--color-border-neutral-muted) !important; }
+
+/* v82 c900010e: DS에 없는 직접 만든 hover 바탕(회색 8%)이 너무 진해 따로 떨어진 칸처럼 보임 → 공통으로 회색 5%로 옅게.
+   · 바꾼 곳: 진행 상태 머리 · 단계 줄(위 두 줄), GNB 로고 · 메뉴 · 오른쪽 아이콘 단추 hover
+   · 그대로: 고른 상태(GNB 지금 메뉴 · 세그먼트 on)는 8% 그대로라 hover보다 진함. DS 컴포넌트 hover(toggle · table · context-menu = neutral-faint)는 손대지 않음 */
+html body #shell.shell > #main > header.top .mk-gl:hover§ { background: var(--color-gray-alpha-5) !important; }
+html body #shell.shell > #main > header.top .mk-gnb .mk-gnb-l > .mk-gnb-g:not(.is-cur) > .mk-gnb-b:hover§ { background: var(--color-gray-alpha-5) !important; }
+html body #shell.shell > #main > header.top .top-r .gbtn:hover§ { background: var(--color-gray-alpha-5) !important; }
+
+/* v82 71686dfb: 머리 메뉴로 여는 페이지가 머리 아래를 화면 가장자리까지 통째로 덮던 것(위에서 아래로 덮임) →
+   세 패널(업무 목록 · 가운데 · 에이전트 대화)과 같은 틀 안에서 열림: 머리 아래부터 · 좌우 · 아래 24(폰 10 · 20) · 둥근 s4-r-xl.
+   · 떠 있는 페이지(.pt7): 디자인 포털 · 업무자료 · 게시판 · 공통 관리(골든 샘플 · 프롬프트 비교) · 관리. 스크롤은 안쪽 칸이 하므로 바깥은 잘라 둥근 모서리 유지
+   · 정보구조(IA, #mk-ia): 같은 바깥 여백 · 둥근 모서리(스스로 스크롤하므로 overflow는 그대로)
+   · 로그인 화면(.lg55)은 화면 전체 그대로 */
+html body .pt7:not(.lg55)§ { top: calc(var(--s4-hd) + var(--space-8)) !important; left: var(--space-24) !important; right: var(--space-24) !important; bottom: var(--space-24) !important; width: auto !important; height: auto !important; border-radius: var(--s4-r-xl) !important; overflow: hidden !important; }
+html body #shell.shell > #mk-ia.mk-ia§ { margin: 0 var(--space-24) var(--space-24) !important; border-radius: var(--s4-r-xl) !important; }
+@media (max-width: 767px) {
+  html body .pt7:not(.lg55)§ { top: var(--s4-hd) !important; left: var(--space-10) !important; right: var(--space-10) !important; bottom: var(--space-20) !important; }
+  html body #shell.shell > #mk-ia.mk-ia§ { margin: 0 var(--space-10) var(--space-20) !important; }
+}
