@@ -347,3 +347,65 @@
     }, 0);
   });
 })();
+
+/* v72 (12/10) 채팅 캡처 '진행 상태 페이지는 전부 단계 상세처럼': 화면 목록 확인(#mk-sl21, 2단계 확정 대기 동안 가운데 화면)을 단계 상세(#stpanel)와 같은 틀로
+   - 맨 위: 제목 'N단계 업무 화면 편성' · 부제 'N / 8 단계 · 상태'(단계 상세와 같은 이름표) · 닫기(767 이하 겹침 창에서만 — 넓은 화면은 원래도 닫지 않음)
+   - 그 아래 단계 탭(단계 상세와 같은 DS Tabs underline). 지금 단계 = 2단계 선택, 다른 탭은 그 단계 상세를 엶
+   - 본문은 기획 그대로(화면 목록 확인 · 확정 대기 · 설명 · AI 판단 내역 보기 · 표 · 규칙 점검 · 다시 설계 요청 · 화면 목록 확정)
+   - 2단계 확정 대기 동안 2단계 화면 = 화면 목록 확인: 단계 상세가 2단계로 열리면 닫고 화면 목록 확인을 보임(767 이하는 겹침 창으로 엶).
+     다른 단계 상세가 열려 있는 동안 화면 목록 확인은 숨김(CSS) — 전에는 단계 상세가 화면 목록 확인 밑에 깔려 보이지 않았음 */
+(() => {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LBL = { wait: '대기', run: '진행 중', hold: '확인 대기', done: '완료', ng: '미달', skip: '해당 없음' };
+  const SL_STEP = 's2';
+  const mob = () => window.matchMedia('(max-width: 767px)').matches;
+  const steps = () => [...document.querySelectorAll('#s6-pg .s6-st[data-s6-step]')];
+  const nameOf = x => (x.getAttribute('title') || '').split(' · ')[0] || x.textContent.trim();
+  const tabsHTML = (st, cur) => st.map((x, i) => { const on = i === cur;
+    return `<button type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-act="step" data-id="${esc(x.dataset.s6Step)}"${on ? ' data-part="indicator"' : ''}${i === st.length - 1 ? ' data-last="true"' : ''}><span data-part="label">${esc(nameOf(x))}</span><span aria-hidden="true" data-part="focusRing"></span></button>`; }).join('');
+  /* 2단계 확정 대기인지: 넓은 화면은 화면 목록 확인이 열려 있음, 767 이하는 결과 카드에 '화면 목록 확인 열기'가 있음 */
+  const pending = () => { const l = document.getElementById('mk-sl21'); return !!(l && l.querySelector(':scope > .mk-sl21-hd') && (!l.hidden || document.querySelector('#thread .mk-sl21-go[data-act="mk-sl21"]'))); };
+  function slTop() {
+    const l = document.getElementById('mk-sl21'); if (!l) return;
+    let top = l.querySelector(':scope > .mk-slx-top');
+    const st = steps(), k = st.findIndex(x => x.dataset.s6Step === SL_STEP);
+    if (!l.querySelector(':scope > .mk-sl21-hd') || k < 0) { if (top) top.remove(); return; }
+    const li = st[k].closest('li'), s = li ? li.dataset.s : '';
+    const title = `${k + 1}단계 ${nameOf(st[k])}`, sub = `${k + 1} / ${st.length} 단계${LBL[s] ? ' · ' + LBL[s] : ''}`;
+    const sig = st.map(x => x.dataset.s6Step + ':' + nameOf(x)).join(',') + '|' + title + '|' + sub;
+    if (!top) { top = document.createElement('div'); top.className = 'mk-slx-top'; }
+    if (l.firstElementChild !== top) l.insertBefore(top, l.firstChild);
+    if (top.dataset.sig !== sig) {
+      top.dataset.sig = sig;
+      const xb = document.querySelector('#stpanel > header.vw-top [data-act="step-close"]');
+      const x = xb ? xb.cloneNode(true) : null;
+      if (x) { x.removeAttribute('data-act'); x.removeAttribute('aria-describedby'); x.removeAttribute('title'); x.setAttribute('aria-label', '화면 목록 확인 닫기'); x.classList.add('mk-slx-x'); }
+      top.innerHTML = `<header class="vw-top mk-slx-hd"><div class="vw-t"><b class="mk-slx-t">${esc(title)}</b><span class="mk-slx-s">${esc(sub)}</span></div></header>` +
+        `<div class="mk-stp-tabs ds-tabs__root ds-tabs--underline ds-tabs--medium" role="tablist" aria-label="단계">${tabsHTML(st, k)}</div>`;
+      if (x) top.firstElementChild.appendChild(x);
+      const tl = top.querySelector('.mk-stp-tabs'), a = tl.querySelector('[aria-selected="true"]');
+      if (a) tl.scrollLeft = Math.max(0, a.offsetLeft - (tl.clientWidth - a.offsetWidth) / 2);
+    }
+    /* 맨 위 묶음이 붙어 있는 동안 초점 받은 칸이 그 밑으로 숨지 않게 */
+    const h = top.offsetHeight; if (h && l.style.scrollPaddingTop !== h + 'px') l.style.scrollPaddingTop = h + 'px';
+  }
+  /* 단계 상세가 2단계로 열렸고 화면 목록 확인 중이면 → 화면 목록 확인으로 */
+  function stpRoute() {
+    const sp = document.getElementById('stpanel'); if (!sp || sp.hidden) return;
+    const m = /^(\d+)\s*\/\s*\d+/.exec(((document.getElementById('sp-sub') || {}).textContent || '').trim()); if (!m) return;
+    const k = steps().findIndex(x => x.dataset.s6Step === SL_STEP); if (k < 0 || +m[1] - 1 !== k || !pending()) return;
+    const inSp = sp.contains(document.activeElement);
+    const c = sp.querySelector(':scope > header.vw-top [data-act="step-close"]'); if (!c) return;
+    c.click();
+    if (mob() && window.mkSl21) window.mkSl21.open();
+    if (inSp) setTimeout(() => { const a = document.querySelector('#mk-sl21 > .mk-slx-top .mk-stp-tabs [aria-selected="true"]'); if (a && a.getClientRects().length) a.focus({ preventScroll: true }); }, 0);
+  }
+  document.addEventListener('click', e => {
+    const x = e.target.closest && e.target.closest('#mk-sl21 > .mk-slx-top .mk-slx-x'); if (!x) return;
+    const c = document.querySelector('#mk-sl21 [data-sl="close"]'); if (c) c.click();
+  });
+  let q = 0;
+  function run() { q = 0; slTop(); stpRoute(); }
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'title', 'data-s'] });
+  run();
+})();
