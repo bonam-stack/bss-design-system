@@ -855,14 +855,15 @@ html body #shell.shell.mk-crs-gap #view-chat > .mk-crs§::after { left: var(--sp
    · 영역(1단) = 패널 양끝까지 닿는 DS Accordion(basic · medium) 줄: 높이 52 · 안쪽 24 · 줄 사이 가는 구분선 · 오른쪽 ∨(펼치면 ∧). 접힌 영역 이름 보통, 펼친 영역 이름 굵게
    · SB(2단) = 왼쪽 세로 안내선 안쪽 두 줄 항목: 이름(진하게) + 회색 'SB ID · 화면 n개'(sian7.py P16) · 상태 배지 오른쪽. 올리면 옅은 회색, 고른 SB는 조금 진한 회색 · 모서리 12
    · 앞선 영역 상자 · 면(v68 · v69 · v71 · v75 · v79)은 이 모양에서 쓰지 않음 — 선택자를 §§로 써서 모두 덮음 */
-html body #drawer .dr-sec.mk-sb .mk-tts§§ { margin-inline: calc(var(--space-24) * -1) !important; }
+/* v88(12/10) 댓글 be958a6e '라인이 탭라인이랑 좌우 맞게 해죠': 패널 양끝까지 닿던 줄(패널 안쪽 24를 넘김)을 내 업무 · 전체 업무 탭 밑줄과 같은 폭(패널 안쪽)으로 */
+html body #drawer .dr-sec.mk-sb .mk-tts§§ { margin-inline: 0 !important; }
 html body #drawer .dr-sec.mk-sb .mk-tt-b§§ { padding-top: 0 !important; }
 html body #drawer #mk-sb-tree§§ { gap: 0 !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1§§, html body #drawer #mk-sb-tree > li.wk-g.lv1:hover§§ { margin: 0 !important; padding: 0 !important; border: 0 !important; border-bottom: var(--accordion-border-width) solid var(--accordion-color-border-default) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
 /* 영역 이름 줄 */
-html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { min-height: var(--accordion-basic-medium-size-height) !important; padding: 0 var(--space-16) 0 0 !important; gap: 0 !important; align-items: center !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { padding-right: var(--space-16) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh > .mk-arn§§ { align-self: stretch !important; flex: 1 1 auto !important; min-width: 0 !important; padding: 0 var(--space-8) 0 var(--space-24) !important; gap: var(--space-6) !important; align-items: center !important; border-radius: 0 !important; background: transparent !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { min-height: var(--accordion-basic-medium-size-height) !important; padding: 0 var(--space-12) 0 0 !important; gap: 0 !important; align-items: center !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { padding-right: var(--space-12) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh > .mk-arn§§ { align-self: stretch !important; flex: 1 1 auto !important; min-width: 0 !important; padding: 0 var(--space-8) 0 var(--accordion-basic-medium-space-padding-x) !important; gap: var(--space-6) !important; align-items: center !important; border-radius: 0 !important; background: transparent !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh > .mk-tw§§ { flex: none !important; width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; margin: 0 !important; border-radius: var(--radius-medium) !important; background: transparent !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh > :is(.mk-arn, .mk-tw):is(:hover, :active)§§ { background: transparent !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh:has(> .mk-arn[aria-current="true"])§§ { background: var(--accordion-header-color-bg-hover) !important; }
@@ -875,8 +876,9 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh .mk-sbn§§ { font: var(--
 /* ∨ 접힘 · ∧ 펼침(DS Accordion 화살표 방향) */
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh .wk-car§§ { transform: translateY(calc(var(--space-2) * -1)) rotate(45deg) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh .wk-car§§ { transform: translateY(var(--space-2)) rotate(225deg) !important; }
-/* SB 묶음: 왼쪽 세로 안내선 */
-html body #drawer #mk-sb-tree > li.wk-g.lv1 > ul.wk-sub§§ { margin: 0 var(--space-16) 0 calc(var(--space-24) + var(--space-4)) !important; padding: 0 0 var(--space-16) var(--space-8) !important; gap: var(--space-2) !important; border: 0 !important; border-left: var(--accordion-border-width) solid var(--accordion-color-border-default) !important; }
+/* SB 묶음 — v88(12/10) 댓글 0e8813e5 '앞에 라인이 더 불필요한거 같아': 왼쪽 세로 안내선 뺌. 항목 글자 시작 = 영역 이름 글자 시작(줄 안쪽 20 = DS Accordion 내용 안쪽 padding-x),
+   상태 배지 끝 = ∨ 끝(줄 안쪽 20). 항목 바탕(올림 · 고름)은 글자보다 12 바깥(8 + 12 = 20) */
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > ul.wk-sub§§ { margin: 0 calc(var(--accordion-basic-medium-space-padding-x) - var(--space-12)) !important; padding: 0 0 var(--space-16) 0 !important; gap: var(--space-2) !important; border: 0 !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 li.mk-sbl§§, html body #drawer #mk-sb-tree > li.wk-g.lv1 li.mk-sbl:last-child§§ { margin: 0 !important; }
 /* SB 항목: 두 줄 */
 html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi§§ { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "t b" "m b" !important; column-gap: var(--space-8) !important; row-gap: var(--space-2) !important; align-items: center !important; padding: var(--space-8) var(--space-12) !important; border-radius: var(--radius-large) !important; background: transparent !important; text-align: left !important; }
@@ -905,3 +907,32 @@ html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button svg§, html body #
 html body #viewer.mk-ftb-on > .mk-ftb-vw[hidden]§ { display: none !important; }
 /* 막대가 들어가지 않는 좁은 폭(원래 배치)에서도 같은 보기 설정이 오른쪽 아래 ⚙ 단추로 남아 있었음 → 캔버스 탭에서는 ⚙ 단추 · 메뉴도 숨김 */
 html body #viewer:has(> #vw-b:not(.mk-sx) #mk-cv) > .sb-vfab§ { display: none !important; }
+
+/* v88(12/10) 댓글 d54da205 '이거 축소할때랑 다 매칭되어야할것같아. 아까 화면에서 확대한거잖아. 너무 디자인을 다르게 하지마'(SB 화면 확대)
+   + 댓글 22af979d '탭이 앞으로 가야해 왜 앞에 간격이 생길까?'(확대했을 때 화면별 · 전체 화면 캔버스 탭이 제목보다 20 안쪽):
+   확대해도 평소 SB 화면 카드와 같은 모양 — 화면 끝에 붙은 모서리 0 흰 판 대신, 평소처럼 바깥 여백 24(왼 · 오른 · 아래) · 모서리 20(--s4-r-xl) 카드가 커진 것.
+   안쪽도 평소와 같게: 확대 때만 있던 #vw-b 안쪽 여백(위 4 · 좌우 20 · 아래 20)을 평소 값(화면별 0 · 캔버스 좌우 · 아래 24)으로 — 탭 줄 · 칩 줄 · 화면이 제목 시작선(24)에 맞고 화면별 탭 밑줄이 카드 끝까지,
+   화면 칸(.vw-l) 바탕도 평소와 같은 옅은 회색(--sb-bg-neutral-muted). 확대 중 대화를 옆에 열면(대화 칸이 옆 칸) 대화 칸 앞까지 — 사이 24로 평소와 같음.
+   뒤 흐림(#vw-dim)은 쓰지 않음(평소 화면처럼 바깥 여백은 스튜디오 바탕). 폰 · 좁은 폭(1024 미만)은 그대로 */
+@media (min-width: 1024px) {
+  html body #shell.shell > section#viewer.viewer.max§§ { left: var(--space-24) !important; right: var(--space-24) !important; bottom: var(--space-24) !important; width: auto !important; height: auto !important; border-radius: var(--s4-r-xl) !important; overflow: hidden !important; }
+  html body #shell.shell:not(.mk-cx) > section#viewer.viewer.max§§ { right: var(--mk-cw) !important; }
+  html body #shell.shell:has(> section#viewer.viewer.max) > #vw-dim.vw-dim§§ { display: none !important; }
+  html body #shell.shell > section#viewer.viewer.max > #vw-b.vw-b.mk-sx§§ { padding: 0 !important; }
+  html body #shell.shell > section#viewer.viewer.max > #vw-b.vw-b:not(.mk-sx)§§ { padding: 0 var(--space-24) var(--space-24) !important; }  /* 전체 화면 캔버스 탭: 평소와 같은 좌우 · 아래 24 */
+  html body #shell.shell > section#viewer.viewer.max > #vw-b.vw-b > .vw-l§§ { background: var(--sb-bg-neutral-muted) !important; }
+  /* ✦ 에이전트 대화 열기: 예전 확대는 창 전체라 SB 화면 안 ✦(.sb-fab--ai, 카드 오른쪽 아래 24)와 스튜디오 ✦(#mk-cfab, 창 오른쪽 아래 24)가 한자리에 겹쳐 하나로 보였음.
+     카드를 24 들이며 둘이 어긋나 두 개로 보여서 — 스튜디오 ✦도 카드 안쪽 모서리(창에서 24 + 24)로, 화면별 탭(SB 화면 안 ✦가 보임)에서는 스튜디오 ✦를 숨김.
+     전체 화면 캔버스 탭은 SB 화면 안 ✦가 숨어 있어(캔버스 막대 규칙) 스튜디오 ✦가 같은 자리에 나옴. SB 화면 안 ✦가 없으면 sian78.js cfab()가 mk-cfab-force로 다시 보임 */
+  html body #shell.shell:has(> section#viewer.viewer.max) #mk-cfab§§ { right: calc(var(--space-24) * 2) !important; bottom: calc(var(--space-24) * 2) !important; }
+  html body #shell.shell:has(> section#viewer.viewer.max > #vw-b.vw-b.mk-sx) #mk-cfab:not(.mk-cfab-force)§§ { display: none !important; }
+}
+
+/* v88(12/10) 댓글 5d0c3a77 '편집가능하게 부탁해'(화면 정보 표 '화면 ID'): 화면 ID 바꾸기(ds/sian7.py P18) — SB 이름 바꾸기와 같은 모양.
+   값 옆 연필(DS Button icon-plain small · 사이 4) → 그 칸 안 입력 칸(DS TextField small) + 취소 · 저장(DS Button small · 사이 8). 편집 중에도 줄 높이가 늘지 않게 위아래 안쪽만 줄임 */
+html body #vw-b .mk-sx-info dd > .mk-id-bw§ { display: inline-flex !important; vertical-align: middle !important; margin-left: var(--space-4) !important; }
+html body #vw-b .mk-sx-info dd.mk-id-on§ { padding-top: var(--space-4) !important; padding-bottom: var(--space-4) !important; }
+html body #vw-b .mk-sx-info dd.mk-id-on > .mk-id-v§ { display: none !important; }
+html body #vw-b .mk-sx-info dd.mk-id-on > .mk-id-ed§ { display: flex !important; align-items: center !important; gap: var(--space-8) !important; width: 100% !important; }
+html body #vw-b .mk-sx-info dd.mk-id-on > .mk-id-ed > .mk-id-f§ { flex: 1 1 auto !important; min-width: 0 !important; }
+html body #vw-b .mk-sx-info dd.mk-id-on > .mk-id-ed > .mk-id-a§ { display: inline-flex !important; gap: var(--space-8) !important; flex: none !important; }

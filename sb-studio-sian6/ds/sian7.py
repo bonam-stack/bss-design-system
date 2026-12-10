@@ -257,6 +257,90 @@ P17 = [
      "      if (e.key === 'ArrowLeft') { e.preventDefault(); setCW(w + 16); }\n      else if (e.key === 'ArrowRight') { e.preventDefault(); setCW(w - 16); }\n      else if (e.key === 'Enter') { e.preventDefault(); setCW(null); }\n    });\n    shell.addEventListener('pointermove', e => { if (!shell.classList.contains('mk-cdrag')) shell.classList.toggle('mk-crs-gap', inGap(e)); });\n    shell.addEventListener('pointerleave', () => { if (!shell.classList.contains('mk-cdrag')) shell.classList.remove('mk-crs-gap'); });\n    shell.addEventListener('pointerdown', e => { if (e.button === 0 && inGap(e)) { shell.classList.add('mk-crs-gap'); drag(shell, e); } });\n    shell.addEventListener('dblclick', e => { if (inGap(e)) setCW(null); });\n"),
 ]
 
+# (18) v88(12/10 댓글 5d0c3a77 '편집가능하게 부탁해' — 화면별 화면 정보 표 '화면 ID' BO-MNG-ETC-PG001): 화면 ID 바꾸기
+#      SB 이름 바꾸기(ds/patch6.py 20 · 74c13938)와 같은 모양 · 같은 동작: 연필 → 그 자리 입력 칸(DS TextField small) + 취소 · 저장(small) · Enter 저장 · Esc 취소
+#      저장 = 화면에 보이는 화면 ID만 바꿈(sc.mkIdOv). 화면을 찾는 열쇠(sc.id — 디스크립션 · 확인 필요 · 연결선 · 케이스가 씀)는 그대로라 기록이 끊기지 않음.
+#      화면 ID를 보이는 곳(화면 정보 표 · 화면 카드 배지 · 툴팁 · 전체 화면 캔버스 노드)은 모두 mkCodeOf를 거쳐서 함께 바뀜
+P18_AT = "  renderViewer = function () { const r = _rvNM.apply(this, arguments); nmPaint(); return r; };"
+P18_JS = r"""
+  /* ── 시안 A · B v88(12/10 댓글 5d0c3a77): 화면 정보 표 '화면 ID' 바꾸기(ds/sian7.py P18) — SB 이름 바꾸기와 같은 모양 · 동작 */
+  const ID = { on: false, sc: null };
+  function idOv() {
+    if (typeof mkCodeOf !== 'function' || mkCodeOf.mkOrig) return;
+    const o = mkCodeOf, f = function (sc) { return sc && sc.mkIdOv ? sc.mkIdOv : o(sc); }; f.mkOrig = o;
+    mkCodeOf = f; /* 전역 함수 — 화면 ID를 보이는 곳(codeOf)이 모두 이 이름으로 부름 */
+  }
+  const idDd = () => { const dt = [...document.querySelectorAll('#vw-b .mk-sx-info dt')].find(x => x.textContent.trim() === '화면 ID'); return dt ? dt.nextElementSibling : null; };
+  const idSc = () => (S && S.viewer && S.screens && S.screens[S.active]) || null;
+  /* 표 한 칸이라 폭이 좁음 — 취소 · 저장은 글자 단추 대신 DS 아이콘 단추(small 28×28, ✕ base · ✓ accent — DS 아이콘 단추에는 primary가 없음)로 입력 칸 폭을 확보. 이름은 aria-label */
+  const idBtn = (app, label, k, ic) => window.DSM ? DSM.button({ type: 'icon', app, size: 'small', aria: label, icon: ic, attrs: `data-mk-id="${k}" title="${label}"` }) : `<button type="button" data-mk-id="${k}">${label}</button>`;
+  function idPaint() {
+    idOv();
+    const dd = idDd(), sc = idSc();
+    if (ID.on && (!sc || sc !== ID.sc)) idClose(false);
+    if (!dd || !sc || ID.on || !mkCanEdit() || dd.querySelector('.mk-id-bw')) return;
+    const w = document.createElement('span'); w.className = 'mk-id-bw';
+    w.innerHTML = window.DSM ? DSM.button({ type: 'iconPlain', size: 'medium', aria: '화면 ID 바꾸기', icon: 'line/edit', attrs: 'data-mk-id="edit" title="화면 ID 바꾸기"' }) : '<button type="button" data-mk-id="edit" aria-label="화면 ID 바꾸기">✎</button>';
+    if (dd.firstChild) dd.firstChild.after(w); else dd.appendChild(w); /* 화면 ID 글자 바로 뒤(케이스 지정 · 하위 화면 안내 앞) */
+  }
+  function idOpen() {
+    const dd = idDd(), sc = idSc(); if (!dd || !sc || ID.on) return;
+    if (!mkCanEdit()) { toast('화면 ID를 바꿀 권한이 없습니다.'); return; }
+    idOv();
+    ID.on = true; ID.sc = sc;
+    const f = window.DSM ? DSM.field('text', { size: 'small', value: mkCodeOf(sc), placeholder: '화면 ID', attrs: 'id="mk-id-in" maxlength="60" aria-label="화면 ID" autocomplete="off" spellcheck="false"' })
+      : `<input id="mk-id-in" maxlength="60" aria-label="화면 ID" value="${esc(mkCodeOf(sc))}">`;
+    /* 칸 안 원래 내용(화면 ID 글자 · 연필 · 케이스 지정)은 지우지 않고 감싸 숨김 — 지우면 케이스 지정을 붙이는 쪽이 다시 붙여 두 줄이 됨 */
+    const v = document.createElement('span'); v.className = 'mk-id-v'; while (dd.firstChild) v.appendChild(dd.firstChild);
+    dd.appendChild(v); dd.classList.add('mk-id-on');
+    dd.insertAdjacentHTML('beforeend', `<span class="mk-id-ed" role="group" aria-label="화면 ID 바꾸기"><span class="mk-id-f">${f}</span><span class="mk-id-a">${idBtn('base', '취소', 'cancel', 'line/close')}${idBtn('accent', '저장', 'save', 'line/check')}</span></span>`);
+    const i = document.getElementById('mk-id-in'); if (i) { i.focus({ preventScroll: true }); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) { } }
+  }
+  function idClose(back) {
+    const dd = document.querySelector('#vw-b .mk-sx-info dd.mk-id-on');
+    if (dd) { const ed = dd.querySelector(':scope > .mk-id-ed'), v = dd.querySelector(':scope > .mk-id-v'); if (ed) ed.remove(); if (v) { while (v.firstChild) dd.insertBefore(v.firstChild, v); v.remove(); } dd.classList.remove('mk-id-on'); }
+    ID.on = false; ID.sc = null;
+    if (back) { idPaint(); const b = document.querySelector('#viewer [data-mk-id="edit"]'); if (b) b.focus({ preventScroll: true }); }
+  }
+  function idErr(msg) {
+    const i = document.getElementById('mk-id-in'); if (!i) return;
+    const g = i.closest('.ds-text-field__root'), w = g && g.firstElementChild; let hp = document.getElementById('mk-id-help');
+    if (!msg) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (hp) hp.remove(); return; }
+    i.setAttribute('aria-invalid', 'true');
+    if (!hp && w) { w.insertAdjacentHTML('beforeend', '<div id="mk-id-help" data-part="helperText"><div><span data-part="text"></span></div></div>'); hp = document.getElementById('mk-id-help'); }
+    if (hp) hp.querySelector('[data-part="text"]').textContent = msg;
+    i.setAttribute('aria-describedby', 'mk-id-help'); i.focus({ preventScroll: true });
+  }
+  function idSave() {
+    const i = document.getElementById('mk-id-in'), sc = ID.sc; if (!i || !sc || !S) return;
+    const v = i.value.trim().replace(/\s+/g, '');
+    if (!v) { idErr('화면 ID 입력 필요'); return; }
+    if (v === mkCodeOf(sc)) { idClose(true); return; }
+    if (S.screens.some(o => o !== sc && (mkCodeOf(o) === v || o.id === v))) { idErr('같은 화면 ID 있음'); return; }
+    const o = mkCodeOf.mkOrig ? mkCodeOf.mkOrig(sc) : sc.id;
+    if (v === o) delete sc.mkIdOv; else sc.mkIdOv = v;
+    ID.on = false; ID.sc = null;
+    renderViewer();
+    idPaint();
+    const b = document.querySelector('#viewer [data-mk-id="edit"]'); if (b) b.focus({ preventScroll: true });
+    toast(`화면 ID 변경 · ${v}`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#viewer [data-mk-id]'); if (!b) return;
+    const k = b.dataset.mkId; if (k === 'edit') idOpen(); else if (k === 'save') idSave(); else if (k === 'cancel') idClose(true);
+  });
+  window.addEventListener('keydown', e => {
+    if (!ID.on || !e.target || e.target.id !== 'mk-id-in') return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); idClose(true); return; }
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); e.stopImmediatePropagation(); idSave(); return; }
+    if (e.key !== 'Tab') e.stopImmediatePropagation(); /* 입력 중 글자 · 화살표 · Ctrl+Z가 SB 화면 단축키로 넘어가지 않게 */
+  }, true);
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'mk-id-in' && e.target.getAttribute('aria-invalid')) idErr(''); });
+  /* 화면 정보 표는 화면별 꾸미기(decorate)가 따로 그림 → 그려진 뒤 연필을 붙임(이미 있으면 그대로 — 바뀜 감시가 되풀이하지 않음) */
+  let idQ = 0;
+  new MutationObserver(() => { if (!idQ) idQ = requestAnimationFrame(() => { idQ = 0; idPaint(); }); }).observe(document.getElementById('viewer') || document.body, { childList: true, subtree: true });"""
+P18 = [(P18_AT, P18_AT + P18_JS)]
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -376,6 +460,10 @@ def run(outd, sian='7'):
     for a17, b17 in P17:
         assert pg.count(a17) == 1, ('틈 끌기 자리를 못 찾음', a17[:80], pg.count(a17))
         pg = pg.replace(a17, b17)
+    # (18) v88: 화면 정보 표 '화면 ID' 바꾸기(댓글 5d0c3a77)
+    for a18, b18 in P18:
+        assert pg.count(a18) == 1, ('화면 ID 바꾸기 자리를 못 찾음', a18[:80], pg.count(a18))
+        pg = pg.replace(a18, b18)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)

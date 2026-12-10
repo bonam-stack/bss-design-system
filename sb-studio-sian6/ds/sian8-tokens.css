@@ -171,4 +171,13 @@
   --button-text-color-fg-default: var(--sb-blk-key);
   --button-text-color-fg-hover: var(--sb-blk-key-hover);
   --button-text-color-fg-pressed: var(--sb-blk-key-pressed);
+  /* v88 댓글 5d0c3a77: 화면 ID 바꾸기 '저장'(DS 아이콘 단추 accent ✓)도 스튜디오 키 컬러 테두리 · 아이콘 — 미리보기 안이라 그대로 두면 시안 6 보라 */
+  --button-accent-color-border-default: var(--sb-blk-key);
+  --button-accent-color-border-hover: var(--sb-blk-key-hover);
+  --button-accent-color-border-pressed: var(--sb-blk-key-pressed);
+  --button-accent-color-fg-default: var(--sb-blk-key);
+  --button-accent-color-fg-hover: var(--sb-blk-key-hover);
+  --button-accent-color-fg-pressed: var(--sb-blk-key-pressed);
+  --button-accent-color-bg-hover: var(--color-bg-neutral-faint);
+  --button-accent-color-bg-pressed: var(--color-bg-neutral-muted);
 }
