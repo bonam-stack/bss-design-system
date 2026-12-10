@@ -893,3 +893,32 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-impl summary span { font-weight: 400; color: var(--shell-muted); margin-left: 6px; font-size: 13px; }
 .sbp-impl ul { margin: 0; padding: 0 14px 10px 30px; font-size: 13px; color: var(--shell-muted); }
 @media (max-width: 600px) { .sbp-kv th { width: 100px; } .sbp-st td.k { width: 90px; } }
+/* SB라이브러리 › 매핑표 (#sb-map): 줄마다 미리보기 · 블록명 · 분류 · SB 키 · DS 키 · AI 설명글. 넓은 표는 가로로 스크롤 */
+.sbm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 12px; }
+.sbm-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.sbm-cat { padding: 4px 12px; border: 1px solid var(--border); border-radius: 9999px; background: var(--bg); color: var(--fg); font-size: 13px; cursor: pointer; }
+.sbm-cat span { color: var(--fg-muted); margin-left: 2px; }
+.sbm-cat.on { border-color: var(--shell-ink); background: var(--shell-sel); }
+.sbm-actions { display: flex; gap: 6px; }
+.sbm-wrap { overflow-x: auto; border-top: 1px solid var(--border); }
+table.sbm { border-collapse: collapse; min-width: 1500px; width: 100%; font-size: 14px; }
+.sbm th { position: sticky; top: 0; z-index: 1; background: var(--bg); text-align: left; font-weight: 500; color: var(--fg); padding: 14px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.sbm td { vertical-align: top; padding: 12px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); }
+.sbm td:first-child { border-left: 0; }
+.sbm-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sbm-sort span { font-size: 10px; color: var(--fg-muted); }
+.sbm-pv { width: 400px; }
+.sbm-thumb { position: relative; display: block; width: 400px; height: 260px; overflow: hidden; border-radius: 8px; background: var(--bg-subtle); cursor: pointer; }
+.sbm-tag { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 2px 6px; border-radius: 4px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 600; }
+.sbm-zoom { display: block; width: 1000px; padding: 56px 24px 24px; zoom: .4; pointer-events: none; background: var(--bg); min-height: 650px; }
+.sbm-id { display: block; font-weight: 600; margin-bottom: 4px; }
+.sbm-sum { display: block; color: var(--fg-muted); font-size: 13px; max-width: 220px; }
+.sbm-nowrap { white-space: nowrap; }
+.sbm-key { display: inline-block; max-width: 100%; padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg-muted); font: 12px var(--mono, monospace); cursor: pointer; word-break: break-all; text-align: left; }
+.sbm-key:hover { color: var(--fg); border-color: var(--shell-muted); }
+.sbm-empty { color: var(--fg-muted); font-size: 12px; }
+.sbm-ds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 260px; }
+.sbm-ds li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.sbm-role { font-size: 11px; color: var(--fg-muted); }
+.sbm-ai { min-width: 420px; }
+.sbm-ai pre { margin: 0 0 8px; white-space: pre-wrap; font: 12px/1.6 var(--mono, monospace); color: var(--fg); max-height: 236px; overflow: auto; }

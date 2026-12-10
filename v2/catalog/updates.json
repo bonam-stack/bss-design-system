@@ -655,6 +655,12 @@
       "flag": "updated",
       "at": "2026-12-09",
       "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+    },
+    {
+      "code": "sb-map",
+      "flag": "new",
+      "at": "2026-12-10",
+      "note": "SB라이브러리 › 블록 › 매핑표: SB 블록 50개마다 미리보기 · SB라이브러리 Figma 키(미등록) · DS라이브러리 바탕 블록과 컴포넌트 Figma 키 · AI 설명글(복사 · 전체 복사 · JSON)"
     }
   ]
 }

@@ -24,6 +24,7 @@ import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
 import { GlossaryPage } from './pages/GlossaryPage';
 import { SbPatternPage } from './pages/SbPatternPage';
+import { SbMapPage } from './pages/SbMapPage';
 import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
 
@@ -145,6 +146,7 @@ export function App() {
     page = <GuidePage key={route} id={route.slice(2)} />;
     withUpdated = false;
   }
+  else if (route === 'sb-map') page = <SbMapPage />;
   else if (sbPattern(route)) {
     // SB라이브러리 › 블록 › 등록 UI 패턴
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;
@@ -178,7 +180,7 @@ export function App() {
     const el = content.current;
     if (!el) return;
     const build = () => {
-      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
+      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview, .sbm') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
       // 늦게 그려진 제목도 이미 쓴 번호와 겹치지 않게 빈 번호를 준다
       const used = new Set(hs.map((h) => h.id).filter(Boolean));
       let n = 0;
