@@ -1029,6 +1029,34 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1§§, html body #drawer #mk-sb-tree >
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { padding-right: max(0px, calc(var(--space-16) - var(--mk-sbw, 0px))) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > ul.wk-sub§§ { margin-right: max(0px, calc(var(--space-24) - var(--mk-sbw, 0px))) !important; }
 
+/* ── v93 댓글 a450af81 '겹쳐서 하단 더 패딩줘야 해'(에이전트 대화 열기 ✦): 대화를 닫으면 스튜디오 ✦(#mk-cfab)가 창 오른쪽 아래 24에 있어
+   가운데 판(업무 영역 · 단계 상세 · 산출물) 아래 끝선에 걸쳐 보였음 + 업무 영역 판(#mk-biz)은 대화를 닫으면 오른쪽 여백 없이 창 끝까지 늘어났음
+   → 업무 영역 판 오른쪽 여백 24(SB 화면 판과 같게) · ✦는 SB 화면 판 안 ✦와 같은 자리(판 끝 24 + 안쪽 16 · 아래도 같음)라 화면을 옮겨도 ✦ 자리가 그대로 */
+@media (min-width: 768px) {
+  html body #shell.shell.mk-cx > #main > section#mk-biz.mk-biz§ { margin-right: var(--space-24) !important; }
+  html body #shell.shell > #mk-cfab.mk-cfab.mk-cfab-force§§ { right: calc(var(--space-24) * 2 + var(--space-16)) !important; bottom: calc(var(--space-24) * 2 + var(--space-16)) !important; }
+}
+
+/* ── v93 댓글 be958a6e '이건 왜 컬러가 있는 거야?'(업무 목록 영역 이름 줄): 영역 이름을 눌러 업무 영역 화면을 열면 그 줄에 회색 바탕(아코디언 머리 올림 색)이 계속 남았음
+   (DS 아코디언 머리에는 고른 상태가 없음) → 고른 줄도 바탕 없음. 마우스를 올리거나 누를 때만 바탕(DS 아코디언 머리 올림 · 누름) */
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh:not(:hover):not(:has(> :active))§§ { background: transparent !important; box-shadow: none !important; }
+
+/* ── v93 댓글 76bcf352 '이거 누를 때 튀는 느낌'(확대 · 축소 묶음): 배율 글자가 100% → 90%처럼 자릿수가 바뀌면 글자 칸 폭(36 ↔ 40.5)이 바뀌어
+   막대 전체 폭이 바뀌고, 막대가 가운데 정렬이라 모든 단추가 2~3px씩 옆으로 밀렸음(누른 단추도 손 밑에서 움직임)
+   → 배율 글자 칸을 세 자리(100%~999%)가 들어가는 고정 폭으로. 숫자 폭은 같은 폭(tabular-nums)
+   + 채팅 '너무 작은 것 같은데 정말 조금 볼륨 올려 볼까? 100% 맞춤 거기가 너무 벙벙해':
+   · 떠 있는 막대 단추 28 → 32 · 아이콘 14 → 16(icon medium) · 글자(배율 · 맞춤 · 화면 미러 · 도형) 12 → 13 → 막대 높이 40 → 44(포털 Viewer Modal 툴바 높이와 같음)
+   · 확대 · 축소 묶음 안 간격 8 → 2, 배율 글자 칸 안쪽 여백 없앰(폭 40 고정) — − 100% + 맞춤이 한 덩어리로 */
+html body #viewer#viewer.mk-ftb-on :is(.mk-ftb-pin, .mk-ftb-vw)§ { --button-icon-only-small-size: var(--size-32); --button-icon-only-small-icon-size: var(--size-icon-medium); }
+html body #viewer#viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin§ { gap: var(--space-2) !important; }
+html body #viewer#viewer.mk-ftb-on :is(.mk-sx-zm.mk-ftb-pin > .mk-sx-k, .mk-cv-zm.mk-ftb-pin > #mk-cv-k)§ { box-sizing: border-box !important; width: var(--size-40) !important; min-width: var(--size-40) !important; padding: 0 !important; justify-content: center !important; text-align: center !important; font: var(--font-label-13-500) !important; letter-spacing: var(--font-label-13-500-letter-spacing) !important; font-variant-numeric: tabular-nums !important; white-space: nowrap !important; }
+html body #viewer#viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin > :is([data-sx="fit"], [data-cv="fit"])§, html body #viewer#viewer.mk-ftb-on .mk-cv-seg.mk-ftb-pin > button§ { font: var(--font-label-13-500) !important; letter-spacing: var(--font-label-13-500-letter-spacing) !important; }
+
+/* ── v93 댓글 ae54f420 '되돌리기는 아래 화면 편집 기능 패널에 있어야 될 거 아닐까?' + f393519e '전체 화면 캔버스에서는 이거 필요 없어':
+   실행 취소 · 다시 실행(저장 전 UI 교체 · 문구 · 이동을 되돌림 — 화면별에서만 하는 편집)을 탭 줄 아이콘(두 탭 공통)에서 빼고
+   화면별 떠 있는 막대 맨 앞(편집 묶음)으로. 캔버스 탭에서는 되돌릴 편집이 없어 숨김(index.html lay() mk-ftb-cvx) */
+html body #viewer#viewer .vw-act > .mk-ftb-cvx§§ { display: none !important; }
+
 /* ===== v94 (12/10) 댓글 8624d1bd '이 플로팅뱃지 크기 80% 줄여죠'(SB 화면 오른쪽 아래 ✦ 에이전트 대화 열기) =====
    ✦ 56 → 44(약 80%, 크기 토큰 중 가장 가까운 값) · 아이콘 24 → 20. 같은 자리에 번갈아 나오는 스튜디오 ✦(#mk-cfab, SB 화면이 없을 때)와
    같은 묶음에 쌓이는 보기 버튼(⚙, 떠 있는 도구 막대가 없을 때)도 같은 크기로(v44 '크기 맞추고'). 쌓을 때 사이 12는 그대로(44 + 12). 둥근 모양 · 색 · 그림자 · 자리(오른쪽 아래 24 + 16)는 그대로 */

@@ -533,6 +533,9 @@
     let bar = v && v.querySelector(':scope > #mk-ftb');
     /* 화면별 탭(.mk-sx-bar) 또는 전체 화면 캔버스 탭(#mk-cv 위쪽 도구 줄)일 때만 */
     const sx = vb && vb.classList.contains('mk-sx') && vb.querySelector(':scope > .mk-sx-bar'), cvb = vb && !sx && vb.querySelector('#mk-cv > .mk-cv-bar');
+    /* v93 댓글 ae54f420 '되돌리기는 아래 화면 편집 기능 패널에' · f393519e '전체 화면 캔버스에서는 필요 없어': 실행 취소 · 다시 실행은 화면별 떠 있는 막대(편집 묶음)에만.
+       캔버스 탭에는 되돌릴 편집(UI 교체 · 문구 · 이동)이 없어 숨김(CSS .mk-ftb-cvx) — 숨기면 vis()가 거짓이라 막대 · 탭 줄 어디에도 안 붙음 */
+    if (v) ITEMS.forEach(([g, s]) => { if (g !== 'edit') return; const e = v.querySelector(s); if (e && e.classList.contains('mk-ftb-cvx') !== !!cvb) e.classList.toggle('mk-ftb-cvx', !!cvb); });
     if (!v || !vis(v) || !v.getClientRects().length || !vb || !(sx || vis(cvb))) return off(v, bar);
     /* v87: 안 들어가서 원래 줄로 물러난 뒤에는 폭이 그대로면 다시 재지 않음 — 재려고 막대 · mk-ftb-on을 켰다 끄는 것이 바뀜 감시를 다시 불러
        디스크립션을 연 캔버스처럼 계속 안 들어가는 동안 끝없이 되풀이했음(2초에 바뀜 400번) */
@@ -550,7 +553,8 @@
     SZ = new Map(found.map(([, e]) => [e, [e.offsetWidth, e.offsetHeight]]));
     /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음(보기 설정은 위에서 숨김) → v91: 화면별 탭도 같은 묶음을 탭 줄로(두 탭 공통).
        화면별에만 있는 단추(입력 자료 · 내보내기 — 원래 .mk-sx-bar 안)는 앞에 둬서 공통 아이콘이 두 탭에서 같은 자리(오른쪽 끝 기준)에 오게 */
-    const TBG = ['edit', 'struct', 'doc'];
+    /* v93: 실행 취소 · 다시 실행(edit)은 탭 줄에서 빼고 화면별 떠 있는 막대 맨 앞으로 — 탭 줄 공통 = SB 버전 비교 · SB 캔버스 · 공개 · SB 화면 확대 */
+    const TBG = ['struct', 'doc'];
     const tb0 = found.filter(([g]) => TBG.includes(g)).map(([, e]) => e);
     let tbIt = sx ? tb0.filter(e => e.parentNode === sx).concat(tb0.filter(e => e.parentNode !== sx)) : tb0;
     const docs = [];
@@ -576,10 +580,30 @@
     const slots = [];
     /* 막대 묶음 = 탭 줄로 가지 않은 것 전부(화면별 좁은 폭이면 입력 자료 · 내보내기가 자료 묶음으로) */
     const fill = (skip = new Set()) => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g, e]) => g === gEl.dataset.g && !inTb.has(e) && !skip.has(e)).map(([, e]) => e), slots)); };
-    fill();
-    if (bar.hidden) bar.hidden = false;
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
-    const L = vb.querySelector(':scope > .vw-l'), lr = (L && L.getClientRects().length ? L : vb).getBoundingClientRect(), vr = v.getBoundingClientRect();
+    const L = vb.querySelector(':scope > .vw-l'), Lon = !!(L && L.getClientRects().length), vr = v.getBoundingClientRect();
+    /* v93: 회색 칸이 따로 없는 좁은 화면별(.vw-l = contents)은 SB 화면 안쪽 글자 폭(좌우 여백 24 뺌)에 맞춰 잼 — 판 전체 폭으로 재면 막대가 SB 화면 내용 밖(여백)까지 삐져나왔음 */
+    let lr = (Lon ? L : vb).getBoundingClientRect(), lw = Lon ? L.clientWidth : vb.clientWidth;
+    if (!Lon) { const cs = getComputedStyle(vb), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0; lr = { left: lr.left + pl, right: lr.right - pr, top: lr.top, bottom: lr.bottom, width: lr.width - pl - pr }; lw -= pl + pr; }
+    /* v93: 들어가는지는 레이아웃 폭(lw, clientWidth)으로 잼 — SB 화면 판이 열릴 때 크기 애니메이션(88% → 100%) 중에 화면상 폭(getBoundingClientRect)으로 재면
+       막대(offsetWidth, 애니메이션 전 크기)와 단위가 달라 '안 들어감'으로 물러났고, noFit 열쇠(clientWidth)는 애니메이션 뒤에도 같아 다시 재지 않았음 */
+    /* 막대도 넘치면 탭 줄에 못 들어간 자료 단추(입력 자료 · 내보내기)는 머리 줄 닫기 앞으로(v84와 같은 물러남) */
+    let extra = [], inBar = true;
+    const tryTb = list => {
+      inTb.clear(); list.forEach(e => inTb.add(e)); tbIt = list;
+      fill(); if (bar.hidden) bar.hidden = false;
+      extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e)).map(([, e]) => e); inBar = true;
+      if (extra.length && bar.offsetWidth + m * 2 > lw) { inBar = false; fill(new Set(extra)); }
+      return found.some(([g, e]) => g !== 'doc' && !inTb.has(e)) && bar.offsetWidth + m * 2 <= lw;
+    };
+    let fits = tryTb(tbIt);
+    /* v93: 막대(실행 취소 · 다시 실행 포함)가 SB 화면 폭에 안 들어가는 좁은 창(1024 등)에서는 실행 취소 · 다시 실행만 탭 줄 공통 아이콘 앞으로 물림
+       (화면별에만 있는 입력 자료 · 내보내기 → 실행 취소 · 다시 실행 → 공통 4개). 그래도 안 되면 입력 자료 · 내보내기는 위와 같이 막대 · 머리 줄로 */
+    if (!fits && sx) {
+      const ed = found.filter(([g]) => g === 'edit').map(([, e]) => e), so = tb0.filter(e => e.parentNode === sx), cm = tb0.filter(e => e.parentNode !== sx);
+      if (ed.length) for (const cand of [so.concat(ed, cm), ed.concat(cm)]) if (fitsTb(cand) && tryTb(cand)) { fits = true; break; }
+    }
+    if (!fits) { noFit = key; return off(v, bar); }
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
     /* v85 캔버스 탭: 캔버스(#mk-cv-stage)가 SB 화면 아래 여백(24)보다 위에서 끝나므로 막대 아래를 캔버스 아래에서 16 위로(화면별은 CSS 그대로)
        v91: 화면별도 회색 칸(.vw-l)이 아래 24 안쪽에서 끝나는 같은 틀 → 두 탭 모두 회색 칸 아래에서 16 위 */
@@ -588,11 +612,6 @@
     const gb = stg0 ? stg0.getBoundingClientRect().bottom : (sx ? vb.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(vb).paddingBottom) || 0) : 0);
     if (gb) setI(bar, 'bottom', 'calc(' + Math.max(0, Math.round(vr.bottom - gb)) + 'px + var(--space-16))');
     else if (bar.style.getPropertyValue('bottom')) bar.style.removeProperty('bottom');
-    /* 막대도 넘치면 탭 줄에 못 들어간 자료 단추(입력 자료 · 내보내기)는 머리 줄 닫기 앞으로(v84와 같은 물러남) */
-    const extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e)).map(([, e]) => e);
-    let inBar = true;
-    if (extra.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(new Set(extra)); }
-    if (!found.some(([g, e]) => g !== 'doc' && !inTb.has(e)) || bar.offsetWidth + m * 2 > lr.width) { noFit = key; return off(v, bar); }
     /* v92 댓글 a450af81 '겹쳐서': 막대 오른쪽 끝이 오른쪽 아래 ✦(에이전트, 대화를 닫았을 때)와 가로로 겹치면(좁은 폭 화면별)
        ① 막대를 왼쪽으로 비켜 세움(✦와 사이 16 · 왼쪽은 회색 칸 안쪽 16까지) ② 그래도 모자라면 입력 자료 · 내보내기를 머리 줄로 ③ 그래도 겹치면 ✦를 막대 위로(사이 8) */
     const vf = v.querySelector(':scope > .sb-vfab'), fab = vf && vf.querySelector(':scope > .sb-fab--ai');
@@ -652,7 +671,11 @@
   function later() { if (!q) q = requestAnimationFrame(lay); }
   new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded', 'aria-pressed', 'aria-checked'] });
   window.addEventListener('resize', later);
+  /* v93: SB 화면 판 폭이 바뀌면 다시 잼 — 판이 넓어지는 중(업무 목록 접힘 등)에 재서 '안 들어감'으로 물러난 뒤, 바뀜 감시 · 창 크기 · transitionend가 없으면
+     다 넓어진 뒤에도 원래 줄 그대로 남았음(1024 창). 판 크기가 바뀌면 noFit 열쇠(폭)도 바뀌어 다시 잼 */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(later), watch = () => { const v = document.getElementById('viewer'); if (v && !v.__ro93) { v.__ro93 = 1; ro.observe(v); } }; watch(); new MutationObserver(watch).observe(document.body, { childList: true }); }
   document.addEventListener('transitionend', later, true);
+  document.addEventListener('animationend', later, true); /* v93: 판 열림 애니메이션이 끝나면 자리(가운데)를 다시 잼 */
   later();
 })();
 
