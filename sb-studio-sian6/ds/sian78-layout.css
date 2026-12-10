@@ -1056,6 +1056,13 @@ html body #viewer#viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin > :is([d
    실행 취소 · 다시 실행(저장 전 UI 교체 · 문구 · 이동을 되돌림 — 화면별에서만 하는 편집)을 탭 줄 아이콘(두 탭 공통)에서 빼고
    화면별 떠 있는 막대 맨 앞(편집 묶음)으로. 캔버스 탭에서는 되돌릴 편집이 없어 숨김(index.html lay() mk-ftb-cvx) */
 html body #viewer#viewer .vw-act > .mk-ftb-cvx§§ { display: none !important; }
+/* ── v94 댓글 8624d1bd '이 플로팅뱃지 크기 80% 줄여죠': 떠 있는 ✦(SB 화면 안 .sb-fab--ai · 스튜디오 #mk-cfab) 56 → 44(80%, size-44), 아이콘 24 → 20(size-20). 오른쪽 · 아래 모서리 자리는 그대로 */
+html body #shell.shell section#viewer.viewer > .sb-vfab > .sb-fab.sb-fab--ai§, html body #shell.shell > #mk-cfab.mk-cfab§§ { width: var(--size-44) !important; height: var(--size-44) !important; min-width: var(--size-44) !important; }
+html body #shell.shell section#viewer.viewer > .sb-vfab > .sb-fab.sb-fab--ai > svg§, html body #shell.shell > #mk-cfab.mk-cfab > svg§§ { width: var(--size-20) !important; height: var(--size-20) !important; }
+/* ── v94 댓글 ac88153e 'hover 없애죠 · 그냥 마우스만 올리는 걸로': 로고(BSS SB Studio) 칸은 마우스를 올려도 바탕 없음 · 손가락 커서만. 키보드 초점 테두리는 그대로 */
+html body #shell.shell > #main > header.top .mk-gl:is(:hover, :active, [aria-expanded="true"])§§ { background: transparent !important; box-shadow: none !important; }
+/* ── v94 댓글 e332e05c 'hover했을 때 알림이랑 다르게 가는 것 같아 · 동일하게': ID 검색 단추가 아이콘 크기(20 네모)라 hover 바탕이 네모 20으로 떴음 → 알림 단추와 같은 36 원(size-control-medium · radius-full). 좌우 바깥 2(원래 10)로 줄여 아이콘 자리 · 간격은 그대로 */
+html body #shell.shell > #main > header.top .top-r > .gbtn.sk-b§ { box-sizing: border-box !important; width: var(--size-control-medium) !important; min-width: var(--size-control-medium) !important; height: var(--size-control-medium) !important; margin: 0 var(--space-2) !important; padding: 0 !important; border-radius: var(--radius-full) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
 
 /* ===== v94 (12/10) 댓글 8624d1bd '이 플로팅뱃지 크기 80% 줄여죠'(SB 화면 오른쪽 아래 ✦ 에이전트 대화 열기) =====
    ✦ 56 → 44(약 80%, 크기 토큰 중 가장 가까운 값) · 아이콘 24 → 20. 같은 자리에 번갈아 나오는 스튜디오 ✦(#mk-cfab, SB 화면이 없을 때)와
