@@ -901,7 +901,7 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbm-cat.on { border-color: var(--shell-ink); background: var(--shell-sel); }
 .sbm-actions { display: flex; gap: 6px; }
 .sbm-wrap { overflow-x: auto; border-top: 1px solid var(--border); }
-table.sbm { border-collapse: collapse; min-width: 1500px; width: 100%; font-size: 14px; }
+table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size: 14px; }
 .sbm th { position: sticky; top: 0; z-index: 1; background: var(--bg); text-align: left; font-weight: 500; color: var(--fg); padding: 14px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .sbm td { vertical-align: top; padding: 12px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); }
 .sbm td:first-child { border-left: 0; }
@@ -939,3 +939,15 @@ table.sbm { border-collapse: collapse; min-width: 1500px; width: 100%; font-size
 .sbm-use ul { margin: 2px 0 8px; padding-left: 16px; }
 .sbm-use li { margin: 0 0 2px; }
 .sbm-alt { color: var(--fg-muted); }
+/* 매핑표: 목차 자리 없이 화면 폭 끝까지 */
+@media (min-width: 861px) {
+  .layout.wide { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .layout.wide.nav-hidden { grid-template-columns: 0 minmax(0, 1fr); }
+  .layout.wide .toc { display: none; }
+}
+.layout.wide .content { padding-right: clamp(16px, 2vw, 32px); }
+.layout.wide .sbm-lib { min-width: 200px; max-width: none; }
+.layout.wide .sbm-use { min-width: 280px; max-width: none; }
+.layout.wide .sbm-ai { min-width: 380px; }
+.layout.wide .sbm-pv { width: auto; }
+.layout.wide .sbm-id { min-width: 110px; }

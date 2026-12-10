@@ -240,7 +240,7 @@ export function App() {
           <PortalTabs route={route} />
         </nav>
       </header>
-      <div className={`layout${navHidden ? ' nav-hidden' : ''}`}>
+      <div className={`layout${navHidden ? ' nav-hidden' : ''}${route === 'ds-map' ? ' wide' : ''}`}>
         <nav className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar" aria-label="문서 탐색">
           <SideNav route={route} />
         </nav>
