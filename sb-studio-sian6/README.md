@@ -179,3 +179,4 @@ node verify.cjs
 - 위 v45 재현은 시안 7 넷째 판 앞 커밋 기준이다. 넷째 판 커밋부터 이 폴더의 시안 6 빌드는 v45와 다르다(창 버튼 · 대문 문구 · IA 메뉴 화면이 시안 7과 같이 바뀜).
 - `harvest/out/gen2.css`는 v45 생성본(v43 생성본에 Switch만 더해짐 · 다른 규칙은 그대로), `select-rows.json`은 v43 생성본이다. 포털이 바뀌어도 harvest를 다시 돌리기 전까지는 이 DS CSS를 쓴다. 토큰(`v2/tokens/ds/tokens.css`)과 아이콘은 빌드할 때마다 포털에서 바로 읽는다.
 - Playwright는 Node가 찾는 첫 판을 쓴다. 저장소 루트에서 `npm install`을 해 판이 다른 Playwright가 생기면 브라우저를 못 찾을 수 있다.
+- 시안 7 게시 v107~v115(갈라진 세션 작업 · 12/10)는 이 폴더 `ds/` 원본에 아직 없고 게시본 파일에만 있다. 그래서 v116부터는 게시본(빌드 결과 폴더)에 `ds/sian7-v116.py`를 얹어 만든다: `python3 ds/sian7-v116.py <게시본 폴더>`(index.html · css/layout.css · guide.html을 고쳐 씀, 바꿀 자리마다 한 번만 있는지 확인). 같은 막대 고침은 `ds/sian78.js`에도 넣었다. 게시 버전 1796906943-1938 = 게시 1796906728-09e2 + 이 스크립트.

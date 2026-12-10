@@ -472,7 +472,7 @@
   /* v91: 탭 줄 아이콘 단추 한 칸(포털 Button icon medium = --button-icon-only-medium-size) */
   const tbW = () => { const r = getComputedStyle(document.documentElement), v = r.getPropertyValue('--button-icon-only-medium-size').trim(), n = parseFloat(v) || 0;
     return /rem$/.test(v) ? n * parseFloat(r.fontSize) : n; };
-  let pinned = new Set(), q = 0, noFit = '', memo = null;
+  let pinned = new Set(), q = 0, noFit = '', memo = null, pairs = [], wd = '';
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
   function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
   function setI(e, k, v) { if (e.style.getPropertyValue(k) !== v || e.style.getPropertyPriority(k) !== 'important') e.style.setProperty(k, v, 'important'); }
@@ -484,7 +484,7 @@
     const o = cls === 'mk-ftb-pin' ? 'mk-ftb-hpin' : 'mk-ftb-pin'; if (e.classList.contains(o)) e.classList.remove(o);
   }
   function off(v, bar) {
-    memo = null;
+    memo = null; pairs = [];
     pinned.forEach(unpin); pinned = new Set();
     if (bar && !bar.hidden) bar.hidden = true;
     const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
@@ -680,6 +680,13 @@
     slots.forEach(([e, s], i) => { pin(e, R1[i], cls(s)); now.add(e); });
     const R2 = slots.map(([, s]) => s.getBoundingClientRect());
     slots.forEach(([e, s], i) => { if (Math.round(R2[i].left) !== Math.round(R1[i].left) || Math.round(R2[i].top) !== Math.round(R1[i].top)) pin(e, R2[i], cls(s)); });
+    /* v116 채팅 캡처('에러 났네': 막대 알약은 비고 단추 글자는 알약 위 오른쪽에, 탭 줄 아이콘은 아래로 내려와 화면 정보 칸 머리와 겹침):
+       칸 자리(화면상 좌표)를 그대로 left · top(px)에 쓰면 화면 배율(zoom 등)이 걸린 곳에서는 배율만큼 어긋남(1.16배: 칸 348 ↔ 단추 404)
+       → 붙인 뒤 단추 실제 자리를 다시 재서 칸과 1px 넘게 다르면 그 차이를 배율(화면상 폭 ÷ 레이아웃 폭)로 나눠 옮김. 한꺼번에 읽고 씀 */
+    const R3 = slots.map(([e, s]) => [s.getBoundingClientRect(), e.getBoundingClientRect(), e.offsetWidth]);
+    slots.forEach(([e], i) => { const [t, a, w] = R3[i], dx = t.left - a.left, dy = t.top - a.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      const k = w && a.width ? a.width / w : 1; setI(e, 'left', Math.round((parseFloat(e.style.left) || 0) + dx / k) + 'px'); setI(e, 'top', Math.round((parseFloat(e.style.top) || 0) + dy / k) + 'px'); });
+    pairs = slots.slice(); wd = '';
     SZ = null;
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
     /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기 메뉴(.s5-menu, 원래 단추 아래로 열림) */
@@ -701,6 +708,15 @@
     });
   }
   function later() { if (!q) q = requestAnimationFrame(lay); }
+  /* v116: 바뀜 감시 · 창 크기 · 판 크기 알림 없이 칸이 움직이면(글꼴 늦게 옴 · 배율 · 스크롤 등) 붙인 단추가 옛 자리에 남았음
+     → 0.7초마다 붙인 단추와 칸 자리를 비교해 2px 넘게 다르면 다시 잼. 다시 재도 같은 어긋남이면 되풀이하지 않음 */
+  setInterval(() => {
+    if (document.hidden || q || !pairs.length) return;
+    let bad = '';
+    for (const [e, s] of pairs) { if (!e.isConnected || !s.isConnected) { bad = 'x'; break; } const a = e.getBoundingClientRect(), t = s.getBoundingClientRect(); if (Math.abs(a.left - t.left) >= 2 || Math.abs(a.top - t.top) >= 2) bad += Math.round(t.left) + ',' + Math.round(t.top) + ';'; }
+    if (!bad) { wd = ''; return; }
+    if (bad !== wd) { wd = bad; later(); }
+  }, 700);
   new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded', 'aria-pressed', 'aria-checked'] });
   window.addEventListener('resize', later);
   /* v93: SB 화면 판 폭이 바뀌면 다시 잼 — 판이 넓어지는 중(업무 목록 접힘 등)에 재서 '안 들어감'으로 물러난 뒤, 바뀜 감시 · 창 크기 · transitionend가 없으면
