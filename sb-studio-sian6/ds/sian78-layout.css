@@ -903,8 +903,9 @@ html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button svg§, html body #
 
 /* v87 갈라진 세션 게시본(1796878103-6955)에서 옮김 — 댓글 ee8ffe0b: 캔버스 탭에서는 보기 설정 4개(화면별에만 먹음)를 뺌 — JS가 hidden을 붙임 */
 html body #viewer.mk-ftb-on > .mk-ftb-vw[hidden]§ { display: none !important; }
-/* 막대가 들어가지 않는 좁은 폭(원래 배치)에서도 같은 보기 설정이 오른쪽 아래 ⚙ 단추로 남아 있었음 → 캔버스 탭에서는 ⚙ 단추 · 메뉴도 숨김 */
-html body #viewer:has(> #vw-b:not(.mk-sx) #mk-cv) > .sb-vfab§ { display: none !important; }
+/* 막대가 들어가지 않는 좁은 폭(원래 배치)에서도 같은 보기 설정이 오른쪽 아래 ⚙ 단추로 남아 있었음 → 캔버스 탭에서는 ⚙ 단추 · 메뉴도 숨김
+   v91: ⚙ · 메뉴만 숨기고 ✦(에이전트 대화 열기)는 화면별과 같은 자리에 남김(채팅 '중복된 에이전트 플로팅 버튼' — 아래 v91 ✦ 하나로) */
+html body #viewer:has(> #vw-b:not(.mk-sx) #mk-cv) > .sb-vfab > :is(.sb-fab:not(.sb-fab--ai), #sb-vmenu)§ { display: none !important; }
 
 /* ===== v88 (12/10) ===== */
 /* 댓글 d54da205 '이거 축소할때랑 다 매칭되어야할것같아. 아까 화면에서 확대한거잖아. 너무 디자인을 다르게 하지마' · 22af979d '탭이 앞으로 가야해 왜 앞에 간격이 생길까?'
@@ -975,13 +976,40 @@ html body #vw-b .mk-sx-info dd > .s6-id {
 
 /* ↑ v88 · v89 · v90은 갈라진 세션 게시본(1796879010-8b5d · 1796881066-67a4 · 1796881848-f9d0)에서 그대로 옮김 — 같은 댓글(0e8813e5 · be958a6e · d54da205 · 22af979d · 5d0c3a77)을 이 세션도 고쳤으나
    게시본 쪽을 따름(목록은 선만 바꿈 · 확대는 2aa3d389 '전체팝업 · 라운드 빼죠'로 다시 전체 팝업 · 화면 ID 편집은 케이스 화면까지 다룸). 이 세션 것(카드 모양 · ✦ 위치 · 화면 ID P18)은 뺌 */
-/* v89 덧붙임: 시안 6의 '.viewer.max .vw-b { padding-bottom: 20 }'이 위 폭 규칙(720 이상이면 안쪽 여백 0)보다 세서, 확대한 화면별만 회색 칸이 아래 끝보다 20 위에서 끝났음(v89 주석의 '안쪽 배치는 확대 전과 같음'과 다름)
-   → 확대(1024 이상)에서도 화면별 아래 여백을 평소와 같은 값으로: 720 이상 0 · 720 미만 28(평소 좁은 폭 값 = 24 + 4). 캔버스 탭(아래 24)은 그대로 */
-@media (min-width: 1024px) {
-  @container mkvw (min-width: 720px) {
-    html body #shell.shell > #viewer.max > #vw-b.vw-b.mk-sx§§ { padding-bottom: 0 !important; }
-  }
-  @container mkvw (max-width: 719px) {
-    html body #shell.shell > #viewer.max > #vw-b.vw-b.mk-sx§§ { padding-bottom: calc(var(--space-24) + var(--space-4)) !important; }
-  }
+/* (v89 덧붙임의 확대 화면별 아래 여백 규칙은 v91 안쪽 24 틀 규칙으로 대신함) */
+
+/* ===== v91 (12/10) ===== */
+/* 채팅 '화면별 · 화면 캔버스가 같은 포맷에서 안에 들어가는 게 다른 거야 — 필요 없으면 미노출, 탭별로 각자 그리면 공통이 아니잖아'
+   · 탭 줄 아이콘 줄(.mk-ftb-tb)을 화면별에도(ds/sian78.js) — 자리 규칙은 캔버스 것과 같게 */
+html body #viewer.mk-ftb-on #vw-b > .mk-sx-bar > .mk-ftb-tb§§ { display: inline-flex !important; align-items: center !important; align-self: center !important; gap: var(--toolbar-group-space-gap) !important; flex: none !important; margin-left: auto !important; }
+html body #viewer.mk-ftb-on #vw-b > .mk-sx-bar > .mk-ftb-tb > .mk-ftb-s§§ { display: block !important; flex: none !important; }
+html body #viewer.mk-ftb-on #mk-cv > .mk-cv-bar > .mk-ftb-tb§§ { align-self: center !important; }
+/* · 틀(탭 줄 선 · 회색 칸)도 같게: 캔버스는 업무 목록 탭처럼 판 안쪽 24 틀(탭 줄 선 24 ~ 24 · 회색 칸 양옆 · 아래 24)인데
+     화면별만 판 끝에서 끝까지(선 · 회색 칸 = 판 폭)라 두 탭 틀이 달랐음(채팅 '이거 두 개 탭 동일하지?' — 업무 목록 · 캔버스 탭 줄은 같은 모양)
+     → 화면별도 같은 안쪽 24 틀: 탭 줄 선 · 화면 이름 칩 줄 · 회색 칸 모두 24 ~ 24, 회색 칸 아래 24. 탭 · 칩 시작 = 제목과 같은 24. 휴대폰 폭(767 이하)은 따로 정한 모양 그대로.
+     에이전트 ✦ · 떠 있는 막대는 두 탭 모두 회색 칸 안쪽 16(✦ = 판 끝에서 24 + 16, 막대 = ds/sian78.js 회색 칸 아래에서 16) */
+@media (min-width: 768px) {
+  html body #shell.shell #viewer.viewer > #vw-b.vw-b.mk-sx§§ { padding: 0 var(--space-24) var(--space-24) !important; }
+  html body #shell.shell #viewer.viewer > #vw-b.vw-b.mk-sx > :is(.mk-sx-bar, .stx)§§ { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body #shell.shell #viewer.viewer > #vw-b.vw-b.mk-sx > .mk-sx-bar§§ { margin-top: 0 !important; }
+  /* 캔버스 탭 줄 오른쪽 안쪽 20(시안 5)을 빼서 탭 줄 아이콘 오른쪽 끝 = 회색 칸 오른쪽 끝(화면별과 같은 자리) */
+  html body #vw-b:not(.mk-sx) #mk-cv > .mk-cv-bar§§ { padding-right: 0 !important; }
+  html body #shell.shell #viewer.viewer > .sb-vfab§§ { right: calc(var(--space-24) + var(--space-16)) !important; bottom: calc(var(--space-24) + var(--space-16)) !important; }
 }
+/* 채팅 'https://…/v2/#c-button 요 형태로'(포털 Button · type icon · appearance base · size medium): 탭 줄 오른쪽 아이콘 = DS 아이콘 버튼 base medium
+   (36 · 아이콘 16 · 테두리 neutral-stronger · 흰 바탕 · 모서리 radius-small, 올림 · 누름 바탕은 DS base 값). 켜진 것(입력 자료 열림 · 내보내기 메뉴 열림)은 누름 바탕 */
+html body #viewer.mk-ftb-on button.mk-ftb-hpin§§ { box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; width: var(--button-icon-only-medium-size) !important; min-width: var(--button-icon-only-medium-size) !important; height: var(--button-icon-only-medium-size) !important; padding: 0 !important; border: var(--button-icon-only-border-width) solid var(--button-base-color-border-default) !important; border-radius: var(--button-icon-only-radius) !important; box-shadow: none !important; background: var(--button-base-color-bg-default) !important; color: var(--button-base-color-fg-default) !important; opacity: 1 !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin:not(:disabled):hover§§ { background: var(--button-base-color-bg-hover) !important; border-color: var(--button-base-color-border-hover) !important; color: var(--button-base-color-fg-hover) !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin:not(:disabled):is(:active, [aria-pressed="true"], [aria-expanded="true"], .on)§§ { background: var(--button-base-color-bg-pressed) !important; border-color: var(--button-base-color-border-pressed) !important; color: var(--button-base-color-fg-pressed) !important; }
+html body #viewer.mk-ftb-on button.mk-ftb-hpin svg§§ { width: var(--button-icon-only-medium-icon-size) !important; height: var(--button-icon-only-medium-icon-size) !important; }
+/* 채팅 '아이콘컬러 다 맞춰죠': 탭 줄 · 떠 있는 막대 아이콘이 gray-700(테두리 없는 아이콘) · gray-900(켜짐) · gray-400(지금 누를 수 없는 실행 취소 · 다시 실행 · SB 버전 비교)으로
+   섞여 있었고, 같은 단추가 화면별 막대에서는 흐리고 캔버스 탭 줄에서는 진했음 → 전부 한 색(--color-fg-neutral-strongest = DS base · 토글 글자색).
+   누를 수 없는 것도 같은 색(누르면 아무 일 없음 · 이름표 그대로), 켜짐은 바탕(누름 회색)으로만 구분 */
+html body #viewer.mk-ftb-on :is(button, label, [role="button"]):is(.mk-ftb-pin, .mk-ftb-hpin)§§,
+html body #viewer.mk-ftb-on :is(button, label, [role="button"]):is(.mk-ftb-pin, .mk-ftb-hpin):disabled§§,
+html body #viewer.mk-ftb-on :is(.mk-ftb-pin, .mk-ftb-hpin, .mk-ftb-vw) :is(button, label, [role="button"])§§,
+html body #viewer.mk-ftb-on :is(.mk-ftb-pin, .mk-ftb-hpin, .mk-ftb-vw) :is(button, label, [role="button"]):disabled§§ { color: var(--color-fg-neutral-strongest) !important; opacity: 1 !important; }
+/* 채팅 캡처 '중복된 에이전트 플로팅 버튼': 대화를 닫은 화면별에서 SB 화면 안 ✦(.sb-fab--ai, 판 안쪽 24)와 스튜디오 ✦(#mk-cfab, 창 오른쪽 아래)가 24 어긋나 두 개로 보였음
+   (시안 6은 ⚙ 보기 단추가 보일 때만 스튜디오 ✦를 숨겼는데, 떠 있는 막대가 ⚙를 대신한 뒤로 숨김이 풀림). 둘은 같은 동작(판 안 ✦가 스튜디오 ✦를 대신 누름)
+   → 판 안 ✦가 보이면 스튜디오 ✦는 숨김(ds/sian78.js mk-cfab-off). 캔버스 탭도 판 안 ✦를 같은 자리에 둬서 두 탭 · 확대 모두 ✦ 하나 · 같은 자리 */
+html body #shell #mk-cfab.mk-cfab-off§§ { display: none !important; }

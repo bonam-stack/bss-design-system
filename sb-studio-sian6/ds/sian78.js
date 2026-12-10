@@ -169,7 +169,9 @@
   function cfab() { const f = document.getElementById('mk-cfab'); if (!f) return; const ch = document.getElementById('view-chat'); const open = !!(ch && ch.getClientRects().length);
     const gate = !!document.querySelector('#mk-gate:not([hidden])') && !!(document.getElementById('mk-gate') || {}).getClientRects?.().length;
     const other = [...document.querySelectorAll('.sb-fab--ai')].some(x => x.getClientRects().length);
-    f.classList.toggle('mk-cfab-force', !open && !other && !gate); }
+    f.classList.toggle('mk-cfab-force', !open && !other && !gate);
+    /* v91 채팅 '중복된 에이전트 플로팅 버튼': SB 화면 안 ✦가 보이면 같은 동작의 스튜디오 ✦는 숨김(CSS mk-cfab-off) */
+    f.classList.toggle('mk-cfab-off', other && !gate); }
   function run() { q = 0; stpTabs(); dcfr(); sx0(); cfab(); }
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
   run();
@@ -446,6 +448,10 @@
    · 캔버스 탭 막대 = 캔버스 기능만(보기 방식 · 연결선 | 확대 · 축소)
    · 편집 · 보기(4) · 비교 · 캔버스 · 공개 · 확대는 탭 줄 오른쪽 끝(.mk-cv-bar 안 .mk-ftb-tb 칸)에 머리 줄과 같은 라인 아이콘으로 고정. 탭 줄에 다 안 들어가면 원래 줄로 물러남
    · 화면별 탭은 그대로 */
+/* v91(12/10) 채팅 '화면별 · 화면 캔버스가 같은 포맷에서 안에 들어가는 게 다른 거야. 필요 없으면 미노출 — 탭별로 각자 그리면 공통이 아니잖아':
+   · 탭 줄 오른쪽 끝 아이콘 줄(.mk-ftb-tb)을 화면별 탭에도(.mk-sx-bar 안) — 두 탭 공통 = 실행 취소 · 다시 실행 · SB 버전 비교 · SB 캔버스 · 공개 · SB 화면 확대(같은 자리)
+     화면별에만 있는 입력 자료 · 내보내기는 그 앞(왼쪽)에 붙고 캔버스에서는 미노출. 떠 있는 막대 = 그 탭 안 기능만(화면별: 보기 4 · 패널 · 확대 · 축소 / 캔버스: 보기 방식 · 연결선 · 확대 · 축소)
+   · 탭 줄 아이콘 모양은 CSS(포털 Button type icon · base · medium) */
 (() => {
   const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ', C = '#vw-b #mk-cv > .mk-cv-bar > .mk-cv-tools > ';
   const ITEMS = [
@@ -461,6 +467,9 @@
   const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'margin', 'z-index', 'width', 'height'];
   const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
   const mini = () => document.getElementById('mk-cv-mini');
+  /* v91: 탭 줄 아이콘 단추 한 칸(포털 Button icon medium = --button-icon-only-medium-size) */
+  const tbW = () => { const r = getComputedStyle(document.documentElement), v = r.getPropertyValue('--button-icon-only-medium-size').trim(), n = parseFloat(v) || 0;
+    return /rem$/.test(v) ? n * parseFloat(r.fontSize) : n; };
   let pinned = new Set(), q = 0, noFit = '';
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
   function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
@@ -476,7 +485,7 @@
     pinned.forEach(unpin); pinned = new Set();
     if (bar && !bar.hidden) bar.hidden = true;
     const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
-    const tb0 = v && v.querySelector('#mk-cv > .mk-cv-bar > .mk-ftb-tb'); if (tb0) tb0.remove();
+    if (v) v.querySelectorAll('#mk-cv > .mk-cv-bar > .mk-ftb-tb, #vw-b > .mk-sx-bar > .mk-ftb-tb').forEach(t => t.remove());
     if (v && v.classList.contains('mk-ftb-on')) v.classList.remove('mk-ftb-on');
     const mm = mini(); if (mm && mm.style.getPropertyValue('bottom')) mm.style.removeProperty('bottom');
   }
@@ -534,38 +543,57 @@
        화면별 SB 화면에만 먹고 전체 화면 캔버스에서는 눌러도 바뀌는 게 없음 → 캔버스 탭에서는 막대에서 뺌(화면별로 돌아오면 다시 보임) */
     const vwg = v.querySelector(':scope > .mk-ftb-vw'); if (vwg && vwg.hidden !== !!cvb) vwg.hidden = !!cvb;
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
-    /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음(보기 설정은 위에서 숨김) */
-    const TBG = cvb ? ['edit', 'struct', 'doc'] : [];
-    const tbIt = found.filter(([g]) => TBG.includes(g)).map(([, e]) => e);
-    const docs = cvb ? [] : found.filter(([g]) => g === 'doc').map(([, e]) => e);
+    /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음(보기 설정은 위에서 숨김) → v91: 화면별 탭도 같은 묶음을 탭 줄로(두 탭 공통).
+       화면별에만 있는 단추(입력 자료 · 내보내기 — 원래 .mk-sx-bar 안)는 앞에 둬서 공통 아이콘이 두 탭에서 같은 자리(오른쪽 끝 기준)에 오게 */
+    const TBG = ['edit', 'struct', 'doc'];
+    const tb0 = found.filter(([g]) => TBG.includes(g)).map(([, e]) => e);
+    let tbIt = sx ? tb0.filter(e => e.parentNode === sx).concat(tb0.filter(e => e.parentNode !== sx)) : tb0;
+    const docs = [];
+    const host = sx || cvb, fset = new Set(found.map(([, e]) => e));
+    /* 옆 여유: 막대 양 끝과 SB 화면 끝 사이 최소 = 묶음 안 간격(toolbar-group-space-gap) */
+    const g0 = bar.querySelector(':scope > .mk-ftb-g'), m = (g0 && parseFloat(getComputedStyle(g0).columnGap)) || 0;
+    /* v87 캔버스 탭: 탭 줄 오른쪽 끝 아이콘 줄. 넣기 전에 폭을 재서(넣었다 빼면 바뀜 감시가 되풀이) 안 들어가면 원래 줄로
+       v91: 화면별 탭(.mk-sx-bar)도 같은 칸. 폭은 탭 줄에 남는 것(탭 · 막대로 가지 않은 것)만 셈 — 막대로 가는 단추는 고정 전에도 빼고 잼.
+       아이콘 단추 폭은 탭 줄 모양(medium 36)으로 잼 — 아직 막대 모양(28)이면 36으로 셈.
+       좁은 폭(1024 창 등)에서 8개가 안 들어가면 화면별에만 있는 것(입력 자료 · 내보내기)만 떠 있는 막대(자료 묶음)로 보내 공통 6개는 탭 줄에 그대로. 그래도 안 되면 원래 줄 */
+    let tb = host && host.querySelector(':scope > .mk-ftb-tb');
+    const fitsTb = list => {
+      const one = e => e.classList.contains('mk-ftb-hpin') ? e.offsetWidth : Math.max(e.offsetWidth, tbW());
+      const need = list.reduce((t, e) => t + one(e), 0) + m * (list.length - 1);
+      const cs = getComputedStyle(host), other = [...host.children].filter(c => c !== tb && !fset.has(c) && vis(c) && !(parseFloat(getComputedStyle(c).flexGrow) > 0)).reduce((t, c) => t + c.offsetWidth, 0); /* 늘어나는 빈칸(.mk-sx-sp)은 안 셈 */
+      return need + other + m <= host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    };
+    if (host && tbIt.length && !fitsTb(tbIt)) {
+      const rest = sx ? tbIt.filter(e => e.parentNode !== sx) : tbIt;
+      if (rest.length && rest.length < tbIt.length && fitsTb(rest)) tbIt = rest; else { noFit = key; return off(v, bar); }
+    }
+    const inTb = new Set(tbIt);
     const slots = [];
-    /* inBar = false: 자료 · 공개 · 확대 묶음을 비우고(머리 줄로) 나머지만 막대에 */
-    const fill = inBar => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, TBG.includes(gEl.dataset.g) || (gEl.dataset.g === 'doc' && !inBar) ? [] : found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots)); };
-    fill(true);
+    /* 막대 묶음 = 탭 줄로 가지 않은 것 전부(화면별 좁은 폭이면 입력 자료 · 내보내기가 자료 묶음으로) */
+    const fill = (skip = new Set()) => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g, e]) => g === gEl.dataset.g && !inTb.has(e) && !skip.has(e)).map(([, e]) => e), slots)); };
+    fill();
     if (bar.hidden) bar.hidden = false;
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
     const L = vb.querySelector(':scope > .vw-l'), lr = (L && L.getClientRects().length ? L : vb).getBoundingClientRect(), vr = v.getBoundingClientRect();
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
-    /* v85 캔버스 탭: 캔버스(#mk-cv-stage)가 SB 화면 아래 여백(24)보다 위에서 끝나므로 막대 아래를 캔버스 아래에서 16 위로(화면별은 CSS 그대로) */
-    const stg0 = cvb && document.getElementById('mk-cv-stage');
-    if (stg0) setI(bar, 'bottom', 'calc(' + Math.max(0, Math.round(vr.bottom - stg0.getBoundingClientRect().bottom)) + 'px + var(--space-16))');
+    /* v85 캔버스 탭: 캔버스(#mk-cv-stage)가 SB 화면 아래 여백(24)보다 위에서 끝나므로 막대 아래를 캔버스 아래에서 16 위로(화면별은 CSS 그대로)
+       v91: 화면별도 회색 칸(.vw-l)이 아래 24 안쪽에서 끝나는 같은 틀 → 두 탭 모두 회색 칸 아래에서 16 위 */
+    const stg0 = cvb ? document.getElementById('mk-cv-stage') : (L0 && L0.getClientRects().length ? L0 : null);
+    /* 회색 칸이 따로 없는 좁은 화면별(.vw-l = contents)은 SB 화면 안쪽 아래 끝(아래 여백 24 위)을 기준 */
+    const gb = stg0 ? stg0.getBoundingClientRect().bottom : (sx ? vb.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(vb).paddingBottom) || 0) : 0);
+    if (gb) setI(bar, 'bottom', 'calc(' + Math.max(0, Math.round(vr.bottom - gb)) + 'px + var(--space-16))');
     else if (bar.style.getPropertyValue('bottom')) bar.style.removeProperty('bottom');
-    /* 옆 여유: 막대 양 끝과 SB 화면 끝 사이 최소 = 묶음 안 간격(toolbar-group-space-gap) */
-    const g0 = bar.querySelector(':scope > .mk-ftb-g'), m = (g0 && parseFloat(getComputedStyle(g0).columnGap)) || 0;
+    /* 막대도 넘치면 탭 줄에 못 들어간 자료 단추(입력 자료 · 내보내기)는 머리 줄 닫기 앞으로(v84와 같은 물러남) */
+    const extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e)).map(([, e]) => e);
     let inBar = true;
-    if (docs.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(false); }
-    if (!found.some(([g]) => g !== 'doc') || bar.offsetWidth + m * 2 > lr.width) { noFit = key; return off(v, bar); }
-    /* v87 캔버스 탭: 탭 줄 오른쪽 끝 아이콘 줄. 넣기 전에 폭을 재서(넣었다 빼면 바뀜 감시가 되풀이) 안 들어가면 원래 줄로 */
-    let tb = cvb && cvb.querySelector(':scope > .mk-ftb-tb');
-    if (cvb && tbIt.length) {
-      const need = tbIt.reduce((t, e) => t + e.offsetWidth, 0) + m * (tbIt.length - 1);
-      const cs = getComputedStyle(cvb), other = [...cvb.children].filter(c => c !== tb).reduce((t, c) => t + c.offsetWidth, 0);
-      if (need + other + m > cvb.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) { noFit = key; return off(v, bar); }
-      if (!tb) { tb = document.createElement('span'); tb.className = 'mk-ftb-tb'; tb.setAttribute('aria-hidden', 'true'); cvb.appendChild(tb); }
+    if (extra.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(new Set(extra)); }
+    if (!found.some(([g, e]) => g !== 'doc' && !inTb.has(e)) || bar.offsetWidth + m * 2 > lr.width) { noFit = key; return off(v, bar); }
+    if (host && tbIt.length) {
+      if (!tb) { tb = document.createElement('span'); tb.className = 'mk-ftb-tb'; tb.setAttribute('aria-hidden', 'true'); host.appendChild(tb); }
       slotsFor(tb, tbIt, slots);
     } else if (tb) { tb.remove(); tb = null; }
     /* 막대에 다 들어가면 머리 줄은 닫기(X)만. 안 들어가면 자료 · 공개 · 확대 칸을 머리 줄 닫기 앞에 */
-    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = inBar ? [] : docs;
+    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = inBar ? [] : extra;
     let hd = act && act.querySelector(':scope > .mk-ftb-hd');
     if (act && hs.length) {
       const ref = act.querySelector(':scope > [aria-label="닫기"]');
