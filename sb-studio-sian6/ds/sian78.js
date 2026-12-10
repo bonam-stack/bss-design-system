@@ -442,6 +442,10 @@
    · 묶음: 편집 | 보기(⚙ 4개) | 보기 방식 · 연결선(새 묶음 cv) | 비교 · 캔버스 | 공개 · 확대 | 확대 · 축소
    · 화면 미러 · 도형 = 글자 토글 두 개(켜진 쪽 토글 회색 바탕) · 연결선 표시 = 링크 아이콘 토글(포털 line/link를 CSS로 그림 — label 안에 요소를 더하면 DS 체크박스 변환이 다시 감싸 서로 되풀이함. 원래 체크박스가 그대로 동작 · 이름 · 상태)
    · 왼쪽 아래 미니맵이 막대와 겹치면 막대 위로 올림. 막대가 캔버스 폭에 안 들어가면 화면별과 같은 차례로 물러남(자료 · 공개 · 확대 → 머리 줄 → 원래 줄) */
+/* v87(12/10) 댓글 ee8ffe0b '여기에 맞지않는거면 없어야할것같아' + 채팅 '화면캔버스와 상관없는 아이콘은 탭 옆에 아이콘버튼으로 — 디자인만 같고 기능은 각각 화면에 대한 기능':
+   · 캔버스 탭 막대 = 캔버스 기능만(보기 방식 · 연결선 | 확대 · 축소)
+   · 편집 · 보기(4) · 비교 · 캔버스 · 공개 · 확대는 탭 줄 오른쪽 끝(.mk-cv-bar 안 .mk-ftb-tb 칸)에 머리 줄과 같은 라인 아이콘으로 고정. 탭 줄에 다 안 들어가면 원래 줄로 물러남
+   · 화면별 탭은 그대로 */
 (() => {
   const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ', C = '#vw-b #mk-cv > .mk-cv-bar > .mk-cv-tools > ';
   const ITEMS = [
@@ -457,7 +461,7 @@
   const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'margin', 'z-index', 'width', 'height'];
   const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
   const mini = () => document.getElementById('mk-cv-mini');
-  let pinned = new Set(), q = 0;
+  let pinned = new Set(), q = 0, noFit = '';
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
   function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
   function setI(e, k, v) { if (e.style.getPropertyValue(k) !== v || e.style.getPropertyPriority(k) !== 'important') e.style.setProperty(k, v, 'important'); }
@@ -472,6 +476,7 @@
     pinned.forEach(unpin); pinned = new Set();
     if (bar && !bar.hidden) bar.hidden = true;
     const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
+    const tb0 = v && v.querySelector('#mk-cv > .mk-cv-bar > .mk-ftb-tb'); if (tb0) tb0.remove();
     if (v && v.classList.contains('mk-ftb-on')) v.classList.remove('mk-ftb-on');
     const mm = mini(); if (mm && mm.style.getPropertyValue('bottom')) mm.style.removeProperty('bottom');
   }
@@ -516,15 +521,23 @@
     /* 화면별 탭(.mk-sx-bar) 또는 전체 화면 캔버스 탭(#mk-cv 위쪽 도구 줄)일 때만 */
     const sx = vb && vb.classList.contains('mk-sx') && vb.querySelector(':scope > .mk-sx-bar'), cvb = vb && !sx && vb.querySelector('#mk-cv > .mk-cv-bar');
     if (!v || !vis(v) || !v.getClientRects().length || !vb || !(sx || vis(cvb))) return off(v, bar);
+    /* v87: 안 들어가서 원래 줄로 물러난 뒤에는 폭이 그대로면 다시 재지 않음 — 재려고 막대 · mk-ftb-on을 켰다 끄는 것이 바뀜 감시를 다시 불러
+       디스크립션을 연 캔버스처럼 계속 안 들어가는 동안 끝없이 되풀이했음(2초에 바뀜 400번) */
+    const L0 = vb.querySelector(':scope > .vw-l'), key = [sx ? 'sx' : 'cv', vb.clientWidth, L0 ? L0.clientWidth : 0, cvb ? cvb.clientWidth : 0, innerWidth].join('|');
+    if (noFit && noFit === key) return off(v, bar);
+    noFit = '';
     if (!bar) bar = make(v);
     if (bar.dataset.mode !== (sx ? 'sx' : 'cv')) bar.dataset.mode = sx ? 'sx' : 'cv';
     if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* 단추 모양(CSS)이 바뀐 뒤에 잼 */
     vwBox(v);
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
-    const docs = found.filter(([g]) => g === 'doc').map(([, e]) => e);
+    /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음 */
+    const TBG = cvb ? ['edit', 'view', 'struct', 'doc'] : [];
+    const tbIt = found.filter(([g]) => TBG.includes(g)).map(([, e]) => e);
+    const docs = cvb ? [] : found.filter(([g]) => g === 'doc').map(([, e]) => e);
     const slots = [];
     /* inBar = false: 자료 · 공개 · 확대 묶음을 비우고(머리 줄로) 나머지만 막대에 */
-    const fill = inBar => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, gEl.dataset.g === 'doc' && !inBar ? [] : found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots)); };
+    const fill = inBar => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, TBG.includes(gEl.dataset.g) || (gEl.dataset.g === 'doc' && !inBar) ? [] : found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots)); };
     fill(true);
     if (bar.hidden) bar.hidden = false;
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
@@ -538,7 +551,16 @@
     const g0 = bar.querySelector(':scope > .mk-ftb-g'), m = (g0 && parseFloat(getComputedStyle(g0).columnGap)) || 0;
     let inBar = true;
     if (docs.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(false); }
-    if (!found.some(([g]) => g !== 'doc') || bar.offsetWidth + m * 2 > lr.width) return off(v, bar);
+    if (!found.some(([g]) => g !== 'doc') || bar.offsetWidth + m * 2 > lr.width) { noFit = key; return off(v, bar); }
+    /* v87 캔버스 탭: 탭 줄 오른쪽 끝 아이콘 줄. 넣기 전에 폭을 재서(넣었다 빼면 바뀜 감시가 되풀이) 안 들어가면 원래 줄로 */
+    let tb = cvb && cvb.querySelector(':scope > .mk-ftb-tb');
+    if (cvb && tbIt.length) {
+      const need = tbIt.reduce((t, e) => t + e.offsetWidth, 0) + m * (tbIt.length - 1);
+      const cs = getComputedStyle(cvb), other = [...cvb.children].filter(c => c !== tb).reduce((t, c) => t + c.offsetWidth, 0);
+      if (need + other + m > cvb.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) { noFit = key; return off(v, bar); }
+      if (!tb) { tb = document.createElement('span'); tb.className = 'mk-ftb-tb'; tb.setAttribute('aria-hidden', 'true'); cvb.appendChild(tb); }
+      slotsFor(tb, tbIt, slots);
+    } else if (tb) { tb.remove(); tb = null; }
     /* 막대에 다 들어가면 머리 줄은 닫기(X)만. 안 들어가면 자료 · 공개 · 확대 칸을 머리 줄 닫기 앞에 */
     const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = inBar ? [] : docs;
     let hd = act && act.querySelector(':scope > .mk-ftb-hd');
@@ -549,7 +571,7 @@
       slotsFor(hd, hs, slots);
     } else if (hd) hd.remove();
     const now = new Set();
-    slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
+    slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd || (tb && s.parentNode === tb) ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
     /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기 메뉴(.s5-menu, 원래 단추 아래로 열림) */
     const br = bar.getBoundingClientRect(), bt = br.top;
