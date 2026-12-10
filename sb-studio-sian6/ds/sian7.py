@@ -240,6 +240,13 @@ P15 = [
 ]
 
 
+# (16) v86(12/10) 채팅 이미지 '번호는 없지만 이런형태로 하는건 어때? 영역이 넓고 시원해 보이거든': 업무 목록 SB 줄을 두 줄로 —
+#      첫 줄 SB 이름, 둘째 줄 회색 'SB ID · 화면 n개'(이미 말풍선(title)에 있는 값, 새 내용 아님)
+P16 = [
+    ('<span class="mk-sbt">${esc(r.title)}</span><span class="st ${cl}">',
+     '<span class="mk-sbt">${esc(r.title)}</span><span class="mk-sbm">${esc(r.key)} · 화면 ${esc(r.n)}개</span><span class="st ${cl}">'),
+]
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -351,6 +358,10 @@ def run(outd, sian='7'):
     for a15, b15 in P15:
         assert pg.count(a15) == 1, ('편집 방법 단추 자리를 못 찾음', a15[:80], pg.count(a15))
         pg = pg.replace(a15, b15)
+    # (16) v86 업무 목록 두 줄(SB 이름 · 'SB ID · 화면 n개')
+    for a16, b16 in P16:
+        assert pg.count(a16) == 1, ('v86 업무 목록 줄 자리를 못 찾음', a16[:80], pg.count(a16))
+        pg = pg.replace(a16, b16)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
