@@ -1134,3 +1134,19 @@ html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab
    ③ 업무 목록 · 새 SB 만들기 상태 배지 바탕 덮어쓰기 뺌(위 v94 메모) */
 html body .badge§§ { font: var(--font-label-12-500) !important; letter-spacing: var(--font-label-12-500-letter-spacing) !important; }
 
+/* ── 12/10 채팅(Claude Code) '좌측에 공간이 하위 레벨이 남는 것 같아 · 라인 맞춰 줘'(업무 목록 SB 줄)
+   SB 묶음 왼쪽 세로 안내선 자리(28 + 8 들여쓰기)가 be958a6e에서 선만 지워지고 남아, SB 제목 · 코드 줄이 영역 이름보다 24 안쪽에서 시작했음
+   → 묶음 왼쪽 여백 36 → 12(= 패널 안쪽 24 − SB 줄 안 여백 12): SB 제목 · 코드 줄 왼쪽 끝 = 영역 이름 왼쪽 끝(패널 안쪽 24 선)
+   → 오른쪽도 같은 방식으로 묶음 오른쪽 여백 24 → 12: 상태 배지 오른쪽 끝은 그대로 24 선(영역 사이 선 · ∨ 끝). 고른 줄 · 마우스 올린 줄 면은 양쪽 12씩 선 밖으로
+   → 스크롤 막대 폭(--mk-sbw, v92)은 묶음 오른쪽 여백에서 먼저 빼고, 모자라면 SB 줄 안 오른쪽 여백에서 빼서 배지 끝이 늘 24 선
+   → 삭제 모드 휴지통 칸도 오른쪽 끝을 24 선에(전과 같은 자리 · v53 밀림 움직임과 동작 줄이기 설정 그대로) */
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > ul.wk-sub§§§ { margin-left: var(--space-12) !important; padding-left: 0 !important; margin-right: max(0px, calc(var(--space-12) - var(--mk-sbw, 0px))) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .mk-sbi§§§ { padding-right: min(var(--space-12), calc(var(--space-24) - var(--mk-sbw, 0px))) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§ { margin-right: 0 !important; transition: width .2s ease, margin-left .2s ease, margin-right .2s ease, opacity .15s ease, visibility 0s linear .2s !important; }
+html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§, html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§ { margin-right: min(var(--space-12), calc(var(--space-24) - var(--mk-sbw, 0px))) !important; transition: width .2s ease, margin-left .2s ease, margin-right .2s ease, opacity .15s ease .05s, visibility 0s !important; }
+@media (prefers-reduced-motion: reduce) { html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§, html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§, html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-b§§§ { transition: none !important; } }
+
+/* ===== v99 (12/10) 댓글 9763c88c '30%로 해죠 그리고 최소는 320 · 최대는 480': 오른쪽 고정 디스크립션 폭 =====
+   전: min(440, 42%) — 최대 440, 최소 없음. 지금: SB 화면 영역의 30%, 최소 320(size-40 × 8) · 최대 480(size-40 × 12).
+   영역이 720보다 좁아 아래로 내려가는 경우(@container mkvw)와 띄운 창은 그대로 */
+html body #vw-b#vw-b#vw-b.mk-sx.dsc-dock.dsc-open§§ { grid-template-columns: minmax(0, 1fr) clamp(calc(var(--size-40) * 8), 30%, calc(var(--size-40) * 12)) !important; }
