@@ -730,3 +730,23 @@ html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab.is-on:not([
 html body #viewer.mk-ftb-on #vw-b.mk-sx:not(.dsc-dock) > .flt§ { max-height: max(calc(var(--space-20) * 10), calc(100vh - var(--fy, 0px) - var(--space-20) - var(--space-24) - var(--space-16) - var(--size-control-small) - var(--toolbar-space-padding-y) * 2 - var(--space-12))) !important; }
 /* v81(12/10) 댓글 b5d2616a '이 부분 삭제'(업무 영역 화면 제목 줄에서 고른 글자 'CTR' · 'SB 1개'): 영역 코드 태그(.mk-biz-cd)와 SB 수(.mk-biz-cn)를 숨김. 제목(계약·개통)은 그대로 */
 html body #mk-biz .mk-biz-ti > :is(.mk-biz-cd, .mk-biz-cn)§ { display: none !important; }
+/* v82(12/10) 새 SB 만들기 창
+   · 댓글 8ec0d791 '이거 삭제해죠': 제목 옆 '1단계 · 아이디어 입력' 숨김(안에 붙던 'AI 질문 n'은 오른쪽 'AI 질문 n건 남음' 배지와 같은 내용이라 같이 숨김)
+   · 댓글 ebdc037c '필수 자료 뱃지 타이틀 옆으로': 머리 오른쪽 배지 묶음(필수 자료 n/4 · AI 질문 n건 남음)을 제목 바로 옆 칸(step 자리)으로. 닫기 X 자리는 그대로
+   · 댓글 52eca20f '파일 첨부는 아이콘 · 스튜디오 파일 첨부와 같은 버튼 형태': 대화 입력창 자료 첨부(label.gbtn)와 같은 둥근 32 + line/plus 18,
+     색은 그 단추와 같은 DS Button base 토큰. 고르는 형식도 같은 16종(ds/sian7.py P12)
+   · 댓글 dfcc51de '열기 다르게': 트리 상자 위쪽 줄 단추를 DS 글자 단추 '모두 펼치기 · 모두 접기'로(ds/sian7.py P12) — 줄 높이를 글자 높이로 낮춤 */
+html body #mk-new .mk-nw-h .mk-nw-step§ { display: none !important; }
+html body #mk-new .mk-nw-h > .mk-nw-end§ { grid-area: step !important; justify-content: flex-start !important; padding-left: var(--space-8) !important; padding-right: 0 !important; }
+html body #mk-new .mk-acts > button.gbtn.mk-nw-att§ { box-sizing: border-box !important; width: var(--size-32) !important; height: var(--size-32) !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center !important; border-radius: var(--radius-full) !important; border: var(--border-width-thin) solid var(--button-base-color-border-default) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--button-base-color-bg-default) !important; color: var(--button-base-color-fg-default) !important; cursor: pointer !important; }
+html body #mk-new .mk-acts > button.gbtn.mk-nw-att:hover§ { background: var(--button-base-color-bg-hover) !important; border-color: var(--button-base-color-border-hover) !important; color: var(--button-base-color-fg-hover) !important; }
+html body #mk-new .mk-acts > button.gbtn.mk-nw-att:active§ { background: var(--button-base-color-bg-pressed) !important; border-color: var(--button-base-color-border-pressed) !important; color: var(--button-base-color-fg-pressed) !important; }
+html body #mk-new .mk-acts > button.gbtn.mk-nw-att:focus-visible§ { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border) !important; outline-offset: var(--focus-ring-space-offset) !important; }
+html body #mk-new .mk-acts > button.gbtn.mk-nw-att > svg§ { display: block !important; flex: none !important; }
+html body #mk-new .mk-acts:has(> button.mk-nw-att)§ { gap: var(--space-8) !important; }
+html body .mk-nw-wbx > .mk-nw-wbh§ { padding: var(--space-12) var(--space-16) var(--space-4) !important; }
+/* v82(12/10) 댓글 b070a634 '라운드가 달라 보여서 같은 라운드로': 대문 '최근 작업 SB' 목록 상자 8 → 위 프로젝트 카드 · 스튜디오 세 패널과 같은 20(--s4-r-xl).
+   첫 줄 · 끝 줄 마우스 올림 바탕이 모서리 밖으로 나오지 않게 그 줄 단추 모서리도 안쪽 반지름(20 − 테두리)으로. 카드 안 작은 숫자 칸 · 단추(6)는 그대로 */
+html body #mk-gate .mk-gt-recent ul§ { border-radius: var(--s4-r-xl) !important; }
+html body #mk-gate .mk-gt-recent ul > li:first-child > .mk-gt-rr§ { border-top-left-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; border-top-right-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; }
+html body #mk-gate .mk-gt-recent ul > li:last-child > .mk-gt-rr§ { border-bottom-left-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; border-bottom-right-radius: calc(var(--s4-r-xl) - var(--border-width-thin)) !important; }
