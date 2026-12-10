@@ -407,11 +407,7 @@ html body #acc64-p .mk-acc-g > .acc64-h[hidden]§ { display: none !important; }
 }
 /* 댓글 44584e5a '삭제': 계정 메뉴 'BSS SB Studio 역할' 소제목 삭제(아래 역할 · 소속 팀 · 권한 · 참여 프로젝트는 그대로) — ds/sian78.js가 숨김 */
 html body #acc64-p .acc64-sec > h4[hidden]§ { display: none !important; }
-/* 댓글 5f1f8b97 '플래그 수정해죠 안보여': 톤다운 회색 배지(입력 전 · 판정 전 · 대기) 바탕이 회색 면(새 SB 만들기 머리 정보 줄 · 업무 목록 고른 줄 · 올린 줄)과
-   거의 같은 색이라 안 보였음 → 회색 면 위에서만 흰 바탕(color-bg-base). 글자색 · 모양(DS Badge basic)은 그대로 */
-html body #mk-new .mk-bar .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
-html body #drawer .mk-sbi.is-on .ds-badge__root.ds-badge--basic.ds-badge--neutral§,
-html body #drawer .mk-sbi:hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
+/* (v94 채팅 '뱃지는 우리 현재 그대로 동일하게'(포털 #c-badge): 댓글 5f1f8b97 때 회색 면 위 톤다운 배지를 흰 바탕으로 바꾸던 덮어쓰기 · 업무 목록 고른 줄 · 마우스 올림 때 바탕 바꾸기를 모두 뺌 → DS Badge 그대로) */
 /* v58(12/09) 채팅 캡처 '글자 줄이 안맞아 이런거 다 맞춰죠': 디스크립션 창(떠 있는 창 · 오른쪽 고정 둘 다) 표 글자 시작선을 창 제목 '디스크립션'(창 끝에서 24)에 맞춤.
    번호 칸(Num · 개요 · 1 · 1-1 …) 왼쪽 12 → 24 · 'Description' 머리 글자를 본문 글자 시작에 맞춤(머리 칸 왼쪽 12 → 0) · 오른쪽 끝 16 → 24.
    오른쪽 고정 창도 표를 창 끝까지(본문 양옆 24 → 0) 두어 떠 있는 창과 같은 모양. 번호 글자 폭(32) · 위아래 여백 · 기획 내용은 그대로 */
@@ -561,13 +557,9 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh 
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ { padding-left: calc(var(--space-8) - var(--space-4)) !important; padding-right: calc(var(--space-8) - var(--space-4)) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible))§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on)§ { background: var(--color-bg-neutral-muted) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 @media (hover: hover) {
   html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover§ { background: var(--color-bg-neutral-muted) !important; }
   html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
-  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
-  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 }
 
 /* v72 (12/10) 채팅 캡처 '진행 상태 페이지는 전부 단계 상세처럼': 화면 목록 확인(#mk-sl21) 맨 위 = 단계 상세 머리(제목 · 부제 · 닫기) + 단계 탭(sian78.js .mk-slx-top)
@@ -686,7 +678,6 @@ html body #acc64-p .mk-acc-g§ { background: var(--color-bg-neutral-muted) !impo
 html body #mk-new .mk-nw-h > .mk-bar§ { background: var(--color-bg-neutral-muted) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on§, html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on:hover§ { background: var(--color-bg-base) !important; }
 html body #drawer #mk-sb-tree:has(.mk-arn[aria-current="true"]) > li.wk-g.lv1:not(.fold):not(.is-empty):not(:has(.mk-arn[aria-current="true"])):not(:hover):not(:has(:focus-visible)) .mk-sbi.is-on§ { background: var(--color-bg-neutral-muted) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 html body #drawer .mk-arn .wk-gn§ { font: var(--font-title-14-600) !important; letter-spacing: var(--font-title-14-600-letter-spacing) !important; }
 
 /* v80(12/10) 채팅 '스튜디오 bg 말고 나머지 카드 BG 같은 것들을 내가 준 이미지 색(color/gray/80 · #F1F3F5 · var(--color-gray-80))으로':
@@ -770,7 +761,7 @@ html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, :is(.mk-sx-zm, .mk-cv-zm, .mk
 html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, .mk-cv-seg.mk-ftb-pin > button, .mk-ftb-vw > button):is([aria-pressed="true"], [aria-expanded="true"], .on)§ { background: var(--toggle-button-color-bg-pressed) !important; color: var(--toggle-button-color-fg-pressed) !important; }
 html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, :is(.mk-sx-zm, .mk-cv-zm, .mk-cv-seg).mk-ftb-pin > button, .mk-ftb-vw > button):disabled§ { background: transparent !important; color: var(--button-icon-only-plain-color-fg-disabled) !important; }
 html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, :is(.mk-sx-zm, .mk-cv-zm, .mk-cv-seg).mk-ftb-pin > button, .mk-ftb-vw > button) svg§ { width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
-html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, :is(.mk-sx-zm, .mk-cv-zm, .mk-cv-seg).mk-ftb-pin > button, .mk-ftb-vw > button) > span[aria-hidden="true"]:not(.ds-button__focusring, [data-part="focusRing"])§ { display: inline-flex !important; width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+html body #viewer.mk-ftb-on :is(button.mk-ftb-pin, :is(.mk-sx-zm, .mk-cv-zm, .mk-cv-seg).mk-ftb-pin > button, .mk-ftb-vw > button) > span[aria-hidden="true"]:not(.ds-button__focusring, [data-part="focusRing"], .ds-badge__root)§ { display: inline-flex !important; width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
 html body #viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm, .mk-cv-seg).mk-ftb-pin§ { display: flex !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
 html body #viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin > :is([data-sx="fit"], [data-cv="fit"])§ { width: auto !important; padding: 0 var(--space-6) !important; font: var(--font-label-14-500) !important; }
 html body #viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin > :is([data-sx="fit"], [data-cv="fit"]) > span[aria-hidden="true"]:not(.ds-button__focusring)§ { display: none !important; }
@@ -889,7 +880,6 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi.is-on§§, html body #drawer
 html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi > .mk-sbt§§ { grid-area: t !important; min-width: 0 !important; font: var(--font-label-14-600) !important; letter-spacing: var(--font-label-14-600-letter-spacing) !important; color: var(--color-fg-neutral-strongest) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi > .mk-sbm§§ { grid-area: m !important; display: block !important; min-width: 0 !important; font: var(--font-label-12-400) !important; letter-spacing: var(--font-label-12-400-letter-spacing) !important; color: var(--color-fg-neutral-faint) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi > .st§§ { grid-area: b !important; justify-self: end !important; align-self: center !important; margin: 0 !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 /* 삭제 모드: 휴지통 칸은 줄 가운데에 */
 html body #drawer #mk-sb-tree > li.wk-g.lv1 li.mk-sbl > .sb-del-b§§ { align-self: center !important; }
 
@@ -899,7 +889,7 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1 li.mk-sbl > .sb-del-b§§ { align-se
    머리 줄 아이콘과 같은 테두리 없는 라인 아이콘 28 · 아이콘 16 · 사이 8, 누르면 토글 회색 바탕 */
 html body #viewer.mk-ftb-on #mk-cv > .mk-cv-bar > .mk-ftb-tb§ { display: inline-flex !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; flex: none !important; margin-left: auto !important; }
 html body #viewer.mk-ftb-on #mk-cv > .mk-cv-bar > .mk-ftb-tb > .mk-ftb-s§ { display: block !important; flex: none !important; }
-html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button svg§, html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button > span[aria-hidden="true"]:not(.ds-button__focusring, [data-part="focusRing"])§ { width: var(--button-icon-only-medium-icon-size) !important; height: var(--button-icon-only-medium-icon-size) !important; }
+html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button svg§, html body #viewer.mk-ftb-on > .mk-ftb-vw.mk-ftb-hpin > button > span[aria-hidden="true"]:not(.ds-button__focusring, [data-part="focusRing"], .ds-badge__root)§ { width: var(--button-icon-only-medium-icon-size) !important; height: var(--button-icon-only-medium-icon-size) !important; }
 
 /* v87 갈라진 세션 게시본(1796878103-6955)에서 옮김 — 댓글 ee8ffe0b: 캔버스 탭에서는 보기 설정 4개(화면별에만 먹음)를 뺌 — JS가 hidden을 붙임 */
 html body #viewer.mk-ftb-on > .mk-ftb-vw[hidden]§ { display: none !important; }
@@ -1022,13 +1012,13 @@ html.as-boot #viewer { visibility: hidden !important; }
    ① 화면별: 화면 카드 끝이 아래 떠 있는 막대(회색 칸 아래 16 + 40)와 ✦(16 + 56)에 가려, 끝까지 스크롤해도 마지막 줄(예: '신청 등록' 단추)이 보이지 않았음
       → 화면별 스크롤 칸(.vw-l) 아래 안쪽 여백 = 16 + ✦ 56 + 16. 회색 칸 겉모양 · 막대 자리는 그대로(막대는 회색 칸 겉 아래에서 16) */
 @media (min-width: 768px) {
-  html body #shell.shell #viewer.viewer > #vw-b.mk-sx > .vw-l§§ { padding-bottom: calc(var(--space-16) * 2 + var(--size-56)) !important; }
+  html body #shell.shell #viewer.viewer > #vw-b.mk-sx > .vw-l§§ { padding-bottom: calc(var(--space-16) * 2 + var(--size-44)) !important; } /* v94: ✦ 44 */
 }
 /* ② 좁은 화면별(SB 화면 폭 720 미만, 예: 1024 창에서 대화를 닫았을 때): .vw-l이 contents라 스크롤 칸이 없고 바깥(#vw-b)은 시안 6 규칙으로 clip이라
       화면 카드 아래가 잘린 채 스크롤도 안 됐음 → 넓은 폭과 같이 .vw-l을 스크롤 칸으로(탭 줄 · 칩 줄은 제자리, 사이 16은 #vw-b와 같음, 회색 바탕 없음). 휴대폰 폭(767 이하)은 따로 정한 모양 그대로 */
 @media (min-width: 768px) {
   @container mkvw (max-width: 719.98px) {
-    html body #shell.shell #viewer.viewer > #vw-b.mk-sx > .vw-l§§ { display: flex !important; flex-direction: column !important; gap: var(--space-16) !important; flex: 1 1 auto !important; min-width: 0 !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; margin: 0 !important; padding: 0 0 calc(var(--space-16) * 2 + var(--size-56)) !important; background: none !important; border: 0 !important; border-radius: 0 !important; }
+    html body #shell.shell #viewer.viewer > #vw-b.mk-sx > .vw-l§§ { display: flex !important; flex-direction: column !important; gap: var(--space-16) !important; flex: 1 1 auto !important; min-width: 0 !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; margin: 0 !important; padding: 0 0 calc(var(--space-16) * 2 + var(--size-44)) !important; background: none !important; border: 0 !important; border-radius: 0 !important; }
   }
 }
 
@@ -1038,3 +1028,24 @@ html.as-boot #viewer { visibility: hidden !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1§§, html body #drawer #mk-sb-tree > li.wk-g.lv1:hover§§ { background-position: left var(--space-24) bottom !important; background-size: calc(100% - var(--space-24) * 2 + var(--mk-sbw, 0px)) var(--accordion-border-width) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body .mk-tt.sb-delmode #drawer #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§, html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 > .mk-arh§§ { padding-right: max(0px, calc(var(--space-16) - var(--mk-sbw, 0px))) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1 > ul.wk-sub§§ { margin-right: max(0px, calc(var(--space-24) - var(--mk-sbw, 0px))) !important; }
+
+/* ===== v94 (12/10) 댓글 8624d1bd '이 플로팅뱃지 크기 80% 줄여죠'(SB 화면 오른쪽 아래 ✦ 에이전트 대화 열기) =====
+   ✦ 56 → 44(약 80%, 크기 토큰 중 가장 가까운 값) · 아이콘 24 → 20. 같은 자리에 번갈아 나오는 스튜디오 ✦(#mk-cfab, SB 화면이 없을 때)와
+   같은 묶음에 쌓이는 보기 버튼(⚙, 떠 있는 도구 막대가 없을 때)도 같은 크기로(v44 '크기 맞추고'). 쌓을 때 사이 12는 그대로(44 + 12). 둥근 모양 · 색 · 그림자 · 자리(오른쪽 아래 24 + 16)는 그대로 */
+html body #shell.shell #viewer.viewer > .sb-vfab > .sb-fab§§, html body #shell.shell > #mk-cfab.mk-cfab§§ { width: var(--size-44) !important; height: var(--size-44) !important; }
+html body #shell.shell #viewer.viewer > .sb-vfab > .sb-fab > svg§§, html body #shell.shell > #mk-cfab.mk-cfab > svg§§ { width: var(--size-20) !important; height: var(--size-20) !important; }
+html body #shell.shell.mk-cx > section#viewer.viewer > .sb-vfab§§ { padding-bottom: calc(var(--size-44) + var(--space-12)) !important; }
+@media (max-width: 767px) {
+  html body #shell.shell > section#viewer.viewer > .sb-vfab§§ { padding-bottom: calc(var(--size-44) + var(--space-12)) !important; }
+}
+/* 떠 있는 도구 막대가 켜진 동안의 보기 버튼(작은 아이콘 단추)은 v82 모양 그대로 */
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai)§§ { width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; }
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai) > svg§§ { width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+
+/* ===== v94 (12/10) 채팅 '뱃지는 우리 현재 그대로 동일하게 사용하도록해요'(포털 v2 #c-badge) =====
+   ① SB 화면 번호 배지(.badge, 디스크립션 연결 번호): 이미 DS Badge count medium 토큰(높이 18 · 최소 폭 18 · 좌우 4 · 둥근 끝 · neutral strong 색)인데 글자만 11 → DS와 같은 label-12-500
+      (바뀐 요소 표시 빨강(.el.chg)은 DS count에 없는 색이라 그대로)
+   ② '확인 필요' 숫자 배지: 떠 있는 도구 막대 단추 안 아이콘 칸 규칙(> span[aria-hidden])이 배지에도 걸려 높이 16 → 14로 눌렸음 → 그 규칙에서 배지를 뺌(위 v82 규칙)
+   ③ 업무 목록 · 새 SB 만들기 상태 배지 바탕 덮어쓰기 뺌(위 v94 메모) */
+html body .badge§§ { font: var(--font-label-12-500) !important; letter-spacing: var(--font-label-12-500-letter-spacing) !important; }
+
