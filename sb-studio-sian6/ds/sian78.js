@@ -437,19 +437,26 @@
    · 옆 여유를 막대 아래 띄움(16) → 묶음 안 간격(toolbar-group-space-gap 8)으로 — 1280 화면(업무 목록 350)에서도 한 줄 막대에 들어가게
    · 내보내기 메뉴는 원래 단추 아래로 열림 → 막대에 있을 때는 막대 위로 엶
    · 실행 취소 · 다시 실행 아이콘(draft)이 다른 아이콘보다 작게 그려져 있던 것(10.8 × 9.5 → 12.75 × 12)은 ds/sian7.py가 아이콘 글을 바꿈 */
+/* v85(12/10) 댓글 1e0e01c6 '화면별에 동일하게 사용하고 있으니깐 같은 느낌으로' — 전체 화면 캔버스 탭도 같은 떠 있는 도구 막대.
+   · 캔버스 탭 위쪽 도구 줄(보기 방식 화면 미러 · 도형 | 연결선 표시 | − 89% + 맞춤)과 머리 줄 아이콘을 화면별과 같은 막대로. 머리 줄은 닫기(X)만
+   · 묶음: 편집 | 보기(⚙ 4개) | 보기 방식 · 연결선(새 묶음 cv) | 비교 · 캔버스 | 공개 · 확대 | 확대 · 축소
+   · 화면 미러 · 도형 = 글자 토글 두 개(켜진 쪽 토글 회색 바탕) · 연결선 표시 = 링크 아이콘 토글(포털 line/link를 CSS로 그림 — label 안에 요소를 더하면 DS 체크박스 변환이 다시 감싸 서로 되풀이함. 원래 체크박스가 그대로 동작 · 이름 · 상태)
+   · 왼쪽 아래 미니맵이 막대와 겹치면 막대 위로 올림. 막대가 캔버스 폭에 안 들어가면 화면별과 같은 차례로 물러남(자료 · 공개 · 확대 → 머리 줄 → 원래 줄) */
 (() => {
-  const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ';
+  const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ', C = '#vw-b #mk-cv > .mk-cv-bar > .mk-cv-tools > ';
   const ITEMS = [
     ['edit', H + '[data-act="ud-undo"]'], ['edit', H + '[data-act="ud-redo"]'],
     ['view', '#viewer > .mk-ftb-vw'],
+    ['cv', C + '.mk-cv-seg[aria-label="보기 방식"]'], ['cv', C + '.mk-cv-ck'],
     ['panel', B + '.dsc-tg'], ['panel', B + '.s5-qb[data-s5="q"]'], ['panel', B + '.s5-qb[data-s5="h"]'],
     ['struct', H + '[data-act="df-open"]'], ['struct', H + '[data-act="cv-open"]'],
     ['doc', B + '.mk-sx-tg[data-sx="inp"]'], ['doc', B + '.s5-outb'], ['doc', H + '.mk-lock'], ['doc', H + '#vw-max'],
-    ['zoom', B + '.mk-sx-zm'],
+    ['zoom', B + '.mk-sx-zm'], ['zoom', C + '.mk-cv-zm'],
   ];
-  const GL = { edit: '편집', view: '보기', panel: '패널', struct: '비교 · 캔버스', doc: '자료 · 공개 · 확대', zoom: '확대 · 축소' };
+  const GL = { edit: '편집', view: '보기', cv: '보기 방식 · 연결선', panel: '패널', struct: '비교 · 캔버스', doc: '자료 · 공개 · 확대', zoom: '확대 · 축소' };
   const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'margin', 'z-index', 'width', 'height'];
   const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
+  const mini = () => document.getElementById('mk-cv-mini');
   let pinned = new Set(), q = 0;
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
   function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
@@ -466,6 +473,7 @@
     if (bar && !bar.hidden) bar.hidden = true;
     const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
     if (v && v.classList.contains('mk-ftb-on')) v.classList.remove('mk-ftb-on');
+    const mm = mini(); if (mm && mm.style.getPropertyValue('bottom')) mm.style.removeProperty('bottom');
   }
   function make(v) {
     const bar = document.createElement('div'); bar.id = 'mk-ftb'; bar.setAttribute('aria-hidden', 'true'); bar.hidden = true;
@@ -505,8 +513,11 @@
     q = 0;
     const v = document.getElementById('viewer'), vb = document.getElementById('vw-b');
     let bar = v && v.querySelector(':scope > #mk-ftb');
-    if (!v || !vis(v) || !v.getClientRects().length || !vb || !vb.classList.contains('mk-sx') || !vb.querySelector(':scope > .mk-sx-bar')) return off(v, bar);
+    /* 화면별 탭(.mk-sx-bar) 또는 전체 화면 캔버스 탭(#mk-cv 위쪽 도구 줄)일 때만 */
+    const sx = vb && vb.classList.contains('mk-sx') && vb.querySelector(':scope > .mk-sx-bar'), cvb = vb && !sx && vb.querySelector('#mk-cv > .mk-cv-bar');
+    if (!v || !vis(v) || !v.getClientRects().length || !vb || !(sx || vis(cvb))) return off(v, bar);
     if (!bar) bar = make(v);
+    if (bar.dataset.mode !== (sx ? 'sx' : 'cv')) bar.dataset.mode = sx ? 'sx' : 'cv';
     if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* 단추 모양(CSS)이 바뀐 뒤에 잼 */
     vwBox(v);
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
@@ -519,6 +530,10 @@
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
     const L = vb.querySelector(':scope > .vw-l'), lr = (L && L.getClientRects().length ? L : vb).getBoundingClientRect(), vr = v.getBoundingClientRect();
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
+    /* v85 캔버스 탭: 캔버스(#mk-cv-stage)가 SB 화면 아래 여백(24)보다 위에서 끝나므로 막대 아래를 캔버스 아래에서 16 위로(화면별은 CSS 그대로) */
+    const stg0 = cvb && document.getElementById('mk-cv-stage');
+    if (stg0) setI(bar, 'bottom', 'calc(' + Math.max(0, Math.round(vr.bottom - stg0.getBoundingClientRect().bottom)) + 'px + var(--space-16))');
+    else if (bar.style.getPropertyValue('bottom')) bar.style.removeProperty('bottom');
     /* 옆 여유: 막대 양 끝과 SB 화면 끝 사이 최소 = 묶음 안 간격(toolbar-group-space-gap) */
     const g0 = bar.querySelector(':scope > .mk-ftb-g'), m = (g0 && parseFloat(getComputedStyle(g0).columnGap)) || 0;
     let inBar = true;
@@ -537,7 +552,13 @@
     slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
     /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기 메뉴(.s5-menu, 원래 단추 아래로 열림) */
-    const bt = bar.getBoundingClientRect().top;
+    const br = bar.getBoundingClientRect(), bt = br.top;
+    /* v85 캔버스 탭: 왼쪽 아래 미니맵이 막대와 가로로 겹치면 막대 위(사이 = 묶음 안 간격)로 올림 */
+    const mm = cvb && mini(), stg = mm && document.getElementById('mk-cv-stage');
+    if (mm && stg) {
+      const r = mm.getBoundingClientRect(), up = r.right > br.left && r.left < br.right ? Math.round(stg.getBoundingClientRect().bottom - bt + m) + 'px' : '';
+      if (up) setI(mm, 'bottom', up); else if (mm.style.getPropertyValue('bottom')) mm.style.removeProperty('bottom');
+    }
     const om = document.querySelector('.s5-menu:not([hidden])'), ob = v.querySelector(B + '.s5-outb');
     if (om && inBar && ob && ob.classList.contains('mk-ftb-pin')) {
       const r = om.getBoundingClientRect(); if (r.bottom > bt - 4) { const t = Math.max(8, Math.round(bt - 8 - r.height)) + 'px'; if (om.style.top !== t) om.style.top = t; }
