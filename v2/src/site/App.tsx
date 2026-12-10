@@ -24,7 +24,7 @@ import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
 import { GlossaryPage } from './pages/GlossaryPage';
 import { SbPatternPage } from './pages/SbPatternPage';
-import { SbMapPage } from './pages/SbMapPage';
+import { DsMapPage } from './pages/DsMapPage';
 import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
 
@@ -146,7 +146,8 @@ export function App() {
     page = <GuidePage key={route} id={route.slice(2)} />;
     withUpdated = false;
   }
-  else if (route === 'sb-map') page = <SbMapPage />;
+  else if (route === 'sb-map') redirect = 'ds-map';
+  else if (route === 'ds-map') page = <DsMapPage />;
   else if (sbPattern(route)) {
     // SB라이브러리 › 블록 › 등록 UI 패턴
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;

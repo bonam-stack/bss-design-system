@@ -657,10 +657,10 @@
       "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
     },
     {
-      "code": "sb-map",
+      "code": "ds-map",
       "flag": "new",
       "at": "2026-12-10",
-      "note": "매핑표(2뎁스, 거버넌스 옆): SB 블록 50개마다 미리보기 · SB라이브러리 Figma 키(미등록) · DS라이브러리 바탕 블록과 컴포넌트 Figma 키 · AI 설명글(복사 · 전체 복사 · JSON)"
+      "note": "매핑표(2뎁스, 거버넌스 옆) · DS라이브러리 중심: DS 컴포넌트 · 블록 60개마다 Figma 키 · SB라이브러리 겹침(겹침 있음 · SB에서 씀 · SB에 없음) · AI 설명글, 아래에 SB에만 있는 것 10개. AI 규칙 묶음에 mapping.md(가장 먼저 읽기) 추가"
     }
   ]
 }

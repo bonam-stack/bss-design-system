@@ -922,3 +922,25 @@ table.sbm { border-collapse: collapse; min-width: 1500px; width: 100%; font-size
 .sbm-role { font-size: 11px; color: var(--fg-muted); }
 .sbm-ai { min-width: 420px; }
 .sbm-ai pre { margin: 0 0 8px; white-space: pre-wrap; font: 12px/1.6 var(--mono, monospace); color: var(--fg); max-height: 236px; overflow: auto; }
+/* 매핑표 DS 중심: 요약 숫자 · 겹침 상태 표시 · 컴포넌트 미리보기 */
+.sbm-sum3 { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.sbm-sum3 span { padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; color: var(--fg-muted); }
+.sbm-sum3 b { font-size: 18px; color: var(--fg); margin-right: 4px; }
+.sbm-sum3 .warn { background: var(--warn-bg); border-color: transparent; color: var(--warn-fg); }
+.sbm-sum3 .warn b { color: var(--warn-fg); }
+.sbm-thumb--ds { height: 150px; display: flex; align-items: center; justify-content: center; padding-top: 22px; box-sizing: border-box; background: var(--bg-subtle); }
+.sbm-pv:has(.sbm-thumb--ds), .sbm-thumb--ds { width: 240px; }
+.sbm-cthumb { display: flex; align-items: center; justify-content: center; max-width: 360px; max-height: 190px; overflow: hidden; zoom: .6; transform: translateZ(0); pointer-events: none; }
+.sbm-none { color: var(--fg-muted); font-size: 13px; }
+.sbm-code { display: block; color: var(--fg-muted); font-size: 12px; margin-bottom: 6px; }
+.sbm-st { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sbm-st--overlap { background: var(--warn-bg); color: var(--warn-fg); }
+.sbm-st--used { background: var(--ok-bg); color: var(--ok-fg); }
+.sbm-st--none { background: var(--bg-subtle); color: var(--fg-muted); }
+.sbm-ov { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+.sbm-ov li { display: flex; flex-direction: column; }
+.sbm-ids { display: flex; flex-wrap: wrap; gap: 4px 10px; max-width: 280px; font-size: 13px; }
+.sbm-more { padding: 0; border: 0; background: none; color: var(--fg-muted); font: inherit; text-decoration: underline; cursor: pointer; }
+.sbm tr.is-overlap > td:first-child { box-shadow: inset 3px 0 0 var(--warn-fg); }
+.sbm--only { min-width: 1100px; }
+.sbm-h2 { margin-top: 40px; }

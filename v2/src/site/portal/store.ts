@@ -2,6 +2,7 @@
 // 담당자가 고치면 초안 → 미리보기 확인 → 배포 요청 → 관리자가 운영 서버에 배포(정기 · 수동)하면 버전이 오르고 SB Studio가 읽는 게시본이 바뀐다.
 // 저장은 이 브라우저의 localStorage (POC). 게시본 = 저장소 JSON(기준) + 게시된 변경(pub).
 // 바뀔 때마다 subscribe한 화면(useSyncExternalStore)이 다시 그려진다.
+import sbMap from '../../../catalog/sb-ds-map.json';
 import { convertFromUrl, diffComponent } from './portal-core.js';
 import { extractFromUrl } from '../figma';
 import { clearBig, getBig, loadBig, putBig } from './bigstore';
@@ -43,7 +44,8 @@ export const canEdit = (role: Role, type: EditType) => (SHARED[type] || [EDITOR[
 export type SbDomain = 'func' | 'bo';
 export const SB_DOMAINS: SbDomain[] = ['func', 'bo'];
 export const SB_GROUP: Record<SbDomain, string> = { func: '기능 블록', bo: 'BO 블록' };
-const SB_DOMAIN: Record<string, SbDomain> = { 'b-gnb': 'func', 'b-lnb': 'func' };
+// 카탈로그 블록 중 SB라이브러리에 두는 것 (catalog/sb-ds-map.json · AI 규칙 묶음 mapping.md도 같은 목록)
+const SB_DOMAIN = (sbMap as { sbBlocks: Record<string, SbDomain> }).sbBlocks;
 export const sbDomain = (i: { kind: string; code: string; domain?: SbDomain }): SbDomain | null => (i.kind !== 'block' ? null : SB_DOMAIN[i.code] || (/^tb-/.test(i.code) ? i.domain || 'func' : null));
 export const isSb = (i: { kind: string; code: string }) => !!sbDomain(i);
 /** 블록 성격 (슬롯 · 모듈 정의 이름 기준). 공통 · 기능 · BO 블록이 같은 분류를 써서 서로 비교 · 승격 판단을 한다 */

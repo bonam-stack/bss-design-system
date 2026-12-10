@@ -121,8 +121,8 @@ export function sections(role: Role): Section[] {
         ['figma-guide', 'Figma 작성 기준', 'UI 가이드라인'],
       ],
     ],
-    // 매핑표 (2뎁스, 거버넌스 옆): SB 블록 ↔ DS라이브러리 · SB라이브러리 Figma 키 · AI 설명글
-    ['map', '매핑표', [['sb-map', 'SB 블록 매핑표']]],
+    // 매핑표 (2뎁스, 거버넌스 옆): DS라이브러리 중심 — DS 컴포넌트 · 블록마다 SB라이브러리 겹침 · 쓰는 블록 · AI 설명글 (AI가 가장 먼저 읽는 표)
+    ['map', '매핑표', [['ds-map', 'DS ↔ SB 매핑표']]],
     ['mine', 'Workboard', [['workboard', 'Workboard']]],
   ];
   if (role === 'ux') S.push(['work', 'UX 편집', [['ux-edit', '기준 편집'], ['sb-edit', 'SB library 편집'], ['my', '내 변경'], ['promo', '승격 심사']]]);
