@@ -101,6 +101,8 @@
     if (!ic) b.insertBefore(slot('mk-acc-ic ds-button__iconslot', 'user'), lb);
     if (!cv) b.insertBefore(slot('mk-acc-cv ds-button__trailing', 'chev'), lb.nextSibling);
     b.classList.add('mk-acc-pill');
+    /* v73(12/10) 댓글 fd896c63 '여백은 상하좌우 동일하게': GNB 틀(높이 48 · 안쪽 4) 안 계정 단추를 DS round large(40)로 — medium(36)은 위아래 6 · 옆 4로 달랐음 */
+    if (b.classList.contains('ds-button--medium')) b.classList.replace('ds-button--medium', 'ds-button--large');
   }
   var RD = /다운로드/, RU = /업로드|파일 선택/;
   function fi() {
