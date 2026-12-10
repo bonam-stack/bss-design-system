@@ -392,7 +392,7 @@ html body #acc64-p .mk-acc-g > .acc64-h[hidden]§ { display: none !important; }
    - 좁은 화면(767 이하 겹침 서랍)은 그대로 */
 :root { --mk-sp20: var(--space-20); }
 @media (min-width: 768px) {
-  html body #shell.shell§ { --space-20: var(--space-24); --s4-hd: calc(var(--space-24) * 2 + var(--size-control-xlarge)); --s4-gap-b: var(--space-24); --mk-lw: calc(320px + var(--space-24) * 2); }
+  html body #shell.shell§ { --space-20: var(--space-24); --s4-hd: calc(var(--space-24) * 2 + var(--size-control-xlarge)); --s4-gap-b: var(--space-24); --mk-lw: calc(var(--mk-lp, 350px) + var(--space-24) * 2); }
   html body #shell.shell *§ { --space-20: var(--mk-sp20); }
   html body #shell.shell :is(#main, #main > header.top, #drawer, #viewer, #stpanel, #mk-sl21, #mk-biz, #view-chat, .gbtn)§ { --space-20: var(--space-24); }
   html body #shell.shell :is(#main > header.top, #drawer, #viewer, #stpanel, #mk-sl21, #mk-biz, #view-chat, .gbtn) *§ { --space-20: var(--mk-sp20); }
@@ -815,3 +815,8 @@ html body #shell.shell > #mk-ia.mk-ia§ { margin: 0 var(--space-24) var(--space-
   html body .pt7:not(.lg55)§ { top: var(--s4-hd) !important; left: var(--space-10) !important; right: var(--space-10) !important; bottom: var(--space-20) !important; }
   html body #shell.shell > #mk-ia.mk-ia§ { margin: 0 var(--space-10) var(--space-20) !important; }
 }
+
+/* ===== v83 (12/10) ===== */
+/* 댓글 1f4a56e9 '업무목록 … 최소 350은 해야할것같아': 업무 목록 흰 패널 기본 · 최소 350(전 기본 320 · 실제 최소 152), 최대 560.
+   - 열 폭 --mk-lw = 패널 --mk-lp(기본 350) + 바깥 여백 24 × 2 — v57 규칙(위)에서 계산. 끌면 JS가 인라인 --mk-lp(패널 폭)를 씀
+   - 에이전트 대화 칸(320) · 좁은 화면(767 이하 겹침 서랍 320)은 그대로 */

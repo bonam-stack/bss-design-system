@@ -185,6 +185,42 @@ P10 = [
 ]
 
 
+# v83(12/10) 댓글 1f4a56e9 '업무목록 min width … 최소 350은 해야할것같아': 업무 목록 폭 끌기의 최소 · 최대를 흰 패널 폭 기준으로(전에는 바깥 여백 포함 열 폭)
+P13 = [
+    ("""  const MIN = 200;
+  const maxW = () => Math.max(MIN, Math.min(560, Math.round(window.innerWidth * 0.5)));
+  const setW = w => {
+    if (w == null) { shell.style.removeProperty('--mk-lw'); put(LS.lw, null); }
+    else { w = Math.round(Math.max(MIN, Math.min(maxW(), w))); shell.style.setProperty('--mk-lw', w + 'px'); put(LS.lw, String(w)); }
+    rs.setAttribute('aria-valuenow', String(Math.round(dr.getBoundingClientRect().width)));
+  };
+  rs.setAttribute('aria-valuemin', String(MIN));
+  rs.setAttribute('aria-valuemax', '560');
+  const saved = +get(LS.lw, 0); if (saved) setW(saved);""",
+     """  /* v83(12/10) 댓글 1f4a56e9('업무목록 최소 350은 해야할것같아'): 최소 · 최대를 열 폭(바깥 여백 24 × 2 포함)이 아니라 흰 패널 폭에 검.
+     패널 최소 350 · 최대 560(열은 화면 폭 절반 이하) · 기본 350(CSS: 열 폭 --mk-lw = 패널 --mk-lp + 여백). 끌기 · 방향키 · 저장 값 모두 패널 폭.
+     전에는 200 · 560이 열 폭에 걸려 실제 패널이 152 ~ 512였고, 방향키는 패널 폭을 열 폭으로 넘겨 누르면 48 줄던 것도 함께 고침.
+     저장 키를 바꿈 — 열 폭으로 저장된 옛 값은 버리고 모두 기본 350에서 시작 */
+  const MIN = 350, MAX = 560, LW = LS.lw + '-p';
+  put(LS.lw, null);
+  const gut = () => { const c = parseFloat(getComputedStyle(shell).gridTemplateColumns), w = dr.getBoundingClientRect().width; return c > w && w > 0 ? c - w : 48; };
+  const maxW = () => Math.max(MIN, Math.min(MAX, Math.round(window.innerWidth * 0.5) - gut()));
+  const setW = w => {
+    if (w == null) { shell.style.removeProperty('--mk-lp'); put(LW, null); }
+    else { w = Math.round(Math.max(MIN, Math.min(maxW(), w))); shell.style.setProperty('--mk-lp', w + 'px'); put(LW, String(w)); }
+    rs.setAttribute('aria-valuenow', String(Math.round(dr.getBoundingClientRect().width)));
+  };
+  rs.setAttribute('aria-valuemin', String(MIN));
+  rs.setAttribute('aria-valuemax', String(MAX));
+  const saved = +get(LW, 0); if (saved) setW(saved);"""),
+    ("""    const left = shell.getBoundingClientRect().left;
+    const mv = ev => setW(ev.clientX - left);""",
+     """    /* v83: 패널 폭으로 끎 — 누른 자리와 패널 오른쪽 끝의 차이를 지켜 끌기 시작할 때 튀지 않게 */
+    const r0 = dr.getBoundingClientRect(), off = e.clientX - r0.right;
+    const mv = ev => setW(ev.clientX - off - r0.left);"""),
+]
+
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -284,6 +320,10 @@ def run(outd, sian='7'):
     for a12, b12 in P12:
         assert pg.count(a12) == 1, ('v82 자리를 못 찾음', a12[:80], pg.count(a12))
         pg = pg.replace(a12, b12)
+    # (13) v83(12/10) 댓글 1f4a56e9 업무 목록 최소 폭 350(패널 기준)
+    for a13, b13 in P13:
+        assert pg.count(a13) == 1, ('v83 자리를 못 찾음', a13[:80], pg.count(a13))
+        pg = pg.replace(a13, b13)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
