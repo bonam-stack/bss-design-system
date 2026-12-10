@@ -257,89 +257,23 @@ P17 = [
      "      if (e.key === 'ArrowLeft') { e.preventDefault(); setCW(w + 16); }\n      else if (e.key === 'ArrowRight') { e.preventDefault(); setCW(w - 16); }\n      else if (e.key === 'Enter') { e.preventDefault(); setCW(null); }\n    });\n    shell.addEventListener('pointermove', e => { if (!shell.classList.contains('mk-cdrag')) shell.classList.toggle('mk-crs-gap', inGap(e)); });\n    shell.addEventListener('pointerleave', () => { if (!shell.classList.contains('mk-cdrag')) shell.classList.remove('mk-crs-gap'); });\n    shell.addEventListener('pointerdown', e => { if (e.button === 0 && inGap(e)) { shell.classList.add('mk-crs-gap'); drag(shell, e); } });\n    shell.addEventListener('dblclick', e => { if (inGap(e)) setCW(null); });\n"),
 ]
 
-# (18) v88(12/10 댓글 5d0c3a77 '편집가능하게 부탁해' — 화면별 화면 정보 표 '화면 ID' BO-MNG-ETC-PG001): 화면 ID 바꾸기
-#      SB 이름 바꾸기(ds/patch6.py 20 · 74c13938)와 같은 모양 · 같은 동작: 연필 → 그 자리 입력 칸(DS TextField small) + 취소 · 저장(small) · Enter 저장 · Esc 취소
-#      저장 = 화면에 보이는 화면 ID만 바꿈(sc.mkIdOv). 화면을 찾는 열쇠(sc.id — 디스크립션 · 확인 필요 · 연결선 · 케이스가 씀)는 그대로라 기록이 끊기지 않음.
-#      화면 ID를 보이는 곳(화면 정보 표 · 화면 카드 배지 · 툴팁 · 전체 화면 캔버스 노드)은 모두 mkCodeOf를 거쳐서 함께 바뀜
-P18_AT = "  renderViewer = function () { const r = _rvNM.apply(this, arguments); nmPaint(); return r; };"
-P18_JS = r"""
-  /* ── 시안 A · B v88(12/10 댓글 5d0c3a77): 화면 정보 표 '화면 ID' 바꾸기(ds/sian7.py P18) — SB 이름 바꾸기와 같은 모양 · 동작 */
-  const ID = { on: false, sc: null };
-  function idOv() {
-    if (typeof mkCodeOf !== 'function' || mkCodeOf.mkOrig) return;
-    const o = mkCodeOf, f = function (sc) { return sc && sc.mkIdOv ? sc.mkIdOv : o(sc); }; f.mkOrig = o;
-    mkCodeOf = f; /* 전역 함수 — 화면 ID를 보이는 곳(codeOf)이 모두 이 이름으로 부름 */
-  }
-  const idDd = () => { const dt = [...document.querySelectorAll('#vw-b .mk-sx-info dt')].find(x => x.textContent.trim() === '화면 ID'); return dt ? dt.nextElementSibling : null; };
-  const idSc = () => (S && S.viewer && S.screens && S.screens[S.active]) || null;
-  /* 표 한 칸이라 폭이 좁음 — 취소 · 저장은 글자 단추 대신 DS 아이콘 단추(small 28×28, ✕ base · ✓ accent — DS 아이콘 단추에는 primary가 없음)로 입력 칸 폭을 확보. 이름은 aria-label */
-  const idBtn = (app, label, k, ic) => window.DSM ? DSM.button({ type: 'icon', app, size: 'small', aria: label, icon: ic, attrs: `data-mk-id="${k}" title="${label}"` }) : `<button type="button" data-mk-id="${k}">${label}</button>`;
-  function idPaint() {
-    idOv();
-    const dd = idDd(), sc = idSc();
-    if (ID.on && (!sc || sc !== ID.sc)) idClose(false);
-    if (!dd || !sc || ID.on || !mkCanEdit() || dd.querySelector('.mk-id-bw')) return;
-    const w = document.createElement('span'); w.className = 'mk-id-bw';
-    w.innerHTML = window.DSM ? DSM.button({ type: 'iconPlain', size: 'medium', aria: '화면 ID 바꾸기', icon: 'line/edit', attrs: 'data-mk-id="edit" title="화면 ID 바꾸기"' }) : '<button type="button" data-mk-id="edit" aria-label="화면 ID 바꾸기">✎</button>';
-    if (dd.firstChild) dd.firstChild.after(w); else dd.appendChild(w); /* 화면 ID 글자 바로 뒤(케이스 지정 · 하위 화면 안내 앞) */
-  }
-  function idOpen() {
-    const dd = idDd(), sc = idSc(); if (!dd || !sc || ID.on) return;
-    if (!mkCanEdit()) { toast('화면 ID를 바꿀 권한이 없습니다.'); return; }
-    idOv();
-    ID.on = true; ID.sc = sc;
-    const f = window.DSM ? DSM.field('text', { size: 'small', value: mkCodeOf(sc), placeholder: '화면 ID', attrs: 'id="mk-id-in" maxlength="60" aria-label="화면 ID" autocomplete="off" spellcheck="false"' })
-      : `<input id="mk-id-in" maxlength="60" aria-label="화면 ID" value="${esc(mkCodeOf(sc))}">`;
-    /* 칸 안 원래 내용(화면 ID 글자 · 연필 · 케이스 지정)은 지우지 않고 감싸 숨김 — 지우면 케이스 지정을 붙이는 쪽이 다시 붙여 두 줄이 됨 */
-    const v = document.createElement('span'); v.className = 'mk-id-v'; while (dd.firstChild) v.appendChild(dd.firstChild);
-    dd.appendChild(v); dd.classList.add('mk-id-on');
-    dd.insertAdjacentHTML('beforeend', `<span class="mk-id-ed" role="group" aria-label="화면 ID 바꾸기"><span class="mk-id-f">${f}</span><span class="mk-id-a">${idBtn('base', '취소', 'cancel', 'line/close')}${idBtn('accent', '저장', 'save', 'line/check')}</span></span>`);
-    const i = document.getElementById('mk-id-in'); if (i) { i.focus({ preventScroll: true }); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) { } }
-  }
-  function idClose(back) {
-    const dd = document.querySelector('#vw-b .mk-sx-info dd.mk-id-on');
-    if (dd) { const ed = dd.querySelector(':scope > .mk-id-ed'), v = dd.querySelector(':scope > .mk-id-v'); if (ed) ed.remove(); if (v) { while (v.firstChild) dd.insertBefore(v.firstChild, v); v.remove(); } dd.classList.remove('mk-id-on'); }
-    ID.on = false; ID.sc = null;
-    if (back) { idPaint(); const b = document.querySelector('#viewer [data-mk-id="edit"]'); if (b) b.focus({ preventScroll: true }); }
-  }
-  function idErr(msg) {
-    const i = document.getElementById('mk-id-in'); if (!i) return;
-    const g = i.closest('.ds-text-field__root'), w = g && g.firstElementChild; let hp = document.getElementById('mk-id-help');
-    if (!msg) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (hp) hp.remove(); return; }
-    i.setAttribute('aria-invalid', 'true');
-    if (!hp && w) { w.insertAdjacentHTML('beforeend', '<div id="mk-id-help" data-part="helperText"><div><span data-part="text"></span></div></div>'); hp = document.getElementById('mk-id-help'); }
-    if (hp) hp.querySelector('[data-part="text"]').textContent = msg;
-    i.setAttribute('aria-describedby', 'mk-id-help'); i.focus({ preventScroll: true });
-  }
-  function idSave() {
-    const i = document.getElementById('mk-id-in'), sc = ID.sc; if (!i || !sc || !S) return;
-    const v = i.value.trim().replace(/\s+/g, '');
-    if (!v) { idErr('화면 ID 입력 필요'); return; }
-    if (v === mkCodeOf(sc)) { idClose(true); return; }
-    if (S.screens.some(o => o !== sc && (mkCodeOf(o) === v || o.id === v))) { idErr('같은 화면 ID 있음'); return; }
-    const o = mkCodeOf.mkOrig ? mkCodeOf.mkOrig(sc) : sc.id;
-    if (v === o) delete sc.mkIdOv; else sc.mkIdOv = v;
-    ID.on = false; ID.sc = null;
-    renderViewer();
-    idPaint();
-    const b = document.querySelector('#viewer [data-mk-id="edit"]'); if (b) b.focus({ preventScroll: true });
-    toast(`화면 ID 변경 · ${v}`);
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('#viewer [data-mk-id]'); if (!b) return;
-    const k = b.dataset.mkId; if (k === 'edit') idOpen(); else if (k === 'save') idSave(); else if (k === 'cancel') idClose(true);
-  });
-  window.addEventListener('keydown', e => {
-    if (!ID.on || !e.target || e.target.id !== 'mk-id-in') return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); idClose(true); return; }
-    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); e.stopImmediatePropagation(); idSave(); return; }
-    if (e.key !== 'Tab') e.stopImmediatePropagation(); /* 입력 중 글자 · 화살표 · Ctrl+Z가 SB 화면 단축키로 넘어가지 않게 */
-  }, true);
-  document.addEventListener('input', e => { if (e.target && e.target.id === 'mk-id-in' && e.target.getAttribute('aria-invalid')) idErr(''); });
-  /* 화면 정보 표는 화면별 꾸미기(decorate)가 따로 그림 → 그려진 뒤 연필을 붙임(이미 있으면 그대로 — 바뀜 감시가 되풀이하지 않음) */
-  let idQ = 0;
-  new MutationObserver(() => { if (!idQ) idQ = requestAnimationFrame(() => { idQ = 0; idPaint(); }); }).observe(document.getElementById('viewer') || document.body, { childList: true, subtree: true });"""
-P18 = [(P18_AT, P18_AT + P18_JS)]
+# (19) v89(12/10) — 갈라진 세션 게시본(1796881066-67a4)의 index.html 바뀐 곳을 그대로 옮김(소스가 이 브랜치에 없어 게시본에서 가져옴, 5곳)
+#      · 댓글 5d0c3a77 '편집가능하게 부탁해': 화면 정보 표 '화면 ID' 바꾸기 — 연필 → DS TextField small + 취소 · 저장, Enter 저장 · Esc 취소,
+#        보이는 ID만 S.mkIdEd(원래 ID → 새 ID)에 저장(sc.id는 연결 열쇠라 그대로), 케이스 화면은 원본 ID를 따라 바뀜, 빈 값 · 허용 밖 글자 · 케이스 끝자리 · 중복 막음
+#        칩 이름 · 표의 케이스 · 하위 화면 원본 · 확인 필요 머리 · 케이스 발급 알림도 바뀐 ID(codeOf · mkCodeOf)로
+#      · 채팅(협업자 SB에 이름 연필 · 케이스 지정이 보이던 것): 목록 선택 알림(mk:sb) 뒤 편집 권한 판정이 그린 때와 다르면 SB 화면을 다시 그림
+#      이 세션이 먼저 만든 화면 ID 바꾸기(P18, v88)는 이것과 겹쳐 뺌
+P19 = [('      + `<div class="mk-sx-chips">${list.map(x => `<button type="button" class="${x.i === S.active ? \'on\' : \'\'}" data-act="screen" data-i="${x.i}">${e_(x.sc.id)} · ${x.n}</button>`).join(\'\')}</div></div>`;\n', '      + `<div class="mk-sx-chips">${list.map(x => `<button type="button" class="${x.i === S.active ? \'on\' : \'\'}" data-act="screen" data-i="${x.i}">${e_(codeOf(x.sc))} · ${x.n}</button>`).join(\'\')}</div></div>`;\n'), ("      + `<div><dt>적용 채널</dt><dd>BSS 백오피스(PC Web)</dd></div><div><dt>화면 ID</dt><dd>${e_(codeOf(sc))}${c ? ` <span>· ${e_(c.base)} 케이스</span>` : p ? ` <span>· ${e_(p.id)} 하위 화면</span>` : ''}</dd></div></dl>`;\n", "      + `<div><dt>적용 채널</dt><dd>BSS 백오피스(PC Web)</dd></div><div><dt>화면 ID</dt><dd>${e_(codeOf(sc))}${c ? ` <span>· ${e_(codeOf(S.screens.find(x => x.id === c.base) || { id: c.base }))} 케이스</span>` : p ? ` <span>· ${e_(codeOf(p))} 하위 화면</span>` : ''}</dd></div></dl>`;\n"), ('    return `<section class="mk-sx-q" aria-label="이 화면 확인 필요 목록"><div class="mk-sx-sh"><b>확인 필요 ${q.length}</b><span>${e_(sc.id)}</span></div><ol>`\n', '    return `<section class="mk-sx-q" aria-label="이 화면 확인 필요 목록"><div class="mk-sx-sh"><b>확인 필요 ${q.length}</b><span>${e_(codeOf(sc))}</span></div><ol>`\n'), ('    toast(`케이스 ID 발급 · ${mkCaseCode(base.id, seq)}`);\n', '    toast(`케이스 ID 발급 · ${mkCodeOf(sc)}`); /* v89: 원본 화면 ID를 바꿨으면(S.mkIdEd) 바뀐 ID로 */\n'), ('  };\n  watch();\n', '  };\n  watch();\n})();\n\n/* v89(12/10) 댓글 5d0c3a77 \'편집가능하게 부탁해\'(SB 화면 › 화면 정보 표 \'화면 ID\')\n   SB 이름 바꾸기(시안 6 s6-nm)와 같은 방식: 값 뒤 연필(DS Button iconPlain) → 그 칸에서 DS Text Field small + 취소 · 저장, Enter 저장 · Esc 취소, 커서는 글자 끝\n   - 편집 권한자(소유자 · 관리자, mkCanEdit)만 연필. 협업자 · 조회는 지금처럼 글자만\n   - 케이스 화면(-C02 …)은 원본 화면 ID + 케이스 번호로 정해지는 값이라 연필 없음 → 원본 화면 ID를 바꾸면 그 케이스 ID도 따라 바뀜\n   - 화면 ID(sc.id)는 화면 연결 · 디스크립션 · 케이스 지정의 열쇠라 그대로 두고, 보이는 ID만 SB 상태(S.mkIdEd = { 원래 ID: 새 ID }, 케이스 ID S.mkCase와 같은 곳)에 저장\n     → 화면 카드 배지 · 화면 목록 · 전체 화면 캔버스 · 이 표가 함께 바뀜(모두 mkCodeOf를 거침)\n   - 검사: 빈 값 · 영문/숫자/-/_ 밖 글자 · 케이스 ID 끝자리(-C01 꼴) · 다른 화면과 같은 ID. 영문은 대문자로 맞춤. 원래 ID로 되돌리면 저장 값 지움 */\n(function () {\n  var ID = { on: false, sid: null, v: \'\', foc: false };\n  var RX = /^[A-Z0-9][A-Z0-9_-]*$/, CASE = /-C\\d{2,}$/;\n  function map() { return (S && S.mkIdEd) || {}; }\n  function idOf(id) { var m = map(); return Object.prototype.hasOwnProperty.call(m, id) ? m[id] : id; }\n  var _code = mkCodeOf;\n  mkCodeOf = function (sc) { if (!sc) return _code(sc); var c = mkCaseOf(sc); return c ? mkCaseCode(idOf(c.base), c.seq) : idOf(sc.id); };\n  window.mkIdOf = function (sc) { return sc ? idOf(sc.id) : \'\'; };\n  var esc = function (t) { return String(t == null ? \'\' : t).replace(/[&<>"\']/g, function (c) { return { \'&\': \'&amp;\', \'<\': \'&lt;\', \'>\': \'&gt;\', \'"\': \'&quot;\', "\'": \'&#39;\' }[c]; }); };\n  function cur() { return S && S.viewer && S.screens && S.screens.length ? S.screens[S.active] || null : null; }\n  function cell() {\n    var d = [].filter.call(document.querySelectorAll(\'#vw-b .mk-sx-info > div\'), function (x) { var t = x.querySelector(\'dt\'); return t && t.textContent.trim() === \'화면 ID\'; })[0];\n    return d ? d.querySelector(\'dd\') : null;\n  }\n  function canEd(sc) { return !!sc && typeof mkCanEdit === \'function\' && mkCanEdit() && !mkCaseOf(sc); }\n  function btn(app, label, k) { return window.DSM ? DSM.button({ type: \'square\', app: app, size: \'small\', label: label, attrs: \'data-s6-id="\' + k + \'"\' }) : \'<button type="button" data-s6-id="\' + k + \'">\' + label + \'</button>\'; }\n  function edHTML() {\n    var f = window.DSM ? DSM.field(\'text\', { size: \'small\', value: ID.v, placeholder: \'화면 ID\', attrs: \'id="s6-id-in" maxlength="40" aria-label="화면 ID" autocomplete="off" spellcheck="false"\' })\n      : \'<input id="s6-id-in" maxlength="40" aria-label="화면 ID" value="\' + esc(ID.v) + \'">\';\n    return \'<span class="s6-id" role="group" aria-label="화면 ID 바꾸기"><span class="s6-id-f">\' + f + \'</span><span class="s6-id-a">\' + btn(\'base\', \'취소\', \'cancel\') + btn(\'primary\', \'저장\', \'save\') + \'</span></span>\';\n  }\n  function paint() {\n    var dd = cell(), sc = cur();\n    if (ID.on && (!sc || sc.id !== ID.sid || !canEd(sc))) { ID.on = false; ID.foc = false; }\n    if (!dd) return;\n    if (ID.on) {\n      if (!dd.classList.contains(\'s6-id-on\') || !dd.querySelector(\'#s6-id-in\')) {\n        dd.classList.add(\'s6-id-on\'); dd.innerHTML = edHTML();\n        if (ID.foc) { var i = document.getElementById(\'s6-id-in\'); if (i) { i.focus({ preventScroll: true }); var n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) { } } }\n      }\n      return;\n    }\n    if (dd.classList.contains(\'s6-id-on\')) return; /* 닫을 때는 renderViewer가 표를 새로 그림 */\n    var has = dd.querySelector(\':scope > .s6-id-bw\');\n    if (!canEd(sc)) { if (has) has.remove(); return; }\n    if (has) return;\n    var b = window.DSM ? DSM.button({ type: \'iconPlain\', size: \'medium\', aria: \'화면 ID 바꾸기\', icon: \'line/edit\', attrs: \'data-s6-id="edit" title="화면 ID 바꾸기"\' })\n      : \'<button type="button" data-s6-id="edit" aria-label="화면 ID 바꾸기">✎</button>\';\n    var w = document.createElement(\'span\'); w.className = \'s6-id-bw\'; w.innerHTML = b;\n    var t = dd.firstChild; if (t && t.nodeType === 3) t.after(w); else dd.prepend(w);\n  }\n  function open() {\n    var sc = cur(); if (!sc || ID.on) return;\n    if (!canEd(sc)) { toast(mkCaseOf(sc) ? \'케이스 화면 ID는 원본 화면 ID를 바꾸면 따라 바뀝니다.\' : \'화면 ID를 바꿀 권한이 없습니다.\'); return; }\n    ID.on = true; ID.sid = sc.id; ID.v = mkCodeOf(sc); ID.foc = true;\n    paint();\n  }\n  function close(back) {\n    ID.on = false; ID.foc = false;\n    renderViewer();\n    if (back) { var b = document.querySelector(\'#vw-b [data-s6-id="edit"]\'); if (b) b.focus({ preventScroll: true }); }\n  }\n  function err(msg) {\n    var i = document.getElementById(\'s6-id-in\'); if (!i) return;\n    var g = i.closest(\'.ds-text-field__root\'), w = g && g.firstElementChild, hp = document.getElementById(\'s6-id-help\');\n    if (!msg) { i.removeAttribute(\'aria-invalid\'); i.removeAttribute(\'aria-describedby\'); if (hp) hp.remove(); return; }\n    i.setAttribute(\'aria-invalid\', \'true\');\n    if (!hp && w) { w.insertAdjacentHTML(\'beforeend\', \'<div id="s6-id-help" data-part="helperText"><div><span data-part="text"></span></div></div>\'); hp = document.getElementById(\'s6-id-help\'); }\n    if (hp) hp.querySelector(\'[data-part="text"]\').textContent = msg;\n    i.setAttribute(\'aria-describedby\', \'s6-id-help\'); i.focus({ preventScroll: true });\n  }\n  function save() {\n    var i = document.getElementById(\'s6-id-in\'), sc = cur(); if (!i || !sc) return;\n    var v = i.value.replace(/\\s+/g, \'\').toUpperCase(), old = mkCodeOf(sc);\n    if (!v) { err(\'화면 ID 입력 필요\'); return; }\n    if (!RX.test(v)) { err(\'영문 · 숫자 · - · _만 쓸 수 있음(첫 글자는 영문 · 숫자)\'); return; }\n    if (CASE.test(v)) { err(\'끝이 -C01 꼴이면 케이스 ID와 헷갈려 쓸 수 없음\'); return; }\n    var dup = S.screens.filter(function (x) { return x !== sc && String(mkCodeOf(x)).toUpperCase() === v; })[0];\n    if (dup) { err(\'같은 화면 ID 있음 · \' + (dup.name || dup.id)); return; }\n    var was = S.screens.filter(function (x) { return x !== sc && String(x.id).toUpperCase() === v; })[0]; /* 바꾸기 전 ID는 화면 연결 · 디스크립션의 열쇠라 다른 화면이 못 씀 */\n    if (was) { err(\'다른 화면의 원래 ID라 쓸 수 없음 · \' + (was.name || was.id)); return; }\n    if (v === old) { close(true); return; }\n    var m = Object.assign({}, S.mkIdEd); if (v === sc.id) delete m[sc.id]; else m[sc.id] = v;\n    S.mkIdEd = m;\n    close(true);\n    try { if (typeof renderOutputs === \'function\') renderOutputs(); } catch (e) { }\n    toast(\'화면 ID 변경 · \' + old + \' → \' + v);\n  }\n  document.addEventListener(\'click\', function (e) {\n    var b = e.target.closest && e.target.closest(\'#vw-b [data-s6-id]\'); if (!b) return;\n    var k = b.dataset.s6Id; if (k === \'edit\') open(); else if (k === \'save\') save(); else if (k === \'cancel\') close(true);\n  });\n  window.addEventListener(\'keydown\', function (e) {\n    if (!ID.on || !e.target || e.target.id !== \'s6-id-in\') return;\n    if (e.key === \'Escape\') { e.preventDefault(); e.stopImmediatePropagation(); close(true); return; }\n    if (e.key === \'Enter\' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); e.stopImmediatePropagation(); save(); return; }\n    if (e.key !== \'Tab\') e.stopImmediatePropagation(); /* 입력 중 글자 · 화살표 · Ctrl+Z가 SB 화면 단축키로 넘어가지 않게 */\n  }, true);\n  document.addEventListener(\'input\', function (e) { if (e.target && e.target.id === \'s6-id-in\') { ID.v = e.target.value; if (e.target.getAttribute(\'aria-invalid\')) err(\'\'); } });\n  document.addEventListener(\'focusin\', function (e) { if (ID.on) ID.foc = !!(e.target && e.target.closest && e.target.closest(\'#vw-b .s6-id\')); });\n  var _rv = renderViewer, canAt = null;\n  renderViewer = function () { canAt = S && S.viewer ? mkCanEdit() : null; var r = _rv.apply(this, arguments); paint(); return r; };\n  /* v89 채팅(협업자 SB에 \'SB 이름 바꾸기\' 연필 · \'케이스 지정\'이 보이는데 누르면 \'권한이 없습니다\'):\n     왼쪽 목록에서 예시 SB를 고르면 SB 화면이 목록 선택이 바뀌기 전에 먼저 그려져(mkSbOpen → 그다음 pick · mk:sb) 그 순간 권한 판정이 \'작성자 본인\'(mkIsOwner)으로 떨어졌음.\n     자물쇠만 mk:sb 때 다시 그려 맞았고 이름 연필 · 케이스 배지 · 케이스 지정 · 화면 ID 연필은 첫 그림 그대로였음\n     → 목록 선택 알림(mk:sb)이 왔을 때 판정이 그린 때와 다르면 SB 화면을 한 번 다시 그림(같으면 그대로) */\n  document.addEventListener(\'mk:sb\', function () {\n    if (!S || !S.viewer || !S.screens || !S.screens.length || canAt === null) return;\n    if (mkCanEdit() !== canAt) renderViewer();\n  });\n  /* \'케이스 지정\' 버튼 등 표 뒤에 붙는 것들(MutationObserver 갱신) 뒤에도 연필이 남게 */\n  var q = 0; new MutationObserver(function () { if (q) return; q = requestAnimationFrame(function () { q = 0; paint(); }); }).observe(document.body, { childList: true, subtree: true });\n')]
+
+# (20) v89 덧붙임 — 위 P19(화면 ID 바꾸기)의 취소 · 저장: 표 한 칸이라 글자 단추(56 × 2)를 두면 입력 칸이 1600에서 86 · 1280에서 77밖에 안 남아
+#      편집할 때 화면 ID가 'BO-MNG-ETC…'로 잘렸음 → DS 아이콘 단추(small 28 × 28, ✕ 취소 base · ✓ 저장 accent — DS 아이콘 단추에는 primary가 없음)로 바꿔 입력 칸 142 · 133.
+#      이름은 aria-label · title. 저장 색은 9-3 규칙에서 스튜디오 키 컬러(시안 6 primary 보라가 나오던 것도 함께 해결). 동작(Enter · Esc · 검사)은 그대로
+P20 = [
+    ("function btn(app, label, k) { return window.DSM ? DSM.button({ type: 'square', app: app, size: 'small', label: label, attrs: 'data-s6-id=\"' + k + '\"' })",
+     "function btn(app, label, k, ic) { return window.DSM ? DSM.button({ type: 'icon', app: app, size: 'small', aria: label, icon: ic, attrs: 'data-s6-id=\"' + k + '\" title=\"' + label + '\"' })"),
+    ("btn('base', '취소', 'cancel') + btn('primary', '저장', 'save')",
+     "btn('base', '취소', 'cancel', 'line/close') + btn('accent', '저장', 'save', 'line/check')"),
+]
 
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
@@ -460,10 +394,14 @@ def run(outd, sian='7'):
     for a17, b17 in P17:
         assert pg.count(a17) == 1, ('틈 끌기 자리를 못 찾음', a17[:80], pg.count(a17))
         pg = pg.replace(a17, b17)
-    # (18) v88: 화면 정보 표 '화면 ID' 바꾸기(댓글 5d0c3a77)
-    for a18, b18 in P18:
-        assert pg.count(a18) == 1, ('화면 ID 바꾸기 자리를 못 찾음', a18[:80], pg.count(a18))
-        pg = pg.replace(a18, b18)
+    # (19) v89: 갈라진 세션 게시본의 index.html 바뀐 곳(화면 ID 바꾸기 · 권한 다시 그림)
+    for a19, b19 in P19:
+        assert pg.count(a19) == 1, ('v89 옮길 자리를 못 찾음', a19[:80], pg.count(a19))
+        pg = pg.replace(a19, b19)
+    # (20) v89 덧붙임: 화면 ID 바꾸기 취소 · 저장을 아이콘 단추로(입력 칸 폭)
+    for a20, b20 in P20:
+        assert pg.count(a20) == 1, ('화면 ID 단추 자리를 못 찾음', a20[:80], pg.count(a20))
+        pg = pg.replace(a20, b20)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
