@@ -231,6 +231,15 @@ P14 = [
 ]
 
 
+# 12/10 갈라진 세션('시안 7')이 게시본(1796875314-88fe)에 바로 올린 변경을 원본으로 옮김 — 댓글 9f1b0d3d '편집방법은 따로 안내하지말자 삭제해죠': '편집 방법'(?) 단추를 만들지 않음(내용은 그 세션 것 그대로)
+P15 = [
+    ('    var d = data(), t = tips();\n',
+     '    var d = data();\n'),
+    ('    if (t.length) {\n      if (!hb) { hb = document.createElement(\'button\'); hb.type = \'button\'; hb.className = \'s5-qb\'; hb.dataset.s5 = \'h\'; hb.setAttribute(\'aria-label\', \'편집 방법\'); hb.title = \'편집 방법\'; hb.setAttribute(\'aria-haspopup\', \'dialog\'); hb.innerHTML = IC_Q || IC_INFO; }\n      hb.setAttribute(\'aria-pressed\', open === \'h\' ? \'true\' : \'false\');\n      var ref = bar.querySelector(\'.s5-qb[data-s5="q"]\') || after;\n      if (hb.parentNode !== bar || hb.previousElementSibling !== ref) ref && ref.after(hb);\n    } else if (hb) hb.remove();',
+     "    /* v84(12/10) 댓글 9f1b0d3d '편집방법은 따로 안내하지말자 삭제해죠': '편집 방법'(?) 단추를 만들지 않음 — 도구 막대 · 좁은 화면 도구 줄 모두.\n       원래 안내 줄(.swp-tip)은 전부터 숨김이라 화면 어디에도 편집 방법 안내가 남지 않음 */\n    if (hb) hb.remove();"),
+]
+
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -338,6 +347,10 @@ def run(outd, sian='7'):
     for a14, b14 in P14:
         assert pg.count(a14) == 1, ('v84 아이콘 자리를 못 찾음', a14[:80], pg.count(a14))
         pg = pg.replace(a14, b14)
+    # (15) 갈라진 세션 게시본(1796875314-88fe) 변경: 댓글 9f1b0d3d '편집 방법' 단추 삭제
+    for a15, b15 in P15:
+        assert pg.count(a15) == 1, ('편집 방법 단추 자리를 못 찾음', a15[:80], pg.count(a15))
+        pg = pg.replace(a15, b15)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
