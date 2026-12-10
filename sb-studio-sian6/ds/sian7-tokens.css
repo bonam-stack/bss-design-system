@@ -41,8 +41,10 @@
   --color-border-brand-disabled: var(--color-gray-400);
   --tag-keyword-highlight-color-fg-default: var(--color-fg-brand-strong-default);  /* DS가 원색(t-blue-600)을 바로 씀 */
   --color-bg-inverse: color-mix(in srgb, var(--color-gray-900) 90%, transparent);  /* 토스트 · 스낵바 바탕: 남색 gray-alpha-90 → 검정 톤 */
-  --sb-bg-neutral-faint: var(--color-t-gray-50);  /* 연보라 25 → 같은 밝기 회색 */
-  --sb-bg-neutral-muted: var(--color-gray-50);  /* 연보라 50 → 같은 밝기 회색 */
+  /* v79(12/10) 채팅 '메인 카드섹션 · 아코디언 · 새 SB 생성 bg가 들쑥날쑥 — 현재 스튜디오 bg와 맞추고 컬러 너무 많이 쓰지 마':
+     흰 틀 안의 옅은 회색 면(전에는 t-gray-50 #FCFCFD · gray-50)을 스튜디오 바탕(--s4-page = gray-100 #E8ECEF) 하나로. 무채색 바탕은 흰색 · 스튜디오 회색 두 가지 */
+  --sb-bg-neutral-faint: var(--s4-page);
+  --sb-bg-neutral-muted: var(--s4-page);
   --sb-bg-neutral-strong: var(--color-gray-80);  /* 연보라 100 → 같은 밝기 회색 */
   --s4-page: var(--color-gray-100);  /* 12/07 채팅 '시안 7 전체 bg는 그레이톤': 쉘 전체 바탕 t-gray-100(#EBEEF6 · 푸른 기) → 같은 밝기 무채 회색 gray-100(#E8ECEF). 다크는 이미 무채(#1A1A1A) */
   --sb-fg-on-brand: var(--color-fg-on-strongest);  /* 포인트 바탕 위 글자 · 아이콘(라이트는 흰색 그대로) */
@@ -78,6 +80,8 @@
 
 /* 9-2. 다크 — 6번 구역의 보라 값을 덮어씀 */
 :root[data-theme="dark"] {
+  --sb-bg-neutral-faint: var(--s4-page);  /* v79: 라이트와 같게 — 흰(다크는 #2C2C2C) 틀 안 면 = 스튜디오 바탕(#1A1A1A) */
+  --sb-bg-neutral-muted: var(--s4-page);
   --color-bg-brand-faint-default: #383838;
   --color-bg-brand-faint-hover: #3D3D3D;
   --color-bg-brand-faint-pressed: #444444;
