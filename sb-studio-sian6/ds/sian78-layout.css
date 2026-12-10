@@ -963,7 +963,17 @@ html body #vw-b .mk-sx-info dd > .s6-id > .s6-id-f > .ds-text-field__root§ { wi
 /* 좁은 칸(휴대폰 · 표 한 줄 배치)에선 입력 칸을 120 아래로 줄이지 않고 취소 · 저장을 다음 줄로 */
 html body #vw-b .mk-sx-info dd > .s6-id > .s6-id-a§ { display: inline-flex !important; flex: none !important; gap: var(--space-8) !important; }
 
-/* ↑ v88 · v89는 갈라진 세션 게시본(1796879010-8b5d · 1796881066-67a4)에서 그대로 옮김 — 같은 댓글(0e8813e5 · be958a6e · d54da205 · 22af979d · 5d0c3a77)을 이 세션도 고쳤으나
+/* ── v90 댓글 3615a0cc('이건 검정으로 · 스튜디오 디자인으로'): 화면 ID 바꾸기의 저장 = 스튜디오 검정 버튼.
+   화면 정보 표(.mk-sx-info)는 9-4 SB 시안 미리보기 자리라 시안 6 보라(--button-primary-*)를 받는데, 편집 도구는 스튜디오 것이라
+   그 칸 안에서만 스튜디오 9-1 값(gray-900 · 800 · 700, 'SB 이름 바꾸기' 저장 · '새 SB 생성'과 같은 검정)으로 되돌림.
+   표는 다크 모드에서도 흰 바탕이라 테마와 상관없이 라이트 값. 글자(흰색) · 취소(base) · 입력 칸은 이미 스튜디오와 같아 그대로 */
+html body #vw-b .mk-sx-info dd > .s6-id {
+  --button-primary-color-bg-default: var(--color-gray-900);
+  --button-primary-color-bg-hover: var(--color-gray-800);
+  --button-primary-color-bg-pressed: var(--color-gray-700);
+}
+
+/* ↑ v88 · v89 · v90은 갈라진 세션 게시본(1796879010-8b5d · 1796881066-67a4 · 1796881848-f9d0)에서 그대로 옮김 — 같은 댓글(0e8813e5 · be958a6e · d54da205 · 22af979d · 5d0c3a77)을 이 세션도 고쳤으나
    게시본 쪽을 따름(목록은 선만 바꿈 · 확대는 2aa3d389 '전체팝업 · 라운드 빼죠'로 다시 전체 팝업 · 화면 ID 편집은 케이스 화면까지 다룸). 이 세션 것(카드 모양 · ✦ 위치 · 화면 ID P18)은 뺌 */
 /* v89 덧붙임: 시안 6의 '.viewer.max .vw-b { padding-bottom: 20 }'이 위 폭 규칙(720 이상이면 안쪽 여백 0)보다 세서, 확대한 화면별만 회색 칸이 아래 끝보다 20 위에서 끝났음(v89 주석의 '안쪽 배치는 확대 전과 같음'과 다름)
    → 확대(1024 이상)에서도 화면별 아래 여백을 평소와 같은 값으로: 720 이상 0 · 720 미만 28(평소 좁은 폭 값 = 24 + 4). 캔버스 탭(아래 24)은 그대로 */
