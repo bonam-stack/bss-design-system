@@ -555,12 +555,12 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { paddin
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-arn§ { padding-left: calc(var(--space-8) - var(--space-4)) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-tw§ { margin-right: calc(var(--space-4) * -1) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ { padding-left: calc(var(--space-8) - var(--space-4)) !important; padding-right: calc(var(--space-8) - var(--space-4)) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible))§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on)§ { background: var(--s4-page) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible))§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on)§ { background: var(--color-bg-neutral-muted) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§, html body #drawer #mk-sb-tree:not(:has(.mk-arn[aria-current="true"])) > li.wk-g.lv1:not(.fold):not(.is-empty):has(.mk-sbi.is-on) .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 @media (hover: hover) {
-  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover§ { background: var(--s4-page) !important; }
+  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover§ { background: var(--color-bg-neutral-muted) !important; }
   html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
   html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
   html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
@@ -666,7 +666,7 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ 
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) :is(.mk-arh, .mk-sbi)§ { border-radius: 0 !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) li.mk-sbl:last-child§ { margin-bottom: calc(var(--space-4) * -1) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) li.mk-sbl:last-child > .mk-sbi§ { border-bottom-left-radius: var(--radius-medium) !important; border-bottom-right-radius: var(--radius-medium) !important; }
-html body #drawer #mk-sb-tree .mk-sbi.is-on§, html body #drawer #mk-sb-tree .mk-sbi.is-on:hover§ { background: var(--s4-page) !important; }  /* 면 없는 영역 안에서 고른 줄(아래 v79 둘째 묶음이 면 안에서는 흰색으로 덮음) */
+html body #drawer #mk-sb-tree .mk-sbi.is-on§, html body #drawer #mk-sb-tree .mk-sbi.is-on:hover§ { background: var(--color-bg-neutral-muted) !important; }  /* 면 없는 영역 안에서 고른 줄(아래 v79 둘째 묶음이 면 안에서는 흰색으로 덮음) */
 
 /* v79 둘째 묶음(12/10) 채팅 '메인 카드섹션 · 아코디언 · 새 SB 생성 bg 들쑥날쑥 → 스튜디오 bg와 맞춤 · 컬러 너무 많이 쓰지 마' + 댓글 e11af431 · 811d296e
    무채색 바탕은 두 가지만: 흰색(--color-bg-base · 패널 · 카드 · 창) · 스튜디오 회색(--s4-page · 쉘 바탕과 흰 틀 안의 면).
@@ -677,10 +677,15 @@ html body #drawer #mk-sb-tree .mk-sbi.is-on§, html body #drawer #mk-sb-tree .mk
    - DS 부품 색(표 머리 · 읽기 전용 입력 칸 · 칩 · 배지 · 선택 상태)은 DS 값 그대로
    - 댓글 811d296e '텍스트가 너무 굵음 · 한 단계 내리기': 업무 목록 영역 이름(내 업무 · 전체 업무 같은 줄) title-14-700 → title-14-600 */
 html body #mk-gate .mk-gt-cards > .mk-gt-card§, html body #mk-gate .mk-gt-recent ul§ { background: var(--color-bg-base) !important; }
-html body #mk-gate .mk-gt-card > dl.mk-gt-num > div§ { background: var(--s4-page) !important; }
-html body #acc64-p .mk-acc-g§ { background: var(--s4-page) !important; }
-html body #mk-new .mk-nw-h > .mk-bar§ { background: var(--s4-page) !important; }
+html body #mk-gate .mk-gt-card > dl.mk-gt-num > div§ { background: var(--color-bg-neutral-muted) !important; }
+html body #acc64-p .mk-acc-g§ { background: var(--color-bg-neutral-muted) !important; }
+html body #mk-new .mk-nw-h > .mk-bar§ { background: var(--color-bg-neutral-muted) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on§, html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on:hover§ { background: var(--color-bg-base) !important; }
-html body #drawer #mk-sb-tree:has(.mk-arn[aria-current="true"]) > li.wk-g.lv1:not(.fold):not(.is-empty):not(:has(.mk-arn[aria-current="true"])):not(:hover):not(:has(:focus-visible)) .mk-sbi.is-on§ { background: var(--s4-page) !important; }
+html body #drawer #mk-sb-tree:has(.mk-arn[aria-current="true"]) > li.wk-g.lv1:not(.fold):not(.is-empty):not(:has(.mk-arn[aria-current="true"])):not(:hover):not(:has(:focus-visible)) .mk-sbi.is-on§ { background: var(--color-bg-neutral-muted) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi.is-on .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
 html body #drawer .mk-arn .wk-gn§ { font: var(--font-title-14-600) !important; letter-spacing: var(--font-title-14-600-letter-spacing) !important; }
+
+/* v80(12/10) 채팅 '스튜디오 bg 말고 나머지 카드 BG 같은 것들을 내가 준 이미지 색(color/gray/80 · #F1F3F5 · var(--color-gray-80))으로':
+   v79에서 스튜디오 바탕 회색(--s4-page)으로 맞춘 안쪽 면(아코디언 펼친 면 · 마우스 올린 면 · 면 없는 영역의 고른 줄 · 대문 숫자 칸 · 계정 메뉴 묶음 · 새 SB 만들기 정보 줄 ·
+   진행 상태 카드 · 화면 목록 확인 상자 · SB 화면 캔버스)을 DS 의미 토큰 --color-bg-neutral-muted(라이트 = gray-80 #F1F3F5 · 다크 #1E1E1E) 하나로. 위 줄들과 ds/sian7-tokens.css에서 값만 바꿈.
+   스튜디오 바탕(--s4-page gray-100 #E8ECEF)과 흰 패널 · 카드(bg-base) · 회색 면 안 고른 줄(흰색)은 그대로 */
