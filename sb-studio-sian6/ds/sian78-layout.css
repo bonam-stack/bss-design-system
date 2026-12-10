@@ -495,3 +495,12 @@ html body #mk-gate #mk-gate-t + .mk-gt-lead§ { margin-top: calc(var(--space-tit
 html body #mk-gate .mk-gt-card > h2 + .mk-gt-d§, html body #mk-gate .mk-gt-card > h2 + .mk-gt-sb + .mk-gt-d§ { margin-top: calc(var(--callout-vertical-content-space-gap) + var(--callout-vertical-message-space-padding-top) - var(--space-6)) !important; }
 /* v66(12/10) 댓글 2b938c4c('단계 지휘 · 산출물 출력' → '삭제'): 에이전트 대화 머리 '에이전트 대화' 옆 진행 에이전트 줄(#mk-ch-ag — 대기 · 단계 지휘 · 산출물 출력 등) 숨김. 제목 · 오른쪽 상태 칩은 그대로 */
 html body #mk-ch #mk-ch-ag§ { display: none !important; }
+/* v67(12/10) 댓글 fe2ca2ac('이렇게 겹치게 되는데 그룹핑되면서 겹치지 않게 하는 방법 없나?'): 업무 목록(내 업무 · 전체 업무) 영역을 펼치면 SB 줄이 영역 이름과 같은 줄 간격 · 같은 들여쓰기라
+   다음 영역 이름과 이어 붙어 어느 영역 것인지 안 보였음 → DS Accordion(compact) 묶음 규격으로: 영역마다 아래 구분선(accordion border 1 · border-neutral-faint),
+   머리 → 펼친 SB 줄 4(accordion-compact-space-gap), 구분선 위아래 8(영역 사이 간격 8을 구분선 양쪽으로). 첫 영역 위 · 마지막 영역 아래 선은 없음. 줄 높이 · 들여쓰기 · 삭제 칸은 그대로 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1§ { padding-block: var(--space-8) !important; border-bottom: var(--accordion-border-width) solid var(--accordion-color-border-default) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 + li.wk-g.lv1§ { margin-top: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:first-child§ { padding-top: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:last-child§ { border-bottom: 0 !important; padding-bottom: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 > .wk-sub§ { margin-top: var(--accordion-compact-space-gap) !important; }
+html body #drawer #mk-sb-tree§ { row-gap: 0 !important; } /* v67: 영역 사이 칸 간격 2 → 0(구분선 위아래 8 · 8 같게) */
