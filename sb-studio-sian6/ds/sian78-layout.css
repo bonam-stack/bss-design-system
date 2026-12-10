@@ -507,3 +507,38 @@ html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.m
 /* v69(12/10) 댓글 26fbd70c('화살표 아이콘이 좌측 타이틀에 비해 얇아서 더 굵게 해죠'): GNB 로고 'BSS SB Studio' 옆 ∨(포털 line/chevron-down, 선 1)가 제목(14 · 700, 줄기 약 2)보다 얇음.
    포털에 굵은 chevron이 없어 같은 아이콘에 같은 색 외곽선 border-width-1을 더해 선 두께를 2로(제목 줄기와 같게). 끝 · 꺾임은 둥글게. 색 · 크기 16 · 자리는 그대로 */
 html body .s5-gl-cv path§ { stroke: currentColor !important; stroke-width: var(--border-width-1) !important; stroke-linejoin: round !important; stroke-linecap: round !important; }
+/* v70(12/10) 댓글 fd896c63('여기 들어가는 구조가 너무 분리된듯해 보이는데 코드 구조 다시 싸서 패딩값을 함께 줄수있도록 해볼래?'): GNB 묶음을 감싸는 틀(div.mk-gp, ds/sian78.js v70)로.
+   틀 = 흰 바탕 · 모서리 radius-full · 높이 48(size-control-xlarge) · 안쪽 여백 4 하나(위 · 아래 · 좌 · 우 같게). 안의 항목은 높이 40(size-control-large) 알약 · 단추
+   - 전에 반쪽 요소마다 따로 주던 바탕 · 반쪽 모서리 · 음수 바깥 여백 · 좌우 여백 16 · 반쪽 끝 구분선(::after)은 모두 풂
+   - 구분선은 틀 안 요소(.mk-gp-dv) 하나 · 높이 24 · 양옆 간격은 지금 그대로(로고 ∨ 14 | 16 메뉴, 산출물 12 | 10 도구 아이콘)
+   - 로고는 40 높이 항목 · 안쪽 왼쪽 12(틀 4 + 12 = 로고 글자 시작 16 그대로)
+   - 오른쪽 묶음도 같은 4: 산출물 알약 · 계정 알약이 틀 끝에서 4(전에는 16)
+   - 대문: 왼쪽 틀은 로고만(양쪽 둥근 알약), 오른쪽 틀은 계정 하나라 바탕 · 여백 없음(v40 그대로)
+   - 767 이하(폰): 왼쪽 틀은 감싸지 않은 것처럼(display: contents · ☰만 보임), 오른쪽 틀은 같은 규칙 */
+html body #shell.shell > #main > header.top > .mk-gp§ { display: flex !important; align-items: center !important; flex: 0 1 auto !important; min-width: 0 !important; box-sizing: border-box !important; height: var(--size-control-xlarge) !important; padding: var(--space-4) !important; gap: 0 !important; background: var(--color-bg-base) !important; border-radius: var(--radius-full) !important; }
+html body #shell.shell > #main > header.top > .mk-gp-l§ { order: 1 !important; }
+html body #shell.shell > #main > header.top > .mk-gp-r§ { order: 5 !important; margin-left: auto !important; }
+html body #shell.shell > #main > header.top > .mk-gp > .mk-gp-dv§ { flex: none !important; width: var(--border-width-thin) !important; height: var(--space-24) !important; background: var(--color-border-neutral-muted) !important; }
+html body #shell.shell > #main > header.top > .mk-gp-l > .mk-gp-dv§ { margin: 0 var(--space-16) 0 var(--space-14) !important; }
+html body #shell.shell > #main > header.top > .mk-gp-r > .mk-gp-dv§ { margin: 0 0 0 var(--space-12) !important; }
+/* 반쪽 요소의 옛 바탕 · 모서리 · 여백 풀기 */
+html body #shell.shell > #main > header.top > .mk-gp > :is(.mk-gl, .seg, .top-r)§, html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb > ul.mk-gnb-l§ { background: none !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; }
+html body #shell.shell > #main > header.top > .mk-gp > :is(.mk-gl, .seg)§::after { display: none !important; }
+html body #shell.shell > #main > header.top > .mk-gp-l > .mk-gl§ { height: var(--size-control-large) !important; padding: 0 0 0 var(--space-12) !important; }
+html body #shell.shell > #main > header.top > .mk-gp-l > .mk-sw§ { margin: 0 !important; } /* 스튜디오 전환 칸(폭 0 · 펼침 메뉴만 띄움)의 옛 음수 바깥 여백(-8)이 구분선을 로고 쪽으로 당기던 것 풂 */
+/* 메뉴 칸(nav)은 내용 폭만큼만(틀이 감쌈). 본체 fit()이 '메뉴 줄 폭(소수점 올림) ≤ nav 폭(정수)'으로 다 들어가는지 재므로, 소수점 때문에 늘 ☰로 접히지 않게
+   nav 안쪽 오른쪽에 선 두께(1)만큼 여유를 두고 같은 만큼 바깥 여백을 당겨 틀 안쪽 여백 4는 그대로 */
+html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb§ { flex: 0 1 auto !important; min-width: 0 !important; order: 0 !important; padding-right: var(--border-width-thin) !important; margin-right: calc(var(--border-width-thin) * -1) !important; }
+html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb > ul.mk-gnb-l§ { height: var(--size-control-large) !important; padding: 0 !important; }
+html body #shell.shell > #main > header.top > .mk-gp-r > .seg§ { height: var(--size-control-large) !important; padding: 0 !important; order: 0 !important; }
+html body #shell.shell > #main > header.top > .mk-gp-r > .top-r§ { height: var(--size-control-large) !important; padding: 0 !important; order: 0 !important; }
+/* 대문 */
+html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-l > :not(.mk-gl)§, html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-r > :not(.top-r)§ { display: none !important; }
+html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-l > .mk-gl§ { padding: 0 var(--space-12) !important; }
+html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-r§ { padding: 0 !important; background: none !important; }
+/* 메뉴가 안 들어가는 폭(☰ 단계): 로고 뒤 구분선은 그대로, ☰ 단추는 틀 안 오른쪽 끝 */
+@media (max-width: 767px) {
+  html body #shell.shell > #main > header.top > .mk-gp-l§ { display: contents !important; }
+  html body #shell.shell > #main > header.top > .mk-gp-l > .mk-gp-dv§ { display: none !important; }
+  html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb§ { flex: 0 0 auto !important; order: 3 !important; }
+}

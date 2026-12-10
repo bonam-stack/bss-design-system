@@ -305,3 +305,30 @@
   new MutationObserver(accFoot).observe(document.body, { childList: true, subtree: true });
   accFoot();
 })();
+
+/* v70(12/10) 댓글 fd896c63 'GNB 구조가 너무 분리된 듯 · 코드 구조 다시 싸서 패딩값을 함께 줄 수 있게':
+   전에는 흰 알약 하나를 따로 떨어진 요소 두 개(로고 반쪽 + 메뉴 반쪽 / 산출물 반쪽 + 아이콘 · 계정 반쪽)가 각자 바탕 · 반쪽 모서리 · 따로 여백 · 음수 바깥 여백으로 이어 붙여 만들었음
+   → 묶음마다 감싸는 틀 하나(div.mk-gp)로 모음. 바탕 · 모서리 · 안쪽 여백은 틀이 한 번에 가짐(ds/sian78-layout.css v70)
+   - 왼쪽 틀(.mk-gp-l): 로고(.mk-gl) · 스튜디오 전환 칸(.mk-sw) · 구분선 · 메뉴(nav.mk-gnb)
+   - 오른쪽 틀(.mk-gp-r): 산출물(.seg) · 구분선 · 도구 아이콘 · 계정(.top-r)
+   요소는 그대로 옮기기만 함(같은 요소 · 같은 이벤트). 본체가 나중에 '.top .top-r' 안에 붙이는 단추도 그대로 들어감 */
+(() => {
+  const top = document.querySelector('#main > header.top'); if (!top) return;
+  const dv = () => { const s = document.createElement('span'); s.className = 'mk-gp-dv'; s.setAttribute('aria-hidden', 'true'); return s; };
+  function wrap() {
+    const q = s => top.querySelector(':scope > ' + s);
+    const gl = q('.mk-gl'), sw = q('.mk-sw'), nav = q('nav.mk-gnb'), seg = q('.seg'), tr = q('.top-r');
+    if (gl && nav) {
+      let L = q('.mk-gp-l');
+      if (!L) { L = document.createElement('div'); L.className = 'mk-gp mk-gp-l'; gl.before(L); }
+      L.append(gl); if (sw) L.append(sw); L.append(dv(), nav);
+    }
+    if (seg && tr) {
+      let R = q('.mk-gp-r');
+      if (!R) { R = document.createElement('div'); R.className = 'mk-gp mk-gp-r'; seg.before(R); }
+      R.append(seg, dv(), tr);
+    }
+  }
+  wrap();
+  new MutationObserver(wrap).observe(top, { childList: true });
+})();
