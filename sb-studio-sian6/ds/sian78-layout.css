@@ -498,4 +498,12 @@ html body #mk-ch #mk-ch-ag§ { display: none !important; }
 /* v68(12/10) 댓글 fe2ca2ac 두 번째('이런형식은 별로야 롤백하고 큰 1뎁스가 클릭되면 상자처럼 만들어져서 하위 클릭하는건 어때?'): v67 영역 구분선 롤백(규칙 삭제).
    업무 목록(내 업무 · 전체 업무)에서 펼친 1뎁스(업무 영역, SB가 있는 영역)만 상자로 감싸 그 안에서 하위 SB를 고름. 접힌 영역 · SB 0 영역은 상자 없음.
    상자 = 테두리 thin · border-neutral-muted · 모서리 radius-medium(8) · 안쪽 위아래 4 · 좌우 0(목록 칸이 바깥을 잘라서 칸 안에 그림. 줄 안쪽 여백 8이 그대로라 글자 시작선은 테두리 1만큼만 밀림) */
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { margin-inline: 0 !important; padding: var(--space-4) 0 !important; border: var(--border-width-thin) solid var(--color-border-neutral-muted) !important; border-radius: var(--radius-medium) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { margin-inline: 0 !important; padding: var(--space-4) 0 !important; border: var(--border-width-thin) solid var(--color-transparent) !important; border-radius: var(--radius-medium) !important; }
+/* v69(12/10) 댓글 fe2ca2ac 세 번째('아니 호버하고 셀렉되었을때만 전체 이렇게 되니깐 더 지저분하잖아'): 펼친 영역마다 늘 상자가 보여 지저분 → 상자 선은 평소 투명, 다음 때만 보임.
+   ① 마우스를 올린 영역(마우스 있는 기기만 · 폰 탭은 ②로) ② 선택된 영역 = 고른 SB(.mk-sbi.is-on)가 든 영역 · 업무 영역 화면이 열린 영역(.mk-arn[aria-current]) ③ 키보드 초점이 든 영역.
+   선 자리 · 안쪽 4는 늘 잡아 두어 호버 때 줄이 움직이지 않음 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-sbi.is-on), :has(.mk-arn[aria-current="true"]), :has(:focus-visible))§ { border-color: var(--color-border-neutral-muted) !important; }
+@media (hover: hover) { html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover§ { border-color: var(--color-border-neutral-muted) !important; } }
+/* v69(12/10) 댓글 26fbd70c('화살표 아이콘이 좌측 타이틀에 비해 얇아서 더 굵게 해죠'): GNB 로고 'BSS SB Studio' 옆 ∨(포털 line/chevron-down, 선 1)가 제목(14 · 700, 줄기 약 2)보다 얇음.
+   포털에 굵은 chevron이 없어 같은 아이콘에 같은 색 외곽선 border-width-1을 더해 선 두께를 2로(제목 줄기와 같게). 끝 · 꺾임은 둥글게. 색 · 크기 16 · 자리는 그대로 */
+html body .s5-gl-cv path§ { stroke: currentColor !important; stroke-width: var(--border-width-1) !important; stroke-linejoin: round !important; stroke-linecap: round !important; }
