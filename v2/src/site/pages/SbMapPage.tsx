@@ -1,4 +1,4 @@
-// SB라이브러리 › 블록 › 매핑표 (#sb-map): 등록 UI 패턴(SB 블록)마다 DS라이브러리 · SB라이브러리 Figma 컴포넌트 키와 AI가 읽을 설명글을 한 줄로.
+// 매핑표 (2뎁스 탭, #sb-map): 등록 UI 패턴(SB 블록)마다 DS라이브러리 · SB라이브러리 Figma 컴포넌트 키와 AI가 읽을 설명글을 한 줄로.
 // DS 키 = components/<key>/component.json의 figma.componentKey. SB 블록 Figma 키는 아직 저장소에 없다(SB 라이브러리 Figma 파일 연결 전).
 import { useEffect, useMemo, useState } from 'react';
 import { Head, copy as copyText } from '../ui';
@@ -108,7 +108,7 @@ export function SbMapPage() {
   const noKey = rows.filter((r) => !SB_KEYS[r.p.id]).length;
   return (
     <>
-      <Head eyebrow="SB라이브러리 · 블록" title="매핑표" lead="SB 블록마다 DS라이브러리 · SB라이브러리 Figma 컴포넌트 키와, AI가 읽고 블록을 고를 때 쓰는 설명글을 한 줄로 모았습니다." />
+      <Head eyebrow="매핑표 · SB 블록" title="매핑표" lead="SB 블록마다 DS라이브러리 · SB라이브러리 Figma 컴포넌트 키와, AI가 읽고 블록을 고를 때 쓰는 설명글을 한 줄로 모았습니다." />
       {noKey ? (
         <p className="sbp-nods">
           <b>SB 키 미등록 {noKey}개</b>

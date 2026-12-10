@@ -100,8 +100,6 @@ export function sections(role: Role): Section[] {
           const L = P.byBlockType(I.filter((i) => P.sbDomain(i) === dm)).map((i): NavItem => [i.code, i.name, `블록 › ${P.SB_GROUP[dm]} › ${P.blockType(i)}`]);
           return L.length ? L : [['', '—', `블록 › ${P.SB_GROUP[dm]}`] as NavItem];
         }),
-        // 매핑표: SB 블록 ↔ DS라이브러리 · SB라이브러리 Figma 키 · AI 설명글
-        ['sb-map', '매핑표 (DS · SB · AI 설명)', '블록 › 등록 UI 패턴'],
         // 등록 UI 패턴: Storyboard에 등록된 UI 패턴 50개 (미리보기는 DS 컴포넌트로 그린다)
         ...sbCategories.flatMap((c) => sbPatterns.filter((p) => p.category === c).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › 등록 UI 패턴 › ${c}`])),
         // 임시 블록: 맞는 블록이 없을 때 AI가 임시로 만든 부품 (자동 동기화 · 관리하지 않음)
@@ -123,6 +121,8 @@ export function sections(role: Role): Section[] {
         ['figma-guide', 'Figma 작성 기준', 'UI 가이드라인'],
       ],
     ],
+    // 매핑표 (2뎁스, 거버넌스 옆): SB 블록 ↔ DS라이브러리 · SB라이브러리 Figma 키 · AI 설명글
+    ['map', '매핑표', [['sb-map', 'SB 블록 매핑표']]],
     ['mine', 'Workboard', [['workboard', 'Workboard']]],
   ];
   if (role === 'ux') S.push(['work', 'UX 편집', [['ux-edit', '기준 편집'], ['sb-edit', 'SB library 편집'], ['my', '내 변경'], ['promo', '승격 심사']]]);
