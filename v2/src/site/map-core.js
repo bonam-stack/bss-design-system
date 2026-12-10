@@ -61,6 +61,19 @@ const altIndex = (items) => {
   return ix;
 };
 const altCodes = (alt, ix) => [...new Set(String(alt || '').split(/\s*[·,/]\s*|\s+또는\s+/).map((x) => ix[norm(x.replace(/\[[^\]]*\]/g, ''))]).filter(Boolean))];
+/** 컴포넌트 묶음 이름 (가이드 group) */
+const groupName = (g) => (!g ? '기타' : /^피드백/.test(g) ? '피드백 · 알림' : g);
+const GROUP_ORDER = ['블록', '컴포넌트 › 버튼', '컴포넌트 › 입력', '컴포넌트 › 내비게이션', '컴포넌트 › 피드백 · 알림', '컴포넌트 › 컨테이너', '컴포넌트 › 테이블', '컴포넌트 › 리스트', '컴포넌트 › 기타'];
+/** 묶음별로 나누기: 블록 → 컴포넌트(묶음 순) → SB에만 있음. 묶음 안은 원래 순서 */
+export function groupRows(rows) {
+  const keys = [...new Set(rows.map((r) => r.group))];
+  const rank = (g) => {
+    const i = GROUP_ORDER.indexOf(g);
+    return i >= 0 ? i : g.startsWith('컴포넌트') ? GROUP_ORDER.length - 1 : 100;
+  };
+  keys.sort((a, b) => rank(a) - rank(b));
+  return keys.map((g) => ({ group: g, rows: rows.filter((r) => r.group === g) }));
+}
 /** 개요 글에서 쓰임 문장 뽑기: '…곳에/때/에만 씁니다' → 쓸 때, '…은/면 X를 씁니다'(X는 다른 DS 컴포넌트) → 쓰지 않을 때 */
 const overviewUsage = (text, self, ix) => {
   const use = [];
@@ -133,6 +146,7 @@ export function buildMap({ items, slots, comps, patterns, sections, map }) {
         kind: i.kind,
         name: i.name,
         short: clean(i.meaning),
+        group: i.kind === 'block' ? '블록' : `컴포넌트 › ${groupName(c?.guide?.group)}`,
         place: placeOf(i.slot, items, slots),
         alts: alts(usage),
         ds: { exists: true, url: `${SITE}#${i.code}`, figmaKey: c?.figmaKey || null },
@@ -153,6 +167,7 @@ export function buildMap({ items, slots, comps, patterns, sections, map }) {
         kind: 'block',
         name: p.id,
         short: clean(p.summary),
+        group: `SB에만 있음 › ${p.category || '기타'}`,
         place: [],
         alts: [],
         ds: { exists: false, url: null, figmaKey: null },
@@ -167,6 +182,7 @@ export function buildMap({ items, slots, comps, patterns, sections, map }) {
       kind: 'block',
       name: i.name,
       short: clean(i.meaning),
+      group: 'SB에만 있음 › 앱 공통 · 임시',
       place: placeOf(i.slot, items, slots),
       alts: alts(usage),
       ds: { exists: false, url: null, figmaKey: null },
@@ -189,7 +205,14 @@ export const altLabel = (a) => `${a.alt}${a.codes?.length ? ` (${a.codes.map((c)
 /** AI가 매핑표에서 가장 먼저 읽는 설명. 항목 순서는 늘 같고, 빈 항목은 '정리 전'으로 적는다 */
 export function aiText(r) {
   const u = r.usage;
-  const list = (label, xs) => (xs.length ? [`- ${label}:`, ...xs.slice(0, N).map((x) => `  - ${x}`)] : [`- ${label}: ${TODO}`]);
+  const todo = [];
+  const list = (label, xs) => {
+    if (!xs.length) {
+      todo.push(label);
+      return [];
+    }
+    return [`- ${label}:`, ...xs.slice(0, N).map((x) => `  - ${x}`)];
+  };
   const L = [`### ${r.name}${r.name !== r.code ? ` · \`${r.code}\`` : ''} · ${r.ds.exists ? 'DS' : 'SB'} ${KIND[r.kind]}`];
   L.push(`- 용도: ${r.short || TODO}`);
   if (r.place.length) L.push(`- 자리: ${r.place.join(' / ')}`);
@@ -200,5 +223,6 @@ export function aiText(r) {
   L.push(...list('쓰지 않을 때', u.avoid.map((a) => `${a.text}${a.alt ? ` → 대신 ${altLabel(a)}` : ''}`)));
   L.push(...list('지킬 것', u.do));
   L.push(...list('하지 말 것', u.dont));
+  if (todo.length) L.push(`- ${TODO}: ${todo.join(' · ')}`);
   return L.join('\n');
 }

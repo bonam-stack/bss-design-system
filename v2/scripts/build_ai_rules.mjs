@@ -5,7 +5,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AI_BASE, aiText, buildMap } from '../src/site/map-core.js';
+import { AI_BASE, aiText, buildMap, groupRows } from '../src/site/map-core.js';
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(V2, '../dist/v2/ai'));
@@ -126,14 +126,14 @@ const mapRows = buildMap({
 });
 const nDs = mapRows.filter((r) => r.ds.exists).length;
 const nBoth = mapRows.filter((r) => r.ds.exists && r.sb.exists).length;
+const mapGroups = groupRows(mapRows);
+const mapRow = (r) => [`\`${r.code}\``, r.name === r.code ? '' : r.name, (r.short || '정리 전').replace(/\|/g, '/'), r.alts.map((c) => `\`${c}\``).join(' ') || '-', r.ds.exists ? '있음' : '없음', r.sb.exists ? (r.sb.items.length === 1 && r.sb.items[0].id === r.code ? '있음' : `있음 (${r.sb.items.length})`) : '없음'];
 const mappingMd = [
   `# DS ↔ SB 매핑표 (가장 먼저 읽는다)\n\n${basis}\n\nDS라이브러리 ${nDs}개(그중 SB라이브러리에도 있음 ${nBoth}개) · SB라이브러리에만 있음 ${mapRows.length - nDs}개`,
-  `## 읽는 법\n\n1. **한눈에 표로 고른다.** 화면에 필요한 것을 \`용도\` 칸에서 찾고, 맞지 않으면 \`대신\` 칸의 코드로 간다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.\n2. **고른 것만 아래 설명에서 읽는다.** 제목의 코드(예: \`c-button\`)로 찾는다. 항목은 늘 같은 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 아직 안 적은 항목은 "정리 전"이다 (제한이 없다는 뜻이 아니다).\n3. **속성 · 상태는 [components.md](components.md)에서 본다.**\n\n- DS = DS라이브러리(디자인 시스템), SB = SB라이브러리(스토리보드 블록). "있음"이면 그 주소의 포털 문서가 있다.\n- ${AI_BASE}\n- Figma 키 = Figma DS 라이브러리의 컴포넌트 키. 블록은 아직 키가 없는 것이 많다.\n- 기계로 읽을 때는 [mapping.json](mapping.json) (같은 내용, 주소는 전체 주소).`,
-  `## 한눈에\n\n${table(
-    ['코드', '이름', '종류', '용도', '대신', 'DS', 'SB'],
-    mapRows.map((r) => [`\`${r.code}\``, r.name === r.code ? '' : r.name, r.kind === 'comp' ? '컴포넌트' : '블록', (r.short || '정리 전').replace(/\|/g, '/'), r.alts.map((c) => `\`${c}\``).join(' ') || '-', r.ds.exists ? '있음' : '없음', r.sb.exists ? (r.sb.items.length === 1 && r.sb.items[0].id === r.code ? '있음' : `있음 (${r.sb.items.length})`) : '없음']),
-  )}`,
-  `## 설명\n\n${mapRows.map(aiText).join('\n\n')}`,
+  `## 읽는 법\n\n1. **한눈에 표에서 고른다.** 묶음(블록 · 컴포넌트 › 입력 …)을 찾고, \`용도\` 칸으로 고른다. 맞지 않으면 \`대신\` 칸의 코드로 간다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다.\n2. **고른 것만 설명에서 읽는다.** 제목의 코드(예: \`c-button\`)로 찾는다. 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 맨 끝 \`정리 전:\` 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).\n3. **속성 · 상태는 [components.md](components.md)에서 본다.**\n\n- DS = DS라이브러리(디자인 시스템), SB = SB라이브러리(스토리보드 블록). "있음"이면 그 주소에 포털 문서가 있다.\n- ${AI_BASE}\n- Figma 키 = Figma DS 라이브러리의 컴포넌트 키. 블록은 아직 키가 없는 것이 많다.\n- 기계로 읽을 때는 [mapping.json](mapping.json) (같은 내용, 주소는 전체 주소, \`group\` 칸이 묶음).`,
+  `## 묶음\n\n${mapGroups.map((g) => `- ${g.group} (${g.rows.length}): ${g.rows.map((r) => `\`${r.code}\``).join(' ')}`).join('\n')}`,
+  `## 한눈에\n\n${mapGroups.map((g) => `### ${g.group}\n\n${table(['코드', '이름', '용도', '대신', 'DS', 'SB'], g.rows.map(mapRow))}`).join('\n\n')}`,
+  ...mapGroups.map((g) => `## 설명: ${g.group}\n\n${g.rows.map(aiText).join('\n\n')}`),
 ].join('\n\n');
 
 const README = `# BSS 디자인 시스템 · 거버넌스 규칙 (AI용)
