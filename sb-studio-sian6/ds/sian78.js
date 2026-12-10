@@ -431,6 +431,12 @@
      막대가 있는 동안 ⚙ 단추는 숨김(막대가 없는 좁은 화면 · 캔버스 탭에서는 그대로). 입력 자료 · 내보내기는 머리 줄 오른쪽(공개 자물쇠 앞)으로
    · 댓글 ac14bcfa: 조립 구조 단추 삭제
    묶음: 편집(실행 취소 · 다시 실행) | 보기(4) | 패널(디스크립션 · 확인 필요 · 편집 방법) | 비교 · 캔버스(SB 버전 비교 · SB 캔버스) | 확대 · 축소(− 100% + 맞춤) */
+/* v84(12/10) 채팅 '이건(머리 줄 입력 자료 · 내보내기 · 공개 자물쇠 · 확대) 하단 아이콘 단추와 동일하게 — 여기(머리)는 X만 남기기' · '여기 아이콘 레벨 맞춰요':
+   · 입력 자료 · 내보내기 · 공개/비공개 · SB 화면 확대를 막대의 새 묶음(자료 · 공개 · 확대, 비교 · 캔버스와 확대 · 축소 사이)으로 — 같은 테두리 없는 아이콘 28 · 아이콘 14.
+     머리 줄에는 닫기(X)만 남음. 막대가 SB 화면 폭에 다 안 들어가면 이 묶음만 머리 줄(X 앞)로 돌려놓고, 그래도 안 들어가면 원래 도구 줄 그대로.
+   · 옆 여유를 막대 아래 띄움(16) → 묶음 안 간격(toolbar-group-space-gap 8)으로 — 1280 화면(업무 목록 350)에서도 한 줄 막대에 들어가게
+   · 내보내기 메뉴는 원래 단추 아래로 열림 → 막대에 있을 때는 막대 위로 엶
+   · 실행 취소 · 다시 실행 아이콘(draft)이 다른 아이콘보다 작게 그려져 있던 것(10.8 × 9.5 → 12.75 × 12)은 ds/sian7.py가 아이콘 글을 바꿈 */
 (() => {
   const H = '#viewer > header.vw-top .vw-act > ', B = '#vw-b > .mk-sx-bar > ';
   const ITEMS = [
@@ -438,10 +444,10 @@
     ['view', '#viewer > .mk-ftb-vw'],
     ['panel', B + '.dsc-tg'], ['panel', B + '.s5-qb[data-s5="q"]'], ['panel', B + '.s5-qb[data-s5="h"]'],
     ['struct', H + '[data-act="df-open"]'], ['struct', H + '[data-act="cv-open"]'],
+    ['doc', B + '.mk-sx-tg[data-sx="inp"]'], ['doc', B + '.s5-outb'], ['doc', H + '.mk-lock'], ['doc', H + '#vw-max'],
     ['zoom', B + '.mk-sx-zm'],
   ];
-  const HDR = [B + '.mk-sx-tg[data-sx="inp"]', B + '.s5-outb'];
-  const GL = { edit: '편집', view: '보기', panel: '패널', struct: '비교 · 캔버스', zoom: '확대 · 축소' };
+  const GL = { edit: '편집', view: '보기', panel: '패널', struct: '비교 · 캔버스', doc: '자료 · 공개 · 확대', zoom: '확대 · 축소' };
   const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'margin', 'z-index', 'width', 'height'];
   const FR = '<span aria-hidden="true" data-part="focusRing" class="ds-button__focusring"></span>';
   let pinned = new Set(), q = 0;
@@ -452,6 +458,8 @@
     setI(e, 'position', 'fixed'); setI(e, 'left', Math.round(r.left) + 'px'); setI(e, 'top', Math.round(r.top) + 'px');
     setI(e, 'right', 'auto'); setI(e, 'bottom', 'auto'); setI(e, 'margin', '0'); setI(e, 'z-index', cls === 'mk-ftb-hpin' ? '945' : '946');
     if (!e.classList.contains(cls)) e.classList.add(cls);
+    /* v84: 막대 ↔ 머리 줄을 오가는 단추(자료 · 공개 · 확대)는 다른 쪽 표시를 지움 */
+    const o = cls === 'mk-ftb-pin' ? 'mk-ftb-hpin' : 'mk-ftb-pin'; if (e.classList.contains(o)) e.classList.remove(o);
   }
   function off(v, bar) {
     pinned.forEach(unpin); pinned = new Set();
@@ -502,19 +510,25 @@
     if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* 단추 모양(CSS)이 바뀐 뒤에 잼 */
     vwBox(v);
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
+    const docs = found.filter(([g]) => g === 'doc').map(([, e]) => e);
     const slots = [];
-    bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots));
+    /* inBar = false: 자료 · 공개 · 확대 묶음을 비우고(머리 줄로) 나머지만 막대에 */
+    const fill = inBar => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, gEl.dataset.g === 'doc' && !inBar ? [] : found.filter(([g]) => g === gEl.dataset.g).map(([, e]) => e), slots)); };
+    fill(true);
     if (bar.hidden) bar.hidden = false;
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
     const L = vb.querySelector(':scope > .vw-l'), lr = (L && L.getClientRects().length ? L : vb).getBoundingClientRect(), vr = v.getBoundingClientRect();
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
-    const m = parseFloat(getComputedStyle(bar).bottom) || 0;
-    if (!found.length || bar.offsetWidth + m * 2 > lr.width) return off(v, bar);
-    /* 머리 줄: 입력 자료 · 내보내기 칸(공개 자물쇠 앞, 없으면 확대 앞) */
-    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = HDR.map(s => v.querySelector(s)).filter(vis);
+    /* 옆 여유: 막대 양 끝과 SB 화면 끝 사이 최소 = 묶음 안 간격(toolbar-group-space-gap) */
+    const g0 = bar.querySelector(':scope > .mk-ftb-g'), m = (g0 && parseFloat(getComputedStyle(g0).columnGap)) || 0;
+    let inBar = true;
+    if (docs.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(false); }
+    if (!found.some(([g]) => g !== 'doc') || bar.offsetWidth + m * 2 > lr.width) return off(v, bar);
+    /* 막대에 다 들어가면 머리 줄은 닫기(X)만. 안 들어가면 자료 · 공개 · 확대 칸을 머리 줄 닫기 앞에 */
+    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = inBar ? [] : docs;
     let hd = act && act.querySelector(':scope > .mk-ftb-hd');
     if (act && hs.length) {
-      const ref = act.querySelector(':scope > .mk-lock') || act.querySelector(':scope > #vw-max');
+      const ref = act.querySelector(':scope > [aria-label="닫기"]');
       if (!hd) { hd = document.createElement('span'); hd.className = 'mk-ftb-hd'; hd.setAttribute('aria-hidden', 'true'); }
       if (ref ? hd.nextElementSibling !== ref : hd.parentNode !== act) act.insertBefore(hd, ref || null);
       slotsFor(hd, hs, slots);
@@ -522,8 +536,12 @@
     const now = new Set();
     slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
-    /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) */
+    /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기 메뉴(.s5-menu, 원래 단추 아래로 열림) */
     const bt = bar.getBoundingClientRect().top;
+    const om = document.querySelector('.s5-menu:not([hidden])'), ob = v.querySelector(B + '.s5-outb');
+    if (om && inBar && ob && ob.classList.contains('mk-ftb-pin')) {
+      const r = om.getBoundingClientRect(); if (r.bottom > bt - 4) { const t = Math.max(8, Math.round(bt - 8 - r.height)) + 'px'; if (om.style.top !== t) om.style.top = t; }
+    }
     document.querySelectorAll('.s5-pop').forEach(p => {
       if (!vis(p) || getComputedStyle(p).position !== 'fixed') return;
       const r = p.getBoundingClientRect(); if (r.bottom <= bt - 4) return;

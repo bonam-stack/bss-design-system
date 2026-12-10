@@ -221,6 +221,16 @@ P13 = [
 ]
 
 
+# v84(12/10) 채팅 '여기 아이콘 레벨 맞춰요'(SB 화면 도구 막대): 실행 취소 · 다시 실행(draft) 그림이 다른 아이콘(13 × 13 안팎)보다 작음(10.8 × 9.5)
+#   → 같은 모양 · 같은 선 굵기 1로 12.75 × 12까지 키움(화살촉 4 · 곡선 반지름 4). 아이콘 표(ICONS)의 글만 바꿈 — 쓰는 곳 전부 같이 바뀜
+P14 = [
+    ('<path d=\\"M5.5 9 2.5 6l3-3\\"', '<path d=\\"M5.5 10 1.5 6l4-4\\"'),
+    ('<path d=\\"M2.5 6H10a3.25 3.25 0 0 1 0 6.5H7\\"', '<path d=\\"M1.5 6h8.75a4 4 0 0 1 0 8H7\\"'),
+    ('<path d=\\"M10.5 9 13.5 6l-3-3\\"', '<path d=\\"M10.5 10 14.5 6l-4-4\\"'),
+    ('<path d=\\"M13.5 6H6a3.25 3.25 0 0 0 0 6.5H9\\"', '<path d=\\"M14.5 6H5.75a4 4 0 0 0 0 8H9\\"'),
+]
+
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -324,6 +334,10 @@ def run(outd, sian='7'):
     for a13, b13 in P13:
         assert pg.count(a13) == 1, ('v83 자리를 못 찾음', a13[:80], pg.count(a13))
         pg = pg.replace(a13, b13)
+    # (14) v84(12/10) 실행 취소 · 다시 실행 아이콘 크기를 다른 도구 아이콘과 맞춤
+    for a14, b14 in P14:
+        assert pg.count(a14) == 1, ('v84 아이콘 자리를 못 찾음', a14[:80], pg.count(a14))
+        pg = pg.replace(a14, b14)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
