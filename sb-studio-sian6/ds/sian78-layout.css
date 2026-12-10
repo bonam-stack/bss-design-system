@@ -1014,6 +1014,10 @@ html body #viewer.mk-ftb-on :is(.mk-ftb-pin, .mk-ftb-hpin, .mk-ftb-vw) :is(butto
    → 판 안 ✦가 보이면 스튜디오 ✦는 숨김(ds/sian78.js mk-cfab-off). 캔버스 탭도 판 안 ✦를 같은 자리에 둬서 두 탭 · 확대 모두 ✦ 하나 · 같은 자리 */
 html body #shell #mk-cfab.mk-cfab-off§§ { display: none !important; }
 
+/* ── v90(채팅 스크린샷 '예전 버전 화면이 중간에 나옴'): 페이지를 불러오며 자동 저장을 복원한 직후 ~ 시안 7 꾸밈으로 다시 그리기 전(index.html as-boot)에는
+   예전 모양 SB 화면이 잠깐 보이지 않게 숨김 */
+html.as-boot #viewer { visibility: hidden !important; }
+
 /* ===== v92 (12/10) 댓글 a450af81 '겹쳐서 하단 더 패딩줘야해' =====
    ① 화면별: 화면 카드 끝이 아래 떠 있는 막대(회색 칸 아래 16 + 40)와 ✦(16 + 56)에 가려, 끝까지 스크롤해도 마지막 줄(예: '신청 등록' 단추)이 보이지 않았음
       → 화면별 스크롤 칸(.vw-l) 아래 안쪽 여백 = 16 + ✦ 56 + 16. 회색 칸 겉모양 · 막대 자리는 그대로(막대는 회색 칸 겉 아래에서 16) */

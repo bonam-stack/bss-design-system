@@ -518,11 +518,14 @@
       if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
     });
   }
+  /* v90 댓글 9171ed69('화면 탭 누를 때 자꾸 뻑나'): 단추 크기를 하나씩 읽고 칸 크기를 쓰면 단추마다 레이아웃을 다시 계산함 → lay()에서 한꺼번에 읽어 둔 크기(SZ) 사용 */
+  let SZ = null;
   function slotsFor(gEl, its, out) {
     if (gEl.hidden !== !its.length) gEl.hidden = !its.length;
     while (gEl.children.length < its.length) { const s = document.createElement('span'); s.className = 'mk-ftb-s'; gEl.appendChild(s); }
     while (gEl.children.length > its.length) gEl.lastElementChild.remove();
-    its.forEach((e, i) => { const s = gEl.children[i], w = e.offsetWidth + 'px', h = e.offsetHeight + 'px'; if (s.style.width !== w) s.style.width = w; if (s.style.height !== h) s.style.height = h; out.push([e, s]); });
+    const z = its.map(e => (SZ && SZ.get(e)) || [e.offsetWidth, e.offsetHeight]);
+    its.forEach((e, i) => { const s = gEl.children[i], w = z[i][0] + 'px', h = z[i][1] + 'px'; if (s.style.width !== w) s.style.width = w; if (s.style.height !== h) s.style.height = h; out.push([e, s]); });
   }
   function lay() {
     q = 0;
@@ -544,6 +547,7 @@
        화면별 SB 화면에만 먹고 전체 화면 캔버스에서는 눌러도 바뀌는 게 없음 → 캔버스 탭에서는 막대에서 뺌(화면별로 돌아오면 다시 보임) */
     const vwg = v.querySelector(':scope > .mk-ftb-vw'); if (vwg && vwg.hidden !== !!cvb) vwg.hidden = !!cvb;
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
+    SZ = new Map(found.map(([, e]) => [e, [e.offsetWidth, e.offsetHeight]]));
     /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음(보기 설정은 위에서 숨김) → v91: 화면별 탭도 같은 묶음을 탭 줄로(두 탭 공통).
        화면별에만 있는 단추(입력 자료 · 내보내기 — 원래 .mk-sx-bar 안)는 앞에 둬서 공통 아이콘이 두 탭에서 같은 자리(오른쪽 끝 기준)에 오게 */
     const TBG = ['edit', 'struct', 'doc'];
@@ -618,7 +622,14 @@
       slotsFor(hd, hs, slots);
     } else if (hd) hd.remove();
     const now = new Set();
-    slots.forEach(([e, s]) => { pin(e, s.getBoundingClientRect(), s.parentNode === hd || (tb && s.parentNode === tb) ? 'mk-ftb-hpin' : 'mk-ftb-pin'); now.add(e); });
+    /* v90: 칸 자리를 하나씩 읽고 붙이면 단추마다 레이아웃을 다시 계산함 → 한꺼번에 읽고 붙인 뒤, 처음 붙는 단추가 원래 줄에서 빠지며
+       같은 줄(머리 줄 · 탭 줄)의 칸이 밀렸을 수 있으니 한 번 더 읽어 어긋난 것만 다시 붙임(붙은 단추는 fixed라 그 뒤로는 줄이 안 바뀜) */
+    const cls = s => s.parentNode === hd || (tb && s.parentNode === tb) ? 'mk-ftb-hpin' : 'mk-ftb-pin';
+    const R1 = slots.map(([, s]) => s.getBoundingClientRect());
+    slots.forEach(([e, s], i) => { pin(e, R1[i], cls(s)); now.add(e); });
+    const R2 = slots.map(([, s]) => s.getBoundingClientRect());
+    slots.forEach(([e, s], i) => { if (Math.round(R2[i].left) !== Math.round(R1[i].left) || Math.round(R2[i].top) !== Math.round(R1[i].top)) pin(e, R2[i], cls(s)); });
+    SZ = null;
     pinned.forEach(e => { if (!now.has(e)) unpin(e); }); pinned = now;
     /* 막대 위로 여는 창: 확인 필요 · 편집 방법(.s5-pop) · 내보내기 메뉴(.s5-menu, 원래 단추 아래로 열림) */
     const br = bar.getBoundingClientRect(), bt = br.top;
