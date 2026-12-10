@@ -493,3 +493,5 @@ html body .mk-an-h > div > h4 + p§ { margin-top: var(--space-title-gap) !import
 html body #mk-gate #mk-gate-t + .mk-gt-lead§ { margin-top: calc(var(--space-title-gap) - var(--space-12)) !important; line-height: var(--font-label-14-400-line-height) !important; }
 /*   대문 프로젝트 카드(③): 이름–설명 6 → 4(사이 .mk-gt-sb는 숨김(76줄) · 카드 칸 간격 6은 설명 아래 줄에 그대로) */
 html body #mk-gate .mk-gt-card > h2 + .mk-gt-d§, html body #mk-gate .mk-gt-card > h2 + .mk-gt-sb + .mk-gt-d§ { margin-top: calc(var(--callout-vertical-content-space-gap) + var(--callout-vertical-message-space-padding-top) - var(--space-6)) !important; }
+/* v66(12/10) 댓글 2b938c4c('단계 지휘 · 산출물 출력' → '삭제'): 에이전트 대화 머리 '에이전트 대화' 옆 진행 에이전트 줄(#mk-ch-ag — 대기 · 단계 지휘 · 산출물 출력 등) 숨김. 제목 · 오른쪽 상태 칩은 그대로 */
+html body #mk-ch #mk-ch-ag§ { display: none !important; }
