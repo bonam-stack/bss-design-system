@@ -270,6 +270,11 @@ P20 = [("if(!asRestore())asInd('');\n", "/* v90(채팅 스크린샷 '예전 버�
 
 P21 = [("      return B.html({ ver: '작업본', save: NW.savedAt ? `임시 저장 ${String(NW.savedAt).slice(-5)}` : '', docs: `${apl(f).length}건`,\n", "      /* v94 댓글 193d5c01 '이거 삭제해죠': 버전 아래 '임시 저장 시각' 줄 뺌(저장은 그대로 함 · 머리 '자동 저장' 표시가 대신함) */\n      return B.html({ ver: '작업본', save: '', docs: `${apl(f).length}건`,\n")]
 
+# v101(갈라진 세션 게시본 1796890292-c584에서 옮김): s6 3단 감시가 바뀌지 않는 class를 매 프레임 다시 써서 되풀이하던 것 → 바뀔 때만
+P23 = [("    if (!on) shell.classList.remove('s6-wide');\n    shell.classList.toggle('s6-on', on);\n",
+        "    /* v101: 없는 클래스를 remove해도 class 바뀜 기록이 생겨 이 감시가 tick을 매 프레임 다시 불렀음(900px 등 3단이 아닐 때 2초에 1,200번) → 바뀔 때만 */\n    if (!on && shell.classList.contains('s6-wide')) shell.classList.remove('s6-wide');\n    if (shell.classList.contains('s6-on') !== on) shell.classList.toggle('s6-on', on);\n")]
+
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -401,6 +406,10 @@ def run(outd, sian='7'):
     for a21, b21 in P21:
         assert pg.count(a21) == 1, ('v94 옮길 자리를 못 찾음', a21[:80], pg.count(a21))
         pg = pg.replace(a21, b21)
+    # (23) v101(갈라진 세션 게시본 1796890292-c584): s6 3단 감시가 바뀔 때만 class를 씀
+    for a23, b23 in P23:
+        assert pg.count(a23) == 1, ('c584 옮길 자리를 못 찾음', a23[:80], pg.count(a23))
+        pg = pg.replace(a23, b23)
     # (22) v96~: 갈라진 세션 게시본(5669 · ad3c) 페이지 맨 끝에 붙인 스크립트들(ds/sian78-tail.html) — 머리 로고 · GNB 마우스오버 메뉴(6e816756) · 단계 상세 표 3개(v97 71afd5a2)
     assert 'id="v96-hover-menu"' not in pg, '이미 끝 스크립트가 있음(두 번 덧붙임)'
     pg = pg + '\n' + open(os.path.join(D, 'sian78-tail.html')).read()

@@ -470,18 +470,19 @@
   /* v91: 탭 줄 아이콘 단추 한 칸(포털 Button icon medium = --button-icon-only-medium-size) */
   const tbW = () => { const r = getComputedStyle(document.documentElement), v = r.getPropertyValue('--button-icon-only-medium-size').trim(), n = parseFloat(v) || 0;
     return /rem$/.test(v) ? n * parseFloat(r.fontSize) : n; };
-  let pinned = new Set(), q = 0, noFit = '';
+  let pinned = new Set(), q = 0, noFit = '', memo = null;
   const vis = e => e && e.isConnected && !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none';
   function unpin(e) { PROPS.forEach(k => e.style.removeProperty(k)); e.classList.remove('mk-ftb-pin', 'mk-ftb-hpin'); }
   function setI(e, k, v) { if (e.style.getPropertyValue(k) !== v || e.style.getPropertyPriority(k) !== 'important') e.style.setProperty(k, v, 'important'); }
   function pin(e, r, cls) {
     setI(e, 'position', 'fixed'); setI(e, 'left', Math.round(r.left) + 'px'); setI(e, 'top', Math.round(r.top) + 'px');
-    setI(e, 'right', 'auto'); setI(e, 'bottom', 'auto'); setI(e, 'margin', '0'); setI(e, 'z-index', cls === 'mk-ftb-hpin' ? '945' : '946');
+    setI(e, 'right', 'auto'); setI(e, 'bottom', 'auto'); setI(e, 'margin', '0'); setI(e, 'z-index', cls === 'mk-ftb-hpin' ? '897' : '898');  /* v103 채팅 '디스크립션은 이것보단 상위': 945 · 946 → 897 · 898 — 띄운 창(디스크립션 · 입력 자료 · 편집 방법, 901부터) 아래 */
     if (!e.classList.contains(cls)) e.classList.add(cls);
     /* v84: 막대 ↔ 머리 줄을 오가는 단추(자료 · 공개 · 확대)는 다른 쪽 표시를 지움 */
     const o = cls === 'mk-ftb-pin' ? 'mk-ftb-hpin' : 'mk-ftb-pin'; if (e.classList.contains(o)) e.classList.remove(o);
   }
   function off(v, bar) {
+    memo = null;
     pinned.forEach(unpin); pinned = new Set();
     if (bar && !bar.hidden) bar.hidden = true;
     const hd = v && v.querySelector(':scope > header.vw-top .vw-act > .mk-ftb-hd'); if (hd) hd.remove();
@@ -540,7 +541,7 @@
     /* v87: 안 들어가서 원래 줄로 물러난 뒤에는 폭이 그대로면 다시 재지 않음 — 재려고 막대 · mk-ftb-on을 켰다 끄는 것이 바뀜 감시를 다시 불러
        디스크립션을 연 캔버스처럼 계속 안 들어가는 동안 끝없이 되풀이했음(2초에 바뀜 400번) */
     const L0 = vb.querySelector(':scope > .vw-l'), key = [sx ? 'sx' : 'cv', vb.clientWidth, L0 ? L0.clientWidth : 0, cvb ? cvb.clientWidth : 0, innerWidth].join('|');
-    if (noFit && noFit === key) return off(v, bar);
+    /* v101 채팅 '좁은 화면이라고 전 화면으로 돌아가면 안 될 것 같아': 폭이 모자라도 원래(예전) 도구 줄 · 화면 칩 줄로 물러나지 않음 → noFit로 물러나는 길 없앰(아래 ①②③) */
     noFit = '';
     if (!bar) bar = make(v);
     if (bar.dataset.mode !== (sx ? 'sx' : 'cv')) bar.dataset.mode = sx ? 'sx' : 'cv';
@@ -572,14 +573,18 @@
       const cs = getComputedStyle(host), other = [...host.children].filter(c => c !== tb && !fset.has(c) && vis(c) && !(parseFloat(getComputedStyle(c).flexGrow) > 0)).reduce((t, c) => t + c.offsetWidth, 0); /* 늘어나는 빈칸(.mk-sx-sp)은 안 셈 */
       return need + other + m <= host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     };
+    /* v101 ①: 탭 줄에 공통 아이콘도 안 들어가면(아주 좁은 폭) 원래 줄로 물러나지 않고 탭 줄 아이콘 전부를 머리 줄(닫기 앞)로 */
+    let hdTb = [];
     if (host && tbIt.length && !fitsTb(tbIt)) {
       const rest = sx ? tbIt.filter(e => e.parentNode !== sx) : tbIt;
-      if (rest.length && rest.length < tbIt.length && fitsTb(rest)) tbIt = rest; else { noFit = key; return off(v, bar); }
+      if (rest.length && rest.length < tbIt.length && fitsTb(rest)) tbIt = rest; else { hdTb = tbIt.slice(); tbIt = []; }
     }
-    const inTb = new Set(tbIt);
+    const inTb = new Set(tbIt), hdS = new Set(hdTb);
     const slots = [];
     /* 막대 묶음 = 탭 줄로 가지 않은 것 전부(화면별 좁은 폭이면 입력 자료 · 내보내기가 자료 묶음으로) */
-    const fill = (skip = new Set()) => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g, e]) => g === gEl.dataset.g && !inTb.has(e) && !skip.has(e)).map(([, e]) => e), slots)); };
+    const fill = (skip = new Set()) => { slots.length = 0; bar.querySelectorAll(':scope > .mk-ftb-g').forEach(gEl => slotsFor(gEl, found.filter(([g, e]) => g === gEl.dataset.g && !inTb.has(e) && !hdS.has(e) && !skip.has(e)).map(([, e]) => e), slots)); };
+    /* v101 ③: 막대를 두 줄로 접었던 것을 풀고 한 줄 폭(원래 폭)으로 잼 — style은 바뀜 감시 대상이 아니라 되풀이 없음 */
+    const WR = ['flex-wrap', 'width', 'justify-content', 'row-gap'];
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
     const L = vb.querySelector(':scope > .vw-l'), Lon = !!(L && L.getClientRects().length), vr = v.getBoundingClientRect();
     /* v93: 회색 칸이 따로 없는 좁은 화면별(.vw-l = contents)은 SB 화면 안쪽 글자 폭(좌우 여백 24 뺌)에 맞춰 잼 — 판 전체 폭으로 재면 막대가 SB 화면 내용 밖(여백)까지 삐져나왔음 */
@@ -588,22 +593,44 @@
     /* v93: 들어가는지는 레이아웃 폭(lw, clientWidth)으로 잼 — SB 화면 판이 열릴 때 크기 애니메이션(88% → 100%) 중에 화면상 폭(getBoundingClientRect)으로 재면
        막대(offsetWidth, 애니메이션 전 크기)와 단위가 달라 '안 들어감'으로 물러났고, noFit 열쇠(clientWidth)는 애니메이션 뒤에도 같아 다시 재지 않았음 */
     /* 막대도 넘치면 탭 줄에 못 들어간 자료 단추(입력 자료 · 내보내기)는 머리 줄 닫기 앞으로(v84와 같은 물러남) */
-    let extra = [], inBar = true;
+    let extra = [], inBar = true, fits = false, wide = false;
+    /* v101: 같은 폭 · 같은 단추면 지난 결정을 그대로 씀(넣었다 빼며 재는 일 없음) — 머리 줄로 보낸 자료 단추를 잴 때마다 막대 칸을 넣었다 빼서
+       바뀜 감시가 lay()를 다시 부르고, 다른 감시(DS 변환 등)도 따라 움직여 끝없이 되풀이했음(2초에 바뀜 1,000번 넘게) */
+    const vf0 = v.querySelector(':scope > .sb-vfab'), fab0 = vf0 && vf0.querySelector(':scope > .sb-fab--ai');
+    const fsig = key + '|' + ITEMS.map(([, s]) => vis(v.querySelector(s)) ? 1 : 0).join('') + '|' + (fab0 && vis(fab0) && fab0.getClientRects().length ? 1 : 0) + '|' + hdTb.length;
+    const same = !!(memo && memo.k === fsig && memo.tb.every(e => e.isConnected));
     const tryTb = list => {
       inTb.clear(); list.forEach(e => inTb.add(e)); tbIt = list;
       fill(); if (bar.hidden) bar.hidden = false;
-      extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e)).map(([, e]) => e); inBar = true;
+      extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e) && !hdS.has(e)).map(([, e]) => e); inBar = true;
       if (extra.length && bar.offsetWidth + m * 2 > lw) { inBar = false; fill(new Set(extra)); }
       return found.some(([g, e]) => g !== 'doc' && !inTb.has(e)) && bar.offsetWidth + m * 2 <= lw;
     };
-    let fits = tryTb(tbIt);
+    if (same) {
+      inTb.clear(); memo.tb.forEach(e => inTb.add(e)); tbIt = memo.tb; inBar = memo.inBar; wide = memo.wide; fits = true;
+      extra = found.filter(([g, e]) => g === 'doc' && !inTb.has(e) && !hdS.has(e)).map(([, e]) => e);
+      fill(inBar ? undefined : new Set(extra)); if (bar.hidden) bar.hidden = false;
+    } else {
+    WR.forEach(k => { if (bar.style.getPropertyValue(k)) bar.style.removeProperty(k); });
+    fits = tryTb(tbIt);
     /* v93: 막대(실행 취소 · 다시 실행 포함)가 SB 화면 폭에 안 들어가는 좁은 창(1024 등)에서는 실행 취소 · 다시 실행만 탭 줄 공통 아이콘 앞으로 물림
        (화면별에만 있는 입력 자료 · 내보내기 → 실행 취소 · 다시 실행 → 공통 4개). 그래도 안 되면 입력 자료 · 내보내기는 위와 같이 막대 · 머리 줄로 */
-    if (!fits && sx) {
+    if (!fits && sx && !hdTb.length) {
       const ed = found.filter(([g]) => g === 'edit').map(([, e]) => e), so = tb0.filter(e => e.parentNode === sx), cm = tb0.filter(e => e.parentNode !== sx);
       if (ed.length) for (const cand of [so.concat(ed, cm), ed.concat(cm)]) if (fitsTb(cand) && tryTb(cand)) { fits = true; break; }
     }
-    if (!fits) { noFit = key; return off(v, bar); }
+    /* v101 ②: SB 화면 칸(.vw-l, 디스크립션을 오른쪽에 붙이면 좁아짐)에 안 들어가면 SB 화면 판 전체 안쪽 폭 가운데에 둠
+       ③: 그래도 안 들어가면 막대를 두 줄로 접음(묶음 단위 줄바꿈 · 가운데 맞춤). 어느 쪽이든 원래 도구 줄로는 물러나지 않음 */
+    if (!fits) wide = true;
+    }
+    if (wide) {
+      const cs = getComputedStyle(vb), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, r = vb.getBoundingClientRect();
+      lr = { left: r.left + pl, right: r.right - pr, top: r.top, bottom: r.bottom, width: r.width - pl - pr }; lw = vb.clientWidth - pl - pr;
+      if (!same && bar.offsetWidth + m * 2 > lw) {
+        setI(bar, 'flex-wrap', 'wrap'); setI(bar, 'justify-content', 'center'); setI(bar, 'row-gap', 'var(--toolbar-space-gap)');
+        setI(bar, 'width', Math.max(0, Math.round(lw - m * 2)) + 'px');
+      }
+    }
     const cx = Math.round(lr.left - vr.left + lr.width / 2) + 'px'; if (bar.style.left !== cx) bar.style.left = cx;
     /* v85 캔버스 탭: 캔버스(#mk-cv-stage)가 SB 화면 아래 여백(24)보다 위에서 끝나므로 막대 아래를 캔버스 아래에서 16 위로(화면별은 CSS 그대로)
        v91: 화면별도 회색 칸(.vw-l)이 아래 24 안쪽에서 끝나는 같은 틀 → 두 탭 모두 회색 칸 아래에서 16 위 */
@@ -627,12 +654,13 @@
       }
       if (lift) setI(vf, 'bottom', Math.round(vr.bottom - bar.getBoundingClientRect().top + m) + 'px');
     } else if (vf && vf.style.getPropertyValue('bottom')) vf.style.removeProperty('bottom');
+    memo = { k: fsig, tb: tbIt.slice(), inBar, wide };
     if (host && tbIt.length) {
       if (!tb) { tb = document.createElement('span'); tb.className = 'mk-ftb-tb'; tb.setAttribute('aria-hidden', 'true'); host.appendChild(tb); }
       slotsFor(tb, tbIt, slots);
     } else if (tb) { tb.remove(); tb = null; }
     /* 막대에 다 들어가면 머리 줄은 닫기(X)만. 안 들어가면 자료 · 공개 · 확대 칸을 머리 줄 닫기 앞에 */
-    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = inBar ? [] : extra;
+    const act = v.querySelector(':scope > header.vw-top .vw-act'), hs = (inBar ? [] : extra).concat(hdTb.filter(e => inBar || !extra.includes(e)));
     let hd = act && act.querySelector(':scope > .mk-ftb-hd');
     if (act && hs.length) {
       const ref = act.querySelector(':scope > [aria-label="닫기"]');
