@@ -840,6 +840,17 @@ html body #viewer.mk-ftb-on label.mk-cv-ck.mk-ftb-pin > span[data-part="focusRin
 /* 캔버스 탭 위쪽 도구 줄(.mk-cv-bar)은 z-index 1로 자기 쌓임 맥락을 만들어, 막대에 고정한 단추가 반투명 막대(z 940) 밑에 깔려 흐리게 보였음 → 막대가 있는 동안만 쌓임 맥락을 풂 */
 html body #viewer.mk-ftb-on #mk-cv > .mk-cv-bar:has(.mk-ftb-pin)§ { z-index: auto !important; }
 
+/* ===== v86 (12/10) 갈라진 세션 게시본(1796877251-d7db)에서 옮김 ===== */
+/* 댓글 0b12edad '글자 크기 맞춤이랑 같아? 좀 작게 — 아이콘 레벨이랑 글자 레벨이 너무 차이': 떠 있는 막대 안 글자를 아이콘(16)에 맞춰 한 단계 작게.
+   전: % = label-14-600 · 맞춤 = label-14-500(크기는 같고 %만 굵어 더 커 보였음) → 둘 다 label-12-500(숫자 고정폭). 캔버스 탭 글자 토글(화면 미러 · 도형)도 같이(연결선은 아이콘) */
+html body #viewer.mk-ftb-on :is(.mk-sx-zm.mk-ftb-pin > .mk-sx-k, .mk-cv-zm.mk-ftb-pin > #mk-cv-k)§ { min-width: calc(var(--space-12) * 3) !important; font: var(--font-label-12-500) !important; letter-spacing: var(--font-label-12-500-letter-spacing) !important; font-variant-numeric: tabular-nums !important; }
+html body #viewer.mk-ftb-on :is(.mk-sx-zm, .mk-cv-zm).mk-ftb-pin > :is([data-sx="fit"], [data-cv="fit"])§, html body #viewer.mk-ftb-on .mk-cv-seg.mk-ftb-pin > button§ { font: var(--font-label-12-500) !important; letter-spacing: var(--font-label-12-500-letter-spacing) !important; }
+/* 댓글 32e11bcd '이거 움직일수 있게 해야할것 같아'(SB 화면 ↔ 에이전트 대화 사이 틈 #shell): 대화 폭 조절 손잡이(#mk-crs)는 대화 칸 왼쪽 끝 7만 잡히고
+   틈(24)은 그냥 바탕이었음. 손잡이를 틈까지 넓히면 대화 칸(overflow: hidden)에 잘려 안 잡혀서, 스크립트가 SB 화면이 열려 있을 때 틈에서도 끌기를 받음(#shell.mk-crs-gap).
+   틈에 올리면 커서 = 좌우 조절, 대화 칸 왼쪽 끝 막대 = 손잡이 올렸을 때와 같은 강조. SB 화면이 없을 때(업무 목록 손잡이와 같은 틈)는 그대로 */
+html body #shell.shell.mk-crs-gap§ { cursor: col-resize !important; }
+html body #shell.shell.mk-crs-gap #view-chat > .mk-crs§::after { left: var(--space-2) !important; width: calc(var(--space-2) + var(--border-width-thin)) !important; background: var(--color-border-brand-strong-default) !important; }
+
 /* v86(12/10) 채팅 이미지 '번호는 없지만 이런형태로 하는건 어때? 보면 영역이 넓고 시원해 보이거든': 업무 목록을 넓고 시원한 목록으로.
    · 영역(1단) = 패널 양끝까지 닿는 DS Accordion(basic · medium) 줄: 높이 52 · 안쪽 24 · 줄 사이 가는 구분선 · 오른쪽 ∨(펼치면 ∧). 접힌 영역 이름 보통, 펼친 영역 이름 굵게
    · SB(2단) = 왼쪽 세로 안내선 안쪽 두 줄 항목: 이름(진하게) + 회색 'SB ID · 화면 n개'(sian7.py P16) · 상태 배지 오른쪽. 올리면 옅은 회색, 고른 SB는 조금 진한 회색 · 모서리 12

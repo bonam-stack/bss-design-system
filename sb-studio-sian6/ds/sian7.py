@@ -247,6 +247,16 @@ P16 = [
      '<span class="mk-sbt">${esc(r.title)}</span><span class="mk-sbm">${esc(r.key)} · 화면 ${esc(r.n)}개</span><span class="st ${cl}">'),
 ]
 
+# (17) 갈라진 세션 게시본(1796877251-d7db) 변경: 댓글 32e11bcd 'SB 화면 ↔ 에이전트 대화 사이 틈도 움직일 수 있게' — 틈에서도 대화 폭 끌기 · 잡은 자리 기준으로 끎
+P17 = [
+    ("    crs.addEventListener('pointerdown', e => {\n      if (e.button !== 0) return;\n      e.preventDefault(); crs.setPointerCapture(e.pointerId); shell.classList.add('mk-cdrag');\n      const right = shell.getBoundingClientRect().right;\n      const mv = ev => setCW(right - ev.clientX);\n      const up = () => { shell.classList.remove('mk-cdrag'); crs.removeEventListener('pointermove', mv); crs.removeEventListener('pointerup', up); crs.removeEventListener('pointercancel', up); };\n      crs.addEventListener('pointermove', mv); crs.addEventListener('pointerup', up); crs.addEventListener('pointercancel', up);\n    });\n",
+     "    /* v86 댓글 32e11bcd: SB 화면이 열려 있을 때 SB 화면과 대화 사이 틈(#shell 바탕)에서도 대화 폭을 끌어 바꿈.\n       손잡이(#mk-crs)는 대화 칸(overflow: hidden) 안이라 틈까지 넓히면 잘려서 안 잡힘 → 틈 위치를 재서 받음(#shell.mk-crs-gap).\n       SB 화면이 열려 있을 때는 대화 칸 둘레 여백 때문에 '오른쪽 끝 − 포인터'로 폭을 정하면 잡는 순간 24 튀었음 → 잡은 자리 기준으로 끎(손잡이 · 틈 · 화살표 키 모두).\n       SB 화면이 없을 때(업무 목록 옆)는 예전 그대로 */\n    const vw = document.getElementById('viewer');\n    const sbOn = () => !!(vw && !vw.hidden && vw.getClientRects().length);\n    const cwNow = () => { const t = parseFloat(getComputedStyle(shell).gridTemplateColumns.split(' ').pop()); return t > 0 ? t : (+crs.getAttribute('aria-valuenow') || CW.def); };\n    const inGap = e => {\n      if (e.target !== shell || !sbOn() || shell.classList.contains('mk-cx')) return false;\n      const v = vw.getBoundingClientRect(), c = vc.getBoundingClientRect();\n      return v.width > 0 && c.width > 0 && v.right <= c.left && e.clientX >= v.right && e.clientX <= c.left && e.clientY >= c.top && e.clientY <= c.bottom;\n    };\n    const drag = (cap, e) => {\n      e.preventDefault(); cap.setPointerCapture(e.pointerId); shell.classList.add('mk-cdrag');\n      const right = shell.getBoundingClientRect().right, x0 = e.clientX, w0 = sbOn() ? cwNow() : 0;\n      const mv = ev => setCW(w0 ? w0 + x0 - ev.clientX : right - ev.clientX);\n      const up = ev => {\n        shell.classList.remove('mk-cdrag'); if (cap === shell) shell.classList.toggle('mk-crs-gap', inGap(ev));\n        cap.removeEventListener('pointermove', mv); cap.removeEventListener('pointerup', up); cap.removeEventListener('pointercancel', up);\n      };\n      cap.addEventListener('pointermove', mv); cap.addEventListener('pointerup', up); cap.addEventListener('pointercancel', up);\n    };\n    crs.addEventListener('pointerdown', e => { if (e.button === 0) drag(crs, e); });\n"),
+    ('      const w = vc.getBoundingClientRect().width;\n',
+     '      const w = sbOn() ? cwNow() : vc.getBoundingClientRect().width;\n'),
+    ("      if (e.key === 'ArrowLeft') { e.preventDefault(); setCW(w + 16); }\n      else if (e.key === 'ArrowRight') { e.preventDefault(); setCW(w - 16); }\n      else if (e.key === 'Enter') { e.preventDefault(); setCW(null); }\n    });\n",
+     "      if (e.key === 'ArrowLeft') { e.preventDefault(); setCW(w + 16); }\n      else if (e.key === 'ArrowRight') { e.preventDefault(); setCW(w - 16); }\n      else if (e.key === 'Enter') { e.preventDefault(); setCW(null); }\n    });\n    shell.addEventListener('pointermove', e => { if (!shell.classList.contains('mk-cdrag')) shell.classList.toggle('mk-crs-gap', inGap(e)); });\n    shell.addEventListener('pointerleave', () => { if (!shell.classList.contains('mk-cdrag')) shell.classList.remove('mk-crs-gap'); });\n    shell.addEventListener('pointerdown', e => { if (e.button === 0 && inGap(e)) { shell.classList.add('mk-crs-gap'); drag(shell, e); } });\n    shell.addEventListener('dblclick', e => { if (inGap(e)) setCW(null); });\n"),
+]
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -362,6 +372,10 @@ def run(outd, sian='7'):
     for a16, b16 in P16:
         assert pg.count(a16) == 1, ('v86 업무 목록 줄 자리를 못 찾음', a16[:80], pg.count(a16))
         pg = pg.replace(a16, b16)
+    # (17) 갈라진 세션 v86: 댓글 32e11bcd SB 화면 ↔ 대화 사이 틈 끌기
+    for a17, b17 in P17:
+        assert pg.count(a17) == 1, ('틈 끌기 자리를 못 찾음', a17[:80], pg.count(a17))
+        pg = pg.replace(a17, b17)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)
