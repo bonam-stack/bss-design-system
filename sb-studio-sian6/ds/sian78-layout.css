@@ -495,12 +495,7 @@ html body #mk-gate #mk-gate-t + .mk-gt-lead§ { margin-top: calc(var(--space-tit
 html body #mk-gate .mk-gt-card > h2 + .mk-gt-d§, html body #mk-gate .mk-gt-card > h2 + .mk-gt-sb + .mk-gt-d§ { margin-top: calc(var(--callout-vertical-content-space-gap) + var(--callout-vertical-message-space-padding-top) - var(--space-6)) !important; }
 /* v66(12/10) 댓글 2b938c4c('단계 지휘 · 산출물 출력' → '삭제'): 에이전트 대화 머리 '에이전트 대화' 옆 진행 에이전트 줄(#mk-ch-ag — 대기 · 단계 지휘 · 산출물 출력 등) 숨김. 제목 · 오른쪽 상태 칩은 그대로 */
 html body #mk-ch #mk-ch-ag§ { display: none !important; }
-/* v67(12/10) 댓글 fe2ca2ac('이렇게 겹치게 되는데 그룹핑되면서 겹치지 않게 하는 방법 없나?'): 업무 목록(내 업무 · 전체 업무) 영역을 펼치면 SB 줄이 영역 이름과 같은 줄 간격 · 같은 들여쓰기라
-   다음 영역 이름과 이어 붙어 어느 영역 것인지 안 보였음 → DS Accordion(compact) 묶음 규격으로: 영역마다 아래 구분선(accordion border 1 · border-neutral-faint),
-   머리 → 펼친 SB 줄 4(accordion-compact-space-gap), 구분선 위아래 8(영역 사이 간격 8을 구분선 양쪽으로). 첫 영역 위 · 마지막 영역 아래 선은 없음. 줄 높이 · 들여쓰기 · 삭제 칸은 그대로 */
-html body #drawer #mk-sb-tree > li.wk-g.lv1§ { padding-block: var(--space-8) !important; border-bottom: var(--accordion-border-width) solid var(--accordion-color-border-default) !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1 + li.wk-g.lv1§ { margin-top: 0 !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:first-child§ { padding-top: 0 !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1:last-child§ { border-bottom: 0 !important; padding-bottom: 0 !important; }
-html body #drawer #mk-sb-tree > li.wk-g.lv1 > .wk-sub§ { margin-top: var(--accordion-compact-space-gap) !important; }
-html body #drawer #mk-sb-tree§ { row-gap: 0 !important; } /* v67: 영역 사이 칸 간격 2 → 0(구분선 위아래 8 · 8 같게) */
+/* v68(12/10) 댓글 fe2ca2ac 두 번째('이런형식은 별로야 롤백하고 큰 1뎁스가 클릭되면 상자처럼 만들어져서 하위 클릭하는건 어때?'): v67 영역 구분선 롤백(규칙 삭제).
+   업무 목록(내 업무 · 전체 업무)에서 펼친 1뎁스(업무 영역, SB가 있는 영역)만 상자로 감싸 그 안에서 하위 SB를 고름. 접힌 영역 · SB 0 영역은 상자 없음.
+   상자 = 테두리 thin · border-neutral-muted · 모서리 radius-medium(8) · 안쪽 위아래 4 · 좌우 0(목록 칸이 바깥을 잘라서 칸 안에 그림. 줄 안쪽 여백 8이 그대로라 글자 시작선은 테두리 1만큼만 밀림) */
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { margin-inline: 0 !important; padding: var(--space-4) 0 !important; border: var(--border-width-thin) solid var(--color-border-neutral-muted) !important; border-radius: var(--radius-medium) !important; }
