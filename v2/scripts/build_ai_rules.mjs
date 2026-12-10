@@ -5,6 +5,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiText, buildMap } from '../src/site/map-core.js';
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(V2, '../dist/v2/ai'));
@@ -98,7 +99,7 @@ const basis = `만든 날 ${today} · UX 패턴 가이드 ${release} 릴리스 �
 
 const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 
-1. **먼저 읽는다**: DS ↔ SB 매핑표([mapping.md](mapping.md))로 겹치는 블록 · 컴포넌트부터 확인하고 → 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
+1. **먼저 읽는다**: DS ↔ SB 매핑표([mapping.md](mapping.md))로 쓸 컴포넌트 · 블록이 어디 있고 언제 쓰는지부터 확인하고 → 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
 2. **규칙은 어기지 않는다**: "DON'T · 금지" 규칙은 하나도 어기지 않는다. 지킬 수 없으면 목업을 만들기 전에 어떤 규칙과 왜 충돌하는지 먼저 말한다.
 3. **근거를 남긴다**: 화면 구조 · 레이어 · 흐름을 정한 곳마다 HTML 주석으로 규칙 번호를 단다. 예) \`<!-- LAYOUT-LAYER-05: 팝업 트리거는 화면 안 요소에 둔다 -->\`
 4. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
@@ -109,49 +110,28 @@ const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 
 
 // ---------- mapping.md: DS ↔ SB 매핑표 (AI가 가장 먼저 읽는다) ----------
-// 포털 매핑표(#ds-map, src/site/sbp/dsmap.ts)와 같은 기준: catalog/sb-ds-map.json(base · componentAlias · sbBlocks) + catalog/sb-patterns.json
-const sbMap = json('catalog/sb-ds-map.json');
-const sbPats = json('catalog/sb-patterns.json').patterns;
-const dsCodeOf = (n) => (n in sbMap.componentAlias ? sbMap.componentAlias[n] : `c-${n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`);
-const isSbItem = (i) => i.kind === 'block' && (sbMap.sbBlocks[i.code] || /^tb-/.test(i.code));
-const figmaKeyOf = (code) => {
-  try {
-    return json(`components/${code.slice(2)}/component.json`).figma?.componentKey || null;
-  } catch {
-    return null;
-  }
-};
-const shortList = (xs, n = 12) => (xs.length > n ? `${xs.slice(0, n).join(' · ')} 외 ${xs.length - n}개` : xs.join(' · '));
-const dsRows = catalog.items
-  .filter((i) => (i.kind === 'comp' || i.kind === 'block') && !isSbItem(i) && i.status !== 'tmp')
-  .map((i) => {
-    const overlap = sbPats.filter((p) => sbMap.base[p.id] === i.code).map((p) => ({ id: p.id, same: p.id === i.code.slice(2) || p.id.replace(/_/g, '-') === i.code.slice(2) }));
-    const usedBy = sbPats.filter((p) => !overlap.some((o) => o.id === p.id) && p.components.some((c) => dsCodeOf(c) === i.code)).map((p) => p.id);
-    return { code: i.code, kind: i.kind, name: i.name, meaning: i.meaning || '', figmaKey: i.kind === 'comp' ? figmaKeyOf(i.code) : null, overlap, usedBy, status: overlap.length ? 'overlap' : usedBy.length ? 'used' : 'none' };
-  });
-const sbOnly = [
-  ...[...new Set(sbPats.flatMap((p) => p.components))].filter((c) => !dsCodeOf(c) || !itemByCode[dsCodeOf(c)]).map((c) => ({ id: c, type: 'comp', name: c, meaning: 'Storyboard 컴포넌트 · DS라이브러리에 없음', usedBy: sbPats.filter((p) => p.components.includes(c)).map((p) => p.id) })),
-  ...sbPats.filter((p) => !sbMap.base[p.id]).map((p) => ({ id: p.id, type: 'pattern', name: p.id, meaning: p.summary, usedBy: [] })),
-  ...catalog.items.filter(isSbItem).map((i) => ({ id: i.code, type: 'block', name: i.name, meaning: i.meaning || '', usedBy: [] })),
-];
-const STATUS = { overlap: '겹침 있음', used: 'SB에서 씀 (겹침 없음)', none: 'SB에 없음' };
-const judge = (r) =>
-  r.status === 'overlap'
-    ? '이 DS를 업무에 맞게 짠 SB 블록이 따로 있다. 업무 화면에서는 겹치는 SB 블록의 설명을 먼저 보고 고르며, 같은 역할을 새로 만들지 않는다.'
-    : r.status === 'used'
-      ? `SB 블록 안에서 이 DS ${r.kind === 'comp' ? '컴포넌트' : '블록'}를 그대로 쓴다. 겹치는 SB 블록은 없다.`
-      : 'SB라이브러리에 겹치는 것도 쓰는 블록도 없다. 필요하면 이 DS를 그대로 쓴다.';
+// 포털 매핑표(#ds-map)와 같은 계산 · 같은 글: src/site/map-core.js
+const mapRows = buildMap({
+  items: catalog.items,
+  comps: Object.fromEntries(
+    compKeys.map((k) => {
+      const c = json(`components/${k}/component.json`);
+      return [k, { figmaKey: c.figma?.componentKey || null, guide: guideKeys.has(k) ? json(`components/${k}/guide.json`) : null }];
+    }),
+  ),
+  patterns: json('catalog/sb-patterns.json').patterns,
+  sections: Object.fromEntries(json('catalog/sb-patterns-full.json').patterns.map((p) => [p.id, p.sections])),
+  map: json('catalog/sb-ds-map.json'),
+});
+const nDs = mapRows.filter((r) => r.ds.exists).length;
+const nBoth = mapRows.filter((r) => r.ds.exists && r.sb.exists).length;
 const mappingMd = [
-  `# DS ↔ SB 매핑표 (가장 먼저 읽는다)\n\n${basis}\n\nDS라이브러리 컴포넌트 · 블록마다 SB라이브러리에 겹치는 것이 있는지 정리한 표입니다. 화면을 만들기 전에 이 표부터 보고, 같은 역할이 이미 있으면 새로 만들지 않고 고릅니다.\n\n- **겹침 있음**: SB 블록이 이 DS를 바탕으로 업무에 맞게 다시 짠 것. 업무 화면에서는 SB 블록 설명을 먼저 본다\n- **SB에서 씀**: SB 블록 안에서 이 DS를 그대로 쓴다\n- **SB에 없음**: SB라이브러리와 관계없다\n- **SB에만 있음**: DS에 같은 역할이 없다. DS에 없는 컴포넌트는 지어내지 말고 "DS에 없음"으로 남긴다\n\n기계로 읽을 때는 [mapping.json](mapping.json).`,
-  `## 요약\n\n겹침 있음 ${dsRows.filter((r) => r.status === 'overlap').length} · SB에서 씀 ${dsRows.filter((r) => r.status === 'used').length} · SB에 없음 ${dsRows.filter((r) => r.status === 'none').length} · SB에만 있음 ${sbOnly.length}`,
-  `## DS라이브러리 기준\n\n${table(
-    ['DS', '종류', 'Figma 컴포넌트 키', 'SB 겹침', 'SB에서 쓰는 블록', '판단'],
-    dsRows.map((r) => [`${r.name} (\`${r.code}\`)`, r.kind === 'comp' ? '컴포넌트' : '블록', r.figmaKey || '-', r.overlap.length ? r.overlap.map((o) => o.id + (o.same ? ' (같은 이름)' : '')).join(', ') : '없음', r.usedBy.length ? `${r.usedBy.length}개: ${shortList(r.usedBy)}` : '없음', `${STATUS[r.status]} — ${judge(r)}`]),
+  `# DS ↔ SB 매핑표 (가장 먼저 읽는다)\n\n${basis}\n\n화면을 만들기 전에 이 표부터 읽습니다. 쓰려는 컴포넌트 · 블록이 DS라이브러리 · SB라이브러리에 있는지, 무엇이고 언제 쓰는지를 여기서 확인하고 고릅니다. 표에 없는 것은 지어내지 말고 "DS에 없음"으로 남깁니다. 자세한 정책은 각 주소의 포털 문서와 [components.md](components.md)를 봅니다. 기계로 읽을 때는 [mapping.json](mapping.json).\n\nDS라이브러리 ${nDs}개(그중 SB라이브러리에도 있음 ${nBoth}개) · SB라이브러리에만 있음 ${mapRows.length - nDs}개`,
+  `## 한눈에\n\n${table(
+    ['이름', '코드', '종류', 'DS라이브러리', 'SB라이브러리', 'Figma 컴포넌트 키'],
+    mapRows.map((r) => [r.name, `\`${r.code}\``, r.kind === 'comp' ? '컴포넌트' : '블록', r.ds.exists ? '있음' : '없음', r.sb.exists ? `있음 (${r.sb.items.map((x) => x.id).join(', ')})` : '없음', r.ds.figmaKey || '-']),
   )}`,
-  `## SB라이브러리에만 있음 (DS에 없음)\n\n${table(
-    ['SB', '종류', '쓰는 SB 블록', '뜻'],
-    sbOnly.map((r) => [r.type === 'block' ? `${r.name} (\`${r.id}\`)` : `\`${r.name}\``, { pattern: 'SB 블록 (DS에 바탕 없음)', comp: '컴포넌트 (DS에 없음)', block: 'SB 블록' }[r.type], r.usedBy.length ? shortList(r.usedBy) : '-', r.meaning]),
-  )}`,
+  `## 설명\n\n${mapRows.map(aiText).join('\n\n')}`,
 ].join('\n\n');
 
 const README = `# BSS 디자인 시스템 · 거버넌스 규칙 (AI용)
@@ -160,7 +140,7 @@ BSS SB Studio 디자인 포털 v2의 거버넌스를 AI가 읽도록 묶은 것�
 ${basis}
 
 ## 파일
-- [mapping.md](mapping.md): **가장 먼저 읽는다.** DS ↔ SB 매핑표 — DS 컴포넌트 · 블록마다 SB라이브러리에 겹치는 블록이 있는지, SB에만 있는 것. 기계로 읽을 때는 [mapping.json](mapping.json)
+- [mapping.md](mapping.md): **가장 먼저 읽는다.** DS ↔ SB 매핑표 — 컴포넌트 · 블록마다 DS라이브러리 · SB라이브러리에 있는지(포털 주소 · Figma 키)와 무엇이고 언제 쓰는지. 기계로 읽을 때는 [mapping.json](mapping.json)
 - [rules.md](rules.md): 모든 규칙(번호 · 종류 · 대상 · 근거 문서). 기계로 읽을 때는 [rules.json](rules.json)
 - [components.md](components.md): DS 컴포넌트 목록 · 속성 · 사용 정책 · 쓰는 토큰
 - [guides/index.md](guides/index.md): UX 패턴 가이드 전체 문서(화면 구조 · 화면 가이드 · 작성 가이드)
@@ -178,7 +158,7 @@ ${MOCKUP}
 `;
 write('README.md', README);
 write('mapping.md', mappingMd);
-writeFileSync(join(OUT, 'mapping.json'), JSON.stringify({ basis, ds: dsRows, sbOnly }, null, 2) + '\n');
+writeFileSync(join(OUT, 'mapping.json'), JSON.stringify({ basis, rows: mapRows }, null, 2) + '\n');
 write('llms.txt', README);
 write('mockup-rules.md', `# HTML 목업 규칙\n\n${basis}\n\n${MOCKUP}\n`);
 
