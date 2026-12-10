@@ -332,3 +332,18 @@
   wrap();
   new MutationObserver(wrap).observe(top, { childList: true });
 })();
+
+/* v71(12/10) 댓글 d1228657 '클릭시 펼쳐지면서 면으로 하는 형태': 업무 목록에서 업무 영역 이름(.mk-arn)을 누르면
+   본체 동작(업무 영역 화면 열기)은 그대로 두고, 그 영역이 접혀 있으면 펼침(본체 접기 단추 .mk-tw를 눌러서 · 본체가 접힘 상태를 기억).
+   이미 펼친 영역은 접지 않음(이름은 열기, 접기는 ∨). SB 0 영역은 펼칠 것이 없어 그대로. 면은 ds/sian78-layout.css v71 */
+(() => {
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#mk-sb-tree .mk-arn'); if (!a) return;
+    const code = a.dataset.mkArea, box = a.closest('.mk-tt') || document;
+    setTimeout(() => {
+      const b = [...box.querySelectorAll('#mk-sb-tree .mk-arn')].find(x => x.dataset.mkArea === code);
+      const li = b && b.closest('li.wk-g'); if (!li || !li.classList.contains('fold') || li.classList.contains('is-empty')) return;
+      const t = li.querySelector('.mk-tw'); if (t) t.click();
+    }, 0);
+  });
+})();

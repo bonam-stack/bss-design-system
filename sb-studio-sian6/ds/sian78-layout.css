@@ -542,3 +542,23 @@ html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-r§ { padding: 0
   html body #shell.shell > #main > header.top > .mk-gp-l > .mk-gp-dv§ { display: none !important; }
   html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb§ { flex: 0 0 auto !important; order: 3 !important; }
 }
+/* v71(12/10) 댓글 d1228657('클릭시 펼져지면서 면으로 하는 형태'): 업무 영역 상자를 선(테두리)에서 면(바탕)으로 + 영역 이름을 누르면 펼쳐짐(ds/sian78.js v71).
+   면이 보이는 때는 v69 그대로: 선택된 영역(고른 SB가 든 영역 · 업무 영역 화면이 열린 영역) · 키보드 초점 · 마우스를 올린 영역(마우스 기기만). 평소 · 접힌 · SB 0 영역은 면 없음
+   - 면 = bg-neutral-faint · 모서리 radius-medium(8) · 테두리 없음(v68 · v69 선 대신)
+   - 펼친 영역 안쪽 여백 4(사방)를 늘 잡아 두고, 영역 이름 · SB 줄의 왼쪽 · 오른쪽 여백을 같은 4만큼 줄여 글자 시작선 · 배지 끝은 접힌 영역과 같게. 펼침 ∨은 바깥으로 4 당겨 다른 영역 ∨과 한 줄
+   - 면 안의 줄: 마우스를 올린 줄 · 영역 이름 · ∨ = 흰 바탕(bg-base). 고른 SB 줄은 키 컬러 옅은 바탕(brand-faint) 그대로
+   - 면 안의 회색 배지(입력 전 등): 면과 같은 회색이 되지 않게 흰 바탕, 흰 줄(마우스를 올린 줄) 안에서는 DS 기본 회색 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { padding: var(--space-4) !important; border-width: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-arn§ { padding-left: calc(var(--space-8) - var(--space-4)) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-tw§ { margin-right: calc(var(--space-4) * -1) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ { padding-left: calc(var(--space-8) - var(--space-4)) !important; padding-right: calc(var(--space-8) - var(--space-4)) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-sbi.is-on), :has(.mk-arn[aria-current="true"]), :has(:focus-visible))§ { background: var(--color-bg-neutral-faint) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-sbi.is-on), :has(.mk-arn[aria-current="true"]), :has(:focus-visible)) :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-sbi.is-on), :has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):is(:has(.mk-sbi.is-on), :has(.mk-arn[aria-current="true"]), :has(:focus-visible)) .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
+@media (hover: hover) {
+  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover§ { background: var(--color-bg-neutral-faint) !important; }
+  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover :is(.mk-sbi:not(.is-on), .mk-arn, .mk-tw):hover§ { background: var(--color-bg-base) !important; }
+  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--color-bg-base) !important; }
+  html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):hover .mk-sbi:not(.is-on):hover .ds-badge__root.ds-badge--basic.ds-badge--neutral§ { background: var(--badge-basic-neutral-color-bg-default) !important; }
+}
