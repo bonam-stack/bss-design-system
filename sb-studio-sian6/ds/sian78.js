@@ -304,9 +304,11 @@
     const f = document.createElement('div'); f.className = 'ds-popover__footer acc64-ft';
     /* v74(12/10) 메모 d4b3ac68('아래 버튼 왼쪽 정렬 · 버튼 앞에 아이콘 붙을 거 있나?'): 단추 앞 아이콘(DS Button 앞 칸 ds-button__iconslot) —
        마이페이지 = line/user · 이용가이드 = line/question(DS 아이콘). 알림은 DS 아이콘 묶음에 종 모양이 없어 머리 줄 '내 알림' 종(draft/bell)과 같은 그림(DS 미사용 표시 대상 그대로) */
+    /* v104(12/10) 댓글 0c44855a '포털 버튼 가이드에 맞는거지?': 가이드 — Small(28)은 테이블 · 필터 · Toolbar용, 하단에 버튼 셋 이상 금지, 다른 화면으로 이동만 하면 텍스트 링크
+       → 세 단추를 DS Button Text(base · Fixed 20)로. 아이콘(v74 요청) · 왼쪽 정렬(v74 메모 d4b3ac68)은 그대로, 같은 타입 간격 8은 ds/sian78-layout.css v104 */
     const LEAD = { '마이페이지': 'line/user', '이용가이드': 'line/question' };
     const bell = () => { const s0 = document.querySelector('header.top .td-b svg[data-pi="draft/bell"]'); if (!s0) return ''; const c = s0.cloneNode(true); c.setAttribute('width', '100%'); c.setAttribute('height', '100%'); return '<span class="ds-button__iconslot"><span aria-hidden="true">' + c.outerHTML + '</span></span>'; };
-    f.innerHTML = bs.map(b => { const t = b.textContent.trim(); let h = DSM.button({ type: 'square', app: 'base', size: 'small', label: DSM.esc(t), lead: LEAD[t], attrs: 'data-acc64-go="' + DSM.esc(b.dataset.acc64Go) + '"' }); if (t === '알림') h = h.replace('<span class="ds-button__label">', bell() + '<span class="ds-button__label">'); return h; }).join('');
+    f.innerHTML = bs.map(b => { const t = b.textContent.trim(); let h = DSM.button({ type: 'text', app: 'base', label: DSM.esc(t), lead: LEAD[t], attrs: 'data-acc64-go="' + DSM.esc(b.dataset.acc64Go) + '"' }); if (t === '알림') h = h.replace('<span><span class="ds-button__label">', bell() + '<span><span class="ds-button__label">'); /* v104: Text 단추는 라벨이 span 한 겹 안(React Button text) — 아이콘 칸은 그 앞 */ return h; }).join('');
     cs.appendChild(f);
   }
   new MutationObserver(accFoot).observe(document.body, { childList: true, subtree: true });
@@ -586,7 +588,9 @@
     /* v101 ③: 막대를 두 줄로 접었던 것을 풀고 한 줄 폭(원래 폭)으로 잼 — style은 바뀜 감시 대상이 아니라 되풀이 없음 */
     const WR = ['flex-wrap', 'width', 'justify-content', 'row-gap'];
     /* 가운데: SB 화면 캔버스(.vw-l, 디스크립션을 오른쪽에 고정하면 그만큼 좁아짐) 가운데 */
-    const L = vb.querySelector(':scope > .vw-l'), Lon = !!(L && L.getClientRects().length), vr = v.getBoundingClientRect();
+    /* v102: 전체 화면 캔버스에서 화면 정보 칸(.mk-cvr)이 캔버스 위에 겹쳐 놓이므로(8332122a) 막대는 캔버스 판(.mk-cv-stage, 정보 칸 몫만큼 오른쪽 여백) 가운데 */
+    const Ls = vb.querySelector(':scope > .mk-cvl .mk-cv-stage'), L = Ls && Ls.getClientRects().length ? Ls : vb.querySelector(':scope > .vw-l'), Lon = !!(L && L.getClientRects().length), vr = v.getBoundingClientRect();
+    if (Ls && Lon) { const t = Math.round(Ls.getBoundingClientRect().top - vb.getBoundingClientRect().top) + 'px'; if (vb.style.getPropertyValue('--mk-cvr-top') !== t) vb.style.setProperty('--mk-cvr-top', t); } /* 화면 정보 칸 위쪽 끝 = 캔버스 판 위쪽 끝 */
     /* v93: 회색 칸이 따로 없는 좁은 화면별(.vw-l = contents)은 SB 화면 안쪽 글자 폭(좌우 여백 24 뺌)에 맞춰 잼 — 판 전체 폭으로 재면 막대가 SB 화면 내용 밖(여백)까지 삐져나왔음 */
     let lr = (Lon ? L : vb).getBoundingClientRect(), lw = Lon ? L.clientWidth : vb.clientWidth;
     if (!Lon) { const cs = getComputedStyle(vb), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0; lr = { left: lr.left + pl, right: lr.right - pr, top: lr.top, bottom: lr.bottom, width: lr.width - pl - pr }; lw -= pl + pr; }

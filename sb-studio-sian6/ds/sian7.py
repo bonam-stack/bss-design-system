@@ -14,7 +14,7 @@
 #   시안 6 파일 · 원본(s5 · s6-layer · patch6)은 건드리지 않는다. 바뀌는 것은 빌드 폴더(sian7/)의 css뿐.
 # 시안 8(SIAN=8)도 같은 단계 · 같은 SB_PV · ON_BRAND로 돌고 9번 구역만 ds/sian8-tokens.css(포인트 남색)를 붙인다.
 #   시안 8은 --sb-fg-on-brand가 라이트 · 다크 모두 흰색이라 2)의 교체는 색이 그대로다.
-import os, re, sys
+import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from cssspan import scan, dscan, walk, apply
 from cssp import split_sel, strip_comments
@@ -275,6 +275,20 @@ P23 = [("    if (!on) shell.classList.remove('s6-wide');\n    shell.classList.to
         "    /* v101: 없는 클래스를 remove해도 class 바뀜 기록이 생겨 이 감시가 tick을 매 프레임 다시 불렀음(900px 등 3단이 아닐 때 2초에 1,200번) → 바뀔 때만 */\n    if (!on && shell.classList.contains('s6-wide')) shell.classList.remove('s6-wide');\n    if (shell.classList.contains('s6-on') !== on) shell.classList.toggle('s6-on', on);\n")]
 
 
+# v104 댓글 b315f2e9: 계정 메뉴 '자동 저장 설정' 단추 DS Button 대응표에서 square · base · small → text · base
+P24 = [("    ['.pill.sm, #acc64-p .s4-as-b', 'square', 'base', 'small'],\n",
+        "    ['#acc64-p .s4-as-b', 'text', 'base'],  /* v104 댓글 b315f2e9 '텍스트 버튼으로': 계정 메뉴 자동 저장 설정 → DS Text(base · Fixed) */\n    ['.pill.sm', 'square', 'base', 'small'],\n")]
+
+
+# v106 댓글 ad0506c9 '독립검수라는 말은 이제 없어 SB 품질 검수라는 말로 전체 바꿔죠' — 화면 글 · 기록 · 파일 이름 · 비교 문자열까지 모두(같은 말끼리 비교하므로 함께 바뀜)
+# 먼저 앞에 'SB v…'가 붙어 'SB v1 SB 품질 검수'로 겹치는 두 곳은 'SB v1 품질 검수'로
+P25_PRE = [("SB v${S.ver} 독립 검수", "SB v${S.ver} 품질 검수"),
+           ('"why":"SB v1 독립 검수', '"why":"SB v1 품질 검수'),
+           ("독립 최종 검수 판정(CM-19)", "SB 품질 검수(최종) 판정(CM-19)")]
+# 이 브라우저에 자동 저장해 둔 예전 기록(기록 · 요청 이름)도 열 때 새 말로(유니코드 이스케이프라 아래 일괄 바꿈에 걸리지 않음)
+P25_AS = [("d=JSON.parse(localStorage.getItem(AS_KEY)||'null');",
+           "d=JSON.parse((localStorage.getItem(AS_KEY)||'null').replace(/\\uB3C5\\uB9BD ?\\uAC80\\uC218/g,'SB 품질 검수'));/* v106 ad0506c9: 예전 저장본의 옛 이름 */")]
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -410,6 +424,26 @@ def run(outd, sian='7'):
     for a23, b23 in P23:
         assert pg.count(a23) == 1, ('c584 옮길 자리를 못 찾음', a23[:80], pg.count(a23))
         pg = pg.replace(a23, b23)
+    # (24) v104 댓글 b315f2e9: 자동 저장 설정 → DS Text 버튼
+    for a24, b24 in P24:
+        assert pg.count(a24) == 1, ('v104 옮길 자리를 못 찾음', a24[:80], pg.count(a24))
+        pg = pg.replace(a24, b24)
+    # (25) v106 댓글 ad0506c9: '독립 검수' → 'SB 품질 검수' 전체
+    for a25, b25 in P25_PRE:
+        assert pg.count(a25) == 1, ('v106 겹침 자리를 못 찾음', a25[:80], pg.count(a25))
+        pg = pg.replace(a25, b25)
+    n25 = pg.count('독립 검수') + pg.count('독립검수')
+    assert n25 >= 150, ('v106 독립 검수 수가 예상과 다름', n25)
+    pg = pg.replace('독립 검수', 'SB 품질 검수').replace('독립검수', 'SB품질검수')
+    for a25, b25 in P25_AS:
+        assert pg.count(a25) == 1, ('v106 자동 저장 읽는 자리를 못 찾음', a25[:80], pg.count(a25))
+        pg = pg.replace(a25, b25)
+    assert '독립 검수' not in pg and '독립검수' not in pg
+    # (26) 갈라진 세션 게시본 1796892064-8790(12/10 채팅 'UI변경 1건과 저장은 굳이 필요없을것같아 …' → 자동 저장 + 버전은 내보내기 때)에서 옮김
+    #      토스트 문구 · UI 변경 카드 제목 · 머리 줄 묶음 끔(SB_AUTOSAVE) · 본체 끝 자동 저장 스크립트(디스크립션 'UI 변경' 줄 · 되돌리기 · 버전 비교 '지금(작업 중)') — 짝은 ds/sian7-p26-autosave.json
+    for a26, b26 in json.load(open(os.path.join(D, 'sian7-p26-autosave.json'), encoding='utf-8')):
+        assert pg.count(a26) == 1, ('8790 옮길 자리를 못 찾음', a26[:80], pg.count(a26))
+        pg = pg.replace(a26, b26)
     # (22) v96~: 갈라진 세션 게시본(5669 · ad3c) 페이지 맨 끝에 붙인 스크립트들(ds/sian78-tail.html) — 머리 로고 · GNB 마우스오버 메뉴(6e816756) · 단계 상세 표 3개(v97 71afd5a2)
     assert 'id="v96-hover-menu"' not in pg, '이미 끝 스크립트가 있음(두 번 덧붙임)'
     pg = pg + '\n' + open(os.path.join(D, 'sian78-tail.html')).read()
