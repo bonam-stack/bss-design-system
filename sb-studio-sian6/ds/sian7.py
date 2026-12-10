@@ -158,6 +158,29 @@ TOC9 = {'7': '   9. 시안 7 — 포인트 색 검정(라이트 · 다크 · 부
         '8': '   9. 시안 8 — 포인트 색 남색(라이트 · 다크 · SB 시안 미리보기는 시안 6 그대로)\n'}
 
 
+# 단계 (10)에서 쓰는 (옛 글 → 새 글) 쌍 — 12/10 갈라진 세션이 게시본에 올린 index.html 변경
+P10 = [
+    ("    /* 업무 영역 줄 SB 수(.mk-sbn)는 태그가 아니라 짧은 글자(댓글 71d30a85 · 12/04) → 대응표에서 뺌 */\n    ['.mk-gt-tag, .mk-ul-k.p', 'tag', 'highlight'],",
+     "    /* 업무 영역 줄 SB 수(.mk-sbn)는 태그가 아니라 짧은 글자(댓글 71d30a85 · 12/04) → 대응표에서 뺌 */\n    /* v74(12/10) 메모 6120b8a5('BO 케이스도 만들어줘 파란색 포인트로'): 첫 화면 최근 작업 SB의 BO 줄 태그 = Tag info(파랑). BSS 줄은 highlight 그대로 · 아래 줄보다 먼저 맞춰야 함 */\n    ['.mk-gt-tag.is-bo', 'tag', 'info'],\n    ['.mk-gt-tag, .mk-ul-k.p', 'tag', 'highlight'],"),
+    ('    const nCheck = todoN();\n    const recent = list.slice().sort((a, b) => String(b.d).localeCompare(String(a.d)) || String(a.key).localeCompare(String(b.key))).slice(0, 3);\n    const rows = recent.length ? recent.map(r => {',
+     "    const nCheck = todoN();\n    /* v74(12/10) 메모 6120b8a5: 최근 작업 SB에 BO Studio 줄(예시) 추가 — 두 프로젝트 SB를 날짜순으로 섞어 최근 4건. BO 줄 = 파란 태그 'BO'(Tag info),\n       누르면 BO Studio 시작과 같은 안내(BO Studio 작업 화면은 PoC에 없음) */\n    const BO_RECENT = [{ bo: 1, key: 'BO-MNG-ETC', title: '요금제 비교 관리 SB_1', status: 'generating', d: '2026-11-21', meta: 'BO Studio · BO-MNG-ETC · 채널 BO admin · 화면 6개' }];\n    const recent = list.concat(BO_RECENT).sort((a, b) => String(b.d).localeCompare(String(a.d)) || String(a.key).localeCompare(String(b.key))).slice(0, 4);\n    const rows = recent.length ? recent.map(r => {"),
+    ('      const [sl, sc] = ST[r.status] || [r.status, \'wait\'];\n      return `<li><button type="button" class="mk-gt-rr" data-gate-sb="${h(r.key)}" title="${h(r.title)} · SB 작업 화면으로 이동">` +',
+     '      const [sl, sc] = ST[r.status] || [r.status, \'wait\'];\n      if (r.bo) return `<li><button type="button" class="mk-gt-rr is-bo" data-gate-bo="${h(r.key)}" title="${h(r.title)} · BO Studio 작업 화면(PoC에 없는 화면)">` +\n        `<span class="mk-gt-tag is-bo">BO</span><span class="mk-gt-rn">${h(r.title)}</span><span class="mk-gt-rm">${h(r.meta)}</span>` +\n        `<span class="st ${h(sc)}">${h(sl)}</span><span class="mk-gt-rd">${h(r.d)}</span></button></li>`;\n      return `<li><button type="button" class="mk-gt-rr" data-gate-sb="${h(r.key)}" title="${h(r.title)} · SB 작업 화면으로 이동">` +'),
+    ('      `</div>` +\n      `<section class="mk-gt-recent" aria-labelledby="mk-gt-rt"><div class="mk-gt-rh"><h2 id="mk-gt-rt">최근 작업 SB</h2><span>최근 3건 · 누르면 그 SB 작업 화면으로 바로 이동</span></div><ul>${rows}</ul></section>` +\n      `</div>`;',
+     '      `</div>` +\n      `<section class="mk-gt-recent" aria-labelledby="mk-gt-rt"><div class="mk-gt-rh"><h2 id="mk-gt-rt">최근 작업 SB</h2><span>최근 ${recent.length}건 · 누르면 그 SB 작업 화면으로 바로 이동</span></div><ul>${rows}</ul></section>` +\n      `</div>`;'),
+    ("    }\n    const r = e.target.closest('[data-gate-sb]');",
+     "    }\n    if (e.target.closest('[data-gate-bo]')) { say('BO Studio · PoC에 없는 화면(BO Studio 현행 SB 목록 화면 주소 확인 필요)'); return; }\n    const r = e.target.closest('[data-gate-sb]');"),
+    ("  var hd = $('mk-ch'); if (hd) hd.after(pg); else vc.prepend(pg);\n  var OPEN = false;",
+     '  var hd = $(\'mk-ch\'); if (hd) hd.after(pg); else vc.prepend(pg);\n  /* v74(12/10) 댓글 9c315271(\'SB 화면 보기\' — 여기 있지말고 다르게): 카드 아래 버튼 줄(진행 기록 크게 보기 · 단계 상세/화면 목록 확인 보기 · SB 화면 보기)을\n     대화 머리 오른쪽(닫기 앞) 아이콘 단추 하나로 옮김(SB 화면 머리의 크게 보기 · 닫기와 같은 iconPlain large).\n     대화가 옆 칸일 때 = 크게 보기(line/fullscreen · 새 결과 수 배지), 크게 보는 중 · 대화만 있을 때 = 옆 칸으로(line/side-panel · 단계 상세 보기 / 화면 목록 확인 보기 / SB 화면 보기).\n     아래 줄은 DOM에 두고 숨김 — 머리 단추가 그 단추를 대신 누름(동작 · 보이는 조건은 그대로) */\n  var HV = null, HVK = \'\';\n  if (hd) {\n    var ht = document.createElement(\'template\');\n    ht.innerHTML = DSM.button({ type: \'iconPlain\', size: \'large\', icon: \'line/fullscreen\', aria: \'진행 기록 크게 보기\', cls: \'mk-ch-v\', attrs: \'id="mk-ch-v" title="진행 기록 크게 보기" hidden\' });\n    HV = ht.content.firstElementChild;\n    HV.insertAdjacentHTML(\'beforeend\', \'<span class="mk-ch-vn ds-badge__root ds-badge--count ds-badge--small ds-badge--strong ds-badge--highlight ds-badge--default" data-part="root" hidden><span data-part="count"></span></span>\');\n    var hx = $(\'mk-ch-x\'); if (hx && hx.parentNode === hd) hd.insertBefore(HV, hx); else hd.appendChild(HV);\n    HV.addEventListener(\'click\', function () { var o = HVK && pg.querySelector(\'.s6-pg-f > [data-s6="\' + HVK + \'"]\'); if (o) o.click(); });\n  }\n  var OPEN = false;'),
+    ("  var OPEN = false;\n  pg.querySelector('.s6-pg-h').addEventListener('click', function () { if (shell.classList.contains('s6-solo')) return; OPEN = !OPEN; paintOpen(); });\n  /* 넓을 때는 세로 목록 대신 단계 줄에 이름이 보여서 '펼침' 아님 */\n  function paintOpen() { pg.classList.toggle('is-open', OPEN); pg.querySelector('.s6-pg-h').setAttribute('aria-expanded', String(OPEN && !shell.classList.contains('s6-solo'))); }\n",
+     "  var OPEN = false;\n  /* v74(12/10) 댓글 ac50a876: 넓을 때(대화만 있을 때)도 머리를 눌러 접고 펼침(펼치면 단계 줄 · 원 아래 이름) — 전에는 넓으면 펼침 없음 + 단계 줄은 펼쳤을 때만(f63ce02d)이라 단계가 아예 안 보였음 */\n  pg.querySelector('.s6-pg-h').addEventListener('click', function () { OPEN = !OPEN; paintOpen(); });\n  function paintOpen() { pg.classList.toggle('is-open', OPEN); pg.querySelector('.s6-pg-h').setAttribute('aria-expanded', String(OPEN)); }\n"),
+    ("    pg.hidden = !has || !shell.classList.contains('s6-on');\n    if (!has) return;",
+     "    pg.hidden = !has || !shell.classList.contains('s6-on');\n    paintHV();\n    if (!has) return;"),
+    ("    pg.classList.toggle('can-replay', f.wide || f.back || f.sb || f.replay);\n  }",
+     "    pg.classList.toggle('can-replay', f.wide || f.back || f.sb || f.replay);\n    LASTF = { k: wide ? (f.back ? 'back' : f.sb ? 'sb' : '') : (f.wide ? 'wide' : f.sb ? 'sb' : ''), bt: bt, n: n };\n    paintHV();\n  }\n  /* 머리 단추 하나 = 지금 가장 먼저 할 화면 바꾸기(크게 보는 중이면 돌아가기 → SB 화면 보기, 아니면 크게 보기 → SB 화면 보기) */\n  var LASTF = null;\n  function paintHV() {\n    if (!HV) return;\n    var k = !pg.hidden && LASTF ? LASTF.k : '';\n    HV.hidden = !k; HVK = k; if (!k) return;\n    var lb = k === 'wide' ? '진행 기록 크게 보기' : k === 'back' ? LASTF.bt : 'SB 화면 보기', ic = k === 'wide' ? 'line/fullscreen' : 'line/side-panel';\n    if (HV.getAttribute('aria-label') !== lb) { HV.setAttribute('aria-label', lb); HV.title = lb; }\n    var sp = HV.firstElementChild, sv = sp && sp.querySelector('svg');\n    if (sp && (!sv || sv.getAttribute('data-pi') !== ic)) { sp.innerHTML = DSM.svg(ic); var nv = sp.querySelector('svg'); if (nv) nv.setAttribute('data-pi', ic); }\n    var vn = HV.querySelector('.mk-ch-vn'), c = k === 'wide' ? LASTF.n : 0;\n    vn.hidden = !(c > 0); if (c > 0 && vn.firstChild.textContent !== String(c)) vn.firstChild.textContent = String(c);\n    if (c > 0) HV.setAttribute('aria-label', lb + ' · 새 결과 ' + c + '건');\n  }"),
+]
+
+
 def run(outd, sian='7'):
     cssd = os.path.join(outd, 'css')
     # 1) 토큰
@@ -244,6 +267,12 @@ def run(outd, sian='7'):
     old9 = '<p class="mk-gt-d">정책서에서 기능과 화면을 뽑아 BO(백오피스, 내부 운영 화면)·채널 화면 SB 작성</p>'
     assert pg.count(old9) == 1, ('대문 BO 카드 설명 글을 못 찾음', pg.count(old9))
     pg = pg.replace(old9, '<p class="mk-gt-d">정책서에서 기능과 화면을 뽑아 BO채널 화면 SB 작성</p>')
+    # (10) 12/10 갈라진 세션('시안 7')이 게시본에 바로 올린 v74 변경을 원본으로 옮김(게시본 1796865734-d7e0 기준 · 내용은 그 세션 것 그대로)
+    #      메모 6120b8a5 최근 작업 SB에 BO 줄(Tag info) · 댓글 9c315271 진행 카드 아래 버튼 줄 → 대화 머리 아이콘 단추(#mk-ch-v)
+    #      댓글 ac50a876 진행 상태 카드 — 넓을 때(대화만)도 머리를 눌러 접고 펼침
+    for a10, b10 in P10:
+        assert pg.count(a10) == 1, ('v74 옮김 자리를 못 찾음', a10[:80], pg.count(a10))
+        pg = pg.replace(a10, b10)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)

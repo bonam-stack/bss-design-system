@@ -138,8 +138,10 @@ html body #shell.shell .dr-top .mk-lnb-lb§, html body #shell.shell .dr-top .mk-
   html body #shell.shell > #main > section#view-chat.view§ { margin-right: var(--space-20) !important; border-radius: var(--s4-r-xl) !important; }
 }
 /* 댓글 aa65dc2d 두 번째 '버튼 위 여백 더 · 카드 전체 여백도 · 카드 높이 20 정도 높게': 카드 안쪽 여백 20 → 24(space-24) · 숫자 칸→시작 버튼 22 → 34(버튼 위 12 → 24). 카드 높이 230 → 250 */
-html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: var(--space-24) !important; }
-html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-24) !important; }
+/* v77(12/10) 댓글 1ddb6800 '전체 카드 패딩 24 → 28': 대문 카드(BSS 만들기 · BO admin 만들기) 안쪽 여백 사방 24 → 28(space-28 토큰이 없어 space-24 + space-4) */
+html body #mk-gate .mk-gt-cards > .mk-gt-card§ { padding: calc(var(--space-24) + var(--space-4)) !important; }
+/* v76(12/10) 댓글 a56f6bd8 '버튼 위 24 마진값을 32로': 대문 카드 시작 버튼(BSS Studio 시작 · BO Studio 시작) 위 여백 24 → 32(space-32). 숫자 칸 → 버튼 34 → 42 · 카드 높이 248 → 256 */
+html body #mk-gate .mk-gt-card > .mk-gt-go§ { margin-top: var(--space-32) !important; }
 /* 댓글 678beb4a '삭제'(홍길동 #acc64): 대문(프로젝트 선택) 오른쪽 위 계정 단추만 숨김. 작업 화면 GNB의 홍길동(계정 메뉴 · 다크 모드)은 그대로 */
 html body #shell.shell.mk-gate-on #acc64§ { display: none !important; }
 /* 댓글 bc1197b9 '검색 위 간격 50% 줄여죠': 새 SB 생성 단추 → 검색 칸 12 → 6 */
@@ -583,7 +585,65 @@ html body #mk-sl21 > .mk-slx-top§ { border-top-left-radius: inherit !important;
 html body #mk-sl21.mk-sl21-hit > .mk-slx-top§ { box-shadow: inset 0 var(--border-width-thick) 0 0 var(--color-border-focus-ring), inset var(--border-width-thick) 0 0 0 var(--color-border-focus-ring), inset calc(var(--border-width-thick) * -1) 0 0 0 var(--color-border-focus-ring) !important; }
 
 /* v73 (12/10) 댓글 d1228657 '두 개가 감싸져 있음': 면은 한 영역만 — 가운데에 업무 영역 화면이 열려 있으면 그 영역(aria-current), 아니면 고른 SB가 든 영역. 위 v69 · v71 규칙의 선택 조건을 이렇게 나눔 */
-/* v74 (12/10) 댓글 9bb7fde5 GNB '위아래 좌우 2픽셀 더 · 너무 빡빡': 틀 높이 48은 그대로 두고 안쪽 여백 4 → 6(상하좌우 같음), 틀 안 항목 높이 40 → 36(DS medium · size-control-medium)
+/* v74(12/10) 댓글 ac50a876(진행 상태 '혹시 이 디자인 말고 없을까? 너무 형태가 이상해서'): 진행 상태 카드 새 안
+   - 접힘: 테두리 상자 + 아래 버튼 줄 → 한 줄 상태 막대(높이 40 = size-control-large · 옅은 바탕 · 둥근 8). [진행 상태 · 지금 상태 글 ········ ∨]
+   - 펼침(대화가 옆 칸): 점 줄(.s6-steps)과 세로 목록이 겹쳐 두 번 보이던 것 → 세로 목록 하나만, DS Steps 원 · 이음선(steps-connector 토큰)을 세로로 이은 세로 Steps
+   - 펼침(대화만 있을 때 · 넓음): 원 위 · 이름 아래 가로 단계 줄(v38 1bbb1688 모양 그대로). 전에는 넓으면 펼칠 수 없어 단계가 안 보였음
+   - 예전에 지운 것(머리 상태 아이콘 06f80739 · n/n 단계 df1a618f · 접힌 상태의 점 줄 f63ce02d)은 다시 넣지 않음. 버튼 줄은 대화 머리 아이콘 단추로 옮김(9c315271) */
+html body #shell.shell > #main > section#view-chat.view > #s6-pg§ { padding: 0 !important; border-radius: var(--radius-medium) !important; background: var(--sb-bg-neutral-faint) !important; box-shadow: none !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h§ { box-sizing: border-box !important; width: 100% !important; min-height: var(--size-control-large) !important; padding: 0 var(--space-12) 0 var(--space-16) !important; border-radius: var(--radius-medium) !important; cursor: pointer !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h:hover§ { background: var(--color-gray-alpha-8) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-h > .s6-pg-cv§ { display: block !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > .s6-pg-f§ { display: none !important; }
+/* · 점 줄은 대화가 옆 칸이면 늘 숨김(펼치면 세로 Steps) */
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-steps§ { display: none !important; }
+/* · 세로 Steps: 줄 높이 = 원 20 + 이음선 12(steps-connector-size-width) + 위아래 틈 2씩 = 36. 이음선은 원 가운데 아래로(1.5 · steps-connector-color-border-default) */
+html body #shell.shell > #main > section#view-chat.view > #s6-pg.is-open > ol.s6-pg-l§ { display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 !important; padding: 0 var(--space-12) var(--space-12) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li§ { position: relative !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button§ { min-height: calc(var(--steps-indicator-size) + var(--steps-connector-size-width) + var(--space-4)) !important; padding: 0 var(--space-4) !important; column-gap: var(--space-10, 10px) !important; border-radius: var(--radius-6) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button:hover§ { background: var(--color-gray-alpha-8) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li:not(:last-child)§::after { content: "" !important; position: absolute !important; left: calc(var(--space-4) + var(--steps-indicator-size) / 2 - var(--steps-connector-border-width) / 2) !important; top: calc(50% + var(--steps-indicator-size) / 2 + var(--space-2)) !important; height: calc(100% - var(--steps-indicator-size) - var(--space-4)) !important; border-left: var(--steps-connector-border-width) solid var(--steps-connector-color-border-default) !important; pointer-events: none !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li > button > span:not([data-part]):not(.s)§ { font: var(--font-label-13-500, var(--font-label-12-600)) !important; color: var(--color-fg-neutral-strongest) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l > li[data-s="wait"] > button > span:not([data-part]):not(.s)§ { color: var(--color-fg-neutral-muted-default) !important; }
+/* · 넓을 때(대화만): 머리 눌러 펼침 · 꺾쇠 보임 · 펼치면 가로 단계 줄(세로 목록은 숨김) */
+html body #shell.shell.s6-solo > #main > section#view-chat.view > #s6-pg > .s6-pg-h§ { cursor: pointer !important; }
+html body #shell.shell.s6-solo > #main > section#view-chat.view > #s6-pg > .s6-pg-h > .s6-pg-cv§ { display: block !important; }
+html body #shell.shell.s6-solo > #main > section#view-chat.view > #s6-pg > ol.s6-pg-l§ { display: none !important; }
+html body #shell.shell.s6-solo > #main > section#view-chat.view > #s6-pg.is-open > ol.s6-steps§ { display: flex !important; width: 100% !important; margin: 0 !important; padding: var(--space-4) var(--space-12) var(--space-16) !important; box-sizing: border-box !important; }
+
+/* v74(12/10) 댓글 9c315271('SB 화면 보기' — 여기 있지말고 다르게 표현): 카드 아래 버튼 줄 → 대화 머리 오른쪽 아이콘 단추(#mk-ch-v · 닫기 앞 · iconPlain large 같은 크기)
+   좁을 때 ⤢ 진행 기록 크게 보기(새 결과 수 = DS count 배지, 머리 알림 종 배지와 같은 자리) · 크게 보는 중/대화만 ◫ 단계 상세 보기 · 화면 목록 확인 보기 · SB 화면 보기(뜻은 title · aria-label) */
+html body #shell.shell #mk-ch > #mk-ch-v§ { position: relative !important; flex: none !important; color: var(--color-fg-neutral-strong-default) !important; }
+html body #shell.shell #mk-ch > #mk-ch-v[hidden]§ { display: none !important; }
+html body #shell.shell #mk-ch > #mk-ch-v:hover§ { color: var(--color-fg-neutral-strong-hover) !important; }
+html body #shell.shell #mk-ch > #mk-ch-v > .mk-ch-vn§ { position: absolute !important; left: calc(50% + var(--size-20) / 2 - var(--space-4)) !important; top: calc(50% - var(--size-20) / 2 - var(--space-12)) !important; right: auto !important; pointer-events: none !important; }
+html body #shell.shell #mk-ch > #mk-ch-v > .mk-ch-vn[hidden]§ { display: none !important; }
+/* · 머리 오른쪽 상태 배지가 길어 좁은 대화 칸(320)을 넘으면 배지 글이 … 로 줄어듦(제목 · 단추는 그대로) */
+html body #shell.shell #mk-ch > #mk-ch-st§ { min-width: 0 !important; flex-shrink: 1 !important; }
+html body #shell.shell #mk-ch > #mk-ch-st§ { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+
+/* v74(12/10) 메모 6120b8a5: 최근 작업 SB에 BO 줄(파란 Tag info 'BO') 추가 — 'BO'가 'BSS'보다 좁아 제목 시작이 줄마다 어긋나지 않게 태그 칸 최소 폭을 같게(40 · 글자 가운데) */
+html body #mk-gate .mk-gt-rr > .mk-gt-tag§ { box-sizing: border-box !important; min-width: var(--size-40) !important; justify-content: center !important; }
+
+/* v74(12/10) 메모 06844804('이거 컬러가 디자인시스템이랑 비슷해?' — 입력창 + 자료 첨부): 테두리(border-neutral-stronger)는 DS 테두리 아이콘 단추(Button icon · base)와 같지만
+   아이콘 색은 글자 없는 아이콘 단추(iconPlain) 색(fg-neutral-strong-default · gray-700)으로 한 단계 옅었고 hover 바탕도 DS와 달랐음 → DS Button icon base 값 그대로(아이콘 fg-neutral-strongest · 바탕 bg-base · hover bg-neutral-faint · 누름 bg-neutral-muted).
+   둥근 32 모양은 그대로(입력창 보내기 단추와 한 쌍 · DS에 입력창(컴포저) 컴포넌트 없음) */
+html body #shell.shell #view-chat form#comp > label.gbtn§ { color: var(--button-base-color-fg-default) !important; background: var(--button-base-color-bg-default) !important; border-color: var(--button-base-color-border-default) !important; }
+html body #shell.shell #view-chat form#comp > label.gbtn:hover§ { color: var(--button-base-color-fg-hover) !important; background: var(--button-base-color-bg-hover) !important; border-color: var(--button-base-color-border-hover) !important; }
+html body #shell.shell #view-chat form#comp > label.gbtn:active§ { color: var(--button-base-color-fg-pressed) !important; background: var(--button-base-color-bg-pressed) !important; border-color: var(--button-base-color-border-pressed) !important; }
+
+/* v74(12/10) 메모 d4b3ac68: 계정 메뉴 아래 단추 줄(마이페이지 · 이용가이드 · 알림) 왼쪽 정렬(전에는 오른쪽 끝) · 단추 앞 아이콘은 index.html accFoot */
+html body #acc64-p .ds-popover__footer.acc64-ft§ { justify-content: flex-start !important; }
+
+/* v75(12/10) 채팅 캡처 '박스가 두 개 겹쳐 보임'(CHG · 이용·변경 영역): 영역 면(v71 · bg-neutral-faint) 안에서 영역 이름 줄이 또 회색 상자(.wk-g.is-on > .mk-arh 선택 바탕 brand-faint · 모서리 6)를 가져 상자 안 상자로 보였음
+   → 펼친 영역에 면이 있으면 이름 줄 선택 바탕은 없앰(면이 곧 선택 표시). 업무 영역 화면이 열린 영역 = 면만, SB를 고른 영역 = 면 + 고른 SB 줄 옅은 바탕이라 서로 구분됨
+   · 마우스를 올린 이름 줄: 이름 칸만 흰색이 되고 ∨ 칸은 회색으로 남아 갈라져 보이던 것 → 줄 전체(이름 + ∨)가 한 흰 바탕
+   · 접힌 영역 · SB 0 영역은 면이 없어 이름 줄 선택 바탕 그대로 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty).is-on > .mk-arh§ { background: transparent !important; box-shadow: none !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh:hover§ { background: var(--color-bg-base) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty):has(> .mk-arh) > .mk-arh > :is(.mk-arn, .mk-tw):is(:hover, :active)§ { background: transparent !important; }
+
+/* v78 (12/10 · 갈라진 세션의 v74~v77 다음) 댓글 9bb7fde5 GNB '위아래 좌우 2픽셀 더 · 너무 빡빡': 틀 높이 48은 그대로 두고 안쪽 여백 4 → 6(상하좌우 같음), 틀 안 항목 높이 40 → 36(DS medium · size-control-medium)
    - 메뉴 알약 · 로고 칸 · 산출물 · 알림 단추 · 계정 단추(DS round medium 그대로) 모두 36 → 틀 끝에서 위 · 아래 · 옆 6 */
 html body #shell.shell > #main > header.top > .mk-gp§ { padding: var(--space-6) !important; }
 html body #shell.shell > #main > header.top > .mk-gp-l > .mk-gl§, html body #shell.shell > #main > header.top > .mk-gp-l > nav.mk-gnb > ul.mk-gnb-l§, html body #shell.shell > #main > header.top > .mk-gp-r > .seg§, html body #shell.shell > #main > header.top > .mk-gp-r > .top-r§ { height: var(--size-control-medium) !important; }

@@ -101,7 +101,7 @@
     if (!ic) b.insertBefore(slot('mk-acc-ic ds-button__iconslot', 'user'), lb);
     if (!cv) b.insertBefore(slot('mk-acc-cv ds-button__trailing', 'chev'), lb.nextSibling);
     b.classList.add('mk-acc-pill');
-    /* v73에서 계정 단추를 DS round large(40)로 바꿨다가 v74(댓글 9bb7fde5 '위아래 좌우 2픽셀 더')에서 원래 DS medium(36)으로 — GNB 틀 안쪽 6 */
+    /* v73에서 계정 단추를 DS round large(40)로 바꿨다가 v78(댓글 9bb7fde5 '위아래 좌우 2픽셀 더')에서 원래 DS medium(36)으로 — GNB 틀 안쪽 6 */
   }
   var RD = /다운로드/, RU = /업로드|파일 선택/;
   function fi() {
@@ -300,7 +300,11 @@
     if (cs.querySelector(':scope > .acc64-ft')) return;
     const bs = [...my.querySelectorAll('[data-acc64-go]')]; if (!bs.length || !window.DSM) return;
     const f = document.createElement('div'); f.className = 'ds-popover__footer acc64-ft';
-    f.innerHTML = bs.map(b => DSM.button({ type: 'square', app: 'base', size: 'small', label: DSM.esc(b.textContent.trim()), attrs: 'data-acc64-go="' + DSM.esc(b.dataset.acc64Go) + '"' })).join('');
+    /* v74(12/10) 메모 d4b3ac68('아래 버튼 왼쪽 정렬 · 버튼 앞에 아이콘 붙을 거 있나?'): 단추 앞 아이콘(DS Button 앞 칸 ds-button__iconslot) —
+       마이페이지 = line/user · 이용가이드 = line/question(DS 아이콘). 알림은 DS 아이콘 묶음에 종 모양이 없어 머리 줄 '내 알림' 종(draft/bell)과 같은 그림(DS 미사용 표시 대상 그대로) */
+    const LEAD = { '마이페이지': 'line/user', '이용가이드': 'line/question' };
+    const bell = () => { const s0 = document.querySelector('header.top .td-b svg[data-pi="draft/bell"]'); if (!s0) return ''; const c = s0.cloneNode(true); c.setAttribute('width', '100%'); c.setAttribute('height', '100%'); return '<span class="ds-button__iconslot"><span aria-hidden="true">' + c.outerHTML + '</span></span>'; };
+    f.innerHTML = bs.map(b => { const t = b.textContent.trim(); let h = DSM.button({ type: 'square', app: 'base', size: 'small', label: DSM.esc(t), lead: LEAD[t], attrs: 'data-acc64-go="' + DSM.esc(b.dataset.acc64Go) + '"' }); if (t === '알림') h = h.replace('<span class="ds-button__label">', bell() + '<span class="ds-button__label">'); return h; }).join('');
     cs.appendChild(f);
   }
   new MutationObserver(accFoot).observe(document.body, { childList: true, subtree: true });
