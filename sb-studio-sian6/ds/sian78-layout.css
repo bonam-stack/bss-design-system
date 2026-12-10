@@ -1150,3 +1150,10 @@ html body #drawer .mk-tt.sb-delmode #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .sb-del-
    전: min(440, 42%) — 최대 440, 최소 없음. 지금: SB 화면 영역의 30%, 최소 320(size-40 × 8) · 최대 480(size-40 × 12).
    영역이 720보다 좁아 아래로 내려가는 경우(@container mkvw)와 띄운 창은 그대로 */
 html body #vw-b#vw-b#vw-b.mk-sx.dsc-dock.dsc-open§§ { grid-template-columns: minmax(0, 1fr) clamp(calc(var(--size-40) * 8), 30%, calc(var(--size-40) * 12)) !important; }
+
+/* ===== v101 (12/10) 채팅 캡처(업무 목록 CHG 영역) '하위 텍스트가 위보다 레벨이 더 높아 보여 · 레벨 정확하게 나눠 줘 · 뒤에 붙는 아이콘 좀 더 커도 · 삭제와 위계가 안 맞음' =====
+   전: 영역 이름 14 · 700(DS Accordion basic-medium 제목 그대로) · SB 제목 14 · 600 → 굵기 한 단계 차이 + SB 줄은 두 줄이라 아래가 더 무거워 보였음
+   지금: 영역 이름은 DS 그대로 14 · 700, SB 제목은 14 · 400(body-14-400), 코드 · 화면 수 줄은 그대로 12 · 400 흐림 → 굵기 700 › 400 › 크기 12로 세 단계
+   비공개 자물쇠: 12 → 16(size-icon-medium) · 색은 삭제 모드 휴지통(DS 아이콘 버튼 plain)과 같은 fg — 두 아이콘이 같은 크기 · 같은 무게. 내 업무 · 전체 업무 · 검색 결과 · 삭제 모드 · 고른 줄 모두 같음 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbi > .mk-sbt§§§ { font: var(--font-body-14-400) !important; letter-spacing: var(--font-body-14-400-letter-spacing) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1 .mk-sbl > .mk-sbi.is-pv > svg.mk-lock§§§ { width: var(--size-icon-medium) !important; height: var(--size-icon-medium) !important; color: var(--button-icon-only-plain-color-fg-default) !important; }
