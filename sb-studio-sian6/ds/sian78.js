@@ -530,9 +530,12 @@
     if (bar.dataset.mode !== (sx ? 'sx' : 'cv')) bar.dataset.mode = sx ? 'sx' : 'cv';
     if (!v.classList.contains('mk-ftb-on')) v.classList.add('mk-ftb-on'); /* 단추 모양(CSS)이 바뀐 뒤에 잼 */
     vwBox(v);
+    /* v87 댓글 ee8ffe0b '여기에 맞지 않는 거면 없어야 할 것 같아'(갈라진 세션 게시본 1796878103-6955에서 옮김): 보기 설정 4개(배지 숨기기 · 배지 연결영역 · 패턴/컴포넌트 보기 · 패턴 간격보기)는
+       화면별 SB 화면에만 먹고 전체 화면 캔버스에서는 눌러도 바뀌는 게 없음 → 캔버스 탭에서는 막대에서 뺌(화면별로 돌아오면 다시 보임) */
+    const vwg = v.querySelector(':scope > .mk-ftb-vw'); if (vwg && vwg.hidden !== !!cvb) vwg.hidden = !!cvb;
     const found = ITEMS.map(([g, s]) => [g, v.querySelector(s)]).filter(([, e]) => vis(e));
-    /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음 */
-    const TBG = cvb ? ['edit', 'view', 'struct', 'doc'] : [];
+    /* v87: 캔버스 탭에서 탭 줄로 보낼 묶음(보기 설정은 위에서 숨김) */
+    const TBG = cvb ? ['edit', 'struct', 'doc'] : [];
     const tbIt = found.filter(([g]) => TBG.includes(g)).map(([, e]) => e);
     const docs = cvb ? [] : found.filter(([g]) => g === 'doc').map(([, e]) => e);
     const slots = [];
