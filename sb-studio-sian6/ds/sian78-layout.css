@@ -654,12 +654,16 @@ html body #shell.shell.mk-gate-on > #main > header.top > .mk-gp-r§ { padding: 0
 
 /* (갈라진 세션 v79, 12/10) 댓글 415dce8d '카드 섹션 위에 간격을 8 더': 대문 카드 숫자 칸(작성 중인 내 SB · 리뷰 진행 중 · 확인 필요) 위 여백 8 → 16(space-16). 설명 글 → 숫자 칸 14 → 22(카드 줄 간격 6 포함) */
 html body #mk-gate .mk-gt-cards > .mk-gt-card > .mk-gt-num§ { margin-top: var(--space-16) !important; }
-/* 같은 때 갈라진 세션 v80이 댓글 ca686c6d · e11af431 · 91dafac7을 면 안쪽 좌우 0 방식으로 고쳤으나, 아래 v79(줄을 면 양끝까지 넓힘 · 마지막 줄 아래 끝까지 · 면 안 고른 줄 흰색)와 겹쳐 하나만 둠 */
+/* 같은 때 갈라진 세션 v80이 댓글 ca686c6d · e11af431 · 91dafac7을 면 안쪽 좌우 0 방식으로 고침 — 아래 v79 첫 줄들이 그 방식 그대로이고, 마지막 줄 아래 끝까지 · 면 안 고른 줄 흰색을 더함 */
 /* v79(12/10) 댓글 ca686c6d('셀렉되면 양쪽 간격이 너무 없는것 처럼 보여서 면이 채워지는 양쪽 끝까지') · e11af431('여기컬러 bg컬러랑 동일하게'): 업무 목록 영역 면 안 SB 줄
    - 줄 칠이 면 안쪽 4만큼 들어가 있던 것 → 줄을 양옆 4씩 넓혀 면 양쪽 끝까지(모서리 0). 글자 시작은 안쪽 8로 그대로(면 끝 + 8 = 전과 같은 자리)
    - 면 맨 아래 줄은 아래 끝까지 닿고 아래 모서리 = 면 모서리(radius-medium) — 칠 밑에 면이 4만 남아 줄처럼 보이지 않게
    - 고른 줄 색: gray-80(#F1F3F5) → 전체 bg와 같은 색(--s4-page = gray-100 #E8ECEF · 다크는 쉘 바탕과 같음) */
-html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ { box-sizing: border-box !important; width: calc(100% + var(--space-4) * 2) !important; max-width: none !important; margin-left: calc(var(--space-4) * -1) !important; margin-right: calc(var(--space-4) * -1) !important; padding-left: var(--space-8) !important; padding-right: var(--space-8) !important; border-radius: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty)§ { padding: var(--space-4) 0 !important; }  /* 갈라진 세션 v80 방식과 합침: 면 안쪽 좌우 4 → 0 — 영역 이름 줄 · SB 줄 모두 면 양끝까지 */
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-arn§ { padding-left: var(--space-8) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) > .mk-arh > .mk-tw§ { margin-right: 0 !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) .mk-sbi§ { padding-left: var(--space-8) !important; padding-right: var(--space-8) !important; }
+html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) :is(.mk-arh, .mk-sbi)§ { border-radius: 0 !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) li.mk-sbl:last-child§ { margin-bottom: calc(var(--space-4) * -1) !important; }
 html body #drawer #mk-sb-tree > li.wk-g.lv1:not(.fold):not(.is-empty) li.mk-sbl:last-child > .mk-sbi§ { border-bottom-left-radius: var(--radius-medium) !important; border-bottom-right-radius: var(--radius-medium) !important; }
 html body #drawer #mk-sb-tree .mk-sbi.is-on§, html body #drawer #mk-sb-tree .mk-sbi.is-on:hover§ { background: var(--s4-page) !important; }  /* 면 없는 영역 안에서 고른 줄(아래 v79 둘째 묶음이 면 안에서는 흰색으로 덮음) */
