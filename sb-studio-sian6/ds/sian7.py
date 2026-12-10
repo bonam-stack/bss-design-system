@@ -159,6 +159,9 @@ TOC9 = {'7': '   9. 시안 7 — 포인트 색 검정(라이트 · 다크 · 부
 
 
 # 단계 (10)에서 쓰는 (옛 글 → 새 글) 쌍 — 12/10 갈라진 세션이 게시본에 올린 index.html 변경
+# v81(12/10) 갈라진 세션이 게시본에 올린 index.html 변경(댓글 efb42923 제목 편집 커서 끝 · fd1f5b53 진행 기록 단추를 진행 상태 카드 머리 ∨ 앞으로)을 원본으로 옮김
+P11 = [("    const i = document.getElementById('s6-nm-in'); if (i) { i.focus({ preventScroll: true }); i.select(); }", "    /* v81(12/10) 댓글 efb42923('수정 시 현 상태에서 수정하게 — 지금 셀렉트가 나와서 과한 것 같아'): 글자 전체 선택(i.select()) 대신 커서를 글자 끝에 */\n    const i = document.getElementById('s6-nm-in'); if (i) { i.focus({ preventScroll: true }); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) {} }"), ('  var HV = null, HVK = \'\';\n  if (hd) {\n    var ht = document.createElement(\'template\');\n    ht.innerHTML = DSM.button({ type: \'iconPlain\', size: \'large\', icon: \'line/fullscreen\', aria: \'진행 기록 크게 보기\', cls: \'mk-ch-v\', attrs: \'id="mk-ch-v" title="진행 기록 크게 보기" hidden\' });\n    HV = ht.content.firstElementChild;\n    HV.insertAdjacentHTML(\'beforeend\', \'<span class="mk-ch-vn ds-badge__root ds-badge--count ds-badge--small ds-badge--strong ds-badge--highlight ds-badge--default" data-part="root" hidden><span data-part="count"></span></span>\');\n    var hx = $(\'mk-ch-x\'); if (hx && hx.parentNode === hd) hd.insertBefore(HV, hx); else hd.appendChild(HV);', '  /* v81(12/10) 댓글 fd1f5b53(\'이건 삭제하고 다른 방법 — X 버튼 옆에 있는 건 좋지 않아\'): 단추를 대화 머리(닫기 옆)에서 빼서 진행 상태 카드 머리 줄 오른쪽(∨ 앞)으로.\n     카드 머리(.s6-pg-h)가 버튼이라 그 안에 넣지 못해 카드(#s6-pg)의 형제로 두고 CSS로 머리 줄 위 ∨ 앞에 겹쳐 놓음(layout.css v81). 크기 iconPlain medium */\n  var HV = null, HVK = \'\';\n  {\n    var ht = document.createElement(\'template\');\n    ht.innerHTML = DSM.button({ type: \'iconPlain\', size: \'medium\', icon: \'line/fullscreen\', aria: \'진행 기록 크게 보기\', cls: \'mk-ch-v\', attrs: \'id="mk-ch-v" title="진행 기록 크게 보기" hidden\' });\n    HV = ht.content.firstElementChild;\n    HV.insertAdjacentHTML(\'beforeend\', \'<span class="mk-ch-vn ds-badge__root ds-badge--count ds-badge--small ds-badge--strong ds-badge--highlight ds-badge--default" data-part="root" hidden><span data-part="count"></span></span>\');\n    pg.querySelector(\'.s6-pg-h\').after(HV);'), ('    vn.hidden = !(c > 0); if (c > 0 && vn.firstChild.textContent !== String(c)) vn.firstChild.textContent = String(c);', "    vn.hidden = !(c > 0); if (vn.firstChild.textContent !== (c > 0 ? String(c) : '')) vn.firstChild.textContent = c > 0 ? String(c) : ''; /* v81: 숨긴 배지에 수가 남으면 말풍선이 'SB 화면 보기 (16건)'처럼 붙여서 비움 */")]
+
 P10 = [
     ("    /* 업무 영역 줄 SB 수(.mk-sbn)는 태그가 아니라 짧은 글자(댓글 71d30a85 · 12/04) → 대응표에서 뺌 */\n    ['.mk-gt-tag, .mk-ul-k.p', 'tag', 'highlight'],",
      "    /* 업무 영역 줄 SB 수(.mk-sbn)는 태그가 아니라 짧은 글자(댓글 71d30a85 · 12/04) → 대응표에서 뺌 */\n    /* v74(12/10) 메모 6120b8a5('BO 케이스도 만들어줘 파란색 포인트로'): 첫 화면 최근 작업 SB의 BO 줄 태그 = Tag info(파랑). BSS 줄은 highlight 그대로 · 아래 줄보다 먼저 맞춰야 함 */\n    ['.mk-gt-tag.is-bo', 'tag', 'info'],\n    ['.mk-gt-tag, .mk-ul-k.p', 'tag', 'highlight'],"),
@@ -273,6 +276,9 @@ def run(outd, sian='7'):
     for a10, b10 in P10:
         assert pg.count(a10) == 1, ('v74 옮김 자리를 못 찾음', a10[:80], pg.count(a10))
         pg = pg.replace(a10, b10)
+    for a11, b11 in P11:
+        assert pg.count(a11) == 1, ('v81 옮김 자리를 못 찾음', a11[:80], pg.count(a11))
+        pg = pg.replace(a11, b11)
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)

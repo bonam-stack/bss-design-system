@@ -689,3 +689,44 @@ html body #drawer .mk-arn .wk-gn§ { font: var(--font-title-14-600) !important; 
    v79에서 스튜디오 바탕 회색(--s4-page)으로 맞춘 안쪽 면(아코디언 펼친 면 · 마우스 올린 면 · 면 없는 영역의 고른 줄 · 대문 숫자 칸 · 계정 메뉴 묶음 · 새 SB 만들기 정보 줄 ·
    진행 상태 카드 · 화면 목록 확인 상자 · SB 화면 캔버스)을 DS 의미 토큰 --color-bg-neutral-muted(라이트 = gray-80 #F1F3F5 · 다크 #1E1E1E) 하나로. 위 줄들과 ds/sian7-tokens.css에서 값만 바꿈.
    스튜디오 바탕(--s4-page gray-100 #E8ECEF)과 흰 패널 · 카드(bg-base) · 회색 면 안 고른 줄(흰색)은 그대로 */
+
+/* (갈라진 세션 v81, 12/10) 아래 다섯 덩어리는 게시본에서 원본으로 옮김 */
+/* v81(12/10) 댓글 0310c454('각 단계의 완료이기 때문에 삭제해도 될 것 같아'): 단계 상세 본문 맨 위 상태 배지 줄(.sp-nav — 완료 · 진행 중 · 대기 등) 숨김.
+   상태는 제목 아래 부제('1 / 8 단계 · 완료 · 시작 …')에 그대로 있고, 같은 줄의 이전 · 다음 단계 단추는 이미 숨김(단계 탭으로 이동). 본문(처리 주체 표)은 탭 아래 24에서 시작 */
+html body #stpanel #sp-b > .sp-nav§ { display: none !important; }
+/* v81(12/10) 댓글 fd1f5b53('이건 삭제하고 다른 방법 — X 버튼 옆에 있는 건 좋지 않아'): 진행 기록 크게 보기 · SB 화면 보기 단추(#mk-ch-v)를 대화 머리(닫기 옆)에서 진행 상태 카드 머리 줄 오른쪽 ∨ 앞으로(index.html s6-flow-js).
+   카드 머리(버튼) 위에 겹쳐 놓고, 단추가 보일 때만 ∨ 앞에 단추 폭 + 8을 비워 글자가 단추 밑으로 가지 않게. 새 결과 수 배지는 카드 줄 안에서 넘쳐 숨김(수는 단추 이름 '… · 새 결과 n건'에 그대로) */
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > #mk-ch-v§ { position: absolute !important; z-index: 1 !important; top: calc(var(--size-control-large) / 2 - var(--button-icon-only-medium-icon-size) / 2) !important; right: calc(var(--space-12) + var(--size-icon-medium) + var(--space-8)) !important; color: var(--color-fg-neutral-strong-default) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > #mk-ch-v:hover§ { color: var(--color-fg-neutral-strong-hover) !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg > #mk-ch-v[hidden]§, html body #shell.shell > #main > section#view-chat.view > #s6-pg > #mk-ch-v > .mk-ch-vn§ { display: none !important; }
+html body #shell.shell > #main > section#view-chat.view > #s6-pg:has(> #mk-ch-v:not([hidden])) > .s6-pg-h > .s6-pg-cv§ { margin-left: calc(var(--button-icon-only-medium-icon-size) + var(--space-8)) !important; }
+/* v81(12/10) 댓글 67bd797d('여기 배지 에이전트 대화 옆쪽에 붙도록'): 대화 머리 상태 배지(#mk-ch-st)를 제목 바로 옆(간격 8 = 머리 칸 간격)으로. 제목 칸이 남는 폭을 다 차지하던 것(flex 1)을 내용 폭으로, 닫기는 오른쪽 끝 */
+html body #shell.shell #mk-ch > .mk-ch-id§ { flex: 0 0 auto !important; }
+html body #shell.shell #mk-ch > #mk-ch-x§ { margin-left: auto !important; }
+/* v81(12/10) 댓글 c4e16c0f('영역 전체 확장으로 — max width로 제한하지 마' · '컬러는 bg 컬러와 동일하게'): 진행 상태 카드
+   - 바탕: 따로 정하지 않음 — 다른 세션 v80(채팅 '스튜디오 bg 말고 나머지 카드 BG는 #F1F3F5')이 정한 안쪽 면 색(--sb-bg-neutral-faint → --color-bg-neutral-muted, 라이트 gray-80 · 다크 #1E1E1E) 그대로
+   - 대화만 크게 볼 때(s6-solo) 폭 제한(--s6-read 840)을 풀고 대화 칸 전체 폭(좌우 24 안쪽). 대화가 옆 칸일 때는 원래 칸 전체 폭 */
+html body #shell.shell.s6-solo > #main > section#view-chat.view > #s6-pg§ { max-width: none !important; width: auto !important; margin-left: var(--space-24) !important; margin-right: var(--space-24) !important; }
+/* v81(12/10) 댓글 efb42923('수정 시 현 상태에서 수정하게 — 지금 셀렉트가 나와서 과한 것 같아'): SB 화면 머리 SB 이름 바꾸기
+   - 편집하는 동안 제목 줄(#vw-title: 제목 · 연필)을 숨기고 그 자리에서 입력(12/07 74c13938 설계 그대로). 댓글 3d201387 '제목 2줄' 규칙(#vw-title display flex)이 편집 중 숨김을 이겨 제목 + 입력 칸 두 줄로 보이던 것 바로잡음
+   - 입력 칸 글자 = 제목과 같은 title-16-700(#s6-nm-in 글꼴 규칙). 열 때 글자 전체 선택(파란 칠) 대신 커서를 글자 끝에(index.html nmOpen) */
+html body #viewer > header.vw-top > .vw-t.s6-nm-on > #vw-title§ { display: none !important; }
+
+/* v81(12/10) 채팅(#124) '확대축소 및 옆에 있는 거 기능 정리별로 해서 피그마처럼 플로팅으로': SB 화면 아래 가운데 떠 있는 도구 막대(#mk-ftb · ds/sian78.js).
+   모양은 포털 DS Toolbar 그대로 — 바탕 toolbar-color-bg-default(반투명 흰 80 · 다크 #2C2C2C 80) · 모서리 toolbar-radius · 그림자 toolbar-shadow ·
+   안쪽 여백 toolbar-space-padding-y/x(6 · 16) · 묶음 사이 toolbar-space-gap(16)과 세로 구분선(DS Divider: border-neutral-muted · 길이 label-14-600 줄 높이) · 묶음 안 toolbar-group-space-gap(8) */
+html body #viewer > #mk-ftb§ { position: absolute !important; bottom: var(--space-16) !important; transform: translateX(-50%) !important; z-index: 940 !important; box-sizing: border-box !important; display: flex !important; align-items: center !important; gap: var(--toolbar-space-gap) !important; padding: var(--toolbar-space-padding-y) var(--toolbar-space-padding-x) !important; border-radius: var(--toolbar-radius) !important; background: var(--toolbar-color-bg-default) !important; box-shadow: var(--toolbar-shadow) !important; pointer-events: none !important; white-space: nowrap !important; }
+html body #viewer > #mk-ftb[hidden]§, html body #viewer > #mk-ftb > .mk-ftb-g[hidden]§ { display: none !important; }
+html body #viewer > #mk-ftb > .mk-ftb-g§ { display: flex !important; align-items: center !important; gap: var(--toolbar-group-space-gap) !important; }
+html body #viewer > #mk-ftb > .mk-ftb-g:not([hidden]) ~ .mk-ftb-g:not([hidden])::before§ { content: "" !important; flex: none !important; width: var(--border-width-thin) !important; height: var(--font-label-14-600-line-height) !important; margin-right: calc(var(--toolbar-space-gap) - var(--toolbar-group-space-gap)) !important; background: var(--color-border-neutral-muted) !important; }
+html body #viewer > #mk-ftb .mk-ftb-s§ { display: block !important; flex: none !important; }
+/* ⚙ 보기 설정: 떠 있는 둥근 큰 단추(56) → 막대 안 아이콘 단추(DS icon-only small 28 · 바탕 없음 · 마우스 올림 · 열림 = DS ToggleButton 바탕) */
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai)§ { width: var(--button-icon-only-small-size) !important; height: var(--button-icon-only-small-size) !important; border-radius: var(--button-icon-only-radius) !important; background: var(--button-icon-only-plain-color-bg-default) !important; color: var(--button-icon-only-plain-color-fg-default) !important; box-shadow: none !important; }
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai):hover§ { background: var(--toggle-button-color-bg-hover) !important; color: var(--button-icon-only-plain-color-fg-hover) !important; }
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai)[aria-expanded="true"]§ { background: var(--toggle-button-color-bg-pressed) !important; }
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab:not(.sb-fab--ai) > svg§ { width: var(--button-icon-only-small-icon-size) !important; height: var(--button-icon-only-small-icon-size) !important; }
+html body #shell.shell #viewer.viewer.mk-ftb-on > .sb-vfab > .sb-fab.is-on:not([aria-expanded="true"])::after§ { top: calc(var(--space-2) * -1) !important; right: calc(var(--space-2) * -1) !important; width: var(--size-8) !important; height: var(--size-8) !important; }
+/* 떠 있는 창(상세 업무 · 디스크립션 · 입력 자료)은 막대 위에서 끝나게: 막대 높이(단추 28 + 위아래 6) + 막대 아래 16 + 사이 12만큼 더 짧게 */
+html body #viewer.mk-ftb-on #vw-b.mk-sx:not(.dsc-dock) > .flt§ { max-height: max(calc(var(--space-20) * 10), calc(100vh - var(--fy, 0px) - var(--space-20) - var(--space-24) - var(--space-16) - var(--size-control-small) - var(--toolbar-space-padding-y) * 2 - var(--space-12))) !important; }
+/* v81(12/10) 댓글 b5d2616a '이 부분 삭제'(업무 영역 화면 제목 줄에서 고른 글자 'CTR' · 'SB 1개'): 영역 코드 태그(.mk-biz-cd)와 SB 수(.mk-biz-cn)를 숨김. 제목(계약·개통)은 그대로 */
+html body #mk-biz .mk-biz-ti > :is(.mk-biz-cd, .mk-biz-cn)§ { display: none !important; }
