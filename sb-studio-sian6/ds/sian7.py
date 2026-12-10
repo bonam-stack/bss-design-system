@@ -401,9 +401,9 @@ def run(outd, sian='7'):
     for a21, b21 in P21:
         assert pg.count(a21) == 1, ('v94 옮길 자리를 못 찾음', a21[:80], pg.count(a21))
         pg = pg.replace(a21, b21)
-    # (22) v96: 갈라진 세션 게시본(1796887486-5669) 머리 왼쪽(로고 · GNB) 마우스를 올리면 아래 메뉴 열기(댓글 6e816756) — 페이지 맨 끝에 붙임(ds/sian78-hover.js)
-    assert 'id="v96-hover-menu"' not in pg, '이미 v96 마우스오버 스크립트가 있음(두 번 덧붙임)'
-    pg = pg + '\n<script id="v96-hover-menu">\n' + open(os.path.join(D, 'sian78-hover.js')).read() + '</script>'
+    # (22) v96~: 갈라진 세션 게시본(5669 · ad3c) 페이지 맨 끝에 붙인 스크립트들(ds/sian78-tail.html) — 머리 로고 · GNB 마우스오버 메뉴(6e816756) · 단계 상세 표 3개(v97 71afd5a2)
+    assert 'id="v96-hover-menu"' not in pg, '이미 끝 스크립트가 있음(두 번 덧붙임)'
+    pg = pg + '\n' + open(os.path.join(D, 'sian78-tail.html')).read()
     open(hp, 'w').write(pg)
     miss = [ON_BRAND[i] for i in range(len(ON_BRAND)) if i not in used_all]
     assert not miss, ('ON_BRAND 선택자를 못 찾음', miss)

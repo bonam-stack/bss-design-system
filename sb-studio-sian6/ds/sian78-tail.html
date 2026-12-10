@@ -1,0 +1,130 @@
+<script id="v96-hover-menu">
+/* v96 댓글 6e816756 '마우스오버 시에 하단 드롭다운이 나와야 할 것 같아' (머리 왼쪽: 로고 · GNB)
+   - 마우스(펜 · 터치 제외)를 GNB 메뉴(스토리보드 · 업무자료 · 게시판 · 디자인 포털 · 공통 관리)에 올리면 0.08초 뒤 아래 메뉴가 열림, 다른 메뉴로 옮기면 그 메뉴로 바뀜
+   - 로고(BSS SB Studio)에 올리면 스튜디오 전환 메뉴가 열림
+   - 버튼과 열린 메뉴 밖으로 0.25초 넘게 벗어나면 닫힘(버튼 → 메뉴로 내려가는 틈은 닫히지 않음)
+   - 마우스로 열린 메뉴는 버튼을 눌러도 닫히지 않음(올리자마자 눌러 바로 닫히는 일 막음). 키보드(Enter · Space · 화살표 · Esc) · 바깥 누르기 · 좁은 폭 '메뉴' 단추는 원래대로 */
+(function () {
+  var OPEN_MS = 80, CLOSE_MS = 250, zone = '', tm = 0, hov = '', synth = false;
+  function q(s) { return document.querySelector(s); }
+  function gl() { return q('header.top .mk-gl'); }
+  function swp() { return document.getElementById('mk-sw-p'); }
+  function gbtn(g) { return q('header.top nav.mk-gnb .mk-gnb-b[data-gnb-grp="' + g + '"]'); }
+  function gpan(g) { return document.getElementById('mk-gnb-p-' + g); }
+  function isOpen(z) { if (z === 'sw') { var p = swp(); return !!(p && !p.hidden); } if (z.slice(0, 2) === 'g:') { var u = gpan(z.slice(2)); return !!(u && !u.hidden); } return false; }
+  function fire(el) { if (!el) return; synth = true; try { el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, view: window })); } finally { synth = false; } }
+  function gate() { var sh = document.getElementById('shell'); return !!(sh && sh.classList.contains('mk-gate-on')); }
+  function zoneOf(t) {
+    if (!t || !t.closest) return '';
+    if (gate() && t.closest('header.top')) return '';
+    var li = t.closest('header.top nav.mk-gnb .mk-gnb-g'); if (li) { var b = li.querySelector(':scope > .mk-gnb-b[data-gnb-grp]'); return b && b.getClientRects().length ? 'g:' + b.dataset.gnbGrp : ''; }
+    if (t.closest('header.top .mk-gl, #mk-sw-p')) return 'sw';
+    return '';
+  }
+  /* 스튜디오 전환은 숨은 전환 단추(.mk-sw-b)를 바로 누름 — 그 단추는 열 때 첫 항목으로 초점을 옮기므로, 마우스로 연 때는 초점을 원래 자리(입력 칸 등)로 돌려놓음 */
+  function swToggle() { var sb = q('header.top .mk-sw-b'); if (!sb) return; var a = document.activeElement; sb.click(); var n = document.activeElement; if (n !== a) { if (a && a !== document.body && a.focus) a.focus({ preventScroll: true }); else if (n && n.blur) n.blur(); } }
+  function openZ(z) { if (isOpen(z)) { hov = z; return; } if (z === 'sw') swToggle(); else fire(gbtn(z.slice(2))); if (isOpen(z)) hov = z; }
+  function closeZ(z) { if (!z || !isOpen(z)) { if (hov === z) hov = ''; return; } if (z === 'sw') swToggle(); else fire(gbtn(z.slice(2))); hov = ''; }
+  function set(z) {
+    if (z === zone) return; zone = z; clearTimeout(tm);
+    if (z) tm = setTimeout(function () { if (zone !== z) return; if (hov && hov !== z) hov = ''; openZ(z); }, OPEN_MS);
+    else if (hov) { var h = hov; tm = setTimeout(function () { if (zone) return; closeZ(h); }, CLOSE_MS); }
+  }
+  document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; set(zoneOf(e.target)); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { set(''); });
+  /* 마우스로 열어 둔 메뉴: 버튼을 눌러도 그대로(닫힘 토글 막음). 키보드 눌림(detail 0)과 이 코드의 합성 클릭은 그대로 통과 */
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || !hov || !isOpen(hov)) return;
+    if (hov === 'sw' && e.target.closest && e.target.closest('header.top .mk-gl')) e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener('click', function (e) {
+    /* v97 댓글 6e816756: 대문에서는 로고 펼침(스튜디오 전환) 안 열림 — 키보드 Enter · Space 포함 */
+    if (gate() && e.target.closest && e.target.closest('header.top .mk-gl')) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (synth || !e.detail || !hov || !isOpen(hov)) return;
+    var t = e.target.closest && e.target.closest('header.top nav.mk-gnb .mk-gnb-b[data-gnb-grp], header.top .mk-gl'); if (!t) return;
+    var z = t.classList.contains('mk-gl') ? 'sw' : 'g:' + t.dataset.gnbGrp;
+    if (z === hov) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  /* 키보드로 다루기 시작하면 마우스 열림 표시를 지움(그 뒤 버튼 Enter는 원래 토글) */
+  document.addEventListener('keydown', function () { hov = ''; }, true);
+})();
+</script>
+<script id="v97-step-table">
+/* v97 댓글 71afd5a2 '이거 테이블로 만들어 주고 내용들이 정리 안 되어 있는 것 같아 정리해 줘' (단계 상세 #sp-b)
+   단계 상세를 그리는 코드(renderStepPanel과 그 위 여러 덧씌움)는 그대로 두고, 다 그려진 뒤 같은 노드를 표 3개로 옮겨 담음(버튼 · 데이터 속성 · 위임된 클릭 그대로)
+   1) 단계 정보(왼쪽 이름표 표): 처리 주체 · 작업 기준 · 현재 상태 + 기준 점검 결과 · 단계 검수 판정 · 보완 지적 사항 · 인계 대조
+      - '현재 상태' 줄 가운데 아래 판정 · 인계 대조와 같은 글은 뺌(예: '1차 미달 → 1회 재생성 후 통과', '인계 누락 0건'이 세 번 나오던 것 → 한 번)
+   2) 진행 내용(시각 · 처리 · 결과): 처리 흐름(→)은 처리 칸에, 결과는 위 표에 없는 것만 + 승인 같은 배지
+   3) 산출물(형식 · 파일 · 동작): 내용 확인 · 다운로드 버튼 그대로, 아래 ZIP 전체 다운로드 그대로 */
+(function () {
+  var N = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
+  /* 비교용 글: 배지 빼고, 끝의 ' -'(빈 칸 표시) 뺌 */
+  function txt(el) { var c = el.cloneNode(true); c.querySelectorAll('.ds-badge__root, .st').forEach(function (b) { b.remove(); }); return N(c.textContent).replace(/\s*[-–—]$/, ''); }
+  /* 옮겨 담은 줄 끝의 ' -' 글자 지움 */
+  function trimDash(box) { var n = box.lastChild; while (n && n.nodeType === 3 && !N(n.textContent)) n = n.previousSibling; if (n && n.nodeType === 3) n.textContent = n.textContent.replace(/\s*[-–—]\s*$/, ''); return box; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function moveKids(from, to) { while (from.firstChild) to.appendChild(from.firstChild); return to; }
+  function pairs(dl) { var out = [], dt = null; [].slice.call(dl.children).forEach(function (c) { if (c.tagName === 'DT') dt = c; else if (c.tagName === 'DD' && dt) { out.push([N(dt.textContent), c]); dt = null; } }); return out; }
+  function tx(sp) {
+    var kv = sp.querySelector(':scope > dl.kv'), qa = sp.querySelector(':scope > .sp-qa55'), tl = sp.querySelector(':scope > ol.tl'), of = sp.querySelector(':scope > ul.ofl');
+    if (!kv && !qa && !tl && !of) return;
+    var seen = new Set(), rows = [];
+    /* 아래 판정 · 인계 대조 값 먼저 모아 둠(같은 글 빼기용) */
+    var qp = qa ? pairs(qa.querySelector('dl.kv') || qa) : [];
+    qp.forEach(function (p) { var t = N(p[1].textContent); if (t) seen.add(t); var u = txt(p[1]); if (u) seen.add(u); });
+    if (kv) pairs(kv).forEach(function (p) {
+      var dd = p[1], lis = [].slice.call(dd.querySelectorAll(':scope > ul.bl > li')), cell = el('div', 'sp96-v');
+      if (lis.length) lis.forEach(function (li) { var t = txt(li); if (t && seen.has(t) && !li.querySelector('button, a, input')) return; if (t) seen.add(t); cell.appendChild(moveKids(li, el('div', 'sp96-l'))); });
+      else { var t = txt(dd); if (!(t && seen.has(t))) { if (t) seen.add(t); moveKids(dd, cell); } }
+      if (cell.childNodes.length) rows.push([p[0], cell]);
+    });
+    qp.forEach(function (p) { var cell = el('div', 'sp96-v'); moveKids(p[1], cell); if (N(cell.textContent) || cell.querySelector('*')) rows.push([p[0], cell]); });
+    var frag = document.createDocumentFragment();
+    if (rows.length) {
+      var t1 = el('table', 'sp96-t sp96-kv'), tb = el('tbody'); t1.setAttribute('aria-label', '단계 정보');
+      rows.forEach(function (r) { var tr = el('tr'), th = el('th'), td = el('td'); th.scope = 'row'; th.textContent = r[0]; td.appendChild(r[1]); tr.append(th, td); tb.appendChild(tr); });
+      t1.appendChild(tb); frag.appendChild(t1);
+    }
+    var anchor = kv || qa; if (anchor) { anchor.parentNode.insertBefore(frag, anchor); if (kv) kv.remove(); if (qa) qa.remove(); }
+    if (tl) {
+      var t2 = el('table', 'sp96-t sp96-g sp96-tl'); t2.setAttribute('aria-label', '진행 내용');
+      t2.appendChild(el('thead', null, '<tr><th scope="col" class="sp96-c-t">시각</th><th scope="col">처리</th><th scope="col" class="sp96-c-r">결과</th></tr>'));
+      var b2 = el('tbody');
+      [].slice.call(tl.children).forEach(function (li) {
+        var tr = el('tr'), c1 = el('td', 'sp96-c-t'), c2 = el('td'), c3 = el('td', 'sp96-c-r');
+        var tt = li.querySelector(':scope > .tl-t'); if (tt) c1.textContent = N(tt.textContent);
+        var bb = li.querySelector(':scope > b'); if (bb) c2.appendChild(el('div', 'sp96-n')).appendChild(bb);
+        var fl = li.querySelector(':scope > .tl-a'); if (fl) c2.appendChild(fl);
+        var rr = li.querySelector(':scope > .tl-r'), badges = [], keep = el('div', 'sp96-v');
+        if (rr) {
+          var its = [].slice.call(rr.querySelectorAll('li')); if (!its.length) its = [rr];
+          its.forEach(function (it) { var t = txt(it), bs = [].slice.call(it.querySelectorAll('.ds-badge__root, .st')); if (t && seen.has(t)) { bs.forEach(function (b) { badges.push(b); }); return; } if (t) seen.add(t); keep.appendChild(trimDash(moveKids(it, el('div', 'sp96-l')))); });
+        }
+        [].slice.call(li.children).forEach(function (c) { if (c !== tt && c !== rr) c2.appendChild(c); });
+        if (keep.childNodes.length) c3.appendChild(keep);
+        if (badges.length) { var bw = el('div', 'sp96-bd'); badges.forEach(function (b) { bw.appendChild(b); }); c3.appendChild(bw); }
+        tr.append(c1, c2, c3); b2.appendChild(tr);
+      });
+      t2.appendChild(b2); tl.parentNode.replaceChild(t2, tl);
+    }
+    if (of) {
+      var t3 = el('table', 'sp96-t sp96-g sp96-of'); t3.setAttribute('aria-label', '산출물');
+      t3.appendChild(el('thead', null, '<tr><th scope="col" class="sp96-c-k">형식</th><th scope="col">파일</th><th scope="col" class="sp96-c-a"><span class="sp96-sr">동작</span></th></tr>'));
+      var b3 = el('tbody');
+      [].slice.call(of.children).forEach(function (li) {
+        var tr = el('tr'), a = el('td', 'sp96-c-k'), b = el('td'), c = el('td', 'sp96-c-a');
+        var k = li.querySelector(':scope > .of-i'), t = li.querySelector(':scope > .of-t'), x = li.querySelector(':scope > .of-a');
+        if (k) a.textContent = N(k.textContent); if (t) b.appendChild(t); if (x) c.appendChild(x);
+        [].slice.call(li.children).forEach(function (r) { if (r !== k) b.appendChild(r); });
+        tr.append(a, b, c); b3.appendChild(tr);
+      });
+      t3.appendChild(b3); of.parentNode.replaceChild(t3, of);
+    }
+  }
+  var q = 0;
+  function run() { q = 0; var sp = document.getElementById('sp-b'); if (sp) try { tx(sp); } catch (e) { if (window.console) console.warn('v97 단계 상세 표', e); } }
+  function later() { if (!q) q = requestAnimationFrame(run); }
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t.id === 'sp-b' || (t.closest && t.closest('#sp-b')) || (ms[i].addedNodes.length && document.getElementById('sp-b') && !document.getElementById('sp-b').__v97)) { later(); return; } } }).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+</script>

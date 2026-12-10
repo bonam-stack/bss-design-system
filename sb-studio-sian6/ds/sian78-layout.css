@@ -1067,6 +1067,41 @@ html body #shell.shell > #main > header.top .top-r > .gbtn.sk-b§ { box-sizing: 
    · 내 업무 진행 상태(.mk-sb-stf, 6 → 8) · 화면별 화면 칩(.mk-sx-chips, 12/4 → 8) · 진행 속도(.seg2, 0 → 8) · 그 밖에 FilterChip이 2개 이상 바로 들어 있는 묶음 전부(나중에 생기는 것 포함)
    · DS Calendar 안 빠른 기간 칩(data-part=filters)은 DS 컴포넌트 안쪽 배치(양 끝 맞춤)라 그대로 */
 html body :is(.mk-sb-stf, .mk-sx-chips, .seg2, :has(> .ds-filter-chip__root ~ .ds-filter-chip__root)):not(.ds-calendar__root > [data-part="filters"])§§ { column-gap: var(--space-8) !important; row-gap: var(--space-8) !important; }
+/* ── v97 댓글 71afd5a2 단계 상세(#sp-b)를 표 3개로(v97-step-table 스크립트가 노드를 옮겨 담음): DS Table 토큰
+   · 단계 정보 = 폼 표(왼쪽 이름표 회색 칸 table-form-header · 값 칸 table-form-cell)
+   · 진행 내용 · 산출물 = 그리드 표(머리 줄 table-grid-header · 칸 table-grid-cell) */
+html body #sp-b > table.sp96-t§§ { width: 100% !important; margin: 0 !important; border-collapse: collapse !important; table-layout: fixed !important; border-top: var(--table-border-width) solid var(--color-border-neutral-strong) !important; font: var(--font-body-14-400) !important; letter-spacing: var(--font-body-14-400-letter-spacing) !important; color: var(--table-cell-color-fg-default) !important; }
+html body #sp-b > table.sp96-t th§§, html body #sp-b > table.sp96-t td§§ { text-align: left !important; vertical-align: top !important; word-break: keep-all !important; overflow-wrap: anywhere !important; }
+html body #sp-b > table.sp96-kv th§§ { width: calc(var(--space-24) * 5) !important; padding: var(--table-form-header-space-padding-y) var(--table-form-header-space-padding-x) !important; background: var(--table-form-header-color-bg-default) !important; color: var(--table-header-color-fg-default) !important; font: var(--font-label-14-500) !important; letter-spacing: var(--font-label-14-500-letter-spacing) !important; border-bottom: var(--table-border-width) solid var(--table-form-header-color-border-default) !important; }
+html body #sp-b > table.sp96-kv td§§ { padding: var(--table-form-cell-space-padding-y) var(--table-form-cell-space-padding-x) !important; border-bottom: var(--table-border-width) solid var(--table-form-cell-color-border-default) !important; }
+html body #sp-b > table.sp96-g thead th§§ { padding: var(--table-grid-header-space-padding-y) var(--table-grid-header-space-padding-x) !important; background: var(--table-grid-header-color-bg-default) !important; color: var(--table-header-color-fg-default) !important; font: var(--font-label-13-500) !important; letter-spacing: var(--font-label-13-500-letter-spacing) !important; border-bottom: var(--table-border-width) solid var(--table-grid-header-color-border-default) !important; vertical-align: middle !important; }
+html body #sp-b > table.sp96-g tbody td§§ { padding: var(--table-grid-cell-space-padding-y) var(--table-grid-cell-space-padding-x) !important; border-bottom: var(--table-border-width) solid var(--table-grid-cell-color-border-default) !important; }
+html body #sp-b > table.sp96-t .sp96-v§§ { display: flex !important; flex-direction: column !important; gap: var(--space-4) !important; align-items: flex-start !important; }
+html body #sp-b > table.sp96-t .sp96-l§§ { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: var(--space-4) !important; }
+html body #sp-b > table.sp96-tl .sp96-c-t§§ { width: calc(var(--space-24) * 4) !important; white-space: nowrap !important; font-variant-numeric: tabular-nums !important; color: var(--color-fg-neutral-muted-default) !important; }
+html body #sp-b > table.sp96-tl thead .sp96-c-t§§ { color: var(--table-header-color-fg-default) !important; }
+html body #sp-b > table.sp96-tl .sp96-c-r§§ { width: calc(var(--space-24) * 6) !important; }
+html body #sp-b > table.sp96-tl .sp96-n§§ { font: var(--font-label-14-600) !important; letter-spacing: var(--font-label-14-600-letter-spacing) !important; margin-bottom: var(--space-4) !important; }
+html body #sp-b > table.sp96-tl .sp96-n > b§§ { font: inherit !important; }
+html body #sp-b > table.sp96-tl .tl-a.flw§§ { display: flex !important; flex-wrap: wrap !important; font: var(--font-body-13-400) !important; letter-spacing: var(--font-body-13-400-letter-spacing) !important; color: var(--color-fg-neutral-muted-default) !important; margin: 0 !important; padding: 0 !important; }
+html body #sp-b > table.sp96-tl .sp96-bd§§ { display: flex !important; flex-wrap: wrap !important; gap: var(--space-4) !important; margin-top: var(--space-4) !important; }
+html body #sp-b > table.sp96-tl .sp96-c-r > .sp96-bd:first-child§§ { margin-top: 0 !important; }
+html body #sp-b > table.sp96-of .sp96-c-k§§ { width: calc(var(--space-24) * 3) !important; font: var(--font-label-13-500) !important; letter-spacing: var(--font-label-13-500-letter-spacing) !important; color: var(--color-fg-neutral-muted-default) !important; }
+html body #sp-b > table.sp96-of thead .sp96-c-k§§ { color: var(--table-header-color-fg-default) !important; }
+html body #sp-b > table.sp96-of .sp96-c-a§§ { width: calc(var(--space-24) * 8) !important; text-align: right !important; vertical-align: middle !important; }
+html body #sp-b > table.sp96-of tbody td:not(.sp96-c-k)§§ { vertical-align: middle !important; }
+html body #sp-b > table.sp96-of .of-t§§ { display: flex !important; flex-direction: column !important; gap: var(--space-2) !important; min-width: 0 !important; }
+html body #sp-b > table.sp96-of .of-t > b§§ { font: var(--font-label-14-600) !important; letter-spacing: var(--font-label-14-600-letter-spacing) !important; color: var(--table-cell-color-fg-default) !important; overflow-wrap: anywhere !important; }
+html body #sp-b > table.sp96-of .of-t > em§§ { font: var(--font-body-13-400) !important; letter-spacing: var(--font-body-13-400-letter-spacing) !important; font-style: normal !important; color: var(--color-fg-neutral-muted-default) !important; }
+html body #sp-b > table.sp96-of .of-a§§ { display: inline-flex !important; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: var(--space-8) !important; }
+html body #sp-b > table.sp96-t .sp96-sr§§ { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+
+/* ── v97 댓글 f735ec2c 'ID 검색 미노출': 머리 오른쪽 ID 검색 단추(.sk-b) 숨김(대문 · 스튜디오 모두) */
+html body #shell.shell > #main > header.top .top-r > .gbtn.sk-b§§ { display: none !important; }
+/* ── v97 댓글 6e816756 '이거 메인에서는 미노출하는 게 맞는 것 같아': 대문(프로젝트 선택 · .mk-gate-on)에서는 로고의 스튜디오 전환 펼침을 안 보임
+   · 로고(BSS SB Studio)는 이름표로만 남김: ∨ 숨김 · 마우스 올림/누름 반응 없음(펼침 안 열림). 키보드로 눌러도 안 열림(v96-hover-menu 스크립트가 막음) */
+html body #shell.shell.mk-gate-on > #main > header.top .mk-gl .s5-gl-cv§§ { display: none !important; }
+html body #shell.shell.mk-gate-on > #main > header.top .mk-gl§§ { pointer-events: none !important; cursor: default !important; }
 
 /* ===== v94 (12/10) 댓글 8624d1bd '이 플로팅뱃지 크기 80% 줄여죠'(SB 화면 오른쪽 아래 ✦ 에이전트 대화 열기) =====
    ✦ 56 → 44(약 80%, 크기 토큰 중 가장 가까운 값) · 아이콘 24 → 20. 같은 자리에 번갈아 나오는 스튜디오 ✦(#mk-cfab, SB 화면이 없을 때)와
