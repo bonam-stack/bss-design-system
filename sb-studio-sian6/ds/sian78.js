@@ -488,6 +488,7 @@
     if (v) v.querySelectorAll('#mk-cv > .mk-cv-bar > .mk-ftb-tb, #vw-b > .mk-sx-bar > .mk-ftb-tb').forEach(t => t.remove());
     if (v && v.classList.contains('mk-ftb-on')) v.classList.remove('mk-ftb-on');
     const mm = mini(); if (mm && mm.style.getPropertyValue('bottom')) mm.style.removeProperty('bottom');
+    const vf = v && v.querySelector(':scope > .sb-vfab'); if (vf && vf.style.getPropertyValue('bottom')) vf.style.removeProperty('bottom'); /* v92: ✦ 올림 되돌림 */
   }
   function make(v) {
     const bar = document.createElement('div'); bar.id = 'mk-ftb'; bar.setAttribute('aria-hidden', 'true'); bar.hidden = true;
@@ -588,6 +589,21 @@
     let inBar = true;
     if (extra.length && bar.offsetWidth + m * 2 > lr.width) { inBar = false; fill(new Set(extra)); }
     if (!found.some(([g, e]) => g !== 'doc' && !inTb.has(e)) || bar.offsetWidth + m * 2 > lr.width) { noFit = key; return off(v, bar); }
+    /* v92 댓글 a450af81 '겹쳐서': 막대 오른쪽 끝이 오른쪽 아래 ✦(에이전트, 대화를 닫았을 때)와 가로로 겹치면(좁은 폭 화면별)
+       ① 막대를 왼쪽으로 비켜 세움(✦와 사이 16 · 왼쪽은 회색 칸 안쪽 16까지) ② 그래도 모자라면 입력 자료 · 내보내기를 머리 줄로 ③ 그래도 겹치면 ✦를 막대 위로(사이 8) */
+    const vf = v.querySelector(':scope > .sb-vfab'), fab = vf && vf.querySelector(':scope > .sb-fab--ai');
+    let lift = false;
+    if (fab && vis(fab) && fab.getClientRects().length) {
+      if (vf.style.getPropertyValue('bottom')) vf.style.removeProperty('bottom');
+      const fr = fab.getBoundingClientRect(), g16 = m * 2, lo = lr.left - vr.left + g16, hi = fr.left - vr.left - g16;
+      const hit = () => { const r = bar.getBoundingClientRect(); return r.right + g16 > fr.left && r.left < fr.right && r.bottom > fr.top && r.top < fr.bottom; };
+      const fit = () => { const w = bar.offsetWidth, c = Math.min(parseFloat(cx), hi - w / 2); if (c - w / 2 < lo) return false; const s = Math.round(c) + 'px'; if (bar.style.left !== s) bar.style.left = s; return true; };
+      if (hit() && !fit()) {
+        if (inBar && extra.length) { inBar = false; fill(new Set(extra)); }
+        if (!fit()) { if (bar.style.left !== cx) bar.style.left = cx; lift = true; }
+      }
+      if (lift) setI(vf, 'bottom', Math.round(vr.bottom - bar.getBoundingClientRect().top + m) + 'px');
+    } else if (vf && vf.style.getPropertyValue('bottom')) vf.style.removeProperty('bottom');
     if (host && tbIt.length) {
       if (!tb) { tb = document.createElement('span'); tb.className = 'mk-ftb-tb'; tb.setAttribute('aria-hidden', 'true'); host.appendChild(tb); }
       slotsFor(tb, tbIt, slots);
@@ -627,4 +643,16 @@
   window.addEventListener('resize', later);
   document.addEventListener('transitionend', later, true);
   later();
+})();
+
+/* v92 댓글 fc727145 '탭라인과 아래 라인이 안맞아': 업무 목록(#mk-sb-tree)은 따로 스크롤하는 칸이라, 늘 보이는 스크롤 막대(Windows · Mac '스크롤 막대 항상 보기')가
+   칸 폭을 막대만큼 줄여 영역 사이 선 · ∨ · 상태 배지가 탭 선 끝(패널 안쪽 24)보다 막대 폭만큼 안쪽에서 끝났음(겹치는 막대인 Mac 기본에서는 같았음)
+   → 막대 폭을 재서 --mk-sbw로 두고, CSS(ds/sian78-layout.css v92)가 오른쪽 안쪽 여백에서 뺌: 막대가 오른쪽 여백 24 안에 들어가고 선 끝은 탭 선과 같음 */
+(function () {
+  const t = document.getElementById('mk-sb-tree'); if (!t || !window.ResizeObserver) return;
+  const set = () => {
+    const cs = getComputedStyle(t), w = Math.max(0, Math.round(t.offsetWidth - t.clientWidth - (parseFloat(cs.borderLeftWidth) || 0) - (parseFloat(cs.borderRightWidth) || 0))) + 'px';
+    if (t.style.getPropertyValue('--mk-sbw') !== w) t.style.setProperty('--mk-sbw', w);
+  };
+  new ResizeObserver(set).observe(t); set();
 })();
