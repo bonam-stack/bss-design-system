@@ -9,7 +9,7 @@ import { Boundary } from './ComponentPage';
 import { loadSections, sbPatterns } from '../sbp/data';
 import type { SbSection } from '../sbp/data';
 import mapJson from '../../../catalog/sb-ds-map.json';
-import { SITE, aiText, buildMap } from '../map-core.js';
+import { AI_BASE, SITE, aiText, buildMap } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
@@ -37,10 +37,17 @@ const short = (url: string) => url.replace(SITE, '…/v2/');
 /** 있음 / 없음 */
 const Has = ({ on }: { on: boolean }) => <b className={`sbm-has${on ? ' on' : ''}`}>{on ? '있음' : '없음'}</b>;
 
-function Usage({ u }: { u: MapRow['usage'] }) {
+function Usage({ r }: { r: MapRow }) {
+  const u = r.usage;
   return (
     <div className="sbm-use">
-      {u.what ? <p>{u.what}</p> : null}
+      {r.short ? <p className="sbm-short">{r.short}</p> : null}
+      {r.place.length ? (
+        <p>
+          <span className="sbm-role">자리</span> {r.place.join(' / ')}
+        </p>
+      ) : null}
+      {u.what && u.what !== r.short ? <p>{u.what}</p> : null}
       {u.use.length ? (
         <>
           <span className="sbm-role">쓸 때</span>
@@ -54,7 +61,16 @@ function Usage({ u }: { u: MapRow['usage'] }) {
             {u.avoid.slice(0, 4).map((a) => (
               <li key={a.text}>
                 {a.text}
-                {a.alt ? <span className="sbm-alt"> → {a.alt}</span> : null}
+                {a.alt ? (
+                  <span className="sbm-alt">
+                    {' '}→ {a.alt}
+                    {a.codes.map((c) => (
+                      <a key={c} href={`#${c}`} className="mono sbm-altc">
+                        {c}
+                      </a>
+                    ))}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -76,7 +92,7 @@ export function DsMapPage() {
       on = false;
     };
   }, []);
-  const rows = useMemo(() => buildMap({ items: catalog.items, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } }), [secs]);
+  const rows = useMemo(() => buildMap({ items: catalog.items, slots: (catalog as { slots?: unknown[] }).slots, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } }), [secs]);
   const [f, setF] = useState<Filter>('all');
   const [kind, setKind] = useState<'all' | 'comp' | 'block'>('all');
   const test = (r: MapRow, v: Filter) => (v === 'all' ? true : v === 'both' ? r.ds.exists && r.sb.exists : v === 'ds' ? r.ds.exists && !r.sb.exists : !r.ds.exists);
@@ -109,7 +125,7 @@ export function DsMapPage() {
               </button>
             ))}
           </span>
-          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(shown.map(aiText).join('\n\n'), e.currentTarget)}>
+          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText([AI_BASE, ...shown.map(aiText)].join('\n\n'), e.currentTarget)}>
             AI 설명글 모두 복사
           </button>
           <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(JSON.stringify(shown, null, 2), e.currentTarget)}>
@@ -178,11 +194,11 @@ export function DsMapPage() {
                     ))}
                   </td>
                   <td>
-                    <Usage u={r.usage} />
+                    <Usage r={r} />
                   </td>
                   <td className="sbm-ai">
                     <pre>{secs ? text : '불러오는 중…'}</pre>
-                    <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(text, e.currentTarget)}>
+                    <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(`${AI_BASE}\n\n${text}`, e.currentTarget)}>
                       복사
                     </button>
                   </td>

@@ -951,3 +951,5 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .layout.wide .sbm-ai { min-width: 380px; }
 .layout.wide .sbm-pv { width: auto; }
 .layout.wide .sbm-id { min-width: 110px; }
+.sbm-short { font-weight: 600; color: var(--fg); }
+.sbm-altc { margin-left: 6px; font-size: 12px; }
