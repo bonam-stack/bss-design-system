@@ -5,7 +5,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AI_BASE, aiText, buildMap, groupRows } from '../src/site/map-core.js';
+import { SITE } from '../src/site/map-core.js';
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(V2, '../dist/v2/ai'));
@@ -99,7 +99,7 @@ const basis = `만든 날 ${today} · UX 패턴 가이드 ${release} 릴리스 �
 
 const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 
-1. **먼저 읽는다**: DS ↔ SB 매핑표([mapping.md](mapping.md))로 쓸 컴포넌트 · 블록이 어디 있고 언제 쓰는지부터 확인하고 → 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
+1. **먼저 본다**: DS ↔ SB 매핑표 화면(브라우저로 연다: ${SITE}#ds-map)에서 쓸 컴포넌트 · 블록이 어디 있고 언제 쓰는지부터 확인하고 → 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
 2. **규칙은 어기지 않는다**: "DON'T · 금지" 규칙은 하나도 어기지 않는다. 지킬 수 없으면 목업을 만들기 전에 어떤 규칙과 왜 충돌하는지 먼저 말한다.
 3. **근거를 남긴다**: 화면 구조 · 레이어 · 흐름을 정한 곳마다 HTML 주석으로 규칙 번호를 단다. 예) \`<!-- LAYOUT-LAYER-05: 팝업 트리거는 화면 안 요소에 둔다 -->\`
 4. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
@@ -109,40 +109,13 @@ const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 8. **끝에 스스로 검사한다**: 목업 마지막에 \`<!-- 검사: ... -->\` 주석으로 확인한 규칙 번호와 결과(지킴 · 해당 없음)를 남긴다. 특히 이 화면에 해당하는 "DON'T · 금지" 규칙은 빠짐없이 적는다.`;
 
 
-// ---------- mapping.md: DS ↔ SB 매핑표 (AI가 가장 먼저 읽는다) ----------
-// 포털 매핑표(#ds-map)와 같은 계산 · 같은 글: src/site/map-core.js
-const mapRows = buildMap({
-  items: catalog.items,
-  slots: catalog.slots,
-  comps: Object.fromEntries(
-    compKeys.map((k) => {
-      const c = json(`components/${k}/component.json`);
-      return [k, { figmaKey: c.figma?.componentKey || null, guide: guideKeys.has(k) ? json(`components/${k}/guide.json`) : null }];
-    }),
-  ),
-  patterns: json('catalog/sb-patterns.json').patterns,
-  sections: Object.fromEntries(json('catalog/sb-patterns-full.json').patterns.map((p) => [p.id, p.sections])),
-  map: json('catalog/sb-ds-map.json'),
-});
-const nDs = mapRows.filter((r) => r.ds.exists).length;
-const nBoth = mapRows.filter((r) => r.ds.exists && r.sb.exists).length;
-const mapGroups = groupRows(mapRows);
-const mapRow = (r) => [`\`${r.code}\``, r.name === r.code ? '' : r.name, (r.short || '정리 전').replace(/\|/g, '/'), r.alts.map((c) => `\`${c}\``).join(' ') || '-', r.ds.exists ? '있음' : '없음', r.sb.exists ? (r.sb.items.length === 1 && r.sb.items[0].id === r.code ? '있음' : `있음 (${r.sb.items.length})`) : '없음'];
-const mappingMd = [
-  `# DS ↔ SB 매핑표 (가장 먼저 읽는다)\n\n${basis}\n\nDS라이브러리 ${nDs}개(그중 SB라이브러리에도 있음 ${nBoth}개) · SB라이브러리에만 있음 ${mapRows.length - nDs}개`,
-  `## 읽는 법\n\n1. **한눈에 표에서 고른다.** 묶음(블록 · 컴포넌트 › 입력 …)을 찾고, \`용도\` 칸으로 고른다. 맞지 않으면 \`대신\` 칸의 코드로 간다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다.\n2. **고른 것만 설명에서 읽는다.** 제목의 코드(예: \`c-button\`)로 찾는다. 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 맨 끝 \`정리 전:\` 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).\n3. **속성 · 상태는 [components.md](components.md)에서 본다.**\n\n- DS = DS라이브러리(디자인 시스템), SB = SB라이브러리(스토리보드 블록). "있음"이면 그 주소에 포털 문서가 있다.\n- ${AI_BASE}\n- Figma 키 = Figma DS 라이브러리의 컴포넌트 키. 블록은 아직 키가 없는 것이 많다.\n- 기계로 읽을 때는 [mapping.json](mapping.json) (같은 내용, 주소는 전체 주소, \`group\` 칸이 묶음).`,
-  `## 묶음\n\n${mapGroups.map((g) => `- ${g.group} (${g.rows.length}): ${g.rows.map((r) => `\`${r.code}\``).join(' ')}`).join('\n')}`,
-  `## 한눈에\n\n${mapGroups.map((g) => `### ${g.group}\n\n${table(['코드', '이름', '용도', '대신', 'DS', 'SB'], g.rows.map(mapRow))}`).join('\n\n')}`,
-  ...mapGroups.map((g) => `## 설명: ${g.group}\n\n${g.rows.map(aiText).join('\n\n')}`),
-].join('\n\n');
-
 const README = `# BSS 디자인 시스템 · 거버넌스 규칙 (AI용)
 
 BSS SB Studio 디자인 포털 v2의 거버넌스를 AI가 읽도록 묶은 것입니다. 화면 목업(HTML)을 만들거나 검토하는 AI는 이 파일부터 읽고, 아래 규칙을 지켜 만듭니다.
 ${basis}
 
 ## 파일
-- [mapping.md](mapping.md): **가장 먼저 읽는다.** DS ↔ SB 매핑표 — 컴포넌트 · 블록마다 DS라이브러리 · SB라이브러리에 있는지(포털 주소 · Figma 키)와 무엇이고 언제 쓰는지. 기계로 읽을 때는 [mapping.json](mapping.json)
+- **매핑표는 화면으로 본다 (가장 먼저).** 브라우저로 ${SITE}#ds-map 을 연다. 컴포넌트 · 블록마다 DS라이브러리 · SB라이브러리에 있는지(포털 주소 · Figma 키)와 무엇이고 언제 쓰는지가 있다. 표 위의 'AI가 읽는 법'대로 읽는다
 - [rules.md](rules.md): 모든 규칙(번호 · 종류 · 대상 · 근거 문서). 기계로 읽을 때는 [rules.json](rules.json)
 - [components.md](components.md): DS 컴포넌트 목록 · 속성 · 사용 정책 · 쓰는 토큰
 - [guides/index.md](guides/index.md): UX 패턴 가이드 전체 문서(화면 구조 · 화면 가이드 · 작성 가이드)
@@ -159,8 +132,6 @@ ${basis}
 ${MOCKUP}
 `;
 write('README.md', README);
-write('mapping.md', mappingMd);
-writeFileSync(join(OUT, 'mapping.json'), JSON.stringify({ basis, rows: mapRows }, null, 2) + '\n');
 write('llms.txt', README);
 write('mockup-rules.md', `# HTML 목업 규칙\n\n${basis}\n\n${MOCKUP}\n`);
 

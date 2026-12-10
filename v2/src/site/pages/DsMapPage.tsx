@@ -1,6 +1,6 @@
 // 매핑표 (2뎁스 탭, #ds-map): DS라이브러리 중심. 컴포넌트 · 블록마다 DS라이브러리에 있는지(포털 주소 · Figma 키),
-// SB라이브러리에 있는지(SB 블록 주소), 사용 안내, AI 설명글. AI는 화면을 만들 때 이 표(ai/mapping.md)를 가장 먼저 읽는다.
-// 계산과 글은 AI 규칙 묶음과 같은 src/site/map-core.js
+// SB라이브러리에 있는지(SB 블록 주소), 사용 안내, AI 설명글. AI는 화면을 만들 때 브라우저로 이 화면을 가장 먼저 연다
+// (AI 규칙 묶음 llms.txt가 이 주소를 가리킨다). 계산과 글은 src/site/map-core.js
 import { useEffect, useMemo, useState } from 'react';
 import { Head, copy as copyText } from '../ui';
 import { catalog, components } from '../data';
@@ -9,7 +9,7 @@ import { Boundary } from './ComponentPage';
 import { loadSections, sbPatterns } from '../sbp/data';
 import type { SbSection } from '../sbp/data';
 import mapJson from '../../../catalog/sb-ds-map.json';
-import { AI_BASE, SITE, aiText, buildMap } from '../map-core.js';
+import { AI_BASE, SITE, aiText, buildMap, groupRows } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
@@ -92,7 +92,7 @@ export function DsMapPage() {
       on = false;
     };
   }, []);
-  const rows = useMemo(() => buildMap({ items: catalog.items, slots: (catalog as { slots?: unknown[] }).slots, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } }), [secs]);
+  const rows = useMemo(() => groupRows(buildMap({ items: catalog.items, slots: (catalog as { slots?: unknown[] }).slots, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } })).flatMap((g) => g.rows), [secs]);
   const [f, setF] = useState<Filter>('all');
   const [kind, setKind] = useState<'all' | 'comp' | 'block'>('all');
   const test = (r: MapRow, v: Filter) => (v === 'all' ? true : v === 'both' ? r.ds.exists && r.sb.exists : v === 'ds' ? r.ds.exists && !r.sb.exists : !r.ds.exists);
@@ -108,8 +108,22 @@ export function DsMapPage() {
       <Head
         eyebrow="매핑표 · DS라이브러리 ↔ SB라이브러리"
         title="DS ↔ SB 매핑표"
-        lead="컴포넌트 · 블록마다 DS라이브러리와 SB라이브러리에 있는지, 무엇이고 언제 쓰는지를 한 줄로 모았습니다. 화면을 만드는 AI는 이 표를 가장 먼저 읽습니다."
+        lead="컴포넌트 · 블록마다 DS라이브러리와 SB라이브러리에 있는지, 무엇이고 언제 쓰는지를 한 줄로 모았습니다. 화면을 만드는 AI는 이 화면을 가장 먼저 봅니다."
       />
+      <section className="sbm-howto" aria-label="AI가 읽는 법">
+        <p className="sbm-howto-t">AI가 읽는 법</p>
+        <ol>
+          <li>
+            <b>표에서 고른다.</b> 줄은 블록 → 컴포넌트(버튼 · 입력 · 내비게이션 · 피드백 · 알림 · 컨테이너 · 테이블 …) → SB에만 있는 것 순서다. 사용 안내 칸의 굵은 글(용도)로 고르고, 맞지 않으면 쓰지 않을 때의 → 대신 코드로 간다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.
+          </li>
+          <li>
+            <b>고른 줄의 AI 설명글 칸을 읽는다.</b> 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).
+          </li>
+          <li>
+            <b>속성 · 상태는 DS 주소의 포털 문서에서 본다.</b> {AI_BASE}
+          </li>
+        </ol>
+      </section>
       <div className="sbm-bar">
         <span className="sbm-cats" role="group" aria-label="있는 곳으로 거르기">
           {chip('all', '전체')}
@@ -209,7 +223,7 @@ export function DsMapPage() {
         </table>
       </div>
       <p className="note">
-        SB라이브러리 있음 = 이 DS를 바탕으로 SB라이브러리에 블록이 있음 (catalog/sb-ds-map.json). 사용 안내 · AI 설명글은 컴포넌트 사용 가이드 · 블록 정책 · SB 블록 스펙에서 옮겼습니다. AI용 같은 내용: 규칙 묶음 ai/mapping.md
+        SB라이브러리 있음 = 이 DS를 바탕으로 SB라이브러리에 블록이 있음 (catalog/sb-ds-map.json). 사용 안내 · AI 설명글은 컴포넌트 사용 가이드 · 블록 정책 · SB 블록 스펙에서 옮겼습니다.
       </p>
     </>
   );

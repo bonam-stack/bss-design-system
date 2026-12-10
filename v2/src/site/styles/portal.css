@@ -921,7 +921,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbm-ds li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .sbm-role { font-size: 11px; color: var(--fg-muted); }
 .sbm-ai { min-width: 420px; }
-.sbm-ai pre { margin: 0 0 8px; white-space: pre-wrap; font: 12px/1.6 var(--mono, monospace); color: var(--fg); max-height: 236px; overflow: auto; }
+.sbm-ai pre { margin: 0 0 8px; white-space: pre-wrap; font: 12px/1.6 var(--mono, monospace); color: var(--fg); }
 /* 매핑표 DS 중심: 컴포넌트 미리보기 */
 .sbm-thumb--ds { height: 150px; display: flex; align-items: center; justify-content: center; padding-top: 22px; box-sizing: border-box; background: var(--bg-subtle); }
 .sbm-pv:has(.sbm-thumb--ds), .sbm-thumb--ds { width: 240px; }
@@ -953,3 +953,6 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .layout.wide .sbm-id { min-width: 110px; }
 .sbm-short { font-weight: 600; color: var(--fg); }
 .sbm-altc { margin-left: 6px; font-size: 12px; }
+.sbm-howto { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); font-size: 14px; max-width: 120ch; }
+.sbm-howto-t { margin: 0 0 6px; font-weight: 600; }
+.sbm-howto ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }

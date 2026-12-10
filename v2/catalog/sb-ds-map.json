@@ -1,5 +1,5 @@
 {
-  "$description": "SB 블록(등록 UI 패턴) ↔ DS라이브러리 연결. base = SB 블록의 바탕이 되는 DS 블록 · 컴포넌트(SB 블록이 그것을 업무에 맞게 다시 짠 것 = 겹침 확인 대상), componentAlias = Storyboard 컴포넌트 이름 → DS 카탈로그 코드(null = DS에 없음, 목록에 없는 이름은 camelCase → c-kebab). 포털 매핑표 · SB 블록 페이지 · AI 규칙 묶음(mapping.md)이 함께 읽는다 · sbBlocks = 카탈로그 블록 중 SB라이브러리(기능 · BO 블록)에 두는 것 (tb- 임시 블록은 따로 정하지 않으면 기능 블록)",
+  "$description": "SB 블록(등록 UI 패턴) ↔ DS라이브러리 연결. base = SB 블록의 바탕이 되는 DS 블록 · 컴포넌트(SB 블록이 그것을 업무에 맞게 다시 짠 것 = 겹침 확인 대상), componentAlias = Storyboard 컴포넌트 이름 → DS 카탈로그 코드(null = DS에 없음, 목록에 없는 이름은 camelCase → c-kebab). 포털 매핑표(#ds-map) · SB 블록 페이지가 함께 읽는다 · sbBlocks = 카탈로그 블록 중 SB라이브러리(기능 · BO 블록)에 두는 것 (tb- 임시 블록은 따로 정하지 않으면 기능 블록)",
   "base": {
     "layout_content_basic": "b-content",
     "layout_content_columns": "b-content",

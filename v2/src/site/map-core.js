@@ -1,4 +1,4 @@
-// 매핑표 공용 계산 (포털 #ds-map · AI 규칙 묶음 mapping.md가 함께 쓴다. 같은 글이 나오게 여기 한 곳에서 만든다).
+// 매핑표 계산 (포털 #ds-map. AI는 브라우저로 그 화면을 본다).
 // 줄 = DS라이브러리 컴포넌트 · 블록 (+ DS에 없고 SB라이브러리에만 있는 블록).
 // 줄마다: DS라이브러리에 있는지(포털 주소 · Figma 컴포넌트 키) · SB라이브러리에 있는지(SB 블록 주소) · 사용 안내 · AI 설명글.
 // 입력은 저장소 데이터 그대로: catalog.json items · components/<key>(Figma 키 · guide.json) · sb-patterns(.json · -full.json) · sb-ds-map.json

@@ -44,7 +44,7 @@ export const canEdit = (role: Role, type: EditType) => (SHARED[type] || [EDITOR[
 export type SbDomain = 'func' | 'bo';
 export const SB_DOMAINS: SbDomain[] = ['func', 'bo'];
 export const SB_GROUP: Record<SbDomain, string> = { func: '기능 블록', bo: 'BO 블록' };
-// 카탈로그 블록 중 SB라이브러리에 두는 것 (catalog/sb-ds-map.json · AI 규칙 묶음 mapping.md도 같은 목록)
+// 카탈로그 블록 중 SB라이브러리에 두는 것 (catalog/sb-ds-map.json · 매핑표 #ds-map도 같은 목록)
 const SB_DOMAIN = (sbMap as { sbBlocks: Record<string, SbDomain> }).sbBlocks;
 export const sbDomain = (i: { kind: string; code: string; domain?: SbDomain }): SbDomain | null => (i.kind !== 'block' ? null : SB_DOMAIN[i.code] || (/^tb-/.test(i.code) ? i.domain || 'func' : null));
 export const isSb = (i: { kind: string; code: string }) => !!sbDomain(i);
