@@ -956,3 +956,9 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbm-howto { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); font-size: 14px; max-width: 120ch; }
 .sbm-howto-t { margin: 0 0 6px; font-weight: 600; }
 .sbm-howto ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+/* SB 블록: 상태 그림 · 직접 해보기 전환 */
+.sbp-view { display: inline-flex; gap: 2px; margin: 0 0 12px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-subtle); }
+.sbp-view-t { height: 30px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--fg-muted); font: inherit; font-size: 13px; cursor: pointer; }
+.sbp-view-t.on { background: var(--bg); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.sbp-try { padding: 20px 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow-x: auto; }
+.sbp-preview[hidden] { display: none; }

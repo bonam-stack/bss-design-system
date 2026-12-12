@@ -8,6 +8,7 @@ import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, s
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
+import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
 import { SpecNeat } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
@@ -132,6 +133,24 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
     };
   }, [p.id]);
   const Preview = PREVIEWS[p.id];
+  const Demo = DEMOS[p.id] as (typeof DEMOS)[string] | undefined;
+  // 보기: 상태 그림(스펙의 State 조합을 정지 화면으로) · 직접 해보기(동작 예시). 브라우저에 기억
+  const [view, setViewState] = useState<'states' | 'try'>(() => {
+    try {
+      return localStorage.getItem('bss-ds-v2.sbp-view') === 'try' ? 'try' : 'states';
+    } catch {
+      return 'states';
+    }
+  });
+  const setView = (v: 'states' | 'try') => {
+    setViewState(v);
+    try {
+      localStorage.setItem('bss-ds-v2.sbp-view', v);
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
+  const tryOn = !!Demo && view === 'try';
   const [active, setActive] = useState<string | null>(null);
   const [nums, setNumsState] = useState(() => {
     try {
@@ -183,7 +202,22 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
         </p>
       ) : null}
-      {caps.length > 1 ? (
+      {Demo ? (
+        <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
+          <button type="button" role="tab" className={`sbp-view-t${tryOn ? '' : ' on'}`} aria-selected={!tryOn} onClick={() => setView('states')}>
+            상태 그림
+          </button>
+          <button type="button" role="tab" className={`sbp-view-t${tryOn ? ' on' : ''}`} aria-selected={tryOn} onClick={() => setView('try')}>
+            직접 해보기
+          </button>
+        </div>
+      ) : null}
+      {tryOn && Demo ? (
+        <div className="sbp-try">
+          <Demo />
+        </div>
+      ) : null}
+      {!tryOn && caps.length > 1 ? (
         <div className="sbp-cases">
           <span className="sbp-cases-mode" role="group" aria-label="케이스 보기 방식">
             <button type="button" className={`btn2 sm${one ? '' : ' on'}`} aria-pressed={!one} onClick={() => setOne(false)}>
@@ -206,11 +240,14 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           )}
         </div>
       ) : null}
-      <div className={`sbp-preview${nums ? ' nums-on' : ''}`}>
+      <div className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
         <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
-        <NumMarks show={nums} active={active} />
+        <NumMarks show={nums && !tryOn} active={active} />
       </div>
-      <p className="note">미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}</p>
+      <p className="note">
+        {tryOn ? '직접 해보기는 같은 블록을 눌러 보고 끌어 볼 수 있게 만든 동작 예시입니다(저장 · 조회는 화면 안에서만 흉내 냅니다). 규격은 상태 그림과 스펙이 기준입니다. ' : ''}
+        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}
+      </p>
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
       <h2>설명</h2>
