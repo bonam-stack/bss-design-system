@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute, sbSource } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
@@ -246,7 +246,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       </div>
       <p className="note">
         {tryOn ? '직접 해보기는 같은 블록을 눌러 보고 끌어 볼 수 있게 만든 동작 예시입니다(저장 · 조회는 화면 안에서만 흉내 냅니다). 규격은 상태 그림과 스펙이 기준입니다. ' : ''}
-        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다. 원본: {sbSource.name}
+        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.
       </p>
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
