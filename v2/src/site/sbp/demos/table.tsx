@@ -57,7 +57,12 @@ interface Col {
   sort?: boolean;
   trend?: boolean;
   head?: ReactNode;
+  /** 고정열: 가로 스크롤해도 왼쪽에 붙는 위치(left). edge면 오른쪽 경계 실선 */
+  fixed?: string;
+  edge?: boolean;
 }
+/** 고정열 칸 스타일 (sticky + 경계선) */
+const fixedStyle = (c: Col): CSSProperties | undefined => (c.fixed === undefined ? undefined : { position: 'sticky', left: c.fixed, zIndex: 1, borderRight: c.edge ? line : undefined });
 /** 칸 값: 글자 · '#숫자' · 노드(GridCell 안에 넣는다) 또는 (행 state) => 칸 전체(GridRowHeader 등) */
 type Cell = ReactNode | ((s: CellState) => ReactNode);
 interface RowDef {
@@ -92,6 +97,7 @@ function Head({ c, i, last, sort, onSort, onOver }: { c: Col; i: number; last: n
       showTrailingSpace={i === last}
       width="100%"
       onMouseOver={onOver}
+      style={fixedStyle(c)}
     />
   );
 }
@@ -118,7 +124,7 @@ function renderCell(cols: Col[], v: Cell, ci: number, r: RowDef, s: CellState) {
       showLeadingSpace={ci === 0}
       showTrailingSpace={ci === cols.length - 1}
       width="100%"
-      style={{ cursor: r.onClick && s !== 'disabled' ? 'pointer' : undefined, opacity: r.dim }}
+      style={{ cursor: r.onClick && s !== 'disabled' ? 'pointer' : undefined, opacity: r.dim, ...fixedStyle(c) }}
     >
       {body}
     </GridCell>
@@ -244,7 +250,12 @@ const Confirm = ({ title, message, ok, danger, onOk, onCancel }: { title: string
 );
 
 /** 사이드 패널 자리 (예시 틀 오른쪽에 붙는다, 뒤 화면은 계속 조작 가능) */
-const PanelSlot = ({ children }: { children: ReactNode }) => <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 15, display: 'flex' }}>{children}</div>;
+/** 표가 길면 패널이 화면 위쪽에 붙어 따라오고(sticky), 높이는 틀 높이와 size-360 × 1.75 중 작은 쪽 */
+const PanelSlot = ({ children }: { children: ReactNode }) => (
+  <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 15 }}>
+    <div style={{ position: 'sticky', top: 0, display: 'flex', height: `min(100%, calc(${tok('size-360')} * 1.75))` }}>{children}</div>
+  </div>
+);
 
 /** 체크박스 행 머리 */
 const checkCell = (on: boolean, s: CellState, onToggle?: () => void, label?: string) => <GridRowHeader type="checkbox" state={s} selection={on ? 'checked' : 'unchecked'} onSelectionChange={onToggle} showLeadingSpace width="100%" aria-label={label} />;
@@ -431,7 +442,7 @@ function BigDemo() {
   const [toast, show] = useToast();
   const [bar, setBar] = useState({ ratio: 100, pos: 0 });
   const [qa, setQa] = useState<{ top: number; h: number } | null>(null);
-  const fixedRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const regionRef = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const rows = sortBy(list, sort, logKey);
@@ -440,8 +451,11 @@ function BigDemo() {
   const sync = () => {
     const el = scroller.current;
     if (!el) return;
+    // 고정열 폭은 빼고 스크롤열 기준으로 잰다
+    const head = el.querySelector('[data-col="코드"]');
+    const fixedW = head ? head.getBoundingClientRect().right - el.getBoundingClientRect().left : 0;
     const over = el.scrollWidth - el.clientWidth;
-    setBar({ ratio: Math.min(100, (el.clientWidth / Math.max(1, el.scrollWidth)) * 100), pos: over > 0 ? (el.scrollLeft / over) * 100 : 0 });
+    setBar({ ratio: Math.min(100, ((el.clientWidth - fixedW) / Math.max(1, el.scrollWidth - fixedW)) * 100), pos: over > 0 ? (el.scrollLeft / over) * 100 : 0 });
   };
   useLayoutEffect(() => {
     sync();
@@ -451,7 +465,7 @@ function BigDemo() {
   }, []);
   // 퀵 액션: 마우스를 올린 행 높이에 맞춰 스크롤열 보이는 오른쪽 끝에
   useLayoutEffect(() => {
-    setQa(hov ? rowRect(fixedRef.current, hov, regionRef.current) : null);
+    setQa(hov ? rowRect(gridRef.current, hov, regionRef.current) : null);
   }, [hov, sort, list]);
   // 스크롤바 끌기 · 누르기: 막대 위치 → 스크롤 위치
   const drag = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -464,7 +478,10 @@ function BigDemo() {
   };
   const state = (l: Log): CellState | undefined => (view === l.id ? 'selected' : undefined);
   const viewing = list.find((l) => l.id === view);
+  // 고정열(No. · 코드, 오른쪽 실선 경계)은 sticky로 왼쪽에 붙고, 나머지 스크롤열과 한 표라 행 높이 · hover가 늘 맞는다
   const cols: Col[] = [
+    { key: 'no', label: 'No.', align: 'center', w: W(1.5), fixed: '0' },
+    { key: 'id', label: '코드', sort: true, w: W(2.75), fixed: W(1.5), edge: true },
     { key: 'time', label: '발생시각', sort: true, w: W(4.25) },
     { key: 'lv', label: '레벨', align: 'center', sort: true, w: W(2.5) },
     { key: 'ev', label: '이벤트유형', sort: true, w: W(3) },
@@ -480,45 +497,32 @@ function BigDemo() {
   return (
     <Frame>
       <Card pad={0} style={{ overflow: 'hidden' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }} onMouseLeave={() => setHov(null)}>
-          <div style={{ flexShrink: 0, borderRight: line }}>
+        <div ref={regionRef} style={{ position: 'relative', minWidth: 0 }} onMouseLeave={() => setHov(null)}>
+          <div ref={scroller} data-scroller="" onScroll={sync} style={{ overflowX: 'auto', scrollbarWidth: 'none' }}>
             <Table
-              gridRef={fixedRef}
-              cols={[
-                { key: 'no', label: 'No.', align: 'center', w: W(1.5) },
-                { key: 'id', label: '코드', sort: true, w: W(2.75) },
-              ]}
+              label="로그 조회"
+              gridRef={gridRef}
+              style={{ width: 'max-content', minWidth: '100%' }}
+              cols={cols}
               sort={sort}
               onSort={toggle}
               hover={hov}
               onHover={setHov}
-              rows={rows.map((l, i) => ({ key: l.id, state: state(l), cells: [String(i + 1), l.id] }))}
+              rows={rows.map((l, i) => ({ key: l.id, state: state(l), cells: [String(i + 1), l.id, l.time, st(...l.lv), l.ev, l.svc, l.ac, l.uid, l.name, l.dep, l.ip, `#${fmt(l.ms)}`, `#${fmt(l.fee)}`] }))}
             />
           </div>
-          <div ref={regionRef} style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-            <div ref={scroller} data-scroller="" onScroll={sync} style={{ overflowX: 'auto', scrollbarWidth: 'none' }}>
-              <Table
-                style={{ width: 'max-content' }}
-                cols={cols}
-                sort={sort}
-                onSort={toggle}
-                hover={hov}
-                onHover={setHov}
-                rows={rows.map((l) => ({ key: l.id, state: state(l), cells: [l.time, st(...l.lv), l.ev, l.svc, l.ac, l.uid, l.name, l.dep, l.ip, `#${fmt(l.ms)}`, `#${fmt(l.fee)}`] }))}
-              />
+          {hov && qa ? (
+            <div
+              data-quick-action=""
+              style={{ position: 'absolute', right: 0, top: qa.top, height: qa.h, display: 'flex', alignItems: 'center', gap: tok('space-4'), padding: `0 ${tok('space-12')}`, boxSizing: 'border-box', background: tok('table-cell-color-bg-hover'), boxShadow: tok('shadow-small'), zIndex: 2 }}
+            >
+              <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" onClick={() => setView(hov)} />
+              <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" onClick={() => setAsk(hov)} />
             </div>
-            {hov && qa ? (
-              <div
-                data-quick-action=""
-                style={{ position: 'absolute', right: 0, top: qa.top, height: qa.h, display: 'flex', alignItems: 'center', gap: tok('space-4'), padding: `0 ${tok('space-12')}`, boxSizing: 'border-box', background: tok('table-cell-color-bg-hover'), boxShadow: tok('shadow-small'), zIndex: 2 }}
-              >
-                <Button type="iconPlain" appearance="base" size="small" icon="line/side-panel" label="상세 조회" onClick={() => setView(hov)} />
-                <Button type="iconPlain" appearance="base" size="small" icon="line/delete" label="삭제" onClick={() => setAsk(hov)} />
-              </div>
-            ) : null}
-            <div onPointerDown={drag} onPointerMove={drag} style={{ padding: `${tok('space-2')} ${tok('space-4')}`, cursor: 'pointer', touchAction: 'none' }}>
-              <Scrollbar direction="horizontal" size="medium" length="100%" thumbRatio={bar.ratio} position={bar.pos} aria-label="가로 스크롤" />
-            </div>
+          ) : null}
+          {/* 가로 스크롤바: 스크롤열 아래에만 (고정열 폭만큼 비운다) */}
+          <div onPointerDown={drag} onPointerMove={drag} style={{ padding: `${tok('space-2')} ${tok('space-4')}`, marginLeft: W(4.25), cursor: 'pointer', touchAction: 'none' }}>
+            <Scrollbar direction="horizontal" size="medium" length="100%" thumbRatio={bar.ratio} position={bar.pos} aria-label="가로 스크롤" />
           </div>
         </div>
         <Bar bottom left={<Count n={list.length} pre="총 " />} />
@@ -745,11 +749,11 @@ function DragDemo() {
     const r: RowDef = { key: 'ghost', state: 'hover', cells: cells(x, drag.from, true) };
     overlay = (
       <>
-        <span data-drop-line="" aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top: y, height: tok('border-width-2'), marginTop: `calc(-1 * ${tok('border-width-1')})`, background: tok('color-fg-brand-strong-default'), zIndex: 4, pointerEvents: 'none' }} />
+        <span data-drop-line="" aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top: y, height: tok('border-width-2'), marginTop: `calc(-1 * ${tok('border-width-1')})`, background: tok('color-fg-brand-strong-default'), zIndex: 6, pointerEvents: 'none' }} />
         <div
           data-drag-ghost=""
           aria-hidden="true"
-          style={{ position: 'absolute', left: 0, right: 0, top: drag.tops[drag.from] + drag.dy, display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), boxShadow: tok('shadow-medium'), transform: 'scale(1.01)', zIndex: 5, pointerEvents: 'none' }}
+          style={{ position: 'absolute', left: 0, right: 0, top: drag.tops[drag.from] + drag.dy, display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), boxShadow: tok('shadow-medium'), zIndex: 5, pointerEvents: 'none' }}
         >
           {r.cells.map((v, ci) => (
             <Fragment key={ci}>{renderCell(cols, v, ci, r, 'hover')}</Fragment>
@@ -1151,13 +1155,18 @@ function InlineDemo() {
                 r.isNew ? '' : String(r.no),
                 r.code ?? '-',
                 <CellTip msg={e.name} field="name" onLeave={() => (r.isNew || r.name !== o?.name) && setErr(r.key, 'name', check(r).name)}>
-                  <TextField size="medium" importance="required" placeholder="이름" value={r.name} onChange={(v) => { patch(r.key, { name: v }); if (v.trim()) setErr(r.key, 'name'); }} invalid={!!e.name} state={off ? 'disabled' : undefined} aria-required="true" aria-label="이름" width="100%" />
+                  <TextField size="medium" importance="required" placeholder="이름" value={r.name} onChange={(v) => { patch(r.key, { name: v }); if (v.trim()) setErr(r.key, 'name'); }} invalid={!!e.name} state={off ? 'disabled' : undefined} showClear={false} aria-required="true" aria-label="이름" width="100%" />
                 </CellTip>,
                 <CellTip msg={e.who} field="who">
                   <Select size="medium" importance="required" placeholder="담당자 선택" options={PEOPLE} value={r.who} onChange={(v) => { patch(r.key, { who: v }); setErr(r.key, 'who'); }} invalid={!!e.who} state={off ? 'disabled' : r.who ? 'selected' : undefined} aria-label="담당자" width="100%" minWidth={0} />
                 </CellTip>,
                 <LookupField size="medium" actionType="icon" showActionButton placeholder="주소 검색으로 입력" value={r.addr} onSearch={() => setPick(r.key)} state={off ? 'disabled' : undefined} aria-label="주소 검색" width="100%" />,
-                <Button type="icon" appearance="danger" size="medium" icon={off ? 'line/retry' : 'line/delete'} label={off ? '삭제 취소' : '삭제'} onClick={() => remove(r)} />,
+                // 행 액션 칸은 삭제 예정 행에서도 흐리게 하지 않는다 ([삭제 취소]를 누를 수 있게)
+                (s: CellState) => (
+                  <GridCell align="center" state={s} showTrailingSpace width="100%">
+                    <Button type="icon" appearance="danger" size="medium" icon={off ? 'line/retry' : 'line/delete'} label={off ? '삭제 취소' : '삭제'} onClick={() => remove(r)} />
+                  </GridCell>
+                ),
               ],
             };
           })}

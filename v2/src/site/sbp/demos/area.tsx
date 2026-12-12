@@ -1298,8 +1298,13 @@ function FormStackDemo() {
         onChange={setMode}
       />
       {/* 컨텐트 영역 자리: 이 상자 전체가 세로로 스크롤된다 (카드 본문 스크롤 없음) */}
-      <div ref={sc} data-demo="content-scroll" style={{ height: h82(7), overflowY: 'auto', padding: tok('space-16'), borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint') }}>
-        {mode === 'basic' ? <BasicCombo key="b" stack scroller={sc} /> : <GroupCombo key="g" stack scroller={sc} />}
+      <div ref={sc} data-demo="content-scroll" style={{ height: h82(7), overflowY: 'auto', borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint') }}>
+        {/* 여백은 안쪽 상자에: 스크롤 상자에 여백을 두면 고정 요소(바로가기 · 제출 바) 위아래로 내용이 비친다 */}
+        <div style={{ padding: `0 ${tok('space-16')}` }}>
+          <div style={{ height: tok('space-16') }} />
+          {mode === 'basic' ? <BasicCombo key="b" stack scroller={sc} /> : <GroupCombo key="g" stack scroller={sc} />}
+          <div style={{ height: tok('space-16') }} />
+        </div>
       </div>
     </Stack>
   );
@@ -1519,7 +1524,7 @@ function SplitTabs({ multi }: { multi?: boolean }) {
         cols={[
           { key: 'name', label: '상품명' },
           { key: 'fee', label: '월정액', align: 'right' },
-          { key: 'on', label: '판매', w: `calc(${tok('size-40')} * 2.25)` },
+          { key: 'on', label: '판매', w: `calc(${tok('size-40')} * 3)` },
           { key: 'date', label: '등록일', w: `calc(${tok('size-40')} * 3)` },
         ]}
         rows={rows.map((p) => ({ id: p.id, name: p.name, fee: p.fee, on: '', date: p.date }))}
@@ -1529,7 +1534,7 @@ function SplitTabs({ multi }: { multi?: boolean }) {
           return (
             <Row gap={8}>
               <Switch size="small" selection={cur ? 'checked' : 'unchecked'} aria-label={`${r.name} 판매`} onSelectionChange={(s) => setEdits({ ...edits, [r.id]: s === 'checked' })} />
-              <Text size={12} tone={cur ? 'strong' : 'faint'}>
+              <Text size={12} tone={cur ? 'strong' : 'faint'} style={{ whiteSpace: 'nowrap' }}>
                 {cur ? '판매중' : '중지'}
               </Text>
             </Row>
