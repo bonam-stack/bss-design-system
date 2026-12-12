@@ -636,7 +636,7 @@ function ColumnsPeer() {
       {/* 조회조건 (세트 밖 위) */}
       <Card tone="faint" pad={16}>
         <Row gap={12} align="flex-start" wrap>
-          <TextField size="medium" label="고객번호" placeholder="고객번호 (예: 1001)" value={no} onChange={(x) => (setNo(x), x && setNoErr(false))} invalid={noErr} showHelperText={noErr} helperText="고객번호를 입력해 주세요." width={w(6)} onKeyDown={(ev) => ev.key === 'Enter' && query()} />
+          <TextField size="medium" label="고객번호" aria-label="고객번호" placeholder="고객번호 (예: 1001)" value={no} onChange={(x) => (setNo(x), x && setNoErr(false))} invalid={noErr} showHelperText={noErr} helperText="고객번호를 입력해 주세요." width={w(6)} onKeyDown={(ev) => ev.key === 'Enter' && query()} />
           <Button appearance="primary" size="medium" label="조회" onClick={query} />
         </Row>
       </Card>
@@ -1140,7 +1140,7 @@ function GroupCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
   const badge = phase === 'done' ? <Badge type="basic" tone="success" label="접수완료" /> : unmet.length ? <Badge type="basic" tone="attention" label={`미충족 ${unmet.length}건`} /> : <Badge type="basic" tone="success" label="제출 가능" />;
   const resultBody = (
     <Stack gap={12} style={{ ...body, flex: stack ? undefined : '1 1 auto', minHeight: 0, overflowY: stack ? undefined : 'auto' }}>
-      <div ref={top}>{phase === 'done' ? <Callout tone="success" layout="horizontal" title="접수완료" description="신청번호 R-2026-1212-001 · 입력 내용은 조회만 할 수 있습니다." showClose={false} /> : null}</div>
+      {phase === 'done' ? <div ref={top}><Callout tone="success" layout="vertical" title="접수완료" description="신청번호 R-2026-1212-001 · 입력 내용은 조회만 할 수 있습니다." showClose={false} /></div> : null}
       <Row justify="space-between">
         <Text size={14} tone="muted">
           월 예상 요금

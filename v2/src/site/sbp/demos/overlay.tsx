@@ -1363,7 +1363,7 @@ function SidePanelSearchDemo() {
                           onKeyDown={(e) => e.key === 'Enter' && search()}
                           invalid={condBad}
                           showHelperText
-                          helperText={condBad ? '전화번호를 입력해 주세요.' : '예: 010-1234-5678 (010-0000-0000은 결과 없음)'}
+                          helperText={condBad ? '전화번호를 입력해 주세요.' : '010-0000-0000을 넣으면 결과 없음'}
                         />
                       </div>
                       <Button appearance="base" size="medium" label="검색" onClick={search} />
