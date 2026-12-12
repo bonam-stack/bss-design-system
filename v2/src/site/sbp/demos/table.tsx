@@ -250,10 +250,10 @@ const Confirm = ({ title, message, ok, danger, onOk, onCancel }: { title: string
 );
 
 /** 사이드 패널 자리 (예시 틀 오른쪽에 붙는다, 뒤 화면은 계속 조작 가능) */
-/** 표가 길면 패널이 화면 위쪽에 붙어 따라오고(sticky), 높이는 틀 높이와 size-360 × 1.75 중 작은 쪽 */
+/** 표가 길면 패널이 포털 머리(--topbar-h) 바로 아래에 붙어 따라오고(sticky), 높이는 틀 높이와 size-360 × 1.75 중 작은 쪽 */
 const PanelSlot = ({ children }: { children: ReactNode }) => (
   <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 15 }}>
-    <div style={{ position: 'sticky', top: 0, display: 'flex', height: `min(100%, calc(${tok('size-360')} * 1.75))` }}>{children}</div>
+    <div style={{ position: 'sticky', top: 'var(--topbar-h, 0)', display: 'flex', height: `min(100%, calc(${tok('size-360')} * 1.75))` }}>{children}</div>
   </div>
 );
 
