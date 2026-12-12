@@ -3,7 +3,7 @@
 // 표는 CSS grid에 GridHeader · GridCell · GridRowHeader를 직접 놓는다. 행은 display: contents 묶음이라 행 hover · 클릭을 묶음에서 받고, 같은 행 칸에 같은 state를 준다.
 // 대화상자 · 사이드 패널 · 토스트는 예시 틀(position: relative) 안에 띄운다 (포털 화면 전체를 덮지 않게).
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, FC, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, Ref } from 'react';
+import type { CSSProperties, FC, HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, Ref } from 'react';
 import { Badge, Button, Dialog, FilterChip, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, LookupField, Scrollbar, Select, SidePanel, TextField, Toast, Tooltip, tok } from '../../../ds';
 import type { CheckboxSelection, GridCellProps } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
@@ -567,7 +567,7 @@ function BigDemo() {
 // ---------- table_form_drag ----------
 
 /** 드래그 손잡이 (DS 아이콘에 grip-vertical이 없어 점 2 × 3을 토큰으로 그린다) */
-function Grip({ lifted, off, ...rest }: { lifted?: boolean; off?: boolean } & React.HTMLAttributes<HTMLSpanElement>) {
+function Grip({ lifted, off, ...rest }: { lifted?: boolean; off?: boolean } & HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       role="button"
@@ -793,7 +793,7 @@ function DragDemo() {
           }
         />
         <Table label="상품 진열 순서" gridRef={gridRef} cols={cols} rows={rows} overlay={overlay} style={{ userSelect: drag ? 'none' : undefined }} />
-        <span aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
+        <span aria-live="polite" style={{ position: 'absolute', width: tok('border-width-1'), height: tok('border-width-1'), overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>
           {live}
         </span>
       </Card>
@@ -923,7 +923,7 @@ function ExpandDemo() {
                   appearance="base"
                   size="medium"
                   label="항목추가"
-                  onClick={() => setDraft({ ...draft, items: [...draft.items, { name: `항목 ${String.fromCharCode(65 + draft.items.length + 2)}`, qty: 1, price: 3000 }] })}
+                  onClick={() => setDraft({ ...draft, items: [...draft.items, { name: `추가 항목 ${draft.items.length + 1}`, qty: 1, price: 3000 }] })}
                 />
               </span>
             </Row>
@@ -1661,8 +1661,8 @@ function TreeDemo() {
           active: on ? 'edit' : undefined,
           onClick: () => setEdit({ code: t.code, people: String(t.people) }),
           cells: [
-            (st: CellState) => (
-              <GridRowHeader type="leaf" depth="2" state={st} active={on ? 'edit' : undefined} showLeadingSpace width="100%" style={{ cursor: 'pointer' }}>
+            (s2: CellState) => (
+              <GridRowHeader type="leaf" depth="2" state={s2} active={on ? 'edit' : undefined} showLeadingSpace width="100%" style={{ cursor: 'pointer' }}>
                 <GridText text={t.name} />
               </GridRowHeader>
             ),
