@@ -144,10 +144,11 @@ const workCount = (role: Role) =>
     ? P.drafts((d) => d.status === 'draft' && !!d.requested).length
     : P.drafts((d) => d.status === 'draft' && d.by === role && !d.requested).length + (role === 'ds' ? P.requests().filter((r) => r.stage !== '완료').length : 0);
 
-/** BSS SB Studio의 1뎁스 메뉴. 디자인 포털(이 사이트)은 그중 하나이고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다 */
+/** BSS SB Studio의 1뎁스 메뉴 (시안 7 GNB). 디자인 포털(이 사이트)은 그중 하나이고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다 */
 export const STUDIO_MENU: [key: string, label: string][] = [
   ['storyboard', '스토리보드'],
-  ['ia', 'IA'],
+  ['docs', '업무자료'],
+  ['board', '게시판'],
   ['portal', '디자인 포털'],
   ['common', '공통 관리'],
 ];
