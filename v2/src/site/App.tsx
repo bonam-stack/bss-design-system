@@ -5,7 +5,7 @@ import type { PortalComp, Role } from './portal/store';
 import { Ctx, emptyUi } from './portal/ctx';
 import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
-import { Pager, PortalTabs, RoleMenu, SideNav, StudioNav, TextEditBar } from './nav';
+import { Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
 import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
@@ -228,18 +228,13 @@ export function App() {
           </button>
           <div className="gnb-pill">
             {/* 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
-            <a href="#overview" className="brand">
-              <span className="brand-mark" aria-hidden="true">
-                SB
-              </span>
-              BSS SB Studio
-            </a>
+            <StudioLogo />
             <nav className="top-nav" aria-label="BSS SB Studio 메뉴">
               <StudioNav />
             </nav>
           </div>
           <div className="top-r">
-            <RoleMenu />
+            <StudioTools />
           </div>
         </div>
       </header>

@@ -144,29 +144,121 @@ const workCount = (role: Role) =>
     ? P.drafts((d) => d.status === 'draft' && !!d.requested).length
     : P.drafts((d) => d.status === 'draft' && d.by === role && !d.requested).length + (role === 'ds' ? P.requests().filter((r) => r.stage !== '완료').length : 0);
 
-/** BSS SB Studio의 1뎁스 메뉴 (시안 7 GNB). 디자인 포털(이 사이트)은 그중 하나이고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다 */
-export const STUDIO_MENU: [key: string, label: string][] = [
-  ['storyboard', '스토리보드'],
-  ['docs', '업무자료'],
-  ['board', '게시판'],
-  ['portal', '디자인 포털'],
-  ['common', '공통 관리'],
+/** BSS SB Studio의 1뎁스 메뉴 (시안 7 GNB). 마우스를 올리면 아래로 드롭다운(공통 UI 지침 I-04).
+ *  디자인 포털(이 사이트)만 열리고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다(드롭다운 항목은 흐린 글자) */
+export const STUDIO_MENU: [key: string, label: string, items: string[]][] = [
+  ['storyboard', '스토리보드', ['목록', '새 생성', '정보구조(IA)']],
+  ['docs', '업무자료', ['등록', '조회', '연결 구조']],
+  ['board', '게시판', ['업데이트 이력']],
+  ['portal', '디자인 포털', []],
+  ['common', '공통 관리', ['골든 샘플', '프롬프트 비교 시험', '공통 Activity']],
 ];
+const OFF = 'BSS SB Studio 도구 화면 (이 POC 밖)';
+
+/** 드롭다운 항목을 누르면 열린 메뉴를 닫는다 (초점이 남아 있으면 :focus-within으로 계속 열려 있으므로) */
+const leave = () => (document.activeElement as HTMLElement | null)?.blur();
 
 export function StudioNav() {
+  const { role } = usePortal();
+  // 디자인 포털 드롭다운 = 홈 + 포털 2뎁스 탭
+  const portalItems: [string, string][] = [['홈', 'overview'], ...sections(role).filter(([k]) => k !== 'home').map(([, label, items]) => [label, items.find(([r]) => r)?.[0] || 'overview'] as [string, string])];
   return (
     <>
-      {STUDIO_MENU.map(([k, label]) =>
-        k === 'portal' ? (
-          <a key={k} href="#overview" className="on" aria-current="true">
-            {label}
+      {STUDIO_MENU.map(([k, label, items]) => (
+        <div key={k} className="gnb-m">
+          {k === 'portal' ? (
+            <a href="#overview" className="gnb-b on" aria-current="true" aria-haspopup="menu">
+              {label}
+            </a>
+          ) : (
+            <span className="gnb-b off" tabIndex={0} aria-haspopup="menu" title={OFF}>
+              {label}
+            </span>
+          )}
+          <div className="gnb-dd">
+            <div className="gnb-dd-in" role="menu" aria-label={label}>
+              {k === 'portal'
+                ? portalItems.map(([t, r]) => (
+                    <a key={t} role="menuitem" href={`#${r}`} onClick={leave}>
+                      {t}
+                    </a>
+                  ))
+                : items.map((t) => (
+                    <span key={t} role="menuitem" aria-disabled="true" className="off" title={OFF}>
+                      {t}
+                    </span>
+                  ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** 로고: BSS SB Studio ⌄ — 누르면 스튜디오 전환(BSS · BO) · 대문. 이 사이트는 BSS Studio 안의 디자인 포털이라 전환은 POC 밖 */
+export function StudioLogo() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
+  return (
+    <div className="gnb-logo" ref={box}>
+      <button type="button" className="brand" aria-expanded={open} aria-haspopup="menu" title="스튜디오 전환(BSS · BO) · 대문" onClick={() => setOpen((o) => !o)}>
+        <span className="brand-mark" aria-hidden="true">
+          SB
+        </span>
+        BSS SB Studio
+        <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={16} />
+      </button>
+      {open ? (
+        <div className="gnb-dd-in gnb-sw" role="menu" aria-label="스튜디오 전환">
+          <a role="menuitem" href="#overview" className="cur" aria-current="true" onClick={() => setOpen(false)}>
+            <b>BSS Studio</b>
+            <span>NEXT BSS 업무 화면 SB</span>
           </a>
-        ) : (
-          <span key={k} className="off" aria-disabled="true" title="BSS SB Studio 도구 화면 (이 POC 밖)">
-            {label}
+          <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
+            <b>BO Studio</b>
+            <span>채널 BO admin 화면 SB</span>
           </span>
-        ),
-      )}
+          <hr />
+          <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
+            대문으로
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** GNB 오른쪽 도구: AI(에이전트 대화) · 검색 · 알림은 Studio 기능이라 POC 밖, 계정 자리는 포털 역할 메뉴 */
+export function StudioTools() {
+  return (
+    <>
+      <span className="gnb-tool gnb-ai" aria-disabled="true" title={`에이전트 대화 — ${OFF}`}>
+        AI
+      </span>
+      <span className="gnb-tool" aria-disabled="true" title={`ID 검색 — ${OFF}`}>
+        <Icon name="line/search" size={20} />
+      </span>
+      <span className="gnb-tool" aria-disabled="true" title={`내 알림 — ${OFF}`}>
+        {/* DS 선 아이콘에 종이 없어 임시(draft) 아이콘: 16 칸 · 선 1 · 둥근 끝 (공통 UI 지침 G-02) */}
+        <svg data-pi="draft/bell" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1H3l1-1Z" />
+          <path d="M6.5 14a1.6 1.6 0 0 0 3 0" />
+        </svg>
+      </span>
+      <RoleMenu />
     </>
   );
 }
@@ -500,11 +592,12 @@ export function RoleMenu() {
   const pv = P.previewVersion();
   return (
     <div className="role-menu" ref={box}>
-      <button type="button" className={`role-btn${isEditor ? ' on' : ''}`} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`role-btn${isEditor ? ' on' : ''}`} aria-expanded={open} aria-haspopup="dialog" title="계정 · 역할" onClick={() => setOpen((o) => !o)}>
+        <Icon name="filled/user" size={16} />
         {isEditor ? '✎ ' : ''}
         {P.ROLES[role]}
         {isEditor && mine ? <em className="role-badge" aria-label={`초안 ${mine}건`}>{mine}</em> : null}
-        <Icon name="line/chevron-down" size={14} />
+        <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={16} />
       </button>
       {open ? (
         <div className="role-pop" role="dialog" aria-label="역할 · 에디터 모드">

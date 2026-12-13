@@ -15,10 +15,10 @@
 .brand { font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
 /* BSS SB Studio 1뎁스 메뉴: 디자인 포털만 이 사이트, 나머지는 Studio 도구 화면(이 POC 밖) */
 .top-nav { display: flex; align-self: stretch; gap: 4px; margin-right: auto; overflow-x: auto; scrollbar-width: none; }
-.top-nav a, .top-nav .off { display: flex; align-items: center; padding: 0 12px; font-size: 15px; color: var(--fg); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
-.top-nav a:hover { color: var(--accent); }
-.top-nav a.on { font-weight: 700; box-shadow: inset 0 -2px 0 var(--fg); }
-.top-nav .off { color: var(--fg-muted); cursor: default; }
+.top-nav > a, .top-nav > .off { display: flex; align-items: center; padding: 0 12px; font-size: 15px; color: var(--fg); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+.top-nav > a:hover { color: var(--accent); }
+.top-nav > a.on { font-weight: 700; box-shadow: inset 0 -2px 0 var(--fg); }
+.top-nav > .off { color: var(--fg-muted); cursor: default; }
 .top-r { display: flex; align-items: center; gap: 8px; }
 .role-pick select { height: 36px; border: 1px solid var(--border); border-radius: 999px; padding: 0 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
 .role-pick.on select { border-color: var(--ed); background: var(--ed-soft); color: var(--ed); font-weight: 600; }
@@ -187,7 +187,7 @@ button.chip { height: 28px; padding: 0 12px; font: inherit; font-size: 12px; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .topbar-inner { gap: 12px; }
   .top-nav { gap: 0; }
-  .top-nav a, .top-nav .off { padding: 0 8px; font-size: 14px; }
+  .top-nav > a, .top-nav > .off { padding: 0 8px; font-size: 14px; }
   .brand { font-size: 0; gap: 0; }
   .top-nav .off { display: none; }
   .top-r { margin-left: auto; }
@@ -690,11 +690,11 @@ body::before { background: var(--shell-bg); }
 .brand::after { content: ''; position: absolute; right: 0; top: 14px; bottom: 14px; width: 1px; background: var(--shell-line); }
 .brand-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 10px; font-weight: 800; letter-spacing: 0; }
 .top-nav { align-self: stretch; align-items: center; gap: 2px; margin-right: auto; padding: 0 16px; border-radius: 0 9999px 9999px 0; background: var(--shell-pill); }
-.top-nav a, .top-nav .off { height: 40px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--shell-muted); box-shadow: none; }
-.top-nav a:hover { color: var(--shell-ink); background: var(--shell-sel); }
-.top-nav a.on { background: var(--shell-ink); color: var(--shell-on-ink); box-shadow: none; }
-.top-nav a.on:hover { background: var(--shell-ink); color: var(--shell-on-ink); }
-.top-nav .off { color: var(--shell-muted); }
+.top-nav > a, .top-nav > .off { height: 40px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--shell-muted); box-shadow: none; }
+.top-nav > a:hover { color: var(--shell-ink); background: var(--shell-sel); }
+.top-nav > a.on { background: var(--shell-ink); color: var(--shell-on-ink); box-shadow: none; }
+.top-nav > a.on:hover { background: var(--shell-ink); color: var(--shell-on-ink); }
+.top-nav > .off { color: var(--shell-muted); }
 /* 오른쪽 알약: 보기(역할) */
 .top-r { align-self: stretch; gap: 2px; padding: 0 6px; border-radius: 9999px; background: var(--shell-pill); }
 .role-btn { height: 36px; padding: 0 14px; border: 0; border-radius: 9999px; background: var(--shell-pill); box-shadow: inset 0 0 0 1px var(--shell-btn-line); color: var(--shell-ink); font-size: 14px; }
@@ -722,7 +722,7 @@ body::before { background: var(--shell-bg); }
   .brand { padding: 0 12px; }
   .brand::after { display: none; }
   .top-nav { padding: 0 6px; }
-  .top-nav a, .top-nav .off { padding: 0 12px; }
+  .top-nav > a, .top-nav > .off { padding: 0 12px; }
 }
 /* 핵심 요약: 시안 톤 (보라 줄 · 보라 배지 없이 회색 테두리 카드) */
 .ai-sum { padding: 20px 24px; border: 1px solid var(--shell-line); border-radius: 12px; background: var(--bg); }
@@ -993,7 +993,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .brand:hover { background: var(--color-gray-alpha-5); }
   .top-nav { position: relative; align-self: auto; margin: 0 0 0 4px; padding: 0 0 0 9px; gap: 0; border-radius: 0; background: transparent; }
   .top-nav::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--color-gray-200); }
-  .top-nav a, .top-nav .off { height: 36px; padding: 0 16px; font-size: 14px; font-weight: 600; }
+  .top-nav > a, .top-nav > .off { height: 36px; padding: 0 16px; font-size: 14px; font-weight: 600; }
   .top-r { align-self: auto; height: var(--size-control-xlarge); padding: 6px; border-radius: 9999px; background: var(--color-bg-base); }
   .role-btn { height: 36px; }
 
@@ -1032,3 +1032,35 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .to-top { right: calc(var(--space-24) + 20px); bottom: calc(var(--space-24) + 20px); }
   .sbp-desc-fab { right: calc(var(--space-24) + 20px + 56px); bottom: calc(var(--space-24) + 20px); }
 }
+
+/* ---------- GNB 맞춤: 시안 7 (로고 ⌄ · 메뉴 드롭다운 · 오른쪽 AI · 검색 · 알림 · 계정) ----------
+   드롭다운: 흰 바탕 · 안 여백 8 · 모서리 6 · 테두리 gray-300 · 그림자, 항목 36(8 · 12) · 글자 14. 메뉴 단추 아래 7에서 열림(I-04: 마우스를 올리면) */
+.gnb-logo { position: relative; display: flex; align-items: center; }
+.brand { border: 0; cursor: pointer; font: inherit; font-weight: 700; color: var(--fg); }
+.brand .brand-mark { background: var(--color-t-blue-600); color: var(--color-white); font-size: 12px; font-weight: 600; }
+.brand > span:last-child { color: var(--color-gray-600); }
+.gnb-m { position: relative; display: flex; align-items: center; }
+.gnb-b { display: flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--color-gray-600); text-decoration: none; white-space: nowrap; cursor: default; }
+.gnb-b.on { background: var(--color-gray-900); color: var(--color-white); cursor: pointer; }
+.gnb-m:hover > .gnb-b:not(.on), .gnb-m:focus-within > .gnb-b:not(.on) { color: var(--color-gray-900); }
+.gnb-dd { position: absolute; z-index: 60; left: 0; top: 100%; display: none; padding-top: 7px; }
+.gnb-m:hover > .gnb-dd, .gnb-m:focus-within > .gnb-dd { display: block; }
+.gnb-dd-in { display: grid; min-width: 168px; padding: var(--space-8); border: 1px solid var(--color-gray-300); border-radius: 6px; background: var(--color-bg-base); box-shadow: 0 2px 12px rgb(0 0 0 / 0.24); }
+.gnb-dd-in > a, .gnb-dd-in > span { display: flex; align-items: center; min-height: 36px; padding: var(--space-8) 12px; border-radius: 6px; font-size: 14px; font-weight: 400; line-height: 20px; color: var(--color-gray-900); text-decoration: none; white-space: nowrap; }
+.gnb-dd-in > a:hover, .gnb-dd-in > a:focus-visible { background: var(--color-gray-alpha-5); outline: none; }
+.gnb-dd-in > .off { color: var(--color-gray-500, var(--color-gray-600)); cursor: default; }
+.gnb-sw { position: absolute; z-index: 60; left: 0; top: calc(100% + 13px); min-width: 274px; }
+.gnb-sw > a, .gnb-sw > span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 16px; }
+.gnb-sw b { font-size: 14px; font-weight: 700; }
+.gnb-sw span span, .gnb-sw a span { font-size: 12px; line-height: 16px; color: var(--color-gray-600); }
+.gnb-sw .cur { background: var(--color-gray-80); }
+.gnb-sw hr { margin: 6px 0; border: 0; border-top: 1px solid var(--color-gray-200); }
+.top-nav { overflow: visible; }
+.top-nav .gnb-m > .gnb-b { box-shadow: none; }
+.top-r { display: flex; align-items: center; gap: 4px; }
+.gnb-tool { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9999px; color: var(--color-gray-700); cursor: default; }
+.gnb-ai { background: var(--color-gray-80); color: var(--color-gray-900); font-size: 14px; font-weight: 700; }
+.top-r .role-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; box-shadow: none; color: var(--color-gray-900); font-size: 14px; font-weight: 400; }
+.top-r .role-btn:hover { background: var(--color-gray-alpha-5); }
+.top-r .role-btn.on { background: transparent; color: var(--color-gray-900); font-weight: 600; }
+.top-r .role-btn > span:last-child { color: var(--color-gray-600); }
