@@ -36,6 +36,10 @@ P.init({
   tokens: baseTokens,
 });
 
+// 판 머리 부제: 기준 버전 (카탈로그 meta)
+const META = (catalog as { meta?: { catalog?: string; tokens?: string; uxGuide?: string } }).meta || {};
+const PANEL_SUB = ['기준 버전', META.catalog && `카탈로그 v${META.catalog}`, META.tokens && `DS 디자인 토큰 ${META.tokens}`, META.uxGuide && `UX 패턴 가이드 ${META.uxGuide.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1.$2.$3')}`].filter(Boolean).join(' · ');
+
 const ROLE_KEY = 'bss-ds-v2.role';
 function lsGet(k: string) {
   try {
@@ -117,7 +121,7 @@ export function App() {
   useEffect(() => {
     setUi((u) => ({ ...u, edit: null, editRule: null }));
     setMenuOpen(false);
-    window.scrollTo(0, 0);
+    scrollBox().scrollTo(0, 0);
   }, [route]);
 
   // ---------- 라우트 → 페이지 ----------
@@ -216,30 +220,41 @@ export function App() {
   return (
     <Ctx.Provider value={ctx}>
       {tokenCss ? <style id="pub-tokens">{tokenCss}</style> : null}
+      {/* BSS SB Studio 머리(GNB): 회색 바닥 위 흰 알약 둘 — 로고 · 1뎁스 메뉴 | 오른쪽 도구 (공통 UI 지침 시안 7) */}
       <header className="topbar">
         <div className="topbar-inner">
           <button className="menu-btn" aria-label="메뉴 열기" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen((o) => !o)}>
             <span className="menu-ic" aria-hidden="true" />
           </button>
-          {/* BSS SB Studio 머리: 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
-          <a href="#overview" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              SB
-            </span>
-            BSS SB Studio
-          </a>
-          <nav className="top-nav" aria-label="BSS SB Studio 메뉴">
-            <StudioNav />
-          </nav>
+          <div className="gnb-pill">
+            {/* 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
+            <a href="#overview" className="brand">
+              <span className="brand-mark" aria-hidden="true">
+                SB
+              </span>
+              BSS SB Studio
+            </a>
+            <nav className="top-nav" aria-label="BSS SB Studio 메뉴">
+              <StudioNav />
+            </nav>
+          </div>
           <div className="top-r">
             <RoleMenu />
           </div>
         </div>
-        {/* 디자인 포털 2뎁스 탭 */}
-        <nav className="portal-tabs" aria-label="디자인 포털 메뉴">
-          <PortalTabs route={route} />
-        </nav>
       </header>
+      {/* 디자인 포털 = GNB 아래 작업 영역을 덮는 전체 화면 판(M-02 ①): 머리(제목 · 부제 · 2뎁스 탭) → 왼쪽 목록 · 본문 · 목차 */}
+      <div className="studio-panel">
+        <div className="panel-head">
+          <div className="panel-title">
+            <p className="panel-name">BSS DS 포털</p>
+            <p className="panel-sub">{PANEL_SUB}</p>
+          </div>
+          {/* 디자인 포털 2뎁스 탭 */}
+          <nav className="portal-tabs" aria-label="디자인 포털 메뉴">
+            <PortalTabs route={route} />
+          </nav>
+        </div>
       <div className={`layout${navHidden ? ' nav-hidden' : ''}${route === 'ds-map' ? ' wide' : ''}`}>
         <nav className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar" aria-label="문서 탐색">
           <SideNav route={route} />
@@ -282,6 +297,7 @@ export function App() {
           ) : null}
         </aside>
       </div>
+      </div>
       <TopButton />
       <TextEditBar />
       <div className={`toast${toastMsg ? ' show' : ''}`} role="status">
@@ -297,14 +313,30 @@ function withPublished<T extends { data: { key: string } } | null>(sc: T): T {
   return full && sc ? ({ ...sc, data: full } as T) : sc;
 }
 
+/** 본문이 스크롤되는 칸: 넓은 화면은 판 안(.layout), 좁은 화면은 창 전체 (공통 UI 지침 R-01: 페이지 전체는 스크롤하지 않음) */
+function scrollBox(): HTMLElement | Window {
+  const el = document.querySelector<HTMLElement>('.layout');
+  return el && /auto|scroll/.test(getComputedStyle(el).overflowY) ? el : window;
+}
+
 /** 맨 위로: 한 화면 넘게 내려가면 오른쪽 아래에 나타난다 */
 function TopButton() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    let box = scrollBox();
+    const on = () => setShow((box instanceof Window ? box.scrollY : box.scrollTop) > window.innerHeight * 0.8);
+    const bind = () => {
+      box.removeEventListener('scroll', on);
+      box = scrollBox();
+      box.addEventListener('scroll', on, { passive: true });
+      on();
+    };
+    bind();
+    window.addEventListener('resize', bind);
+    return () => {
+      box.removeEventListener('scroll', on);
+      window.removeEventListener('resize', bind);
+    };
   }, []);
   return (
     <button
@@ -314,7 +346,7 @@ function TopButton() {
       title="맨 위로"
       tabIndex={show ? 0 : -1}
       onClick={() => {
-        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        scrollBox().scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         document.getElementById('content')?.focus({ preventScroll: true });
       }}
     >
