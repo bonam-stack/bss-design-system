@@ -1,5 +1,6 @@
 #!/bin/bash
-# 맥 매일 아침 자동 실행 (install-daily.sh가 등록): 최신 main 받기 → 패키지 맞추기 → v2 개발 서버 켜기 → 브라우저 열기
+# 맥 매일 아침 자동 실행 (install-daily.sh가 등록): 지금 브랜치의 최신 받기 → 패키지 맞추기 → v2 개발 서버 켜기 → 브라우저 열기
+# 받는 브랜치 = 이 폴더에서 지금 고른 브랜치 (작업 확인용이면 작업 브랜치, 배포본이면 main)
 # 손으로 바로 해 보려면: bash v2/scripts/mac/daily-dev.sh
 export PATH="/usr/local/bin:/opt/homebrew/bin:$HOME/.volta/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -11,7 +12,7 @@ echo "=== $(date '+%Y-%m-%d %H:%M') 시작 ($REPO)"
 
 # npm install이 고쳐 둔 package-lock.json 때문에 받기가 멈추지 않게 되돌린 뒤 받는다
 git checkout -- package-lock.json 2>/dev/null
-git pull --ff-only origin main || echo "!! git pull 실패: 이 폴더에서 직접 고친 파일이 있으면 받기가 멈춥니다 (git status로 확인)"
+git pull --ff-only || echo "!! git pull 실패: 이 폴더에서 직접 고친 파일이 있으면 받기가 멈춥니다 (git status로 확인)"
 npm install --no-audit --no-fund
 
 # 어제 켜 둔 서버가 있으면 끄고 새로 켠다
