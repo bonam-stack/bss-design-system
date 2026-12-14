@@ -13,6 +13,7 @@ import { SearchField } from '../ds';
 import { sbCategories, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
+import { familyParent } from './family';
 
 /** [경로, 이름, 왼쪽 목록 소제목] */
 export type NavItem = [route: string, label: string, sub?: string, tag?: string];
@@ -39,7 +40,8 @@ export const compGroups = () => {
 
 /** Components 목록: 묶음마다 컴포넌트(이름순) → 그 묶음의 사용 가이드 문서 */
 function componentItems(I: P.Item[]): NavItem[] {
-  const comps = I.filter((i) => i.kind === 'comp');
+  // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 페이지 안에서 고른다
+  const comps = I.filter((i) => i.kind === 'comp' && !familyParent(i.key));
   const docs = docsIn('components');
   return compGroups().flatMap((g) => [
     ...comps.filter((i) => (i.group || '기타') === g).sort((a, b) => a.name.localeCompare(b.name, 'en')).map((i): NavItem => [i.code, i.name, g]),
@@ -266,6 +268,9 @@ export function StudioTools() {
 /** 컴포넌트에 딸린 가이드(#g-…) · 사용 예시(#pattern-…) · Figma 비교(#compare-…)는 그 컴포넌트 자리로 */
 function hostRoute(here: string) {
   if (here.startsWith('compare-')) return P.itemByKey(here.slice(8))?.code || here;
+  // 부모 페이지에서 함께 보는 하위 컴포넌트(#c-radio-group)는 부모(Radio) 자리로
+  const parent = familyParent(P.item(here)?.key);
+  if (parent) return P.itemByKey(parent)?.code || here;
   const pat = here.startsWith('pattern-') ? patterns.find((p) => `pattern-${p.key}` === here) : null;
   const host = here.startsWith('g-') ? hostOf(here.slice(2)) : pat ? P.itemByKey((pat.components || [])[0] || '') : null;
   return host ? host.code : here;

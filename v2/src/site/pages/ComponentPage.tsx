@@ -20,6 +20,7 @@ import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextSco
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
+import { familyOf } from '../family';
 
 type Sel = Record<string, string>;
 
@@ -99,6 +100,43 @@ function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values:
   return `import { ${name} } from './ds'; // 이 저장소의 src/ds\n\n${open}`;
 }
 
+/** 함께 보는 컴포넌트를 바꾼 직후, 미리보기가 화면에 있던 높이 (새 페이지가 같은 자리에 미리보기를 놓는다) */
+let famSbTop: number | null = null;
+const scrollParent = (el: HTMLElement | null): HTMLElement | Window => {
+  for (let e = el?.parentElement; e; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight) return e;
+  return window;
+};
+
+/** 함께 보는 컴포넌트 고르기 (Radio · RadioGroup): 고르면 그 컴포넌트 문서로 바뀐다 (주소도 바뀌어 공유 가능, 미리보기 자리는 유지) */
+function FamilyBar({ k }: { k: string }) {
+  const fam = familyOf(k);
+  if (fam.length < 2) return null;
+  return (
+    <div className="sb-fam">
+      <span>컴포넌트</span>
+      <div className="seg" role="group" aria-label="함께 보는 컴포넌트">
+        {fam.map((f) => {
+          const it = P.itemByKey(f);
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={f === k}
+              onClick={(e) => {
+                if (f === k) return;
+                famSbTop = (e.currentTarget.closest('.sb') as HTMLElement | null)?.getBoundingClientRect().top ?? null;
+                location.hash = it?.code || `c-${f}`;
+              }}
+            >
+              {it?.name || f}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const base = sc.data;
   const key = base.key;
@@ -130,6 +168,20 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const [compare, setCompare] = useState(false);
   const sbRef = useRef<HTMLElement>(null);
   const update = (next: Sel) => setSel(fixSelection(base, next));
+  // 함께 보는 컴포넌트에서 넘어왔으면 미리보기를 고르기 전 높이에 다시 놓는다
+  useLayoutEffect(() => {
+    if (famSbTop === null) return;
+    const want = famSbTop;
+    famSbTop = null;
+    const place = () => {
+      const el = sbRef.current;
+      if (!el) return;
+      const d = el.getBoundingClientRect().top - want;
+      if (Math.abs(d) > 1) scrollParent(el).scrollBy(0, d);
+    };
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(place));
+  }, []);
   const showVariant = (props: Sel) => {
     update({ ...sel, ...props });
     setTab('code');
@@ -166,6 +218,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       {ok ? (
         <>
           <section className="sb" id="sb" ref={sbRef}>
+            <FamilyBar k={key} />
             <div className="sb-tabs" role="tablist">
               {(['preview', 'code'] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>

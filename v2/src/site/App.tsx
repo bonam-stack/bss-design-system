@@ -27,6 +27,7 @@ import { SbPatternPage } from './pages/SbPatternPage';
 import { DsMapPage } from './pages/DsMapPage';
 import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
+import { familyOf } from './family';
 
 // BSS 디자인 포털: 저장소 JSON + SB Studio 카탈로그가 기준, 게시된 변경은 브라우저 저장소에서
 P.init({
@@ -117,11 +118,16 @@ export function App() {
     if (WORK[cur] && !WORK[cur].includes(r)) location.hash = '#overview';
   };
 
-  // 페이지를 옮기면 편집 칸을 닫고 맨 위로 (편집 뒤 다시 그릴 때는 자리 유지)
+  // 페이지를 옮기면 편집 칸을 닫고 맨 위로 (편집 뒤 다시 그릴 때는 자리 유지).
+  // 함께 보는 컴포넌트끼리(Radio ↔ RadioGroup) 바꿀 때는 미리보기 자리에서 고르므로 스크롤을 그대로 둔다
+  const prevRoute = useRef(route);
   useEffect(() => {
     setUi((u) => ({ ...u, edit: null, editRule: null }));
     setMenuOpen(false);
-    scrollBox().scrollTo(0, 0);
+    const fam = familyOf(P.item(route)?.key);
+    const sameFamily = fam.length > 0 && fam.includes(P.item(prevRoute.current)?.key ?? '');
+    prevRoute.current = route;
+    if (!sameFamily) scrollBox().scrollTo(0, 0);
   }, [route]);
 
   // ---------- 라우트 → 페이지 ----------

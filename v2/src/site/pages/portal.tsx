@@ -18,6 +18,8 @@ import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPa
 import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
+import { familyParent } from '../family';
+
 
 const KIND_LABEL: Record<Kind, string> = { block: 'Blocks', comp: 'Components', layout: 'UX 가이드라인 · 레이아웃' };
 const formValues = (f: HTMLFormElement) => Object.fromEntries(new FormData(f)) as Record<string, string>;
@@ -258,7 +260,8 @@ function Grid({ list: L }: { list: Item[] }) {
 
 function ItemList({ kind }: { kind: 'comp' | 'block' }) {
   const { can } = usePortal();
-  const I = P.items().filter((i) => i.kind === kind);
+  // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 카드로 들어간다
+  const I = P.items().filter((i) => i.kind === kind && !familyParent(i.key));
   const isComp = kind === 'comp';
   return (
     <>
