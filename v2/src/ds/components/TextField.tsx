@@ -4,7 +4,7 @@
 // 지우기 버튼은 Figma clearButton = Button type=iconPlain (size small 칸은 small, 나머지 medium)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, tok, useInteraction } from '../shared';
+import { Icon, bool, font, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -45,7 +45,7 @@ const SIZE = {
   small: { text: font('label', 14, 400) },
 };
 
-export function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, showModifiedMark = false, showModifiedFill = false, showErrorIcon = true, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps) {
+export const TextField = ds<HTMLInputElement, TextFieldProps>(function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, showModifiedMark = false, showModifiedFill = false, showErrorIcon = true, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -54,7 +54,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
     if (value === undefined) setInner(x);
     onChange?.(x);
   };
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -103,7 +103,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
       >
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
           <input
-            {...input}
+            ref={ref} {...input}
             id={fid}
             value={v}
             disabled={disabled || state === 'disabled'}
@@ -128,6 +128,6 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
       </div>
     </FieldFrame>
   );
-}
+});
 
 TextField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };

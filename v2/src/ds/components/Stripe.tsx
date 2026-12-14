@@ -5,7 +5,7 @@
 // 토큰: stripe-* (Figma stripe/* 배리어블). 그림자는 shadow/xsmall
 import { useEffect, useState } from 'react';
 import type { HTMLAttributes } from 'react';
-import { Icon, textStyle, tok } from '../shared';
+import { Icon, textStyle, tok, ds } from '../shared';
 import { Button } from './Button';
 
 export type StripeTone = 'info' | 'attention' | 'warning' | 'danger';
@@ -30,7 +30,7 @@ const TONE: Record<StripeTone, { bg: string; border: string; icon: string; messa
   danger: { bg: 'stripe-danger-color-bg-default', border: 'stripe-danger-color-border-default', icon: 'stripe-danger-icon-color-fg-default', message: 'stripe-danger-message-color-fg-default', glyph: 'filled/danger' },
 };
 
-export function Stripe({ tone = 'info', message = '메시지를 입력하세요.', showClose = true, onClose, duration, style, ...rest }: StripeProps) {
+export const Stripe = ds<HTMLDivElement, StripeProps>(function Stripe({ tone = 'info', message = '메시지를 입력하세요.', showClose = true, onClose, duration, style, ...rest }: StripeProps, ref) {
   const t = TONE[tone] || TONE.info;
   const [open, setOpen] = useState(true);
   const close = () => {
@@ -49,7 +49,7 @@ export function Stripe({ tone = 'info', message = '메시지를 입력하세요.
       data-part="root"
       role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}
       data-tone={tone}
-      {...rest}
+      ref={ref} {...rest}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -78,7 +78,7 @@ export function Stripe({ tone = 'info', message = '메시지를 입력하세요.
       ) : null}
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Stripe.meta = { texts: { message: '메시지를 입력하세요.' } };

@@ -1,7 +1,7 @@
 // Steps: 단계 진행 표시. 단계마다 원(완료 체크 · 현재 번호 · 다음 번호)과 다음 단계로 잇는 선을 둔다.
 // Figma: BSS DS Library v2.0.1 ❖ Steps (content 슬롯 · 내부 _Item/Steps/Step: status completed · current · upcoming, number, showConnector)
 import type { CSSProperties, ReactNode } from 'react';
-import { Icon, textStyle, tok, visuallyHidden } from '../shared';
+import { Icon, textStyle, tok, visuallyHidden, ds } from '../shared';
 
 export type StepStatus = 'completed' | 'current' | 'upcoming';
 
@@ -59,14 +59,14 @@ export function StepsItem({ status = 'upcoming', number = 1, showConnector = tru
   );
 }
 
-export function Steps({ total = 5, current = 2, children, className, style, ...aria }: StepsProps) {
+export const Steps = ds<HTMLOListElement, StepsProps>(function Steps({ total = 5, current = 2, children, className, style, ...aria }: StepsProps, ref) {
   const n = Math.max(1, Math.floor(total));
   const items = children ?? Array.from({ length: n }, (_, i) => <StepsItem key={i} number={i + 1} status={i + 1 < current ? 'completed' : i + 1 === current ? 'current' : 'upcoming'} showConnector={i < n - 1} />);
   return (
-    <ol data-part="content" aria-label={aria['aria-label'] ?? '진행 단계'} className={className} style={{ display: 'inline-flex', alignItems: 'center', margin: 0, padding: 0, listStyle: 'none', ...style }}>
+    <ol ref={ref} data-part="content" aria-label={aria['aria-label'] ?? '진행 단계'} className={className} style={{ display: 'inline-flex', alignItems: 'center', margin: 0, padding: 0, listStyle: 'none', ...style }}>
       {items}
     </ol>
   );
-}
+});
 
 Steps.meta = { texts: {} };

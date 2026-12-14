@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react';
 import { Button } from './Button';
 import { Divider } from './Divider';
 import { Steps } from './Steps';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface ToolbarProps {
   title?: string;
@@ -105,14 +105,14 @@ function ToggleButton({ pressed, onChange, label, icon }: { pressed: boolean; on
   );
 }
 
-export function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', zoom, defaultZoom = '110%', zoomOptions = ZOOMS, onZoomChange, viewLabel = '전체뷰', onViewClick, panMode, defaultPanMode = false, onPanModeChange, className, style }: ToolbarProps) {
+export const Toolbar = ds<HTMLDivElement, ToolbarProps>(function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', zoom, defaultZoom = '110%', zoomOptions = ZOOMS, onZoomChange, viewLabel = '전체뷰', onViewClick, panMode, defaultPanMode = false, onPanModeChange, className, style }: ToolbarProps, ref) {
   const [innerZoom, setInnerZoom] = useState(defaultZoom);
   const [innerPan, setInnerPan] = useState(defaultPanMode);
   const z = zoom ?? innerZoom;
   const pan = panMode ?? innerPan;
   const count = (n: string): CSSProperties => ({ ...textStyle('label-14-500'), fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: tok(n) });
   return (
-    <div
+    <div ref={ref}
       role="toolbar"
       aria-label={title}
       data-part="toolbar"
@@ -162,6 +162,6 @@ export function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', 
       </div>
     </div>
   );
-}
+});
 
 Toolbar.meta = { texts: { title: 'Title', currentStep: '2', totalSteps: '8' } };

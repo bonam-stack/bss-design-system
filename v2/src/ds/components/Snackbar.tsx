@@ -3,7 +3,7 @@
 //   내부 _Item/Snackbar/Status: tone info · success · danger, label · count · showSeparator)
 import type { CSSProperties, ReactNode } from 'react';
 import { Button } from './Button';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export interface SnackbarStatus {
   tone: 'info' | 'success' | 'danger';
@@ -51,12 +51,12 @@ export function SnackbarStatusItem({ tone, label, count, showSeparator = false }
   );
 }
 
-export function Snackbar({ type = 'status', title = 'Title', message = '설명 문구', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, className, style }: SnackbarProps) {
+export const Snackbar = ds<HTMLDivElement, SnackbarProps>(function Snackbar({ type = 'status', title = 'Title', message = '설명 문구', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, className, style }: SnackbarProps, ref) {
   const fg = tok('snackbar-action-group-color-fg-default');
   const status = children ?? statuses.map((s, i) => <SnackbarStatusItem key={i} {...s} showSeparator={i > 0} />);
   const hasStatus = type === 'status' && (children !== undefined || statuses.length > 0);
   return (
-    <div
+    <div ref={ref}
       role="status"
       data-part="snackbar"
       className={className}
@@ -99,6 +99,6 @@ export function Snackbar({ type = 'status', title = 'Title', message = '설명 �
       ) : null}
     </div>
   );
-}
+});
 
 Snackbar.meta = { texts: { title: 'Title', message: '설명 문구' } };

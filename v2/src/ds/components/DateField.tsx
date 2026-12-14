@@ -5,7 +5,7 @@
 import { useId, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Button } from './Button';
-import { bool, textStyle, tok, tokState, useInteraction } from '../shared';
+import { bool, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -75,7 +75,7 @@ function formatDigits(raw: string, kind: 'date' | 'time') {
   return [s.slice(0, 2), s.slice(2, 4), s.slice(4, 6)].filter(Boolean).join(':');
 }
 
-export function DateField({ mode = 'date', value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, state, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, showFocus = false, placeholder = '0000.00.00', timePlaceholder = '00:00:00', width, onCalendarClick, id, name, className, style }: DateFieldProps) {
+export const DateField = ds<HTMLInputElement, DateFieldProps>(function DateField({ mode = 'date', value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, state, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, showFocus = false, placeholder = '0000.00.00', timePlaceholder = '00:00:00', width, onCalendarClick, id, name, className, style }: DateFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState<DateFieldValue>(defaultValue);
@@ -103,6 +103,7 @@ export function DateField({ mode = 'date', value, defaultValue = {}, onChange, s
     return (
       <span key={key} style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: grow ? '1 1 0' : '0 0 auto', minWidth: 0, width: grow ? undefined : `${kind === 'date' ? 10 : 8}ch` }}>
         <input
+          ref={key === 'date' ? ref : undefined}
           name={name ? `${name}.${key}` : undefined}
           id={key === 'date' ? fid : undefined}
           value={text}
@@ -195,7 +196,7 @@ export function DateField({ mode = 'date', value, defaultValue = {}, onChange, s
       </div>
     </FieldFrame>
   );
-}
+});
 
 const SAMPLE: DateFieldValue = { date: '2026.10.15', time: '09:00:00', endDate: '2026.10.18', endTime: '18:00:00' };
 

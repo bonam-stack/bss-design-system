@@ -4,7 +4,7 @@
 // 토큰: DS 컴포넌트 명세 chip (chip-remove-*). 선택 안 된 칩의 ×는 Button type=iconPlain medium(Figma Button 인스턴스), 선택된 칩의 ×는 _Item/RemoveChip/Remove(chip-remove-*-selected-clear-button-*, 포커스 링 focus-ring-radius)
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 
 export type RemoveChipSelection = 'unselected' | 'selected';
@@ -39,7 +39,7 @@ export interface RemoveChipProps {
 
 const bare: CSSProperties = { display: 'inline-flex', alignItems: 'center', margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: 'inherit', font: 'inherit', letterSpacing: 'inherit', WebkitTapHighlightColor: 'transparent' };
 
-export function RemoveChip({ appearance = 'filled', selection, defaultSelection = 'unselected', onSelectionChange, state, disabled, label = 'Text', count = '00', showLeadingIcon = true, showCount = true, showFocus = false, leadingIcon = 'filled/won', onRemove, removeLabel, className, style }: RemoveChipProps) {
+export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveChip({ appearance = 'filled', selection, defaultSelection = 'unselected', onSelectionChange, state, disabled, label = 'Text', count = '00', showLeadingIcon = true, showCount = true, showFocus = false, leadingIcon = 'filled/won', onRemove, removeLabel, className, style }: RemoveChipProps, ref) {
   const [inner, setInner] = useState<RemoveChipSelection>(defaultSelection);
   const value = selection ?? inner;
   const on = value === 'selected';
@@ -74,7 +74,7 @@ export function RemoveChip({ appearance = 'filled', selection, defaultSelection 
   }
 
   return (
-    <span
+    <span ref={ref}
       data-part="root"
       className={className}
       {...it.pointer}
@@ -138,7 +138,7 @@ export function RemoveChip({ appearance = 'filled', selection, defaultSelection 
       {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-remove-focus-ring-radius')} /> : null}
     </span>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 RemoveChip.meta = { texts: { label: 'Text', count: '00' }, icons: { leadingIcon: 'filled/won' } };

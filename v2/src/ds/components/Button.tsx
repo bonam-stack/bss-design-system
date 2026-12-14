@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0.1 ❖ Button (type → size → appearance → state · showLeadingIcon · showTrailingIcon · showUnderline · showFocus · label)
 // text(2026-12 갱신): size large(label/16/500 · 아이콘 20) · medium(label/14/400 · 아이콘 16) × appearance strong · subtle (+ medium accent). 예전 base · fixed = subtle · medium
 import type { ButtonHTMLAttributes, CSSProperties } from 'react';
-import { FocusRing, Icon, font, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, font, tok, tokState, useInteraction, ds } from '../shared';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
 type Size = 'xlarge' | 'large' | 'medium' | 'small' | 'fixed';
@@ -36,8 +36,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 // 크기별 글자 스타일 (DS 컴포넌트 명세 textStyles). 높이 · 여백 · 모서리 · 아이콘은 모두 크기별 토큰으로 읽는다
 const TEXT = { xlarge: font('label', 16, 600), large: font('label', 15, 600), medium: font('label', 15, 500), small: font('label', 14, 500) };
 
-export function Button({ type = 'square', appearance, variants: legacy, size = 'xlarge', state, label = 'Button', showLeadingIcon = false, showTrailingIcon = false, showUnderline = false, showFocus = false, leadingIcon = 'line/search', trailingIcon = 'line/search', icon = 'line/search', htmlType = 'button', disabled, style, className, ...rest }: ButtonProps) {
-  const it = useInteraction();
+export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type = 'square', appearance, variants: legacy, size = 'xlarge', state, label = 'Button', showLeadingIcon = false, showTrailingIcon = false, showUnderline = false, showFocus = false, leadingIcon = 'line/search', trailingIcon = 'line/search', icon = 'line/search', htmlType = 'button', disabled, style, className, ...rest }: ButtonProps, ref) {
+  const it = useInteraction(rest); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const variants = appearance ?? legacy ?? 'base';
   const off = disabled || state === 'disabled';
   const look: Look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
@@ -117,7 +117,7 @@ export function Button({ type = 'square', appearance, variants: legacy, size = '
 
   return (
     <button
-      {...rest}
+      ref={ref} {...rest}
       type={htmlType}
       disabled={off}
       aria-label={type === 'icon' || type === 'iconPlain' ? label : rest['aria-label']}
@@ -145,6 +145,6 @@ export function Button({ type = 'square', appearance, variants: legacy, size = '
       {showFocus || it.focusVisible ? <FocusRing radius={ring} className="ds-button__focusring" /> : null}
     </button>
   );
-}
+});
 
 Button.meta = { texts: { label: 'Button' }, icons: { leadingIcon: 'line/search', trailingIcon: 'line/search', icon: 'line/search' } };

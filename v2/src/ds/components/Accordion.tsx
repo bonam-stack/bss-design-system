@@ -4,7 +4,7 @@
 // 토큰: DS 컴포넌트 명세 accordion-basic · accordion-compact · accordion-text (공통 accordion-color-* · accordion-header-color-*)
 import { useId, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { Badge } from './Badge';
 import { ContentPlaceholder } from './Modal';
 
@@ -39,7 +39,7 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
 
 const TITLE = { 'basic-large': 'font-title-16-700', 'basic-medium': 'font-title-14-700', compact: 'font-label-14-600', text: 'font-label-14-400' };
 
-export function Accordion({ type = 'basic', size = 'large', listState, defaultListState = 'collapsed', onListStateChange, state, showFocus = false, showBadge = false, showDivider = true, title = 'Title', badgeLabel = 'Badge', disabled, children, width, style, ...rest }: AccordionProps) {
+export const Accordion = ds<HTMLDivElement, AccordionProps>(function Accordion({ type = 'basic', size = 'large', listState, defaultListState = 'collapsed', onListStateChange, state, showFocus = false, showBadge = false, showDivider = true, title = 'Title', badgeLabel = 'Badge', disabled, children, width, style, ...rest }: AccordionProps, ref) {
   const [inner, setInner] = useState<AccordionListState>(defaultListState);
   const value = listState ?? inner;
   const open = value === 'expanded';
@@ -82,7 +82,7 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
   return (
     <div
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         display: type === 'text' ? 'inline-flex' : 'block',
         flexDirection: 'column',
@@ -132,6 +132,6 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
       ) : null}
     </div>
   );
-}
+});
 
 Accordion.meta = { texts: { title: 'Title', badgeLabel: 'Badge' } };

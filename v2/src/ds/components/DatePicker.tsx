@@ -7,8 +7,9 @@ import { Calendar } from './Calendar';
 import type { CalendarValue } from './Calendar';
 import { DateField } from './DateField';
 import type { DateFieldMode, DateFieldValue } from './DateField';
-import { tok } from '../shared';
+import { tok, ds, useMergedRef } from '../shared';
 import type { Importance } from '../field';
+import { Layer, LAYER_Z, useAnchorRect } from '../parts/Layer';
 
 export interface DatePickerProps {
   /** date 날짜 · dateTime 날짜+시간 · dateRange 기간 · dateTimeRange 기간+시간 (달력은 range · showTime을 이에 맞춘다) */
@@ -36,6 +37,8 @@ export interface DatePickerProps {
   min?: string;
   max?: string;
   width?: number | string;
+  /** 달력을 화면 위 레이어로 띄운다 (모달처럼 넘침을 자르는 상자 안에서 쓸 때). true면 document.body에, 요소를 넘기면 그 안에 (기본 false = 필드 아래 제자리) */
+  portal?: boolean | Element;
   className?: string;
   style?: CSSProperties;
 }
@@ -47,7 +50,7 @@ const todayKey = () => {
 const toCalendar = (v: DateFieldValue): CalendarValue => ({ start: v.date, end: v.endDate, startTime: v.time, endTime: v.endTime });
 const toField = (v: CalendarValue): DateFieldValue => ({ date: v.start, endDate: v.end, time: v.startTime, endTime: v.endTime });
 
-export function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, monthLabel, today, min, max, width, className, style }: DatePickerProps) {
+export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, monthLabel, today, min, max, width, portal, className, style }: DatePickerProps, ref) {
   const [open, setOpenInner] = useState(showCalendar);
   useEffect(() => setOpenInner(showCalendar), [showCalendar]);
   const setOpen = (o: boolean) => {
@@ -61,16 +64,21 @@ export function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, v
     onChange?.(next);
   };
   const root = useRef<HTMLDivElement>(null);
+  const rootRef = useMergedRef(root, ref);
+  const cal = useRef<HTMLDivElement>(null);
   const range = mode === 'dateRange' || mode === 'dateTimeRange';
   const withTime = mode === 'dateTime' || mode === 'dateTimeRange';
   const locked = disabled || readOnly;
   const show = open && !locked;
+  // portal이면 필드의 화면 좌표 바로 아래에 띄운다
+  const anchor = useAnchorRect(root, show && !!portal);
 
   // 바깥을 누르면 닫는다
   useEffect(() => {
     if (!show) return;
     const close = (e: PointerEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (root.current && !root.current.contains(t) && !cal.current?.contains(t)) setOpen(false);
     };
     document.addEventListener('pointerdown', close);
     return () => document.removeEventListener('pointerdown', close);
@@ -78,7 +86,7 @@ export function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, v
 
   return (
     <div
-      ref={root}
+      ref={rootRef}
       className={className}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && show) {
@@ -107,7 +115,9 @@ export function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, v
       />
       {/* calendarAnchor: 높이 0, 달력은 필드 아래에 떠서 다른 내용을 밀지 않는다 */}
       <div data-part="calendarAnchor" style={{ position: 'relative', height: 0 }}>
-        {show ? (
+        {show && (!portal || anchor) ? (
+          <Layer portal={portal}>
+          <div ref={cal} data-part="calendarLayer" data-ds-layer={portal ? '' : undefined} style={portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, zIndex: LAYER_Z + 1, paddingTop: tok('date-picker-space-offset') } : { position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }}>
           <Calendar
             key={`${mode}`}
             selectionMode={range ? 'range' : 'single'}
@@ -122,13 +132,14 @@ export function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, v
               setOpen(false);
             }}
             onCancel={() => setOpen(false)}
-            style={{ position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }}
           />
+          </div>
+          </Layer>
         ) : null}
       </div>
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 /** 포털 미리보기 · 예시: Figma 예시처럼 2026.10 달력, 오늘 2026.10.08 */

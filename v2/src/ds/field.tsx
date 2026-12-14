@@ -2,6 +2,7 @@
 // Figma: 세 컴포넌트가 같은 field/* 토큰과 구조(Label → textfieldGroup[invalidBox › inputBox] → HelperText)를 쓴다.
 import type { CSSProperties, ReactNode } from 'react';
 import { FocusRing, tok, tokState } from './shared';
+import type { useInteraction } from './shared';
 import { FieldLabel } from './components/Label';
 import { HelperText } from './components/HelperText';
 
@@ -81,7 +82,7 @@ export function FieldFrame(p: {
   showRing: boolean;
   className?: string;
   style?: CSSProperties;
-  pointer: Record<string, () => void>;
+  pointer: ReturnType<typeof useInteraction>['pointer'];
   children: ReactNode;
   /** 칸 오른쪽 버튼 (Figma fieldRow › trailingButton, 칸–버튼 간격 space/8). 있으면 칸 너비는 width, 전체는 버튼만큼 넓어진다 */
   trailing?: ReactNode;

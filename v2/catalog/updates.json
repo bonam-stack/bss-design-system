@@ -635,8 +635,8 @@
     {
       "code": "select",
       "flag": "updated",
-      "at": "2026-12-09",
-      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+      "at": "2026-12-14",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음) · React: portal(목록을 화면 위 레이어로, 모달 안에서 잘리지 않게) · ref는 칸 버튼"
     },
     {
       "code": "stepper",
@@ -653,8 +653,8 @@
     {
       "code": "date-picker",
       "flag": "updated",
-      "at": "2026-12-09",
-      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음)"
+      "at": "2026-12-14",
+      "note": "칸 바깥 2px 띠를 상태별 field-ring 토큰(default · hover · focus · readonly · disabled · error)에 연결 (전에는 오류가 아니면 투명으로 적어 두었음, 지금 DS 값이 투명이라 보이는 모양은 같음) · React: portal(달력을 화면 위 레이어로, 모달 안에서 잘리지 않게) · ref 전달"
     },
     {
       "code": "ds-map",
@@ -672,7 +672,7 @@
       "code": "modal",
       "flag": "updated",
       "at": "2026-12-14",
-      "note": "구조 갱신: 헤더(제목 · 배지 showBadge · 안내 showGuide · 헤더 액션 showHeaderActions(large) · 닫기, 아래 구분선) / 본문(기본 여백 없음, showContentPadding으로 24) / 아래 영역(위 구분선, 버튼 large)"
+      "note": "구조 갱신: 헤더(제목 · 배지 showBadge · 안내 showGuide · 헤더 액션 showHeaderActions(large) · 닫기, 아래 구분선) / 본문(기본 여백 없음, showContentPadding으로 24) / 아래 영역(위 구분선, 버튼 large) · React: portal(화면 위 레이어) · open · 포커스 가두기 · 닫히면 포커스 복귀 · 배경 누르면 닫기 · ref 전달"
     },
     {
       "code": "radio",
@@ -732,7 +732,7 @@
       "code": "side-panel",
       "flag": "updated",
       "at": "2026-12-14",
-      "note": "헤더 아래 1px 구분선(gray 300) 추가"
+      "note": "헤더 아래 1px 구분선(gray 300) 추가 · React: portal(화면 오른쪽 고정) · open · 열리면 패널로 포커스 · 닫히면 포커스 복귀 · ref 전달"
     },
     {
       "code": "stepper",
@@ -745,6 +745,18 @@
       "flag": "updated",
       "at": "2026-12-14",
       "note": "RadioGroup을 Radio 페이지에서 함께 보기: 미리보기 위에서 Radio · RadioGroup을 골라 본다 (왼쪽 메뉴는 Radio 하나)"
+    },
+    {
+      "code": "dialog",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "React: portal(화면 위 레이어) · open · 포커스 가두기 · 닫히면 포커스 복귀 · 배경 누르면 닫기 · ref 전달"
+    },
+    {
+      "code": "viewer-modal",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "React: portal(화면 위 레이어) · open · 포커스 가두기 · 닫히면 포커스 복귀 · 배경 누르면 닫기 · ref 전달"
     }
   ]
 }

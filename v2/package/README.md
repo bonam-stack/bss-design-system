@@ -1,0 +1,80 @@
+# @bss/ds
+
+BSS 디자인 시스템 React 컴포넌트 묶음입니다. 원본은 저장소 `v2/src/ds`이고, Figma `BSS_DS_Library_Component`를 기준으로 만듭니다. 디자인 포털(`<사이트>/v2/`)의 컴포넌트 문서와 같은 코드입니다.
+
+- React 18.2 이상 (19 포함)
+- ESM · 타입(d.ts) 포함. 아이콘은 묶음 안에 들어 있어서 번들러(Vite · webpack · Next · esbuild)와 상관없이 동작합니다.
+- 스타일은 CSS 변수(`var(--토큰)`)로만 씁니다. **토큰 CSS를 먼저 올려야** 색 · 치수 · 글자가 나옵니다.
+
+## 설치
+
+npm 레지스트리에는 올리지 않았습니다. 배포 사이트의 묶음 파일을 바로 설치합니다.
+
+```bash
+npm install https://<사이트>/v2/ds/bss-ds.tgz
+```
+
+저장소를 받아 직접 만들 때는 다음 명령을 씁니다. 결과는 `v2/package/dist`와 `dist/v2/ds/bss-ds.tgz`에 생깁니다.
+
+```bash
+npm run build:ds
+```
+
+## 쓰기
+
+앱 진입점에서 스타일을 한 번 불러옵니다. 디자인 토큰과 Pretendard 글꼴이 함께 들어 있습니다.
+
+```tsx
+import '@bss/ds/styles.css'; // 토큰 + 글꼴 (글꼴을 따로 쓰면 '@bss/ds/tokens.css'만)
+import { Button, TextField, Modal } from '@bss/ds';
+```
+
+### ref · 이벤트
+
+모든 컴포넌트는 `ref`를 받습니다. 사용자의 `onClick` · `onFocus` · `onBlur` · `onKeyDown` 같은 핸들러는 컴포넌트 안의 동작을 덮어쓰지 않고 함께 불립니다.
+
+| 컴포넌트 | ref가 가리키는 요소 |
+|---|---|
+| TextField · TextArea · SearchField · PasswordField · LookupField · Stepper · Checkbox · Radio · Switch | 입력 요소(`input` · `textarea`) |
+| Button · Select · FilterChip | `button` |
+| DateField | 시작 날짜 입력 |
+| Modal · Dialog · ViewerModal · SidePanel | 팝업 상자(`role="dialog"`) |
+| 그 밖 | 바깥 요소 |
+
+```tsx
+const input = useRef<HTMLInputElement>(null);
+<TextField ref={input} label="이름" onBlur={check} />;
+```
+
+### 팝업 (Modal · Dialog · ViewerModal · SidePanel)
+
+기본값은 놓인 자리에 그대로 그리는 것입니다. 포털 문서의 미리보기가 이 방식을 씁니다. 실제 화면에서는 `portal`을 켭니다.
+
+```tsx
+const [open, setOpen] = useState(false);
+<Button label="수정" onClick={() => setOpen(true)} />
+<Modal open={open} portal title="수정" onClose={() => setOpen(false)} content={<Form />} />
+```
+
+`portal`을 켜면 다음처럼 동작합니다.
+
+- `document.body` 위에 화면 고정 레이어로 뜹니다. 요소를 넘기면 그 요소 안에 뜹니다.
+- Modal · Dialog · ViewerModal에는 뒤 배경(Dim)이 깔립니다. 배경을 누르거나 Esc를 누르면 `onClose`가 불립니다. 배경 클릭은 `closeOnBackdrop={false}`로 끌 수 있습니다.
+- 포커스가 팝업 안으로 옮겨지고, Tab · Shift+Tab이 팝업 안에서만 돕니다. 이 동작은 `trapFocus={false}`로 끌 수 있습니다.
+- 처음 포커스할 요소는 `initialFocus={ref}`로 정합니다.
+- 닫히면 열기 전에 포커스가 있던 요소로 포커스가 돌아갑니다(`restoreFocus`).
+- 뒤 화면 스크롤을 막습니다.
+- SidePanel은 화면 오른쪽에 붙습니다. 뒤 화면을 계속 조작할 수 있으므로 포커스를 가두지 않습니다.
+
+### 목록 · 달력이 잘릴 때 (Select · DatePicker)
+
+팝업 상자처럼 넘침을 자르는 상자 안에서는 Select 목록이나 DatePicker 달력이 잘릴 수 있습니다. 이때는 `portal`을 켜면 목록이 화면 위 레이어로 뜹니다.
+
+```tsx
+<Modal open portal content={<Select portal options={['A', 'B']} />} />
+```
+
+## 알아 둘 점
+
+- 글 속성의 기본값(`label="Label"`, `placeholder="Placeholder"` 등)은 Figma 컴포넌트의 예시 글입니다. 화면에서는 꼭 실제 글을 넘기세요.
+- 토큰 값은 DS 전달본(`v2/tokens/ds/tokens.css`)이 정합니다. 테마를 바꾸려면 같은 이름의 CSS 변수를 덮어쓰세요.

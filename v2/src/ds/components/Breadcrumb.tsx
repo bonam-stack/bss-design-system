@@ -4,7 +4,7 @@
 // 토큰: DS 컴포넌트 명세 breadcrumb (링크 breadcrumb-link-label-color-fg-<상태>, 현재 위치 breadcrumb-current-label-*, 구분 기호 breadcrumb-separator-*)
 //   구분 기호는 링크 밖 장식(aria-hidden)이고, 누르는 영역 · hover · pressed · 포커스는 라벨 링크만이다
 import type { CSSProperties, MouseEvent } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 type Look = 'default' | 'hover' | 'pressed';
 
@@ -57,10 +57,10 @@ function Link({ item, state, ring, onClick }: { item: BreadcrumbItem; state?: Lo
   );
 }
 
-export function Breadcrumb({ items = SAMPLE, onNavigate, state, showFocus = false, className, style, ...aria }: BreadcrumbProps) {
+export const Breadcrumb = ds<HTMLElement, BreadcrumbProps>(function Breadcrumb({ items = SAMPLE, onNavigate, state, showFocus = false, className, style, ...aria }: BreadcrumbProps, ref) {
   const lastLink = items.length - 2;
   return (
-    <nav aria-label={aria['aria-label'] ?? '현재 위치'} className={className} style={{ display: 'inline-flex', ...style }}>
+    <nav ref={ref} aria-label={aria['aria-label'] ?? '현재 위치'} className={className} style={{ display: 'inline-flex', ...style }}>
       <ol style={{ display: 'inline-flex', alignItems: 'center', gap: tok('breadcrumb-group-space-gap'), margin: 0, padding: 0, listStyle: 'none' }}>
         {items.map((x, i) => {
           const current = i === items.length - 1;
@@ -84,7 +84,7 @@ export function Breadcrumb({ items = SAMPLE, onNavigate, state, showFocus = fals
       </ol>
     </nav>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Breadcrumb.meta = { texts: {} };

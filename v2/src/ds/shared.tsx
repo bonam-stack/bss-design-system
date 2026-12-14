@@ -1,9 +1,47 @@
 // BSS 디자인 시스템 React 컴포넌트가 함께 쓰는 것: 토큰 값, 글자 스타일, 아이콘, 상호작용 상태, 포커스 링.
 // 스타일은 CSS 파일 없이 style 객체로 쓴다. 색 · 치수 · 글자는 모두 DS 토큰(CSS 변수)으로만 쓴다. 값(헥스 · px)을 코드에 적지 않는다.
 // 토큰 값은 DS 전달본의 tokens.css가 정한다 (v2/tokens/ds).
-import { useState } from 'react';
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import variables from '../../tokens/variables.json';
-import type { CSSProperties, FocusEvent } from 'react';
+import type { CSSProperties, FocusEvent, ForwardRefExoticComponent, ForwardRefRenderFunction, MutableRefObject, PointerEvent, PropsWithoutRef, Ref, RefAttributes } from 'react';
+
+// ---------- 컴포넌트 틀 ----------
+
+/** 포털 문서가 읽는 기본 글 · 아이콘 (Name.meta) */
+export interface DsMeta {
+  texts?: Record<string, string>;
+  icons?: Record<string, string>;
+  /** 문서 예시 값 (입력 칸 등) */
+  samples?: Record<string, unknown>;
+  /** 문서 미리보기에서 칸을 꽉 채워 그린다 */
+  fill?: boolean;
+}
+/** DS 컴포넌트: ref를 주 요소(입력 · 버튼 · 바깥 칸)에 넘기고 meta를 단다 */
+export type Ds<P, E> = ForwardRefExoticComponent<PropsWithoutRef<P> & RefAttributes<E>> & { meta?: DsMeta };
+/** forwardRef + meta 타입. `export const Button = ds<HTMLButtonElement, ButtonProps>(function Button(props, ref) { … })` */
+export function ds<E, P>(render: ForwardRefRenderFunction<E, P>): Ds<P, E> {
+  return forwardRef(render as ForwardRefRenderFunction<E, PropsWithoutRef<P>>) as Ds<P, E>;
+}
+/** 브라우저에서는 useLayoutEffect, 서버 렌더(SSR)에서는 useEffect (서버 경고 없이) */
+export const useIsoLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
+/** 바깥에서 받은 ref와 안에서 쓰는 ref를 한 요소에 같이 건다 */
+export function useMergedRef<T>(...refs: (Ref<T> | undefined)[]) {
+  return useCallback(
+    (el: T | null) => {
+      for (const r of refs) {
+        if (typeof r === 'function') r(el);
+        else if (r) (r as MutableRefObject<T | null>).current = el;
+      }
+    },
+    refs, // eslint-disable-line react-hooks/exhaustive-deps
+  );
+}
+/** 사용자 핸들러를 먼저 부르고 안의 핸들러를 부른다 (사용자가 넘긴 onClick · onKeyDown 등이 덮이지 않게) */
+export function chain<A extends unknown[]>(...fns: (((...a: A) => void) | undefined)[]) {
+  return (...a: A) => {
+    for (const f of fns) f?.(...a);
+  };
+}
 
 /** 디자인 토큰: var(--name). 값은 tokens.css가 정한다 */
 export const tok = (name: string) => `var(--${name})`;
@@ -56,12 +94,25 @@ export function Icon({ name, size = 16, color, style }: { name: string; size?: n
 
 // ---------- 상호작용 ----------
 
-/** 포인터 · 키보드 상태. forced(state 속성)를 주면 그 상태로 고정해서 그린다 (Figma 변형처럼) */
-export function useInteraction() {
+/** useInteraction에 넘기는 사용자 핸들러 (같은 요소에 걸리는 것만 넘긴다) */
+export interface UserHandlers {
+  onPointerEnter?: (e: PointerEvent<never>) => void;
+  onPointerLeave?: (e: PointerEvent<never>) => void;
+  onPointerDown?: (e: PointerEvent<never>) => void;
+  onPointerUp?: (e: PointerEvent<never>) => void;
+  onFocus?: (e: FocusEvent<never>) => void;
+  onBlur?: (e: FocusEvent<never>) => void;
+}
+
+/** 포인터 · 키보드 상태. forced(state 속성)를 주면 그 상태로 고정해서 그린다 (Figma 변형처럼).
+ *  user: 같은 요소에 사용자가 넘긴 핸들러 — 안의 핸들러가 덮지 않고 함께 부른다 */
+export function useInteraction(user: UserHandlers = {}) {
   const [hover, setHover] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [focused, setFocused] = useState(false);
   const [focusVisible, setFocusVisible] = useState(false);
+  type PE = PointerEvent<HTMLElement>;
+  type FE = FocusEvent<HTMLElement>;
   return {
     hover,
     pressed,
@@ -69,21 +120,33 @@ export function useInteraction() {
     focusVisible,
     /** 바깥 요소에 */
     pointer: {
-      onPointerEnter: () => setHover(true),
-      onPointerLeave: () => {
+      onPointerEnter: (e: PE) => {
+        user.onPointerEnter?.(e as never);
+        setHover(true);
+      },
+      onPointerLeave: (e: PE) => {
+        user.onPointerLeave?.(e as never);
         setHover(false);
         setPressed(false);
       },
-      onPointerDown: () => setPressed(true),
-      onPointerUp: () => setPressed(false),
+      onPointerDown: (e: PE) => {
+        user.onPointerDown?.(e as never);
+        setPressed(true);
+      },
+      onPointerUp: (e: PE) => {
+        user.onPointerUp?.(e as never);
+        setPressed(false);
+      },
     },
     /** 포커스를 받는 요소(input · button)에 */
     focus: {
-      onFocus: (e: FocusEvent<HTMLElement>) => {
+      onFocus: (e: FE) => {
+        user.onFocus?.(e as never);
         setFocused(true);
         setFocusVisible(e.currentTarget.matches(':focus-visible'));
       },
-      onBlur: () => {
+      onBlur: (e: FE) => {
+        user.onBlur?.(e as never);
         setFocused(false);
         setFocusVisible(false);
       },

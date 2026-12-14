@@ -2,7 +2,7 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Tag › Tag (3085:30771) · type 2 × appearance 2(basic은 filled만) × tone 5, label
 // 토큰: DS 컴포넌트 명세 tag-basic · tag-keyword
 import type { HTMLAttributes } from 'react';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export type TagTone = 'highlight' | 'info' | 'success' | 'danger' | 'neutral';
 
@@ -15,12 +15,12 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'childre
   label?: string;
 }
 
-export function Tag({ type = 'basic', appearance = 'filled', tone = 'highlight', label = 'Tag', style, ...rest }: TagProps) {
+export const Tag = ds<HTMLSpanElement, TagProps>(function Tag({ type = 'basic', appearance = 'filled', tone = 'highlight', label = 'Tag', style, ...rest }: TagProps, ref) {
   const keyword = type === 'keyword';
   return (
     <span
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -42,7 +42,7 @@ export function Tag({ type = 'basic', appearance = 'filled', tone = 'highlight',
       <span data-part="label">{label}</span>
     </span>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Tag.meta = { texts: { label: 'Tag' } };

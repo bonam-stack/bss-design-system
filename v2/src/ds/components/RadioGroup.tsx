@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Label } from './Label';
 import { Radio, RadioGroupContext } from './Radio';
-import { tok } from '../shared';
+import { tok, ds } from '../shared';
 
 export interface RadioGroupProps {
   size?: 'large' | 'medium';
@@ -32,7 +32,7 @@ const SAMPLE = [
   { value: '3', label: 'Label' },
 ];
 
-export function RadioGroup({ size = 'large', showLabel = false, label = 'Label', value, defaultValue, onValueChange, name, disabled, options, children, className, style, ...aria }: RadioGroupProps) {
+export const RadioGroup = ds<HTMLDivElement, RadioGroupProps>(function RadioGroup({ size = 'large', showLabel = false, label = 'Label', value, defaultValue, onValueChange, name, disabled, options, children, className, style, ...aria }: RadioGroupProps, ref) {
   const list: RadioGroupProps['options'] = children ? undefined : options ?? SAMPLE;
   const [inner, setInner] = useState(defaultValue ?? list?.[0]?.value ?? '');
   const auto = useId();
@@ -51,7 +51,7 @@ export function RadioGroup({ size = 'large', showLabel = false, label = 'Label',
         },
       }}
     >
-      <div className={className} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: tok(size === 'large' ? 'space-12' : 'space-8'), ...style }}>
+      <div ref={ref} className={className} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: tok(size === 'large' ? 'space-12' : 'space-8'), ...style }}>
         {showLabel ? (
           <Label id={labelId} emphasis="subtle" label={label} />
         ) : null}
@@ -61,6 +61,6 @@ export function RadioGroup({ size = 'large', showLabel = false, label = 'Label',
       </div>
     </RadioGroupContext.Provider>
   );
-}
+});
 
 RadioGroup.meta = { texts: { label: 'Label' } };

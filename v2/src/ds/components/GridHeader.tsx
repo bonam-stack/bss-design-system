@@ -3,7 +3,7 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › GridHeader (9264:9962) · content 3 × align 3 (5 변형)
 // 토큰: table/gridHeader/* · 선 두께 table/borderWidth · 글자색 table/header/color/fg/default · 글자 label/14/600
 import type { HTMLAttributes } from 'react';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 import { Button } from './Button';
 import { Checkbox } from './Checkbox';
 import type { CheckboxSelection } from './Checkbox';
@@ -31,7 +31,7 @@ export interface GridHeaderProps extends HTMLAttributes<HTMLDivElement> {
 
 const JUSTIFY = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;
 
-export function GridHeader({ content = 'text', align = 'left', label = 'Header', showSort = true, showInfo = false, showLeadingSpace = false, showTrailingSpace = false, showTrailingDivider = false, onSort, onInfo, selection, onSelectionChange, width, style, ...rest }: GridHeaderProps) {
+export const GridHeader = ds<HTMLDivElement, GridHeaderProps>(function GridHeader({ content = 'text', align = 'left', label = 'Header', showSort = true, showInfo = false, showLeadingSpace = false, showTrailingSpace = false, showTrailingDivider = false, onSort, onInfo, selection, onSelectionChange, width, style, ...rest }: GridHeaderProps, ref) {
   const box = content === 'checkbox';
   const empty = content === 'empty';
   const a = box || empty ? 'center' : align;
@@ -40,7 +40,7 @@ export function GridHeader({ content = 'text', align = 'left', label = 'Header',
     <div
       role="columnheader"
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         position: showTrailingDivider ? 'relative' : undefined,
         boxSizing: 'border-box',
@@ -72,6 +72,6 @@ export function GridHeader({ content = 'text', align = 'left', label = 'Header',
       {showTrailingDivider ? <span data-part="trailingDivider" aria-hidden="true" style={{ position: 'absolute', top: `calc(-1 * ${tok('table-border-width')})`, bottom: `calc(-1 * ${tok('table-border-width')})`, right: 0, width: tok('table-border-width'), background: tok('color-border-neutral-muted') }} /> : null}
     </div>
   );
-}
+});
 
 GridHeader.meta = { texts: { label: 'Header' } };

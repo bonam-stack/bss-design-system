@@ -3,7 +3,7 @@
 // 토큰: DS 컴포넌트 명세 tooltip (tooltip-color-bg/fg-<state>, tooltip-radius, tooltip-space-padding-x/y, tooltip-arrow-size-width/height, 글자 label/12/500)
 // 말풍선만 제자리에 그린다(portal · fixed 없음). 트리거 옆에 놓는 위치는 쓰는 쪽이 정한다. placement는 트리거 기준 말풍선 위치, 화살표는 트리거를 가리킨다.
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export type OverlayPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type OverlayAlign = 'start' | 'center' | 'end';
@@ -35,11 +35,11 @@ export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   text?: string;
 }
 
-export function Tooltip({ state = 'default', placement = 'top', align = 'start', showArrow = true, text = 'Tooltip text', className, style, ...rest }: TooltipProps) {
+export const Tooltip = ds<HTMLDivElement, TooltipProps>(function Tooltip({ state = 'default', placement = 'top', align = 'start', showArrow = true, text = 'Tooltip text', className, style, ...rest }: TooltipProps, ref) {
   const al: OverlayAlign = placement === 'left' || placement === 'right' ? 'center' : align;
   const bg = tok(`tooltip-color-bg-${state}`);
   return (
-    <div role="tooltip" {...rest} className={`ds-tooltip__root${className ? ` ${className}` : ''}`} style={{ position: 'relative', display: 'inline-flex', maxWidth: '100%', ...style }}>
+    <div role="tooltip" ref={ref} {...rest} className={`ds-tooltip__root${className ? ` ${className}` : ''}`} style={{ position: 'relative', display: 'inline-flex', maxWidth: '100%', ...style }}>
       <span
         className="ds-tooltip__body"
         style={{
@@ -57,7 +57,7 @@ export function Tooltip({ state = 'default', placement = 'top', align = 'start',
       {showArrow ? <OverlayArrow className="ds-tooltip__arrow" placement={placement} align={al} color={bg} width={tok('tooltip-arrow-size-width')} height={tok('tooltip-arrow-size-height')} /> : null}
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Tooltip.meta = { texts: { text: 'Tooltip text' } };

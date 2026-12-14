@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ Checkbox (size 2 × selection 3 × state 4, showLabel · label · showFocus)
 import { useEffect, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, Icon, font, tok, tokState, useInteraction, visuallyHidden } from '../shared';
+import { FocusRing, Icon, font, tok, tokState, useInteraction, visuallyHidden, ds, useMergedRef } from '../shared';
 
 export type CheckboxSelection = 'unchecked' | 'checked' | 'indeterminate';
 
@@ -25,13 +25,15 @@ const SIZE = {
   medium: { box: tok('checkbox-medium-size'), icon: tok('size-icon-xsmall'), ring: tok('checkbox-medium-focus-ring-radius'), text: font('label', 14, 400), minH: tok('font-label-14-400-line-height') },
 };
 
-export function Checkbox({ selection, defaultSelection = 'unchecked', onSelectionChange, size = 'large', state, label = 'Label', showLabel = true, showFocus = false, disabled, onChange, style, className, ...input }: CheckboxProps) {
+export const Checkbox = ds<HTMLInputElement, CheckboxProps>(function Checkbox({ selection, defaultSelection = 'unchecked', onSelectionChange, size = 'large', state, label = 'Label', showLabel = true, showFocus = false, disabled, onChange, style, className, ...input }: CheckboxProps, ref) {
   const [inner, setInner] = useState<CheckboxSelection>(defaultSelection);
   const value = selection ?? inner;
-  const it = useInteraction();
-  const ref = useRef<HTMLInputElement>(null);
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
+  // indeterminate는 속성으로 못 줘서 요소에 직접 건다 (바깥 ref와 같은 input)
+  const box = useRef<HTMLInputElement>(null);
+  const refs = useMergedRef(box, ref);
   useEffect(() => {
-    if (ref.current) ref.current.indeterminate = value === 'indeterminate';
+    if (box.current) box.current.indeterminate = value === 'indeterminate';
   }, [value]);
 
   const off = disabled || state === 'disabled';
@@ -46,8 +48,8 @@ export function Checkbox({ selection, defaultSelection = 'unchecked', onSelectio
       style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('checkbox-space-gap'), minHeight: showLabel ? s.minH : undefined, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}
     >
       <input
+        ref={refs}
         {...input}
-        ref={ref}
         type="checkbox"
         checked={value === 'checked'}
         disabled={off}
@@ -89,7 +91,7 @@ export function Checkbox({ selection, defaultSelection = 'unchecked', onSelectio
       {showFocus || it.focusVisible ? <FocusRing radius={s.ring} style={{ inset: 'auto', left: `calc(-1 * ${tok('focus-ring-space-offset')})`, top: '50%', width: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, height: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, transform: 'translateY(-50%)' }} /> : null}
     </label>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Checkbox.meta = { texts: { label: 'Label' } };

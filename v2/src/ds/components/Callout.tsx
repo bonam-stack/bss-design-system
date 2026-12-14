@@ -4,7 +4,7 @@
 // horizontal은 제목 옆에 본문을 한 줄로 두고 showTitle을 쓰지 않는다(제목 항상 표시). vertical은 제목 줄 아래 본문을 두고 showBackground를 쓰지 않는다(바탕 항상 표시).
 import type { CSSProperties } from 'react';
 import { Button } from './Button';
-import { Icon, textStyle, tok } from '../shared';
+import { Icon, textStyle, tok, ds } from '../shared';
 
 export interface CalloutProps {
   tone?: 'neutral' | 'info' | 'success' | 'attention' | 'warning' | 'danger' | 'highlight';
@@ -27,14 +27,14 @@ export interface CalloutProps {
 // tone → 앞 아이콘 (색은 callout-<tone>-icon-color-fg-default)
 const ICON = { neutral: 'filled/info', info: 'filled/info', success: 'filled/success', attention: 'filled/info', warning: 'filled/warning', danger: 'filled/danger', highlight: 'filled/info' } as const;
 
-export function Callout({ tone = 'neutral', layout = 'horizontal', showLeadingIcon = true, showTitle = true, showDescription = true, showBackground = true, showClose = true, title = 'Title', description = 'Description', onClose, className, style }: CalloutProps) {
+export const Callout = ds<HTMLDivElement, CalloutProps>(function Callout({ tone = 'neutral', layout = 'horizontal', showLeadingIcon = true, showTitle = true, showDescription = true, showBackground = true, showClose = true, title = 'Title', description = 'Description', onClose, className, style }: CalloutProps, ref) {
   const vertical = layout === 'vertical';
   const bg = tok(`callout-${tone}-color-bg-default`);
   // 제목 한 줄 높이: 아이콘 칸 · 닫기 칸이 제목 줄에 맞춰 선다
   const line = tok('font-label-15-600-line-height');
   const titleEl = <span data-part="title" style={{ ...textStyle('label-15-600'), color: tok('callout-title-color-fg-default'), whiteSpace: 'nowrap', flexShrink: 0 }}>{title}</span>;
   return (
-    <div
+    <div ref={ref}
       role="note"
       data-part="callout"
       className={className}
@@ -79,6 +79,6 @@ export function Callout({ tone = 'neutral', layout = 'horizontal', showLeadingIc
       ) : null}
     </div>
   );
-}
+});
 
 Callout.meta = { texts: { title: 'Title', description: 'Description' } };

@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0.1 ❖ Radio (size 2 × selection 2 × state 4, label · showLabel · description · showDescription · showFocus)
 import { createContext, useContext, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, font, textStyle, tok, tokState, useInteraction, visuallyHidden } from '../shared';
+import { FocusRing, font, textStyle, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
 
 export type RadioSelection = 'unchecked' | 'checked';
 
@@ -30,10 +30,10 @@ const SIZE = {
   medium: { box: tok('radio-medium-size'), dot: tok('radio-medium-dot-size'), ring: tok('radio-medium-focus-ring-radius'), text: font('label', 14, 400), sub: textStyle('label-13-500'), minH: tok('font-label-14-400-line-height') },
 };
 
-export function Radio({ selection, defaultSelection = 'unchecked', onSelectionChange, size, state, label = 'Label', showLabel = true, showDescription = false, description = 'Description', showFocus = false, disabled, value, name, onChange, style, className, ...input }: RadioProps) {
+export const Radio = ds<HTMLInputElement, RadioProps>(function Radio({ selection, defaultSelection = 'unchecked', onSelectionChange, size, state, label = 'Label', showLabel = true, showDescription = false, description = 'Description', showFocus = false, disabled, value, name, onChange, style, className, ...input }: RadioProps, ref) {
   const group = useContext(RadioGroupContext);
   const [inner, setInner] = useState<RadioSelection>(defaultSelection);
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const inGroup = !!group && value !== undefined && group.value !== undefined;
   const checked = inGroup ? group!.value === String(value) : (selection ?? inner) === 'checked';
   const sz = size ?? group?.size ?? 'large';
@@ -44,7 +44,7 @@ export function Radio({ selection, defaultSelection = 'unchecked', onSelectionCh
   return (
     <label data-part="radio" className={className} {...it.pointer} style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: tok('radio-space-gap'), minHeight: showLabel ? s.minH : undefined, cursor: off ? 'not-allowed' : 'pointer', userSelect: 'none', ...style }}>
       <input
-        {...input}
+        ref={ref} {...input}
         type="radio"
         name={name ?? group?.name}
         value={value}
@@ -93,6 +93,6 @@ export function Radio({ selection, defaultSelection = 'unchecked', onSelectionCh
       {showFocus || it.focusVisible ? <FocusRing radius={s.ring} style={{ inset: 'auto', left: `calc(-1 * ${tok('focus-ring-space-offset')})`, top: '50%', width: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, height: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, transform: 'translateY(-50%)' }} /> : null}
     </label>
   );
-}
+});
 
 Radio.meta = { texts: { label: 'Label', description: 'Description' } };

@@ -1,7 +1,7 @@
 // Divider: 영역을 나누는 선. 가로는 부모 폭을, 세로는 부모 높이를 채운다.
 // Figma: BSS DS Library v2.0 ❖ Divider (type solid · dashed × direction horizontal · vertical)
 import type { CSSProperties } from 'react';
-import { tok } from '../shared';
+import { tok, ds } from '../shared';
 
 export interface DividerProps {
   type?: 'solid' | 'dashed';
@@ -12,11 +12,11 @@ export interface DividerProps {
   style?: CSSProperties;
 }
 
-export function Divider({ type = 'solid', direction = 'horizontal', length, className, style }: DividerProps) {
+export const Divider = ds<HTMLSpanElement, DividerProps>(function Divider({ type = 'solid', direction = 'horizontal', length, className, style }: DividerProps, ref) {
   const h = direction === 'horizontal';
   const line = `${tok('divider-border-width')} ${type} ${tok('divider-color-border-default')}`;
   return (
-    <span
+    <span ref={ref}
       data-part="line"
       role="separator"
       aria-orientation={direction}
@@ -32,6 +32,6 @@ export function Divider({ type = 'solid', direction = 'horizontal', length, clas
       }}
     />
   );
-}
+});
 
 Divider.meta = { texts: {} };

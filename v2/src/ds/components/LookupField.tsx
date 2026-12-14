@@ -6,7 +6,7 @@
 //        round이면 Button type=round base(button-inline-*, 문구 actionLabel)
 import { useId } from 'react';
 import type { CSSProperties, InputHTMLAttributes } from 'react';
-import { FocusRing, bool, textStyle, tok, useInteraction } from '../shared';
+import { FocusRing, bool, textStyle, tok, useInteraction, ds } from '../shared';
 import { bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 import { Button } from './Button';
@@ -63,11 +63,11 @@ const MIN_INPUT = 120;
 
 const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-label-15-400'), small: textStyle('font-label-14-400') };
 
-export function LookupField({ value, defaultValue = '', onSearch, size = 'large', importance = 'none', invalid, state, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, actionType = 'icon', showActionButton, showSearchButton, actionLabel = 'Button', fileLabel = '파일 선택', showTrailingButton = false, trailingLabel = '유효성 검사', onTrailingClick, showFocus = false, width, placeholder = 'Placeholder', disabled, id, className, style, onKeyDown, onClick, ...input }: LookupFieldProps) {
+export const LookupField = ds<HTMLInputElement, LookupFieldProps>(function LookupField({ value, defaultValue = '', onSearch, size = 'large', importance = 'none', invalid, state, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, actionType = 'icon', showActionButton, showSearchButton, actionLabel = 'Button', fileLabel = '파일 선택', showTrailingButton = false, trailingLabel = '유효성 검사', onTrailingClick, showFocus = false, width, placeholder = 'Placeholder', disabled, id, className, style, onKeyDown, onClick, ...input }: LookupFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const v = value ?? defaultValue;
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const forced: FieldState | undefined = state === 'selected' ? 'entered' : state;
   // 포커스 모양이 없는 필드라 focused는 넘기지 않는다 (포커스는 링으로만 보인다)
   const look = fieldLook({ state: forced, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: false, hover: it.hover, hasValue: !!v });
@@ -122,7 +122,7 @@ export function LookupField({ value, defaultValue = '', onSearch, size = 'large'
               }}
             >
               <input
-                {...input}
+                ref={ref} {...input}
                 id={fid}
                 data-part="value"
                 type="text"
@@ -167,7 +167,7 @@ export function LookupField({ value, defaultValue = '', onSearch, size = 'large'
       </div>
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 LookupField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', actionLabel: 'Button', fileLabel: '파일 선택', trailingLabel: '유효성 검사', value: '' }, samples: { selected: { defaultValue: 'Selected' }, readOnly: { defaultValue: 'Selected' }, disabled: { defaultValue: 'Selected' } } };

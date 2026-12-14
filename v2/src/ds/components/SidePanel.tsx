@@ -2,16 +2,19 @@
 // 머리(제목 · 배지(선택) · 닫기) + 세로로 스크롤되는 본문(content 슬롯, 스크롤바 선택) + 아래 버튼 영역(actions 슬롯).
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Side Panel › SidePanel (7916:479) · showScrollbar · showBadge, title, 슬롯 content · actions
 // 토큰: DS 컴포넌트 명세 sidePanel (side-panel-*, 배지 Badge basic highlight, 닫기 button-iconOnly plain medium, 스크롤바 scrollbar medium, 아래 버튼 button-action xlarge)
-// 포털 미리보기 안에 보이도록 화면 오른쪽에 고정(fixed)하지 않고 제자리에 그린다. 화면에 붙이는 위치는 쓰는 쪽이 정한다.
+// 기본은 포털 미리보기 안에 보이도록 제자리에 그린다(화면에 붙이는 위치는 쓰는 쪽이 정한다). portal을 켜면 화면 오른쪽에 고정되고
+// 열릴 때 패널로 포커스를 옮기며, 닫히면 열기 전 포커스로 돌려준다. 뒤 화면 조작을 막지 않으므로 포커스는 가두지 않는다(parts/Layer).
 import { useId } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { ContentPlaceholder, escToClose } from './Modal';
 import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
+import { useLayer } from '../parts/Layer';
+import type { LayerProps } from '../parts/Layer';
 
-export interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'content'> {
+export interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'content'>, Omit<LayerProps, 'trapFocus' | 'closeOnBackdrop'> {
   showScrollbar?: boolean;
   /** 제목 옆 배지 */
   showBadge?: boolean;
@@ -24,14 +27,16 @@ export interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   onClose?: () => void;
 }
 
-export function SidePanel({ showScrollbar = false, showBadge = false, title = 'Title', badgeLabel = 'Badge', content, actions, onClose, className, style, onKeyDown, ...rest }: SidePanelProps) {
+export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel({ showScrollbar = false, showBadge = false, title = 'Title', badgeLabel = 'Badge', content, actions, onClose, open, portal, initialFocus, restoreFocus, className, style, onKeyDown, ...rest }: SidePanelProps, ref) {
   const titleId = useId();
-  return (
+  const layer = useLayer(ref, { open, portal, initialFocus, restoreFocus }, { modal: false, onClose, showBackdrop: false, align: 'end' });
+  if (!layer.open) return null;
+  return layer.frame(
     <aside
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
-      {...rest}
+      ref={layer.ref} {...rest}
       className={`ds-side-panel__root${className ? ` ${className}` : ''}`}
       onKeyDown={(e) => {
         escToClose(onClose)(e);
@@ -49,6 +54,8 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
         // 모서리는 각지게 (Figma 2026-12 갱신에서 바깥 모서리 둥글기 삭제 · 화면 가장자리에 붙는 패널)
         background: tok('side-panel-color-bg-default'),
         boxShadow: tok('side-panel-shadow'),
+        // 화면 고정 층은 마우스를 통과시키므로 패널만 받는다
+        pointerEvents: layer.floating ? 'auto' : undefined,
         ...style,
       }}
     >
@@ -96,9 +103,10 @@ export function SidePanel({ showScrollbar = false, showBadge = false, title = 'T
           </>
         )}
       </div>
-    </aside>
+    </aside>,
+    (c) => c,
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 SidePanel.meta = { texts: { title: 'Title' }, fill: true };

@@ -3,7 +3,7 @@
 // 토큰: DS 컴포넌트 명세 chip (chip-filter-*). large 선택은 채움형(chip-filter-filled-selected-*), medium · small 선택은 기본형(chip-filter-selected-*)
 import { useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
-import { FocusRing, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export type FilterChipSelection = 'unselected' | 'selected';
 
@@ -28,11 +28,11 @@ const countColor = (on: boolean, off: boolean) => (on ? (off ? tok('color-t-blue
 
 const TEXT = { large: textStyle('font-label-14-500'), medium: textStyle('font-label-14-500'), small: textStyle('font-label-12-500') };
 
-export function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, showCount = false, count = '00', disabled, onClick, style, className, ...rest }: FilterChipProps) {
+export const FilterChip = ds<HTMLButtonElement, FilterChipProps>(function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, showCount = false, count = '00', disabled, onClick, style, className, ...rest }: FilterChipProps, ref) {
   const [inner, setInner] = useState<FilterChipSelection>(defaultSelection);
   const value = selection ?? inner;
   const on = value === 'selected';
-  const it = useInteraction();
+  const it = useInteraction(rest); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const off = disabled || state === 'disabled';
   const look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
   const filled = on && size === 'large';
@@ -43,7 +43,7 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
 
   return (
     <button
-      {...rest}
+      ref={ref} {...rest}
       type="button"
       data-part="root"
       aria-pressed={on}
@@ -91,7 +91,7 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
       {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-filter-focus-ring-radius')} /> : null}
     </button>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 FilterChip.meta = { texts: { label: 'Label', count: '00' } };

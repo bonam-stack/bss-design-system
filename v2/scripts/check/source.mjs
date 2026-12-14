@@ -55,7 +55,7 @@ export default function source() {
     const c = component(key);
     if (!c.figma?.componentKey) r.fail(`${key}: Figma 컴포넌트 키 없음`);
     const iface = (src.match(new RegExp(`export interface ${Comp}Props[\\s\\S]*?\\n}`)) || [''])[0];
-    const sig = (src.match(new RegExp(`export function ${Comp}\\(\\{([\\s\\S]*?)\\}\\s*:`)) || ['', ''])[1];
+    const sig = (src.match(new RegExp(`function ${Comp}\\(\\{([\\s\\S]*?)\\}\\s*:`)) || ['', ''])[1];
     for (const p of c.props || []) {
       if (p.type === 'slot' || p.type === 'instance') continue;
       if (!new RegExp(`\\b${p.name}\\??:`).test(iface)) { r.fail(`${key}: Figma 속성 ${p.name}(${p.type})가 코드 Props에 없음`); continue; }

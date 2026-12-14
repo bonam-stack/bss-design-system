@@ -2,7 +2,7 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Label › Label (9944:178) · emphasis 2, showRequired · label
 // 토큰: DS 컴포넌트 명세 fieldLabel (글자 field-label[-subtle]-color-fg-default, 별표 field-label-icon-*, 간격 field-label-space-gap)
 import type { LabelHTMLAttributes } from 'react';
-import { Icon, textStyle, tok, visuallyHidden } from '../shared';
+import { Icon, textStyle, tok, visuallyHidden, ds } from '../shared';
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   /** strong 기본 진한 글자 · subtle 회색 글자 */
@@ -12,11 +12,11 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   label?: string;
 }
 
-export function Label({ emphasis = 'strong', showRequired = false, label = 'Label', style, children, ...rest }: LabelProps) {
+export const Label = ds<HTMLLabelElement, LabelProps>(function Label({ emphasis = 'strong', showRequired = false, label = 'Label', style, children, ...rest }: LabelProps, ref) {
   return (
     <label
       data-part="label"
-      {...rest}
+      ref={ref} {...rest}
       data-emphasis={emphasis === 'subtle' ? 'subtle' : undefined}
       style={{
         display: 'inline-flex',
@@ -36,7 +36,7 @@ export function Label({ emphasis = 'strong', showRequired = false, label = 'Labe
       ) : null}
     </label>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Label.meta = { texts: { label: 'Label' } };

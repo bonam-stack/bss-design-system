@@ -6,7 +6,7 @@ import { useId } from 'react';
 import type { HTMLAttributes } from 'react';
 import { Button } from './Button';
 import { OverlayBackdrop, overlayBox, overlayTitle } from './Modal';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   showTitle?: boolean;
@@ -20,7 +20,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   showBackdrop?: boolean;
 }
 
-export function Alert({ showTitle = true, title = 'Title', message = 'Sample Text', actionLabel = 'Button', onConfirm, showBackdrop = false, className, style, ...rest }: AlertProps) {
+export const Alert = ds<HTMLDivElement, AlertProps>(function Alert({ showTitle = true, title = 'Title', message = 'Sample Text', actionLabel = 'Button', onConfirm, showBackdrop = false, className, style, ...rest }: AlertProps, ref) {
   const titleId = useId();
   const msgId = useId();
   return (
@@ -30,7 +30,7 @@ export function Alert({ showTitle = true, title = 'Title', message = 'Sample Tex
         aria-modal="true"
         aria-labelledby={showTitle ? titleId : undefined}
         aria-describedby={msgId}
-        {...rest}
+        ref={ref} {...rest}
         className={`ds-alert__root${className ? ` ${className}` : ''}`}
         style={{ ...overlayBox, width: tok('alert-size-width'), boxShadow: tok('alert-shadow'), ...style }}
       >
@@ -50,7 +50,7 @@ export function Alert({ showTitle = true, title = 'Title', message = 'Sample Tex
       </div>
     </OverlayBackdrop>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Alert.meta = { texts: { title: 'Title', message: 'Sample Text' } };

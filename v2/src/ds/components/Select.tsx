@@ -2,12 +2,13 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Select / Dropdown › Select (3053:37864) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showScrollbar · showFocus
 //        옵션 _Item/Select/Option (3082:38648) · selection 2 × size 3 × state 4, showFocus
 // 토큰: DS 컴포넌트 명세 select (칸 select-*, 색 field-*, 목록 select-list-*, 옵션 select-option-* · select-selected-option-*, 꺾쇠 button-icon-only-plain-*)
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, KeyboardEvent } from 'react';
-import { FocusRing, Icon, bool, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, bool, textStyle, tok, tokState, useInteraction, ds, useIsoLayoutEffect } from '../shared';
 import { FieldFrame, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 import { Scrollbar } from '../parts/Scrollbar';
+import { Layer, LAYER_Z, useAnchorRect } from '../parts/Layer';
 
 /** Figma state: open은 목록을 펼친 모양(코드 상태는 focus), selected는 값을 고른 모양(코드 상태는 default) */
 export type SelectState = 'default' | 'hover' | 'open' | 'selected' | 'readOnly' | 'disabled';
@@ -21,6 +22,8 @@ export interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   /** 고른 값. 주면 제어 컴포넌트 (onChange로 새 값을 받는다) */
   value?: string;
   defaultValue?: string;
+  /** 목록을 화면 위 레이어로 띄운다 (모달처럼 넘침을 자르는 상자 안에서 쓸 때). true면 document.body에, 요소를 넘기면 그 안에 (기본 false = 필드 아래 제자리) */
+  portal?: boolean | Element;
   onChange?: (value: string) => void;
   /** 옵션 목록 (글자만 주면 값 = 글자) */
   options?: (string | SelectOption)[];
@@ -56,7 +59,7 @@ const SCROLLBAR_PAD = 2;
 const OPTION_PAD = { large: tok('select-option-space-padding-x'), medium: tok('select-option-space-padding-x'), small: tok('select-small-option-space-padding-x') };
 const norm = (o: string | SelectOption): SelectOption => (typeof o === 'string' ? { value: o } : o);
 
-export function Select({ value, defaultValue = '', onChange, options = ['Option 1', 'Option 2', 'Option 3'], size = 'large', importance = 'none', invalid, state, readOnly, label = 'Label', showLabel = false, showRequired = false, placeholder = 'Placeholder', helperText = 'HelperText', showHelperText = false, showScrollbar = true, showFocus = false, width = 200, minWidth, valueText, disabled, id, className, style, onKeyDown, onClick, ...rest }: SelectProps) {
+export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value, defaultValue = '', onChange, options = ['Option 1', 'Option 2', 'Option 3'], size = 'large', importance = 'none', invalid, state, readOnly, label = 'Label', showLabel = false, showRequired = false, placeholder = 'Placeholder', helperText = 'HelperText', showHelperText = false, showScrollbar = true, showFocus = false, width = 200, minWidth, valueText, disabled, id, portal, className, style, onKeyDown, onClick, ...rest }: SelectProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -68,9 +71,10 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
   const [keyNav, setKeyNav] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLUListElement>(null);
+  const listBox = useRef<HTMLDivElement>(null);
   // 목록 스크롤바: 보이는 비율(%) · 스크롤 위치(%). 넘치지 않으면 null
   const [bar, setBar] = useState<{ ratio: number; pos: number } | null>(null);
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: rest.onFocus, onBlur: rest.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const list = options.map(norm);
 
   const off = disabled || state === 'disabled';
@@ -87,7 +91,8 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
   useEffect(() => {
     if (!openInner) return;
     const close = (e: MouseEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (root.current && !root.current.contains(t) && !listBox.current?.contains(t)) setOpen(false);
     };
     document.addEventListener('mousedown', close);
     return () => document.removeEventListener('mousedown', close);
@@ -140,7 +145,9 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
     if (over <= 1) return setBar(state === 'open' ? { ratio: (FIGMA_THUMB / Math.max(1, el.clientHeight - 2 * SCROLLBAR_PAD)) * 100, pos: 0 } : null);
     setBar({ ratio: (el.clientHeight / el.scrollHeight) * 100, pos: (el.scrollTop / over) * 100 });
   };
-  useLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state]);
+  useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state]);
+  // portal이면 필드의 화면 좌표 바로 아래에 띄운다
+  const anchor = useAnchorRect(root, open && !!portal);
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
@@ -164,7 +171,7 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
         pointer={it.pointer}
       >
         <button
-          {...rest}
+          ref={ref} {...rest}
           id={fid}
           data-part="selectBox"
           type="button"
@@ -212,16 +219,15 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
           </span>
         </button>
       </FieldFrame>
-      {open ? (
+      {open && (!portal || anchor) ? (
         // 목록은 필드(라벨 · 칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor)
+        <Layer portal={portal}>
         <div
+          ref={listBox}
           data-part="list"
+          data-ds-layer={portal ? '' : undefined}
           style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            right: 0,
-            zIndex: 10,
+            ...(portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, width: anchor.width, zIndex: LAYER_Z + 1 } : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
             display: 'flex',
             marginTop: tok('select-list-space-offset'),
             padding: `${tok('select-list-space-padding-y')} ${tok('select-list-space-padding-x')}`,
@@ -306,10 +312,11 @@ export function Select({ value, defaultValue = '', onChange, options = ['Option 
             />
           ) : null}
         </div>
+        </Layer>
       ) : null}
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Select.meta = {

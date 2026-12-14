@@ -2,7 +2,7 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Scrollbar › Scrollbar (5815:140) · direction 2 × size 2 × state 3
 // 토큰: DS 컴포넌트 명세 scrollbar (길 두께는 막대 두께의 2배: large 12 · medium 8)
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { tok, tokState, useInteraction } from '../shared';
+import { tok, tokState, useInteraction, ds } from '../shared';
 
 export interface ScrollbarProps extends HTMLAttributes<HTMLDivElement> {
   direction?: 'horizontal' | 'vertical';
@@ -25,8 +25,8 @@ const THUMB = { horizontal: { large: 85.1, medium: 61.2 }, vertical: { large: 53
 /** Figma 기본 길이 200 */
 const DEFAULT_LENGTH = `calc(${tok('size-40')} * 5)`;
 
-export function Scrollbar({ direction = 'horizontal', size = 'large', state, length, thumbRatio, position = 0, style, ...rest }: ScrollbarProps) {
-  const it = useInteraction();
+export const Scrollbar = ds<HTMLDivElement, ScrollbarProps>(function Scrollbar({ direction = 'horizontal', size = 'large', state, length, thumbRatio, position = 0, style, ...rest }: ScrollbarProps, ref) {
+  const it = useInteraction(rest); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const look = state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
   const h = direction === 'horizontal';
   const thick = tok(`scrollbar-${size}-size`);
@@ -38,7 +38,7 @@ export function Scrollbar({ direction = 'horizontal', size = 'large', state, len
     <div
       aria-hidden="true"
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       {...it.pointer}
       style={{
         boxSizing: 'border-box',
@@ -66,6 +66,6 @@ export function Scrollbar({ direction = 'horizontal', size = 'large', state, len
       </div>
     </div>
   );
-}
+});
 
 Scrollbar.meta = { texts: {} };

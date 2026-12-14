@@ -3,7 +3,7 @@
 // 크기 조절 손잡이는 Figma resizeHandle = Button type=iconPlain medium (읽기 전용 · 비활성은 state=disabled)
 import { useId, useState } from 'react';
 import type { TextareaHTMLAttributes } from 'react';
-import { bool, font, tok, useInteraction } from '../shared';
+import { bool, font, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { Scrollbar, scrollbarOverlay } from './Scrollbar';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
@@ -36,12 +36,12 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
 // 전체 높이 기본 · 최소 120 (DS 명세 · 크기 토큰 40 × 3)
 const MIN_H = `calc(${tok('size-40')} * 3)`;
 
-export function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps) {
+export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea({ value, defaultValue = '', onChange, importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showResizeHandle = true, showScrollbar = false, showFocus = false, width = `calc(${tok('size-40')} * 6)`, height, placeholder = 'Placeholder', maxLength, disabled, readOnly, id, className, style, ...input }: TextAreaProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
   const v = value ?? inner;
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -88,7 +88,7 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
       >
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex' }}>
           <textarea
-            {...input}
+            ref={ref} {...input}
             id={fid}
             value={v}
             maxLength={maxLength}
@@ -128,6 +128,6 @@ export function TextArea({ value, defaultValue = '', onChange, importance = 'non
       </div>
     </FieldFrame>
   );
-}
+});
 
 TextArea.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };

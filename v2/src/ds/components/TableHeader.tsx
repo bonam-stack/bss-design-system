@@ -3,7 +3,7 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Table › TableHeader (5088:6298) · showSecondLabel · showRequired · showInfo · showTopDivider, label · secondLabel
 // 토큰: table/formHeader/* · 글자색 table/header/color/fg/default · 글자 label/14/500 · 둘째 줄 label/13/400
 import type { HTMLAttributes } from 'react';
-import { Icon, textStyle, tok, visuallyHidden } from '../shared';
+import { Icon, textStyle, tok, visuallyHidden, ds } from '../shared';
 import { Button } from './Button';
 
 export interface TableHeaderProps extends HTMLAttributes<HTMLDivElement> {
@@ -21,13 +21,13 @@ export interface TableHeaderProps extends HTMLAttributes<HTMLDivElement> {
   width?: string;
 }
 
-export function TableHeader({ label = 'Header', secondLabel = 'SubText', showSecondLabel = true, showRequired = true, showInfo = false, onInfo, showTopDivider = false, width, style, ...rest }: TableHeaderProps) {
+export const TableHeader = ds<HTMLDivElement, TableHeaderProps>(function TableHeader({ label = 'Header', secondLabel = 'SubText', showSecondLabel = true, showRequired = true, showInfo = false, onInfo, showTopDivider = false, width, style, ...rest }: TableHeaderProps, ref) {
   const line = `${tok('table-border-width')} solid ${tok('table-form-header-color-border-default')}`;
   return (
     <div
       role="rowheader"
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         position: 'relative',
         boxSizing: 'border-box',
@@ -63,6 +63,6 @@ export function TableHeader({ label = 'Header', secondLabel = 'SubText', showSec
       {showTopDivider ? <span data-part="topDivider" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: tok('table-border-width'), background: tok('table-form-header-color-border-default') }} /> : null}
     </div>
   );
-}
+});
 
 TableHeader.meta = { texts: { label: 'Header', secondLabel: 'SubText' } };

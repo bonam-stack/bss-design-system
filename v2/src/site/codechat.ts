@@ -28,7 +28,7 @@ const SYSTEM = `당신은 BSS 디자인 시스템의 React 컴포넌트 파일 �
 사용자는 DS 담당자이며, 한국어로 고칠 점을 말합니다.
 
 파일 규칙 (어기면 포털 미리보기에서 돌지 않습니다):
-- 컴포넌트 이름과 export(export function <이름>)는 그대로 둡니다. <이름>.meta 줄도 그대로 둡니다.
+- 컴포넌트 이름과 export(export const <이름> = ds<요소, <이름>Props>(function <이름>({…}: <이름>Props, ref) {…}))는 그대로 둡니다. ref는 rest를 받는 요소에 그대로 붙입니다. <이름>.meta 줄도 그대로 둡니다.
 - import는 'react', '../shared', '../field', './다른컴포넌트'만 씁니다. 새 패키지를 가져오지 않습니다.
 - 스타일은 CSS 파일 없이 style 객체로 씁니다. 색 · 치수 · 글자는 tok('토큰-이름')으로 DS 디자인 토큰 이름만 씁니다. 헥스 색 · px 값을 코드에 적지 않습니다 (토큰 값은 tokens.css가 정합니다).
 - 실제 입력 요소(<input> · <button> · <textarea>)와 접근성 속성은 유지합니다.
@@ -103,7 +103,7 @@ export async function editWithChat(name: string, source: string, instruction: st
 const GEN = SYSTEM.replace('React 컴포넌트 파일 하나를 고치는', 'React 컴포넌트 파일 하나를 Figma 디자인을 보고 새로 만드는') + `
 
 새로 만들 때:
-- export function <이름>과 export interface <이름>Props를 만들고, 파일 끝에 <이름>.meta = { texts: { 글속성: '기본 글' } }를 둡니다.
+- export interface <이름>Props와 export const <이름> = ds<요소, <이름>Props>(function <이름>({…}: <이름>Props, ref) {…})를 만들고(ds는 '../shared'에서 가져옴, ref는 rest를 받는 요소에 붙임), 파일 끝에 <이름>.meta = { texts: { 글속성: '기본 글' } }를 둡니다.
 - Figma 변형 속성(variant)은 같은 이름의 문자열 유니언 속성으로, 불리언 · 글 속성도 같은 이름으로 받습니다. state 변형은 hover · pressed처럼 실제 상호작용으로 생기는 값이면 useInteraction으로 그립니다.
 - 크기 · 여백 · 색 · 모서리는 Figma 레이어에 연결된 변수에 맞는 토큰 이름을 tok('토큰-이름')으로 씁니다(값을 적지 않음). 글꼴은 font(종류, 크기, 굵기)를 씁니다.
 - 아래 예시 컴포넌트와 같은 방식(파일 머리 주석 · 속성 주석 · style 객체)으로 씁니다.`;

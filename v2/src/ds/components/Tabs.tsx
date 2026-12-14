@@ -5,7 +5,7 @@
 //   개수 배지는 Badge 컴포넌트 type=count small subtle (선택 highlight · 선택 안 됨 neutral)
 import { useState } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { Badge } from './Badge';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
@@ -144,7 +144,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
   );
 }
 
-export function Tabs({ type = 'underline', size = 'large', items, value, defaultValue, onValueChange, state, showFocus = false, showCount, className, style, ...aria }: TabsProps) {
+export const Tabs = ds<HTMLDivElement, TabsProps>(function Tabs({ type = 'underline', size = 'large', items, value, defaultValue, onValueChange, state, showFocus = false, showCount, className, style, ...aria }: TabsProps, ref) {
   const list = items ?? SAMPLE[type];
   const sz = fixSize(type, size);
   const [inner, setInner] = useState(defaultValue ?? list[0]?.value ?? '');
@@ -172,7 +172,7 @@ export function Tabs({ type = 'underline', size = 'large', items, value, default
   };
 
   return (
-    <div
+    <div ref={ref}
       role="tablist"
       aria-label={aria['aria-label']}
       aria-orientation="horizontal"
@@ -184,7 +184,7 @@ export function Tabs({ type = 'underline', size = 'large', items, value, default
       ))}
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Tabs.meta = { texts: {} };

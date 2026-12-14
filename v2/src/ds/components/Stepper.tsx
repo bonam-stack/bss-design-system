@@ -3,7 +3,7 @@
 // 토큰: DS 컴포넌트 명세 stepper (칸 stepper-*, 색 field-*, −/+ 버튼은 Button type=iconPlain), 숫자는 font-label-[크기]-400 + tabular-nums
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, textStyle, tok, useInteraction } from '../shared';
+import { bool, textStyle, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -55,7 +55,7 @@ function StepButton({ icon, label, size, off, onClick }: { icon: string; label: 
   );
 }
 
-export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, suffix = '', disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: StepperProps) {
+export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, suffix = '', disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: StepperProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -68,7 +68,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
     if (value === undefined) setInner(next);
     if (next !== n) onChange?.(next);
   };
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const off = disabled || state === 'disabled';
   const ro = readOnly || state === 'readOnly';
   const look = fieldLook({ state: state as FieldState | undefined, disabled: off, readOnly: ro, focused: it.focused, hover: it.hover, hasValue: true });
@@ -121,7 +121,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
         <StepButton icon="line/minus" label="줄이기" size={size} off={locked || n <= min} onClick={() => set(n - step)} />
         <span style={{ flex: width === undefined ? '0 0 auto' : '1 1 0', minWidth: 0, display: 'flex', justifyContent: 'center', padding: `0 ${tok(`stepper-${size}-input-space-padding-x`)}` }}>
           <input
-            {...input}
+            ref={ref} {...input}
             id={fid}
             type="text"
             inputMode="numeric"
@@ -153,7 +153,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
             }}
             onBlur={(e) => {
               commit();
-              it.focus.onBlur();
+              it.focus.onBlur(e);
               onBlur?.(e);
             }}
             style={{ ...bareInput, width: width === undefined ? `${Math.max(1, text.length) + (suffix ? 0.5 : 0)}ch` : '100%', textAlign: 'center', cursor: off ? 'not-allowed' : undefined }}
@@ -163,7 +163,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
       </div>
     </FieldFrame>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Stepper.meta = { texts: { label: 'Label', helperText: 'HelperText' } };

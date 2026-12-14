@@ -2,13 +2,16 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Modal › Modal (3863:861) · size 3 (small 720 · medium 960 · large 1280), showClose · showAction · showBadge · showGuide · showHeaderActions · showContentPadding, title · guide, 슬롯 content · headerActions · leadingActions · trailingActions
 // 구조(2026-12 갱신): header(제목 · 배지 · 안내 · 헤더 액션 · 닫기, 아래 구분선) / 본문(기본 여백 없음) / footer(위 구분선, 버튼 large)
 // 토큰: DS 컴포넌트 명세 modal (overlay-* 공통 바탕 · 모서리 · 여백, modal-<size>-size-width, modal-content/footer-space-gap, modal-shadow)
-// 포털 미리보기 안에 보이도록 화면에 고정(fixed · portal)하지 않고 제자리에 그린다. 뒤 배경(Dim)은 showBackdrop으로 함께 그린다.
+// 기본은 포털 미리보기 안에 보이도록 제자리에 그린다(뒤 배경(Dim)은 showBackdrop). 실제 화면에서는 portal을 켜면 화면 위 레이어로 뜨고
+// 포커스를 안에 가두며, 닫히면 열기 전 포커스로 돌려준다(parts/Layer).
 import type { CSSProperties, HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { useId } from 'react';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Stepper } from './Stepper';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
+import { useLayer } from '../parts/Layer';
+import type { LayerProps } from '../parts/Layer';
 
 export type ModalSize = 'small' | 'medium' | 'large';
 
@@ -16,7 +19,7 @@ export type ModalSize = 'small' | 'medium' | 'large';
 const SAMPLE_HEIGHT: Record<ModalSize, number> = { small: 450, medium: 450, large: 638 };
 export const VIEWER_SAMPLE_HEIGHT = SAMPLE_HEIGHT.large;
 
-export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'> {
+export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'>, LayerProps {
   size?: ModalSize;
   /** 제목 오른쪽 닫기 버튼 */
   showClose?: boolean;
@@ -44,7 +47,7 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   trailingActions?: ReactNode;
   /** 닫기 버튼 · Esc */
   onClose?: () => void;
-  /** 뒤 배경(Dim)을 함께 그린다 (Figma 컴포넌트에는 없고 Usage Examples 배경) */
+  /** 뒤 배경(Dim)을 함께 그린다 (Figma 컴포넌트에는 없고 Usage Examples 배경). 기본: 제자리면 끔, portal이면 켬 */
   showBackdrop?: boolean;
 }
 
@@ -132,17 +135,18 @@ function SampleHeaderActions() {
   );
 }
 
-export function Modal({ size = 'small', showClose = true, showAction = true, title = 'Title', showBadge = false, badgeLabel = 'Badge', showGuide = false, guide = 'Ctrl + 마우스 휠로 표 확대/축소', showHeaderActions = true, headerActions, showContentPadding = false, content, leadingActions, trailingActions, onClose, showBackdrop = false, className, style, onKeyDown, ...rest }: ModalProps) {
+export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'small', showClose = true, showAction = true, title = 'Title', showBadge = false, badgeLabel = 'Badge', showGuide = false, guide = 'Ctrl + 마우스 휠로 표 확대/축소', showHeaderActions = true, headerActions, showContentPadding = false, content, leadingActions, trailingActions, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest }: ModalProps, ref) {
   const titleId = useId();
+  const layer = useLayer(ref, { open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop }, { modal: true, onClose, showBackdrop });
   // headerActions · guide는 Figma size=large에만 있다
   const large = size === 'large';
-  return (
-    <OverlayBackdrop on={showBackdrop}>
+  if (!layer.open) return null;
+  return layer.frame(
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        {...rest}
+        ref={layer.ref} {...rest}
         className={`ds-modal__root${className ? ` ${className}` : ''}`}
         onKeyDown={(e) => {
           escToClose(onClose)(e);
@@ -215,10 +219,10 @@ export function Modal({ size = 'small', showClose = true, showAction = true, tit
             </div>
           </div>
         ) : null}
-      </div>
-    </OverlayBackdrop>
+      </div>,
+    (c) => <OverlayBackdrop on={!!showBackdrop}>{c}</OverlayBackdrop>,
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Modal.meta = { texts: { title: 'Title', badgeLabel: 'Badge', guide: 'Ctrl + 마우스 휠로 표 확대/축소' } };
