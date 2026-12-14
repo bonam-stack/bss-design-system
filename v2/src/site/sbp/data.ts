@@ -28,6 +28,24 @@ export const sbPattern = (route: string) => (route.startsWith('sbp-') ? sbPatter
 /** 왼쪽 목록 묶음 순서 (원본 순서) */
 export const sbCategories = [...new Set(sbPatterns.map((p) => p.category))];
 
+/**
+ * 패턴의 블록 성격: SB 블록(GNB · LNB …)과 같은 분류(store BLOCK_TYPES)에 넣어 SB라이브러리 › 블록 › 기능 블록 아래에 함께 둔다.
+ * Storyboard 카테고리 → 성격. 페이지 헤더 · 안내 중 콘텍스트 바는 앱 구조, 폼 · 입력 중 상세정보는 컨텐트(b-detail-info와 같음).
+ */
+const TYPE_OF_CATEGORY: Record<string, string> = {
+  '영역·레이아웃': '컨텐트',
+  '페이지 헤더·안내': '화면 머리',
+  '액션': '컨텐트 유틸리티',
+  '폼·입력': '컨텐트 본문',
+  '검색·조회조건': '조회조건',
+  '테이블': '컨텐트 본문',
+  '탭': '컨텐트',
+  '스테이터스 바': '컨텐트 유틸리티',
+  '팝업·사이드 패널': '오버레이',
+  '피드백': '오버레이',
+};
+export const sbBlockType = (p: SbPattern) => (p.id.startsWith('contextbar_') ? '앱 구조' : p.id === 'detail_info' ? '컨텐트' : TYPE_OF_CATEGORY[p.category] || '컨텐트');
+
 let full: Promise<Record<string, SbSection[]>> | null = null;
 export const loadSections = () =>
   (full ??= import('../../../catalog/sb-patterns-full.json').then((m) => Object.fromEntries((m.default as { patterns: { id: string; sections: SbSection[] }[] }).patterns.map((p) => [p.id, p.sections]))));

@@ -159,7 +159,7 @@ export function App() {
   else if (route === 'sb-map') redirect = 'ds-map';
   else if (route === 'ds-map') page = <DsMapPage />;
   else if (sbPattern(route)) {
-    // SB라이브러리 › 블록 › 등록 UI 패턴
+    // SB라이브러리 › 블록 › 기능 블록 (Storyboard 등록 UI 패턴)
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;
     withUpdated = true;
   }

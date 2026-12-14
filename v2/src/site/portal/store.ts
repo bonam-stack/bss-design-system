@@ -49,7 +49,7 @@ const SB_DOMAIN = (sbMap as { sbBlocks: Record<string, SbDomain> }).sbBlocks;
 export const sbDomain = (i: { kind: string; code: string; domain?: SbDomain }): SbDomain | null => (i.kind !== 'block' ? null : SB_DOMAIN[i.code] || (/^tb-/.test(i.code) ? i.domain || 'func' : null));
 export const isSb = (i: { kind: string; code: string }) => !!sbDomain(i);
 /** 블록 성격 (슬롯 · 모듈 정의 이름 기준). 공통 · 기능 · BO 블록이 같은 분류를 써서 서로 비교 · 승격 판단을 한다 */
-export const BLOCK_TYPES = ['앱 구조', '화면 머리', '조회조건', '컨텐트', '컨텐트 본문', '컨텐트 유틸리티', '노드'] as const;
+export const BLOCK_TYPES = ['앱 구조', '화면 머리', '조회조건', '컨텐트', '컨텐트 본문', '컨텐트 유틸리티', '오버레이', '노드'] as const;
 const BLOCK_TYPE: Record<string, (typeof BLOCK_TYPES)[number]> = {
   'b-gnb': '앱 구조', 'b-lnb': '앱 구조', 'b-context-bar': '앱 구조',
   'b-top': '화면 머리', 'b-callout': '화면 머리',

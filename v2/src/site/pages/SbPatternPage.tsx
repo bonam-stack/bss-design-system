@@ -1,10 +1,10 @@
-// SB라이브러리 › 블록 › 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
+// SB라이브러리 › 블록 › 기능 블록의 Storyboard 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbPatterns, sbRoute } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
@@ -233,7 +233,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   const noDs = comps.filter((c) => { const k = dsCode(c); return !k || !P.item(k); });
   return (
     <>
-      <Head eyebrow={`SB라이브러리 · 블록 · 등록 UI 패턴 · ${p.category}`} title={p.id} lead={p.summary} />
+      <Head eyebrow={`SB라이브러리 · 블록 · 기능 블록 · ${sbBlockType(p)}`} title={p.id} lead={p.summary} />
       {noDs.length ? (
         <p className="sbp-nods">
           <b>DS에 없는 컴포넌트</b>
