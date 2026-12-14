@@ -122,6 +122,45 @@ function DsComp({ name }: { name: string }) {
   );
 }
 
+/** 쓰는 DS 컴포넌트를 성격별로 묶는다 (필드 · 선택 · 칩 …). 순서는 화면을 짜는 순서에 가깝게 */
+const COMP_GROUPS = ['버튼', '필드', '선택', '칩', '테이블 · 데이터', '내비게이션', '컨테이너', '피드백', '기타'] as const;
+function compGroup(name: string): (typeof COMP_GROUPS)[number] {
+  const code = dsCode(name);
+  const it = code ? P.item(code) : null;
+  const n = (it?.name || name).toLowerCase();
+  if (/chip|^tag$/.test(n)) return '칩';
+  if (/field|^select$|textarea|text-area|^label$|helpertext|helper-text|datepicker|calendar|stepper/.test(n)) return '필드';
+  if (/checkbox|radio|switch/.test(n)) return '선택';
+  if (/^button/.test(n)) return '버튼';
+  if (/grid|table|dataitem/.test(n)) return '테이블 · 데이터';
+  const g = (it as { group?: string } | null)?.group || '';
+  if (g === '내비게이션') return '내비게이션';
+  if (g === '컨테이너') return '컨테이너';
+  if (g.startsWith('피드백')) return '피드백';
+  if (/badge|alert|toast|snackbar|callout|skeleton/.test(n)) return '피드백';
+  if (/tabs|breadcrumb|pagination/.test(n)) return '내비게이션';
+  if (/modal|dialog|panel|accordion|divider|scrollbar/.test(n)) return '컨테이너';
+  return '기타';
+}
+
+function CompGroups({ comps }: { comps: string[] }) {
+  const by = new Map<string, string[]>();
+  comps.forEach((c) => {
+    const g = compGroup(c);
+    by.set(g, [...(by.get(g) || []), c]);
+  });
+  return (
+    <span className="sbp-cgrp">
+      {COMP_GROUPS.filter((g) => by.has(g)).map((g) => (
+        <span key={g} className="sbp-cgrp-row">
+          <span className="sbp-cgrp-k">{g}</span>
+          <span className="sbp-chips">{by.get(g)!.map((c) => <DsComp key={c} name={c} />)}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function SbPatternPage({ p }: { p: SbPattern }) {
   const [secs, setSecs] = useState<SbSection[] | null>(null);
   useEffect(() => {
@@ -263,7 +302,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         <dt>바탕 DS</dt>
         <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
         <dt>쓰는 DS 컴포넌트</dt>
-        <dd>{comps.length ? <span className="sbp-chips">{comps.map((c) => <DsComp key={c} name={c} />)}</span> : '없음 (다른 SB 블록을 조합)'}</dd>
+        <dd>{comps.length ? <CompGroups comps={comps} /> : '없음 (다른 SB 블록을 조합)'}</dd>
         {p.subpatterns.length ? (
           <>
             <dt>안에 넣는 SB 블록</dt>
