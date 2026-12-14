@@ -87,6 +87,18 @@
       "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
     },
     {
+      "code": "c-callout",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
+    },
+    {
+      "code": "c-toast",
+      "flag": "new",
+      "at": "2026-12-01",
+      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
+    },
+    {
       "code": "c-search-field",
       "flag": "new",
       "at": "2026-12-01",
@@ -259,6 +271,12 @@
       "flag": "updated",
       "at": "2026-12-04",
       "note": "Figma 갱신 반영: new 배지(고정 폭 · strong) 앞 아이콘 기본값 트로피"
+    },
+    {
+      "code": "c-snackbar",
+      "flag": "updated",
+      "at": "2026-12-04",
+      "note": "Figma 갱신 반영: type 변형(status · basic) · basic 설명 문구(message)"
     },
     {
       "code": "sbp-layout_content_basic",
@@ -727,24 +745,6 @@
       "flag": "updated",
       "at": "2026-12-14",
       "note": "RadioGroup을 Radio 페이지에서 함께 보기: 미리보기 위에서 Radio · RadioGroup을 골라 본다 (왼쪽 메뉴는 Radio 하나)"
-    },
-    {
-      "code": "c-callout",
-      "flag": "updated",
-      "at": "2026-12-14",
-      "note": "컴포넌트 묶음을 '피드백'에서 '피드백·알림'으로 통일 (컴포넌트 목록에 같은 묶음이 둘로 나뉘어 보이던 것)"
-    },
-    {
-      "code": "c-toast",
-      "flag": "updated",
-      "at": "2026-12-14",
-      "note": "컴포넌트 묶음을 '피드백'에서 '피드백·알림'으로 통일 (컴포넌트 목록에 같은 묶음이 둘로 나뉘어 보이던 것)"
-    },
-    {
-      "code": "c-snackbar",
-      "flag": "updated",
-      "at": "2026-12-14",
-      "note": "컴포넌트 묶음을 '피드백'에서 '피드백·알림'으로 통일 (컴포넌트 목록에 같은 묶음이 둘로 나뉘어 보이던 것)"
     }
   ]
 }
