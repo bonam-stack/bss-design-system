@@ -166,8 +166,8 @@ function solve(ctx: Ctx, vals: (string | undefined)[], make: (inner: Expr, state
     if (idx.every((i) => { const pv = String(ctx.variants[i].props[p.name]); if (byVal.has(pv) && byVal.get(pv) !== vals[i]) return false; byVal.set(pv, vals[i]!); return true; }))
       return make(`(${q(Object.fromEntries(byVal))} as Record<string, string>)[${idOf(ctx, p)}]`, false);
   }
-  // 3) 속성 하나로 나눠 각 묶음을 다시 묶는다 (두 단계까지)
-  if (depth >= 2) {
+  // 3) 속성 하나로 나눠 각 묶음을 다시 묶는다 (엄격하게는 두 단계, 느슨하게는 세 단계까지 — 한 변형만 변수가 빠진 묶음이 통째로 다수결로 묻히지 않게)
+  if (depth >= (loose ? 3 : 2)) {
     if (!loose) return null;
     // 속성 하나로 값이 거의 갈리면(튀는 변형 몇 개만 다름) 그 속성 표를 다수결로
     let bestTable: { p: Ctx['vprops'][number]; table: Map<string, string>; miss: number[] } | null = null;

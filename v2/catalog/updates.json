@@ -661,6 +661,84 @@
       "flag": "new",
       "at": "2026-12-10",
       "note": "매핑표(2뎁스, 거버넌스 옆) · DS라이브러리 중심: 컴포넌트 · 블록마다 DS라이브러리 있음/없음(포털 주소 · Figma 컴포넌트 키) · SB라이브러리 있음/없음(SB 블록 주소) · 사용 안내 · AI 설명글(AI가 읽기 쉽게: 용도 · 자리 · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때(대신 쓸 코드) · 지킬 것 · 하지 말 것, 빈 항목은 정리 전, 주소는 #코드). AI는 md 파일이 아니라 브라우저로 이 화면을 가장 먼저 본다(표 위 'AI가 읽는 법', 줄은 블록 → 컴포넌트 묶음 → SB에만 순서, 빈 항목은 끝에 정리 전 한 줄). AI 규칙 묶음 llms.txt가 이 주소를 가리킨다"
+    },
+    {
+      "code": "button",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "text 버튼: size large(label 16/500 · 아이콘 20) · medium(label 14/400 · 아이콘 16) × appearance strong · subtle (+ medium accent). 예전 base · fixed는 subtle · medium (Figma v2.0.1 · 2026-12 갱신)"
+    },
+    {
+      "code": "modal",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "구조 갱신: 헤더(제목 · 배지 showBadge · 안내 showGuide · 헤더 액션 showHeaderActions(large) · 닫기, 아래 구분선) / 본문(기본 여백 없음, showContentPadding으로 24) / 아래 영역(위 구분선, 버튼 large)"
+    },
+    {
+      "code": "radio",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showDescription · description: 라벨 오른쪽 설명 문구(large label/14/600 · medium label/13/500, 회색, 라벨과 간격 4)"
+    },
+    {
+      "code": "radio-group",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showLabel: 위에 라벨(Label subtle), 라벨–라디오 간격 large 12 · medium 8"
+    },
+    {
+      "code": "text-field",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showModifiedMark(왼쪽 위 빨간 모서리) · showModifiedFill(주황 바탕 · 테두리) 수정 표시, showErrorIcon(오류일 때 default · hover 칸 오른쪽 info 아이콘, 기본 켬)"
+    },
+    {
+      "code": "search-field",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showTrailingButton: 칸 오른쪽 검색 버튼(Button square primary, 칸과 같은 size), 칸–버튼 간격 8"
+    },
+    {
+      "code": "lookup-field",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "actionType=file 추가: 왼쪽 파일 선택 버튼(square secondary · 업로드 아이콘), showTrailingButton으로 오른쪽 유효성 검사 버튼(square primary). 전체 폭 400"
+    },
+    {
+      "code": "grid-header",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "content=empty(빈 칸 40) · showTrailingDivider(오른쪽 세로 구분선) 추가"
+    },
+    {
+      "code": "filter-chip",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showCount: medium 라벨 뒤 숫자(라벨–숫자 간격 4, 선택 브랜드색 · 안 선택 기본 글자색)"
+    },
+    {
+      "code": "accordion",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "showDivider: 아래 구분선 켜기/끄기(기본 켬, 높이는 그대로)"
+    },
+    {
+      "code": "tabs",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "underline 탭 항목 leadingIcon: 라벨 앞 아이콘(large 20 · medium 16, 간격 4)"
+    },
+    {
+      "code": "side-panel",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "헤더 아래 1px 구분선(gray 300) 추가"
+    },
+    {
+      "code": "stepper",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "suffix: 숫자 뒤 단위 글자(예: 100%), 모달 헤더 액션의 확대 비율에 씀"
     }
   ]
 }

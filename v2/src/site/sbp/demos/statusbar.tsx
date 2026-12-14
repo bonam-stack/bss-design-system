@@ -4,7 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FC, ReactNode, UIEvent } from 'react';
 import { Badge, Button, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Pagination, PaginationPage, Scrollbar, Select, Skeleton, Switch, tok } from '../../../ds';
 import type { GridCellProps } from '../../../ds';
-import { Card, Row, Text } from '../kit';
+import { Card, Row, Text, useTableEdge } from '../kit';
 import { Try } from './kit';
 
 // ---------- 공통 도우미 (previews/table.tsx의 스테이터스 바 조각과 같은 모양) ----------
@@ -150,8 +150,9 @@ const emptyRow = (cols: GCol[], text: string): ReactNode[][] => [
 
 /** 그리드 표 한 벌. 머리 행은 스크롤해도 위에 붙어 있다 */
 function Grid({ cols, rows }: { cols: GCol[]; rows: ReactNode[][] }) {
+  const [edgeRef, edge] = useTableEdge();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), minWidth: 0 }}>
+    <div ref={edgeRef} style={{ display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), minWidth: 0, ...edge }}>
       {cols.map((c, i) => (
         <GridHeader key={`h${i}`} label={c.label} align={c.align ?? 'left'} showSort={false} showLeadingSpace={i === 0} showTrailingSpace={i === cols.length - 1} width="100%" style={{ position: 'sticky', top: 0, zIndex: 1 }} />
       ))}

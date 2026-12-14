@@ -980,7 +980,8 @@ export type Flag = 'new' | 'updated';
 const UPD = updatesData as { days: number; items: { code: string; flag: Flag; at: string; note?: string }[] };
 /** 최근 고친 항목의 표시. at부터 days일이 지나면 없다 */
 export function flagOf(code: string): { flag: Flag; at: string; note?: string } | null {
-  const u = UPD.items.find((x) => x.code === code);
+  // 같은 코드가 여러 줄이면 가장 최근 줄
+  const u = UPD.items.filter((x) => x.code === code).sort((a, b) => b.at.localeCompare(a.at))[0];
   if (!u) return null;
   const age = (Date.now() - new Date(`${u.at}T00:00:00+09:00`).getTime()) / 86400000;
   return age >= 0 && age < UPD.days ? u : null;

@@ -29,7 +29,7 @@ import {
 } from '../../../ds';
 import type { CheckboxSelection, GridCellProps } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
-import { Card, Mock, N, Row, Slot, Stack, Text, useCases } from '../kit';
+import { Card, Mock, N, Row, Slot, Stack, Text, useCases, useTableEdge } from '../kit';
 
 // ---------- 공통 도우미 (overlay.tsx와 같은 방식) ----------
 
@@ -223,8 +223,9 @@ function Table({ cols, rows, marks, extra, style }: { cols: Col[]; rows: RowDef[
   };
   // 행 수를 명시해 둔다: Area의 row '1 / -1'(마지막 줄까지)이 자동 생성 행에서도 맞게
   const lines = 1 + rows.length + Object.keys(extra ?? {}).length;
+  const [edgeRef, edge] = useTableEdge();
   return (
-    <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), gridTemplateRows: `repeat(${lines}, auto)`, minWidth: 0, ...style }}>
+    <div ref={edgeRef} style={{ position: 'relative', display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), gridTemplateRows: `repeat(${lines}, auto)`, minWidth: 0, ...edge, ...style }}>
       {cols.map((c, i) => (
         <Fragment key={`h${i}`}>{c.head ?? <GridHeader data-col={c.label} label={c.label} align={c.align ?? 'left'} showSort={!!c.sort} showInfo={!!c.info} showLeadingSpace={i === 0} showTrailingSpace={i === last} width="100%" />}</Fragment>
       ))}

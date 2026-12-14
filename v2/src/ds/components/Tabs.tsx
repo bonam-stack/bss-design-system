@@ -5,7 +5,7 @@
 //   개수 배지는 Badge 컴포넌트 type=count small subtle (선택 highlight · 선택 안 됨 neutral)
 import { useState } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
-import { FocusRing, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
 import { Badge } from './Badge';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
@@ -17,6 +17,8 @@ export interface TabItem {
   label: string;
   /** 개수 배지 숫자 (underline에서 showCount일 때) */
   count?: string | number;
+  /** underline: 라벨 앞 아이콘 (Figma _Item/Tabs/Underline showLeadingIcon, 예: 잠금. icons/svg 아래 이름, 색은 라벨과 같음) */
+  leadingIcon?: string;
   disabled?: boolean;
 }
 
@@ -134,6 +136,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
         ...box,
       }}
     >
+      {type === 'underline' && item.leadingIcon ? <Icon name={item.leadingIcon} size={size === 'large' ? tok('size-icon-large') : tok('size-icon-medium')} /> : null}
       <span data-part="label" style={{ ...text, whiteSpace: 'nowrap' }}>{item.label}</span>
       {type === 'underline' && showCount && item.count !== undefined ? <Badge data-part="countBadge" type="count" size="small" emphasis="subtle" tone={selected ? 'highlight' : 'neutral'} state={off ? 'disabled' : 'default'} count={String(item.count)} style={{ fontVariantNumeric: 'tabular-nums' }} /> : null}
       {(showFocus && selected) || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}

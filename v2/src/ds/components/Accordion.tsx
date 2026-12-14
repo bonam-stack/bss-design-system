@@ -1,5 +1,5 @@
 // Accordion: 제목 줄(머리)을 눌러 내용을 펼치고 접는다. 머리는 실제 <button aria-expanded>다.
-// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Accordion / Collapse › Accordion (8544:2786) · type 3 × size × listState 2, content 슬롯
+// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Accordion / Collapse › Accordion (8544:2786) · type 3 × size × listState 2, content 슬롯 · showDivider(아래 구분선, 기본 켬 · text에는 없음)
 //        머리 _Item/Accordion/Header (9843:1138) · state 4, showFocus · showBadge · title
 // 토큰: DS 컴포넌트 명세 accordion-basic · accordion-compact · accordion-text (공통 accordion-color-* · accordion-header-color-*)
 import { useId, useState } from 'react';
@@ -24,6 +24,8 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   /** 포커스 링을 늘 표시 (키보드 포커스 때는 자동으로 표시) */
   showFocus?: boolean;
   showBadge?: boolean;
+  /** 아래 구분선 (Figma divider, 칸 맨 아래에 겹쳐 높이는 그대로). basic · compact */
+  showDivider?: boolean;
   title?: string;
   /** 배지 글자 (showBadge) */
   badgeLabel?: string;
@@ -37,7 +39,7 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
 
 const TITLE = { 'basic-large': 'font-title-16-700', 'basic-medium': 'font-title-14-700', compact: 'font-label-14-600', text: 'font-label-14-400' };
 
-export function Accordion({ type = 'basic', size = 'large', listState, defaultListState = 'collapsed', onListStateChange, state, showFocus = false, showBadge = false, title = 'Title', badgeLabel = 'Badge', disabled, children, width, style, ...rest }: AccordionProps) {
+export function Accordion({ type = 'basic', size = 'large', listState, defaultListState = 'collapsed', onListStateChange, state, showFocus = false, showBadge = false, showDivider = true, title = 'Title', badgeLabel = 'Badge', disabled, children, width, style, ...rest }: AccordionProps) {
   const [inner, setInner] = useState<AccordionListState>(defaultListState);
   const value = listState ?? inner;
   const open = value === 'expanded';
@@ -88,7 +90,7 @@ export function Accordion({ type = 'basic', size = 'large', listState, defaultLi
         boxSizing: 'border-box',
         width: type === 'text' ? undefined : width ?? `calc(${tok('size-40')} * 10)`,
         background: type === 'text' ? undefined : tok('accordion-color-bg-default'),
-        borderBottom: type === 'text' ? undefined : `${tok('accordion-border-width')} solid ${tok('accordion-color-border-default')}`,
+        boxShadow: type === 'text' || !showDivider ? undefined : `inset 0 calc(-1 * ${tok('accordion-border-width')}) 0 ${tok('accordion-color-border-default')}`,
         ...style,
       }}
     >

@@ -1,5 +1,6 @@
 // Button: 실제 <button>. type 5종(square · round · icon · iconPlain · text) × appearance × size × state.
-// Figma: BSS DS Library v2.0 ❖ Button (appearance · showLeadingIcon · showTrailingIcon · showUnderline · showFocus · label)
+// Figma: BSS DS Library v2.0.1 ❖ Button (type → size → appearance → state · showLeadingIcon · showTrailingIcon · showUnderline · showFocus · label)
+// text(2026-12 갱신): size large(label/16/500 · 아이콘 20) · medium(label/14/400 · 아이콘 16) × appearance strong · subtle (+ medium accent). 예전 base · fixed = subtle · medium
 import type { ButtonHTMLAttributes, CSSProperties } from 'react';
 import { FocusRing, Icon, font, tok, tokState, useInteraction } from '../shared';
 
@@ -9,11 +10,11 @@ type Size = 'xlarge' | 'large' | 'medium' | 'small' | 'fixed';
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   /** square 기본 버튼 · round 알약형 · icon 테두리 아이콘 · iconPlain 아이콘만 · text 글자 링크형 */
   type?: 'square' | 'round' | 'icon' | 'iconPlain' | 'text';
-  /** square: primary · secondary · base · accent · danger / round · icon: base · accent · danger / text: base · accent */
-  appearance?: 'primary' | 'secondary' | 'base' | 'accent' | 'danger';
+  /** square: primary · secondary · base · accent · danger / round · icon: base · accent · danger / text: strong · subtle · accent(medium) (예전 base = subtle) */
+  appearance?: 'primary' | 'secondary' | 'base' | 'accent' | 'danger' | 'strong' | 'subtle';
   /** @deprecated 예전 이름. Figma에서 appearance로 바뀌었다 */
   variants?: ButtonProps['appearance'];
-  /** square: xlarge~small / round · icon · iconPlain: large~small / text: fixed */
+  /** square: xlarge~small / round · icon · iconPlain: large~small / text: large · medium (예전 fixed = medium, 비우면 medium) */
   size?: Size;
   /** 모양을 이 상태로 고정 (문서 예시용) */
   state?: Look;
@@ -40,7 +41,7 @@ export function Button({ type = 'square', appearance, variants: legacy, size = '
   const variants = appearance ?? legacy ?? 'base';
   const off = disabled || state === 'disabled';
   const look: Look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
-  const sz = (type === 'text' ? 'fixed' : type !== 'square' && size === 'xlarge' ? 'large' : size) as Size;
+  const sz = (type === 'text' ? (size === 'large' ? 'large' : 'medium') : type !== 'square' && size === 'xlarge' ? 'large' : size) as Size;
 
   let box: CSSProperties = {};
   let fg = '';
@@ -88,17 +89,28 @@ export function Button({ type = 'square', appearance, variants: legacy, size = '
     }
     content = <Icon name={icon} size={tok(`button-icon-only-${sz}-icon-size`)} />;
   } else {
-    const v = variants === 'accent' ? 'accent' : 'base';
-    fg = tok(v === 'accent' ? `button-text-color-fg-${look}` : `button-text-base-color-fg-${look}`);
-    box = { gap: tok('button-text-space-gap'), minHeight: tok('font-label-14-400-line-height'), background: tok('button-text-color-bg-default'), color: fg };
+    // text: strong · subtle · accent. 예전 base는 subtle. accent는 medium에만 있다
+    const v = variants === 'accent' ? 'accent' : variants === 'strong' ? 'strong' : 'subtle';
+    const large = sz === 'large';
+    // medium subtle · accent는 DS 토큰(button-text-base-* · button-text-*), strong · large subtle은 DS 전달본에 토큰이 아직 없어 Figma 색(회색 단계)을 쓴다
+    const GRAY = { strong: { default: 'color-gray-900', hover: 'color-gray-800', pressed: 'color-gray-700' }, subtle: { default: 'color-gray-600', hover: 'color-gray-700', pressed: 'color-gray-800' } } as const;
+    if (look === 'disabled') fg = tok('button-text-color-fg-disabled');
+    else if (v === 'accent') fg = tokState('button-text-color-fg', look);
+    else if (v === 'subtle' && !large) fg = tokState('button-text-base-color-fg', look);
+    else fg = tok(GRAY[v][look]);
+    // 밑줄 · 아이콘은 Figma에서 strong · subtle 모두 button/text/base 색 (accent는 글자색)
+    const line = v === 'accent' ? fg : tokState('button-text-base-color-fg', look);
+    const lh = large ? tok('font-label-16-500-line-height') : tok('font-label-14-400-line-height');
+    const iconSize = large ? tok('size-icon-large') : tok('button-text-icon-size');
+    box = { gap: tok('button-text-space-gap'), minHeight: lh, background: tok('button-text-color-bg-default'), color: fg };
     content = (
       <>
-        {showLeadingIcon ? <span className="ds-button__iconslot" style={{ display: 'inline-flex' }}><Icon name={leadingIcon} size={tok('button-text-icon-size')} /></span> : null}
-        <span style={{ position: 'relative', display: 'flex', alignItems: 'center', minHeight: tok('font-label-14-400-line-height') }}>
-          <span className="ds-button__label" style={{ ...font('label', 14, 400), whiteSpace: 'nowrap' }}>{label}</span>
-          {showUnderline ? <span className="ds-button__underline" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: tok('border-width-1'), background: fg }} /> : null}
+        {showLeadingIcon ? <span className="ds-button__iconslot" style={{ display: 'inline-flex' }}><Icon name={leadingIcon} size={iconSize} color={line} /></span> : null}
+        <span style={{ position: 'relative', display: 'flex', alignItems: 'center', minHeight: lh }}>
+          <span className="ds-button__label" style={{ ...(large ? font('label', 16, 500) : font('label', 14, 400)), whiteSpace: 'nowrap' }}>{label}</span>
+          {showUnderline ? <span className="ds-button__underline" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: tok('border-width-1'), background: line }} /> : null}
         </span>
-        {showTrailingIcon ? <span className="ds-button__trailing" style={{ display: 'inline-flex' }}><Icon name={trailingIcon} size={tok('button-text-icon-size')} /></span> : null}
+        {showTrailingIcon ? <span className="ds-button__trailing" style={{ display: 'inline-flex' }}><Icon name={trailingIcon} size={iconSize} color={line} /></span> : null}
       </>
     );
   }

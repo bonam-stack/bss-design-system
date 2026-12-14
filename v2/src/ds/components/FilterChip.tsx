@@ -1,5 +1,5 @@
 // FilterChip: 목록을 걸러 보는 조건을 눌러서 선택 · 해제한다. 실제 <button aria-pressed>.
-// Figma: BSS_DS_Library_Component_v2.0 ❖ Chip › FilterChip (5768:1424) · size 3 × selection 2 × state 4, label · showFocus
+// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Chip › FilterChip (5768:1424) · size 3 × selection 2 × state 4, label · showFocus · showCount(medium, 라벨–숫자 간격 space/4)
 // 토큰: DS 컴포넌트 명세 chip (chip-filter-*). large 선택은 채움형(chip-filter-filled-selected-*), medium · small 선택은 기본형(chip-filter-selected-*)
 import { useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
@@ -18,11 +18,17 @@ export interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   label?: string;
   /** 포커스 링을 늘 표시 (키보드 포커스 때는 자동으로 표시) */
   showFocus?: boolean;
+  /** 라벨 뒤 숫자 (Figma showCount, medium에 있음 · _Item/FilterChip/Count) */
+  showCount?: boolean;
+  count?: string;
 }
+
+/** 숫자 글자색 (_Item/FilterChip/Count color=default): 선택 브랜드 · 안 선택 기본 글자, 끔은 흐리게 */
+const countColor = (on: boolean, off: boolean) => (on ? (off ? tok('color-t-blue-400') : tok('color-t-blue-600')) : off ? tok('color-gray-400') : tok('color-gray-900'));
 
 const TEXT = { large: textStyle('font-label-14-500'), medium: textStyle('font-label-14-500'), small: textStyle('font-label-12-500') };
 
-export function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, disabled, onClick, style, className, ...rest }: FilterChipProps) {
+export function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, showCount = false, count = '00', disabled, onClick, style, className, ...rest }: FilterChipProps) {
   const [inner, setInner] = useState<FilterChipSelection>(defaultSelection);
   const value = selection ?? inner;
   const on = value === 'selected';
@@ -56,6 +62,7 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
+        gap: tok('space-4'),
         flexShrink: 0,
         boxSizing: 'border-box',
         margin: 0,
@@ -76,10 +83,15 @@ export function FilterChip({ selection, defaultSelection = 'unselected', onSelec
       }}
     >
       <span data-part="label">{label}</span>
+      {showCount && size === 'medium' ? (
+        <span data-part="count" style={{ color: countColor(on, off) }}>
+          {count}
+        </span>
+      ) : null}
       {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-filter-focus-ring-radius')} /> : null}
     </button>
   );
 }
 
 /** 포털 미리보기 · 예시의 기본 글 */
-FilterChip.meta = { texts: { label: 'Label' } };
+FilterChip.meta = { texts: { label: 'Label', count: '00' } };

@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "requestedFrom": null,
-    "extractedAt": "2026-12-04"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -173,6 +173,97 @@
                   "strokeBottomWeight": "tab/underline/indicator/borderWidth"
                 },
                 "children": [
+                  {
+                    "id": "I7242:1098;19674:28",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2647",
+                      "name": "size=20",
+                      "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/large",
+                      "height": "size/icon/large"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1098;19674:28;2223:2648",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1098;19674:28;2223:2648;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              15.88,
+                              18.13
+                            ],
+                            "position": [
+                              2.06,
+                              0.94
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#3617CE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
                   {
                     "id": "I7242:1098;7242:869",
                     "name": "label",
@@ -445,6 +536,97 @@
                 },
                 "children": [
                   {
+                    "id": "I7242:1099;19674:8",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2647",
+                      "name": "size=20",
+                      "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/large",
+                      "height": "size/icon/large"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1099;19674:8;2223:2648",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1099;19674:8;2223:2648;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              15.88,
+                              18.13
+                            ],
+                            "position": [
+                              2.06,
+                              0.94
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "id": "I7242:1099;7242:853",
                     "name": "label",
                     "type": "TEXT",
@@ -715,6 +897,97 @@
                   "height": "tab/underline/large/size/height"
                 },
                 "children": [
+                  {
+                    "id": "I7242:1100;19674:8",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      20,
+                      20
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2647",
+                      "name": "size=20",
+                      "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/large",
+                      "height": "size/icon/large"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1100;19674:8;2223:2648",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          20,
+                          20
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1100;19674:8;2223:2648;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              15.88,
+                              18.13
+                            ],
+                            "position": [
+                              2.06,
+                              0.94
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
                   {
                     "id": "I7242:1100;7242:853",
                     "name": "label",
@@ -1075,6 +1348,97 @@
                 },
                 "children": [
                   {
+                    "id": "I7242:1103;19674:69",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2644",
+                      "name": "size=16",
+                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/medium",
+                      "height": "size/icon/medium"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1103;19674:69;2223:2645",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          16,
+                          16
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1103;19674:69;2223:2645;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.7,
+                              14.5
+                            ],
+                            "position": [
+                              1.65,
+                              0.75
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#3617CE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "id": "I7242:1103;7242:901",
                     "name": "label",
                     "type": "TEXT",
@@ -1347,6 +1711,97 @@
                 },
                 "children": [
                   {
+                    "id": "I7242:1104;19674:48",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2644",
+                      "name": "size=16",
+                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/medium",
+                      "height": "size/icon/medium"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1104;19674:48;2223:2645",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          16,
+                          16
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1104;19674:48;2223:2645;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.7,
+                              14.5
+                            ],
+                            "position": [
+                              1.65,
+                              0.75
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "id": "I7242:1104;7242:885",
                     "name": "label",
                     "type": "TEXT",
@@ -1618,6 +2073,97 @@
                   "height": "tab/underline/medium/size/height"
                 },
                 "children": [
+                  {
+                    "id": "I7242:1105;19674:48",
+                    "name": "IconSlot",
+                    "type": "INSTANCE",
+                    "visible": false,
+                    "size": [
+                      16,
+                      16
+                    ],
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "main": {
+                      "id": "2223:2644",
+                      "name": "size=16",
+                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                      "set": {
+                        "id": "2223:2622",
+                        "name": "IconSlot",
+                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                      }
+                    },
+                    "propRefs": {
+                      "visible": "showLeadingIcon#19674:0"
+                    },
+                    "variables": {
+                      "width": "size/icon/medium",
+                      "height": "size/icon/medium"
+                    },
+                    "children": [
+                      {
+                        "id": "I7242:1105;19674:48;2223:2645",
+                        "name": "Icon/OutlinedLock",
+                        "type": "INSTANCE",
+                        "size": [
+                          16,
+                          16
+                        ],
+                        "position": [
+                          0,
+                          0
+                        ],
+                        "constraints": [
+                          "MIN",
+                          "MIN"
+                        ],
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "main": {
+                          "id": "19488:223",
+                          "name": "Icon/OutlinedLock",
+                          "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                        },
+                        "propRefs": {
+                          "mainComponent": "icon#2223:0"
+                        },
+                        "children": [
+                          {
+                            "id": "I7242:1105;19674:48;2223:2645;19488:229",
+                            "name": "Vector",
+                            "type": "VECTOR",
+                            "size": [
+                              12.7,
+                              14.5
+                            ],
+                            "position": [
+                              1.65,
+                              0.75
+                            ],
+                            "constraints": [
+                              "SCALE",
+                              "SCALE"
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "fills": [
+                              {
+                                "type": "SOLID",
+                                "color": "#697582"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
                   {
                     "id": "I7242:1105;7242:885",
                     "name": "label",
@@ -3724,6 +4270,24 @@
       "value": 700,
       "alias": "font/weight/700",
       "key": "d15bab1127f01f0e251cb7482ad3eb35bf44656a"
+    },
+    {
+      "figma": "size/icon/large",
+      "css": "--size-icon-large",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "2251089d7fc96aa2f1920b03aa524f13bf19c538"
+    },
+    {
+      "figma": "size/icon/medium",
+      "css": "--size-icon-medium",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "4d4d157f8a55f46cafda69685a05cd62d8db9673"
     },
     {
       "figma": "tab/anchor/group/space/gap",

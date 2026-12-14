@@ -1,8 +1,8 @@
 // Radio: 여러 항목 중 하나를 고른다. 실제 <input type="radio">. RadioGroup 안에 두면 같은 name · 선택 값을 나눠 쓴다.
-// Figma: BSS DS Library v2.0 ❖ Radio (size 2 × selection 2 × state 4, label · showLabel · showFocus)
+// Figma: BSS DS Library v2.0.1 ❖ Radio (size 2 × selection 2 × state 4, label · showLabel · description · showDescription · showFocus)
 import { createContext, useContext, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, font, tok, tokState, useInteraction, visuallyHidden } from '../shared';
+import { FocusRing, font, textStyle, tok, tokState, useInteraction, visuallyHidden } from '../shared';
 
 export type RadioSelection = 'unchecked' | 'checked';
 
@@ -19,15 +19,18 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   state?: 'default' | 'hover' | 'pressed' | 'disabled';
   label?: string;
   showLabel?: boolean;
+  /** 라벨 오른쪽 설명 문구 (Figma subLabel, 라벨과 함께 labelGroup으로 묶여 showLabel을 끄면 함께 숨는다) */
+  showDescription?: boolean;
+  description?: string;
   showFocus?: boolean;
 }
 
 const SIZE = {
-  large: { box: tok('radio-large-size'), dot: tok('radio-large-dot-size'), ring: tok('radio-large-focus-ring-radius'), text: font('label', 16, 500), minH: tok('font-label-16-500-line-height') },
-  medium: { box: tok('radio-medium-size'), dot: tok('radio-medium-dot-size'), ring: tok('radio-medium-focus-ring-radius'), text: font('label', 14, 400), minH: tok('font-label-14-400-line-height') },
+  large: { box: tok('radio-large-size'), dot: tok('radio-large-dot-size'), ring: tok('radio-large-focus-ring-radius'), text: font('label', 16, 500), sub: textStyle('label-14-600'), minH: tok('font-label-16-500-line-height') },
+  medium: { box: tok('radio-medium-size'), dot: tok('radio-medium-dot-size'), ring: tok('radio-medium-focus-ring-radius'), text: font('label', 14, 400), sub: textStyle('label-13-500'), minH: tok('font-label-14-400-line-height') },
 };
 
-export function Radio({ selection, defaultSelection = 'unchecked', onSelectionChange, size, state, label = 'Label', showLabel = true, showFocus = false, disabled, value, name, onChange, style, className, ...input }: RadioProps) {
+export function Radio({ selection, defaultSelection = 'unchecked', onSelectionChange, size, state, label = 'Label', showLabel = true, showDescription = false, description = 'Description', showFocus = false, disabled, value, name, onChange, style, className, ...input }: RadioProps) {
   const group = useContext(RadioGroupContext);
   const [inner, setInner] = useState<RadioSelection>(defaultSelection);
   const it = useInteraction();
@@ -74,8 +77,17 @@ export function Radio({ selection, defaultSelection = 'unchecked', onSelectionCh
         {checked ? <span style={{ width: s.dot, height: s.dot, borderRadius: tok('radio-radius'), background: tokState(`radio-checked-dot-color-bg`, look) }} /> : null}
       </span>
       {showLabel ? (
-        <span className="ds-radio__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look) }}>
-          {label}
+        // labelGroup: 라벨 + 설명 문구. DS 전달본에 radio-sub-label-* 토큰이 아직 없어 Figma가 가리키는 토큰을 쓴다
+        //   radio/subLabel/space/gap → space/4 · color/fg → color/fg/neutral/faint (Figma 그림은 disabled도 같은 회색 #8B949E)
+        <span className="ds-radio__label-group" style={{ display: 'inline-flex', alignItems: 'center', gap: tok('space-4') }}>
+          <span className="ds-radio__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look) }}>
+            {label}
+          </span>
+          {showDescription ? (
+            <span className="ds-radio__description" style={{ ...s.sub, whiteSpace: 'nowrap', color: tok('color-fg-neutral-faint') }}>
+              {description}
+            </span>
+          ) : null}
         </span>
       ) : null}
       {showFocus || it.focusVisible ? <FocusRing radius={s.ring} style={{ inset: 'auto', left: `calc(-1 * ${tok('focus-ring-space-offset')})`, top: '50%', width: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, height: `calc(${s.box} + 2 * ${tok('focus-ring-space-offset')})`, transform: 'translateY(-50%)' }} /> : null}
@@ -83,4 +95,4 @@ export function Radio({ selection, defaultSelection = 'unchecked', onSelectionCh
   );
 }
 
-Radio.meta = { texts: { label: 'Label' } };
+Radio.meta = { texts: { label: 'Label', description: 'Description' } };

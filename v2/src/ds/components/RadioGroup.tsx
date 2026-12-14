@@ -1,7 +1,8 @@
 // RadioGroup: Radio를 가로로 놓고 하나만 고르게 묶는다. children으로 Radio를 넣거나 options로 넘긴다.
-// Figma: BSS DS Library v2.0 ❖ RadioGroup (size 2, content 슬롯, 간격 radio/group/space/gap 12)
+// Figma: BSS DS Library v2.0.1 ❖ RadioGroup (size 2, content 슬롯, 간격 radio/group/space/gap 12, showLabel: 위에 Label subtle · 라벨–라디오 간격 large 12 · medium 8)
 import { useId, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { Label } from './Label';
 import { Radio, RadioGroupContext } from './Radio';
 import { tok } from '../shared';
 
@@ -17,6 +18,9 @@ export interface RadioGroupProps {
   options?: { value: string; label: string; disabled?: boolean }[];
   /** Figma content 슬롯: Radio들 */
   children?: ReactNode;
+  /** 위 라벨 (Label emphasis=subtle, TextField와 같은 방식) */
+  showLabel?: boolean;
+  label?: string;
   'aria-label'?: string;
   className?: string;
   style?: CSSProperties;
@@ -28,11 +32,12 @@ const SAMPLE = [
   { value: '3', label: 'Label' },
 ];
 
-export function RadioGroup({ size = 'large', value, defaultValue, onValueChange, name, disabled, options, children, className, style, ...aria }: RadioGroupProps) {
+export function RadioGroup({ size = 'large', showLabel = false, label = 'Label', value, defaultValue, onValueChange, name, disabled, options, children, className, style, ...aria }: RadioGroupProps) {
   const list: RadioGroupProps['options'] = children ? undefined : options ?? SAMPLE;
   const [inner, setInner] = useState(defaultValue ?? list?.[0]?.value ?? '');
   const auto = useId();
   const current = value ?? inner;
+  const labelId = `${auto}-label`;
   return (
     <RadioGroupContext.Provider
       value={{
@@ -46,11 +51,16 @@ export function RadioGroup({ size = 'large', value, defaultValue, onValueChange,
         },
       }}
     >
-      <div role="radiogroup" data-part="content" aria-label={aria['aria-label']} className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-group-space-gap'), minHeight: tok(size === 'large' ? 'font-label-16-500-line-height' : 'font-label-14-400-line-height'), ...style }}>
-        {children ?? list!.map((o) => <Radio key={o.value} value={o.value} label={o.label} disabled={o.disabled} />)}
+      <div className={className} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: tok(size === 'large' ? 'space-12' : 'space-8'), ...style }}>
+        {showLabel ? (
+          <Label id={labelId} emphasis="subtle" label={label} />
+        ) : null}
+        <div role="radiogroup" data-part="content" aria-label={showLabel ? undefined : aria['aria-label']} aria-labelledby={showLabel ? labelId : undefined} style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-group-space-gap'), minHeight: tok(size === 'large' ? 'font-label-16-500-line-height' : 'font-label-14-400-line-height') }}>
+          {children ?? list!.map((o) => <Radio key={o.value} value={o.value} label={o.label} disabled={o.disabled} />)}
+        </div>
       </div>
     </RadioGroupContext.Provider>
   );
 }
 
-RadioGroup.meta = { texts: {} };
+RadioGroup.meta = { texts: { label: 'Label' } };

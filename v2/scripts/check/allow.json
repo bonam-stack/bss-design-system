@@ -51,12 +51,6 @@
       "showRequired": 1,
       "why": "별표를 끄면 React 칸은 내용만큼 좁아지고, Figma 비교 그림은 내용에 맞추는 부모 안의 FILL 줄(둘째 줄)에 Figma 너비를 최소로 둬 원래 너비(84)를 지킨다 (다른 점 0)"
     },
-    "side-panel": {
-      "*": 1,
-      "showScrollbar": 1,
-      "showBadge": 1,
-      "why": "REST로 다시 추출한 데이터에서 Figma 비교 그림이 패널 바로 아래 1px 줄을 흰색으로 그린다 (하단 영역 위 선을 테두리로 그려 높이가 1 늘어남). React는 Figma처럼 그림자가 보인다"
-    },
     "lookup-field": {
       "*": 1,
       "why": "Figma 변형 하나(round · required · default · invalid · medium)만 조회 버튼 글이 '조회'이고 전체 폭 272 (나머지 round 변형은 'Button' · 281) — Figma 데이터 불일치, DS 확인 필요"
@@ -86,6 +80,14 @@
       "*": 4,
       "showCalendar": 4,
       "why": "Figma 예시는 날짜 칸에 입력 글자(0000.00.00 · 커서)와 고른 날짜(15일 · 12~18일)가 들어 있고 React는 빈 값으로 연다 · 달력 주 버튼 문구 '버튼'(React '적용')"
+    },
+    "modal": {
+      "*": 3,
+      "why": "Figma 비교 그림은 헤더 아래 · 아래 영역 위 구분선(안쪽 선)을 테두리로 그려 높이가 2 늘고 아래쪽이 1~2px 밀린다. React는 Figma처럼 안쪽 선이라 높이가 같다(606 · 794). 또 Figma large는 안내 문구(guideBox)에 showGuide가 연결돼 있지 않아 늘 보인다 (Figma 연결 확인 필요, React는 showGuide를 따른다)"
+    },
+    "text-field": {
+      "showModifiedMark": 108,
+      "why": "수정 표시(modifiedMark)는 Figma에서 모서리를 둥글린 삼각형 벡터인데, Figma 비교 그림은 벡터 모양 데이터가 없어 10×10 네모로 그린다. React는 Figma 벡터 경로대로 삼각형"
     }
   },
   "codegen": {
@@ -97,30 +99,36 @@
       "snackbar": "인스턴스에서 덮어쓴 색(어두운 바탕의 Button 바탕 · 글자 · 닫기 아이콘)을 재사용 Button에 넘기지 못함 (status · basic 두 변형 모두 · 생성기 한계 · 저장소 코드는 Figma와 같음)",
       "toolbar": "슬롯 안 항목(단계 · 셀렉트 · 버튼) 구성을 생성기가 아직 펼치지 못해 높이가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "progress-bar": "루트가 FILL(자리를 채움)이라 생성 코드가 너비 0으로 그려짐 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "grid-header": "checkbox 칸의 Checkbox 라벨 끄기(showLabel)를 생성 코드가 넘기지 못해 너비가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "grid-header": "checkbox 칸의 Checkbox 라벨 끄기(showLabel)를 생성 코드가 넘기지 못해 너비가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음) · v2.0.1부터 정렬 단추가 _Item/GridHeader/SortButton 인스턴스라 text 칸 3종도 아이콘 위치가 다름",
       "grid-cell": "합계 칸의 Number 인스턴스 덮어쓰기(inverse 글자색 · strong)를 생성 코드가 넘기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "grid-row-header": "checkbox 칸의 Checkbox 인스턴스(라벨 끔 · disabled)를 생성 코드가 그대로 그리지 못함 · 활성 변형 6종마다 같은 차이 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "stripe": "테두리를 자리에 넣는 것(strokesIncludedInLayout)을 생성 코드가 넘기지 못해 높이가 2 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유)",
+      "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유) · v2.0.1 새 file 변형(파일 선택 · 유효성 검사 단추 인스턴스)을 생성기가 재사용 Button으로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "select": "열린 목록 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "stepper": "포커스 변형의 텍스트 커서(_Item/Stepper/Cursor, 절대 위치)를 생성 코드가 Figma와 다르게 놓음 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "calendar": "range 예시의 기간 띠(고른 날짜 사이 바탕)를 생성 코드가 칸마다 옮기지 못함 (생성기 한계)",
-      "date-picker": "안의 Calendar range 기간 띠를 생성 코드가 옮기지 못함 (생성기 한계)"
+      "date-picker": "안의 Calendar range 기간 띠를 생성 코드가 옮기지 못함 (생성기 한계)",
+      "button": "text · large · strong의 hover · pressed · disabled 글자색(회색 단계)을 생성기가 변형마다 갈라 옮기지 못함 · 가장 많은 값으로 둠 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "modal": "머리 · 바닥 안쪽 선(inset)을 렌더러가 테두리로 그려 높이가 2 다름 · large 안내 영역이 showGuide에 묶여 있지 않음 (figmaCompare와 같은 이유)",
+      "text-field": "v2.0.1 새 오류 아이콘(errorIcon)이 required · hover · invalid 변형에서 생성 코드와 자리가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)"
     },
     "snackbar": 2,
     "toolbar": 1,
     "progress-bar": 16,
-    "grid-header": 1,
+    "grid-header": 4,
     "grid-cell": 1,
     "grid-row-header": 49,
     "stripe": 4,
     "scrollbar": 12,
     "accordion": 5,
-    "lookup-field": 1,
+    "lookup-field": 91,
     "select": 18,
     "stepper": 18,
     "calendar": 1,
-    "date-picker": 2
+    "date-picker": 2,
+    "button": 7,
+    "modal": 3,
+    "text-field": 18
   }
 }

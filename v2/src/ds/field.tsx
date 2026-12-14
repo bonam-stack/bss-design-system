@@ -42,6 +42,21 @@ export function fieldColors(look: FieldState, importance: Importance, invalid: b
 export const bareInput: CSSProperties = { display: 'block', width: '100%', minWidth: 0, margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: 'inherit', font: 'inherit', letterSpacing: 'inherit' };
 
 /** 라벨 · 칸 · 도움말을 세로로 쌓는 바깥 틀 */
+/** 칸 + 도움말 묶음 (FieldFrame 안) */
+function group(p: Parameters<typeof FieldFrame>[0], helperError: boolean, box: CSSProperties) {
+  return (
+    <div style={{ position: 'relative', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: tok(`${p.name}-helper-space-gap`), ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}), ...box }}>
+      <div {...p.pointer} style={{ position: 'relative', display: 'flex', ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}) }}>
+        {p.children}
+        {p.showRing ? <FocusRing radius={p.ringRadius} /> : null}
+      </div>
+      {p.showHelperText && p.helperText ? (
+        <HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText} showCount={!!p.count} count={p.count?.count} max={p.count?.max} style={{ width: 'auto', alignSelf: 'stretch' }} />
+      ) : null}
+    </div>
+  );
+}
+
 export function FieldFrame(p: {
   /** 토큰 앞자리: text-field · password-field · text-area */
   name: string;
@@ -68,24 +83,25 @@ export function FieldFrame(p: {
   style?: CSSProperties;
   pointer: Record<string, () => void>;
   children: ReactNode;
+  /** 칸 오른쪽 버튼 (Figma fieldRow › trailingButton, 칸–버튼 간격 space/8). 있으면 칸 너비는 width, 전체는 버튼만큼 넓어진다 */
+  trailing?: ReactNode;
 }) {
   const helperError = p.invalid && ['default', 'hover', 'focus', 'entered'].includes(p.look);
   return (
-    <div className={p.className} style={{ display: 'inline-flex', flexDirection: 'column', gap: tok(`${p.name}-label-space-gap`), width: p.width, minWidth: p.minWidth ?? `calc(${tok('size-40')} * 3)`, height: p.height, minHeight: p.minHeight, boxSizing: p.height ? 'border-box' : undefined, ...p.style }}>
+    <div className={p.className} style={{ display: 'inline-flex', flexDirection: 'column', gap: tok(`${p.name}-label-space-gap`), width: p.trailing ? undefined : p.width, minWidth: p.trailing ? undefined : p.minWidth ?? `calc(${tok('size-40')} * 3)`, height: p.height, minHeight: p.minHeight, boxSizing: p.height ? 'border-box' : undefined, ...p.style }}>
       {p.showLabel && p.label ? (
         <FieldLabel htmlFor={p.id} emphasis="subtle" showRequired={p.showRequired ?? p.importance === 'required'}>
           {p.label}
         </FieldLabel>
       ) : null}
-      <div style={{ position: 'relative', alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: tok(`${p.name}-helper-space-gap`), ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}) }}>
-        <div {...p.pointer} style={{ position: 'relative', display: 'flex', ...(p.height ? { flex: '1 1 0', minHeight: 0 } : {}) }}>
-          {p.children}
-          {p.showRing ? <FocusRing radius={p.ringRadius} /> : null}
+      {p.trailing ? (
+        <div data-part="fieldRow" style={{ display: 'flex', alignItems: 'flex-start', gap: tok('space-8') }}>
+          {group(p, helperError, { width: p.width, minWidth: p.minWidth ?? `calc(${tok('size-40')} * 3)`, flexShrink: 1 })}
+          {p.trailing}
         </div>
-        {p.showHelperText && p.helperText ? (
-          <HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText} showCount={!!p.count} count={p.count?.count} max={p.count?.max} style={{ width: 'auto', alignSelf: 'stretch' }} />
-        ) : null}
-      </div>
+      ) : (
+        group(p, helperError, { alignSelf: 'stretch' })
+      )}
     </div>
   );
 }

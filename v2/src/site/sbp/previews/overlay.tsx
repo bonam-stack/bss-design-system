@@ -33,7 +33,7 @@ import {
 import type { CheckboxSelection } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
 import { ContentPlaceholder, OverlayClose, overlayTitle } from '../../../ds/components/Modal';
-import { Bar, Card, Grow, Mock, N, Row, Slot, Stack, Stage, Text, useCases } from '../kit';
+import { Bar, Card, Grow, Mock, N, Row, Slot, Stack, Stage, Text, useCases, useTableEdge } from '../kit';
 
 // ---------- 공통 도우미 ----------
 
@@ -173,8 +173,9 @@ const Grid = ({ cols, rows, check, widths }: { cols: string[]; rows: { cells: Re
   const picked = rows.filter((r) => r.sel).length;
   const all: CheckboxSelection = picked === 0 ? 'unchecked' : picked === rows.filter((r) => !r.off).length ? 'checked' : 'indeterminate';
   const tmpl = [check ? tok('size-44') : null, ...cols.map((_, i) => widths?.[i] ?? 'minmax(0, 1fr)')].filter(Boolean).join(' ');
+  const [edgeRef, edge] = useTableEdge();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: tmpl, minWidth: 0 }}>
+    <div ref={edgeRef} style={{ display: 'grid', gridTemplateColumns: tmpl, minWidth: 0, ...edge }}>
       {check ? <GridHeader content="checkbox" align="center" selection={all} width="100%" /> : null}
       {cols.map((c) => (
         <GridHeader key={c} label={c} showSort={false} width="100%" />

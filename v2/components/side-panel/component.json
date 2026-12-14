@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "key": "side-panel",
   "name": "SidePanel",
-  "description": "화면 오른쪽에 열리는 패널로, 열려 있는 동안에도 뒤 화면을 계속 조작할 수 있습니다. 헤더와 하단 액션은 고정되고 본문(content)만 세로로 스크롤됩니다. 본문이 여러 개일 때는 content 슬롯에 Accordion을 배치합니다.",
+  "description": "화면 오른쪽에 열리는 패널로, 열려 있는 동안에도 뒤 화면을 계속 조작할 수 있습니다. 헤더와 하단 액션은 고정되고 본문(content)만 세로로 스크롤됩니다. 본문이 여러 개일 때는 content 슬롯에 Accordion을 배치합니다. 헤더 아래(sidePanel/header/color/border/default, gray 300)와 하단 액션 위(sidePanel/footer/color/border/default, gray 100)에 1px 구분선이 있습니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "7916:479",
@@ -14,7 +14,7 @@
     "type": "COMPONENT",
     "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
     "requestedFrom": null,
-    "extractedAt": "2026-12-04"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -138,12 +138,27 @@
               "FILL",
               "HUG"
             ],
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": "#C4C9CF",
+                "variable": "sidePanel/header/color/border/default"
+              }
+            ],
+            "strokeWeight": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "strokeAlign": "INSIDE",
             "variables": {
               "itemSpacing": "sidePanel/header/space/gap",
               "paddingLeft": "sidePanel/header/space/paddingX",
               "paddingTop": "sidePanel/header/space/paddingTop",
               "paddingRight": "sidePanel/header/space/paddingX",
-              "paddingBottom": "sidePanel/header/space/paddingBottom"
+              "paddingBottom": "sidePanel/header/space/paddingBottom",
+              "strokeBottomWeight": "sidePanel/header/borderWidth"
             },
             "children": [
               {
@@ -586,7 +601,7 @@
                 ],
                 "main": {
                   "id": "7225:1698",
-                  "name": "type=iconPlain, appearance=base, size=medium, state=default",
+                  "name": "type=iconPlain, size=medium, appearance=base, state=default",
                   "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
                   "set": {
                     "id": "7225:918",
@@ -1167,7 +1182,7 @@
                     "strokeAlign": "INSIDE",
                     "main": {
                       "id": "7225:1079",
-                      "name": "type=square, appearance=base, size=xlarge, state=default",
+                      "name": "type=square, size=xlarge, appearance=base, state=default",
                       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
                       "set": {
                         "id": "7225:918",
@@ -1523,7 +1538,7 @@
                     ],
                     "main": {
                       "id": "7225:919",
-                      "name": "type=square, appearance=primary, size=xlarge, state=default",
+                      "name": "type=square, size=xlarge, appearance=primary, state=default",
                       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
                       "set": {
                         "id": "7225:918",
@@ -2375,6 +2390,24 @@
       "value": 8,
       "alias": "space/8",
       "key": "b2b4382b8cf5c6b8bf01f31800f3f4126076b38c"
+    },
+    {
+      "figma": "sidePanel/header/borderWidth",
+      "css": "--side-panel-header-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "f65109a69a2b289aab1f2f7f56b0b3742caca39c"
+    },
+    {
+      "figma": "sidePanel/header/color/border/default",
+      "css": "--side-panel-header-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "a0c7737ffb30a99047acaddfef97bf8a3a4c9c1b"
     },
     {
       "figma": "sidePanel/header/space/gap",

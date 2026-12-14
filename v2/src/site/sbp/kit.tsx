@@ -1,7 +1,7 @@
 // SB라이브러리 › 블록 › 등록 UI 패턴 미리보기의 공통 틀.
 // 미리보기는 DS 컴포넌트(src/ds)로만 그리고, 컴포넌트가 없는 자리(카드 · 값 쌍 · 자리표시)는 여기 틀로 그린다.
 // 틀의 색 · 간격 · 글자도 DS 토큰(tok · font)만 쓴다.
-import { createContext, useContext, useLayoutEffect } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { GridCell, GridHeader, GridRowHeader, GridNumber, GridText, tok, font } from '../../ds';
 import { textStyle } from '../../ds/shared';
@@ -50,6 +50,7 @@ export function Mock({ note, children, maxWidth }: { note?: ReactNode; children:
 export function Card({ children, pad = 16, tone = 'base', style, dashed }: { children?: ReactNode; pad?: Gap; tone?: 'base' | 'faint'; style?: CSSProperties; dashed?: boolean }) {
   return (
     <div
+      className="sbp-card"
       style={{
         border: dashed ? `${tok('border-width-1')} dashed ${tok('color-border-neutral-strong')}` : line,
         borderRadius: tok('radius-8'),
@@ -146,6 +147,71 @@ function cell(v: CellValue, align: Col['align']) {
 }
 
 /**
+ * 표가 카드 테두리(감싼 요소의 위 · 아래 선)나 바로 위 요소의 아래 선에 딱 붙으면 표 머리글 위 선 · 마지막 행 아래 선과 두 줄로 겹쳐 보인다.
+ * 위는 선 두께만큼 겹치고, 아래는 표 마지막 선을 가려 한 줄로 그린다 (중간에 감싼 요소가 몇 겹이어도 구조로 판단).
+ */
+function useEdgeOverlap(ref: { current: HTMLDivElement | null }) {
+  const [edge, setEdge] = useState<{ top?: string; bottom?: string }>({});
+  useLayoutEffect(() => {
+    const g = ref.current;
+    if (!g) return;
+    const px = (v: string) => parseFloat(v) || 0;
+    // 위(또는 아래)로 붙은 선 찾기: 감싼 요소의 안쪽 여백이 0인 동안 올라가며, 감싼 요소의 테두리 · 바로 위 형제의 아래 선(아래쪽은 바로 아래 형제의 위 선)을 본다 (배치가 끝나기 전에도 판단되게 위치 대신 구조로)
+    const touches = (side: 'top' | 'bottom') => {
+      for (let e: HTMLElement = g; e.parentElement && e.parentElement !== document.body; e = e.parentElement) {
+        const par = e.parentElement;
+        const pcs = getComputedStyle(par);
+        // 옆으로 놓이는 부모(가로 flex · 여러 열 grid의 첫 · 마지막 줄)면 형제는 옆 칸이라 위 · 아래 판단에서 뺀다
+        const kids = [...par.children];
+        const cols = pcs.display.includes('grid') ? pcs.gridTemplateColumns.split(' ').filter(Boolean).length : 1;
+        const at = kids.indexOf(e);
+        const row =
+          (pcs.display.includes('flex') && pcs.flexDirection.startsWith('row')) ||
+          (cols > 1 && (side === 'top' ? at < cols : at >= kids.length - (kids.length % cols || cols)));
+        // 위 · 아래 형제 (겹쳐 그리는 절대 위치 요소 · 숨긴 요소는 건너뛰고, display: contents는 안쪽 끝 요소로)
+        const step = (x: Element | null) => (side === 'top' ? x?.previousElementSibling : x?.nextElementSibling) ?? null;
+        let sib = step(e) as HTMLElement | null;
+        for (;;) {
+          if (!sib) break;
+          const cs = getComputedStyle(sib);
+          if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') sib = step(sib) as HTMLElement | null;
+          else if (cs.display === 'contents') sib = ((side === 'top' ? sib.lastElementChild : sib.firstElementChild) as HTMLElement | null) ?? (step(sib) as HTMLElement | null);
+          else break;
+        }
+        if (sib && !row) {
+          if (px(pcs.rowGap) || (!pcs.display.includes('flex') && pcs.display !== 'block')) return false;
+          // 형제의 맞닿는 쪽 선: 형제에 없고 그쪽 안 여백도 0이면 형제 안의 맞닿는 끝 요소까지 내려가 본다
+          for (let x: Element | null = sib; x; ) {
+            const xs = getComputedStyle(x);
+            if (px(side === 'top' ? xs.borderBottomWidth : xs.borderTopWidth)) return true;
+            if (px(side === 'top' ? xs.paddingBottom : xs.paddingTop)) return false;
+            x = side === 'top' ? x.lastElementChild : x.firstElementChild;
+          }
+          return false;
+        }
+        if (px(side === 'top' ? pcs.paddingTop : pcs.paddingBottom)) return false;
+        if (px(side === 'top' ? pcs.borderTopWidth : pcs.borderBottomWidth)) return true;
+      }
+      return false;
+    };
+    const top = touches('top');
+    const bottom = touches('bottom');
+    const neg = `calc(-1 * ${tok('border-width-1')})`;
+    if (top || bottom) setEdge({ top: top ? neg : undefined, bottom: bottom ? 'clip' : undefined });
+  }, [ref]);
+  return edge;
+}
+
+/** 표 바깥 div에 붙일 ref · 겹침 여백 (useEdgeOverlap) */
+export function useTableEdge() {
+  const ref = useRef<HTMLDivElement>(null);
+  const edge = useEdgeOverlap(ref);
+  // 아래는 겹치지 않고 표 마지막 선 한 줄만 가린다 (옆 카드에 맞춰 늘어난 카드에서도 카드 테두리 한 줄만 남게)
+  const far = '-100vmax';
+  return [ref, { marginTop: edge.top, clipPath: edge.bottom ? `inset(${far} ${far} ${tok('border-width-1')} ${far})` : undefined }] as const;
+}
+
+/**
  * 그리드 표. select: 맨 앞 체크박스 열 (selected = 선택된 행 번호들).
  * rowState: 행별 상태 (selected 등), active: 활성 행 { 행 번호: 'edit' | 'view' … }.
  */
@@ -169,8 +235,9 @@ export function DataGrid({
 }) {
   const tmpl = [select ? tok('size-44') : null, ...cols.map((c) => c.w || 'minmax(0, 1fr)')].filter(Boolean).join(' ');
   const allSel: CheckboxSelection = selected.length === 0 ? 'unchecked' : selected.length === rows.length ? 'checked' : 'indeterminate';
+  const [ref, edge] = useTableEdge();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: tmpl, minWidth: 0, overflow: 'hidden', ...style }}>
+    <div ref={ref} style={{ display: 'grid', gridTemplateColumns: tmpl, minWidth: 0, overflow: 'hidden', ...edge, ...style }}>
       {select ? <GridHeader content="checkbox" align="center" selection={allSel} width="100%" /> : null}
       {cols.map((c, i) => (
         <GridHeader key={i} label={c.label} align={c.align} showSort={!!c.sort} showLeadingSpace={c.align !== 'right'} showTrailingSpace={c.align === 'right'} width="100%" />

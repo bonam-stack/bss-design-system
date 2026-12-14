@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "key": "filter-chip",
   "name": "FilterChip",
-  "description": "데이터를 거르는 필터 칩입니다. size 3종(large·medium·small) × selection 2종(unselected·selected) × state 4종. 선택하면 large는 채움형(브랜드 채움, 테두리 없음), medium·small은 연한 브랜드 바탕과 브랜드 테두리입니다. 선택 안 된 칩의 테두리는 모든 상태에서 같은 색입니다. showFocus로 포커스 링을 표시합니다. 색상·치수는 chip/filter/* 배리어블에 연결합니다(포커스 링은 focusRing/*).",
+  "description": "데이터를 거르는 필터 칩입니다. size 3종(large·medium·small) × selection 2종(unselected·selected) × state 4종. 선택하면 large는 채움형(브랜드 채움, 테두리 없음), medium·small은 연한 브랜드 바탕과 브랜드 테두리입니다. 선택 안 된 칩의 테두리는 모든 상태에서 같은 색입니다. showFocus로 포커스 링을 표시합니다. medium은 showCount로 라벨 뒤에 숫자를 표시하며, 숫자 색은 중첩된 숫자 아이템의 color(default·success·danger)로 고릅니다(라벨–숫자 간격 space/4). 색상·치수는 chip/filter/* 배리어블에 연결합니다(포커스 링은 focusRing/*).",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "5768:1424",
@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
     "requestedFrom": null,
-    "extractedAt": "2026-12-04"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -26,6 +26,12 @@
     {
       "name": "showFocus",
       "figmaName": "showFocus#4163:5",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "showCount",
+      "figmaName": "showCount#19310:25",
       "type": "boolean",
       "default": false
     },
@@ -86,7 +92,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -120,6 +126,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -179,6 +186,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1013",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:464",
+              "name": "color=default, selection=selected, state=default",
+              "key": "3afd34e6f290d7911dd9c54107240e718c048488",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1013;19310:465",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "color/tBlue/600"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1427",
@@ -432,7 +535,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -466,6 +569,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -525,6 +629,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1015",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:456",
+              "name": "color=default, selection=unselected, state=default",
+              "key": "a1155149893df36bb955fe5ba22562a00b59856a",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1015;19310:457",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "color/gray/900"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1433",
@@ -788,7 +988,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -822,6 +1022,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -881,6 +1082,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1017",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:458",
+              "name": "color=default, selection=unselected, state=disabled",
+              "key": "cd6e401a392fd32f0946bc3a5f5446c6f192a142",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1017;19310:459",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#B3B9C0",
+                    "variable": "color/gray/400"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1439",
@@ -1144,7 +1441,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -1178,6 +1475,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -1237,6 +1535,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1019",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:464",
+              "name": "color=default, selection=selected, state=default",
+              "key": "3afd34e6f290d7911dd9c54107240e718c048488",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1019;19310:465",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "color/tBlue/600"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1445",
@@ -1490,7 +1884,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -1524,6 +1918,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -1583,6 +1978,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1021",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:464",
+              "name": "color=default, selection=selected, state=default",
+              "key": "3afd34e6f290d7911dd9c54107240e718c048488",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1021;19310:465",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#3617CE",
+                    "variable": "color/tBlue/600"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1451",
@@ -1836,7 +2327,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -1870,6 +2361,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -1929,6 +2421,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1023",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:466",
+              "name": "color=default, selection=selected, state=disabled",
+              "key": "58536e30f251f16746480ef93e3c41216a8666c1",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1023;19310:467",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#6268FF",
+                    "variable": "color/tBlue/400"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1457",
@@ -3606,7 +4194,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -3640,6 +4228,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -3699,6 +4288,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1041",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:456",
+              "name": "color=default, selection=unselected, state=default",
+              "key": "a1155149893df36bb955fe5ba22562a00b59856a",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1041;19310:457",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "color/gray/900"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1487",
@@ -3962,7 +4647,7 @@
         ],
         "layout": {
           "mode": "HORIZONTAL",
-          "gap": 0,
+          "gap": 4,
           "padding": [
             0,
             20,
@@ -3996,6 +4681,7 @@
         "strokeWeight": 1,
         "strokeAlign": "INSIDE",
         "variables": {
+          "itemSpacing": "space/4",
           "paddingLeft": "chip/filter/medium/space/paddingX",
           "paddingRight": "chip/filter/medium/space/paddingX",
           "height": "chip/filter/medium/size/height",
@@ -4055,6 +4741,102 @@
               "fontFamily[0]": "font/label/14/500/family",
               "fontSize[0]": "font/label/14/500/size"
             }
+          },
+          {
+            "id": "19310:1043",
+            "name": "_Item/FilterChip/Count",
+            "type": "INSTANCE",
+            "visible": false,
+            "size": [
+              18,
+              20
+            ],
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": [
+                "CENTER",
+                "CENTER"
+              ]
+            },
+            "sizing": [
+              "HUG",
+              "HUG"
+            ],
+            "main": {
+              "id": "19310:456",
+              "name": "color=default, selection=unselected, state=default",
+              "key": "a1155149893df36bb955fe5ba22562a00b59856a",
+              "set": {
+                "id": "19310:504",
+                "name": "_Item/FilterChip/Count",
+                "key": "8cd784e6ea4d52789ab6c8714be5e73139f83c68"
+              }
+            },
+            "propRefs": {
+              "visible": "showCount#19310:25"
+            },
+            "children": [
+              {
+                "id": "I19310:1043;19310:457",
+                "name": "count",
+                "type": "TEXT",
+                "size": [
+                  18,
+                  20
+                ],
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#1C1F23",
+                    "variable": "color/gray/900"
+                  }
+                ],
+                "styles": {
+                  "text": "label/14/500"
+                },
+                "text": {
+                  "characters": "00",
+                  "fontFamily": "Pretendard",
+                  "fontStyle": "Medium",
+                  "fontWeight": 500,
+                  "fontSize": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": -0.2
+                  },
+                  "align": [
+                    "LEFT",
+                    "CENTER"
+                  ],
+                  "autoResize": "WIDTH_AND_HEIGHT"
+                },
+                "propRefs": {
+                  "characters": "count#19310:0"
+                },
+                "variables": {
+                  "lineHeight[0]": "font/label/14/500/lineHeight",
+                  "letterSpacing[0]": "font/label/14/500/letterSpacing",
+                  "fontWeight[0]": "font/label/14/500/weight",
+                  "fontFamily[0]": "font/label/14/500/family",
+                  "fontSize[0]": "font/label/14/500/size"
+                }
+              }
+            ]
           },
           {
             "id": "5768:1493",
@@ -4614,6 +5396,38 @@
       "key": "a0debd1dc964384766b1f2548a6d2e9e4724721a"
     },
     {
+      "figma": "color/gray/400",
+      "css": "--color-gray-400",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "key": "7f35d29a344e381a91e70abc4371e29e20c3126e"
+    },
+    {
+      "figma": "color/gray/900",
+      "css": "--color-gray-900",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "key": "1dfa4446db6b75e511bc0cd443f6e3407dae3ffb"
+    },
+    {
+      "figma": "color/tBlue/400",
+      "css": "--color-t-blue-400",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#6268FF",
+      "key": "995156d86b3e73b369bcaf1a299506930a522b65"
+    },
+    {
+      "figma": "color/tBlue/600",
+      "css": "--color-t-blue-600",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "key": "a7a179551451dc3699ce1dab0a663a15959ad5cb"
+    },
+    {
       "figma": "focusRing/borderWidth",
       "css": "--focus-ring-border-width",
       "collection": "Component",
@@ -4720,6 +5534,14 @@
       "value": 500,
       "alias": "font/weight/500",
       "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    },
+    {
+      "figma": "space/4",
+      "css": "--space-4",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 4,
+      "key": "b1d745a129f410d89fba8c34187d43f64ec4db38"
     }
   ],
   "textStyles": [

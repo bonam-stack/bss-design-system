@@ -1,9 +1,10 @@
 // TextField: 한 줄 입력. 실제 <input>이라 값 입력 · 폼 · 키보드가 그대로 동작한다.
-// Figma: BSS DS Library v2.0 ❖ TextField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showFocus)
+// Figma: BSS DS Library v2.0.1 ❖ TextField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showFocus · showModifiedMark · showModifiedFill · showErrorIcon)
+// 수정 표시(2026-12 갱신): showModifiedMark 왼쪽 위 빨간 모서리 표시 · showModifiedFill 주황 바탕 · 테두리. showErrorIcon: 오류일 때 default · hover 칸 오른쪽 info 아이콘
 // 지우기 버튼은 Figma clearButton = Button type=iconPlain (size small 칸은 small, 나머지 medium)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, font, tok, useInteraction } from '../shared';
+import { Icon, bool, font, tok, useInteraction } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -28,6 +29,12 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   /** 값이 있을 때 지우기 버튼 */
   showClear?: boolean;
   showFocus?: boolean;
+  /** 값을 고쳤다는 표시: 왼쪽 위 모서리 빨간 삼각 (Figma modifiedMark) */
+  showModifiedMark?: boolean;
+  /** 값을 고쳤다는 표시: 칸을 주황 바탕 · 테두리로 (Figma modifiedFill) */
+  showModifiedFill?: boolean;
+  /** 오류(invalid)일 때 default · hover 칸 오른쪽에 오류 아이콘 (기본 켬) */
+  showErrorIcon?: boolean;
   /** 칸 폭 (기본 Figma 200) */
   width?: number | string;
 }
@@ -38,7 +45,7 @@ const SIZE = {
   small: { text: font('label', 14, 400) },
 };
 
-export function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showFocus = false, showModifiedMark = false, showModifiedFill = false, showErrorIcon = true, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: TextFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -53,6 +60,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
   const c = fieldColors(look, importance, bad);
   const s = SIZE[size];
   const clear = showClear && !!v && (look === 'focus' || look === 'entered' || look === 'hover');
+  const errorIcon = showErrorIcon && bad && (look === 'default' || look === 'hover') && !clear;
 
   return (
     <FieldFrame
@@ -76,6 +84,7 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
       <div
         data-part="inputBox"
         style={{
+          position: 'relative',
           flex: '1 1 0',
           minWidth: 0,
           height: tok(`text-field-${size}-size-height`),
@@ -84,8 +93,9 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
           gap: tok('text-field-space-gap'),
           padding: `0 ${tok(`text-field-${size}-space-padding-end`)} 0 ${tok(`text-field-${size}-space-padding-start`)}`,
           borderRadius: tok('text-field-radius'),
-          background: c.background,
-          boxShadow: `inset 0 0 0 ${tok('text-field-border-width')} ${c.border}`,
+          // modifiedFill: Figma는 칸 위에 덮는 주황 사각형(orange 50 바탕 · orange 300 테두리)
+          background: showModifiedFill ? tok('color-orange-50') : c.background,
+          boxShadow: `inset 0 0 0 ${tok('text-field-border-width')} ${showModifiedFill ? tok('color-orange-300') : c.border}`,
           outline: c.ring,
           ...s.text,
           color: c.text,
@@ -111,7 +121,10 @@ export function TextField({ value, defaultValue = '', onChange, size = 'large', 
             </span>
           ) : null}
         </span>
+        {errorIcon ? <Icon data-part="errorIcon" name="line/info" size={size === 'large' ? tok('size-icon-large') : tok('size-icon-medium')} color={tok('color-fg-danger-strong')} /> : null}
         {clear ? <Button data-part="clearButton" type="iconPlain" size={size === 'small' ? 'small' : 'medium'} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={() => set('')} /> : null}
+        {/* modifiedMark: 10 × 10, 왼쪽 위 모서리를 칸 모서리처럼 둥글린 삼각형 (Figma 색 red 500) */}
+        {showModifiedMark ? <span data-part="modifiedMark" aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, width: tok('size-10'), height: tok('size-10'), borderTopLeftRadius: tok('text-field-radius'), background: tok('color-red-500'), clipPath: 'polygon(0 0, 100% 0, 0 100%)', pointerEvents: 'none' }} /> : null}
       </div>
     </FieldFrame>
   );

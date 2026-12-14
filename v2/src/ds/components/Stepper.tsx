@@ -31,6 +31,8 @@ export interface StepperProps extends Omit<InputHTMLAttributes<HTMLInputElement>
   showFocus?: boolean;
   /** 칸 폭. 비워 두면 숫자 길이에 맞춘다 (Figma 98 · large, 값 1) */
   width?: number | string;
+  /** 숫자 뒤 단위 글자 (예: %. Figma 예시 값 100%) */
+  suffix?: string;
 }
 
 const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-label-15-400'), small: textStyle('font-label-14-400') };
@@ -53,13 +55,13 @@ function StepButton({ icon, label, size, off, onClick }: { icon: string; label: 
   );
 }
 
-export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: StepperProps) {
+export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, suffix = '', disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: StepperProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
   const n = value ?? inner;
   const [draft, setDraft] = useState<string | null>(null);
-  const text = draft ?? String(n);
+  const text = draft ?? `${n}${suffix}`;
   const clamp = (x: number) => Math.min(max, Math.max(min, x));
   const set = (x: number) => {
     const next = clamp(x);
@@ -126,6 +128,7 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
             role="spinbutton"
             data-part="value"
             aria-valuenow={n}
+            aria-valuetext={suffix ? `${n}${suffix}` : undefined}
             aria-valuemin={Number.isFinite(min) ? min : undefined}
             aria-valuemax={Number.isFinite(max) ? max : undefined}
             aria-invalid={c.error || undefined}
@@ -135,6 +138,11 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
             disabled={off}
             readOnly={ro}
             onChange={(e) => setDraft(e.target.value.replace(/[^0-9.-]/g, ''))}
+            onFocus={(e) => {
+              // 단위 글자는 고칠 때 빼고 숫자만
+              if (suffix) setDraft(String(n));
+              it.focus.onFocus(e);
+            }}
             onKeyDown={(e) => {
               if (!locked && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
                 e.preventDefault();
@@ -143,13 +151,12 @@ export function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, ma
               } else if (e.key === 'Enter') commit();
               onKeyDown?.(e);
             }}
-            onFocus={it.focus.onFocus}
             onBlur={(e) => {
               commit();
               it.focus.onBlur();
               onBlur?.(e);
             }}
-            style={{ ...bareInput, width: width === undefined ? `${Math.max(1, text.length)}ch` : '100%', textAlign: 'center', cursor: off ? 'not-allowed' : undefined }}
+            style={{ ...bareInput, width: width === undefined ? `${Math.max(1, text.length) + (suffix ? 0.5 : 0)}ch` : '100%', textAlign: 'center', cursor: off ? 'not-allowed' : undefined }}
           />
         </span>
         <StepButton icon="line/plus" label="늘리기" size={size} off={locked || n >= max} onClick={() => set(n + step)} />

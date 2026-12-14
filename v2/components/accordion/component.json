@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "key": "accordion",
   "name": "Accordion",
-  "description": "제목 줄을 눌러 내용을 펼치고 접는 아코디언입니다. type: basic 기본(흰 바탕, 아래 구분선), compact 좌우 여백 없이 좁게 쓰는 형, text 바탕·구분선 없이 회색 글자와 꺾쇠만 있는 접기·펼치기 글자 버튼(내용 영역이 없어 collapsed·expanded 모두 꺾쇠 방향만 다릅니다). size: basic은 large·medium, compact·text는 fixed 하나입니다. listState: collapsed 접힘, expanded 펼침(basic·compact는 content 슬롯에 내용을 넣습니다). basic·compact·text의 헤더는 _Item/Accordion/Header(노출된 중첩 인스턴스)로 구성되며, hover/pressed/disabled는 헤더의 state로 설정합니다. 토큰 이름은 accordion-basic-*·accordion-compact-*·accordion-text-*와 그룹 공통 accordion-*입니다.",
+  "description": "제목 줄을 눌러 내용을 펼치고 접는 아코디언입니다. type: basic 기본(흰 바탕, 아래 구분선), compact 좌우 여백 없이 좁게 쓰는 형, text 바탕·구분선 없이 회색 글자와 꺾쇠만 있는 접기·펼치기 글자 버튼(내용 영역이 없어 collapsed·expanded 모두 꺾쇠 방향만 다릅니다). size: basic은 large·medium, compact·text는 fixed 하나입니다. listState: collapsed 접힘, expanded 펼침(basic·compact는 content 슬롯에 내용을 넣습니다). basic·compact·text의 헤더는 _Item/Accordion/Header(노출된 중첩 인스턴스)로 구성되며, hover/pressed/disabled는 헤더의 state로 설정합니다. 토큰 이름은 accordion-basic-*·accordion-compact-*·accordion-text-*와 그룹 공통 accordion-*입니다. showDivider: basic·compact 아래 구분선 켜기/끄기(기본 켬).",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "8544:2786",
@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "requestedFrom": null,
-    "extractedAt": "2026-12-04"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -22,6 +22,12 @@
       "figmaName": "content#9580:95",
       "type": "slot",
       "default": null
+    },
+    {
+      "name": "showDivider",
+      "figmaName": "showDivider#19520:0",
+      "type": "boolean",
+      "default": true
     },
     {
       "name": "type",
@@ -102,23 +108,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/basic/space/gap"
         },
         "children": [
           {
@@ -205,7 +196,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      308,
+                      276,
                       24
                     ],
                     "layout": {
@@ -602,86 +593,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:203;9843:648",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:203;19476:1477",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      20,
+                      52,
                       20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2647",
-                      "name": "size=20",
-                      "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/basic/large/icon/size",
-                      "height": "accordion/basic/large/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:203;9843:648;2223:2648",
-                        "name": "Icon/OutlinedChevronDown",
+                        "id": "I9853:203;19476:1478",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:203;19476:1479",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2647",
+                              "name": "size=20",
+                              "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/large",
+                              "height": "size/icon/large"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:203;19476:1479;2223:2648",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:203;19476:1479;2223:2648;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      15.88,
+                                      18.13
+                                    ],
+                                    "position": [
+                                      2.06,
+                                      0.94
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:203;19944:33920",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:203;19944:33920;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:203;9843:648",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           20,
                           20
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2296",
-                          "name": "Icon/OutlinedChevronDown",
-                          "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/basic/large/icon/size",
+                          "height": "accordion/basic/large/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:203;9843:648;2223:2648;4093:1819",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:203;9843:648;2223:2648",
+                            "name": "Icon/OutlinedChevronDown",
+                            "type": "INSTANCE",
                             "size": [
-                              13.75,
-                              7.5
+                              20,
+                              20
                             ],
                             "position": [
-                              3.13,
-                              6.25
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2296",
+                              "name": "Icon/OutlinedChevronDown",
+                              "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:203;9843:648;2223:2648;4093:1819",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  13.75,
+                                  7.5
+                                ],
+                                "position": [
+                                  3.13,
+                                  6.25
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -751,6 +990,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:605",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              63
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -800,23 +1070,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/basic/space/gap"
         },
         "children": [
           {
@@ -903,7 +1158,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      308,
+                      276,
                       24
                     ],
                     "layout": {
@@ -1300,86 +1555,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:225;10651:335",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:225;19476:1501",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      20,
+                      52,
                       20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2647",
-                      "name": "size=20",
-                      "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/basic/large/icon/size",
-                      "height": "accordion/basic/large/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:225;10651:335;2223:2648",
-                        "name": "Icon/OutlinedChevronUp",
+                        "id": "I9853:225;19476:1502",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:225;19476:1503",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              20,
+                              20
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2647",
+                              "name": "size=20",
+                              "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/large",
+                              "height": "size/icon/large"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:225;19476:1503;2223:2648",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  20,
+                                  20
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:225;19476:1503;2223:2648;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      15.88,
+                                      18.13
+                                    ],
+                                    "position": [
+                                      2.06,
+                                      0.94
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:225;19944:33928",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:225;19944:33928;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:225;10651:335",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           20,
                           20
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2294",
-                          "name": "Icon/OutlinedChevronUp",
-                          "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                          "id": "2223:2647",
+                          "name": "size=20",
+                          "key": "da82b7e623f0f64ba9cab2ecc414d3e8259955a9",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/basic/large/icon/size",
+                          "height": "accordion/basic/large/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:225;10651:335;2223:2648;4093:1643",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:225;10651:335;2223:2648",
+                            "name": "Icon/OutlinedChevronUp",
+                            "type": "INSTANCE",
                             "size": [
-                              13.75,
-                              7.5
+                              20,
+                              20
                             ],
                             "position": [
-                              3.13,
-                              6.25
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2294",
+                              "name": "Icon/OutlinedChevronUp",
+                              "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:225;10651:335;2223:2648;4093:1643",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  13.75,
+                                  7.5
+                                ],
+                                "position": [
+                                  3.13,
+                                  6.25
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -1644,6 +2147,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:606",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              159
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -1693,23 +2227,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/basic/space/gap"
         },
         "children": [
           {
@@ -1796,7 +2315,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      320,
+                      288,
                       20
                     ],
                     "layout": {
@@ -2193,86 +2712,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:242;9843:816",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:242;19476:1525",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      16,
-                      16
+                      48,
+                      20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2644",
-                      "name": "size=16",
-                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/basic/medium/icon/size",
-                      "height": "accordion/basic/medium/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:242;9843:816;2223:2645",
-                        "name": "Icon/OutlinedChevronDown",
+                        "id": "I9853:242;19476:1526",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:242;19476:1527",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2644",
+                              "name": "size=16",
+                              "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/medium",
+                              "height": "size/icon/medium"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:242;19476:1527;2223:2645",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  16,
+                                  16
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:242;19476:1527;2223:2645;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      12.7,
+                                      14.5
+                                    ],
+                                    "position": [
+                                      1.65,
+                                      0.75
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:242;19944:33936",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:242;19944:33936;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:242;9843:816",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           16,
                           16
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2296",
-                          "name": "Icon/OutlinedChevronDown",
-                          "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                          "id": "2223:2644",
+                          "name": "size=16",
+                          "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/basic/medium/icon/size",
+                          "height": "accordion/basic/medium/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:242;9843:816;2223:2645;4093:1819",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:242;9843:816;2223:2645",
+                            "name": "Icon/OutlinedChevronDown",
+                            "type": "INSTANCE",
                             "size": [
-                              11,
-                              6
+                              16,
+                              16
                             ],
                             "position": [
-                              2.5,
-                              5
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2296",
+                              "name": "Icon/OutlinedChevronDown",
+                              "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:242;9843:816;2223:2645;4093:1819",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  11,
+                                  6
+                                ],
+                                "position": [
+                                  2.5,
+                                  5
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -2342,6 +3109,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:607",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              51
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -2391,23 +3189,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/basic/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/basic/space/gap"
         },
         "children": [
           {
@@ -2494,7 +3277,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      320,
+                      288,
                       20
                     ],
                     "layout": {
@@ -2891,86 +3674,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:259;10651:371",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:259;19476:1549",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      16,
-                      16
+                      48,
+                      20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2644",
-                      "name": "size=16",
-                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/basic/medium/icon/size",
-                      "height": "accordion/basic/medium/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:259;10651:371;2223:2645",
-                        "name": "Icon/OutlinedChevronUp",
+                        "id": "I9853:259;19476:1550",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:259;19476:1551",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2644",
+                              "name": "size=16",
+                              "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/medium",
+                              "height": "size/icon/medium"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:259;19476:1551;2223:2645",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  16,
+                                  16
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:259;19476:1551;2223:2645;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      12.7,
+                                      14.5
+                                    ],
+                                    "position": [
+                                      1.65,
+                                      0.75
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:259;19944:33944",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:259;19944:33944;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:259;10651:371",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           16,
                           16
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2294",
-                          "name": "Icon/OutlinedChevronUp",
-                          "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                          "id": "2223:2644",
+                          "name": "size=16",
+                          "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/basic/medium/icon/size",
+                          "height": "accordion/basic/medium/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:259;10651:371;2223:2645;4093:1643",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:259;10651:371;2223:2645",
+                            "name": "Icon/OutlinedChevronUp",
+                            "type": "INSTANCE",
                             "size": [
-                              11,
-                              6
+                              16,
+                              16
                             ],
                             "position": [
-                              2.5,
-                              5
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2294",
+                              "name": "Icon/OutlinedChevronUp",
+                              "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:259;10651:371;2223:2645;4093:1643",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  11,
+                                  6
+                                ],
+                                "position": [
+                                  2.5,
+                                  5
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -3235,6 +4266,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:608",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              139
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -3284,23 +4346,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/compact/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/compact/space/gap"
         },
         "children": [
           {
@@ -3385,7 +4432,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      376,
+                      344,
                       20
                     ],
                     "layout": {
@@ -3782,86 +4829,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:276;9843:984",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:276;19476:1573",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      16,
-                      16
+                      48,
+                      20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2644",
-                      "name": "size=16",
-                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/compact/icon/size",
-                      "height": "accordion/compact/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:276;9843:984;2223:2645",
-                        "name": "Icon/OutlinedChevronDown",
+                        "id": "I9853:276;19476:1574",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:276;19476:1575",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2644",
+                              "name": "size=16",
+                              "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/medium",
+                              "height": "size/icon/medium"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:276;19476:1575;2223:2645",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  16,
+                                  16
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:276;19476:1575;2223:2645;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      12.7,
+                                      14.5
+                                    ],
+                                    "position": [
+                                      1.65,
+                                      0.75
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:276;19944:33952",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:276;19944:33952;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:276;9843:984",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           16,
                           16
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2296",
-                          "name": "Icon/OutlinedChevronDown",
-                          "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                          "id": "2223:2644",
+                          "name": "size=16",
+                          "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/compact/icon/size",
+                          "height": "accordion/compact/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:276;9843:984;2223:2645;4093:1819",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:276;9843:984;2223:2645",
+                            "name": "Icon/OutlinedChevronDown",
+                            "type": "INSTANCE",
                             "size": [
-                              11,
-                              6
+                              16,
+                              16
                             ],
                             "position": [
-                              2.5,
-                              5
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2296",
+                              "name": "Icon/OutlinedChevronDown",
+                              "key": "736cdedc83b36d4ab2ac2186fbbcebd164625d6e"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:276;9843:984;2223:2645;4093:1819",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  11,
+                                  6
+                                ],
+                                "position": [
+                                  2.5,
+                                  5
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -3931,6 +5226,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:609",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              47
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -3980,23 +5306,8 @@
             "variable": "accordion/color/bg/default"
           }
         ],
-        "strokes": [
-          {
-            "type": "SOLID",
-            "color": "#E8ECEF",
-            "variable": "accordion/color/border/default"
-          }
-        ],
-        "strokeWeight": [
-          0,
-          0,
-          1,
-          0
-        ],
-        "strokeAlign": "INSIDE",
         "variables": {
-          "itemSpacing": "accordion/compact/space/gap",
-          "strokeBottomWeight": "accordion/borderWidth"
+          "itemSpacing": "accordion/compact/space/gap"
         },
         "children": [
           {
@@ -4081,7 +5392,7 @@
                     "name": "titleBox",
                     "type": "FRAME",
                     "size": [
-                      376,
+                      344,
                       20
                     ],
                     "layout": {
@@ -4478,86 +5789,334 @@
                     ]
                   },
                   {
-                    "id": "I9853:293;10651:407",
-                    "name": "IconSlot",
-                    "type": "INSTANCE",
+                    "id": "I9853:293;19476:1597",
+                    "name": "trailing",
+                    "type": "FRAME",
                     "size": [
-                      16,
-                      16
+                      48,
+                      20
                     ],
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": [
+                        "MIN",
+                        "CENTER"
+                      ]
+                    },
                     "sizing": [
-                      "FIXED",
-                      "FIXED"
+                      "HUG",
+                      "HUG"
                     ],
-                    "main": {
-                      "id": "2223:2644",
-                      "name": "size=16",
-                      "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
-                      "set": {
-                        "id": "2223:2622",
-                        "name": "IconSlot",
-                        "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
-                      }
-                    },
-                    "variables": {
-                      "width": "accordion/compact/icon/size",
-                      "height": "accordion/compact/icon/size"
-                    },
                     "children": [
                       {
-                        "id": "I9853:293;10651:407;2223:2645",
-                        "name": "Icon/OutlinedChevronUp",
+                        "id": "I9853:293;19476:1598",
+                        "name": "valueGroup",
+                        "type": "FRAME",
+                        "size": [
+                          24,
+                          20
+                        ],
+                        "layout": {
+                          "mode": "HORIZONTAL",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "align": [
+                            "MIN",
+                            "CENTER"
+                          ]
+                        },
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "children": [
+                          {
+                            "id": "I9853:293;19476:1599",
+                            "name": "valueIcon",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              16,
+                              16
+                            ],
+                            "sizing": [
+                              "FIXED",
+                              "FIXED"
+                            ],
+                            "main": {
+                              "id": "2223:2644",
+                              "name": "size=16",
+                              "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                              "set": {
+                                "id": "2223:2622",
+                                "name": "IconSlot",
+                                "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValueIcon#19476:0"
+                            },
+                            "variables": {
+                              "width": "size/icon/medium",
+                              "height": "size/icon/medium"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:293;19476:1599;2223:2645",
+                                "name": "Icon/OutlinedLock",
+                                "type": "INSTANCE",
+                                "size": [
+                                  16,
+                                  16
+                                ],
+                                "position": [
+                                  0,
+                                  0
+                                ],
+                                "constraints": [
+                                  "MIN",
+                                  "MIN"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "main": {
+                                  "id": "19488:223",
+                                  "name": "Icon/OutlinedLock",
+                                  "key": "30053c4cdfa2575f02165ddbcb26c8b5eb4ccef7"
+                                },
+                                "propRefs": {
+                                  "mainComponent": "icon#2223:0"
+                                },
+                                "children": [
+                                  {
+                                    "id": "I9853:293;19476:1599;2223:2645;19488:229",
+                                    "name": "Vector",
+                                    "type": "VECTOR",
+                                    "size": [
+                                      12.7,
+                                      14.5
+                                    ],
+                                    "position": [
+                                      1.65,
+                                      0.75
+                                    ],
+                                    "constraints": [
+                                      "SCALE",
+                                      "SCALE"
+                                    ],
+                                    "sizing": [
+                                      "FIXED",
+                                      "FIXED"
+                                    ],
+                                    "fills": [
+                                      {
+                                        "type": "SOLID",
+                                        "color": "#1C1F23",
+                                        "variable": "color/gray/900"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "I9853:293;19944:33960",
+                            "name": "value",
+                            "type": "INSTANCE",
+                            "visible": false,
+                            "size": [
+                              24,
+                              20
+                            ],
+                            "layout": {
+                              "mode": "HORIZONTAL",
+                              "gap": 0,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "align": [
+                                "MIN",
+                                "CENTER"
+                              ]
+                            },
+                            "sizing": [
+                              "HUG",
+                              "HUG"
+                            ],
+                            "main": {
+                              "id": "19944:33908",
+                              "name": "emphasis=base, state=default",
+                              "key": "2c465dd44780b4d7b87933cf098b128f30f575f3",
+                              "set": {
+                                "id": "19944:33916",
+                                "name": "_Item/Accordion/Value",
+                                "key": "02d4e519f0f648d30fd8857be65a16a8729aea5a"
+                              }
+                            },
+                            "propRefs": {
+                              "visible": "showValue#19476:33"
+                            },
+                            "children": [
+                              {
+                                "id": "I9853:293;19944:33960;19944:33909",
+                                "name": "value",
+                                "type": "TEXT",
+                                "size": [
+                                  24,
+                                  20
+                                ],
+                                "sizing": [
+                                  "HUG",
+                                  "HUG"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23"
+                                  }
+                                ],
+                                "styles": {
+                                  "text": "body/14/400"
+                                },
+                                "text": {
+                                  "characters": "text",
+                                  "fontFamily": "Pretendard",
+                                  "fontStyle": "Regular",
+                                  "fontWeight": 400,
+                                  "fontSize": 14,
+                                  "lineHeight": {
+                                    "unit": "PIXELS",
+                                    "value": 20
+                                  },
+                                  "letterSpacing": {
+                                    "unit": "PIXELS",
+                                    "value": -0.2
+                                  },
+                                  "align": [
+                                    "LEFT",
+                                    "TOP"
+                                  ],
+                                  "autoResize": "WIDTH_AND_HEIGHT"
+                                },
+                                "propRefs": {
+                                  "characters": "value#19944:0"
+                                },
+                                "variables": {
+                                  "lineHeight[0]": "font/body/14/400/lineHeight",
+                                  "letterSpacing[0]": "font/body/14/400/letterSpacing",
+                                  "fontWeight[0]": "font/body/14/400/weight",
+                                  "fontFamily[0]": "font/body/14/400/family",
+                                  "fontSize[0]": "font/body/14/400/size"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "I9853:293;10651:407",
+                        "name": "IconSlot",
                         "type": "INSTANCE",
                         "size": [
                           16,
                           16
-                        ],
-                        "position": [
-                          0,
-                          0
-                        ],
-                        "constraints": [
-                          "MIN",
-                          "MIN"
                         ],
                         "sizing": [
                           "FIXED",
                           "FIXED"
                         ],
                         "main": {
-                          "id": "2223:2294",
-                          "name": "Icon/OutlinedChevronUp",
-                          "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                          "id": "2223:2644",
+                          "name": "size=16",
+                          "key": "c89d19b48589968658713b37fd4b8594c78ee0a3",
+                          "set": {
+                            "id": "2223:2622",
+                            "name": "IconSlot",
+                            "key": "fb5130859c0c19bfda36c42da5a722d6c3ae306b"
+                          }
                         },
                         "propRefs": {
-                          "mainComponent": "icon#2223:0"
+                          "visible": "showChevron#19756:0"
+                        },
+                        "variables": {
+                          "width": "accordion/compact/icon/size",
+                          "height": "accordion/compact/icon/size"
                         },
                         "children": [
                           {
-                            "id": "I9853:293;10651:407;2223:2645;4093:1643",
-                            "name": "Vector",
-                            "type": "VECTOR",
+                            "id": "I9853:293;10651:407;2223:2645",
+                            "name": "Icon/OutlinedChevronUp",
+                            "type": "INSTANCE",
                             "size": [
-                              11,
-                              6
+                              16,
+                              16
                             ],
                             "position": [
-                              2.5,
-                              5
+                              0,
+                              0
                             ],
                             "constraints": [
-                              "SCALE",
-                              "SCALE"
+                              "MIN",
+                              "MIN"
                             ],
                             "sizing": [
                               "FIXED",
                               "FIXED"
                             ],
-                            "fills": [
+                            "main": {
+                              "id": "2223:2294",
+                              "name": "Icon/OutlinedChevronUp",
+                              "key": "773a0c94d0c286b29afa6abcb8b37624e0ea01e9"
+                            },
+                            "propRefs": {
+                              "mainComponent": "icon#2223:0"
+                            },
+                            "children": [
                               {
-                                "type": "SOLID",
-                                "color": "#1C1F23",
-                                "variable": "accordion/header/color/fg/default"
+                                "id": "I9853:293;10651:407;2223:2645;4093:1643",
+                                "name": "Vector",
+                                "type": "VECTOR",
+                                "size": [
+                                  11,
+                                  6
+                                ],
+                                "position": [
+                                  2.5,
+                                  5
+                                ],
+                                "constraints": [
+                                  "SCALE",
+                                  "SCALE"
+                                ],
+                                "sizing": [
+                                  "FIXED",
+                                  "FIXED"
+                                ],
+                                "fills": [
+                                  {
+                                    "type": "SOLID",
+                                    "color": "#1C1F23",
+                                    "variable": "accordion/header/color/fg/default"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -4820,6 +6379,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "19520:610",
+            "name": "divider",
+            "type": "RECTANGLE",
+            "size": [
+              400,
+              1
+            ],
+            "position": [
+              0,
+              115
+            ],
+            "constraints": [
+              "STRETCH",
+              "MAX"
+            ],
+            "sizing": [
+              "FIXED",
+              "FIXED"
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": "#E8ECEF",
+                "variable": "accordion/color/border/default"
+              }
+            ],
+            "propRefs": {
+              "visible": "showDivider#19520:0"
+            }
           }
         ]
       }
@@ -6181,15 +7771,6 @@
       "key": "8419769557f99d6dd05e04947f1f9bc01c68d7d9"
     },
     {
-      "figma": "accordion/borderWidth",
-      "css": "--accordion-border-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 1,
-      "alias": "borderWidth/thin",
-      "key": "eb468e9ea340ca80677e4bb6172c389480b9af95"
-    },
-    {
       "figma": "accordion/color/bg/default",
       "css": "--accordion-color-bg-default",
       "collection": "Component",
@@ -6369,6 +7950,14 @@
       "key": "088d542b4dfd55ad8116685cd5b3ca49ae52e6e5"
     },
     {
+      "figma": "color/gray/900",
+      "css": "--color-gray-900",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "key": "1dfa4446db6b75e511bc0cd443f6e3407dae3ffb"
+    },
+    {
       "figma": "color/tGray/80",
       "css": "--color-t-gray-80",
       "collection": "Primitive",
@@ -6410,6 +7999,51 @@
       "value": 4,
       "alias": "radius/4",
       "key": "27de43c23792675adb3b36a828a35cce9f87964a"
+    },
+    {
+      "figma": "font/body/14/400/family",
+      "css": "--font-body-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "017e85b84eb2771428046e353483824cabd16ae5"
+    },
+    {
+      "figma": "font/body/14/400/letterSpacing",
+      "css": "--font-body-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "191a873aa7a66db65616114560f7ec7fa8c86607"
+    },
+    {
+      "figma": "font/body/14/400/lineHeight",
+      "css": "--font-body-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "ed8ce6355c904c38e13a617832a20b221f7c7fe3"
+    },
+    {
+      "figma": "font/body/14/400/size",
+      "css": "--font-body-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "99d89db0bd7cb23a77ffd137296ac5ce90d6ab76"
+    },
+    {
+      "figma": "font/body/14/400/weight",
+      "css": "--font-body-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "88d58405fcc3019e0f56d8e7cb3f3506d08559cc"
     },
     {
       "figma": "font/label/12/600/family",
@@ -6682,6 +8316,15 @@
       "key": "f42daadb890e1fa1fd385914144a3f0b2be5cd59"
     },
     {
+      "figma": "size/icon/large",
+      "css": "--size-icon-large",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "2251089d7fc96aa2f1920b03aa524f13bf19c538"
+    },
+    {
       "figma": "size/icon/medium",
       "css": "--size-icon-medium",
       "collection": "Semantic",
@@ -6700,6 +8343,12 @@
     }
   ],
   "textStyles": [
+    {
+      "name": "body/14/400",
+      "type": "TEXT",
+      "key": "1f4b7c2d58c620876a5f9cda6ddc2795bc91060c",
+      "remote": false
+    },
     {
       "name": "label/12/600",
       "type": "TEXT",
