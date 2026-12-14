@@ -8,7 +8,7 @@
 - v2에는 UX 쪽 거버넌스(규칙 · 검증 규칙 · 슬롯 · 연동 규격 · 운영 절차)와 레이아웃 · 조립 구조 화면이 없다. 그 주소는 홈으로 보내고 링크는 글자만 남긴다. 데이터는 `v2/catalog` · `v2/guides`에 그대로 있다. UX 패턴 가이드 문서(#ux-guide · #g-… · #glossary)는 사이트맵대로 거버넌스 › UX 패턴 가이드에 있고, 컴포넌트 · 블록(모듈) 가이드는 그 문서 안에 있다.
 - 화면 문구는 한국어. 판정 코드(규칙 ID · 검증 규칙 코드 · 가이드 권장 · 금지 번호)는 v1 · v2 모두 화면에 보인다(규칙 표 · 검증 규칙 · 컴포넌트 정책 · 가이드 Do · Don't · 핵심 요약).
 - 판정 코드를 다시 보이게 한 것처럼 사용자가 v1을 지목해 요청하면 v1도 고친다.
-- v2 컴포넌트 코드(`v2/src/ds`)는 색 · 치수 · 글자를 `tok('토큰-이름')`, 상태가 있는 속성은 `tokState('토큰-앞부분', 상태)`(상태 토큰이 없으면 -default)로만 쓴다. 헥스 색 · px 값을 적지 않는다. 토큰 값은 DS 전달본 `v2/tokens/ds/tokens.css`가 정하며 전달본은 고치지 않는다.
+- v2 컴포넌트 코드(`v2/src/ds`)는 색 · 치수 · 글자를 `tok('토큰-이름')`, 상태가 있는 속성은 `tokState('토큰-앞부분', 상태)`(상태 토큰이 없으면 -default)로만 쓴다. 헥스 색 · px 값을 적지 않는다. 글자는 글자 스타일 토큰(`textStyle('label-15-400')` · `font()`)으로만 쓰고 글꼴 이름 · `fontFamily`를 직접 적지 않는다(부모 글자를 그대로 쓰는 리셋만 `font: 'inherit'`). 글자가 보이는 모든 요소가 Pretendard로 그려져야 하며, 쓰는 쪽 앱 글꼴을 따라가면 안 된다(소스 검사 · 동작 검사가 잡는다). 토큰 값은 DS 전달본 `v2/tokens/ds/tokens.css`가 정하며 전달본은 고치지 않는다.
 - v2에서 컴포넌트 · 블록을 추가하거나 내용을 고치면 `v2/catalog/updates.json`에 한 줄 더한다(code · flag `new`|`updated` · at 날짜 · note). 왼쪽 메뉴와 제목 옆에 at부터 `days`일 동안 표시된다(지금 1일).
 - v2 페이지를 만들거나 고칠 때는 `v2/PAGE_RULES.md`(포털 페이지 제작 규칙)를 따른다: 공통 머리(분류 줄은 메뉴에서 자동 · 제목 하나 · 원본 영문 이름은 고치지 않음), 페이지 종류(`pageKind`)별 본문 틀, 컴포넌트 소스 스키마(`v2/components/schema/`). 검사가 어긋남을 잡는다.
 - v2 React 컴포넌트는 `@bss/ds` 묶음으로도 나간다(`v2/package`, `npm run build:ds` → `dist/v2/ds/bss-ds.tgz`, 사용법 `v2/package/README.md`). 컴포넌트는 `export const X = ds<요소, XProps>(function X({…}, ref) {…})`로 만들어 ref를 rest 받는 요소에 걸고, 사용자 핸들러는 덮지 않고 함께 부른다. 팝업은 `parts/Layer`(portal · 포커스 가두기 · 복귀)를 쓴다. 동작 검사 `v2/scripts/check/behavior.mjs`가 이를 확인한다.

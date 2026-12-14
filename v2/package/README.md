@@ -74,6 +74,12 @@ const [open, setOpen] = useState(false);
 <Modal open portal content={<Select portal options={['A', 'B']} />} />
 ```
 
+## 글꼴
+
+- `@bss/ds/styles.css` 하나만 불러오면 포털과 **같은 Pretendard 글꼴 파일**(가변 글꼴, 굵기 45–920)과 같은 글자 스타일 토큰이 함께 들어옵니다. 그래서 글자가 포털 문서와 똑같이 보입니다.
+- 컴포넌트 글자는 모두 글자 스타일 토큰(`--font-…-family` → Pretendard)으로 그립니다. 그래서 앱이 다른 글꼴을 쓰더라도 컴포넌트 글자는 Pretendard로 나옵니다. 동작 검사는 일부러 앱 글꼴을 serif로 바꿔 놓고 이것을 확인합니다.
+- 글꼴 파일을 직접 관리한다면 `@bss/ds/tokens.css`만 불러오고, `font-family: 'Pretendard'`로 같은 파일을 올리세요.
+
 ## 알아 둘 점
 
 - 글 속성의 기본값(`label="Label"`, `placeholder="Placeholder"` 등)은 Figma 컴포넌트의 예시 글입니다. 화면에서는 꼭 실제 글을 넘기세요.

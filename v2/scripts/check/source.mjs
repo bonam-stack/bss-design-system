@@ -22,6 +22,10 @@ export default function source() {
     const ok = allow.numbers[f] || [];
     for (const m of src.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) r.fail(`${f}: 헥스 색 ${m[0]} (tok()로)`);
     for (const m of src.matchAll(/\b\d+(\.\d+)?px\b/g)) r.fail(`${f}: px 값 ${m[0]} (tok()로)`);
+    // 글꼴: 글꼴 이름을 적지 않고 글자 스타일 토큰(textStyle · font)으로만. 직접 적은 fontFamily · font 줄임 속성 금지
+    for (const m of src.matchAll(/\b(?:Pretendard|Noto Sans|Malgun Gothic|Apple SD Gothic|Roboto|Arial|Helvetica|serif|monospace)\b/g)) if (!/sans-serif/.test(src.slice(m.index - 5, m.index + 10))) r.fail(`${f}: 글꼴 이름 ${m[0]} (textStyle('…')로)`);
+    for (const m of src.matchAll(/\bfontFamily\s*:\s*([^,}\n]+)/g)) if (!/tok\(/.test(m[1])) r.fail(`${f}: fontFamily를 직접 적음 ${m[1].trim()} (textStyle('…')로)`);
+    for (const m of src.matchAll(/(?<![\w-])font\s*:\s*['"`](?!inherit['"`])/g)) r.fail(`${f}: font 줄임 속성을 직접 적음 (textStyle('…')로, 부모 글자를 그대로 쓸 때만 'inherit')`);
     for (const m of src.matchAll(/\b(width|height|gap|padding|margin|top|left|right|bottom|fontSize|borderRadius|minWidth|minHeight|maxWidth|maxHeight)\s*:\s*(-?\d+(\.\d+)?)\s*[,}]/g))
       if (!['0', '1'].includes(m[2]) && !ok.includes(`${m[1]}: ${m[2]}`)) r.fail(`${f}: 숫자 치수 ${m[1]}: ${m[2]} (tok()로)`);
     for (const m of src.matchAll(/\btok\(\s*'([a-z0-9-]+)'\s*\)/g)) if (!tokens.has(m[1])) r.fail(`${f}: 없는 토큰 ${m[1]}`);

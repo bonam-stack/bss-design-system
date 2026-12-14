@@ -1,5 +1,5 @@
 // 동작 검사: 빌드한 @bss/ds 묶음(v2/package/dist)을 실제 브라우저에서 클릭 · 키보드로 움직여 본다.
-// ref 전달 · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록.
+// ref 전달 · 글꼴(포털과 같은 Pretendard) · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록.
 // 먼저 npm run build:ds (npm run build에 들어 있다)
 import { existsSync, readFileSync } from 'node:fs';
 import { V2, report } from './lib.mjs';
@@ -9,7 +9,7 @@ const PKG = V2 + 'package/dist/';
 const REF_TAG = { TextField: 'INPUT', TextArea: 'TEXTAREA', SearchField: 'INPUT', PasswordField: 'INPUT', LookupField: 'INPUT', Stepper: 'INPUT', Checkbox: 'INPUT', Radio: 'INPUT', Switch: 'INPUT', DateField: 'INPUT', Button: 'BUTTON', Select: 'BUTTON', FilterChip: 'BUTTON' };
 
 export default async function behavior(_url, b) {
-  const r = report('동작 (ref · 이벤트 · 키보드 · 팝업)');
+  const r = report('동작 (ref · 글꼴 · 이벤트 · 키보드 · 팝업)');
   if (!existsSync(PKG + 'index.js')) {
     r.fail('v2/package/dist가 없습니다. 먼저 npm run build:ds');
     return r.done();
@@ -28,8 +28,17 @@ export default async function behavior(_url, b) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !/useLayoutEffect|Warning: /.test(m.text()) && errors.push(m.text()));
-  await page.setContent(`<!doctype html><html><head><style>${readFileSync(PKG + 'tokens.css', 'utf8')}</style></head><body><div id="root"></div></body></html>`);
-  await page.addScriptTag({ content: out.outputFiles[0].text });
+  // 쓰는 쪽 앱처럼: 묶음의 styles.css(토큰 + 글꼴)만 올리고, 앱 글꼴은 일부러 다른 것(serif)으로 둔다 — 컴포넌트 글자가 앱 글꼴을 따라가면 잡힌다
+  const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.js': 'text/javascript' };
+  await page.route('http://ds.local/**', (route) => {
+    const path = new URL(route.request().url()).pathname.slice(1);
+    if (path === '' || path === 'index.html') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><link rel="stylesheet" href="styles.css"></head><body style="font-family: serif"><div id="root"></div></body></html>' });
+    if (path === 'harness.js') return route.fulfill({ contentType: 'text/javascript', body: out.outputFiles[0].text });
+    const f = PKG + path;
+    return existsSync(f) ? route.fulfill({ contentType: TYPES[f.slice(f.lastIndexOf('.'))] || 'application/octet-stream', body: readFileSync(f) }) : route.fulfill({ status: 404, body: '' });
+  });
+  await page.goto('http://ds.local/');
+  await page.addScriptTag({ url: 'http://ds.local/harness.js' });
   const log = () => page.evaluate(() => [...window.log]);
   const mount = async (s) => {
     await page.evaluate((n) => window.mount(n), s);
@@ -49,6 +58,27 @@ export default async function behavior(_url, b) {
     const empty = await page.evaluate(() => Object.keys(window).length && [...document.querySelectorAll('[data-c]')].map((d) => d.getAttribute('data-c')).filter((c) => !window.refs[c]));
     for (const c of empty) r.fail(`${c}: ref가 비어 있음 (ref를 요소에 걸지 않음)`);
     for (const [name, tag] of Object.entries(REF_TAG)) expect(refs[name] === tag, `${name}: ref가 ${tag}가 아니라 ${refs[name] ?? '없음'}`);
+
+    // ---------- 글꼴: 모든 컴포넌트 글자가 포털과 같은 Pretendard로 ----------
+    // 포털(src/site/styles/fonts)과 묶음이 같은 글꼴 파일을 쓴다
+    expect(readFileSync(PKG + 'fonts/PretendardVariable.woff2').equals(readFileSync(V2 + 'src/site/styles/fonts/PretendardVariable.woff2')), '글꼴: 묶음의 Pretendard 파일이 포털 글꼴 파일과 다름');
+    await page.evaluate(() => document.fonts.ready);
+    const font = await page.evaluate(() => {
+      const loaded = [...document.fonts].some((f) => f.family.replace(/["']/g, '') === 'Pretendard' && f.status === 'loaded');
+      const leaks = {};
+      for (const el of document.querySelectorAll('[data-c] *')) {
+        // 글자가 보이는 요소만: 바로 아래 글자가 있거나, 글을 쓰는 입력 칸(체크박스 · 라디오 · 아이콘 버튼은 글자가 없음)
+        // option은 select 글자를 따른다(select를 본다). 화면 낭독기 전용 글자(1px로 숨김)는 보이지 않으므로 뺀다
+        const text = el.tagName !== 'OPTION' && ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || el.matches('textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=range])'));
+        const box = el.getBoundingClientRect();
+        if (!text || !el.getClientRects().length || (box.width <= 1 && box.height <= 1)) continue;
+        const ff = getComputedStyle(el).fontFamily;
+        if (!/^["']?Pretendard\b/.test(ff)) (leaks[el.closest('[data-c]').getAttribute('data-c')] ??= new Set()).add(`${el.tagName.toLowerCase()}: ${ff}`);
+      }
+      return { loaded, leaks: Object.entries(leaks).map(([c, s]) => `${c} (${[...s].slice(0, 2).join(' · ')})`) };
+    });
+    expect(font.loaded, '글꼴: styles.css만 올렸는데 Pretendard 글꼴 파일이 불러와지지 않음');
+    for (const l of font.leaks) r.fail(`글꼴: 글자 스타일 토큰 없이 앱 글꼴을 따라가는 글자 — ${l}`);
 
     // ---------- 이벤트 합치기 · 클릭 · 입력 ----------
     await mount('events');

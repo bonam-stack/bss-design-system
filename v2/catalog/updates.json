@@ -757,6 +757,12 @@
       "flag": "updated",
       "at": "2026-12-14",
       "note": "React: portal(화면 위 레이어) · open · 포커스 가두기 · 닫히면 포커스 복귀 · 배경 누르면 닫기 · ref 전달"
+    },
+    {
+      "code": "toolbar",
+      "flag": "updated",
+      "at": "2026-12-14",
+      "note": "배율 목록(select)이 앱 글꼴을 따라가던 문제 수정: 글자 스타일 토큰(label-15-400)으로 Pretendard"
     }
   ]
 }

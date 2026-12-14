@@ -56,7 +56,7 @@ function ZoomSelect({ value, options, onChange }: { value: string; options: stri
         <span style={{ ...textStyle('label-15-400'), flex: '1 1 0', minWidth: 0, color: tok('field-color-fg-default'), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</span>
         <Icon name="line/chevron-down" size={tok('select-medium-icon-size')} color={tok('button-icon-only-plain-color-fg-default')} />
       </span>
-      <select id={id} aria-label="배율" value={value} onChange={(e) => onChange(e.target.value)} {...it.focus} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', margin: 0, opacity: 0, cursor: 'pointer' }}>
+      <select id={id} aria-label="배율" value={value} onChange={(e) => onChange(e.target.value)} {...it.focus} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', margin: 0, opacity: 0, cursor: 'pointer', ...textStyle('label-15-400') }}>
         {options.map((o) => (
           <option key={o} value={o}>{o}</option>
         ))}
