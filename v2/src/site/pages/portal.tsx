@@ -529,7 +529,7 @@ function ItemPage({ it }: { it: Item }) {
       </div>
       {slotsOf.length || parts.length ? (
         <>
-          <h2>Anatomy</h2>
+          <h2 className="sec-n">Anatomy</h2>
           {slotsOf.length ? (
             <>
               <h3>슬롯</h3>
@@ -577,9 +577,19 @@ function ItemPage({ it }: { it: Item }) {
           ) : null}
         </>
       ) : null}
+      <h2 className="sec-n">
+        Properties {can(P.editKind(it)) ? <EditBtn k={`item:${it.code}`} /> : null}
+      </h2>
+      {editing ? (
+        <ItemForm r={it} d={d} />
+      ) : (
+        <dl className="kv">
+          {kv.map(([k, v]) => [<dt key={`t-${k}`}>{k}</dt>, <dd key={`d-${k}`}>{v}</dd>])}
+        </dl>
+      )}
       {(it.lines || []).length ? (
         <>
-          <h2 id="lines">동작</h2>
+          <h3 id="lines">동작</h3>
           <p className="note">블록이 어떻게 동작하는지를 조건 → 동작으로 적습니다. SB Studio는 이 줄로 디스크립션을 쓰고 검수합니다.</p>
           <Table
             cols={['종류', '조건 · 자리', '동작', '설명']}
@@ -596,26 +606,16 @@ function ItemPage({ it }: { it: Item }) {
           />
         </>
       ) : null}
-      <h2>
-        Properties {can(P.editKind(it)) ? <EditBtn k={`item:${it.code}`} /> : null}
-      </h2>
-      {editing ? (
-        <ItemForm r={it} d={d} />
-      ) : (
-        <dl className="kv">
-          {kv.map(([k, v]) => [<dt key={`t-${k}`}>{k}</dt>, <dd key={`d-${k}`}>{v}</dd>])}
-        </dl>
-      )}
       {ru.length || docsFor(it.code).length ? (
         <>
-          <h2>Guidelines</h2>
+          <h2 className="sec-n">Guidelines</h2>
           <GuideEmbed docs={docsFor(it.code).map((d) => d.id)} />
           <RulesBlock list={ru} />
         </>
       ) : null}
       {usedIn.length || uses.length || sbs.length ? (
         <>
-          <h2>Usage</h2>
+          <h2 className="sec-n">Usage</h2>
           {usedIn.length ? (
             <>
               <h3>쓰이는 블록</h3>

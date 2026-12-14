@@ -10,7 +10,8 @@ import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
-import { SpecNeat } from '../sbp/SpecNeat';
+import { SpecNeat, specCount } from '../sbp/SpecNeat';
+import type { G } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
@@ -241,6 +242,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
         </p>
       ) : null}
+      {secs ? <PatternSummary p={p} secs={secs} /> : null}
       {Demo ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
           <button type="button" role="tab" className={`sbp-view-t${tryOn ? '' : ' on'}`} aria-selected={!tryOn} onClick={() => setView('states')}>
@@ -289,40 +291,8 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       </p>
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
 
-      <h2>설명</h2>
-      {secs === null ? (
-        <p className="note">불러오는 중…</p>
-      ) : (
-        <Description id={p.id} secs={secs} />
-      )}
-
-
-      <h2>DS라이브러리 연결</h2>
-      <dl className="kv">
-        <dt>바탕 DS</dt>
-        <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
-        <dt>쓰는 DS 컴포넌트</dt>
-        <dd>{comps.length ? <CompGroups comps={comps} /> : '없음 (다른 SB 블록을 조합)'}</dd>
-        {p.subpatterns.length ? (
-          <>
-            <dt>안에 넣는 SB 블록</dt>
-            <dd>{joinNodes(p.subpatterns.map((s) => <SbLink key={s} id={s} />), ' → ')}</dd>
-          </>
-        ) : null}
-        {p.keywords.length ? (
-          <>
-            <dt>키워드</dt>
-            <dd>{p.keywords.join(' · ')}</dd>
-          </>
-        ) : null}
-      </dl>
-
-      <h2>스펙</h2>
-      {secs === null ? (
-        <p className="note">불러오는 중…</p>
-      ) : (
-        <SpecNeat secs={secs} inline={inline} skip={(s) => s.title === USE} />
-      )}
+      {/* 본문 = 항목 문서 틀 (v2/PAGE_RULES.md §3-B): 01 Anatomy · 02 Properties · 03 Guidelines · 04 개발 정보 · 05 Usage. 없는 섹션은 빼고 번호는 차례로 */}
+      {secs === null ? <p className="note">불러오는 중…</p> : <PatternBody p={p} secs={secs} base={base} comps={comps} />}
     </>
   );
 }
@@ -807,27 +777,103 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
   );
 }
 
-/** 블록 설명: 언제 쓰나(스펙 원문) · 관련 블록 · 핵심 규칙 (스펙에서 뽑음) */
-function Description({ id, secs }: { id: string; secs: SbSection[] }) {
-  const d = describe(id, secs);
+/** 핵심 요약 (항목 문서 틀의 맨 위): 무엇 · 쓸 때(스펙 원문) · 꼭 지킬 기준(스펙에서 뽑음) · 관련 블록 */
+function PatternSummary({ p, secs }: { p: SbPattern; secs: SbSection[] }) {
+  const d = describe(p.id, secs);
   const top = d.rules.slice(0, 5);
   return (
-    <div className="sbp-sec">
-      {blocks(d.text)}
-      {d.related.length ? (
+    <section className="ai-sum" id="summary" aria-labelledby="summary-h" data-ai-summary={sbRoute(p.id)}>
+      <div className="ai-sum-head">
+        <h2 id="summary-h">핵심 요약</h2>
+        <span className="ai-sum-tag">AI가 먼저 읽는 부분 · 스펙에서 뽑음</span>
+      </div>
+      <dl className="ai-sum-grid">
+        <dt>무엇</dt>
+        <dd>
+          <b>{p.id}</b> · {p.summary}
+        </dd>
+        {d.text.trim() ? (
+          <>
+            <dt>쓸 때</dt>
+            <dd className="sbp-sec">{blocks(d.text)}</dd>
+          </>
+        ) : null}
+        {top.length ? (
+          <>
+            <dt>꼭 지킬 기준</dt>
+            <dd>
+              <ul>{top.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+              {d.rules.length > top.length ? <p className="note">전체 {d.rules.length}개는 아래 Guidelines에 있습니다.</p> : null}
+            </dd>
+          </>
+        ) : null}
+        {d.related.length ? (
+          <>
+            <dt>관련 블록</dt>
+            <dd>
+              <ul>{d.related.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+            </dd>
+          </>
+        ) : null}
+      </dl>
+    </section>
+  );
+}
+
+/** 본문 01~05. 스펙 묶음을 섹션에 나눠 담는다: 구조 → Anatomy, 상태별 화면 → Properties, 사용 기준 · 규칙 → Guidelines, DS 연결 · 사용 컴포넌트 → 개발 정보, 이 블록을 안에 넣는 SB 블록 → Usage */
+function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]; base: string | null | undefined; comps: string[] }) {
+  const skip = (s: SbSection) => s.title === USE;
+  const n = specCount(secs, skip);
+  const usedBy = sbPatterns.filter((x) => x.subpatterns.includes(p.id));
+  const spec = (only: G[]) => <SpecNeat secs={secs} inline={inline} skip={skip} only={only} />;
+  return (
+    <>
+      {n.build ? (
         <>
-          <h3>관련 블록</h3>
-          <ul>{d.related.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+          <h2 className="sec-n">Anatomy</h2>
+          {spec(['build'])}
         </>
       ) : null}
-      {top.length ? (
+      {n.states ? (
         <>
-          <h3>핵심 규칙</h3>
-          <ul>{top.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
-          {d.rules.length > top.length ? <p className="note">전체 {d.rules.length}개는 아래 스펙 › UX 사용 규칙에 있습니다.</p> : null}
+          <h2 className="sec-n">Properties</h2>
+          {spec(['states'])}
         </>
       ) : null}
-    </div>
+      {n.use || n.rules ? (
+        <>
+          <h2 className="sec-n">Guidelines</h2>
+          {spec(['use', 'rules'])}
+        </>
+      ) : null}
+      <h2 className="sec-n">개발 정보</h2>
+      <h3>DS라이브러리 연결</h3>
+      <dl className="kv">
+        <dt>바탕 DS</dt>
+        <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
+        <dt>쓰는 DS 컴포넌트</dt>
+        <dd>{comps.length ? <CompGroups comps={comps} /> : '없음 (다른 SB 블록을 조합)'}</dd>
+        {p.subpatterns.length ? (
+          <>
+            <dt>안에 넣는 SB 블록</dt>
+            <dd>{joinNodes(p.subpatterns.map((s) => <SbLink key={s} id={s} />), ' → ')}</dd>
+          </>
+        ) : null}
+        {p.keywords.length ? (
+          <>
+            <dt>키워드</dt>
+            <dd>{p.keywords.join(' · ')}</dd>
+          </>
+        ) : null}
+      </dl>
+      {n.parts ? spec(['parts']) : null}
+      {usedBy.length ? (
+        <>
+          <h2 className="sec-n">Usage</h2>
+          <SbUsedBy list={usedBy} />
+        </>
+      ) : null}
+    </>
   );
 }
 

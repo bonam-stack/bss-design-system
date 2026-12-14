@@ -5,6 +5,7 @@ import * as P from './portal/store';
 import type { Draft, Rule } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { docsFor, guideDoc, guideRef, guideRoute, shownDoc } from './guide';
+import { crumbOf } from './nav';
 
 export const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
 export const figmaUrl = (fileKey: string, nodeId: string) => `https://www.figma.com/design/${fileKey}/?node-id=${nodeId.replace(':', '-')}`;
@@ -168,11 +169,18 @@ export function TocList({ smooth }: { smooth?: boolean }) {
   );
 }
 
-/** 페이지 머리: 분류 · 제목 · 설명 · 확인 표시, 그 아래 좁은 화면용 목차 */
+/** 분류 줄: 왼쪽 메뉴에서 이 페이지가 든 자리로 만든다 (메뉴에 없는 페이지만 fallback). 규칙서 v2/PAGE_RULES.md §1 */
+export function Crumb({ fallback, suffix }: { fallback: string; suffix?: string }) {
+  const { role } = usePortal();
+  const c = crumbOf(location.hash.slice(1), role) ?? fallback;
+  return <p className="eyebrow">{suffix ? `${c} · ${suffix}` : c}</p>;
+}
+
+/** 페이지 머리: 분류 · 제목 · 설명 · 정보 줄(extra), 그 아래 좁은 화면용 목차. 규칙서 v2/PAGE_RULES.md §1 */
 export function Head({ eyebrow, title, lead, extra }: { eyebrow: string; title: string; lead?: string; extra?: ReactNode }) {
   return (
     <>
-      <p className="eyebrow">{eyebrow}</p>
+      <Crumb fallback={eyebrow} />
       <h1>
         {title}
         <FlagChip code={location.hash.slice(1)} />

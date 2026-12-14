@@ -280,6 +280,17 @@ function hostRoute(here: string) {
   return host ? host.code : here;
 }
 
+/** 페이지 머리의 분류 줄 = 왼쪽 목록에서 이 페이지가 든 소제목 경로 (소제목이 없으면 2뎁스 탭 이름). 메뉴에 없는 페이지는 null
+ *  규칙서 v2/PAGE_RULES.md §1 — 페이지마다 따로 적지 않고 메뉴에서 만든다 */
+export function crumbOf(route: string, role: Role): string | null {
+  const host = hostRoute(route);
+  for (const [k, label, items] of sections(role)) {
+    const it = items.find(([r]) => r === host);
+    if (it) return k === 'home' ? '홈' : it[2] ? it[2].split(' › ').join(' · ') : label;
+  }
+  return null;
+}
+
 interface NavGroup {
   label: string;
   items: NavItem[];

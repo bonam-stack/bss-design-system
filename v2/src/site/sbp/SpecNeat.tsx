@@ -19,7 +19,7 @@ export const SPEC_GROUPS = [
   ['states', '상태별 화면'],
   ['parts', '사용 컴포넌트'],
 ] as const;
-type G = (typeof SPEC_GROUPS)[number][0];
+export type G = (typeof SPEC_GROUPS)[number][0];
 
 function groupOf(t: string): G {
   if (t.includes('상황') || t.includes('사용하지 않는')) return 'use';
@@ -217,21 +217,31 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
   return <>{out}</>;
 }
 
-export function SpecNeat({ secs, inline, skip }: { secs: SbSection[]; inline: Inline; skip?: (s: SbSection) => boolean }) {
+/** 스펙 묶음별 글 수 (페이지가 섹션을 둘지 정할 때) */
+export function specCount(secs: SbSection[], skip?: (s: SbSection) => boolean) {
+  const n = Object.fromEntries(SPEC_GROUPS.map(([g]) => [g, 0])) as Record<G, number>;
+  for (const s of secs.filter((x) => !skip?.(x)).flatMap(splitUx)) n[groupOf(s.title)]++;
+  return n;
+}
+
+/** 스펙 본문. only를 주면 그 묶음만 (페이지 규칙의 섹션마다 나눠 그릴 때) — 이때는 묶음 바로가기를 두지 않는다 */
+export function SpecNeat({ secs, inline, skip, only }: { secs: SbSection[]; inline: Inline; skip?: (s: SbSection) => boolean; only?: G[] }) {
   const by = new Map<G, Sec[]>(SPEC_GROUPS.map(([g]) => [g, []]));
   for (const s of secs.filter((x) => !skip?.(x)).flatMap(splitUx)) by.get(groupOf(s.title))!.push(s);
-  const gs = SPEC_GROUPS.filter(([g]) => by.get(g)!.length);
+  const gs = SPEC_GROUPS.filter(([g]) => by.get(g)!.length && (!only || only.includes(g)));
   const go = (g: string) => document.getElementById(`sbp-g-${g}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <>
-      <nav className="sbp-gnav" aria-label="스펙 묶음 바로가기">
-        {gs.map(([g, name]) => (
-          <button key={g} type="button" onClick={() => go(g)}>
-            {name}
-            <i>{by.get(g)!.length}</i>
-          </button>
-        ))}
-      </nav>
+      {only ? null : (
+        <nav className="sbp-gnav" aria-label="스펙 묶음 바로가기">
+          {gs.map(([g, name]) => (
+            <button key={g} type="button" onClick={() => go(g)}>
+              {name}
+              <i>{by.get(g)!.length}</i>
+            </button>
+          ))}
+        </nav>
+      )}
       {gs.map(([g, name]) => (
         <section key={g} id={`sbp-g-${g}`} className="sbp-grp">
           <h3>{name}</h3>

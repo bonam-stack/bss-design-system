@@ -16,7 +16,7 @@ import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey } from '../ui';
+import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
@@ -203,7 +203,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   return (
     <TextScope.Provider value={{ key, name: base.name }}>
     <LiveCtx.Provider value={live}>
-      <p className="eyebrow">Components</p>
+      <Crumb fallback="컴포넌트" />
       <div className="h1-row">
         <Editable as="h1" path="title" label="컴포넌트 제목" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.name : undefined) || P.itemByKey(key)?.name || base.name} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { name: v.trim() }) : undefined} />
         {itemCode ? <FlagChip code={itemCode} /> : null}
@@ -1267,7 +1267,7 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
           Figma에서 보기 ↗
         </a>
       </div>
-      <h2>Figma 정보</h2>
+      <h3>Figma 정보</h3>
       <dl className="dl">
         <dt>세트 노드 ID</dt>
         <dd>
@@ -1294,9 +1294,9 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
       <TokenTables c={c} />
       {styles.length ? (
         <>
-          <h2>
+          <h3>
             스타일 <span className="count">{styles.length}</span>
-          </h2>
+          </h3>
           <div className="table-wrap">
             <table className="data">
               <thead>
@@ -1335,9 +1335,9 @@ function VariantTable({ c }: { c: ComponentData }) {
   const n = c.variants.filter(hit).length;
   return (
     <>
-      <h2>
+      <h3>
         변형 <span className="count">{c.variants.length}</span>
-      </h2>
+      </h3>
       <p className="note">
         {c.variants.length === total ? `속성 값의 모든 조합(${total}가지)이 Figma에 있습니다.` : `속성 값을 곱하면 ${total}가지지만 Figma에는 실제로 쓰는 ${c.variants.length}가지만 있습니다.`} 노드 ID를 누르면 Figma에서 열리고, 컴포넌트 키를 누르면 복사됩니다.
       </p>
@@ -1409,9 +1409,9 @@ function TokenTables({ c }: { c: ComponentData }) {
   const collections = [...new Set(c.tokens.map((t) => t.collection))];
   return (
     <>
-      <h2>
+      <h3>
         연결된 토큰 <span className="count">{c.tokens.length}</span>
-      </h2>
+      </h3>
       <p className="note">
         컴포넌트 안에 바인딩된 Figma 변수입니다. CSS 변수 이름을 누르면 <code>var(--…)</code> 형태로 복사됩니다. 값은 토큰 CSS를 만든 뒤에 연결합니다.
       </p>
@@ -1419,9 +1419,9 @@ function TokenTables({ c }: { c: ComponentData }) {
         const list = c.tokens.filter((t) => t.collection === col);
         return (
           <div key={col || 'none'}>
-            <h3>
+            <h4>
               {col || '컬렉션 없음'} <span className="count">{list.length}</span>
-            </h3>
+            </h4>
             <div className="table-wrap">
               <table className="data">
                 <thead>
