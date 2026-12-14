@@ -88,9 +88,9 @@ function Overview() {
         extra={
           <div className="checks">
             <Check on label={`게시 ${P.version()}`} />
-            <Check on label="카탈로그 0.5" />
-            <Check on label={`UX 패턴 가이드 ${guideSource.release}`} />
-            <Check on label="디자인 토큰 v0.5" />
+            {/* 위쪽 판 머리와 같은 기준 (catalog.json meta) */}
+            {P.catalogMeta().uxGuideVersion ? <Check on label={`UX 패턴 가이드 v${P.catalogMeta().uxGuideVersion}`} /> : null}
+            {P.catalogMeta().design ? <Check on label={`디자인 v${P.catalogMeta().design}`} /> : null}
           </div>
         }
       />

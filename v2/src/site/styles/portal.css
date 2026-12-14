@@ -583,8 +583,8 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 
 /* 문서 섹션 번호 (01 Anatomy · 02 Properties …): 있는 섹션만 차례로 센다 */
 .content { counter-reset: sec; }
-.content h2.sec-n { counter-increment: sec; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border); }
-.content h2.sec-n::before { content: counter(sec, decimal-leading-zero); display: inline-block; min-width: 2.2em; margin-right: 10px; font-family: var(--mono); font-size: 0.6em; font-weight: 600; color: var(--accent); vertical-align: 0.25em; }
+.content h2.sec-n, .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-']) { counter-increment: sec; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+.content h2.sec-n::before, .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { content: counter(sec, decimal-leading-zero); display: inline-block; min-width: 2.2em; margin-right: 10px; font-family: var(--mono); font-size: 0.6em; font-weight: 600; color: var(--accent); vertical-align: 0.25em; }
 .icon-grid .tile { position: relative; }
 .tile-use { position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; }
 
@@ -1027,9 +1027,9 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .content h1 { font-size: 20px; line-height: 28px; letter-spacing: -0.02em; margin: 0 0 4px; }
   .content .lead { font-size: 13px; line-height: 20px; color: var(--color-gray-600); }
   .content h2 { font-size: 16px; margin: 40px 0 12px; }
-  .content h2.sec-n { margin-top: 48px; padding-top: 24px; border-top-color: var(--color-gray-100); }
+  .content h2.sec-n, .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-']) { margin-top: 48px; padding-top: 24px; border-top-color: var(--color-gray-100); }
   .content h3 { font-size: 14px; }
-  .content h2.sec-n::before { font-size: 12px; vertical-align: 0.1em; }
+  .content h2.sec-n::before, .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { font-size: 12px; vertical-align: 0.1em; }
 
   /* 디스크립션 창 · 맨 위로 단추 · 알림도 판 안에 */
   .sbp-drawer { right: calc(var(--space-24) + 16px); bottom: calc(var(--space-24) + 16px); }

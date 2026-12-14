@@ -1,6 +1,7 @@
 // 소스 점검: CLAUDE.md 코드 규칙(헥스 · px 금지, 토큰만) · 없는 토큰/아이콘 · Figma 속성 ↔ React 속성(이름 · 선택지 · 기본값) · 내보내기 · 가이드 · meta
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { V2, allow, component, componentKeys, report } from './lib.mjs';
+import { V2, allow, component, componentKeys, readJson, report } from './lib.mjs';
+import { validate } from './schema.mjs';
 
 export default function source() {
   const r = report('소스 점검 (토큰 · 아이콘 · 속성)');
@@ -32,6 +33,9 @@ export default function source() {
     for (const m of src.matchAll(/(?:name|icon|leadingIcon|trailingIcon)\s*[=:]\s*['"]((?:line|filled|colored)\/[a-z0-9-]+)['"]/g)) if (!icons.has(m[1])) r.fail(`${f}: 없는 아이콘 ${m[1]}`);
   }
   const index = readFileSync(V2 + 'src/ds/index.ts', 'utf8');
+  const compSchema = readJson(V2 + 'components/schema/component.schema.json');
+  const guideSchema = readJson(V2 + 'components/schema/guide.schema.json');
+  const compGroups = readJson(V2 + 'catalog/catalog.json').meta.compGroups || [];
   for (const key of componentKeys()) {
     const Comp = key.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
     const file = `${V2}src/ds/components/${Comp}.tsx`;
@@ -39,6 +43,14 @@ export default function source() {
     const src = readFileSync(file, 'utf8');
     if (!new RegExp(`\\b${Comp}\\b`).test(index)) r.fail(`${key}: src/ds/index.ts에서 내보내지 않음`);
     if (!existsSync(`${V2}components/${key}/guide.json`)) r.fail(`${key}: guide.json 없음`);
+    // 컴포넌트 소스 스키마 (v2/components/schema): component.json · guide.json 모양, 폴더 이름 = key, 묶음 = catalog compGroups
+    else {
+      const g = readJson(`${V2}components/${key}/guide.json`);
+      for (const e of validate(guideSchema, g)) r.fail(`${key}/guide.json: ${e}`);
+      if (g.group && !compGroups.includes(g.group)) r.fail(`${key}/guide.json: 묶음 ${g.group}가 catalog.json meta.compGroups(${compGroups.join(' · ')})에 없음`);
+    }
+    for (const e of validate(compSchema, component(key))) r.fail(`${key}/component.json: ${e}`);
+    if (component(key).key !== key) r.fail(`${key}/component.json: key ${component(key).key}가 폴더 이름과 다름`);
     if (!/\.meta\s*=/.test(src)) r.fail(`${key}: ${Comp}.meta 없음`);
     const c = component(key);
     if (!c.figma?.componentKey) r.fail(`${key}: Figma 컴포넌트 키 없음`);

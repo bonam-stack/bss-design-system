@@ -280,6 +280,21 @@ function hostRoute(here: string) {
   return host ? host.code : here;
 }
 
+/** 페이지 종류 (v2/PAGE_RULES.md §2). 종류가 본문 틀을 정한다: 항목 문서 = 01 Anatomy … 05 Usage(sec-n), 기준 문서 = 큰 제목에 차례 번호(CSS가 붙임), 목록 · 도구 · 홈 = 번호 없음, 준비 중 = 머리 + 채울 내용 */
+export type PageKind = 'home' | 'list' | 'item' | 'doc' | 'tool' | 'pending';
+const KIND_OF: Record<string, PageKind> = {
+  overview: 'home', updates: 'home',
+  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
+  foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
+  motion: 'pending', writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
+};
+export function pageKind(route: string): PageKind {
+  if (KIND_OF[route]) return KIND_OF[route];
+  if (route.startsWith('g-')) return hostOf(route.slice(2)) ? 'item' : 'doc';
+  if (route.startsWith('sbp-') || route.startsWith('compare-') || route.startsWith('pattern-') || P.item(route)) return 'item';
+  return 'tool';
+}
+
 /** 페이지 머리의 분류 줄 = 왼쪽 목록에서 이 페이지가 든 소제목 경로 (소제목이 없으면 2뎁스 탭 이름). 메뉴에 없는 페이지는 null
  *  규칙서 v2/PAGE_RULES.md §1 — 페이지마다 따로 적지 않고 메뉴에서 만든다 */
 export function crumbOf(route: string, role: Role): string | null {

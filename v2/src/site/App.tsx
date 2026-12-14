@@ -5,7 +5,7 @@ import type { PortalComp, Role } from './portal/store';
 import { Ctx, emptyUi } from './portal/ctx';
 import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
-import { Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar } from './nav';
+import { Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
 import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
@@ -279,7 +279,7 @@ export function App() {
         >
           <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
         </button>
-        <main className="content" id="content" tabIndex={-1} ref={content}>
+        <main className="content" id="content" data-kind={pageKind(route)} tabIndex={-1} ref={content}>
           {redirect ? null : (
             <>
               {page}

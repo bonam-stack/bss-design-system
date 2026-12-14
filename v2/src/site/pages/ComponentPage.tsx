@@ -16,7 +16,7 @@ import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb } from '../ui';
+import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
@@ -349,6 +349,26 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
               </ul>
             ) : null}
             <CompRules k={key} />
+            {/* 고정 칸 (v2/PAGE_RULES.md §3-B): 접근성 → 비슷한 컴포넌트와 차이. guide.json에 있을 때만 */}
+            {(g?.a11y || []).length ? (
+              <>
+                <h3 id="a11y">접근성</h3>
+                <ul>{g!.a11y!.map((t, i) => <li key={i}>{human(t)}</li>)}</ul>
+              </>
+            ) : null}
+            {(g?.compare || []).length ? (
+              <>
+                <h3 id="compare">비슷한 컴포넌트와 차이</h3>
+                <dl className="kv">
+                  {g!.compare!.map((x) => [
+                    <dt key={`t-${x.with}`}>
+                      <CodeLink code={P.itemByKey(x.with)?.code || x.with} />
+                    </dt>,
+                    <dd key={`d-${x.with}`}>{human(x.diff)}</dd>,
+                  ])}
+                </dl>
+              </>
+            ) : null}
           </>
         ) : null}
         <UsageExamples k={key} />

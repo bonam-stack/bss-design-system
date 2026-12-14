@@ -56,6 +56,10 @@ export interface Guide {
   variants?: { title: string; lead: string; groups: { title: string; lead: string; rows: GuideRow[] }[] };
   spec?: { title: string; lead: string; items: { name: string; props: Record<string, string>; box?: number; gap?: number; radius?: number }[] };
   notes?: string[];
+  /** 접근성: 키보드 · 대비 · 읽어 주는 글 (Guidelines의 고정 칸, v2/PAGE_RULES.md §3-B) */
+  a11y?: string[];
+  /** 비슷한 컴포넌트와 차이 (Guidelines 끝 고정 칸). with = 컴포넌트 key */
+  compare?: { with: string; diff: string }[];
 }
 
 // ---------- 아이콘 ----------
