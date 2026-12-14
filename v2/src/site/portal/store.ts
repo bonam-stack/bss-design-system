@@ -178,7 +178,7 @@ export interface Detection {
   by?: Role;
 }
 export interface Catalog {
-  meta: { catalog: string; uxGuide: string; tokens: string; version: string; source: string; compGroups?: string[] };
+  meta: { catalog: string; uxGuide: string; uxGuideVersion?: string; design?: string; tokens: string; version: string; source: string; compGroups?: string[] };
   /** 검증 규칙 (SB Studio 생성 · 미리보기 · Figma 검사 · 게시 · 독립 검수가 같이 씀) */
   checks?: Check[];
   items: Item[];

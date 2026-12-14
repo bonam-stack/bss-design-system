@@ -37,9 +37,9 @@ P.init({
   tokens: baseTokens,
 });
 
-// 판 머리 부제: 기준 버전 (카탈로그 meta)
-const META = (catalog as { meta?: { catalog?: string; tokens?: string; uxGuide?: string } }).meta || {};
-const PANEL_SUB = ['기준 버전', META.catalog && `카탈로그 v${META.catalog}`, META.tokens && `DS 디자인 토큰 ${META.tokens}`, META.uxGuide && `UX 패턴 가이드 ${META.uxGuide.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1.$2.$3')}`].filter(Boolean).join(' · ');
+// 판 머리 부제: 기준 버전 (카탈로그 meta) — UX 패턴 가이드 버전 · 디자인(DS Library Figma) 버전
+const META = (catalog as { meta?: { uxGuideVersion?: string; design?: string } }).meta || {};
+const PANEL_SUB = ['기준 버전', META.uxGuideVersion && `UX 패턴 가이드 v${META.uxGuideVersion}`, META.design && `디자인 v${META.design}`].filter(Boolean).join(' · ');
 
 const ROLE_KEY = 'bss-ds-v2.role';
 function lsGet(k: string) {
