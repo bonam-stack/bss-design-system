@@ -528,11 +528,11 @@ export function SideNav({ route: here }: { route: string }) {
         <div className="nav-title">{cur === 'home' ? '디자인 포털' : label}</div>
         {groups.length ? (
           <div className="nav-all">
-            <button type="button" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
-              전체 펼침 <Icon name="line/chevron-down" size={12} />
+            <button type="button" title="목록 전체 펼침" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
+              펼치기 <Icon name="line/chevron-down" size={12} />
             </button>
-            <button type="button" onClick={() => setOpen(new Set())}>
-              전체 닫힘 <Icon name="line/chevron-up" size={12} />
+            <button type="button" title="목록 전체 닫힘" onClick={() => setOpen(new Set())}>
+              접기 <Icon name="line/chevron-up" size={12} />
             </button>
           </div>
         ) : null}

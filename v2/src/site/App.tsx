@@ -277,13 +277,7 @@ export function App() {
             }
           }}
         >
-          {/* 시안 7: 넓은 화면은 목록 판 아이콘(20), 좁은 화면은 예전 화살표 */}
-          <span className="nav-fold-ic" aria-hidden="true">
-            <Icon name="line/side-panel" size={20} />
-          </span>
-          <span className="nav-fold-ar" aria-hidden="true">
-            <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
-          </span>
+          <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
         </button>
         <main className="content" id="content" data-kind={pageKind(route)} tabIndex={-1} ref={content}>
           {redirect ? null : (
