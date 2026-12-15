@@ -50,57 +50,6 @@ function describe(id: string, secs: SbSection[]) {
   return { text: keep.join('\n'), related, rules };
 }
 
-function blocks(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  let list: string[] = [];
-  let para: string[] = [];
-  let rows: string[][] = [];
-  const flush = () => {
-    if (list.length) out.push(<ul key={out.length}>{list.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>);
-    if (para.length) out.push(<p key={out.length}>{inline(para.join(' '))}</p>);
-    if (rows.length)
-      out.push(
-        <div key={out.length} className="table-wrap">
-          <table className="data sbp-table">
-            <thead>
-              <tr>{rows[0].map((c, i) => <th key={i}>{inline(c)}</th>)}</tr>
-            </thead>
-            <tbody>
-              {rows.slice(1).map((r, i) => (
-                <tr key={i}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>,
-      );
-    list = [];
-    para = [];
-    rows = [];
-  };
-  for (const raw of text.split('\n')) {
-    const l = raw.trim();
-    if (!l) {
-      flush();
-      continue;
-    }
-    if (l.startsWith('| ') && l.endsWith('|')) {
-      if (list.length || para.length) flush();
-      rows.push(l.slice(1, -1).split('|').map((c) => c.trim()));
-      continue;
-    }
-    if (rows.length) flush();
-    if (l.startsWith('- ')) {
-      if (para.length) flush();
-      list.push(l.slice(2));
-    } else {
-      if (list.length) flush();
-      para.push(l);
-    }
-  }
-  flush();
-  return out;
-}
-
 /** 다른 SB 블록 이름 (있으면 링크) */
 function SbLink({ id }: { id: string }) {
   const base = id.replace(/\s*\(.*$/, '');
@@ -242,7 +191,6 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
         </p>
       ) : null}
-      {secs ? <PatternSummary p={p} secs={secs} /> : null}
       {Demo ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
           <button type="button" role="tab" className={`sbp-view-t${tryOn ? '' : ' on'}`} aria-selected={!tryOn} onClick={() => setView('states')}>
@@ -290,6 +238,8 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.
       </p>
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
+      {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
+      {secs ? <PatternSummary p={p} secs={secs} /> : null}
 
       {/* 본문 = 항목 문서 틀 (v2/PAGE_RULES.md §3-B): 01 Anatomy · 02 Properties · 03 Guidelines · 04 개발 정보 · 05 Usage. 없는 섹션은 빼고 번호는 차례로 */}
       {secs === null ? <p className="note">불러오는 중…</p> : <PatternBody p={p} secs={secs} base={base} comps={comps} />}
@@ -777,10 +727,36 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
   );
 }
 
-/** 핵심 요약 (항목 문서 틀의 맨 위): 무엇 · 쓸 때(스펙 원문) · 꼭 지킬 기준(스펙에서 뽑음) · 관련 블록 */
+/** 요약에 넣을 "쓸 때" 한 문장: 사용 기준 글에서 "무엇"과 겹치는 문장은 빼고, 쓰는 때 · 경우를 말하는 첫 문장 (표 · 원문 전체는 아래 Guidelines) */
+function useLine(text: string, summary: string) {
+  const norm = (x: string) => x.replace(/[\s*`.]/g, '');
+  const sum = norm(summary);
+  const sents = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('|'))
+    .flatMap((l) => l.replace(/^- /, '').split(/(?<=\.)\s+/))
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const fresh = sents.filter((x) => {
+    const n = norm(x);
+    return !(n.startsWith(sum.slice(0, 20)) || sum.startsWith(n.slice(0, 20)));
+  });
+  // 구조 설명(굵은 제목으로 시작) 말고, 쓰는 때 · 경우를 말하는 문장만. 없으면 빼고 "무엇"에 맡긴다
+  return fresh.find((x) => !x.startsWith('**') && /(때|경우)/.test(x) && /(쓴다|사용한다)\.?$/.test(x)) ?? '';
+}
+/** 기준 한 줄은 첫 문장만 (원문 전체는 아래 Guidelines) */
+const firstOf = (x: string) => x.split(/(?<=\.)\s+/)[0];
+
+/** 요약에 보이는 개수 (나머지는 아래 Guidelines) */
+const SUM_MAX = 3;
+
+/** 핵심 요약 (항목 문서 틀의 맨 위): 무엇 · 쓸 때(한 문장) · 꼭 지킬 기준(3개) · 관련 블록(3개). 원문 전체는 아래 Guidelines */
 function PatternSummary({ p, secs }: { p: SbPattern; secs: SbSection[] }) {
   const d = describe(p.id, secs);
-  const top = d.rules.slice(0, 5);
+  const top = d.rules.slice(0, SUM_MAX).map(firstOf);
+  const use = useLine(d.text, p.summary);
+  const rel = d.related.slice(0, SUM_MAX).map(firstOf);
   return (
     <section className="ai-sum" id="summary" aria-labelledby="summary-h" data-ai-summary={sbRoute(p.id)}>
       <div className="ai-sum-head">
@@ -792,10 +768,10 @@ function PatternSummary({ p, secs }: { p: SbPattern; secs: SbSection[] }) {
         <dd>
           <b>{p.id}</b> · {p.summary}
         </dd>
-        {d.text.trim() ? (
+        {use ? (
           <>
             <dt>쓸 때</dt>
-            <dd className="sbp-sec">{blocks(d.text)}</dd>
+            <dd>{inline(use)}</dd>
           </>
         ) : null}
         {top.length ? (
@@ -807,11 +783,12 @@ function PatternSummary({ p, secs }: { p: SbPattern; secs: SbSection[] }) {
             </dd>
           </>
         ) : null}
-        {d.related.length ? (
+        {rel.length ? (
           <>
             <dt>관련 블록</dt>
             <dd>
-              <ul>{d.related.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+              <ul>{rel.map((x, i) => <li key={i}>{inline(x)}</li>)}</ul>
+              {d.related.length > rel.length ? <p className="note">나머지 {d.related.length - rel.length}개는 아래 Guidelines에 있습니다.</p> : null}
             </dd>
           </>
         ) : null}

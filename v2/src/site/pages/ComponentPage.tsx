@@ -212,7 +212,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       <Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />
       <CompChecks c={c} hasGuide={!!sc.guide} />
       <TocInline />
-      <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <PatternLinks k={key} />
       <CompEditor c={c} />
       {ok ? (
@@ -296,6 +295,8 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
         <p className="error">이 컴포넌트는 예전 형식 JSON이라 미리보기를 그릴 수 없어요. Figma 링크로 다시 읽으면 나타나요.</p>
       )}
       {textEdit && can('code') ? <DraftBox d={openDraft} /> : null}
+      {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
+      <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <div id="guideBody">
         {g?.anatomy ? (
           <>

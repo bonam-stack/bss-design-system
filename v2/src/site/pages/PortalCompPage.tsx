@@ -273,7 +273,6 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
       )}
       <CompChecks c={c} hasGuide={false} />
       <TocInline />
-      <AiSummary k={c.key} name={r?.name || c.name} codeName={name} meaning={r?.meaning || c.description || ''} props={c.props} />
       {draft ? (
         <>
           <p className="note">
@@ -307,6 +306,8 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
         </div>
       )}
       {compiled?.error && editing ? <p className="error">코드 오류 · {compiled.error}</p> : null}
+      {/* 핵심 요약은 미리보기 아래 */}
+      <AiSummary k={c.key} name={r?.name || c.name} codeName={name} meaning={r?.meaning || c.description || ''} props={c.props} />
       {editing ? (
         <>
           <DraftBox d={codeDraft} />

@@ -502,24 +502,6 @@ function ItemPage({ it }: { it: Item }) {
             <Check on={it.ux} label="UX 가이드" />
             <Check on={it.status === 'pub'} label={P.STATUS[it.status]} />
           </div>
-          {it.kind !== 'layout' ? (
-            <AiSummary
-              k={it.code}
-              name={it.name}
-              codeName={it.code}
-              meaning={it.meaning}
-              props={[]}
-              actions={(it.lines || []).filter((l) => l.kind === 'rule').map((l) => `${l.cond} → ${l.action}`)}
-              policy={{
-                title: '',
-                lead: '',
-                when: { use: it.policy?.use || [], avoid: it.policy?.avoid || [] },
-                rules: ru.filter((r) => !r.source).slice(0, 6).map((r) => ({ id: r.id, name: r.kind, desc: r.text, from: r.doc })),
-                do: it.policy?.do || ru.filter((r) => r.source && r.kind === '권장').map((r) => r.text),
-                dont: it.policy?.dont || ru.filter((r) => r.source && r.kind === '금지').map((r) => r.text),
-              }}
-            />
-          ) : null}
           </>
         }
       />
@@ -527,6 +509,25 @@ function ItemPage({ it }: { it: Item }) {
       <div className="sb-ph">
         <span>{it.design ? '디자인 에셋은 Figma 디자인 시스템에 있습니다 · 미리보기는 노드의 레이어 데이터를 받으면 그려집니다' : '디자인 에셋 없음 · UX 패턴 가이드 기준'}</span>
       </div>
+      {/* 핵심 요약은 미리보기 아래 */}
+      {it.kind !== 'layout' ? (
+        <AiSummary
+          k={it.code}
+          name={it.name}
+          codeName={it.code}
+          meaning={it.meaning}
+          props={[]}
+          actions={(it.lines || []).filter((l) => l.kind === 'rule').map((l) => `${l.cond} → ${l.action}`)}
+          policy={{
+            title: '',
+            lead: '',
+            when: { use: it.policy?.use || [], avoid: it.policy?.avoid || [] },
+            rules: ru.filter((r) => !r.source).slice(0, 6).map((r) => ({ id: r.id, name: r.kind, desc: r.text, from: r.doc })),
+            do: it.policy?.do || ru.filter((r) => r.source && r.kind === '권장').map((r) => r.text),
+            dont: it.policy?.dont || ru.filter((r) => r.source && r.kind === '금지').map((r) => r.text),
+          }}
+        />
+      ) : null}
       {slotsOf.length || parts.length ? (
         <>
           <h2 className="sec-n">Anatomy</h2>

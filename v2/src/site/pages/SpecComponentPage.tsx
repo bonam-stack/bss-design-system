@@ -72,7 +72,6 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
           </>
         }
       />
-      <AiSummary k={key} name={item?.name || base.name} codeName={sc.name} meaning={item?.meaning || base.description || ''} props={props} policy={g?.policy} />
       {C ? (
         <section className="sb" id="sb">
           <div className="sb-tabs" role="tablist">
@@ -96,6 +95,8 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
           <span>React 코드가 아직 없습니다</span>
         </div>
       )}
+      {/* 핵심 요약은 미리보기 아래 */}
+      <AiSummary k={key} name={item?.name || base.name} codeName={sc.name} meaning={item?.meaning || base.description || ''} props={props} policy={g?.policy} />
       {g?.anatomy ? (
         <>
           <h2 id="anatomy" className="sec-n">Anatomy</h2>
