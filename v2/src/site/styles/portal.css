@@ -993,11 +993,17 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .topbar { position: fixed; inset: 0 0 auto; height: var(--gnb-h); background: var(--color-gray-100); }
   .topbar-inner { height: var(--gnb-h); padding: var(--space-24); gap: var(--space-24); justify-content: space-between; }
   .gnb-pill { display: flex; align-items: center; height: var(--size-control-xlarge); padding: 6px; border-radius: 9999px; background: var(--color-bg-base); min-width: 0; }
-  .brand { align-self: auto; height: 36px; padding: 0 12px; border-radius: 9999px; background: transparent; font-size: 14px; }
+  .brand { align-self: auto; height: 36px; padding: 0 0 0 12px; border-radius: 9999px; background: transparent; font-size: 14px; letter-spacing: -0.2px; }
+  .gnb-pill .brand { font-size: 14px; letter-spacing: -0.2px; }
+  .gnb-pill .brand > span:last-child { margin-left: -2px; }
   .brand::after { display: none; }
   .brand:hover { background: var(--color-gray-alpha-5); }
-  .top-nav { position: relative; align-self: auto; margin: 0 0 0 4px; padding: 0 0 0 9px; gap: 0; border-radius: 0; background: transparent; }
-  .top-nav::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--color-gray-200); }
+  /* 시안 7 GNB 실측(12/15): 로고 ⌄ → 14 띄우고 구분선(1×24, gray-200) → 16 띄우고 메뉴, 메뉴 칸 사이 2 */
+  .top-nav { position: relative; align-self: auto; margin: 0 0 0 14px; padding: 0 0 0 17px; gap: 2px; border-radius: 0; background: transparent; }
+  .top-nav::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--color-gray-200); }
+  /* 오른쪽: AI(28, 왼쪽 12 · 오른쪽 8) · 검색 · 알림(36) · 계정(왼쪽 8 · 오른쪽 10 · 500), 칸 사이 4 */
+  .top-r .gnb-ai { margin: 0 8px 0 12px; }
+  .top-r .role-menu .role-btn { padding: 0 10px 0 8px; gap: 3px; font-weight: 500; }
   .top-nav > a, .top-nav > .off { height: 36px; padding: 0 16px; font-size: 14px; font-weight: 600; }
   .top-r { align-self: auto; height: var(--size-control-xlarge); padding: 6px; border-radius: 9999px; background: var(--color-bg-base); }
   .role-btn { height: 36px; }
