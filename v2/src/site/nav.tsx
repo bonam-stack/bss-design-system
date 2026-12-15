@@ -252,7 +252,7 @@ export function StudioTools() {
   return (
     <>
       <span className="gnb-tool gnb-ai" aria-disabled="true" title={`에이전트 대화 — ${OFF}`}>
-        AI
+        <span className="gnb-ai-t">AI</span>
       </span>
       <span className="gnb-tool" aria-disabled="true" title={`ID 검색 — ${OFF}`}>
         <Icon name="line/search" size={20} />
