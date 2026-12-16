@@ -3,13 +3,15 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readComponent } from '../lib/component-files.mjs';
 
 export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 export const V2 = ROOT + 'v2/';
 export const DIST = ROOT + 'dist/v2/';
 export const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export const componentKeys = () => readJson(V2 + 'components/index.json').components;
-export const component = (k) => readJson(`${V2}components/${k}/component.json`);
+/** component.json + layers.json을 합친 것 (예전 한 덩어리 모양) */
+export const component = (k) => readComponent(V2, k);
 /** Figma 레이어 데이터가 있는 컴포넌트 (Figma 비교 · 변환기 검사 대상) */
 export const layeredKeys = () => componentKeys().filter((k) => component(k).variants?.some((v) => v.layer));
 /** 허용 목록 (이유와 함께 적어 둔 알려진 차이) */

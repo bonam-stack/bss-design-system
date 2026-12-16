@@ -120,6 +120,10 @@ export interface Pattern {
 // ---------- 묶기 ----------
 
 const componentFiles = import.meta.glob<unknown>('../../components/*/component.json', { eager: true, import: 'default' });
+// Figma 레이어 원본은 옆 파일 layers.json(변형 nodeId → 레이어)에 따로 둔다. 읽을 때 합쳐 예전 component.json 한 덩어리로 쓴다 (v2/scripts/lib/component-files.mjs)
+const layerFiles = import.meta.glob<unknown>('../../components/*/layers.json', { eager: true, import: 'default' });
+const withLayers = (c: ComponentData, l: { layers: Record<string, unknown> } | undefined): ComponentData =>
+  l ? ({ ...c, variants: c.variants.map((v) => (l.layers[v.nodeId] ? { ...v, layer: l.layers[v.nodeId] } : v)) } as ComponentData) : c;
 const guideFiles = import.meta.glob<unknown>('../../components/*/guide.json', { eager: true, import: 'default' });
 const patternFiles = import.meta.glob<unknown>('../../patterns/*/pattern.json', { eager: true, import: 'default' });
 const patternSvgs = import.meta.glob<string>('../../patterns/*/*.svg', { eager: true, query: '?raw', import: 'default' });
@@ -147,7 +151,7 @@ const guideKeys = new Set((guideIndex as { guides: string[] }).guides);
 // 컴포넌트 키 → 아이콘 (레이어의 아이콘 인스턴스가 가리키는 DS 라이브러리 키)
 const iconByKey = new Map(icons.icons.filter((i) => i.svg).map((i) => [i.key, i] as const));
 export const components: SiteComponent[] = (componentIndex as { components: string[] }).components.map((key) => {
-  const data = componentFiles[`../../components/${key}/component.json`] as ComponentData;
+  const data = withLayers(componentFiles[`../../components/${key}/component.json`] as ComponentData, layerFiles[`../../components/${key}/layers.json`] as { layers: Record<string, unknown> } | undefined);
   const name = pascal(key);
   return {
     data,

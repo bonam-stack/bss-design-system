@@ -72,11 +72,12 @@ v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다.
 
 ## 5. 컴포넌트 소스 스키마
 
-컴포넌트 하나 = `v2/components/<key>/` 폴더의 두 파일. 모양은 JSON 스키마로 정해져 있다.
+컴포넌트 하나 = `v2/components/<key>/` 폴더의 세 파일. 모양은 JSON 스키마로 정해져 있다.
 
 | 파일 | 스키마 | 누가 쓰나 | 핵심 |
 |---|---|---|---|
-| `component.json` | `v2/components/schema/component.schema.json` | Figma에서 다시 읽는다 (사람이 고치지 않음, 설명 `v2/components/SCHEMA.md`) | schemaVersion 2 · key(폴더 이름과 같음) · name · figma(fileKey · nodeId · componentKey …) · props · variants(레이어 포함) · tokens · textStyles · otherStyles |
+| `component.json` | `v2/components/schema/component.schema.json` | Figma에서 다시 읽는다 (사람이 고치지 않음, 설명 `v2/components/SCHEMA.md`) | 가벼운 본문: schemaVersion 2 · key(폴더 이름과 같음) · name · figma(fileKey · nodeId · componentKey …) · props · variants(nodeId · key · props · size) · tokens · textStyles · otherStyles. AI · Studio가 읽는 파일 |
+| `layers.json` | (합친 모양을 위 스키마로 검사) | Figma에서 다시 읽는다 | 변형별 Figma 레이어 원본 `{ key, layers: { nodeId: 레이어 } }`. 나누기 · 합치기는 `v2/scripts/lib/component-files.mjs` |
 | `guide.json` | `v2/components/schema/guide.schema.json` | 가이드 원본에서 옮기고 사람이 다듬는다 | group(catalog meta.compGroups 중 하나) · overview · anatomy(parts 번호) · states · variants · spec · policy · notes · a11y · compare |
 
 - 페이지 섹션과의 대응: anatomy → 01 Anatomy, states · variants → 02 Properties, overview · policy · notes · a11y · compare → 03 Guidelines, component.json → 04 개발 정보.

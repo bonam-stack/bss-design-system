@@ -55,6 +55,19 @@ export default function source() {
     }
     for (const e of validate(compSchema, component(key))) r.fail(`${key}/component.json: ${e}`);
     if (component(key).key !== key) r.fail(`${key}/component.json: key ${component(key).key}가 폴더 이름과 다름`);
+    // 가벼운 본문(component.json)에는 레이어를 두지 않고, 레이어 원본은 layers.json(변형 nodeId → 레이어)에만
+    {
+      const raw = readJson(`${V2}components/${key}/component.json`);
+      if (raw.variants.some((v) => v.layer)) r.fail(`${key}/component.json: 레이어가 들어 있음 → layers.json으로 (scripts/lib/component-files.mjs writeComponent)`);
+      const lp = `${V2}components/${key}/layers.json`;
+      if (existsSync(lp)) {
+        const l = readJson(lp);
+        if (l.key !== key) r.fail(`${key}/layers.json: key ${l.key}가 폴더 이름과 다름`);
+        const ids = new Set(raw.variants.map((v) => v.nodeId));
+        const stray = Object.keys(l.layers || {}).filter((id) => !ids.has(id));
+        if (stray.length) r.fail(`${key}/layers.json: component.json 변형에 없는 nodeId ${stray.slice(0, 3).join(' · ')}`);
+      }
+    }
     if (!/\.meta\s*=/.test(src)) r.fail(`${key}: ${Comp}.meta 없음`);
     const c = component(key);
     if (!c.figma?.componentKey) r.fail(`${key}: Figma 컴포넌트 키 없음`);

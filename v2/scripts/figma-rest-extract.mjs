@@ -2,9 +2,10 @@
 //   FIGMA_TOKEN=<개인 토큰> node v2/scripts/figma-rest-extract.mjs <세트 nodeId>[@<페이지 nodeId>] …
 // 토큰에는 File content · Variables(file_variables:read) 읽기 권한이 있어야 한다.
 // 페이지 정보는 노드 응답에 없어 @<페이지 nodeId>로 받는다 (없으면 예전 파일 값을 둔다).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { restToComponent, hexColor } from '../src/site/figma-extract.js';
+import { writeComponent } from './lib/component-files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const FILE = process.env.FIGMA_FILE || 'WcoI745J38TaON7iCKcutW';
@@ -58,7 +59,7 @@ for (const id of ids) {
   const out = `${root}components/${c.key}/component.json`;
   const prev = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
   c.figma.page = pages.find((p) => p.nodeId === pageIdOf[id]) || prev?.figma?.page || null;
-  mkdirSync(`${root}components/${c.key}`, { recursive: true });
-  writeFileSync(out, JSON.stringify(c, null, 2) + '\n');
+  // 가벼운 본문(component.json)과 레이어 원본(layers.json)으로 나눠 쓴다
+  writeComponent(root, c);
   console.log(`${prev ? '갱신' : '새로'} ${c.key}: 변형 ${c.variants.length} · 속성 ${c.props.length} · 토큰 ${c.tokens.length}${unknownVariables.length ? ` · 모르는 변수 ${unknownVariables.length}` : ''}`);
 }

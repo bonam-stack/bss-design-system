@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bss-v2/components/schema/component.schema.json",
   "title": "component.json — Figma 컴포넌트(세트) 데이터 · schemaVersion 2",
-  "description": "v2/components/<key>/component.json이 지켜야 할 모양. 사람이 고치지 않고 Figma에서 다시 읽는다(변환기 v2/src/site/figma-extract.js, 설명 v2/components/SCHEMA.md). 이름(name · props[].name · 선택지)은 Figma 원본 그대로이며 포털에서 바꾸지 않는다. 검사: node v2/scripts/check/run.mjs --fast (소스 점검).",
+  "description": "v2/components/<key>/component.json + layers.json을 합친 모양(variants[].layer = layers.json의 layers[nodeId]). 저장은 둘로 나눈다: component.json(가벼운 본문, 레이어 없음) · layers.json(레이어 원본, 나누기 · 합치기 v2/scripts/lib/component-files.mjs). 사람이 고치지 않고 Figma에서 다시 읽는다(변환기 v2/src/site/figma-extract.js, 설명 v2/components/SCHEMA.md). 이름(name · props[].name · 선택지)은 Figma 원본 그대로이며 포털에서 바꾸지 않는다. 검사: node v2/scripts/check/run.mjs --fast (소스 점검).",
   "type": "object",
   "required": ["schemaVersion", "key", "name", "description", "figma", "props", "variants", "tokens", "textStyles", "otherStyles"],
   "additionalProperties": false,

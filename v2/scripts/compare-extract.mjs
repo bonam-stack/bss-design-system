@@ -2,6 +2,7 @@
 //   node v2/scripts/compare-extract.mjs <hash 결과 JSON 파일>
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { readComponent } from './lib/component-files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fig = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -12,7 +13,7 @@ function vhash(L) { let s = ''; const walk = (n) => { s += n.id + '=' + fnv(cano
 const tokStr = (c) => c.tokens.map((t) => t.figma + '=' + t.value + (t.alias ? '>' + t.alias : '')).join('|');
 let bad = 0;
 for (const [key, f] of Object.entries(fig)) {
-  const c = JSON.parse(readFileSync(`${root}components/${key}/component.json`, 'utf8'));
+  const c = readComponent(root, key);
   const diff = c.variants.filter((v) => f.variants[v.nodeId] !== vhash(v.layer)).map((v) => v.nodeId);
   const missing = Object.keys(f.variants).filter((id) => !c.variants.some((v) => v.nodeId === id));
   const props = fnv(JSON.stringify(sortDeep(c.props))) === f.props;
