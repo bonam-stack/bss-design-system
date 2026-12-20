@@ -1,9 +1,10 @@
 // SearchField: 검색어 입력. 칸 안 왼쪽 검색 버튼(또는 Enter)으로 검색하고, 값이 있으면 지우기 버튼을 보인다. 실제 <input role="searchbox"> (브라우저 기본 지우기 버튼이 겹치지 않게 type은 text).
-// Figma: BSS_DS_Library_Component_v2.0 ❖ Text Fields › SearchField (5168:15712) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showSearchButton · showFocus
+// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Text Fields › SearchField (5168:15712) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showSearchButton · showTrailingButton · showFocus
+// showTrailingButton(2026-12 갱신): 칸 오른쪽 Button square primary(칸과 같은 size, 글자 검색), 칸–버튼 간격 space/8, 필드가 disabled면 버튼도 disabled
 // 토큰: DS 컴포넌트 명세 searchField (칸 search-field-*, 색 field-*, 검색 · 지우기 버튼은 Button type=iconPlain)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, textStyle, tok, useInteraction } from '../shared';
+import { bool, textStyle, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -30,6 +31,10 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
   showClear?: boolean;
   /** 칸 안 왼쪽 검색 버튼 */
   showSearchButton?: boolean;
+  /** 칸 오른쪽 검색 버튼 (Button square primary) */
+  showTrailingButton?: boolean;
+  /** 오른쪽 버튼 글자 */
+  trailingLabel?: string;
   showFocus?: boolean;
   /** 칸 폭 (기본 Figma 200) */
   width?: number | string;
@@ -37,7 +42,7 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
 
 const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-label-15-400'), small: textStyle('font-label-14-400') };
 
-export function SearchField({ value, defaultValue = '', onChange, onSearch, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showSearchButton = true, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, onKeyDown, ...input }: SearchFieldProps) {
+export const SearchField = ds<HTMLInputElement, SearchFieldProps>(function SearchField({ value, defaultValue = '', onChange, onSearch, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showClear = true, showSearchButton = true, showTrailingButton = false, trailingLabel = '검색', showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, onKeyDown, ...input }: SearchFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -46,7 +51,7 @@ export function SearchField({ value, defaultValue = '', onChange, onSearch, size
     if (value === undefined) setInner(x);
     onChange?.(x);
   };
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -72,6 +77,7 @@ export function SearchField({ value, defaultValue = '', onChange, onSearch, size
       className={className}
       style={style}
       pointer={it.pointer}
+      trailing={showTrailingButton ? <Button data-part="trailingButton" appearance="primary" size={size} label={trailingLabel} disabled={look === 'disabled'} onClick={() => onSearch?.(v)} /> : undefined}
     >
       <div
         role="search"
@@ -95,7 +101,7 @@ export function SearchField({ value, defaultValue = '', onChange, onSearch, size
         {showSearchButton ? <Button data-part="searchButton" type="iconPlain" size={btnSize} icon="line/search" label="검색" disabled={locked} onMouseDown={(e) => e.preventDefault()} onClick={() => onSearch?.(v)} /> : null}
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
           <input
-            {...input}
+            ref={ref} {...input}
             id={fid}
             type="text"
             role="searchbox"
@@ -124,7 +130,7 @@ export function SearchField({ value, defaultValue = '', onChange, onSearch, size
       </div>
     </FieldFrame>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
-SearchField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };
+SearchField.meta = { texts: { trailingLabel: '검색', label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };

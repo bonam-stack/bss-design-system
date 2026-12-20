@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "key": "radio-group",
   "name": "RadioGroup",
-  "description": "Radio를 가로로 배치하는 묶음입니다. size 2종(large·medium). content 슬롯에 Radio를 넣고, 항목 간격은 radio/group/space/gap(12)에 연결합니다.",
+  "description": "Radio를 가로로 배치하는 묶음입니다. size 2종(large·medium). content 슬롯에 Radio를 넣고, 항목 간격은 radio/group/space/gap(12)에 연결합니다. showLabel(기본 끔)을 켜면 위에 라벨(Label, emphasis=subtle)을 표시합니다(TextField와 같은 방식). 라벨–라디오 간격은 large 12(space/12) · medium 8(space/8)입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "4971:31723",
@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "9d95daa66589ba56101684a7a17724cfe7eba929",
     "requestedFrom": null,
-    "extractedAt": "2026-12-04"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -28,6 +28,12 @@
           "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
         }
       ]
+    },
+    {
+      "name": "showLabel",
+      "figmaName": "showLabel#19232:391",
+      "type": "boolean",
+      "default": false
     },
     {
       "name": "size",
@@ -50,734 +56,7 @@
       "size": [
         219,
         24
-      ],
-      "layer": {
-        "id": "4971:31724",
-        "name": "size=large",
-        "type": "COMPONENT",
-        "size": [
-          219,
-          24
-        ],
-        "layout": {
-          "mode": "HORIZONTAL",
-          "gap": 12,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "MIN",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "HUG",
-          "HUG"
-        ],
-        "variables": {
-          "itemSpacing": "radio/group/space/gap"
-        },
-        "children": [
-          {
-            "id": "4971:31725",
-            "name": "content",
-            "type": "SLOT",
-            "size": [
-              219,
-              24
-            ],
-            "layout": {
-              "mode": "HORIZONTAL",
-              "gap": 12,
-              "padding": [
-                0,
-                0,
-                0,
-                0
-              ],
-              "align": [
-                "MIN",
-                "CENTER"
-              ]
-            },
-            "sizing": [
-              "HUG",
-              "HUG"
-            ],
-            "propRefs": {
-              "slotContentId": "content#2810:17"
-            },
-            "variables": {
-              "itemSpacing": "radio/group/space/gap"
-            },
-            "children": [
-              {
-                "id": "4971:31726",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  65,
-                  24
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31502",
-                  "name": "selection=checked, size=large, state=default",
-                  "key": "e79cd515320c69c03743133cc409951a0d1f28f6",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31726;4971:31503",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "radio/checked/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#3617CE",
-                        "variable": "radio/checked/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/large/size",
-                      "height": "radio/large/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": [
-                      {
-                        "id": "I4971:31726;4971:31504",
-                        "name": "dot",
-                        "type": "FRAME",
-                        "size": [
-                          12,
-                          12
-                        ],
-                        "layout": {
-                          "mode": "HORIZONTAL",
-                          "gap": 0,
-                          "padding": [
-                            0,
-                            0,
-                            0,
-                            0
-                          ],
-                          "align": [
-                            "CENTER",
-                            "CENTER"
-                          ]
-                        },
-                        "sizing": [
-                          "FIXED",
-                          "FIXED"
-                        ],
-                        "radius": 9999,
-                        "fills": [
-                          {
-                            "type": "SOLID",
-                            "color": "#3617CE",
-                            "variable": "radio/checked/dot/color/bg/default"
-                          }
-                        ],
-                        "variables": {
-                          "width": "radio/large/dot/size",
-                          "height": "radio/large/dot/size",
-                          "cornerRadius": "radio/radius"
-                        },
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "I4971:31726;4971:31505",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      39,
-                      24
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/16/500"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Medium",
-                      "fontWeight": 500,
-                      "fontSize": 16,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 24
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontWeight[0]": "font/label/16/500/weight",
-                      "fontFamily[0]": "font/label/16/500/family",
-                      "fontSize[0]": "font/label/16/500/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31726;4971:31506",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      24,
-                      24
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/large/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "4971:31727",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  65,
-                  24
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31498",
-                  "name": "selection=unchecked, size=large, state=default",
-                  "key": "bfdfc856bc502737df4aa4d19c8ba3c7bebe823b",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31727;4971:31499",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "selectionControl/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#C4C9CF",
-                        "variable": "selectionControl/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/large/size",
-                      "height": "radio/large/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "I4971:31727;4971:31500",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      39,
-                      24
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/16/500"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Medium",
-                      "fontWeight": 500,
-                      "fontSize": 16,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 24
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontWeight[0]": "font/label/16/500/weight",
-                      "fontFamily[0]": "font/label/16/500/family",
-                      "fontSize[0]": "font/label/16/500/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31727;4971:31501",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      24,
-                      24
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/large/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "4971:31728",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  65,
-                  24
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31498",
-                  "name": "selection=unchecked, size=large, state=default",
-                  "key": "bfdfc856bc502737df4aa4d19c8ba3c7bebe823b",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31728;4971:31499",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "selectionControl/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#C4C9CF",
-                        "variable": "selectionControl/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/large/size",
-                      "height": "radio/large/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "I4971:31728;4971:31500",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      39,
-                      24
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/16/500"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Medium",
-                      "fontWeight": 500,
-                      "fontSize": 16,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 24
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/16/500/lineHeight",
-                      "letterSpacing[0]": "font/label/16/500/letterSpacing",
-                      "fontWeight[0]": "font/label/16/500/weight",
-                      "fontFamily[0]": "font/label/16/500/family",
-                      "fontSize[0]": "font/label/16/500/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31728;4971:31501",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      24,
-                      24
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/large/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "nodeId": "4971:31729",
@@ -788,737 +67,46 @@
       "size": [
         192,
         20
-      ],
-      "layer": {
-        "id": "4971:31729",
-        "name": "size=medium",
-        "type": "COMPONENT",
-        "size": [
-          192,
-          20
-        ],
-        "layout": {
-          "mode": "HORIZONTAL",
-          "gap": 12,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "MIN",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "HUG",
-          "HUG"
-        ],
-        "variables": {
-          "itemSpacing": "radio/group/space/gap"
-        },
-        "children": [
-          {
-            "id": "4971:31730",
-            "name": "content",
-            "type": "SLOT",
-            "size": [
-              192,
-              20
-            ],
-            "layout": {
-              "mode": "HORIZONTAL",
-              "gap": 12,
-              "padding": [
-                0,
-                0,
-                0,
-                0
-              ],
-              "align": [
-                "MIN",
-                "CENTER"
-              ]
-            },
-            "sizing": [
-              "HUG",
-              "HUG"
-            ],
-            "propRefs": {
-              "slotContentId": "content#2810:17"
-            },
-            "variables": {
-              "itemSpacing": "radio/group/space/gap"
-            },
-            "children": [
-              {
-                "id": "4971:31731",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  56,
-                  20
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31519",
-                  "name": "selection=checked, size=medium, state=default",
-                  "key": "2abc6e30ab0eaaf9ee21ebe5a66f7462472a5890",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31731;4971:31520",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      16,
-                      16
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "radio/checked/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#3617CE",
-                        "variable": "radio/checked/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/medium/size",
-                      "height": "radio/medium/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": [
-                      {
-                        "id": "I4971:31731;4971:31521",
-                        "name": "dot",
-                        "type": "FRAME",
-                        "size": [
-                          8,
-                          8
-                        ],
-                        "layout": {
-                          "mode": "HORIZONTAL",
-                          "gap": 0,
-                          "padding": [
-                            0,
-                            0,
-                            0,
-                            0
-                          ],
-                          "align": [
-                            "CENTER",
-                            "CENTER"
-                          ]
-                        },
-                        "sizing": [
-                          "FIXED",
-                          "FIXED"
-                        ],
-                        "radius": 9999,
-                        "fills": [
-                          {
-                            "type": "SOLID",
-                            "color": "#3617CE",
-                            "variable": "radio/checked/dot/color/bg/default"
-                          }
-                        ],
-                        "variables": {
-                          "width": "radio/medium/dot/size",
-                          "height": "radio/medium/dot/size",
-                          "cornerRadius": "radio/radius"
-                        },
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "I4971:31731;4971:31522",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      34,
-                      20
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/14/400"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Regular",
-                      "fontWeight": 400,
-                      "fontSize": 14,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 20
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontWeight[0]": "font/label/14/400/weight",
-                      "fontFamily[0]": "font/label/14/400/family",
-                      "fontSize[0]": "font/label/14/400/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31731;4971:31523",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/medium/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "4971:31732",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  56,
-                  20
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31507",
-                  "name": "selection=unchecked, size=medium, state=default",
-                  "key": "52334cc70fdc0768331ee12379c1979a3ba75e8a",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31732;4971:31508",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      16,
-                      16
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "selectionControl/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#C4C9CF",
-                        "variable": "selectionControl/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/medium/size",
-                      "height": "radio/medium/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "I4971:31732;4971:31509",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      34,
-                      20
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/14/400"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Regular",
-                      "fontWeight": 400,
-                      "fontSize": 14,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 20
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontWeight[0]": "font/label/14/400/weight",
-                      "fontFamily[0]": "font/label/14/400/family",
-                      "fontSize[0]": "font/label/14/400/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31732;4971:31510",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/medium/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "4971:31733",
-                "name": "Radio",
-                "type": "INSTANCE",
-                "size": [
-                  56,
-                  20
-                ],
-                "layout": {
-                  "mode": "HORIZONTAL",
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    0
-                  ],
-                  "align": [
-                    "MIN",
-                    "CENTER"
-                  ]
-                },
-                "sizing": [
-                  "HUG",
-                  "HUG"
-                ],
-                "main": {
-                  "id": "4971:31507",
-                  "name": "selection=unchecked, size=medium, state=default",
-                  "key": "52334cc70fdc0768331ee12379c1979a3ba75e8a",
-                  "set": {
-                    "id": "4971:31497",
-                    "name": "Radio",
-                    "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-                  }
-                },
-                "variables": {
-                  "itemSpacing": "radio/space/gap"
-                },
-                "children": [
-                  {
-                    "id": "I4971:31733;4971:31508",
-                    "name": "radio",
-                    "type": "FRAME",
-                    "size": [
-                      16,
-                      16
-                    ],
-                    "layout": {
-                      "mode": "VERTICAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "CENTER",
-                        "CENTER"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#FFFFFF",
-                        "variable": "selectionControl/color/bg/default"
-                      }
-                    ],
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#C4C9CF",
-                        "variable": "selectionControl/color/border/default"
-                      }
-                    ],
-                    "strokeWeight": 1.5,
-                    "strokeAlign": "INSIDE",
-                    "variables": {
-                      "width": "radio/medium/size",
-                      "height": "radio/medium/size",
-                      "cornerRadius": "radio/radius",
-                      "strokeWeight": "radio/borderWidth"
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "I4971:31733;4971:31509",
-                    "name": "label",
-                    "type": "TEXT",
-                    "size": [
-                      34,
-                      20
-                    ],
-                    "sizing": [
-                      "HUG",
-                      "HUG"
-                    ],
-                    "fills": [
-                      {
-                        "type": "SOLID",
-                        "color": "#1C1F23",
-                        "variable": "selectionControl/label/color/fg/default"
-                      }
-                    ],
-                    "styles": {
-                      "text": "label/14/400"
-                    },
-                    "text": {
-                      "characters": "Label",
-                      "fontFamily": "Pretendard",
-                      "fontStyle": "Regular",
-                      "fontWeight": 400,
-                      "fontSize": 14,
-                      "lineHeight": {
-                        "unit": "PIXELS",
-                        "value": 20
-                      },
-                      "letterSpacing": {
-                        "unit": "PIXELS",
-                        "value": -0.2
-                      },
-                      "align": [
-                        "LEFT",
-                        "CENTER"
-                      ],
-                      "autoResize": "WIDTH_AND_HEIGHT"
-                    },
-                    "propRefs": {
-                      "visible": "showLabel#5203:3",
-                      "characters": "label#4205:47"
-                    },
-                    "variables": {
-                      "lineHeight[0]": "font/label/14/400/lineHeight",
-                      "letterSpacing[0]": "font/label/14/400/letterSpacing",
-                      "fontWeight[0]": "font/label/14/400/weight",
-                      "fontFamily[0]": "font/label/14/400/family",
-                      "fontSize[0]": "font/label/14/400/size"
-                    }
-                  },
-                  {
-                    "id": "I4971:31733;4971:31510",
-                    "name": "_FocusRing",
-                    "type": "INSTANCE",
-                    "visible": false,
-                    "size": [
-                      20,
-                      20
-                    ],
-                    "position": [
-                      -2,
-                      0
-                    ],
-                    "constraints": [
-                      "MIN",
-                      "CENTER"
-                    ],
-                    "layout": {
-                      "mode": "HORIZONTAL",
-                      "gap": 0,
-                      "padding": [
-                        0,
-                        0,
-                        0,
-                        0
-                      ],
-                      "align": [
-                        "MIN",
-                        "MIN"
-                      ]
-                    },
-                    "sizing": [
-                      "FIXED",
-                      "FIXED"
-                    ],
-                    "radius": 9999,
-                    "strokes": [
-                      {
-                        "type": "SOLID",
-                        "color": "#7FAEFF",
-                        "variable": "focusRing/color/border"
-                      }
-                    ],
-                    "strokeWeight": 2,
-                    "strokeAlign": "OUTSIDE",
-                    "main": {
-                      "id": "2327:9265",
-                      "name": "_FocusRing",
-                      "key": "90ffa070af67ab1e238d2a77104cce9a5a71bb1e"
-                    },
-                    "propRefs": {
-                      "visible": "showFocus#2810:0"
-                    },
-                    "variables": {
-                      "cornerRadius": "radio/medium/focusRing/radius",
-                      "strokeWeight": "focusRing/borderWidth"
-                    },
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
+      ]
     }
   ],
   "tokens": [
+    {
+      "figma": "fieldLabel/icon/color/fg/default",
+      "css": "--field-label-icon-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#ED3B3E",
+      "alias": "color/fg/danger/strong",
+      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
+    },
+    {
+      "figma": "fieldLabel/icon/size",
+      "css": "--field-label-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/icon/xsmall",
+      "key": "4c7a1d225fea86a971a3a54178412a1ceb186be2"
+    },
+    {
+      "figma": "fieldLabel/space/gap",
+      "css": "--field-label-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "space/2",
+      "key": "113d55011c542c231217c5f990c7cb1e9bf5f032"
+    },
+    {
+      "figma": "fieldLabel/subtle/color/fg/default",
+      "css": "--field-label-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
+    },
     {
       "figma": "focusRing/borderWidth",
       "css": "--focus-ring-border-width",
@@ -1536,6 +124,51 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "font/label/13/500/family",
+      "css": "--font-label-13-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "4b027ba74015932042606b2b94b17a41b65d8084"
+    },
+    {
+      "figma": "font/label/13/500/letterSpacing",
+      "css": "--font-label-13-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "833d7b52a4584ca2789791074e787be2abbef159"
+    },
+    {
+      "figma": "font/label/13/500/lineHeight",
+      "css": "--font-label-13-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "40d706d06b860eca5469b0c1fc250a4a828500d6"
+    },
+    {
+      "figma": "font/label/13/500/size",
+      "css": "--font-label-13-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 13,
+      "alias": "font/size/13",
+      "key": "ffb696e84ca760bf81d02611c938985b15d3c440"
+    },
+    {
+      "figma": "font/label/13/500/weight",
+      "css": "--font-label-13-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "70d74821d2dc8ca6302e3996bdcf5b274e710e7f"
     },
     {
       "figma": "font/label/14/400/family",
@@ -1581,6 +214,96 @@
       "value": 400,
       "alias": "font/weight/400",
       "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    },
+    {
+      "figma": "font/label/14/500/family",
+      "css": "--font-label-14-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "a1d6258eb63d45abd5fcc00cc94a81918752939a"
+    },
+    {
+      "figma": "font/label/14/500/letterSpacing",
+      "css": "--font-label-14-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "99062c5606b41fc8b5649bcaf8f095be2ca1a843"
+    },
+    {
+      "figma": "font/label/14/500/lineHeight",
+      "css": "--font-label-14-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "68e6f9267aefb4f8f1e663b65fc1be23581342de"
+    },
+    {
+      "figma": "font/label/14/500/size",
+      "css": "--font-label-14-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "c7c051d8f545555c4a4aa7d105b13b9d5ed5d4b2"
+    },
+    {
+      "figma": "font/label/14/500/weight",
+      "css": "--font-label-14-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    },
+    {
+      "figma": "font/label/14/600/family",
+      "css": "--font-label-14-600-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "9be2bb9039177321f622c55bb6562dd22f5bd29c"
+    },
+    {
+      "figma": "font/label/14/600/letterSpacing",
+      "css": "--font-label-14-600-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "05a715170317161c6c3a227a33c5ad9981e4e684"
+    },
+    {
+      "figma": "font/label/14/600/lineHeight",
+      "css": "--font-label-14-600-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "4c1aae52bd9122eb62decfd5e62060641b8d9830"
+    },
+    {
+      "figma": "font/label/14/600/size",
+      "css": "--font-label-14-600-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "05d0be273a91f3b64f7be435509b0e1efdc1d467"
+    },
+    {
+      "figma": "font/label/14/600/weight",
+      "css": "--font-label-14-600-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 600,
+      "alias": "font/weight/600",
+      "key": "78a583bd363171774c61b57fb7443f66c508a582"
     },
     {
       "figma": "font/label/16/500/family",
@@ -1745,6 +468,24 @@
       "key": "acdd71d2b45b345b2a368d6b6cd5f205c9145c6a"
     },
     {
+      "figma": "radio/subLabel/color/fg/default",
+      "css": "--radio-sub-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#8B949E",
+      "alias": "color/fg/neutral/faint",
+      "key": "c34bde122049569b96dc1eba3e051b0c39ed5482"
+    },
+    {
+      "figma": "radio/subLabel/space/gap",
+      "css": "--radio-sub-label-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "4a4263653b842b378bf72c25b19518438b431d30"
+    },
+    {
       "figma": "selectionControl/color/bg/default",
       "css": "--selection-control-color-bg-default",
       "collection": "Component",
@@ -1770,13 +511,47 @@
       "value": "#1C1F23",
       "alias": "color/fg/neutral/strongest",
       "key": "c20941800d3a2056d7e646abc7d4bdb5b17350cd"
+    },
+    {
+      "figma": "space/12",
+      "css": "--space-12",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 12,
+      "key": "c7ef9984bed14a261bb7dd1793ff775fc4522caa"
+    },
+    {
+      "figma": "space/8",
+      "css": "--space-8",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 8,
+      "key": "9c262590728e54b05c2b5b72ac7c0c171e29d5a8"
     }
   ],
   "textStyles": [
     {
+      "name": "label/13/500",
+      "type": "TEXT",
+      "key": "431774919ac027476446c150865f5a05fe35b006",
+      "remote": false
+    },
+    {
       "name": "label/14/400",
       "type": "TEXT",
       "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    },
+    {
+      "name": "label/14/500",
+      "type": "TEXT",
+      "key": "8a47bba6bf8c3948f03d5e77bde703ce10626464",
+      "remote": false
+    },
+    {
+      "name": "label/14/600",
+      "type": "TEXT",
+      "key": "3b8c8ef039acd0458dd1a5803eb97f01bc7dfe88",
       "remote": false
     },
     {

@@ -3,7 +3,7 @@
 // 라벨은 컴포넌트에 들어 있지 않다: 옆에 글을 두거나 aria-label을 준다.
 import { useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, tok, tokState, useInteraction, visuallyHidden } from '../shared';
+import { FocusRing, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
 
 export type SwitchSelection = 'unchecked' | 'checked';
 
@@ -19,11 +19,11 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   showFocus?: boolean;
 }
 
-export function Switch({ selection, defaultSelection = 'unchecked', onSelectionChange, size = 'large', state, showFocus = false, disabled, onChange, style, className, ...input }: SwitchProps) {
+export const Switch = ds<HTMLInputElement, SwitchProps>(function Switch({ selection, defaultSelection = 'unchecked', onSelectionChange, size = 'large', state, showFocus = false, disabled, onChange, style, className, ...input }: SwitchProps, ref) {
   const [inner, setInner] = useState<SwitchSelection>(defaultSelection);
   const value = selection ?? inner;
   const on = value === 'checked';
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const off = disabled || state === 'disabled';
   const look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
 
@@ -52,7 +52,7 @@ export function Switch({ selection, defaultSelection = 'unchecked', onSelectionC
     >
       <input
         aria-label="설정"
-        {...input}
+        ref={ref} {...input}
         type="checkbox"
         role="switch"
         checked={on}
@@ -82,6 +82,6 @@ export function Switch({ selection, defaultSelection = 'unchecked', onSelectionC
       {showFocus || it.focusVisible ? <FocusRing radius={tok(`switch-${size}-focus-ring-radius`)} /> : null}
     </label>
   );
-}
+});
 
 Switch.meta = { texts: {} };

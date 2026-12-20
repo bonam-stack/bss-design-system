@@ -5,8 +5,9 @@ import type { PortalComp, Role } from './portal/store';
 import { Ctx, emptyUi } from './portal/ctx';
 import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
-import { Pager, PortalTabs, RoleMenu, SideNav, StudioNav, TextEditBar } from './nav';
+import { Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
+import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
 import { ComponentPage } from './pages/ComponentPage';
 import { SpecComponentPage } from './pages/SpecComponentPage';
@@ -22,7 +23,11 @@ import { PatternPage } from './pages/PatternPage';
 import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
 import { GlossaryPage } from './pages/GlossaryPage';
+import { SbPatternPage } from './pages/SbPatternPage';
+import { DsMapPage } from './pages/DsMapPage';
+import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
+import { familyOf } from './family';
 
 // BSS 디자인 포털: 저장소 JSON + SB Studio 카탈로그가 기준, 게시된 변경은 브라우저 저장소에서
 P.init({
@@ -31,6 +36,10 @@ P.init({
   guides: Object.fromEntries(components.filter((c) => c.guide?.policy).map((c) => [c.data.key, c.guide!.policy!])),
   tokens: baseTokens,
 });
+
+// 판 머리 부제: 기준 버전 (카탈로그 meta) — UX 패턴 가이드 버전 · 디자인(DS Library Figma) 버전
+const META = (catalog as { meta?: { uxGuideVersion?: string; design?: string } }).meta || {};
+const PANEL_SUB = ['기준 버전', META.uxGuideVersion && `UX 패턴 가이드 v${META.uxGuideVersion}`, META.design && `디자인 v${META.design}`].filter(Boolean).join(' · ');
 
 const ROLE_KEY = 'bss-ds-v2.role';
 function lsGet(k: string) {
@@ -109,11 +118,16 @@ export function App() {
     if (WORK[cur] && !WORK[cur].includes(r)) location.hash = '#overview';
   };
 
-  // 페이지를 옮기면 편집 칸을 닫고 맨 위로 (편집 뒤 다시 그릴 때는 자리 유지)
+  // 페이지를 옮기면 편집 칸을 닫고 맨 위로 (편집 뒤 다시 그릴 때는 자리 유지).
+  // 함께 보는 컴포넌트끼리(Radio ↔ RadioGroup) 바꿀 때는 미리보기 자리에서 고르므로 스크롤을 그대로 둔다
+  const prevRoute = useRef(route);
   useEffect(() => {
     setUi((u) => ({ ...u, edit: null, editRule: null }));
     setMenuOpen(false);
-    window.scrollTo(0, 0);
+    const fam = familyOf(P.item(route)?.key);
+    const sameFamily = fam.length > 0 && fam.includes(P.item(prevRoute.current)?.key ?? '');
+    prevRoute.current = route;
+    if (!sameFamily) scrollBox().scrollTo(0, 0);
   }, [route]);
 
   // ---------- 라우트 → 페이지 ----------
@@ -141,6 +155,13 @@ export function App() {
   else if (route.startsWith('g-') && guideDoc(route.slice(2))) {
     page = <GuidePage key={route} id={route.slice(2)} />;
     withUpdated = false;
+  }
+  else if (route === 'sb-map') redirect = 'ds-map';
+  else if (route === 'ds-map') page = <DsMapPage />;
+  else if (sbPattern(route)) {
+    // SB라이브러리 › 블록 › 기능 블록 (Storyboard 등록 UI 패턴)
+    page = <SbPatternPage key={route} p={sbPattern(route)!} />;
+    withUpdated = true;
   }
   else if (route.startsWith('compare-') && componentByKey(route.slice(8))) page = <ComparePage sc={withPublished(componentByKey(route.slice(8)))!} />;
   else if (pattern) {
@@ -170,9 +191,15 @@ export function App() {
     const el = content.current;
     if (!el) return;
     const build = () => {
-      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
-      hs.forEach((h, i) => {
-        if (!h.id) h.id = `s-${i}`;
+      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview, .sbm') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
+      // 늦게 그려진 제목도 이미 쓴 번호와 겹치지 않게 빈 번호를 준다
+      const used = new Set(hs.map((h) => h.id).filter(Boolean));
+      let n = 0;
+      hs.forEach((h) => {
+        if (h.id) return;
+        while (used.has(`s-${n}`)) n++;
+        h.id = `s-${n}`;
+        used.add(h.id);
       });
       const label = (h: Element) =>
         [...h.childNodes]
@@ -181,7 +208,10 @@ export function App() {
           .join('')
           .trim();
       const items = hs.length > 1 ? hs.map((h) => ({ id: h.id, label: label(h), sub: h.tagName === 'H3' })) : [];
-      const title = el.querySelector('h1')?.textContent?.trim() || '';
+      // 제목 옆 new · updated 표시(.nv-flag)는 목차 제목에 넣지 않는다
+      const h1 = el.querySelector('h1')?.cloneNode(true) as HTMLElement | undefined;
+      h1?.querySelectorAll('.nv-flag').forEach((f) => f.remove());
+      const title = h1?.textContent?.trim() || '';
       setToc((cur) => (JSON.stringify(cur) === JSON.stringify({ title, items }) ? cur : { title, items }));
     };
     build();
@@ -196,29 +226,37 @@ export function App() {
   return (
     <Ctx.Provider value={ctx}>
       {tokenCss ? <style id="pub-tokens">{tokenCss}</style> : null}
+      {/* BSS SB Studio 머리(GNB): 회색 바닥 위 흰 알약 둘 — 로고 · 1뎁스 메뉴 | 오른쪽 도구 (공통 UI 지침 시안 7) */}
       <header className="topbar">
         <div className="topbar-inner">
           <button className="menu-btn" aria-label="메뉴 열기" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen((o) => !o)}>
-            ☰
+            <span className="menu-ic" aria-hidden="true" />
           </button>
-          {/* BSS SB Studio 머리: 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
-          <a href="#overview" className="brand">
-            <span className="brand-mark" aria-hidden="true" />
-            BSS SB Studio
-          </a>
-          <nav className="top-nav" aria-label="BSS SB Studio 메뉴">
-            <StudioNav />
-          </nav>
+          <div className="gnb-pill">
+            {/* 1뎁스 메뉴 중 "디자인 포털"이 이 사이트 */}
+            <StudioLogo />
+            <nav className="top-nav" aria-label="BSS SB Studio 메뉴">
+              <StudioNav />
+            </nav>
+          </div>
           <div className="top-r">
-            <RoleMenu />
+            <StudioTools />
           </div>
         </div>
-        {/* 디자인 포털 2뎁스 탭 */}
-        <nav className="portal-tabs" aria-label="디자인 포털 메뉴">
-          <PortalTabs route={route} />
-        </nav>
       </header>
-      <div className={`layout${navHidden ? ' nav-hidden' : ''}`}>
+      {/* 디자인 포털 = GNB 아래 작업 영역을 덮는 전체 화면 판(M-02 ①): 머리(제목 · 부제 · 2뎁스 탭) → 왼쪽 목록 · 본문 · 목차 */}
+      <div className="studio-panel">
+        <div className="panel-head">
+          <div className="panel-title">
+            <p className="panel-name">BSS DS 포털</p>
+            <p className="panel-sub">{PANEL_SUB}</p>
+          </div>
+          {/* 디자인 포털 2뎁스 탭 */}
+          <nav className="portal-tabs" aria-label="디자인 포털 메뉴">
+            <PortalTabs route={route} />
+          </nav>
+        </div>
+      <div className={`layout${navHidden ? ' nav-hidden' : ''}${route === 'ds-map' ? ' wide' : ''}`}>
         <nav className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar" aria-label="문서 탐색">
           <SideNav route={route} />
         </nav>
@@ -239,9 +277,9 @@ export function App() {
             }
           }}
         >
-          <span aria-hidden="true">{navHidden ? '›' : '‹'}</span>
+          <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
         </button>
-        <main className="content" id="content" tabIndex={-1} ref={content}>
+        <main className="content" id="content" data-kind={pageKind(route)} tabIndex={-1} ref={content}>
           {redirect ? null : (
             <>
               {page}
@@ -260,6 +298,7 @@ export function App() {
           ) : null}
         </aside>
       </div>
+      </div>
       <TopButton />
       <TextEditBar />
       <div className={`toast${toastMsg ? ' show' : ''}`} role="status">
@@ -275,14 +314,30 @@ function withPublished<T extends { data: { key: string } } | null>(sc: T): T {
   return full && sc ? ({ ...sc, data: full } as T) : sc;
 }
 
+/** 본문이 스크롤되는 칸: 넓은 화면은 판 안(.layout), 좁은 화면은 창 전체 (공통 UI 지침 R-01: 페이지 전체는 스크롤하지 않음) */
+function scrollBox(): HTMLElement | Window {
+  const el = document.querySelector<HTMLElement>('.layout');
+  return el && /auto|scroll/.test(getComputedStyle(el).overflowY) ? el : window;
+}
+
 /** 맨 위로: 한 화면 넘게 내려가면 오른쪽 아래에 나타난다 */
 function TopButton() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    let box = scrollBox();
+    const on = () => setShow((box instanceof Window ? box.scrollY : box.scrollTop) > window.innerHeight * 0.8);
+    const bind = () => {
+      box.removeEventListener('scroll', on);
+      box = scrollBox();
+      box.addEventListener('scroll', on, { passive: true });
+      on();
+    };
+    bind();
+    window.addEventListener('resize', bind);
+    return () => {
+      box.removeEventListener('scroll', on);
+      window.removeEventListener('resize', bind);
+    };
   }, []);
   return (
     <button
@@ -292,11 +347,11 @@ function TopButton() {
       title="맨 위로"
       tabIndex={show ? 0 : -1}
       onClick={() => {
-        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        scrollBox().scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         document.getElementById('content')?.focus({ preventScroll: true });
       }}
     >
-      <span aria-hidden="true">↑</span>
+      <Icon name="line/arrow-up" size={18} />
     </button>
   );
 }

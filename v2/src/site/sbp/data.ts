@@ -1,0 +1,75 @@
+// SB라이브러리 › 블록 › 등록 UI 패턴 (Storyboard 등록 UI 패턴 50개 · catalog/sb-patterns.json).
+// DS라이브러리와의 연결: 패턴이 쓰는 DS 컴포넌트(components → c-코드)와 바탕이 되는 DS 블록 · 컴포넌트(BASE).
+// 본문(스펙)은 catalog/sb-patterns-full.json에서 페이지를 열 때 불러온다.
+import indexJson from '../../../catalog/sb-patterns.json';
+import mapJson from '../../../catalog/sb-ds-map.json';
+
+export interface SbPattern {
+  id: string;
+  n: string;
+  kind: string;
+  category: string;
+  summary: string;
+  subpatterns: string[];
+  components: string[];
+  keywords: string[];
+}
+export interface SbSection {
+  title: string;
+  text: string;
+}
+
+const index = indexJson as { source: { name: string; count: number; imported: string }; patterns: SbPattern[] };
+export const sbPatterns = index.patterns;
+export const sbSource = index.source;
+/** 주소: #sbp-<패턴 id> (제목 = 패턴 id) */
+export const sbRoute = (id: string) => `sbp-${id}`;
+export const sbPattern = (route: string) => (route.startsWith('sbp-') ? sbPatterns.find((p) => p.id === route.slice(4)) || null : null);
+/** 왼쪽 목록 묶음 순서 (원본 순서) */
+export const sbCategories = [...new Set(sbPatterns.map((p) => p.category))];
+
+/**
+ * 패턴의 블록 성격: SB 블록(GNB · LNB …)과 같은 분류(store BLOCK_TYPES)에 넣어 SB라이브러리 › 블록 › 기능 블록 아래에 함께 둔다.
+ * Storyboard 카테고리 → 성격. 페이지 헤더 · 안내 중 콘텍스트 바는 앱 구조, 폼 · 입력 중 상세정보는 컨텐트(b-detail-info와 같음).
+ */
+const TYPE_OF_CATEGORY: Record<string, string> = {
+  '영역·레이아웃': '컨텐트',
+  '페이지 헤더·안내': '화면 머리',
+  '액션': '컨텐트 유틸리티',
+  '폼·입력': '컨텐트 본문',
+  '검색·조회조건': '조회조건',
+  '테이블': '컨텐트 본문',
+  '탭': '컨텐트',
+  '스테이터스 바': '컨텐트 유틸리티',
+  '팝업·사이드 패널': '오버레이',
+  '피드백': '오버레이',
+};
+export const sbBlockType = (p: SbPattern) => (p.id.startsWith('contextbar_') ? '앱 구조' : p.id === 'detail_info' ? '컨텐트' : TYPE_OF_CATEGORY[p.category] || '컨텐트');
+
+let full: Promise<Record<string, SbSection[]>> | null = null;
+export const loadSections = () =>
+  (full ??= import('../../../catalog/sb-patterns-full.json').then((m) => Object.fromEntries((m.default as { patterns: { id: string; sections: SbSection[] }[] }).patterns.map((p) => [p.id, p.sections]))));
+
+/** Storyboard 컴포넌트 이름 → DS라이브러리 카탈로그 코드 (없으면 null = DS에 아직 없음) */
+const COMP_ALIAS: Record<string, string | null> = (mapJson as { componentAlias: Record<string, string | null> }).componentAlias;
+export const dsCode = (name: string): string | null => (name in COMP_ALIAS ? COMP_ALIAS[name] : `c-${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`);
+
+/** 패턴의 바탕이 되는 DS라이브러리 블록 · 컴포넌트 (이 패턴은 그것을 업무에 맞게 짠 SB 블록) */
+const BASE: Record<string, string> = (mapJson as { base: Record<string, string> }).base;
+export const sbBase = (id: string): string | null => BASE[id] || null;
+
+/** 이 DS 코드(컴포넌트 · 블록)를 쓰거나 바탕으로 하는 SB 블록 */
+export const sbUsing = (code: string) => sbPatterns.filter((p) => BASE[p.id] === code || p.components.some((c) => dsCode(c) === code));
+
+/** 디스크립션 1차 초안 (BSS/BO 통합 디스크립션 가이드 v0.5 형식 · catalog/sb-descriptions/*.json) */
+export interface SbDescRow {
+  num: string;
+  title: string;
+  body: string;
+}
+const descFiles = import.meta.glob<{ default: Record<string, { rows: SbDescRow[] }> }>('../../../catalog/sb-descriptions/*.json');
+let descs: Promise<Record<string, SbDescRow[]>> | null = null;
+export const loadDescriptions = () =>
+  (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
+/** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
+export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');

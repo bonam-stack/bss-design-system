@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PNode, Pattern } from '../data';
-import { Editable, TextEditToggle, TextScope, TocInline } from '../ui';
+import { Editable, TextEditToggle, TextScope, TocInline, Crumb } from '../ui';
 
 const Svg = ({ svg, className }: { svg?: string; className?: string }) => <span className={className} dangerouslySetInnerHTML={{ __html: svg || '' }} />;
 
@@ -148,7 +148,7 @@ export function PatternPage({ p }: { p: Pattern }) {
   // Figma 가이드에서 가져온 글은 모두 편집 칸 (DS · UX 담당자 → 초안 → 배포)
   return (
     <TextScope.Provider value={{ key: `pattern-${p.key}`, name: `${p.name} 사용 예시` }}>
-      <p className="eyebrow">Components · 사용 예시</p>
+      <Crumb fallback="컴포넌트" suffix="사용 예시" />
       <div className="h1-row">
         <h1>
           <Editable path="name" label="사용 예시 제목" value={p.name} />
@@ -156,10 +156,10 @@ export function PatternPage({ p }: { p: Pattern }) {
         <TextEditToggle />
       </div>
       <TocInline />
-      <h2>Overview</h2>
+      <h2 className="sec-n">Overview</h2>
       <Editable as="p" className="lead pt-text" path="overview" label="Overview" value={p.overview} />
 
-      <h2>
+      <h2 className="sec-n">
         <Editable path="anatomy.title" label="Anatomy 제목" value={a.title} />
       </h2>
       <Editable as="p" className="note" path="anatomy.lead" label="Anatomy 설명" value={a.lead} />
@@ -185,7 +185,7 @@ export function PatternPage({ p }: { p: Pattern }) {
         ))}
       </ol>
 
-      <h2>
+      <h2 className="sec-n">
         <Editable path="types.title" label="Type 제목" value={t.title} />
       </h2>
       <Editable as="p" className="note" path="types.lead" label="Type 설명" value={t.lead} />
@@ -218,7 +218,7 @@ export function PatternPage({ p }: { p: Pattern }) {
         </table>
       </div>
 
-      <h2>
+      <h2 className="sec-n">
         <Editable path="spec.title" label="Spec 제목" value={s.title} />
       </h2>
       <Editable as="p" className="note" path="spec.lead" label="Spec 설명" value={s.lead} />

@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react';
 import { Button } from './Button';
 import { Divider } from './Divider';
 import { Steps } from './Steps';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface ToolbarProps {
   title?: string;
@@ -56,7 +56,7 @@ function ZoomSelect({ value, options, onChange }: { value: string; options: stri
         <span style={{ ...textStyle('label-15-400'), flex: '1 1 0', minWidth: 0, color: tok('field-color-fg-default'), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</span>
         <Icon name="line/chevron-down" size={tok('select-medium-icon-size')} color={tok('button-icon-only-plain-color-fg-default')} />
       </span>
-      <select id={id} aria-label="배율" value={value} onChange={(e) => onChange(e.target.value)} {...it.focus} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', margin: 0, opacity: 0, cursor: 'pointer' }}>
+      <select id={id} aria-label="배율" value={value} onChange={(e) => onChange(e.target.value)} {...it.focus} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', margin: 0, opacity: 0, cursor: 'pointer', ...textStyle('label-15-400') }}>
         {options.map((o) => (
           <option key={o} value={o}>{o}</option>
         ))}
@@ -105,14 +105,14 @@ function ToggleButton({ pressed, onChange, label, icon }: { pressed: boolean; on
   );
 }
 
-export function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', zoom, defaultZoom = '110%', zoomOptions = ZOOMS, onZoomChange, viewLabel = '전체뷰', onViewClick, panMode, defaultPanMode = false, onPanModeChange, className, style }: ToolbarProps) {
+export const Toolbar = ds<HTMLDivElement, ToolbarProps>(function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', zoom, defaultZoom = '110%', zoomOptions = ZOOMS, onZoomChange, viewLabel = '전체뷰', onViewClick, panMode, defaultPanMode = false, onPanModeChange, className, style }: ToolbarProps, ref) {
   const [innerZoom, setInnerZoom] = useState(defaultZoom);
   const [innerPan, setInnerPan] = useState(defaultPanMode);
   const z = zoom ?? innerZoom;
   const pan = panMode ?? innerPan;
   const count = (n: string): CSSProperties => ({ ...textStyle('label-14-500'), fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: tok(n) });
   return (
-    <div
+    <div ref={ref}
       role="toolbar"
       aria-label={title}
       data-part="toolbar"
@@ -162,6 +162,6 @@ export function Toolbar({ title = 'Title', currentStep = '2', totalSteps = '8', 
       </div>
     </div>
   );
-}
+});
 
 Toolbar.meta = { texts: { title: 'Title', currentStep: '2', totalSteps: '8' } };

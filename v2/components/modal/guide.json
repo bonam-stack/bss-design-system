@@ -125,7 +125,7 @@
       },
       {
         "name": "규격",
-        "desc": "안쪽 여백 24, 모서리 16, 제목과 내용 사이 20, 내용과 버튼 사이 24, 버튼 사이 8입니다.",
+        "desc": "모서리 16. 헤더는 위아래 20 · 좌우 24 여백에 아래 구분선(gray 300), 본문은 기본 여백 없이 모달 폭을 채우고(showContentPadding을 켜면 둘레 24), 아래 버튼 영역은 둘레 24 여백에 위 구분선(gray 100)입니다. 버튼은 Large, 버튼 사이 8입니다. 제목 옆에 배지(showBadge)와 안내 문구(showGuide, Large), 닫기 왼쪽에 헤더 액션(showHeaderActions, Large)을 둘 수 있습니다.",
         "from": "Guideline · Spec"
       },
       {

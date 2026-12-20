@@ -8,7 +8,7 @@ Figma 컴포넌트(세트)를 포털 데이터 `v2/components/<key>/component.js
 | 경로 | 누가 | 읽는 방법 |
 |---|---|---|
 | 포털 소스 변환 (DS 작업 › 소스 변환, 컴포넌트 페이지 › 편집 › Figma에서 다시 읽기) | DS 담당자 | 사이트가 Figma REST API를 바로 부른다 |
-| 저장소 파일 쓰기 (`FIGMA_TOKEN=… node v2/scripts/figma-rest-extract.mjs <세트 id>[@<페이지 id>] …`) | 개발 | 포털과 같은 REST API · 같은 변환기로 `component.json`을 바로 쓴다 |
+| 저장소 파일 쓰기 (`FIGMA_TOKEN=… node v2/scripts/figma-rest-extract.mjs <세트 id>[@<페이지 id>] …`) | 개발 | 포털과 같은 REST API · 같은 변환기로 `component.json` · `layers.json`을 바로 쓴다 |
 | 개발 검증 (`v2/scripts/figma-plugin-extract.mjs`) | 개발 | 같은 변환기를 Figma 안에서 돌려 저장소 파일과 비교 (`compare-extract.mjs`) |
 
 포털은 두 API를 부른다. 개인 토큰은 그 사람 브라우저에만 저장한다.
@@ -18,7 +18,16 @@ Figma 컴포넌트(세트)를 포털 데이터 `v2/components/<key>/component.js
 
 노드 응답에는 변수가 **ID로만** 온다(`VariableID:7111:3`). 변수 API로 이름(`button/primary/color/bg/default`)을 얻고, 이름 규칙으로 우리 토큰(`--button-primary-color-bg-default`)에 잇는다.
 
-## 파일 구조
+## 두 파일로 나눠 둔다
+
+| 파일 | 담는 것 | 누가 읽나 |
+|---|---|---|
+| `component.json` | 아래 표의 모든 필드. 단 `variants[]`에는 `layer`가 없다 (nodeId · key · props · size만) | AI · SB Studio · 포털 문서 (가벼움, 컴포넌트 하나 수십 KB) |
+| `layers.json` | `{ key, layers: { <변형 nodeId>: 레이어 } }` — 변형별 Figma 레이어 원본 | Figma 원본 그리기 · Figma 비교 · 변환기 검사 (무거움) |
+
+둘을 합치면(`variants[i].layer = layers[nodeId]`) 아래 표 그대로의 한 덩어리가 된다. 나누기 · 합치기는 `v2/scripts/lib/component-files.mjs`(`writeComponent` · `readComponent`) 하나로 하고, 포털은 `v2/src/site/data.ts`가 읽을 때 합친다. 스키마(`component.schema.json`)는 합친 모양을 검사한다.
+
+## 파일 구조 (합친 모양)
 
 | 필드 | 내용 | Figma에서 |
 |---|---|---|

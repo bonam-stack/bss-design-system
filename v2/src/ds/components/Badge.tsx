@@ -2,7 +2,7 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Badge › Badge (7261:300) · type × tone × size × state × emphasis × indicator, showLeadingIcon · label · count
 // 토큰: DS 컴포넌트 명세 badge-basic · badge-dotted · badge-notification · badge-counter
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { Icon, textStyle, tok } from '../shared';
+import { Icon, textStyle, tok, ds } from '../shared';
 
 export type BadgeType = 'basic' | 'dot' | 'notification' | 'count';
 export type BadgeTone = 'highlight' | 'info' | 'success' | 'danger' | 'warning' | 'attention' | 'neutral';
@@ -32,10 +32,10 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
 
 const base: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxSizing: 'border-box', whiteSpace: 'nowrap', verticalAlign: 'middle' };
 
-export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'colored/trophy', style, ...rest }: BadgeProps) {
+export const Badge = ds<HTMLSpanElement, BadgeProps>(function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', state = 'default', emphasis = 'strong', indicator = 'new', showLeadingIcon = false, label = 'Badge', count = '0', leadingIcon = 'colored/trophy', style, ...rest }: BadgeProps, ref) {
   if (type === 'dot') {
     return (
-      <span data-part="root" {...rest} style={{ ...base, height: tok('badge-dotted-size-height'), gap: tok('badge-dotted-space-gap'), color: tok('badge-dotted-color-fg-default'), ...style }}>
+      <span data-part="root" ref={ref} {...rest} style={{ ...base, height: tok('badge-dotted-size-height'), gap: tok('badge-dotted-space-gap'), color: tok('badge-dotted-color-fg-default'), ...style }}>
         <span data-part="dot" aria-hidden="true" style={{ flexShrink: 0, width: tok('badge-dotted-dot-size-width'), height: tok('badge-dotted-dot-size-height'), borderRadius: tok('badge-dotted-dot-radius'), background: tok(`badge-dotted-${tone}-dot-color-bg-default`) }} />
         <span data-part="label" style={textStyle('font-label-14-600')}>{label}</span>
       </span>
@@ -48,7 +48,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
         <span
           role="img"
           aria-label={rest['aria-label'] ?? 'New'}
-          {...rest}
+          ref={ref} {...rest}
           style={{ ...base, width: tok('badge-notification-dot-size-width'), height: tok('badge-notification-dot-size-height'), borderRadius: tok('badge-notification-radius'), background: tok('badge-notification-color-bg-default'), ...style }}
         />
       );
@@ -56,7 +56,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
     return (
       <span
         data-part="root"
-        {...rest}
+        ref={ref} {...rest}
         style={{
           ...base,
           height: tok('badge-notification-size-height'),
@@ -82,7 +82,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
     return (
       <span
         data-part="root"
-        {...rest}
+        ref={ref} {...rest}
         aria-disabled={state === 'disabled' || undefined}
         style={{
           ...base,
@@ -105,7 +105,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
   return (
     <span
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         ...base,
         height: tok('badge-basic-size-height'),
@@ -125,7 +125,7 @@ export function Badge({ type = 'basic', tone = 'highlight', size = 'fixed', stat
       <span data-part="label" style={textStyle('font-label-12-600')}>{label}</span>
     </span>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Badge.meta = { texts: { label: 'Badge', count: '0' }, icons: { leadingIcon: 'colored/trophy' } };

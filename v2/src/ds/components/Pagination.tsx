@@ -3,7 +3,7 @@
 //   내부 _Item/Pagination/Control: direction first · previous · next · last × state, _Item/Pagination/Page: type number · ellipsis × selection × state)
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface PaginationProps {
   /** 처음 · 마지막 쪽 버튼 */
@@ -118,7 +118,7 @@ export function pageWindow(page: number, total: number): (number | '…')[] {
   return [1, '…', ...Array.from({ length: 7 }, (_, i) => page - 3 + i), '…', total];
 }
 
-export function Pagination({ showBoundaryControls = true, page, defaultPage = 1, total = 100, onPageChange, children, className, style, ...aria }: PaginationProps) {
+export const Pagination = ds<HTMLElement, PaginationProps>(function Pagination({ showBoundaryControls = true, page, defaultPage = 1, total = 100, onPageChange, children, className, style, ...aria }: PaginationProps, ref) {
   const [inner, setInner] = useState(defaultPage);
   const last = Math.max(1, Math.floor(total));
   const current = Math.min(Math.max(1, page ?? inner), last);
@@ -129,7 +129,7 @@ export function Pagination({ showBoundaryControls = true, page, defaultPage = 1,
     onPageChange?.(next);
   };
   return (
-    <nav aria-label={aria['aria-label'] ?? '쪽 이동'} className={className} style={{ display: 'inline-flex', alignItems: 'flex-start', justifyContent: 'center', gap: tok('pagination-group-space-gap'), padding: `${tok('pagination-group-space-padding-y')} ${tok('pagination-group-space-padding-x')}`, ...style }}>
+    <nav ref={ref} aria-label={aria['aria-label'] ?? '쪽 이동'} className={className} style={{ display: 'inline-flex', alignItems: 'flex-start', justifyContent: 'center', gap: tok('pagination-group-space-gap'), padding: `${tok('pagination-group-space-padding-y')} ${tok('pagination-group-space-padding-x')}`, ...style }}>
       {showBoundaryControls ? <Control direction="first" disabled={current === 1} onClick={() => go(1)} /> : null}
       <Control direction="previous" disabled={current === 1} onClick={() => go(current - 1)} />
       <div data-part="pageItems" style={{ display: 'flex', alignItems: 'center', gap: tok('pagination-group-space-gap') }}>
@@ -139,6 +139,6 @@ export function Pagination({ showBoundaryControls = true, page, defaultPage = 1,
       {showBoundaryControls ? <Control direction="last" disabled={current === last} onClick={() => go(last)} /> : null}
     </nav>
   );
-}
+});
 
 Pagination.meta = { texts: {} };

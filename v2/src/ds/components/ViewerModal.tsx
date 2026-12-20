@@ -8,7 +8,9 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Button } from './Button';
 import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';
 import { ContentPlaceholder, OverlayBackdrop, OverlayClose, VIEWER_SAMPLE_HEIGHT, escToClose, overlayBox, overlayTitle } from './Modal';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
+import { useLayer } from '../parts/Layer';
+import type { LayerProps } from '../parts/Layer';
 
 export interface ViewerModalToolbarProps {
   /** actions: 확대 · 축소 등 보기 동작 버튼 / page: 쪽 이동 · 쪽 표시 */
@@ -70,7 +72,7 @@ export function ViewerModalToolbar({ type = 'actions', currentPage = '1', totalP
   );
 }
 
-export interface ViewerModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'> {
+export interface ViewerModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'>, LayerProps {
   showClose?: boolean;
   showAction?: boolean;
   /** 표시 영역 왼쪽 위 툴바 (기본: actions 툴바) */
@@ -93,16 +95,17 @@ export interface ViewerModalProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   showBackdrop?: boolean;
 }
 
-export function ViewerModal({ showClose = true, showAction = true, showLeadingToolbar = true, showTrailingToolbar = true, showScrollbar = true, title = 'Title', currentPage = '1', totalPages = '1', content, leadingActions, trailingActions, leadingToolbar, trailingToolbar, onClose, showBackdrop = false, className, style, onKeyDown, ...rest }: ViewerModalProps) {
+export const ViewerModal = ds<HTMLDivElement, ViewerModalProps>(function ViewerModal({ showClose = true, showAction = true, showLeadingToolbar = true, showTrailingToolbar = true, showScrollbar = true, title = 'Title', currentPage = '1', totalPages = '1', content, leadingActions, trailingActions, leadingToolbar, trailingToolbar, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest }: ViewerModalProps, ref) {
+  const layer = useLayer(ref, { open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop }, { modal: true, onClose, showBackdrop });
   const titleId = useId();
   const float = (side: 'left' | 'right'): CSSProperties => ({ position: 'absolute', top: tok('space-16'), [side]: tok('space-16') });
-  return (
-    <OverlayBackdrop on={showBackdrop}>
+  if (!layer.open) return null;
+  return layer.frame(
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        {...rest}
+        ref={layer.ref} {...rest}
         className={`ds-viewer-modal__root${className ? ` ${className}` : ''}`}
         onKeyDown={(e) => {
           escToClose(onClose)(e);
@@ -142,10 +145,10 @@ export function ViewerModal({ showClose = true, showAction = true, showLeadingTo
             </div>
           </div>
         ) : null}
-      </div>
-    </OverlayBackdrop>
+      </div>,
+    (c) => <OverlayBackdrop on={!!showBackdrop}>{c}</OverlayBackdrop>,
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 ViewerModal.meta = { texts: { title: 'Title', currentPage: '1', totalPages: '1' } };

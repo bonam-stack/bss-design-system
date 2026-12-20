@@ -9,6 +9,8 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
+import { SbUsedBy } from './SbPatternPage';
+import { sbUsing } from '../sbp/data';
 import { SbSpec } from './SbSpec';
 import { compGroups, docGroup, hostOf } from '../nav';
 import { GuideEmbed } from './GuidePage';
@@ -16,6 +18,8 @@ import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPa
 import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
+import { familyParent } from '../family';
+
 
 const KIND_LABEL: Record<Kind, string> = { block: 'Blocks', comp: 'Components', layout: 'UX 가이드라인 · 레이아웃' };
 const formValues = (f: HTMLFormElement) => Object.fromEntries(new FormData(f)) as Record<string, string>;
@@ -84,9 +88,9 @@ function Overview() {
         extra={
           <div className="checks">
             <Check on label={`게시 ${P.version()}`} />
-            <Check on label="카탈로그 0.5" />
-            <Check on label={`UX 패턴 가이드 ${guideSource.release}`} />
-            <Check on label="디자인 토큰 v0.5" />
+            {/* 위쪽 판 머리와 같은 기준 (catalog.json meta) */}
+            {P.catalogMeta().uxGuideVersion ? <Check on label={`UX 패턴 가이드 v${P.catalogMeta().uxGuideVersion}`} /> : null}
+            {P.catalogMeta().design ? <Check on label={`디자인 v${P.catalogMeta().design}`} /> : null}
           </div>
         }
       />
@@ -256,7 +260,8 @@ function Grid({ list: L }: { list: Item[] }) {
 
 function ItemList({ kind }: { kind: 'comp' | 'block' }) {
   const { can } = usePortal();
-  const I = P.items().filter((i) => i.kind === kind);
+  // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 카드로 들어간다
+  const I = P.items().filter((i) => i.kind === kind && !familyParent(i.key));
   const isComp = kind === 'comp';
   return (
     <>
@@ -468,6 +473,7 @@ function ItemPage({ it }: { it: Item }) {
   const parts = P.parts().filter((p) => p.block === it.code);
   const usedIn = [...new Set(P.parts().filter((p) => p.comp === it.code).map((p) => p.block))];
   const uses = usage.items.filter((u) => u.block === it.code);
+  const sbs = sbUsing(it.code);
   const ru = P.rulesFor(it.code);
   const slotsOf = P.slots().filter((s) => s.owner === it.code);
   const editing = ui.edit === `item:${it.code}`;
@@ -496,24 +502,6 @@ function ItemPage({ it }: { it: Item }) {
             <Check on={it.ux} label="UX 가이드" />
             <Check on={it.status === 'pub'} label={P.STATUS[it.status]} />
           </div>
-          {it.kind !== 'layout' ? (
-            <AiSummary
-              k={it.code}
-              name={it.name}
-              codeName={it.code}
-              meaning={it.meaning}
-              props={[]}
-              actions={(it.lines || []).filter((l) => l.kind === 'rule').map((l) => `${l.cond} → ${l.action}`)}
-              policy={{
-                title: '',
-                lead: '',
-                when: { use: it.policy?.use || [], avoid: it.policy?.avoid || [] },
-                rules: ru.filter((r) => !r.source).slice(0, 6).map((r) => ({ id: r.id, name: r.kind, desc: r.text, from: r.doc })),
-                do: it.policy?.do || ru.filter((r) => r.source && r.kind === '권장').map((r) => r.text),
-                dont: it.policy?.dont || ru.filter((r) => r.source && r.kind === '금지').map((r) => r.text),
-              }}
-            />
-          ) : null}
           </>
         }
       />
@@ -521,9 +509,28 @@ function ItemPage({ it }: { it: Item }) {
       <div className="sb-ph">
         <span>{it.design ? '디자인 에셋은 Figma 디자인 시스템에 있습니다 · 미리보기는 노드의 레이어 데이터를 받으면 그려집니다' : '디자인 에셋 없음 · UX 패턴 가이드 기준'}</span>
       </div>
+      {/* 핵심 요약은 미리보기 아래 */}
+      {it.kind !== 'layout' ? (
+        <AiSummary
+          k={it.code}
+          name={it.name}
+          codeName={it.code}
+          meaning={it.meaning}
+          props={[]}
+          actions={(it.lines || []).filter((l) => l.kind === 'rule').map((l) => `${l.cond} → ${l.action}`)}
+          policy={{
+            title: '',
+            lead: '',
+            when: { use: it.policy?.use || [], avoid: it.policy?.avoid || [] },
+            rules: ru.filter((r) => !r.source).slice(0, 6).map((r) => ({ id: r.id, name: r.kind, desc: r.text, from: r.doc })),
+            do: it.policy?.do || ru.filter((r) => r.source && r.kind === '권장').map((r) => r.text),
+            dont: it.policy?.dont || ru.filter((r) => r.source && r.kind === '금지').map((r) => r.text),
+          }}
+        />
+      ) : null}
       {slotsOf.length || parts.length ? (
         <>
-          <h2>Anatomy</h2>
+          <h2 className="sec-n">Anatomy</h2>
           {slotsOf.length ? (
             <>
               <h3>슬롯</h3>
@@ -571,9 +578,19 @@ function ItemPage({ it }: { it: Item }) {
           ) : null}
         </>
       ) : null}
+      <h2 className="sec-n">
+        Properties {can(P.editKind(it)) ? <EditBtn k={`item:${it.code}`} /> : null}
+      </h2>
+      {editing ? (
+        <ItemForm r={it} d={d} />
+      ) : (
+        <dl className="kv">
+          {kv.map(([k, v]) => [<dt key={`t-${k}`}>{k}</dt>, <dd key={`d-${k}`}>{v}</dd>])}
+        </dl>
+      )}
       {(it.lines || []).length ? (
         <>
-          <h2 id="lines">동작</h2>
+          <h3 id="lines">동작</h3>
           <p className="note">블록이 어떻게 동작하는지를 조건 → 동작으로 적습니다. SB Studio는 이 줄로 디스크립션을 쓰고 검수합니다.</p>
           <Table
             cols={['종류', '조건 · 자리', '동작', '설명']}
@@ -590,26 +607,16 @@ function ItemPage({ it }: { it: Item }) {
           />
         </>
       ) : null}
-      <h2>
-        Properties {can(P.editKind(it)) ? <EditBtn k={`item:${it.code}`} /> : null}
-      </h2>
-      {editing ? (
-        <ItemForm r={it} d={d} />
-      ) : (
-        <dl className="kv">
-          {kv.map(([k, v]) => [<dt key={`t-${k}`}>{k}</dt>, <dd key={`d-${k}`}>{v}</dd>])}
-        </dl>
-      )}
       {ru.length || docsFor(it.code).length ? (
         <>
-          <h2>Guidelines</h2>
+          <h2 className="sec-n">Guidelines</h2>
           <GuideEmbed docs={docsFor(it.code).map((d) => d.id)} />
           <RulesBlock list={ru} />
         </>
       ) : null}
-      {usedIn.length || uses.length ? (
+      {usedIn.length || uses.length || sbs.length ? (
         <>
-          <h2>Usage</h2>
+          <h2 className="sec-n">Usage</h2>
           {usedIn.length ? (
             <>
               <h3>쓰이는 블록</h3>
@@ -617,6 +624,7 @@ function ItemPage({ it }: { it: Item }) {
             </>
           ) : null}
           {uses.length ? <UsagePanel code={it.code} /> : null}
+          <SbUsedBy list={sbs} />
         </>
       ) : null}
     </TextScope.Provider>

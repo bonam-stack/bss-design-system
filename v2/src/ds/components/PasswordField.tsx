@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ PasswordField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, tok, tokState, useInteraction } from '../shared';
+import { FocusRing, Icon, bool, font, tok, tokState, useInteraction, ds } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -31,13 +31,13 @@ const SIZE = {
   small: { text: font('label', 14, 400) },
 };
 
-export function PasswordField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: PasswordFieldProps) {
+export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function PasswordField({ value, defaultValue = '', onChange, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width = 200, placeholder = 'Placeholder', disabled, readOnly, id, className, style, ...input }: PasswordFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
   const [shown, setShown] = useState(false);
   const v = value ?? inner;
-  const it = useInteraction();
+  const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   // 보기 버튼(Figma _Item/PasswordField/VisibilityToggle)의 hover · pressed 색
   const tg = useInteraction();
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
@@ -85,7 +85,7 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
       >
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
           <input
-            {...input}
+            ref={ref} {...input}
             id={fid}
             type={shown ? 'text' : 'password'}
             value={v}
@@ -116,13 +116,16 @@ export function PasswordField({ value, defaultValue = '', onChange, size = 'larg
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => setShown((x) => !x)}
           {...tg.pointer}
-          style={{ display: 'flex', flexShrink: 0, margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
+          {...tg.focus}
+          style={{ position: 'relative', display: 'flex', flexShrink: 0, outline: 'none', margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
         >
           <Icon name={shown ? 'line/visibility-off' : 'line/visibility'} size={tok(size === 'small' ? 'size-icon-small' : 'size-icon-medium')} />
+          {/* 키보드 포커스 링 (Figma _Item/PasswordField/VisibilityToggle › _FocusRing, focusRing/radius) */}
+          {tg.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
         </button>
       </div>
     </FieldFrame>
   );
-}
+});
 
 PasswordField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'password' }, entered: { defaultValue: 'password' }, readOnly: { defaultValue: 'password' }, disabled: { defaultValue: 'password' } } };

@@ -3,6 +3,8 @@
   "meta": {
     "catalog": "0.5",
     "uxGuide": "20261106",
+    "uxGuideVersion": "2.5",
+    "design": "2.0.1",
     "tokens": "v0.5",
     "version": "0.5.0",
     "source": "BSS SB Studio POC · BSS 디자인 포털 (시연용 예시 데이터)",
@@ -936,7 +938,7 @@
       "variants": "neutral · info · success · attention · warning · danger · highlight / horizontal · vertical",
       "key": "callout",
       "nameKo": "콜아웃",
-      "group": "피드백"
+      "group": "피드백·알림"
     },
     {
       "code": "c-toast",
@@ -949,7 +951,7 @@
       "variants": "default · success · warning · danger · loading",
       "key": "toast",
       "nameKo": "토스트",
-      "group": "피드백"
+      "group": "피드백·알림"
     },
     {
       "code": "c-lookup-field",
@@ -1001,7 +1003,7 @@
       "variants": "status · basic / showAction · showClose",
       "key": "snackbar",
       "nameKo": "스낵바",
-      "group": "피드백"
+      "group": "피드백·알림"
     },
     {
       "code": "c-breadcrumb",

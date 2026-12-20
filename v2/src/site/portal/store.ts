@@ -2,6 +2,7 @@
 // 담당자가 고치면 초안 → 미리보기 확인 → 배포 요청 → 관리자가 운영 서버에 배포(정기 · 수동)하면 버전이 오르고 SB Studio가 읽는 게시본이 바뀐다.
 // 저장은 이 브라우저의 localStorage (POC). 게시본 = 저장소 JSON(기준) + 게시된 변경(pub).
 // 바뀔 때마다 subscribe한 화면(useSyncExternalStore)이 다시 그려진다.
+import sbMap from '../../../catalog/sb-ds-map.json';
 import { convertFromUrl, diffComponent } from './portal-core.js';
 import { extractFromUrl } from '../figma';
 import { clearBig, getBig, loadBig, putBig } from './bigstore';
@@ -43,11 +44,12 @@ export const canEdit = (role: Role, type: EditType) => (SHARED[type] || [EDITOR[
 export type SbDomain = 'func' | 'bo';
 export const SB_DOMAINS: SbDomain[] = ['func', 'bo'];
 export const SB_GROUP: Record<SbDomain, string> = { func: '기능 블록', bo: 'BO 블록' };
-const SB_DOMAIN: Record<string, SbDomain> = { 'b-gnb': 'func', 'b-lnb': 'func' };
+// 카탈로그 블록 중 SB라이브러리에 두는 것 (catalog/sb-ds-map.json · 매핑표 #ds-map도 같은 목록)
+const SB_DOMAIN = (sbMap as { sbBlocks: Record<string, SbDomain> }).sbBlocks;
 export const sbDomain = (i: { kind: string; code: string; domain?: SbDomain }): SbDomain | null => (i.kind !== 'block' ? null : SB_DOMAIN[i.code] || (/^tb-/.test(i.code) ? i.domain || 'func' : null));
 export const isSb = (i: { kind: string; code: string }) => !!sbDomain(i);
 /** 블록 성격 (슬롯 · 모듈 정의 이름 기준). 공통 · 기능 · BO 블록이 같은 분류를 써서 서로 비교 · 승격 판단을 한다 */
-export const BLOCK_TYPES = ['앱 구조', '화면 머리', '조회조건', '컨텐트', '컨텐트 본문', '컨텐트 유틸리티', '노드'] as const;
+export const BLOCK_TYPES = ['앱 구조', '화면 머리', '조회조건', '컨텐트', '컨텐트 본문', '컨텐트 유틸리티', '오버레이', '노드'] as const;
 const BLOCK_TYPE: Record<string, (typeof BLOCK_TYPES)[number]> = {
   'b-gnb': '앱 구조', 'b-lnb': '앱 구조', 'b-context-bar': '앱 구조',
   'b-top': '화면 머리', 'b-callout': '화면 머리',
@@ -176,7 +178,7 @@ export interface Detection {
   by?: Role;
 }
 export interface Catalog {
-  meta: { catalog: string; uxGuide: string; tokens: string; version: string; source: string; compGroups?: string[] };
+  meta: { catalog: string; uxGuide: string; uxGuideVersion?: string; design?: string; tokens: string; version: string; source: string; compGroups?: string[] };
   /** 검증 규칙 (SB Studio 생성 · 미리보기 · Figma 검사 · 게시 · 독립 검수가 같이 씀) */
   checks?: Check[];
   items: Item[];
@@ -978,7 +980,8 @@ export type Flag = 'new' | 'updated';
 const UPD = updatesData as { days: number; items: { code: string; flag: Flag; at: string; note?: string }[] };
 /** 최근 고친 항목의 표시. at부터 days일이 지나면 없다 */
 export function flagOf(code: string): { flag: Flag; at: string; note?: string } | null {
-  const u = UPD.items.find((x) => x.code === code);
+  // 같은 코드가 여러 줄이면 가장 최근 줄
+  const u = UPD.items.filter((x) => x.code === code).sort((a, b) => b.at.localeCompare(a.at))[0];
   if (!u) return null;
   const age = (Date.now() - new Date(`${u.at}T00:00:00+09:00`).getTime()) / 86400000;
   return age >= 0 && age < UPD.days ? u : null;

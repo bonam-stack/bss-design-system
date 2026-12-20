@@ -1,0 +1,198 @@
+// 동작 검사: 빌드한 @bss/ds 묶음(v2/package/dist)을 실제 브라우저에서 클릭 · 키보드로 움직여 본다.
+// ref 전달 · 글꼴(포털과 같은 Pretendard) · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록.
+// 먼저 npm run build:ds (npm run build에 들어 있다)
+import { existsSync, readFileSync } from 'node:fs';
+import { V2, report } from './lib.mjs';
+
+const PKG = V2 + 'package/dist/';
+/** ref가 가리켜야 하는 요소 (나머지는 HTML 요소이기만 하면 된다) */
+const REF_TAG = { TextField: 'INPUT', TextArea: 'TEXTAREA', SearchField: 'INPUT', PasswordField: 'INPUT', LookupField: 'INPUT', Stepper: 'INPUT', Checkbox: 'INPUT', Radio: 'INPUT', Switch: 'INPUT', DateField: 'INPUT', Button: 'BUTTON', Select: 'BUTTON', FilterChip: 'BUTTON' };
+
+export default async function behavior(_url, b) {
+  const r = report('동작 (ref · 글꼴 · 이벤트 · 키보드 · 팝업)');
+  if (!existsSync(PKG + 'index.js')) {
+    r.fail('v2/package/dist가 없습니다. 먼저 npm run build:ds');
+    return r.done();
+  }
+  const { build } = await import('esbuild');
+  const out = await build({
+    entryPoints: [V2 + 'scripts/check/behavior/harness.tsx'],
+    bundle: true,
+    write: false,
+    format: 'iife',
+    jsx: 'automatic',
+    define: { 'process.env.NODE_ENV': '"development"' },
+    logLevel: 'silent',
+  });
+  const page = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && !/useLayoutEffect|Warning: /.test(m.text()) && errors.push(m.text()));
+  // 쓰는 쪽 앱처럼: 묶음의 styles.css(토큰 + 글꼴)만 올리고, 앱 글꼴은 일부러 다른 것(serif)으로 둔다 — 컴포넌트 글자가 앱 글꼴을 따라가면 잡힌다
+  const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.js': 'text/javascript' };
+  await page.route('http://ds.local/**', (route) => {
+    const path = new URL(route.request().url()).pathname.slice(1);
+    if (path === '' || path === 'index.html') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><link rel="stylesheet" href="styles.css"></head><body style="font-family: serif"><div id="root"></div></body></html>' });
+    if (path === 'harness.js') return route.fulfill({ contentType: 'text/javascript', body: out.outputFiles[0].text });
+    const f = PKG + path;
+    return existsSync(f) ? route.fulfill({ contentType: TYPES[f.slice(f.lastIndexOf('.'))] || 'application/octet-stream', body: readFileSync(f) }) : route.fulfill({ status: 404, body: '' });
+  });
+  await page.goto('http://ds.local/');
+  await page.addScriptTag({ url: 'http://ds.local/harness.js' });
+  const log = () => page.evaluate(() => [...window.log]);
+  const mount = async (s) => {
+    await page.evaluate((n) => window.mount(n), s);
+    await page.waitForTimeout(50);
+  };
+  const active = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+  const inside = (sel) => page.evaluate((s) => !!document.querySelector(s)?.contains(document.activeElement), sel);
+  const expect = (ok, what) => ok || r.fail(what);
+
+  try {
+    // ---------- ref ----------
+    await mount('refs');
+    const { refs, n } = await page.evaluate(() => ({ refs: window.refs, n: window.refCount }));
+    expect(n >= 46, `ref를 받는 컴포넌트가 ${n}개뿐 (forwardRef로 내보내지 않은 컴포넌트가 있음)`);
+    for (const [name, tag] of Object.entries(refs)) if (tag.startsWith('not-element')) r.fail(`${name}: ref가 DOM 요소가 아님 (${tag})`);
+    for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`기본 속성으로 그리다 오류: ${e}`);
+    const empty = await page.evaluate(() => Object.keys(window).length && [...document.querySelectorAll('[data-c]')].map((d) => d.getAttribute('data-c')).filter((c) => !window.refs[c]));
+    for (const c of empty) r.fail(`${c}: ref가 비어 있음 (ref를 요소에 걸지 않음)`);
+    for (const [name, tag] of Object.entries(REF_TAG)) expect(refs[name] === tag, `${name}: ref가 ${tag}가 아니라 ${refs[name] ?? '없음'}`);
+
+    // ---------- 글꼴: 모든 컴포넌트 글자가 포털과 같은 Pretendard로 ----------
+    // 포털(src/site/styles/fonts)과 묶음이 같은 글꼴 파일을 쓴다
+    expect(readFileSync(PKG + 'fonts/PretendardVariable.woff2').equals(readFileSync(V2 + 'src/site/styles/fonts/PretendardVariable.woff2')), '글꼴: 묶음의 Pretendard 파일이 포털 글꼴 파일과 다름');
+    await page.evaluate(() => document.fonts.ready);
+    const font = await page.evaluate(() => {
+      const loaded = [...document.fonts].some((f) => f.family.replace(/["']/g, '') === 'Pretendard' && f.status === 'loaded');
+      const leaks = {};
+      for (const el of document.querySelectorAll('[data-c] *')) {
+        // 글자가 보이는 요소만: 바로 아래 글자가 있거나, 글을 쓰는 입력 칸(체크박스 · 라디오 · 아이콘 버튼은 글자가 없음)
+        // option은 select 글자를 따른다(select를 본다). 화면 낭독기 전용 글자(1px로 숨김)는 보이지 않으므로 뺀다
+        const text = el.tagName !== 'OPTION' && ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || el.matches('textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=range])'));
+        const box = el.getBoundingClientRect();
+        if (!text || !el.getClientRects().length || (box.width <= 1 && box.height <= 1)) continue;
+        const ff = getComputedStyle(el).fontFamily;
+        if (!/^["']?Pretendard\b/.test(ff)) (leaks[el.closest('[data-c]').getAttribute('data-c')] ??= new Set()).add(`${el.tagName.toLowerCase()}: ${ff}`);
+      }
+      return { loaded, leaks: Object.entries(leaks).map(([c, s]) => `${c} (${[...s].slice(0, 2).join(' · ')})`) };
+    });
+    expect(font.loaded, '글꼴: styles.css만 올렸는데 Pretendard 글꼴 파일이 불러와지지 않음');
+    for (const l of font.leaks) r.fail(`글꼴: 글자 스타일 토큰 없이 앱 글꼴을 따라가는 글자 — ${l}`);
+
+    // ---------- 이벤트 합치기 · 클릭 · 입력 ----------
+    await mount('events');
+    const bg = () => page.$eval('#btn', (el) => getComputedStyle(el).backgroundColor);
+    const bg0 = await bg();
+    await page.hover('#btn');
+    const bgHover = await bg();
+    await page.click('#btn');
+    await page.mouse.move(1200, 880);
+    let l = await log();
+    expect(l.includes('enter') && l.includes('leave'), 'Button: 사용자 onPointerEnter · onPointerLeave가 불리지 않음');
+    expect(l.includes('focus') && l.includes('click'), 'Button: 사용자 onFocus · onClick이 불리지 않음');
+    expect(bgHover !== bg0, 'Button: 사용자 핸들러를 넘기면 안의 호버 모양이 사라짐 (핸들러 덮어쓰기)');
+    await page.click('#tf');
+    await page.keyboard.type('abc');
+    await page.keyboard.press('Tab');
+    l = await log();
+    expect(l.includes('blur'), 'Button: 사용자 onBlur가 불리지 않음');
+    expect(l.includes('tf-focus') && l.includes('tf-blur'), 'TextField: 사용자 onFocus · onBlur가 불리지 않음');
+    expect(l.includes('change:abc') && (await page.inputValue('#tf')) === 'abc', 'TextField: 입력이 onChange · 값으로 이어지지 않음');
+    await page.click('#cb', { force: true });
+    l = await log();
+    expect(l.includes('cb:checked') || l.some((x) => x.startsWith('cb:') && x !== 'cb:unchecked'), `Checkbox: 누르면 onSelectionChange(checked)가 와야 함 (${l.filter((x) => x.startsWith('cb')).join(' · ')})`);
+    expect(await page.isChecked('#cb'), 'Checkbox: 누른 뒤 체크되지 않음');
+    await page.click('#sw', { force: true });
+    expect((await log()).some((x) => x.startsWith('sw:')), 'Switch: 누르면 onSelectionChange가 와야 함');
+    // Tabs: 화살표로 옮긴다
+    await page.click('[role="tab"] >> nth=0');
+    await page.keyboard.press('ArrowRight');
+    expect((await log()).includes('tab:b'), 'Tabs: → 키로 다음 탭(b)으로 가지 않음');
+    expect(await page.evaluate(() => document.activeElement?.getAttribute('role') === 'tab' && document.activeElement.getAttribute('aria-selected') === 'true'), 'Tabs: → 키 뒤 포커스가 고른 탭에 있지 않음');
+    // Select: 키보드로 열고 고르고, Esc로 닫는다
+    await page.focus('#sel');
+    await page.keyboard.press('ArrowDown');
+    expect(await page.isVisible('[role="listbox"]'), 'Select: ↓ 키로 목록이 열리지 않음');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    l = await log();
+    expect(l.includes('select:배'), `Select: ↓ ↓ Enter로 둘째 옵션(배)을 고르지 않음 (${l.filter((x) => x.startsWith('select')).join(' · ') || '없음'})`);
+    expect(l.includes('sel-focus'), 'Select: 사용자 onFocus가 불리지 않음');
+    expect(!(await page.isVisible('[role="listbox"]')), 'Select: 고른 뒤 목록이 닫히지 않음');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    expect(!(await page.isVisible('[role="listbox"]')), 'Select: Esc로 목록이 닫히지 않음');
+
+    // ---------- 팝업 ----------
+    await mount('popups');
+    await page.click('#open-modal');
+    await page.waitForSelector('#modal');
+    expect(await page.evaluate(() => !document.getElementById('root').contains(document.getElementById('modal'))), 'Modal portal: body 위 레이어가 아니라 제자리에 그려짐');
+    expect((await active()) === 'm-a', `Modal: 열리면 initialFocus(m-a)로 포커스가 가야 함 (지금 ${await active()})`);
+    // 포커스 가두기: 마지막 요소에서 Tab → 첫 요소, 첫 요소에서 Shift+Tab → 마지막 요소 (모달 밖으로 나가지 않는다)
+    const ends = () => page.evaluate(() => {
+      const f = [...document.querySelectorAll('#modal button, #modal input')].filter((el) => !el.disabled && el.getClientRects().length);
+      f[0].setAttribute('data-first', '');
+      f[f.length - 1].setAttribute('data-last', '');
+    });
+    await ends();
+    await page.focus('#modal [data-last]');
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-first')), `Modal: 마지막 요소에서 Tab하면 모달 안 첫 요소로 돌아야 함 (지금 ${await active()})`);
+    await page.focus('#modal [data-first]');
+    await page.keyboard.press('Shift+Tab');
+    expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-last')), `Modal: 첫 요소에서 Shift+Tab하면 모달 안 마지막 요소로 돌아야 함 (지금 ${await active()})`);
+    await page.focus('#open-modal').catch(() => {});
+    expect(await inside('#modal'), 'Modal: 모달 밖 요소로 포커스를 옮겨도 모달 안으로 돌아와야 함');
+    // 모달 안 Select(portal): 목록이 잘리지 않고 눌리며, 골라도 모달은 닫히지 않는다
+    await page.click('#m-sel');
+    const lb = await page.$('[role="listbox"]');
+    expect(!!lb && (await page.evaluate((el) => !document.getElementById('modal').contains(el), lb)), 'Modal 안 Select portal: 목록이 모달 밖 레이어로 뜨지 않음');
+    if (lb) {
+      const opt = await page.$('[role="listbox"] [role="option"] >> nth=1');
+      const box = await opt.boundingBox();
+      const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[role="option"]')?.textContent, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+      expect(hit === 'B', `Modal 안 Select: 둘째 옵션 자리에 다른 요소가 덮여 있음 (${hit})`);
+      await opt.click();
+      l = await log();
+      expect(l.includes('m-select:B'), 'Modal 안 Select: 옵션을 눌러도 고르지 않음');
+      expect(!l.includes('modal-close') && (await page.isVisible('#modal')), 'Modal 안 Select: 옵션을 누르면 모달이 닫힘');
+    }
+    await page.focus('#m-b');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+    expect((await log()).includes('modal-close') && !(await page.$('#modal')), 'Modal: Esc로 닫히지 않음');
+    expect((await active()) === 'open-modal', `Modal: 닫힌 뒤 연 버튼으로 포커스가 돌아와야 함 (지금 ${await active()})`);
+    expect(await page.evaluate(() => document.body.style.overflow !== 'hidden'), 'Modal: 닫힌 뒤에도 화면 스크롤이 막혀 있음');
+
+    await page.click('#open-dialog');
+    await page.waitForSelector('#dialog');
+    expect(await inside('#dialog'), 'Dialog: 열리면 포커스가 다이얼로그 안으로 가야 함');
+    expect(await page.evaluate(() => document.body.style.overflow === 'hidden'), 'Dialog: 열린 동안 뒤 화면 스크롤을 막아야 함');
+    await page.mouse.click(5, 5);
+    await page.waitForTimeout(50);
+    expect((await log()).includes('dialog-close') && !(await page.$('#dialog')), 'Dialog: 뒤 배경을 눌러도 닫히지 않음');
+    expect((await active()) === 'open-dialog', `Dialog: 닫힌 뒤 연 버튼으로 포커스가 돌아와야 함 (지금 ${await active()})`);
+
+    await page.click('#open-panel');
+    await page.waitForSelector('#panel');
+    expect(await inside('#panel'), 'SidePanel: 열리면 포커스가 패널 안으로 가야 함');
+    const pb = await page.$eval('#panel', (el) => el.getBoundingClientRect().right);
+    expect(Math.abs(pb - 1280) < 2, `SidePanel portal: 화면 오른쪽에 붙어야 함 (오른쪽 끝 ${pb})`);
+    // 뒤 화면을 계속 쓸 수 있다: 패널이 열린 채 뒤 버튼이 눌린다
+    await page.click('#open-modal');
+    await page.waitForSelector('#modal');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+    await page.click('#panel [aria-label="Close"], #panel .ds-side-panel__close');
+    await page.waitForTimeout(50);
+    expect((await log()).includes('panel-close') && !(await page.$('#panel')), 'SidePanel: 닫기 버튼으로 닫히지 않음');
+  } catch (e) {
+    r.fail(`검사 중 오류: ${e.message.split('\n')[0]} ${(e.message.match(/waiting for (.*)/) || ['', ''])[1]}`);
+  } finally {
+    for (const e of errors) r.fail(`브라우저 오류: ${e.split('\n')[0]}`);
+    await page.close();
+  }
+  return r.done();
+}

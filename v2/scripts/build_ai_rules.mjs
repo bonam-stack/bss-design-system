@@ -5,6 +5,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE } from '../src/site/map-core.js';
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(V2, '../dist/v2/ai'));
@@ -98,7 +99,7 @@ const basis = `만든 날 ${today} · UX 패턴 가이드 ${release} 릴리스 �
 
 const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 
-1. **먼저 읽는다**: 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
+1. **먼저 본다**: DS ↔ SB 매핑표 화면(브라우저로 연다: ${SITE}#ds-map)에서 쓸 컴포넌트 · 블록이 어디 있고 언제 쓰는지부터 확인하고 → 화면 유형 판정 규칙([rules.md](rules.md)의 \`R-\` 규칙) → 해당 화면 가이드 문서([guides/](guides/index.md)) → 쓰는 컴포넌트의 정책([components.md](components.md)) 순서로 읽고 목업을 만든다.
 2. **규칙은 어기지 않는다**: "DON'T · 금지" 규칙은 하나도 어기지 않는다. 지킬 수 없으면 목업을 만들기 전에 어떤 규칙과 왜 충돌하는지 먼저 말한다.
 3. **근거를 남긴다**: 화면 구조 · 레이어 · 흐름을 정한 곳마다 HTML 주석으로 규칙 번호를 단다. 예) \`<!-- LAYOUT-LAYER-05: 팝업 트리거는 화면 안 요소에 둔다 -->\`
 4. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
@@ -107,12 +108,14 @@ const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 7. **용어는 용어사전대로**: 화면 문구 · 항목 이름은 [glossary.md](glossary.md)의 대표어를 쓴다.
 8. **끝에 스스로 검사한다**: 목업 마지막에 \`<!-- 검사: ... -->\` 주석으로 확인한 규칙 번호와 결과(지킴 · 해당 없음)를 남긴다. 특히 이 화면에 해당하는 "DON'T · 금지" 규칙은 빠짐없이 적는다.`;
 
+
 const README = `# BSS 디자인 시스템 · 거버넌스 규칙 (AI용)
 
 BSS SB Studio 디자인 포털 v2의 거버넌스를 AI가 읽도록 묶은 것입니다. 화면 목업(HTML)을 만들거나 검토하는 AI는 이 파일부터 읽고, 아래 규칙을 지켜 만듭니다.
 ${basis}
 
 ## 파일
+- **매핑표는 화면으로 본다 (가장 먼저).** 브라우저로 ${SITE}#ds-map 을 연다. 컴포넌트 · 블록마다 DS라이브러리 · SB라이브러리에 있는지(포털 주소 · Figma 키)와 무엇이고 언제 쓰는지가 있다. 표 위의 'AI가 읽는 법'대로 읽는다
 - [rules.md](rules.md): 모든 규칙(번호 · 종류 · 대상 · 근거 문서). 기계로 읽을 때는 [rules.json](rules.json)
 - [components.md](components.md): DS 컴포넌트 목록 · 속성 · 사용 정책 · 쓰는 토큰
 - [guides/index.md](guides/index.md): UX 패턴 가이드 전체 문서(화면 구조 · 화면 가이드 · 작성 가이드)

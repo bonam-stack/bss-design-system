@@ -1,7 +1,7 @@
 // HelperText: 입력 칸 아래의 도움말 · 오류 문구, 글자 수 표시.
 // Figma: BSS DS Library v2.0 ❖ HelperText (state default · error, showLeadingIcon · showCount · message)
 import type { CSSProperties } from 'react';
-import { Icon, font, tok, tokState } from '../shared';
+import { Icon, font, tok, tokState, ds } from '../shared';
 
 export interface HelperTextProps {
   state?: 'default' | 'error';
@@ -16,11 +16,11 @@ export interface HelperTextProps {
   style?: CSSProperties;
 }
 
-export function HelperText({ state = 'default', message = 'HelperText', showLeadingIcon = true, showCount = false, count = 0, max, id, className, style }: HelperTextProps) {
+export const HelperText = ds<HTMLDivElement, HelperTextProps>(function HelperText({ state = 'default', message = 'HelperText', showLeadingIcon = true, showCount = false, count = 0, max, id, className, style }: HelperTextProps, ref) {
   const color = tokState(`helper-text-color-fg`, state);
   const text = font('caption', 12, 400);
   return (
-    <div id={id} data-part="helperText" className={className} role={state === 'error' ? 'alert' : undefined} style={{ display: 'flex', alignItems: 'flex-start', gap: tok('helper-text-space-gap'), width: 135 /* Figma 예시 너비 (레이아웃) */, minHeight: tok('font-caption-12-400-line-height'), ...style }}>
+    <div ref={ref} id={id} data-part="helperText" className={className} role={state === 'error' ? 'alert' : undefined} style={{ display: 'flex', alignItems: 'flex-start', gap: tok('helper-text-space-gap'), width: 135 /* Figma 예시 너비 (레이아웃) */, minHeight: tok('font-caption-12-400-line-height'), ...style }}>
       <div style={{ flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'flex-start' }}>
         {showLeadingIcon ? (
           <span data-part="icon" style={{ display: 'flex', paddingTop: tok('helper-text-icon-space-padding-top'), minHeight: tok('font-caption-12-400-line-height') }}>
@@ -38,6 +38,6 @@ export function HelperText({ state = 'default', message = 'HelperText', showLead
       ) : null}
     </div>
   );
-}
+});
 
 HelperText.meta = { texts: { message: 'HelperText' } };

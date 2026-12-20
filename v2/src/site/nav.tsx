@@ -8,8 +8,12 @@ import type { Role } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
+import { Icon } from '../ds/shared';
+import { SearchField } from '../ds';
+import { sbBlockType, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
+import { familyParent } from './family';
 
 /** [경로, 이름, 왼쪽 목록 소제목] */
 export type NavItem = [route: string, label: string, sub?: string, tag?: string];
@@ -36,7 +40,8 @@ export const compGroups = () => {
 
 /** Components 목록: 묶음마다 컴포넌트(이름순) → 그 묶음의 사용 가이드 문서 */
 function componentItems(I: P.Item[]): NavItem[] {
-  const comps = I.filter((i) => i.kind === 'comp');
+  // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 페이지 안에서 고른다
+  const comps = I.filter((i) => i.kind === 'comp' && !familyParent(i.key));
   const docs = docsIn('components');
   return compGroups().flatMap((g) => [
     ...comps.filter((i) => (i.group || '기타') === g).sort((a, b) => a.name.localeCompare(b.name, 'en')).map((i): NavItem => [i.code, i.name, g]),
@@ -93,8 +98,14 @@ export function sections(role: Role): Section[] {
       'SB라이브러리',
       [
         // 블록: 업무 구분(기능 · BO) 안을 블록 성격으로 나눈다. 블록이 아직 없어도 자리를 둔다 (경로가 빈 항목 = 안내 글)
+        // Storyboard에 등록된 UI 패턴 50개는 따로 묶지 않고 기능 블록의 같은 성격 아래에 블록과 함께 둔다 (미리보기는 DS 컴포넌트로 그린다)
         ...P.SB_DOMAINS.flatMap((dm) => {
-          const L = P.byBlockType(I.filter((i) => P.sbDomain(i) === dm)).map((i): NavItem => [i.code, i.name, `블록 › ${P.SB_GROUP[dm]} › ${P.blockType(i)}`]);
+          const blocks = I.filter((i) => P.sbDomain(i) === dm);
+          const pats = dm === 'func' ? sbPatterns : [];
+          const L = P.BLOCK_TYPES.flatMap((t) => [
+            ...blocks.filter((i) => P.blockType(i) === t).map((i): NavItem => [i.code, i.name, `블록 › ${P.SB_GROUP[dm]} › ${t}`]),
+            ...pats.filter((p) => sbBlockType(p) === t).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › ${P.SB_GROUP[dm]} › ${t}`]),
+          ]);
           return L.length ? L : [['', '—', `블록 › ${P.SB_GROUP[dm]}`] as NavItem];
         }),
         // 임시 블록: 맞는 블록이 없을 때 AI가 임시로 만든 부품 (자동 동기화 · 관리하지 않음)
@@ -116,6 +127,8 @@ export function sections(role: Role): Section[] {
         ['figma-guide', 'Figma 작성 기준', 'UI 가이드라인'],
       ],
     ],
+    // 매핑표 (2뎁스, 거버넌스 옆): DS라이브러리 중심 — DS 컴포넌트 · 블록마다 SB라이브러리 겹침 · 쓰는 블록 · AI 설명글 (AI가 가장 먼저 읽는 표)
+    ['map', '매핑표', [['ds-map', 'DS ↔ SB 매핑표']]],
     ['mine', 'Workboard', [['workboard', 'Workboard']]],
   ];
   if (role === 'ux') S.push(['work', 'UX 편집', [['ux-edit', '기준 편집'], ['sb-edit', 'SB library 편집'], ['my', '내 변경'], ['promo', '승격 심사']]]);
@@ -137,28 +150,121 @@ const workCount = (role: Role) =>
     ? P.drafts((d) => d.status === 'draft' && !!d.requested).length
     : P.drafts((d) => d.status === 'draft' && d.by === role && !d.requested).length + (role === 'ds' ? P.requests().filter((r) => r.stage !== '완료').length : 0);
 
-/** BSS SB Studio의 1뎁스 메뉴. 디자인 포털(이 사이트)은 그중 하나이고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다 */
-export const STUDIO_MENU: [key: string, label: string][] = [
-  ['storyboard', '스토리보드'],
-  ['ia', 'IA'],
-  ['portal', '디자인 포털'],
-  ['common', '공통 관리'],
+/** BSS SB Studio의 1뎁스 메뉴 (시안 7 GNB). 마우스를 올리면 아래로 드롭다운(공통 UI 지침 I-04).
+ *  디자인 포털(이 사이트)만 열리고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다(드롭다운 항목은 흐린 글자) */
+export const STUDIO_MENU: [key: string, label: string, items: string[]][] = [
+  ['storyboard', '스토리보드', ['목록', '새 생성', '정보구조(IA)']],
+  ['docs', '업무자료', ['등록', '조회', '연결 구조']],
+  ['board', '게시판', ['업데이트 이력']],
+  ['portal', '디자인 포털', []],
+  ['common', '공통 관리', ['골든 샘플', '프롬프트 비교 시험', '공통 Activity']],
 ];
+const OFF = 'BSS SB Studio 도구 화면 (이 POC 밖)';
+
+/** 드롭다운 항목을 누르면 열린 메뉴를 닫는다 (초점이 남아 있으면 :focus-within으로 계속 열려 있으므로) */
+const leave = () => (document.activeElement as HTMLElement | null)?.blur();
 
 export function StudioNav() {
+  const { role } = usePortal();
+  // 디자인 포털 드롭다운 = 홈 + 포털 2뎁스 탭
+  const portalItems: [string, string][] = [['홈', 'overview'], ...sections(role).filter(([k]) => k !== 'home').map(([, label, items]) => [label, items.find(([r]) => r)?.[0] || 'overview'] as [string, string])];
   return (
     <>
-      {STUDIO_MENU.map(([k, label]) =>
-        k === 'portal' ? (
-          <a key={k} href="#overview" className="on" aria-current="true">
-            {label}
+      {STUDIO_MENU.map(([k, label, items]) => (
+        <div key={k} className="gnb-m">
+          {k === 'portal' ? (
+            <a href="#overview" className="gnb-b on" aria-current="true" aria-haspopup="menu">
+              {label}
+            </a>
+          ) : (
+            <span className="gnb-b off" tabIndex={0} aria-haspopup="menu" title={OFF}>
+              {label}
+            </span>
+          )}
+          <div className="gnb-dd">
+            <div className="gnb-dd-in" role="menu" aria-label={label}>
+              {k === 'portal'
+                ? portalItems.map(([t, r]) => (
+                    <a key={t} role="menuitem" href={`#${r}`} onClick={leave}>
+                      {t}
+                    </a>
+                  ))
+                : items.map((t) => (
+                    <span key={t} role="menuitem" aria-disabled="true" className="off" title={OFF}>
+                      {t}
+                    </span>
+                  ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** 로고: BSS SB Studio ⌄ — 누르면 스튜디오 전환(BSS · BO) · 대문. 이 사이트는 BSS Studio 안의 디자인 포털이라 전환은 POC 밖 */
+export function StudioLogo() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
+  return (
+    <div className="gnb-logo" ref={box}>
+      <button type="button" className="brand" aria-expanded={open} aria-haspopup="menu" title="스튜디오 전환(BSS · BO) · 대문" onClick={() => setOpen((o) => !o)}>
+        <span className="brand-mark" aria-hidden="true">
+          SB
+        </span>
+        BSS SB Studio
+        <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={16} />
+      </button>
+      {open ? (
+        <div className="gnb-dd-in gnb-sw" role="menu" aria-label="스튜디오 전환">
+          <a role="menuitem" href="#overview" className="cur" aria-current="true" onClick={() => setOpen(false)}>
+            <b>BSS Studio</b>
+            <span>NEXT BSS 업무 화면 SB</span>
           </a>
-        ) : (
-          <span key={k} className="off" aria-disabled="true" title="BSS SB Studio 도구 화면 (이 POC 밖)">
-            {label}
+          <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
+            <b>BO Studio</b>
+            <span>채널 BO admin 화면 SB</span>
           </span>
-        ),
-      )}
+          <hr />
+          <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
+            대문으로
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** GNB 오른쪽 도구: AI(에이전트 대화) · 검색 · 알림은 Studio 기능이라 POC 밖, 계정 자리는 포털 역할 메뉴 */
+export function StudioTools() {
+  return (
+    <>
+      <span className="gnb-tool gnb-ai" aria-disabled="true" title={`에이전트 대화 — ${OFF}`}>
+        <span className="gnb-ai-t">AI</span>
+      </span>
+      <span className="gnb-tool" aria-disabled="true" title={`ID 검색 — ${OFF}`}>
+        <Icon name="line/search" size={20} />
+      </span>
+      <span className="gnb-tool" aria-disabled="true" title={`내 알림 — ${OFF}`}>
+        {/* DS 선 아이콘에 종이 없어 임시(draft) 아이콘: 16 칸 · 선 1 · 둥근 끝 (공통 UI 지침 G-02) */}
+        <svg data-pi="draft/bell" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1H3l1-1Z" />
+          <path d="M6.5 14a1.6 1.6 0 0 0 3 0" />
+        </svg>
+      </span>
+      <RoleMenu />
     </>
   );
 }
@@ -166,9 +272,38 @@ export function StudioNav() {
 /** 컴포넌트에 딸린 가이드(#g-…) · 사용 예시(#pattern-…) · Figma 비교(#compare-…)는 그 컴포넌트 자리로 */
 function hostRoute(here: string) {
   if (here.startsWith('compare-')) return P.itemByKey(here.slice(8))?.code || here;
+  // 부모 페이지에서 함께 보는 하위 컴포넌트(#c-radio-group)는 부모(Radio) 자리로
+  const parent = familyParent(P.item(here)?.key);
+  if (parent) return P.itemByKey(parent)?.code || here;
   const pat = here.startsWith('pattern-') ? patterns.find((p) => `pattern-${p.key}` === here) : null;
   const host = here.startsWith('g-') ? hostOf(here.slice(2)) : pat ? P.itemByKey((pat.components || [])[0] || '') : null;
   return host ? host.code : here;
+}
+
+/** 페이지 종류 (v2/PAGE_RULES.md §2). 종류가 본문 틀을 정한다: 항목 문서 = 01 Anatomy … 05 Usage(sec-n), 기준 문서 = 큰 제목에 차례 번호(CSS가 붙임), 목록 · 도구 · 홈 = 번호 없음, 준비 중 = 머리 + 채울 내용 */
+export type PageKind = 'home' | 'list' | 'item' | 'doc' | 'tool' | 'pending';
+const KIND_OF: Record<string, PageKind> = {
+  overview: 'home', updates: 'home',
+  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
+  foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
+  motion: 'pending', writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
+};
+export function pageKind(route: string): PageKind {
+  if (KIND_OF[route]) return KIND_OF[route];
+  if (route.startsWith('g-')) return hostOf(route.slice(2)) ? 'item' : 'doc';
+  if (route.startsWith('sbp-') || route.startsWith('compare-') || route.startsWith('pattern-') || P.item(route)) return 'item';
+  return 'tool';
+}
+
+/** 페이지 머리의 분류 줄 = 왼쪽 목록에서 이 페이지가 든 소제목 경로 (소제목이 없으면 2뎁스 탭 이름). 메뉴에 없는 페이지는 null
+ *  규칙서 v2/PAGE_RULES.md §1 — 페이지마다 따로 적지 않고 메뉴에서 만든다 */
+export function crumbOf(route: string, role: Role): string | null {
+  const host = hostRoute(route);
+  for (const [k, label, items] of sections(role)) {
+    const it = items.find(([r]) => r === host);
+    if (it) return k === 'home' ? '홈' : it[2] ? it[2].split(' › ').join(' · ') : label;
+  }
+  return null;
 }
 
 interface NavGroup {
@@ -231,7 +366,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
       return '';
     }
   });
-  const input = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try {
       sessionStorage.setItem('bss-ds-v2.lib-q', q);
@@ -243,7 +378,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
       const t = e.target as HTMLElement;
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
       e.preventDefault();
-      input.current?.focus();
+      box.current?.querySelector('input')?.focus();
     };
     document.addEventListener('keydown', on);
     return () => document.removeEventListener('keydown', on);
@@ -270,19 +405,22 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
   const first = docs[0]?.it[0];
   return (
     <div className="nav-search">
-      <input
-        ref={input}
-        type="search"
-        className="search"
-        placeholder="DS라이브러리 검색  /"
-        aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setQ('');
-          if (e.key === 'Enter' && first) location.hash = `#${first}`;
-        }}
-      />
+      <div ref={box}>
+        <SearchField
+          size="small"
+          width="100%"
+          placeholder="DS라이브러리 검색  /"
+          aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
+          value={q}
+          onChange={setQ}
+          onSearch={() => {
+            if (first) location.hash = `#${first}`;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setQ('');
+          }}
+        />
+      </div>
       {words.length ? (
         <div className="nav-results" aria-live="polite">
           <p className="nav-res-h">
@@ -368,7 +506,7 @@ export function SideNav({ route: here }: { route: string }) {
     return (
       <div key={k} className={`nav-grp d${depth}${on ? ' open' : ''}`}>
         <button type="button" className={`nav-acc${hasRoute(g, route) ? ' has' : ''}`} aria-expanded={on} aria-controls={id} onClick={() => toggle(k)}>
-          <span className="nav-chev" aria-hidden="true">›</span>
+          <span className="nav-chev" aria-hidden="true"><Icon name="line/chevron-right" size={14} /></span>
           <span className="nav-acc-l">{g.label}</span>
           {flagged(g) ? <i className="nv-flag-dot" title="최근 바뀐 항목 있음" /> : null}
           <span className="nav-cnt">{countOf(g)}</span>
@@ -390,11 +528,11 @@ export function SideNav({ route: here }: { route: string }) {
         <div className="nav-title">{cur === 'home' ? '디자인 포털' : label}</div>
         {groups.length ? (
           <div className="nav-all">
-            <button type="button" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
-              전체 펼침 <span aria-hidden="true">▾</span>
+            <button type="button" title="목록 전체 펼침" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
+              펼치기 <Icon name="line/chevron-down" size={12} />
             </button>
-            <button type="button" onClick={() => setOpen(new Set())}>
-              전체 닫힘 <span aria-hidden="true">▴</span>
+            <button type="button" title="목록 전체 닫힘" onClick={() => setOpen(new Set())}>
+              접기 <Icon name="line/chevron-up" size={12} />
             </button>
           </div>
         ) : null}
@@ -489,11 +627,12 @@ export function RoleMenu() {
   const pv = P.previewVersion();
   return (
     <div className="role-menu" ref={box}>
-      <button type="button" className={`role-btn${isEditor ? ' on' : ''}`} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`role-btn${isEditor ? ' on' : ''}`} aria-expanded={open} aria-haspopup="dialog" title="계정 · 역할" onClick={() => setOpen((o) => !o)}>
+        <Icon name="filled/user" size={16} />
         {isEditor ? '✎ ' : ''}
         {P.ROLES[role]}
         {isEditor && mine ? <em className="role-badge" aria-label={`초안 ${mine}건`}>{mine}</em> : null}
-        <span aria-hidden="true"> ▾</span>
+        <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={16} />
       </button>
       {open ? (
         <div className="role-pop" role="dialog" aria-label="역할 · 에디터 모드">

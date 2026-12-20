@@ -16,7 +16,7 @@ import { codeFromFigma } from '../figma-codegen';
 import { generateComponent, getApiKey } from '../codechat';
 import { fetchFigmaLayers, getFigmaToken, saveFigmaToken } from '../figma';
 import { AiSummary } from './AiSummary';
-import { DraftBox, Editable, Table, TextEditToggle, TextScope, TocInline } from '../ui';
+import { DraftBox, Editable, Table, TextEditToggle, TextScope, TocInline, Crumb } from '../ui';
 import { CompChecks, CompEditor, CompRules, CompUsage, compRules } from './compPortal';
 import { Boundary, CodeBlock, CodeChat } from './ComponentPage';
 
@@ -257,7 +257,7 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
   return (
     <TextScope.Provider value={{ key: c.key, name: c.name }}>
-      <p className="eyebrow">{draft ? 'Components · 게시 전 초안' : 'Components'}</p>
+      <Crumb fallback="컴포넌트" suffix={draft ? '게시 전 초안' : undefined} />
       <div className="h1-row">
         {r && !draft ? (
           <Editable as="h1" path="title" label="컴포넌트 제목" value={(textEdit ? P.openDraft('item', r.code)?.after.name : undefined) || r.name || c.name} onSave={(v) => P.draftItem(role, r.code, { name: v.trim() })} />
@@ -273,7 +273,6 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
       )}
       <CompChecks c={c} hasGuide={false} />
       <TocInline />
-      <AiSummary k={c.key} name={r?.name || c.name} codeName={name} meaning={r?.meaning || c.description || ''} props={c.props} />
       {draft ? (
         <>
           <p className="note">
@@ -307,6 +306,8 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
         </div>
       )}
       {compiled?.error && editing ? <p className="error">코드 오류 · {compiled.error}</p> : null}
+      {/* 핵심 요약은 미리보기 아래 */}
+      <AiSummary k={c.key} name={r?.name || c.name} codeName={name} meaning={r?.meaning || c.description || ''} props={c.props} />
       {editing ? (
         <>
           <DraftBox d={codeDraft} />
@@ -326,7 +327,7 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
           을 받아 <code>src/ds/components/</code> · <code>components/{c.key}/</code>에 커밋하면 저장소 컴포넌트가 됩니다.
         </p>
       ) : null}
-      <h2 id="props">Properties</h2>
+      <h2 id="props" className="sec-n">Properties</h2>
       <h3>Figma 속성</h3>
       <Table
         cols={['속성', '타입', '기본값', '선택지']}
@@ -347,7 +348,7 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
       </p>
       {ru.length ? (
         <>
-          <h2>Guidelines</h2>
+          <h2 className="sec-n">Guidelines</h2>
           <CompRules k={c.key} />
         </>
       ) : null}

@@ -1,0 +1,93 @@
+# 포털 페이지 제작 규칙
+
+v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다. 페이지마다 따로 짜지 않고, 아래 틀을 코드가 대부분 대신 지킨다. 지켜지는지는 검사가 본다(§6).
+
+참고한 공개 디자인 시스템: 당근 SEED Design(한 페이지에 Anatomy → Properties → Guidelines → 스펙), Material 3(Overview · Specs · Guidelines · Accessibility). 우리는 SEED처럼 한 페이지에 쭉 쓰고, AI와 SB Studio가 읽는 칸(핵심 요약 · Usage)을 더한다.
+
+## 1. 공통 머리 (모든 페이지)
+
+위에서 아래로 이 순서다. `Head`(v2/src/site/ui.tsx)가 그린다.
+
+| 순서 | 칸 | 규칙 |
+|---|---|---|
+| 1 | 분류 줄 | **왼쪽 목록에서 이 페이지가 든 소제목 경로**. 소제목이 없으면 2뎁스 탭 이름. 페이지에 적지 않고 메뉴에서 만든다(`crumbOf` · `Crumb`, v2/src/site/nav.tsx). 클릭하는 현재 위치(브레드크럼)는 두지 않는다 |
+| 2 | 제목 (h1) | 페이지에 **하나**. 이름은 **원본 그대로** 쓴다. Figma에서 온 영문 이름(Radio · table_basic …)은 절대 바꾸거나 번역하지 않는다 |
+| 3 | 한 줄 설명 | 무엇인지 한 문장 (`lead`) |
+| 4 | 정보 줄 | 있을 때만: 확인 표시(Figma · 가이드 · 게시 · 준비 중), 출처(`gd-source`), 버전. 설명 바로 아래 |
+| 5 | 목차 | 오른쪽(좁은 화면은 머리 아래 접힘). 본문 h2 · h3에서 자동 |
+
+맨 아래에는 업데이트 날짜와 이전 · 다음 문서가 자동으로 붙는다.
+
+## 2. 페이지 종류
+
+종류는 `pageKind(route)`(v2/src/site/nav.tsx) 한 곳에서 정하고, 본문 `<main class="content" data-kind="…">`에 붙는다. 새 페이지를 만들면 먼저 종류를 정한다.
+
+| 종류 | `data-kind` | 해당 페이지 | 본문 틀 |
+|---|---|---|---|
+| 홈 | `home` | 개요 · 업데이트 | 자유 |
+| 목록 | `list` | 토큰 목록 · 컴포넌트 · 블록 · 아이콘 · 용어사전 · UX 패턴 가이드 개요 | §3-A |
+| 항목 문서 | `item` | 컴포넌트(c-) · 블록(b-) · SB 블록(sbp-) · 컴포넌트 가이드 · Figma 비교 | §3-B |
+| 기준 문서 | `doc` | 디자인 에셋 개요 · 컬러 · 여백 · 크기 · 모서리 · 선 두께 · 그림자 · 타이포그래피 · 토큰 개발 가이드 · UX 패턴 가이드 문서(g-) · Figma 작성 기준 | §3-C |
+| 도구 | `tool` | 매핑표 · Workboard · 역할별 작업 화면 | §3-D |
+| 준비 중 | `pending` | 모션 · 문구 · UI 규칙 · 디자인 검수 기준 | §3-E |
+
+## 3. 종류별 본문 틀
+
+### A. 목록
+- 안내 한 단락 → 묶음별 카드나 표.
+- 묶음 제목(h2) 옆에 개수. 섹션 번호는 붙이지 않는다.
+
+### B. 항목 문서
+순서가 고정이다. 없는 섹션은 빼고, 번호는 남은 것끼리 차례로 매긴다. 섹션 이름은 아래 영문 · 한글 그대로 쓴다.
+
+| 섹션 | 번호 | 담는 것 |
+|---|---|---|
+| 미리보기 | 없음 | 상태 그림 · 직접 해보기 · 케이스 · 코드 |
+| 핵심 요약 | 없음 | 무엇 · 쓸 때 · 꼭 지킬 기준 · 관련 항목. AI가 먼저 읽는 칸 (`section.ai-sum`). 미리보기 바로 아래, Anatomy 위에 둔다 |
+| **Anatomy** | 01 | 구성 그림과 번호(1, 1-1 …) · 슬롯 · 구성표 |
+| **Properties** | 02 | 속성 · 상태 · 변형 · 동작(조건 → 동작) |
+| **Guidelines** | 03 | 사용 정책 · 권장 · 금지 · 규칙 → 고정 칸 **접근성**(`a11y`) → **비슷한 컴포넌트와 차이**(`compare`) |
+| **개발 정보** | 04 | 코드 · Figma 정보 · 변형 표 · 연결된 토큰 · 스타일 · DS라이브러리 연결 · 사용 컴포넌트 (모두 h3 이하) |
+| **Usage** | 05 | 이 항목을 쓰는 블록 · SB 블록 |
+
+- 번호는 `<h2 className="sec-n">`이 CSS로 붙인다. 글에 `01`을 직접 쓰지 않는다.
+- SB 블록 스펙의 묶음은 이렇게 나눠 담는다: 구조 → Anatomy, 상태별 화면 → Properties, 사용 기준 · 규칙 → Guidelines, 사용 컴포넌트 → 개발 정보.
+- 섹션 안 소제목(h3)은 자유. 단 섹션(h2)은 위 다섯 개 말고 만들지 않는다.
+
+### C. 기준 문서
+- 본문 h2마다 차례 번호가 **자동으로** 붙는다(`data-kind="doc"`). 원본 문서에 `## 1. 제목`처럼 손번호가 있으면 화면에서 뗀다(`unnum`, TokenDocs.tsx). DS 전달본 원본은 고치지 않는다.
+- 끝에는 있으면 Do · Don't → 함께 보기.
+
+### D. 도구
+- 읽는 법 → 거르기 줄 → 표나 목록. 섹션 번호 없음.
+
+### E. 준비 중
+- 머리(확인 표시 "준비 중") + "채울 내용" 하나.
+
+## 4. 이름과 글
+
+- **원본 이름은 고치지 않는다:** Figma 컴포넌트 · 속성 · 선택지 이름, SB 블록 아이디(table_basic …), UX 패턴 가이드 섹션 이름(Overview …)은 원본 그대로 둔다.
+- 화면 문구는 한국어. 판정 코드(규칙 ID · 권장 · 금지 번호)는 보이게 둔다.
+- 컴포넌트 · 블록을 추가하거나 내용을 고치면 `v2/catalog/updates.json`에 한 줄 더한다.
+
+## 5. 컴포넌트 소스 스키마
+
+컴포넌트 하나 = `v2/components/<key>/` 폴더의 세 파일. 모양은 JSON 스키마로 정해져 있다.
+
+| 파일 | 스키마 | 누가 쓰나 | 핵심 |
+|---|---|---|---|
+| `component.json` | `v2/components/schema/component.schema.json` | Figma에서 다시 읽는다 (사람이 고치지 않음, 설명 `v2/components/SCHEMA.md`) | 가벼운 본문: schemaVersion 2 · key(폴더 이름과 같음) · name · figma(fileKey · nodeId · componentKey …) · props · variants(nodeId · key · props · size) · tokens · textStyles · otherStyles. AI · Studio가 읽는 파일 |
+| `layers.json` | (합친 모양을 위 스키마로 검사) | Figma에서 다시 읽는다 | 변형별 Figma 레이어 원본 `{ key, layers: { nodeId: 레이어 } }`. 나누기 · 합치기는 `v2/scripts/lib/component-files.mjs` |
+| `guide.json` | `v2/components/schema/guide.schema.json` | 가이드 원본에서 옮기고 사람이 다듬는다 | group(catalog meta.compGroups 중 하나) · overview · anatomy(parts 번호) · states · variants · spec · policy · notes · a11y · compare |
+
+- 페이지 섹션과의 대응: anatomy → 01 Anatomy, states · variants → 02 Properties, overview · policy · notes · a11y · compare → 03 Guidelines, component.json → 04 개발 정보.
+- 그 밖에 컴포넌트마다 있어야 하는 것: React 파일 `v2/src/ds/components/<Name>.tsx`(`<Name>.meta` 포함) · `v2/src/ds/index.ts` 내보내기 · `v2/catalog/catalog.json` 항목.
+
+## 6. 검사
+
+| 검사 | 보는 것 | 돌리는 법 |
+|---|---|---|
+| 소스 점검 | 두 JSON이 스키마에 맞는지 · key = 폴더 이름 · 묶음이 compGroups에 있는지 (+ 토큰 · 아이콘 · 속성) | `node v2/scripts/check/run.mjs --fast` |
+| 화면 검사 | 제목 하나 · 분류 줄 · 항목 문서 섹션 순서와 번호 · 정해지지 않은 섹션 없음 · 기준 문서 손번호 없음 (주요 페이지 · 컴포넌트 · 블록 · SB 블록 전부) | `npm run check:v2` (배포 때 GitHub Actions가 돌림) |
+
+검사 코드: `v2/scripts/check/source.mjs` · `schema.mjs` · `pages.mjs`.

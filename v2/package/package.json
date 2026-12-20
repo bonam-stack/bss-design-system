@@ -1,0 +1,23 @@
+{
+  "name": "@bss/ds",
+  "version": "0.5.0",
+  "description": "BSS 디자인 시스템 React 컴포넌트 (Figma BSS_DS_Library_Component 기준)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/ds/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/ds/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": ["*.css"],
+  "peerDependencies": {
+    "react": ">=18.2.0",
+    "react-dom": ">=18.2.0"
+  }
+}

@@ -1236,7 +1236,7 @@
   --overlay-space-padding-y: var(--space-24);
   --overlay-header-space-gap: var(--space-8);
   --overlay-group-space-gap: var(--space-8);
-  --alert-content-space-gap: var(--space-8);
+  --alert-content-space-gap: var(--space-12); /* Figma 보충 2026-12-07: 전달본 v2.0.4는 space-8, Figma 변수는 space-12 */
   --alert-size-width: var(--size-360);
   --alert-shadow: var(--shadow-medium);
   --dialog-content-space-gap: var(--space-12);
@@ -1579,4 +1579,53 @@
   --field-label-icon-color-fg-default: var(--color-fg-danger-strong);
   --field-label-icon-size: var(--size-icon-xsmall);
   --field-label-space-gap: var(--space-2);
+
+  /* ── Figma 보충 (2026-12-07) ─────────────────────────────────────────────
+     전달본 v2.0.4에 아직 없는 토큰을 Figma 변수(BSS_DS_Library_Component_v2.0.1)에서 그대로 옮겨 넣었다.
+     새 전달본을 받으면 이 묶음과 비교해 빠진 것이 없는지 보고 지운다. */
+  --color-border-attention-strong: var(--color-yellow-600);
+  --color-border-info-strong: var(--color-blue-500);
+  --color-border-warning-strong: var(--color-orange-500);
+  --divider-border-width: var(--border-width-thin);
+  --divider-color-border-default: var(--color-border-neutral-muted);
+  --select-small-option-space-padding-x: var(--space-8);
+  --snackbar-message-color-fg-default: var(--color-fg-neutral-on-inverse);
+  --stripe-attention-color-bg-default: var(--color-bg-attention-faint);
+  --stripe-attention-color-border-default: var(--color-border-attention-strong);
+  --stripe-attention-icon-color-fg-default: var(--color-fg-attention-muted);
+  --stripe-attention-message-color-fg-default: var(--color-fg-attention-strongest);
+  --stripe-border-width: var(--border-width-thin);
+  --stripe-close-button-size: var(--size-24);
+  --stripe-danger-color-bg-default: var(--color-bg-danger-faint);
+  --stripe-danger-color-border-default: var(--color-border-danger-strong);
+  --stripe-danger-icon-color-fg-default: var(--color-fg-danger-muted);
+  --stripe-danger-message-color-fg-default: var(--color-fg-danger-strongest);
+  --stripe-icon-size: var(--size-icon-large);
+  --stripe-info-color-bg-default: var(--color-bg-info-faint);
+  --stripe-info-color-border-default: var(--color-border-info-strong);
+  --stripe-info-icon-color-fg-default: var(--color-fg-info-muted);
+  --stripe-info-message-color-fg-default: var(--color-fg-info-strongest);
+  --stripe-message-space-gap: var(--space-8);
+  --stripe-radius: var(--radius-medium);
+  --stripe-space-gap: var(--space-24);
+  --stripe-space-padding-x: var(--space-20);
+  --stripe-space-padding-y: var(--space-16);
+  --stripe-warning-color-bg-default: var(--color-bg-warning-faint);
+  --stripe-warning-color-border-default: var(--color-border-warning-strong);
+  --stripe-warning-icon-color-fg-default: var(--color-fg-warning-muted);
+  --stripe-warning-message-color-fg-default: var(--color-fg-warning-strongest);
+  --table-average-cell-color-bg-default: var(--color-bg-neutral-faint);
+  --table-average-label-color-fg-default: var(--color-fg-neutral-strong-default);
+  --table-content-space-gap: var(--space-4);
+  --table-count-color-fg-default: var(--color-fg-neutral-muted-default);
+  --table-grid-cell-large-size-min-height: var(--size-48);
+  --table-grid-row-header-expander-color-bg-default: var(--color-bg-transparent);
+  --table-grid-row-header-expander-color-fg-default: var(--color-fg-neutral-muted-default);
+  --table-grid-row-header-expander-color-fg-disabled: var(--color-fg-neutral-disabled);
+  --table-grid-row-header-expander-size: var(--size-20);
+  --table-grid-row-header-expander-space-gap: var(--space-12);
+  --table-grid-row-header-space-indent: var(--space-32);
+  --table-separator-size: var(--size-8);
+  --table-total-cell-color-bg-default: var(--color-gray-700);
+  --table-total-cell-color-fg-default: var(--color-fg-on-inverse);
 }

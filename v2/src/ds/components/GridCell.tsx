@@ -5,7 +5,7 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › ❖ Grid 활성 상태 테스트 › _GridCell (18448:1119) · 291 변형 (정식 GridCell 9264:10041에 active를 더한 시험판)
 // 토큰: table/gridCell/* · table/cell/* (전달본에 없는 평균 · 합계 토큰은 parts/GridItems의 별칭)
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { bool, tok, useInteraction } from '../shared';
+import { bool, tok, useInteraction, ds } from '../shared';
 import { GridDivider, GridNumber, GridText, cellBackground, gridToken } from '../parts/GridItems';
 import type { GridActive, GridState } from '../parts/GridItems';
 
@@ -43,7 +43,7 @@ export interface GridCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
 
 const JUSTIFY = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;
 
-export function GridCell({ type = 'basic', size = 'medium', align = 'left', importance = 'none', state = 'default', invalid = false, active = 'none', showLeadingSpace = false, showTrailingSpace = false, showTopDivider = false, showBottomDivider = false, children, value = '0,000', trend = 'none', emphasis, width = `calc(${tok('size-20')} * 13)`, style, ...rest }: GridCellProps) {
+export const GridCell = ds<HTMLDivElement, GridCellProps>(function GridCell({ type = 'basic', size = 'medium', align = 'left', importance = 'none', state = 'default', invalid = false, active = 'none', showLeadingSpace = false, showTrailingSpace = false, showTopDivider = false, showBottomDivider = false, children, value = '0,000', trend = 'none', emphasis, width = `calc(${tok('size-20')} * 13)`, style, ...rest }: GridCellProps, ref) {
   const it = useInteraction();
   const basic = type === 'basic';
   const bad = basic && bool(invalid);
@@ -73,7 +73,7 @@ export function GridCell({ type = 'basic', size = 'medium', align = 'left', impo
       data-state={look}
       data-active={basic && active !== 'none' ? active : undefined}
       {...(basic ? it.pointer : {})}
-      {...rest}
+      ref={ref} {...rest}
       style={cellStyle}
     >
       {basic && align === 'left' && showLeadingSpace ? space('leadingSpace') : null}
@@ -89,6 +89,6 @@ export function GridCell({ type = 'basic', size = 'medium', align = 'left', impo
       {type === 'total' && showBottomDivider ? <GridDivider side="bottom" /> : null}
     </div>
   );
-}
+});
 
 GridCell.meta = { texts: {} };

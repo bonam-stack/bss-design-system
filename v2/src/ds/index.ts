@@ -1,5 +1,6 @@
 // BSS 디자인 시스템 React 컴포넌트. 컴포넌트마다 src/ds/components/<Name>.tsx 하나에 구조 · 동작 · 스타일이 모두 들어 있다.
-// 스타일 값은 var(--토큰, Figma 값)이라 토큰 CSS가 없어도 Figma 값으로 그려지고, 토큰을 올리면 그 값을 따른다.
+// 스타일 값은 var(--토큰)이라 토큰 CSS(v2/tokens/ds/tokens.css, 패키지에서는 @bss/ds/styles.css)를 먼저 올려야 그려진다. 대신 값(fallback)은 없다.
+// 패키지로 쓰기: v2/package/README.md (npm run build:ds → @bss/ds)
 export { Accordion } from './components/Accordion';
 export type { AccordionProps, AccordionListState } from './components/Accordion';
 export { Alert } from './components/Alert';
@@ -96,3 +97,5 @@ export type { ViewerModalProps } from './components/ViewerModal';
 export { Icon, tok, font } from './shared';
 
 export { GridText, GridNumber, GridTotalLabel, GridExpander } from './parts/GridItems';
+export { useFocusManager, focusables } from './parts/Layer';
+export type { LayerProps } from './parts/Layer';

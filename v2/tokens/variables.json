@@ -11932,10 +11932,10 @@
    "path": "alert/content/space/gap",
    "collection": "Component",
    "type": "FLOAT",
-   "value": "8px",
-   "ref": "--space-8",
+   "value": "12px",
+   "ref": "--space-12",
    "description": "알림(alert, 확인 버튼 하나인 짧은 대화상자)의 제목과 메시지 사이 간격(8px)으로, 알림 안에만 쓰며, 다이얼로그(선택지가 여럿인 대화상자)는 dialog-content-space-gap(12px)을 쓴다.",
-   "status": "confirmed"
+   "status": "patch"
   },
   "--alert-size-width": {
    "figma": "alert/size/width",
@@ -15356,6 +15356,456 @@
    "ref": "--space-2",
    "description": "항목명 글자와 필수 표시 별표 사이 간격(2px)으로, fieldLabel에만 쓴다.",
    "status": "confirmed"
+  },
+  "--color-border-attention-strong": {
+   "figma": "color/border/attention/strong",
+   "path": "color/border/attention/strong",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "value": "#F5B54F",
+   "ref": "--color-yellow-600",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--color-border-info-strong": {
+   "figma": "color/border/info/strong",
+   "path": "color/border/info/strong",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "value": "#5895FF",
+   "ref": "--color-blue-500",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--color-border-warning-strong": {
+   "figma": "color/border/warning/strong",
+   "path": "color/border/warning/strong",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "value": "#FF9D3B",
+   "ref": "--color-orange-500",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--divider-border-width": {
+   "figma": "divider/borderWidth",
+   "path": "divider/borderWidth",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "1px",
+   "ref": "--border-width-thin",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--divider-color-border-default": {
+   "figma": "divider/color/border/default",
+   "path": "divider/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#DCE0E5",
+   "ref": "--color-border-neutral-muted",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--select-small-option-space-padding-x": {
+   "figma": "select/small/option/space/paddingX",
+   "path": "select/small/option/space/paddingX",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--space-8",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--snackbar-message-color-fg-default": {
+   "figma": "snackbar/message/color/fg/default",
+   "path": "snackbar/message/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#C4C9CF",
+   "ref": "--color-fg-neutral-on-inverse",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-attention-color-bg-default": {
+   "figma": "stripe/attention/color/bg/default",
+   "path": "stripe/attention/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FFF7DC",
+   "ref": "--color-bg-attention-faint",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-attention-color-border-default": {
+   "figma": "stripe/attention/color/border/default",
+   "path": "stripe/attention/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#F5B54F",
+   "ref": "--color-border-attention-strong",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-attention-icon-color-fg-default": {
+   "figma": "stripe/attention/icon/color/fg/default",
+   "path": "stripe/attention/icon/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#F5B54F",
+   "ref": "--color-fg-attention-muted",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-attention-message-color-fg-default": {
+   "figma": "stripe/attention/message/color/fg/default",
+   "path": "stripe/attention/message/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#D17E28",
+   "ref": "--color-fg-attention-strongest",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-border-width": {
+   "figma": "stripe/borderWidth",
+   "path": "stripe/borderWidth",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "1px",
+   "ref": "--border-width-thin",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-close-button-size": {
+   "figma": "stripe/closeButton/size",
+   "path": "stripe/closeButton/size",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "24px",
+   "ref": "--size-24",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-danger-color-bg-default": {
+   "figma": "stripe/danger/color/bg/default",
+   "path": "stripe/danger/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FFE9E9",
+   "ref": "--color-bg-danger-faint",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-danger-color-border-default": {
+   "figma": "stripe/danger/color/border/default",
+   "path": "stripe/danger/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#ED3B3E",
+   "ref": "--color-border-danger-strong",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-danger-icon-color-fg-default": {
+   "figma": "stripe/danger/icon/color/fg/default",
+   "path": "stripe/danger/icon/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#EA5154",
+   "ref": "--color-fg-danger-muted",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-danger-message-color-fg-default": {
+   "figma": "stripe/danger/message/color/fg/default",
+   "path": "stripe/danger/message/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#B8282B",
+   "ref": "--color-fg-danger-strongest",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-icon-size": {
+   "figma": "stripe/icon/size",
+   "path": "stripe/icon/size",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "20px",
+   "ref": "--size-icon-large",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-info-color-bg-default": {
+   "figma": "stripe/info/color/bg/default",
+   "path": "stripe/info/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#EAF3FF",
+   "ref": "--color-bg-info-faint",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-info-color-border-default": {
+   "figma": "stripe/info/color/border/default",
+   "path": "stripe/info/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#5895FF",
+   "ref": "--color-border-info-strong",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-info-icon-color-fg-default": {
+   "figma": "stripe/info/icon/color/fg/default",
+   "path": "stripe/info/icon/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#5895FF",
+   "ref": "--color-fg-info-muted",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-info-message-color-fg-default": {
+   "figma": "stripe/info/message/color/fg/default",
+   "path": "stripe/info/message/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#135BE0",
+   "ref": "--color-fg-info-strongest",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-message-space-gap": {
+   "figma": "stripe/message/space/gap",
+   "path": "stripe/message/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--space-8",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-radius": {
+   "figma": "stripe/radius",
+   "path": "stripe/radius",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--radius-medium",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-space-gap": {
+   "figma": "stripe/space/gap",
+   "path": "stripe/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "24px",
+   "ref": "--space-24",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-space-padding-x": {
+   "figma": "stripe/space/paddingX",
+   "path": "stripe/space/paddingX",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "20px",
+   "ref": "--space-20",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-space-padding-y": {
+   "figma": "stripe/space/paddingY",
+   "path": "stripe/space/paddingY",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "16px",
+   "ref": "--space-16",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-warning-color-bg-default": {
+   "figma": "stripe/warning/color/bg/default",
+   "path": "stripe/warning/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FFEEDA",
+   "ref": "--color-bg-warning-faint",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-warning-color-border-default": {
+   "figma": "stripe/warning/color/border/default",
+   "path": "stripe/warning/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FF9D3B",
+   "ref": "--color-border-warning-strong",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-warning-icon-color-fg-default": {
+   "figma": "stripe/warning/icon/color/fg/default",
+   "path": "stripe/warning/icon/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FF9D3B",
+   "ref": "--color-fg-warning-muted",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--stripe-warning-message-color-fg-default": {
+   "figma": "stripe/warning/message/color/fg/default",
+   "path": "stripe/warning/message/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#D66400",
+   "ref": "--color-fg-warning-strongest",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-average-cell-color-bg-default": {
+   "figma": "table/average/cell/color/bg/default",
+   "path": "table/average/cell/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#F8F9FB",
+   "ref": "--color-bg-neutral-faint",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-average-label-color-fg-default": {
+   "figma": "table/average/label/color/fg/default",
+   "path": "table/average/label/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#454F59",
+   "ref": "--color-fg-neutral-strong-default",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-content-space-gap": {
+   "figma": "table/content/space/gap",
+   "path": "table/content/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "4px",
+   "ref": "--space-4",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-count-color-fg-default": {
+   "figma": "table/count/color/fg/default",
+   "path": "table/count/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#697582",
+   "ref": "--color-fg-neutral-muted-default",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-cell-large-size-min-height": {
+   "figma": "table/gridCell/large/size/minHeight",
+   "path": "table/gridCell/large/size/minHeight",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "48px",
+   "ref": "--size-48",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-expander-color-bg-default": {
+   "figma": "table/gridRowHeader/expander/color/bg/default",
+   "path": "table/gridRowHeader/expander/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#00000000",
+   "ref": "--color-bg-transparent",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-expander-color-fg-default": {
+   "figma": "table/gridRowHeader/expander/color/fg/default",
+   "path": "table/gridRowHeader/expander/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#697582",
+   "ref": "--color-fg-neutral-muted-default",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-expander-color-fg-disabled": {
+   "figma": "table/gridRowHeader/expander/color/fg/disabled",
+   "path": "table/gridRowHeader/expander/color/fg/disabled",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#B3B9C0",
+   "ref": "--color-fg-neutral-disabled",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-expander-size": {
+   "figma": "table/gridRowHeader/expander/size",
+   "path": "table/gridRowHeader/expander/size",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "20px",
+   "ref": "--size-20",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-expander-space-gap": {
+   "figma": "table/gridRowHeader/expander/space/gap",
+   "path": "table/gridRowHeader/expander/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "12px",
+   "ref": "--space-12",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-grid-row-header-space-indent": {
+   "figma": "table/gridRowHeader/space/indent",
+   "path": "table/gridRowHeader/space/indent",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "32px",
+   "ref": "--space-32",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-separator-size": {
+   "figma": "table/separator/size",
+   "path": "table/separator/size",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--size-8",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-total-cell-color-bg-default": {
+   "figma": "table/total/cell/color/bg/default",
+   "path": "table/total/cell/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#454F59",
+   "ref": "--color-gray-700",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--table-total-cell-color-fg-default": {
+   "figma": "table/total/cell/color/fg/default",
+   "path": "table/total/cell/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FFFFFF",
+   "ref": "--color-fg-on-inverse",
+   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
   }
  }
 }

@@ -21,7 +21,7 @@ export function FoundationsOverview() {
   ];
   return (
     <>
-      <Head eyebrow="Foundations" title="Foundations" lead="컴포넌트와 블록이 공통으로 쓰는 색 · 글자 · 간격 · 아이콘의 기준과, 앱 구조 · 화면 유형 · 사용 환경 문서입니다. 값은 Figma 변수에서 읽은 디자인 토큰으로만 씁니다." />
+      <Head eyebrow="Foundations" title="디자인 에셋 개요" lead="컴포넌트와 블록이 공통으로 쓰는 색 · 글자 · 간격 · 아이콘의 기준과, 앱 구조 · 화면 유형 · 사용 환경 문서입니다. 값은 Figma 변수에서 읽은 디자인 토큰으로만 씁니다." />
       <h2 id="principle">원칙</h2>
       <ol className="flow">
         <li>

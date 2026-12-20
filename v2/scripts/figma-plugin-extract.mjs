@@ -3,6 +3,7 @@
 // 변환 규칙은 figma-extract.js 하나뿐이고, 여기서는 플러그인 노드를 REST 모양으로 옮기는 shim과 실행부만 덧붙인다.
 //
 //   node v2/scripts/figma-plugin-extract.mjs json <세트 nodeId> [<nodeId> …] [시작 변형] [끝 변형]  → component.json (변형 범위만 · 크기 제한 때문에 나눠 받기)
+//     받은 것은 합친 모양이다. 저장소에 쓸 때는 scripts/lib/component-files.mjs의 writeComponent로 component.json · layers.json으로 나눠 쓴다
 //   node v2/scripts/figma-plugin-extract.mjs hash <세트 nodeId> [<nodeId> …]          → 변형별 요약값 (저장소 파일과 비교: compare-extract.mjs)
 //
 // 출력된 코드를 Figma 플러그인 콘솔이나 use_figma에 그대로 넣는다. 결과는 JSON 문자열.

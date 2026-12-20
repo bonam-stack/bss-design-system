@@ -5,7 +5,7 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › ❖ Grid 활성 상태 테스트 › _GridRowHeader (18448:1528) · 339 변형 (정식 GridRowHeader 16522:10371에 active를 더한 시험판)
 // 토큰: table/gridCell/* · table/cell/* · table/gridRowHeader/* (전달본에 없는 토큰은 parts/GridItems의 별칭)
 import type { HTMLAttributes, ReactNode } from 'react';
-import { bool, tok, useInteraction } from '../shared';
+import { bool, tok, useInteraction, ds } from '../shared';
 import { Checkbox } from './Checkbox';
 import type { CheckboxSelection } from './Checkbox';
 import { GridAverageLabel, GridDivider, GridExpander, GridGroupLabel, GridText, GridTotalLabel, cellBackground, gridToken } from '../parts/GridItems';
@@ -46,7 +46,7 @@ export interface GridRowHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>,
   width?: string;
 }
 
-export function GridRowHeader({ type = 'checkbox', size = 'medium', state = 'default', invalid = false, active = 'none', depth = 'none', showLeadingSpace = false, showTopDivider = false, showBottomDivider = false, children, label, secondLabel = '0개 항목', showSecondLabel = true, count = '(0)', expanded = false, onExpandedChange, selection, onSelectionChange, width, style, ...rest }: GridRowHeaderProps) {
+export const GridRowHeader = ds<HTMLDivElement, GridRowHeaderProps>(function GridRowHeader({ type = 'checkbox', size = 'medium', state = 'default', invalid = false, active = 'none', depth = 'none', showLeadingSpace = false, showTopDivider = false, showBottomDivider = false, children, label, secondLabel = '0개 항목', showSecondLabel = true, count = '(0)', expanded = false, onExpandedChange, selection, onSelectionChange, width, style, ...rest }: GridRowHeaderProps, ref) {
   const it = useInteraction();
   const summary = type === 'average' || type === 'total';
   const bad = !summary && bool(invalid);
@@ -64,7 +64,7 @@ export function GridRowHeader({ type = 'checkbox', size = 'medium', state = 'def
       data-state={look}
       data-active={!summary && active !== 'none' ? active : undefined}
       {...(summary ? {} : it.pointer)}
-      {...rest}
+      ref={ref} {...rest}
       style={{
         position: 'relative',
         boxSizing: 'border-box',
@@ -100,6 +100,6 @@ export function GridRowHeader({ type = 'checkbox', size = 'medium', state = 'def
       {type === 'total' && showBottomDivider ? <GridDivider side="bottom" /> : null}
     </div>
   );
-}
+});
 
 GridRowHeader.meta = { texts: {} };

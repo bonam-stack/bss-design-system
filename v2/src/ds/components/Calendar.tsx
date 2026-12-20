@@ -7,7 +7,7 @@ import type { CSSProperties, KeyboardEvent } from 'react';
 import { Button } from './Button';
 import { FilterChip } from './FilterChip';
 import { Select } from './Select';
-import { FocusRing, textStyle, tok, tokState } from '../shared';
+import { FocusRing, textStyle, tok, tokState, ds } from '../shared';
 
 export type CalendarSelectionMode = 'single' | 'range';
 
@@ -102,7 +102,7 @@ function TimeRow({ label, value, onChange }: { label: string; value?: string; on
   );
 }
 
-export function Calendar({ selectionMode = 'single', showTime = true, monthLabel = '2026.10', value, defaultValue = {}, onChange, today, min, max, isDateDisabled, onApply, onCancel, className, style }: CalendarProps) {
+export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ selectionMode = 'single', showTime = true, monthLabel = '2026.10', value, defaultValue = {}, onChange, today, min, max, isDateDisabled, onApply, onCancel, className, style }: CalendarProps, ref) {
   const now = parse(today) ?? new Date();
   const todayKey = fmt(now);
   const [view, setView] = useState(() => monthOf(monthLabel, now));
@@ -255,7 +255,7 @@ export function Calendar({ selectionMode = 'single', showTime = true, monthLabel
   const title = `${year}.${pad(month + 1)}`;
 
   return (
-    <div
+    <div ref={ref}
       className={className}
       data-part="root"
       role="group"
@@ -347,7 +347,7 @@ export function Calendar({ selectionMode = 'single', showTime = true, monthLabel
       </div>
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 /** 포털 미리보기 · 예시: Figma 예시처럼 오늘 2026.10.08, 고른 날짜 (single 15일 · range 12~18일) */

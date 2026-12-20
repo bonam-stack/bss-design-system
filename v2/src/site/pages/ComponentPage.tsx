@@ -16,10 +16,11 @@ import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey } from '../ui';
+import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
+import { familyOf } from '../family';
 
 type Sel = Record<string, string>;
 
@@ -99,6 +100,43 @@ function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values:
   return `import { ${name} } from './ds'; // 이 저장소의 src/ds\n\n${open}`;
 }
 
+/** 함께 보는 컴포넌트를 바꾼 직후, 미리보기가 화면에 있던 높이 (새 페이지가 같은 자리에 미리보기를 놓는다) */
+let famSbTop: number | null = null;
+const scrollParent = (el: HTMLElement | null): HTMLElement | Window => {
+  for (let e = el?.parentElement; e; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight) return e;
+  return window;
+};
+
+/** 함께 보는 컴포넌트 고르기 (Radio · RadioGroup): 고르면 그 컴포넌트 문서로 바뀐다 (주소도 바뀌어 공유 가능, 미리보기 자리는 유지) */
+function FamilyBar({ k }: { k: string }) {
+  const fam = familyOf(k);
+  if (fam.length < 2) return null;
+  return (
+    <div className="sb-fam">
+      <span>컴포넌트</span>
+      <div className="seg" role="group" aria-label="함께 보는 컴포넌트">
+        {fam.map((f) => {
+          const it = P.itemByKey(f);
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={f === k}
+              onClick={(e) => {
+                if (f === k) return;
+                famSbTop = (e.currentTarget.closest('.sb') as HTMLElement | null)?.getBoundingClientRect().top ?? null;
+                location.hash = it?.code || `c-${f}`;
+              }}
+            >
+              {it?.name || f}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const base = sc.data;
   const key = base.key;
@@ -130,6 +168,20 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const [compare, setCompare] = useState(false);
   const sbRef = useRef<HTMLElement>(null);
   const update = (next: Sel) => setSel(fixSelection(base, next));
+  // 함께 보는 컴포넌트에서 넘어왔으면 미리보기를 고르기 전 높이에 다시 놓는다
+  useLayoutEffect(() => {
+    if (famSbTop === null) return;
+    const want = famSbTop;
+    famSbTop = null;
+    const place = () => {
+      const el = sbRef.current;
+      if (!el) return;
+      const d = el.getBoundingClientRect().top - want;
+      if (Math.abs(d) > 1) scrollParent(el).scrollBy(0, d);
+    };
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(place));
+  }, []);
   const showVariant = (props: Sel) => {
     update({ ...sel, ...props });
     setTab('code');
@@ -151,7 +203,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   return (
     <TextScope.Provider value={{ key, name: base.name }}>
     <LiveCtx.Provider value={live}>
-      <p className="eyebrow">Components</p>
+      <Crumb fallback="컴포넌트" />
       <div className="h1-row">
         <Editable as="h1" path="title" label="컴포넌트 제목" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.name : undefined) || P.itemByKey(key)?.name || base.name} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { name: v.trim() }) : undefined} />
         {itemCode ? <FlagChip code={itemCode} /> : null}
@@ -160,12 +212,12 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       <Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />
       <CompChecks c={c} hasGuide={!!sc.guide} />
       <TocInline />
-      <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <PatternLinks k={key} />
       <CompEditor c={c} />
       {ok ? (
         <>
           <section className="sb" id="sb" ref={sbRef}>
+            <FamilyBar k={key} />
             <div className="sb-tabs" role="tablist">
               {(['preview', 'code'] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
@@ -243,6 +295,8 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
         <p className="error">이 컴포넌트는 예전 형식 JSON이라 미리보기를 그릴 수 없어요. Figma 링크로 다시 읽으면 나타나요.</p>
       )}
       {textEdit && can('code') ? <DraftBox d={openDraft} /> : null}
+      {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
+      <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <div id="guideBody">
         {g?.anatomy ? (
           <>
@@ -296,6 +350,26 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
               </ul>
             ) : null}
             <CompRules k={key} />
+            {/* 고정 칸 (v2/PAGE_RULES.md §3-B): 접근성 → 비슷한 컴포넌트와 차이. guide.json에 있을 때만 */}
+            {(g?.a11y || []).length ? (
+              <>
+                <h3 id="a11y">접근성</h3>
+                <ul>{g!.a11y!.map((t, i) => <li key={i}>{human(t)}</li>)}</ul>
+              </>
+            ) : null}
+            {(g?.compare || []).length ? (
+              <>
+                <h3 id="compare">비슷한 컴포넌트와 차이</h3>
+                <dl className="kv">
+                  {g!.compare!.map((x) => [
+                    <dt key={`t-${x.with}`}>
+                      <CodeLink code={P.itemByKey(x.with)?.code || x.with} />
+                    </dt>,
+                    <dd key={`d-${x.with}`}>{human(x.diff)}</dd>,
+                  ])}
+                </dl>
+              </>
+            ) : null}
           </>
         ) : null}
         <UsageExamples k={key} />
@@ -1214,7 +1288,7 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
           Figma에서 보기 ↗
         </a>
       </div>
-      <h2>Figma 정보</h2>
+      <h3>Figma 정보</h3>
       <dl className="dl">
         <dt>세트 노드 ID</dt>
         <dd>
@@ -1241,9 +1315,9 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
       <TokenTables c={c} />
       {styles.length ? (
         <>
-          <h2>
+          <h3>
             스타일 <span className="count">{styles.length}</span>
-          </h2>
+          </h3>
           <div className="table-wrap">
             <table className="data">
               <thead>
@@ -1282,9 +1356,9 @@ function VariantTable({ c }: { c: ComponentData }) {
   const n = c.variants.filter(hit).length;
   return (
     <>
-      <h2>
+      <h3>
         변형 <span className="count">{c.variants.length}</span>
-      </h2>
+      </h3>
       <p className="note">
         {c.variants.length === total ? `속성 값의 모든 조합(${total}가지)이 Figma에 있습니다.` : `속성 값을 곱하면 ${total}가지지만 Figma에는 실제로 쓰는 ${c.variants.length}가지만 있습니다.`} 노드 ID를 누르면 Figma에서 열리고, 컴포넌트 키를 누르면 복사됩니다.
       </p>
@@ -1356,9 +1430,9 @@ function TokenTables({ c }: { c: ComponentData }) {
   const collections = [...new Set(c.tokens.map((t) => t.collection))];
   return (
     <>
-      <h2>
+      <h3>
         연결된 토큰 <span className="count">{c.tokens.length}</span>
-      </h2>
+      </h3>
       <p className="note">
         컴포넌트 안에 바인딩된 Figma 변수입니다. CSS 변수 이름을 누르면 <code>var(--…)</code> 형태로 복사됩니다. 값은 토큰 CSS를 만든 뒤에 연결합니다.
       </p>
@@ -1366,9 +1440,9 @@ function TokenTables({ c }: { c: ComponentData }) {
         const list = c.tokens.filter((t) => t.collection === col);
         return (
           <div key={col || 'none'}>
-            <h3>
+            <h4>
               {col || '컬렉션 없음'} <span className="count">{list.length}</span>
-            </h3>
+            </h4>
             <div className="table-wrap">
               <table className="data">
                 <thead>

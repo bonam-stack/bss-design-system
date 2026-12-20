@@ -4,7 +4,7 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Table › TableCell (5220:1324) · showTopDivider, content 슬롯
 // 토큰: table/formCell/* · 바탕 table/cell/color/bg/default · 글자 table/cell/color/fg/default label/14/400 · 점 table/bullet/*
 import type { HTMLAttributes, ReactNode } from 'react';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export interface TableCellTextProps extends HTMLAttributes<HTMLDivElement> {
   text?: string;
@@ -35,13 +35,13 @@ export interface TableCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   width?: string;
 }
 
-export function TableCell({ children, showTopDivider = false, width = `calc(${tok('size-20')} * 10.3)`, style, ...rest }: TableCellProps) {
+export const TableCell = ds<HTMLDivElement, TableCellProps>(function TableCell({ children, showTopDivider = false, width = `calc(${tok('size-20')} * 10.3)`, style, ...rest }: TableCellProps, ref) {
   const line = `${tok('table-border-width')} solid ${tok('table-form-cell-color-border-default')}`;
   return (
     <div
       role="cell"
       data-part="root"
-      {...rest}
+      ref={ref} {...rest}
       style={{
         position: 'relative',
         boxSizing: 'border-box',
@@ -62,6 +62,6 @@ export function TableCell({ children, showTopDivider = false, width = `calc(${to
       {showTopDivider ? <span data-part="topDivider" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: tok('table-border-width'), background: tok('table-form-cell-color-border-default') }} /> : null}
     </div>
   );
-}
+});
 
 TableCell.meta = { texts: {} };

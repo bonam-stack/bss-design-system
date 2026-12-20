@@ -1,7 +1,7 @@
 // Toast: 한 줄 결과 알림. 액션 · 닫기 없이 잠시 보였다 사라진다 (보이는 시간은 쓰는 쪽이 정한다).
 // Figma: BSS DS Library v2.0.1 ❖ Toast (status default · success · warning · danger · loading, message)
 import type { CSSProperties } from 'react';
-import { Icon, textStyle, tok } from '../shared';
+import { Icon, textStyle, tok, ds } from '../shared';
 
 export interface ToastProps {
   /** default: 아이콘 없음 · success · warning · danger · loading: 앞 아이콘 */
@@ -13,9 +13,9 @@ export interface ToastProps {
 
 const ICON = { success: 'colored/success', warning: 'colored/warning', danger: 'colored/error', loading: 'colored/loading' } as const;
 
-export function Toast({ status = 'default', message = 'Message', className, style }: ToastProps) {
+export const Toast = ds<HTMLDivElement, ToastProps>(function Toast({ status = 'default', message = 'Message', className, style }: ToastProps, ref) {
   return (
-    <div
+    <div ref={ref}
       role={status === 'danger' ? 'alert' : 'status'}
       aria-busy={status === 'loading' || undefined}
       data-part="toast"
@@ -36,6 +36,6 @@ export function Toast({ status = 'default', message = 'Message', className, styl
       <span data-part="message" style={{ ...textStyle('label-14-500'), color: tok('toast-color-fg-default'), whiteSpace: 'nowrap' }}>{message}</span>
     </div>
   );
-}
+});
 
 Toast.meta = { texts: { message: 'Message' } };

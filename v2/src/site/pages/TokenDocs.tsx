@@ -6,12 +6,16 @@ import figmaGuide from '../../../guides/figma-guide.md?raw';
 import variables from '../../../tokens/variables.json';
 
 const md = new Marked({ gfm: true });
+/** 큰 제목의 '1. ' 같은 번호는 뗀다: 섹션 번호는 페이지 틀(기준 문서)이 붙인다 — v2/PAGE_RULES.md §3-C */
+const unnum = (t: string) => t.replace(/^(##\s+)\d+\.\s+/gm, '$1');
+/** 표는 본문 폭을 다 쓰고, 넓은 표만 가로로 넘긴다 (표를 감싸는 칸이 가로 스크롤을 맡음) */
+const html = (t: string) => (md.parse(t) as string).replace(/<table>/g, '<div class="ux-tbl"><table>').replace(/<\/table>/g, '</table></div>');
 const V = variables as { source: { name: string; version?: string } };
 
 export function TokenDoc(_: { which: 'guide' }) {
   const text = guide;
   // 첫 # 제목은 페이지 제목으로 쓰고 본문에서 뺀다
-  const body = text.replace(/^#\s+.*\n/, '');
+  const body = unnum(text.replace(/^#\s+.*\n/, ''));
   return (
     <>
       <Head
@@ -20,7 +24,7 @@ export function TokenDoc(_: { which: 'guide' }) {
         lead="토큰 파일을 받는 개발자를 위한 안내입니다. 받는 파일 · 이름 규칙 · 적용 방법을 정리했습니다."
         extra={<p className="gd-source">출처 {V.source.name} 전달본 · DS가 관리하는 원본에서 생성 (포털에서 고치지 않음)</p>}
       />
-      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: md.parse(body) as string }} />
+      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: html(body) }} />
     </>
   );
 }
@@ -32,7 +36,7 @@ export function FigmaGuidePage() {
   return (
     <>
       <Head eyebrow="거버넌스 · UI 가이드라인" title={title} lead={lead.replace(/`/g, '')} />
-      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: md.parse(body.join('\n\n')) as string }} />
+      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: html(unnum(body.join('\n\n'))) }} />
     </>
   );
 }

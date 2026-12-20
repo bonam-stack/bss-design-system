@@ -19,8 +19,25 @@ export function ZoomCanvas({ children, className = '', bare = false }: { childre
       // 지금 배율로 그려진 크기 ÷ 배율 = 원본 크기
       const z = Number(st.style.zoom) || 1;
       const r = st.getBoundingClientRect();
-      const w = r.width / z;
-      const h = r.height / z;
+      // 무대 밖으로 나온 띄움 층(DatePicker 달력 · Select 목록처럼 absolute로 펼쳐지는 것)도 칸 안에 들도록
+      // 넘친 만큼 무대 바깥 여백으로 자리를 잡는다 (여백은 배율 전 값)
+      let { left, top, right, bottom } = r;
+      for (const el of st.querySelectorAll<HTMLElement>('*')) {
+        if (el.style.position !== 'absolute' && getComputedStyle(el).position !== 'absolute') continue;
+        const b = el.getBoundingClientRect();
+        if (!b.width && !b.height) continue;
+        if (b.left < left) left = b.left;
+        if (b.top < top) top = b.top;
+        if (b.right > right) right = b.right;
+        if (b.bottom > bottom) bottom = b.bottom;
+      }
+      const px = (v: number) => (v > 0 ? `${Math.ceil(v / z)}px` : '');
+      st.style.marginLeft = px(r.left - left);
+      st.style.marginTop = px(r.top - top);
+      st.style.marginRight = px(right - r.right);
+      st.style.marginBottom = px(bottom - r.bottom);
+      const w = (right - left) / z;
+      const h = (bottom - top) / z;
       const cs = getComputedStyle(cv);
       const aw = cv.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const ah = Math.max(560, window.innerHeight * 0.7);
@@ -31,7 +48,10 @@ export function ZoomCanvas({ children, className = '', bare = false }: { childre
     const ro = new ResizeObserver(measure);
     ro.observe(cv);
     ro.observe(st);
-    return () => ro.disconnect();
+    // 띄움 층이 열리고 닫힐 때(무대 크기는 그대로) 다시 잰다
+    const mo = new MutationObserver(() => requestAnimationFrame(measure));
+    mo.observe(st, { childList: true, subtree: true });
+    return () => (ro.disconnect(), mo.disconnect());
   }, []);
   const z = zoom === 'fit' ? fit : zoom;
   const step = (d: number) => {

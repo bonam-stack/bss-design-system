@@ -124,5 +124,7 @@ export function compile(name: string, source: string): { Component?: LiveCompone
   const m = compileModule(name, source);
   if (m.error) return { error: m.error };
   const C = m.exports![name] as LiveComponent | undefined;
-  return typeof C === 'function' ? { Component: C } : { error: `export function ${name}(…)이 없습니다. 컴포넌트 이름은 그대로 두세요` };
+  // 함수 컴포넌트 · forwardRef 컴포넌트(객체) 둘 다 받는다
+  const ok = typeof C === 'function' || (!!C && typeof C === 'object' && '$$typeof' in C);
+  return ok ? { Component: C } : { error: `export const ${name} = ds(…) 또는 export function ${name}(…)이 없습니다. 컴포넌트 이름은 그대로 두세요` };
 }

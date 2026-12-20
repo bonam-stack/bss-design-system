@@ -9,7 +9,7 @@ import { Button } from './Button';
 import { ContentPlaceholder, escToClose } from './Modal';
 import { OverlayArrow } from './Tooltip';
 import type { OverlayPlacement } from './Tooltip';
-import { textStyle, tok } from '../shared';
+import { textStyle, tok, ds } from '../shared';
 
 export interface PopoverTextProps {
   /** plain 문단 · bullet 목록 */
@@ -48,13 +48,13 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'titl
   onClose?: () => void;
 }
 
-export function Popover({ placement = 'top', showClose = true, showContent = true, showFooter = true, showArrow = true, title = 'Title', content, footer, onClose, className, style, onKeyDown, ...rest }: PopoverProps) {
+export const Popover = ds<HTMLDivElement, PopoverProps>(function Popover({ placement = 'top', showClose = true, showContent = true, showFooter = true, showArrow = true, title = 'Title', content, footer, onClose, className, style, onKeyDown, ...rest }: PopoverProps, ref) {
   const titleId = useId();
   return (
     <div
       role="dialog"
       aria-labelledby={titleId}
-      {...rest}
+      ref={ref} {...rest}
       className={`ds-popover__root${className ? ` ${className}` : ''}`}
       onKeyDown={(e) => {
         escToClose(onClose)(e);
@@ -99,7 +99,7 @@ export function Popover({ placement = 'top', showClose = true, showContent = tru
       {showArrow ? <OverlayArrow className="ds-popover__arrow" placement={placement} align="center" color={tok('popover-color-bg-default')} width={tok('popover-arrow-size-width')} height={tok('popover-arrow-size-height')} /> : null}
     </div>
   );
-}
+});
 
 /** 포털 미리보기 · 예시의 기본 글 */
 Popover.meta = { texts: { title: 'Title' } };

@@ -14,7 +14,7 @@
     "type": "COMPONENT_SET",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
     "requestedFrom": null,
-    "extractedAt": "2026-11-26"
+    "extractedAt": "2026-12-14"
   },
   "props": [
     {
@@ -49,65 +49,7 @@
       "size": [
         1,
         300
-      ],
-      "layer": {
-        "id": "2376:269",
-        "name": "type=dashed, direction=vertical",
-        "type": "COMPONENT",
-        "size": [
-          1,
-          300
-        ],
-        "layout": {
-          "mode": "HORIZONTAL",
-          "gap": 0,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "CENTER",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "FIXED",
-          "FIXED"
-        ],
-        "children": [
-          {
-            "id": "2376:308",
-            "name": "line",
-            "type": "VECTOR",
-            "size": [
-              0,
-              300
-            ],
-            "sizing": [
-              "FIXED",
-              "FILL"
-            ],
-            "strokes": [
-              {
-                "type": "SOLID",
-                "color": "#DCE0E5",
-                "variable": "divider/color/border/default"
-              }
-            ],
-            "strokeWeight": 1,
-            "strokeAlign": "CENTER",
-            "dash": [
-              2,
-              2
-            ],
-            "variables": {
-              "strokeWeight": "divider/borderWidth"
-            }
-          }
-        ]
-      }
+      ]
     },
     {
       "nodeId": "2376:267",
@@ -119,61 +61,7 @@
       "size": [
         1,
         300
-      ],
-      "layer": {
-        "id": "2376:267",
-        "name": "type=solid, direction=vertical",
-        "type": "COMPONENT",
-        "size": [
-          1,
-          300
-        ],
-        "layout": {
-          "mode": "VERTICAL",
-          "gap": 0,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "CENTER",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "FIXED",
-          "FIXED"
-        ],
-        "children": [
-          {
-            "id": "4271:10136",
-            "name": "line",
-            "type": "VECTOR",
-            "size": [
-              0,
-              300
-            ],
-            "sizing": [
-              "FIXED",
-              "FILL"
-            ],
-            "strokes": [
-              {
-                "type": "SOLID",
-                "color": "#DCE0E5",
-                "variable": "divider/color/border/default"
-              }
-            ],
-            "strokeWeight": 1,
-            "strokeAlign": "CENTER",
-            "variables": {
-              "strokeWeight": "divider/borderWidth"
-            }
-          }
-        ]
-      }
+      ]
     },
     {
       "nodeId": "2376:257",
@@ -185,65 +73,7 @@
       "size": [
         280,
         1
-      ],
-      "layer": {
-        "id": "2376:257",
-        "name": "type=dashed, direction=horizontal",
-        "type": "COMPONENT",
-        "size": [
-          280,
-          1
-        ],
-        "layout": {
-          "mode": "VERTICAL",
-          "gap": 0,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "CENTER",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "FIXED",
-          "FIXED"
-        ],
-        "children": [
-          {
-            "id": "2376:259",
-            "name": "line",
-            "type": "VECTOR",
-            "size": [
-              280,
-              0
-            ],
-            "sizing": [
-              "FILL",
-              "FIXED"
-            ],
-            "strokes": [
-              {
-                "type": "SOLID",
-                "color": "#DCE0E5",
-                "variable": "divider/color/border/default"
-              }
-            ],
-            "strokeWeight": 1,
-            "strokeAlign": "CENTER",
-            "dash": [
-              2,
-              2
-            ],
-            "variables": {
-              "strokeWeight": "divider/borderWidth"
-            }
-          }
-        ]
-      }
+      ]
     },
     {
       "nodeId": "2366:22930",
@@ -255,61 +85,7 @@
       "size": [
         280,
         1
-      ],
-      "layer": {
-        "id": "2366:22930",
-        "name": "type=solid, direction=horizontal",
-        "type": "COMPONENT",
-        "size": [
-          280,
-          1
-        ],
-        "layout": {
-          "mode": "VERTICAL",
-          "gap": 0,
-          "padding": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "align": [
-            "CENTER",
-            "CENTER"
-          ]
-        },
-        "sizing": [
-          "FIXED",
-          "FIXED"
-        ],
-        "children": [
-          {
-            "id": "4271:10178",
-            "name": "line",
-            "type": "VECTOR",
-            "size": [
-              280,
-              0
-            ],
-            "sizing": [
-              "FILL",
-              "FIXED"
-            ],
-            "strokes": [
-              {
-                "type": "SOLID",
-                "color": "#DCE0E5",
-                "variable": "divider/color/border/default"
-              }
-            ],
-            "strokeWeight": 1,
-            "strokeAlign": "CENTER",
-            "variables": {
-              "strokeWeight": "divider/borderWidth"
-            }
-          }
-        ]
-      }
+      ]
     }
   ],
   "tokens": [

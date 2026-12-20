@@ -1,6 +1,7 @@
 // 소스 점검: CLAUDE.md 코드 규칙(헥스 · px 금지, 토큰만) · 없는 토큰/아이콘 · Figma 속성 ↔ React 속성(이름 · 선택지 · 기본값) · 내보내기 · 가이드 · meta
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { V2, allow, component, componentKeys, report } from './lib.mjs';
+import { V2, allow, component, componentKeys, readJson, report } from './lib.mjs';
+import { validate } from './schema.mjs';
 
 export default function source() {
   const r = report('소스 점검 (토큰 · 아이콘 · 속성)');
@@ -21,6 +22,10 @@ export default function source() {
     const ok = allow.numbers[f] || [];
     for (const m of src.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) r.fail(`${f}: 헥스 색 ${m[0]} (tok()로)`);
     for (const m of src.matchAll(/\b\d+(\.\d+)?px\b/g)) r.fail(`${f}: px 값 ${m[0]} (tok()로)`);
+    // 글꼴: 글꼴 이름을 적지 않고 글자 스타일 토큰(textStyle · font)으로만. 직접 적은 fontFamily · font 줄임 속성 금지
+    for (const m of src.matchAll(/\b(?:Pretendard|Noto Sans|Malgun Gothic|Apple SD Gothic|Roboto|Arial|Helvetica|serif|monospace)\b/g)) if (!/sans-serif/.test(src.slice(m.index - 5, m.index + 10))) r.fail(`${f}: 글꼴 이름 ${m[0]} (textStyle('…')로)`);
+    for (const m of src.matchAll(/\bfontFamily\s*:\s*([^,}\n]+)/g)) if (!/tok\(/.test(m[1])) r.fail(`${f}: fontFamily를 직접 적음 ${m[1].trim()} (textStyle('…')로)`);
+    for (const m of src.matchAll(/(?<![\w-])font\s*:\s*['"`](?!inherit['"`])/g)) r.fail(`${f}: font 줄임 속성을 직접 적음 (textStyle('…')로, 부모 글자를 그대로 쓸 때만 'inherit')`);
     for (const m of src.matchAll(/\b(width|height|gap|padding|margin|top|left|right|bottom|fontSize|borderRadius|minWidth|minHeight|maxWidth|maxHeight)\s*:\s*(-?\d+(\.\d+)?)\s*[,}]/g))
       if (!['0', '1'].includes(m[2]) && !ok.includes(`${m[1]}: ${m[2]}`)) r.fail(`${f}: 숫자 치수 ${m[1]}: ${m[2]} (tok()로)`);
     for (const m of src.matchAll(/\btok\(\s*'([a-z0-9-]+)'\s*\)/g)) if (!tokens.has(m[1])) r.fail(`${f}: 없는 토큰 ${m[1]}`);
@@ -32,6 +37,9 @@ export default function source() {
     for (const m of src.matchAll(/(?:name|icon|leadingIcon|trailingIcon)\s*[=:]\s*['"]((?:line|filled|colored)\/[a-z0-9-]+)['"]/g)) if (!icons.has(m[1])) r.fail(`${f}: 없는 아이콘 ${m[1]}`);
   }
   const index = readFileSync(V2 + 'src/ds/index.ts', 'utf8');
+  const compSchema = readJson(V2 + 'components/schema/component.schema.json');
+  const guideSchema = readJson(V2 + 'components/schema/guide.schema.json');
+  const compGroups = readJson(V2 + 'catalog/catalog.json').meta.compGroups || [];
   for (const key of componentKeys()) {
     const Comp = key.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
     const file = `${V2}src/ds/components/${Comp}.tsx`;
@@ -39,11 +47,32 @@ export default function source() {
     const src = readFileSync(file, 'utf8');
     if (!new RegExp(`\\b${Comp}\\b`).test(index)) r.fail(`${key}: src/ds/index.ts에서 내보내지 않음`);
     if (!existsSync(`${V2}components/${key}/guide.json`)) r.fail(`${key}: guide.json 없음`);
+    // 컴포넌트 소스 스키마 (v2/components/schema): component.json · guide.json 모양, 폴더 이름 = key, 묶음 = catalog compGroups
+    else {
+      const g = readJson(`${V2}components/${key}/guide.json`);
+      for (const e of validate(guideSchema, g)) r.fail(`${key}/guide.json: ${e}`);
+      if (g.group && !compGroups.includes(g.group)) r.fail(`${key}/guide.json: 묶음 ${g.group}가 catalog.json meta.compGroups(${compGroups.join(' · ')})에 없음`);
+    }
+    for (const e of validate(compSchema, component(key))) r.fail(`${key}/component.json: ${e}`);
+    if (component(key).key !== key) r.fail(`${key}/component.json: key ${component(key).key}가 폴더 이름과 다름`);
+    // 가벼운 본문(component.json)에는 레이어를 두지 않고, 레이어 원본은 layers.json(변형 nodeId → 레이어)에만
+    {
+      const raw = readJson(`${V2}components/${key}/component.json`);
+      if (raw.variants.some((v) => v.layer)) r.fail(`${key}/component.json: 레이어가 들어 있음 → layers.json으로 (scripts/lib/component-files.mjs writeComponent)`);
+      const lp = `${V2}components/${key}/layers.json`;
+      if (existsSync(lp)) {
+        const l = readJson(lp);
+        if (l.key !== key) r.fail(`${key}/layers.json: key ${l.key}가 폴더 이름과 다름`);
+        const ids = new Set(raw.variants.map((v) => v.nodeId));
+        const stray = Object.keys(l.layers || {}).filter((id) => !ids.has(id));
+        if (stray.length) r.fail(`${key}/layers.json: component.json 변형에 없는 nodeId ${stray.slice(0, 3).join(' · ')}`);
+      }
+    }
     if (!/\.meta\s*=/.test(src)) r.fail(`${key}: ${Comp}.meta 없음`);
     const c = component(key);
     if (!c.figma?.componentKey) r.fail(`${key}: Figma 컴포넌트 키 없음`);
     const iface = (src.match(new RegExp(`export interface ${Comp}Props[\\s\\S]*?\\n}`)) || [''])[0];
-    const sig = (src.match(new RegExp(`export function ${Comp}\\(\\{([\\s\\S]*?)\\}\\s*:`)) || ['', ''])[1];
+    const sig = (src.match(new RegExp(`function ${Comp}\\(\\{([\\s\\S]*?)\\}\\s*:`)) || ['', ''])[1];
     for (const p of c.props || []) {
       if (p.type === 'slot' || p.type === 'instance') continue;
       if (!new RegExp(`\\b${p.name}\\??:`).test(iface)) { r.fail(`${key}: Figma 속성 ${p.name}(${p.type})가 코드 Props에 없음`); continue; }
