@@ -12,3 +12,13 @@
 - v2에서 컴포넌트 · 블록을 추가하거나 내용을 고치면 `v2/catalog/updates.json`에 한 줄 더한다(code · flag `new`|`updated` · at 날짜 · note). 왼쪽 메뉴와 제목 옆에 at부터 `days`일 동안 표시된다(지금 1일).
 - v2 페이지를 만들거나 고칠 때는 `v2/PAGE_RULES.md`(포털 페이지 제작 규칙)를 따른다: 공통 머리(분류 줄은 메뉴에서 자동 · 제목 하나 · 원본 영문 이름은 고치지 않음), 페이지 종류(`pageKind`)별 본문 틀, 컴포넌트 소스 스키마(`v2/components/schema/`). 검사가 어긋남을 잡는다.
 - v2 React 컴포넌트는 `@bss/ds` 묶음으로도 나간다(`v2/package`, `npm run build:ds` → `dist/v2/ds/bss-ds.tgz`, 사용법 `v2/package/README.md`). 컴포넌트는 `export const X = ds<요소, XProps>(function X({…}, ref) {…})`로 만들어 ref를 rest 받는 요소에 걸고, 사용자 핸들러는 덮지 않고 함께 부른다. 팝업은 `parts/Layer`(portal · 포커스 가두기 · 복귀)를 쓴다. 동작 검사 `v2/scripts/check/behavior.mjs`가 이를 확인한다.
+
+# 작업 방식 (클라우드 Claude · 맥의 로컬 Claude 공통)
+
+- 답은 한국어로 하고, 시간은 KST(UTC+9)로 적는다.
+- 작업 브랜치는 `claude/optimistic-planck-j1dehr` 하나다. 시작할 때 `git pull --rebase`로 최신을 받고, 고칠 때마다 바로 커밋 · 푸시한다. 맥의 보기용 폴더가 1분마다 이 브랜치를 받아 화면에 반영한다(`v2/scripts/mac/sync.sh`).
+- main(배포)에는 사용자가 "배포해"라고 하거나 승인했을 때만 올린다: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`.
+- 로컬 검사는 `npx tsc --noEmit -p .`, `node v2/scripts/check/run.mjs --fast`, 고친 곳에 맞는 개별 검사만 돌린다. 전체 검사는 main CI가 한다.
+- 화면을 모바일용으로 바꾸지 않는다. GNB의 계정 자리는 역할 표시("보기") 그대로 둔다. Figma에서 온 영문 이름은 고치지 않는다.
+- 임시 스크립트 · 스크린샷은 커밋하지 않고, 저장소 파일에 prettier를 돌리지 않는다. 비밀번호 · 토큰은 묻지도 저장하지도 않는다.
+- 로그인이 필요한 사이트(예: mocks.caumuse.kr의 UX 패턴 가이드)는 클라우드에서 읽을 수 없다. 맥의 로컬 Claude가 Chrome 연결로 읽는다(`bash v2/scripts/mac/local-claude.sh`로 켬, 가이드 새 릴리스 반영은 `/ux-guide-update`). 받은 원본은 `v2/guides/ux-pattern/_inbox/`(커밋 안 됨)에 두고, 반영 결과만 커밋한다.
