@@ -259,6 +259,8 @@ button.chip { height: 28px; padding: 0 12px; font: inherit; font-size: 12px; }
 .gx-note { margin: 14px 0; padding: 12px 16px; border-radius: 10px; background: var(--surface-weak, #f5f6fa); line-height: 1.7; }
 .gx-note b { display: block; margin-bottom: 4px; font-size: 13px; color: var(--accent); }
 .gx-note p { margin: 0; }
+.gx-source { margin: 10px 0 14px; padding: 12px 16px; border: 1px dashed var(--border, #d9dce3); border-radius: 10px; font-size: 14px; color: var(--fg-muted); }
+.gx-source a { margin-left: 6px; color: var(--accent); font-weight: 600; }
 .gx-table td, .gx-table th { vertical-align: top; line-height: 1.6; }
 .gx-table code, .pt-text code, .gx-list code, .pt-parts code { padding: 1px 5px; border-radius: 4px; background: var(--bg-subtle); font: 0.9em var(--mono); }
 .gx-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--fg-muted); font-weight: 400; }

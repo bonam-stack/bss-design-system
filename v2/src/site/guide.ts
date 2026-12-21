@@ -33,7 +33,9 @@ export type Block =
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'h' | 'h4'; text: string }
   | { type: 'when'; title: string; use?: string[]; avoid?: { text: string; alt?: string }[] }
-  | { type: 'cards'; items: { tag: string; title: string; body: string[]; chip: string }[] };
+  | { type: 'cards'; items: { tag: string; title: string; body: string[]; chip: string }[] }
+  /** 목업 · 예시 화면 절: 본문 없이 원본 가이드의 그 절(pages/<page>.html#<anchor>)로 연결 */
+  | { type: 'source'; page: string; anchor: string };
 
 export interface GuideDoc extends GuideDocMeta {
   overview: Block[];

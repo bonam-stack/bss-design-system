@@ -108,6 +108,15 @@ function BlockView({ b }: { b: Block }): ReactNode {
       return <h4>{b.text}</h4>;
     case 'when':
       return <When use={b.use} avoid={b.avoid} useTitle={b.use ? b.title : undefined} avoidTitle={b.avoid ? b.title : undefined} />;
+    case 'source':
+      return (
+        <p className="gx-source">
+          예시 화면과 목업은 원본 가이드에서 확인합니다.{' '}
+          <a href={`${guideSource.url}pages/${b.page}.html${b.anchor ? `#${b.anchor}` : ''}`} target="_blank" rel="noopener">
+            원본 가이드에서 보기 ↗
+          </a>
+        </p>
+      );
   }
 }
 

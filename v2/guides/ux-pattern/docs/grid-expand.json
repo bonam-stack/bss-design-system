@@ -141,6 +141,16 @@
      "text": "기본 동작(정렬 · 필터 · 상태 처리)은 [테이블 블록 공통 정의](grid-basic-behavior.html)와 [일반목록](grid-board.html)을 따릅니다.\n행확장 조회는 일반 목록 기능(정렬 · 페이지네이션 · 전체보기)을 그대로 쓰면서, 위의 펼침 · 단일 오픈을 더합니다.\nLoading · Empty · Error 상태 처리도 테이블 블록 공통 정의를 따릅니다."
     }
    ]
+  },
+  {
+   "title": "실제 예시",
+   "blocks": [
+    {
+     "type": "source",
+     "page": "grid-expand",
+     "anchor": "실제-예시"
+    }
+   ]
   }
  ],
  "do": [

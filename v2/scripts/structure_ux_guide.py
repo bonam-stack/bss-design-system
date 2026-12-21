@@ -177,6 +177,16 @@ fix = lambda x: re.sub(r"([다요])\.(?=[^\s.,)\]”’\"0-9])", r"\1.\n", x)
 DROP_SECTIONS = ("실제 예시", "사용 예시", "적응형 시뮬레이션")
 # 탭이 있는 문서는 둘째 탭부터 절 제목 앞에 탭 이름이 붙는다 ("노드 UI · 실제 예시"). 예시 화면 소개 절("PC 예시")도 뺀다
 dropped = lambda t: re.sub(r"^[^·]{1,12} · ", "", t).startswith(DROP_SECTIONS) or re.fullmatch(r"\S{1,6} 예시", t) is not None
+# 뺀 예시 절은 본문 대신 원본 가이드의 그 절로 가는 링크로 남긴다 (목업 · 예시 화면은 원본에만 있다).
+# 원본의 절 주소: 탭 이름을 뗀 제목을 소문자 · 띄어쓰기 '-'로, 같은 제목이 또 나오면 '-2' '-3' (예: #실제-예시-2 · #pc-예시)
+example_anchor = lambda t: re.sub(r"\s+", "-", re.sub(r"^[^·]{1,12} · ", "", t).strip().lower())
+# 원본이 절에 따로 id를 단 문서 (release 20261218 목차에서 확인). 빈 값은 절 주소를 확인하지 못해 문서 첫머리로 연결
+EXAMPLE_ANCHOR = {
+    "adaptive": "simulation", "device-spec": "simulation", "intro-heuristics": "examples",
+    "fd-color-policy": "example", "grid-composite": "example", "layout-mobile": "example",
+    "std-file-download": "example", "std-target-customer": "example", "std-value-copy": "example",
+    "form-format-input": "",
+}
 NOTE_HEAD = re.compile(r"^(핵심 원칙|Why\?|이 사전을 읽는 법|참고|주의|유의 사항|유의사항|판단 기준|정리)(?=\S)")
 noise = lambda l: "새 탭에서 크게 보기" in l or "※ 예시 이미지" in l
 
@@ -336,11 +346,16 @@ def parse(doc, body):
     out = {"id": doc["id"], "title": doc["title"], "section": short(doc["section"]), "group": " › ".join(GROUP_RENAME.get(g, g) for g in doc["path"][1:-1]),
            "place": PLACE[short(doc["section"])], "lead": "\n".join(l for l in lead.strip().splitlines() if not noise(l)),
            "overview": [], "when": {"use": [], "avoid": []}, "sections": [], "do": [], "dont": [], "targets": TARGETS.get(doc["id"], [])}
+    seen = {}
     for sec in secs:
         title, _, rest = sec.partition("\n")
         title = title.strip()
         lines = rest.strip("\n").splitlines()
         if dropped(title):
+            a = example_anchor(title)
+            seen[a] = seen.get(a, 0) + 1
+            anchor = EXAMPLE_ANCHOR.get(doc["id"], a if seen[a] == 1 else f"{a}-{seen[a]}")
+            out["sections"].append({"title": title, "blocks": [{"type": "source", "page": doc["id"], "anchor": anchor}]})
             continue
         if title.startswith("Do / Don't"):
             cur = None
