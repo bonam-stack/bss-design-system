@@ -7,8 +7,8 @@ import type { CheckboxSelection } from '../../ds';
 import type { BadgeTone } from '../../ds/components/Badge';
 import { textStyle } from '../../ds/shared';
 
-/** 예시 한 장: 머리(이름 · 처음으로) + 화면(본문 · 옆 패널 · 위 레이어 · 토스트) */
-export function ExFrame({ title, onReset, children, side, layer, toast }: { title: string; onReset?: () => void; children: ReactNode; side?: ReactNode; layer?: ReactNode; toast?: string }) {
+/** 예시 한 장: 머리(이름 · 처음으로) + 장면 고르기(scenes, 화면 밖) + 화면(본문 · 옆 패널 · 위 레이어 · 토스트) */
+export function ExFrame({ title, onReset, children, scenes, side, layer, toast }: { title: string; onReset?: () => void; children: ReactNode; scenes?: ReactNode; side?: ReactNode; layer?: ReactNode; toast?: string }) {
   return (
     <figure className="gx-ex">
       <figcaption className="gx-ex-cap">
@@ -17,6 +17,7 @@ export function ExFrame({ title, onReset, children, side, layer, toast }: { titl
         </span>
         {onReset ? <Button type="text" appearance="base" label="처음으로" onClick={onReset} /> : null}
       </figcaption>
+      {scenes ? <div className="gx-ex-scenes">{scenes}</div> : null}
       <div className="gx-ex-screen">
         <div className="gx-ex-page">{children}</div>
         {side ? <div className="gx-ex-side">{side}</div> : null}

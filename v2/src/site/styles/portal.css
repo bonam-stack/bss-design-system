@@ -275,6 +275,7 @@ button.chip { height: 28px; padding: 0 12px; font: inherit; font-size: 12px; }
 .gx-ex-hint { margin: 0; font-size: 12px; line-height: 18px; color: var(--color-gray-600); }
 .gx-ex-table { border-top: 1px solid var(--color-gray-200); }
 .gx-ex-row > * { cursor: pointer; }
+.gx-ex-scenes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-bottom: var(--space-8); }
 .gx-ex-search { display: flex; gap: var(--space-8); align-items: center; }
 .gx-ex-cta { display: inline-flex; align-items: center; gap: var(--space-12); padding: 2px 2px 2px var(--space-12); border: 1px solid var(--color-gray-200); border-radius: var(--radius-9999); }
 .gx-ex-cond { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-8); background: var(--color-bg-neutral-faint); }
