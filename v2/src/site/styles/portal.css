@@ -261,6 +261,28 @@ button.chip { height: 28px; padding: 0 12px; font: inherit; font-size: 12px; }
 .gx-note p { margin: 0; }
 .gx-source { margin: 10px 0 14px; padding: 12px 16px; border: 1px dashed var(--border, #d9dce3); border-radius: 10px; font-size: 14px; color: var(--fg-muted); }
 .gx-source a { margin-left: 6px; color: var(--accent); font-weight: 600; }
+/* UX 패턴 가이드 「실제 예시」: DS 컴포넌트로 다시 그린 작은 업무 화면(src/site/examples). 화면 안 레이어 · 옆 패널은 화면 칸 안에만 뜬다 */
+.gx-ex { margin: 12px 0 8px; }
+.gx-ex-cap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-8); font-size: 13px; color: var(--color-gray-600); }
+.gx-ex-cap b { color: var(--color-gray-900); }
+.gx-ex-screen { position: relative; min-height: 540px; overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-12); background: var(--color-bg-base); }
+.gx-ex-page { display: grid; align-content: start; gap: var(--space-12); padding: var(--space-20); }
+.gx-ex-side { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; width: min(calc(var(--size-360) + var(--size-40)), 75%); display: flex; flex-direction: column; box-shadow: var(--shadow-large); }
+.gx-ex-side > * { flex: 1; min-height: 0; width: 100% !important; }
+.gx-ex-layer { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: var(--space-24); background: var(--color-bg-backdrop); }
+.gx-ex-toast { position: absolute; left: 50%; bottom: var(--space-20); z-index: 4; transform: translateX(-50%); }
+.gx-ex-note { margin: 6px 0 0; font-size: 12px; color: var(--color-gray-600); }
+.gx-ex-hint { margin: 0; font-size: 12px; line-height: 18px; color: var(--color-gray-600); }
+.gx-ex-table { border-top: 1px solid var(--color-gray-200); }
+.gx-ex-row > * { cursor: pointer; }
+.gx-ex-search { display: flex; gap: var(--space-8); align-items: center; }
+.gx-ex-cta { display: inline-flex; align-items: center; gap: var(--space-12); padding: 2px 2px 2px var(--space-12); border: 1px solid var(--color-gray-200); border-radius: var(--radius-9999); }
+.gx-ex-cond { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-8); background: var(--color-bg-neutral-faint); }
+.gx-ex-cond > :last-child { flex: 1; min-width: 0; }
+.gx-ex-body { min-height: 200px; border: 1px solid var(--color-gray-200); border-radius: var(--radius-8); }
+.gx-ex-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-8) var(--space-24); margin: 0; padding: var(--space-16); font-size: 14px; }
+.gx-ex-dl dt { color: var(--color-gray-600); }
+.gx-ex-dl dd { margin: 0; color: var(--color-gray-900); }
 .gx-table td, .gx-table th { vertical-align: top; line-height: 1.6; }
 .gx-table code, .pt-text code, .gx-list code, .pt-parts code { padding: 1px 5px; border-radius: 4px; background: var(--bg-subtle); font: 0.9em var(--mono); }
 .gx-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--fg-muted); font-weight: 400; }

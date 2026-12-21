@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Head } from '../ui';
 import { guideDoc, guideRoute, guideSource, inline, loadGuideDoc, shownDoc, guideRules } from '../guide';
 import type { Block, GuideDoc, Place } from '../guide';
+import { EXAMPLES } from '../examples';
 
 /** 문서의 i번째 권장 · 금지 규칙 코드 (structure.json의 rules는 문서의 Do · Don't 순서와 같다) */
 const ruleIdOf = (doc: string, kind: '권장' | '금지', i: number) => guideRules.filter((r) => r.doc === doc && r.kind === kind)[i]?.id;
@@ -108,15 +109,20 @@ function BlockView({ b }: { b: Block }): ReactNode {
       return <h4>{b.text}</h4>;
     case 'when':
       return <When use={b.use} avoid={b.avoid} useTitle={b.use ? b.title : undefined} avoidTitle={b.avoid ? b.title : undefined} />;
-    case 'source':
+    case 'source': {
+      const Ex = EXAMPLES[`${b.page}#${b.anchor}`];
       return (
-        <p className="gx-source">
-          예시 화면과 목업은 원본 가이드에서 확인합니다.{' '}
+        <>
+          {Ex ? <Ex /> : null}
+          <p className="gx-source">
+          {Ex ? '원본 목업은 원본 가이드에서 확인합니다.' : '예시 화면과 목업은 원본 가이드에서 확인합니다.'}{' '}
           <a href={`${guideSource.url}pages/${b.page}.html${b.anchor ? `#${b.anchor}` : ''}`} target="_blank" rel="noopener">
             원본 가이드에서 보기 ↗
           </a>
-        </p>
+          </p>
+        </>
       );
+    }
   }
 }
 
