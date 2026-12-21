@@ -25,7 +25,7 @@ catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf
 codes = {i["code"] for i in catalog["items"]}
 
 # ---------- 배치 ----------
-PLACE = {"UX 원칙": "start", "파운데이션": "foundations", "패턴": "patterns", "모듈": "blocks", "컴포넌트": "components", "가이드 활용": "governance", "유틸리티": None}
+PLACE = {"UX 원칙": "start", "파운데이션": "foundations", "패턴": "patterns", "모듈": "blocks", "블록": "blocks", "컴포넌트": "components", "가이드 활용": "governance", "유틸리티": None}
 short = lambda s: re.sub(r"\s*\(.*\)\s*$", "", s)
 
 # 문서 → 이 문서를 근거로 하는 카탈로그 항목 (레이아웃 l- · 블록 b- · 컴포넌트 c-)
@@ -50,7 +50,7 @@ TARGETS = {
     "node-flow-fail": ["l-node", "b-node"], "node-flow-reverse": ["l-node", "b-node"],
     "std-target-customer": ["b-search-general"], "std-text-search": ["c-search-field"],
     "mod-general-overview": ["l-general", "b-context-bar", "b-top", "b-callout", "b-search-general", "b-detail-info", "b-content"],
-    "search-conditions": ["b-search-general", "c-search-field", "c-date-field", "c-select"],
+    "search-conditions": ["b-search-general", "c-search-field", "c-date-picker", "c-select"],
     "layout-content": ["b-content", "b-action", "b-statusbar"], "search-detail": ["b-content", "c-filter-chip"],
     "grid-basic-behavior": ["b-table-basic", "b-table-big", "b-statusbar", "c-table-header", "c-table-cell"],
     "form-basic": ["c-text-field", "c-button"], "mod-split-content": ["l-columns", "b-content"],
@@ -59,12 +59,13 @@ TARGETS = {
     "popup": ["l-popup", "c-modal"], "view-full-popup": ["c-modal"],
     "layout-gnb": ["b-gnb"], "layout-lnb": ["b-lnb"],
     "layout-action": ["b-action", "b-actionbar", "c-button"], "layout-button-label": ["c-button"],
-    "ui-comp-input": ["c-text-field", "c-text-area", "c-password-field", "c-search-field", "c-select", "c-date-field", "c-checkbox", "c-radio", "c-radio-group", "c-filter-chip", "c-helper-text"],
-    "ui-comp-input-extended": ["c-text-field", "c-date-field"],
+    "ui-comp-input": ["c-text-field", "c-text-area", "c-password-field", "c-search-field", "c-select", "c-date-picker", "c-checkbox", "c-radio", "c-radio-group", "c-filter-chip", "c-helper-text"],
+    "ui-comp-input-extended": ["c-text-field", "c-date-picker"],
     "ui-comp-table": ["c-table-header", "c-table-cell", "c-pagination"],
     "ui-comp-list": [], "ui-comp-container": ["c-tabs", "c-divider", "c-modal"], "ui-comp-graph": [],
     "ui-comp-feedback": ["c-callout", "c-badge", "c-tag", "c-toast", "c-dialog", "c-helper-text"],
     "resp-dialog": ["c-dialog"], "resp-toast": ["c-toast"],
+    "ui-comp-pagination": ["c-pagination"], "ui-comp-divider": ["c-divider"],
 }
 for k, v in TARGETS.items():
     bad = [c for c in v if c not in codes]
@@ -174,6 +175,8 @@ fix = lambda x: re.sub(r"([다요])\.(?=[^\s.,)\]”’\"0-9])", r"\1.\n", x)
 
 # ---------- 본문 → 블록 ----------
 DROP_SECTIONS = ("실제 예시", "사용 예시", "적응형 시뮬레이션")
+# 탭이 있는 문서는 둘째 탭부터 절 제목 앞에 탭 이름이 붙는다 ("노드 UI · 실제 예시"). 예시 화면 소개 절("PC 예시")도 뺀다
+dropped = lambda t: re.sub(r"^[^·]{1,12} · ", "", t).startswith(DROP_SECTIONS) or re.fullmatch(r"\S{1,6} 예시", t) is not None
 NOTE_HEAD = re.compile(r"^(핵심 원칙|Why\?|이 사전을 읽는 법|참고|주의|유의 사항|유의사항|판단 기준|정리)(?=\S)")
 noise = lambda l: "새 탭에서 크게 보기" in l or "※ 예시 이미지" in l
 
@@ -244,6 +247,14 @@ def card_run(lines, i):
 def blocks_of(lines, doc_text=""):
     blocks, i, para = [], 0, []
     def flush():
+        # 콜아웃: "> **제목**" 다음 "> 글" 줄들 (v2.6 업데이트부터 이 형식으로 옮긴다). 제목이 없으면 글
+        if para and all(l.startswith(">") for l in para):
+            q = [l[1:].strip() for l in para]
+            m = re.fullmatch(r"\*\*(.+?)\*\*", q[0])
+            text = fix("\n".join(q[1:] if m else q).strip())
+            blocks.append({"type": "note", "title": m.group(1), "text": text} if m else {"type": "text", "text": text})
+            para.clear()
+            return
         if para:
             text = "\n".join(para).strip()
             m = NOTE_HEAD.match(text)
@@ -329,7 +340,7 @@ def parse(doc, body):
         title, _, rest = sec.partition("\n")
         title = title.strip()
         lines = rest.strip("\n").splitlines()
-        if title.startswith(DROP_SECTIONS):
+        if dropped(title):
             continue
         if title.startswith("Do / Don't"):
             cur = None

@@ -143,7 +143,7 @@
     "source": {
       "id": "ui-comp-input",
       "title": "일반 입력",
-      "release": "20261106"
+      "release": "20261218"
     },
     "sources": [
       {
@@ -261,12 +261,12 @@
     ],
     "related": [
       {
-        "name": "폼 유효성 체크 (Form Validation)",
+        "name": "폼 유효성 체크",
         "desc": "입력값 검증과 오류 표시",
         "file": "resp-form-validation"
       },
       {
-        "name": "빅 폼 (Big Form)",
+        "name": "빅 폼",
         "desc": "필수 미입력을 알리는 방식",
         "file": "form-big"
       }

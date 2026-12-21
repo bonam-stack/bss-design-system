@@ -1,8 +1,8 @@
 {
   "$description": "NEXT BSS UX Pattern Guide 문서 목록. scripts/split_ux_guide.py가 만든다. 본문은 같은 폴더의 <id>.md",
-  "title": "NEXT BSS · UX Pattern Guide (전체)",
-  "source": "https://mocks.caumuse.kr/release/20261106/",
-  "generated": "2026-11-17",
+  "title": "NEXT BSS · UX Pattern Guide (v2.6)",
+  "source": "https://mocks.caumuse.kr/release/20261218/",
+  "generated": "2026-12-21",
   "docs": [
     {
       "id": "intro-guide",
@@ -33,6 +33,17 @@
         "UX 점검 기준"
       ],
       "file": "pages/intro-heuristics.html"
+    },
+    {
+      "id": "ui-structure",
+      "title": "화면 구성 체계",
+      "section": "파운데이션 (Foundations)",
+      "path": [
+        "파운데이션 (Foundations)",
+        "앱 구조",
+        "화면 구성 체계"
+      ],
+      "file": "pages/ui-structure.html"
     },
     {
       "id": "device-spec",
@@ -101,6 +112,17 @@
       "file": "pages/msg-system.html"
     },
     {
+      "id": "fd-color-policy",
+      "title": "컬러 정책",
+      "section": "파운데이션 (Foundations)",
+      "path": [
+        "파운데이션 (Foundations)",
+        "앱 구조",
+        "컬러 정책"
+      ],
+      "file": "pages/fd-color-policy.html"
+    },
+    {
       "id": "layout-work",
       "title": "일반형 화면 구조",
       "section": "파운데이션 (Foundations)",
@@ -123,6 +145,17 @@
         "다단 구성"
       ],
       "file": "pages/layout-columns.html"
+    },
+    {
+      "id": "layout-home",
+      "title": "홈",
+      "section": "파운데이션 (Foundations)",
+      "path": [
+        "파운데이션 (Foundations)",
+        "화면 유형",
+        "홈"
+      ],
+      "file": "pages/layout-home.html"
     },
     {
       "id": "layout-node",
@@ -302,12 +335,12 @@
     },
     {
       "id": "grid-expand",
-      "title": "행확장 편집",
+      "title": "행확장 조회",
       "section": "패턴 (Patterns)",
       "path": [
         "패턴 (Patterns)",
         "편집",
-        "행확장 편집"
+        "행확장 조회"
       ],
       "file": "pages/grid-expand.html"
     },
@@ -324,7 +357,7 @@
     },
     {
       "id": "form-big",
-      "title": "빅 폼 (Big Form)",
+      "title": "빅 폼",
       "section": "패턴 (Patterns)",
       "path": [
         "패턴 (Patterns)",
@@ -335,7 +368,7 @@
     },
     {
       "id": "resp-form-validation",
-      "title": "폼 유효성 체크 (Form Validation)",
+      "title": "폼 유효성 체크",
       "section": "패턴 (Patterns)",
       "path": [
         "패턴 (Patterns)",
@@ -368,7 +401,7 @@
     },
     {
       "id": "resp-error-page",
-      "title": "전역 예외 화면 (Error Pages)",
+      "title": "전역 예외 화면",
       "section": "패턴 (Patterns)",
       "path": [
         "패턴 (Patterns)",
@@ -543,171 +576,182 @@
       "file": "pages/std-value-find.html"
     },
     {
-      "id": "mod-general-overview",
-      "title": "일반형 화면 모듈 개요",
-      "section": "모듈 (Modules)",
+      "id": "std-value-copy",
+      "title": "값 복사하기",
+      "section": "패턴 (Patterns)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "일반형 화면 모듈 개요"
+        "패턴 (Patterns)",
+        "표준 기능",
+        "값 복사하기"
+      ],
+      "file": "pages/std-value-copy.html"
+    },
+    {
+      "id": "mod-general-overview",
+      "title": "일반형 화면 블록 개요",
+      "section": "블록 (Blocks)",
+      "path": [
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "일반형 화면 블록 개요"
       ],
       "file": "pages/mod-general-overview.html"
     },
     {
       "id": "search-conditions",
-      "title": "조회조건 모듈",
-      "section": "모듈 (Modules)",
+      "title": "조회조건 블록",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "조회조건 모듈"
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "조회조건 블록"
       ],
       "file": "pages/search-conditions.html"
     },
     {
       "id": "layout-content",
       "title": "컨텐트 모듈 개요",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "컨텐트 모듈",
-        "컨텐트 모듈 개요"
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "컨텐트 블록",
+        "컨텐트 블록 개요"
       ],
       "file": "pages/layout-content.html"
     },
     {
       "id": "search-detail",
       "title": "컨텐트 유틸리티",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "컨텐트 모듈",
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "컨텐트 블록",
         "컨텐트 유틸리티"
       ],
       "file": "pages/search-detail.html"
     },
     {
       "id": "grid-basic-behavior",
-      "title": "테이블 모듈 공통 정의",
-      "section": "모듈 (Modules)",
+      "title": "테이블 블록 공통 정의",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "컨텐트 모듈",
-        "테이블 모듈 공통 정의"
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "컨텐트 블록",
+        "테이블 블록 공통 정의"
       ],
       "file": "pages/grid-basic-behavior.html"
     },
     {
       "id": "form-basic",
       "title": "입력 폼 모듈 공통 정의 (check and go)",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "컨텐트 모듈",
-        "입력 폼 모듈 공통 정의"
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "컨텐트 블록",
+        "입력 폼 블록 공통 정의"
       ],
       "file": "pages/form-basic.html"
     },
     {
       "id": "mod-split-content",
       "title": "분할 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "일반형 화면 모듈",
-        "컨텐트 모듈",
-        "분할 모듈"
+        "블록 (Blocks)",
+        "일반형 화면 블록",
+        "컨텐트 블록",
+        "분할 블록"
       ],
       "file": "pages/mod-split-content.html"
     },
     {
       "id": "node-comp-view",
       "title": "조회형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "조회형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "조회형 블록"
       ],
       "file": "pages/node-comp-view.html"
     },
     {
       "id": "node-comp-select",
       "title": "선택형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "선택형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "선택형 블록"
       ],
       "file": "pages/node-comp-select.html"
     },
     {
       "id": "node-comp-input",
       "title": "입력형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "입력형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "입력형 블록"
       ],
       "file": "pages/node-comp-input.html"
     },
     {
       "id": "node-comp-interaction",
       "title": "상호작용형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "상호작용형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "상호작용형 블록"
       ],
       "file": "pages/node-comp-interaction.html"
     },
     {
       "id": "node-comp-process",
       "title": "처리형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "처리형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "처리형 블록"
       ],
       "file": "pages/node-comp-process.html"
     },
     {
       "id": "node-comp-end",
       "title": "완결형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "완결형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "완결형 블록"
       ],
       "file": "pages/node-comp-end.html"
     },
     {
       "id": "node-comp-fixed",
       "title": "기능형 모듈",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "노드 모듈",
-        "기능형 모듈"
+        "블록 (Blocks)",
+        "노드 블록",
+        "기능형 블록"
       ],
       "file": "pages/node-comp-fixed.html"
     },
     {
       "id": "option-panel",
       "title": "사이드 패널",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "상세·처리 모듈",
+        "블록 (Blocks)",
+        "상세·처리 블록",
         "사이드 패널"
       ],
       "file": "pages/option-panel.html"
@@ -715,35 +759,68 @@
     {
       "id": "popup",
       "title": "상세 팝업",
-      "section": "모듈 (Modules)",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "상세·처리 모듈",
+        "블록 (Blocks)",
+        "상세·처리 블록",
         "상세 팝업"
       ],
       "file": "pages/popup.html"
     },
     {
-      "id": "view-full-popup",
-      "title": "전체 화면 팝업 (Full Page Popup)",
-      "section": "모듈 (Modules)",
+      "id": "utility-popup",
+      "title": "유틸리티 팝업",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "상세·처리 모듈",
+        "블록 (Blocks)",
+        "상세·처리 블록",
+        "유틸리티 팝업"
+      ],
+      "file": "pages/utility-popup.html"
+    },
+    {
+      "id": "view-full-popup",
+      "title": "전체 화면 팝업",
+      "section": "블록 (Blocks)",
+      "path": [
+        "블록 (Blocks)",
+        "상세·처리 블록",
         "전체 화면 팝업"
       ],
       "file": "pages/view-full-popup.html"
     },
     {
       "id": "view-transitions",
-      "title": "전체 화면 전환 (Full Page Transitions)",
-      "section": "모듈 (Modules)",
+      "title": "전체 화면 전환",
+      "section": "블록 (Blocks)",
       "path": [
-        "모듈 (Modules)",
-        "상세·처리 모듈",
+        "블록 (Blocks)",
+        "상세·처리 블록",
         "전체 화면 전환"
       ],
       "file": "pages/view-transitions.html"
+    },
+    {
+      "id": "home-comp",
+      "title": "홈 전용 블록",
+      "section": "블록 (Blocks)",
+      "path": [
+        "블록 (Blocks)",
+        "홈 블록",
+        "홈 전용 블록"
+      ],
+      "file": "pages/home-comp.html"
+    },
+    {
+      "id": "widget-board",
+      "title": "위젯 보드 블록",
+      "section": "블록 (Blocks)",
+      "path": [
+        "블록 (Blocks)",
+        "홈 블록",
+        "위젯 보드 블록"
+      ],
+      "file": "pages/widget-board.html"
     },
     {
       "id": "layout-gnb",
@@ -812,6 +889,28 @@
       "file": "pages/ui-comp-input-extended.html"
     },
     {
+      "id": "form-format-input",
+      "title": "형식 입력",
+      "section": "컴포넌트 (Components)",
+      "path": [
+        "컴포넌트 (Components)",
+        "입력",
+        "형식 입력"
+      ],
+      "file": "pages/form-format-input.html"
+    },
+    {
+      "id": "ui-comp-autocomplete-osk",
+      "title": "자동완성 · 가상 키보드 대응",
+      "section": "컴포넌트 (Components)",
+      "path": [
+        "컴포넌트 (Components)",
+        "입력",
+        "자동완성 · 가상 키보드 대응"
+      ],
+      "file": "pages/ui-comp-autocomplete-osk.html"
+    },
+    {
       "id": "ui-comp-table",
       "title": "테이블",
       "section": "컴포넌트 (Components)",
@@ -820,6 +919,16 @@
         "테이블"
       ],
       "file": "pages/ui-comp-table.html"
+    },
+    {
+      "id": "ui-comp-pagination",
+      "title": "페이지네이션",
+      "section": "컴포넌트 (Components)",
+      "path": [
+        "컴포넌트 (Components)",
+        "페이지네이션"
+      ],
+      "file": "pages/ui-comp-pagination.html"
     },
     {
       "id": "ui-comp-list",
@@ -840,6 +949,26 @@
         "컨테이너"
       ],
       "file": "pages/ui-comp-container.html"
+    },
+    {
+      "id": "ui-comp-divider",
+      "title": "구분선",
+      "section": "컴포넌트 (Components)",
+      "path": [
+        "컴포넌트 (Components)",
+        "구분선"
+      ],
+      "file": "pages/ui-comp-divider.html"
+    },
+    {
+      "id": "ui-comp-bottom-sheet",
+      "title": "바텀 시트",
+      "section": "컴포넌트 (Components)",
+      "path": [
+        "컴포넌트 (Components)",
+        "바텀 시트"
+      ],
+      "file": "pages/ui-comp-bottom-sheet.html"
     },
     {
       "id": "ui-comp-graph",
@@ -864,7 +993,7 @@
     },
     {
       "id": "resp-dialog",
-      "title": "확인·경고 다이얼로그 (Dialog & Alert)",
+      "title": "확인·경고 다이얼로그",
       "section": "컴포넌트 (Components)",
       "path": [
         "컴포넌트 (Components)",
@@ -875,7 +1004,7 @@
     },
     {
       "id": "resp-toast",
-      "title": "토스트·스낵바 (Toast & Snackbar)",
+      "title": "토스트·스낵바",
       "section": "컴포넌트 (Components)",
       "path": [
         "컴포넌트 (Components)",

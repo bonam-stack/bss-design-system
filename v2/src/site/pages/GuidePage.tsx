@@ -9,7 +9,7 @@ import type { Block, GuideDoc, Place } from '../guide';
 /** 문서의 i번째 권장 · 금지 규칙 코드 (structure.json의 rules는 문서의 Do · Don't 순서와 같다) */
 const ruleIdOf = (doc: string, kind: '권장' | '금지', i: number) => guideRules.filter((r) => r.doc === doc && r.kind === kind)[i]?.id;
 
-export const PLACE_LABEL: Record<Place, string> = { start: 'UX 가이드라인 · 원칙', foundations: 'UX 가이드라인 · 화면 구조', patterns: 'UX 가이드라인 · 화면 가이드', blocks: 'Blocks · 모듈 정의', components: 'Components', governance: '거버넌스' };
+export const PLACE_LABEL: Record<Place, string> = { start: 'UX 가이드라인 · 원칙', foundations: 'UX 가이드라인 · 화면 구조', patterns: 'UX 가이드라인 · 화면 가이드', blocks: 'Blocks · 블록 정의', components: 'Components', governance: '거버넌스' };
 
 const Html = ({ as: Tag = 'span', text, className }: { as?: 'span' | 'p' | 'li' | 'td' | 'th'; text: string; className?: string }) => <Tag className={className} dangerouslySetInnerHTML={{ __html: inline(text) }} />;
 

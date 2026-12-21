@@ -44,7 +44,7 @@
    "blocks": [
     {
      "type": "text",
-     "text": "일반목록은 [컨텐트 모듈 개요](layout-content.html)의 컨텐트 영역 안에 놓이는 기본 목록으로, 위→아래로 다음 네 부분으로 이루어집니다."
+     "text": "일반목록은 [컨텐트 블록 개요](layout-content.html)의 컨텐트 영역 안에 놓이는 기본 목록으로, 위→아래로 다음 네 부분으로 이루어집니다."
     },
     {
      "type": "parts",
@@ -78,7 +78,7 @@
    "blocks": [
     {
      "type": "text",
-     "text": "목록 표는 공통으로 다음 동작과 상태를 갖춥니다.\n상태별 처리(Loading · Empty · Error)의 세부 규칙은 [테이블 모듈 공통 정의](grid-basic-behavior.html)를 따릅니다."
+     "text": "목록 표는 공통으로 다음 동작과 상태를 갖춥니다.\n상태별 처리(Loading · Empty · Error)의 세부 규칙은 [테이블 블록 공통 정의](grid-basic-behavior.html)를 따릅니다."
     },
     {
      "type": "list",

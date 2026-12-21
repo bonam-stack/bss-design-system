@@ -56,7 +56,7 @@ export function sections(role: Role): Section[] {
     // 홈(개요 · 업데이트)은 위쪽 메뉴에 두지 않는다: 로고를 누르면 개요, 버전을 누르면 업데이트
     ['home', '홈', [['overview', '개요'], ['updates', '업데이트']]],
     // 메뉴 (v2 · BSS DS 포털 사이트맵): DS라이브러리 → SB라이브러리 → 거버넌스 → Workboard. 홈은 로고
-    // 가이드 문서는 다루는 대상 옆에 둔다: 컴포넌트 가이드 · 사용 예시는 컴포넌트 문서 안, 모듈 정의는 블록 옆
+    // 가이드 문서는 다루는 대상 옆에 둔다: 컴포넌트 가이드 · 사용 예시는 컴포넌트 문서 안, 블록 정의는 블록 옆
     [
       'dslib',
       'DS라이브러리',
@@ -89,7 +89,7 @@ export function sections(role: Role): Section[] {
         // 블록 (DS library): 코어 블록 · 블록. 안은 블록 성격(화면 머리 · 조회조건 …)으로 나눈다
         ['blocks', '전체', '블록'],
         ...P.byBlockType(I.filter((i) => i.kind === 'block' && !P.isSb(i))).map((i): NavItem => [i.code, i.name, `블록 › ${P.blockType(i)}`]),
-        ...guideItems('blocks', (g) => `블록 › 모듈 정의${g ? ` › ${g}` : ''}`),
+        ...guideItems('blocks', (g) => `블록 › 블록 정의${g ? ` › ${g}` : ''}`),
         ['', '준비 중', '레이아웃'],
       ],
     ],

@@ -1,7 +1,7 @@
 {
  "$description": "UX 패턴 가이드를 포털 구조로 나눈 결과. scripts/structure_ux_guide.py가 만든다. 문서 본문 구조는 docs/<id>.json",
- "source": "https://mocks.caumuse.kr/release/20261106/",
- "generated": "2026-11-17",
+ "source": "https://mocks.caumuse.kr/release/20261218/",
+ "generated": "2026-12-21",
  "docs": [
   {
    "id": "intro-guide",
@@ -77,6 +77,21 @@
    "lead": "화면마다 맞는 점검표를 만드는 방법입니다."
   },
   {
+   "id": "ui-structure",
+   "title": "화면 구성 체계",
+   "section": "파운데이션",
+   "group": "구조",
+   "place": "foundations",
+   "targets": [],
+   "links": [
+    "grid-board",
+    "grid-inline",
+    "layout-layer",
+    "layout-node"
+   ],
+   "lead": "화면을 설명할 때 쓰는 단위와 규칙을 정합니다."
+  },
+  {
    "id": "device-spec",
    "title": "디바이스 정책",
    "section": "파운데이션",
@@ -85,7 +100,9 @@
    "targets": [],
    "links": [
     "layout-common",
-    "layout-mobile"
+    "layout-mobile",
+    "ws-multi-screen",
+    "ws-window-detach"
    ],
    "lead": "모든 화면 설계의 기준이 되는 지원 디바이스와 대응 방식을 정의합니다."
   },
@@ -115,7 +132,6 @@
     "b-context-bar"
    ],
    "links": [
-    "device-spec",
     "layout-mobile",
     "layout-work"
    ],
@@ -130,12 +146,17 @@
    "targets": [],
    "links": [
     "device-spec",
+    "grid-basic-behavior",
     "grid-fullview",
     "layout-common",
     "layout-gnb",
     "layout-lnb",
     "layout-node",
-    "layout-work"
+    "layout-work",
+    "ws-multi-screen",
+    "ws-shortcuts",
+    "ws-split-view",
+    "ws-window-detach"
    ],
    "lead": "모바일 앱의 모든 화면이 따르는 기본 화면 틀과 폭 대응 방식입니다."
   },
@@ -160,6 +181,8 @@
     "popup",
     "resp-dialog",
     "resp-toast",
+    "ui-comp-autocomplete-osk",
+    "utility-popup",
     "view-full-popup",
     "view-transitions",
     "work-composition"
@@ -179,6 +202,7 @@
     "c-helper-text"
    ],
    "links": [
+    "fd-color-policy",
     "layout-layer",
     "resp-dialog",
     "resp-error-page",
@@ -186,6 +210,37 @@
     "work-connect"
    ],
    "lead": "화면에 뜨는 피드백을 화면상단 · 화면하단 · 알림 세 곳으로 나누고, 곳마다의 위계와 상태별 컬러를 규정합니다."
+  },
+  {
+   "id": "fd-color-policy",
+   "title": "컬러 정책",
+   "section": "파운데이션",
+   "group": "구조",
+   "place": "foundations",
+   "targets": [],
+   "links": [
+    "form-file-upload",
+    "grid-basic-behavior",
+    "grid-composite",
+    "grid-expand",
+    "layout-action",
+    "layout-lnb",
+    "layout-node",
+    "msg-system",
+    "node-comp-end",
+    "node-comp-view",
+    "node-flow-seq",
+    "option-panel",
+    "resp-error-page",
+    "resp-form-validation",
+    "resp-toast",
+    "search-detail",
+    "std-text-search",
+    "ui-comp-feedback",
+    "ui-comp-graph",
+    "ui-comp-table"
+   ],
+   "lead": "화면의 색은 다섯 가지 키 하나로 정합니다."
   },
   {
    "id": "layout-work",
@@ -210,7 +265,7 @@
     "view-transitions",
     "work-composition"
    ],
-   "lead": "조회조건 → 상세정보 → 컨텐트 모듈로 이어지는 일반 업무 화면의 표준 수직 구조입니다."
+   "lead": "조회조건 → 상세정보 → 컨텐트 블록으로 이어지는 일반 업무 화면의 표준 수직 구조입니다."
   },
   {
    "id": "layout-columns",
@@ -223,14 +278,36 @@
     "b-content"
    ],
    "links": [
+    "grid-basic-behavior",
     "layout-content",
     "layout-work",
     "option-panel",
     "popup",
     "search-conditions",
-    "view-full-popup"
+    "view-full-popup",
+    "work-composition"
    ],
    "lead": "단을 몇 개, 어떤 폭으로 나눌지 정합니다."
+  },
+  {
+   "id": "layout-home",
+   "title": "홈",
+   "section": "파운데이션",
+   "group": "화면 유형",
+   "place": "foundations",
+   "targets": [],
+   "links": [
+    "home-comp",
+    "layout-common",
+    "layout-lnb",
+    "layout-node",
+    "layout-special",
+    "layout-work",
+    "widget-board",
+    "work-connect",
+    "ws-split-view"
+   ],
+   "lead": "로그인한 사용자에게 오늘 할 일과 알아야 할 일을 보여 주고, 각 업무로 바로 들어가게 하는 화면입니다."
   },
   {
    "id": "layout-node",
@@ -245,13 +322,17 @@
     "b-actionbar"
    ],
    "links": [
+    "fd-color-policy",
     "layout-layer",
+    "layout-mobile",
     "layout-special",
     "layout-work",
+    "node-flow-seq",
     "resp-toast",
+    "widget-board",
     "work-composition"
    ],
-   "lead": "절차형 업무를 노드라는 UX 수단으로 처리하는 업무 레이아웃입니다."
+   "lead": "PC 앱의 노드형 화면입니다."
   },
   {
    "id": "layout-special",
@@ -278,9 +359,12 @@
    "place": "foundations",
    "targets": [],
    "links": [
+    "layout-layer",
     "resp-dialog",
+    "resp-permission",
     "resp-toast",
-    "work-connect"
+    "work-connect",
+    "ws-window-detach"
    ],
    "lead": "넓은 화면에서 두 업무를 나란히 두고 쓰는 방식을 규정합니다."
   },
@@ -309,6 +393,7 @@
    "targets": [],
    "links": [
     "layout-gnb",
+    "utility-popup",
     "ws-multi-screen",
     "ws-split-view"
    ],
@@ -322,7 +407,9 @@
    "place": "foundations",
    "targets": [],
    "links": [
+    "layout-gnb",
     "layout-layer",
+    "node-flow-reverse",
     "resp-masking"
    ],
    "lead": "반복하는 동작을 키보드로 바로 실행하게 하는 단축키의 그룹과 배정, 제한하는 키를 규정합니다."
@@ -362,7 +449,6 @@
     "resp-dialog",
     "resp-permission",
     "resp-toast",
-    "search-conditions",
     "work-composition"
    ],
    "lead": "각각 분절된 업무를 잇는 두 기능을 규정합니다."
@@ -524,7 +610,7 @@
   },
   {
    "id": "grid-expand",
-   "title": "행확장 편집",
+   "title": "행확장 조회",
    "section": "패턴",
    "group": "편집",
    "place": "patterns",
@@ -534,10 +620,12 @@
    "links": [
     "grid-basic-behavior",
     "grid-board",
+    "grid-composite",
     "layout-content",
-    "option-panel"
+    "option-panel",
+    "popup"
    ],
-   "lead": "목록의 행을 클릭하면 그 아래로 상세 영역이 아코디언처럼 펼쳐져, 화면 이동 없이 같은 자리에서 상세를 확인·편집하는 Master-Detail 표 패턴입니다."
+   "lead": "목록의 행을 클릭하면 그 아래로 상세 영역이 아코디언처럼 펼쳐져, 화면 이동 없이 같은 자리에서 상세를 확인하는 Master-Detail 표 패턴입니다."
   },
   {
    "id": "grid-dnd-sort",
@@ -559,7 +647,7 @@
   },
   {
    "id": "form-big",
-   "title": "빅 폼 (Big Form)",
+   "title": "빅 폼",
    "section": "패턴",
    "group": "편집",
    "place": "patterns",
@@ -569,17 +657,19 @@
    ],
    "links": [
     "form-basic",
+    "grid-basic-behavior",
     "grid-inline",
+    "layout-content",
     "layout-node",
     "option-panel",
     "search-conditions",
     "ui-comp-input-extended"
    ],
-   "lead": "폼 그룹이 여럿이고 조건부 연동이 많은 대형 입력을, 기본 폼의 원리를 유지한 채 한 화면에서 다루는 패턴입니다."
+   "lead": "입력 항목이 많거나 한 항목의 입력량이 많은 대형 입력을, 기본 폼의 원리를 유지한 채 한 화면에서 다루는 패턴입니다."
   },
   {
    "id": "resp-form-validation",
-   "title": "폼 유효성 체크 (Form Validation)",
+   "title": "폼 유효성 체크",
    "section": "패턴",
    "group": "응답·예외",
    "place": "patterns",
@@ -592,8 +682,10 @@
    "links": [
     "form-basic",
     "grid-excel-upload",
+    "layout-action",
     "layout-node",
     "node-comp-input",
+    "node-flow-fail",
     "resp-dialog",
     "resp-error-page",
     "resp-toast"
@@ -632,13 +724,14 @@
   },
   {
    "id": "resp-error-page",
-   "title": "전역 예외 화면 (Error Pages)",
+   "title": "전역 예외 화면",
    "section": "패턴",
    "group": "응답·예외",
    "place": "patterns",
    "targets": [],
    "links": [
     "layout-common",
+    "msg-system",
     "resp-dialog",
     "resp-form-validation",
     "resp-toast"
@@ -810,11 +903,12 @@
    "targets": [],
    "links": [
     "grid-excel-upload",
+    "layout-layer",
     "layout-node",
     "node-comp-input",
     "resp-form-validation"
    ],
-   "lead": "### 파일·이미지 첨부"
+   "lead": "문서와 이미지를 개별 파일로 첨부하는 패턴입니다."
   },
   {
    "id": "grid-excel-upload",
@@ -858,7 +952,6 @@
     "grid-excel-upload",
     "integration-ux",
     "layout-button-label",
-    "msg-system",
     "resp-masking",
     "resp-permission"
    ],
@@ -880,7 +973,7 @@
     "search-detail",
     "view-transitions"
    ],
-   "lead": "컨텐트 모듈 하나 안에서 글자를 찾아 그 위치를 표시하는 표준 기능입니다."
+   "lead": "컨텐트 블록 하나 안에서 글자를 찾아 그 위치를 표시하는 표준 기능입니다."
   },
   {
    "id": "std-value-find",
@@ -909,10 +1002,23 @@
    "lead": "조직 · 사용자 · 코드 · 상품처럼 정해진 데이터 중 하나를 검색해 입력란에 지정하는 방식을 규정합니다."
   },
   {
+   "id": "std-value-copy",
+   "title": "값 복사하기",
+   "section": "패턴",
+   "group": "표준 기능",
+   "place": "patterns",
+   "targets": [],
+   "links": [
+    "resp-masking",
+    "resp-toast"
+   ],
+   "lead": "화면에 표시된 값을 아이콘 한 번으로 복사하는 표준 기능을 규정합니다."
+  },
+  {
    "id": "mod-general-overview",
-   "title": "일반형 화면 모듈 개요",
-   "section": "모듈",
-   "group": "일반형 화면 모듈",
+   "title": "일반형 화면 블록 개요",
+   "section": "블록",
+   "group": "일반형 화면 블록",
    "place": "blocks",
    "targets": [
     "l-general",
@@ -924,38 +1030,39 @@
     "b-content"
    ],
    "links": [
+    "layout-button-label",
     "layout-content",
     "layout-node",
     "layout-work",
     "search-conditions"
    ],
-   "lead": "일반형 화면에 놓이는 모듈의 역할과 생김새를 정의합니다."
+   "lead": "일반형 화면에 놓이는 블록의 역할과 생김새를 정의합니다."
   },
   {
    "id": "search-conditions",
-   "title": "조회조건 모듈",
-   "section": "모듈",
-   "group": "일반형 화면 모듈",
+   "title": "조회조건 블록",
+   "section": "블록",
+   "group": "일반형 화면 블록",
    "place": "blocks",
    "targets": [
     "b-search-general",
     "c-search-field",
-    "c-date-field",
+    "c-date-picker",
     "c-select"
    ],
    "links": [
     "resp-form-validation",
     "search-detail",
     "std-target-customer",
-    "work-connect"
+    "std-value-find"
    ],
-   "lead": "업무 화면이 다룰 업무 대상을 지정하는 화면 최상단 모듈입니다."
+   "lead": "업무 화면이 다룰 업무 대상을 지정하는 화면 최상단 블록입니다."
   },
   {
    "id": "layout-content",
    "title": "컨텐트 모듈 개요",
-   "section": "모듈",
-   "group": "일반형 화면 모듈 › 컨텐트 모듈",
+   "section": "블록",
+   "group": "일반형 화면 블록 › 컨텐트 블록",
    "place": "blocks",
    "targets": [
     "b-content",
@@ -968,13 +1075,13 @@
     "mod-general-overview",
     "search-detail"
    ],
-   "lead": "일반형 화면 최하단에 놓이는 컨텐트 모듈의 내부 구조 규정입니다."
+   "lead": "일반형 화면 최하단에 놓이는 컨텐트 블록의 내부 구조 규정입니다."
   },
   {
    "id": "search-detail",
    "title": "컨텐트 유틸리티",
-   "section": "모듈",
-   "group": "일반형 화면 모듈 › 컨텐트 모듈",
+   "section": "블록",
+   "group": "일반형 화면 블록 › 컨텐트 블록",
    "place": "blocks",
    "targets": [
     "b-content",
@@ -983,15 +1090,16 @@
    "links": [
     "mod-general-overview",
     "resp-form-validation",
-    "search-conditions"
+    "search-conditions",
+    "std-value-find"
    ],
-   "lead": "컨텐트 모듈 맨 위에서 그 모듈 하나의 조회 · 표기 조건을 조정하는 도구 줄입니다."
+   "lead": "컨텐트 블록 맨 위에서 그 블록 하나의 조회 · 표기 조건을 조정하는 도구 줄입니다."
   },
   {
    "id": "grid-basic-behavior",
-   "title": "테이블 모듈 공통 정의",
-   "section": "모듈",
-   "group": "일반형 화면 모듈 › 컨텐트 모듈",
+   "title": "테이블 블록 공통 정의",
+   "section": "블록",
+   "group": "일반형 화면 블록 › 컨텐트 블록",
    "place": "blocks",
    "targets": [
     "b-table-basic",
@@ -1001,23 +1109,33 @@
     "c-table-cell"
    ],
    "links": [
+    "form-basic",
     "grid-biggrid",
     "grid-board",
     "grid-fullview",
     "grid-group",
     "grid-inline",
     "grid-tree",
+    "layout-action",
+    "layout-button-label",
+    "layout-layer",
+    "layout-node",
     "msg-system",
     "option-panel",
-    "resp-toast"
+    "resp-dialog",
+    "resp-toast",
+    "search-detail",
+    "std-text-search",
+    "ui-comp-feedback",
+    "ui-comp-pagination"
    ],
-   "lead": "테이블이 조회 흐름에 따라 어떻게 반응하는지 정한 공통 규칙입니다."
+   "lead": "PC 앱의 테이블입니다."
   },
   {
    "id": "form-basic",
    "title": "입력 폼 모듈 공통 정의 (check and go)",
-   "section": "모듈",
-   "group": "일반형 화면 모듈 › 컨텐트 모듈",
+   "section": "블록",
+   "group": "일반형 화면 블록 › 컨텐트 블록",
    "place": "blocks",
    "targets": [
     "c-text-field",
@@ -1032,8 +1150,8 @@
   {
    "id": "mod-split-content",
    "title": "분할 모듈",
-   "section": "모듈",
-   "group": "일반형 화면 모듈 › 컨텐트 모듈",
+   "section": "블록",
+   "group": "일반형 화면 블록 › 컨텐트 블록",
    "place": "blocks",
    "targets": [
     "l-columns",
@@ -1047,20 +1165,20 @@
   {
    "id": "node-comp-view",
    "title": "조회형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node"
    ],
    "links": [],
-   "lead": "특정 정보를 조회해 사용자에게 인지시키는 노드 모듈입니다."
+   "lead": "특정 정보를 조회해 사용자에게 인지시키는 노드 블록입니다."
   },
   {
    "id": "node-comp-select",
    "title": "선택형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node",
@@ -1068,13 +1186,13 @@
     "c-checkbox"
    ],
    "links": [],
-   "lead": "값을 고르게 하고 그 결과를 바로 보여 주는 노드 모듈입니다."
+   "lead": "값을 고르게 하고 그 결과를 바로 보여 주는 노드 블록입니다."
   },
   {
    "id": "node-comp-input",
    "title": "입력형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node",
@@ -1085,37 +1203,37 @@
     "grid-inline",
     "resp-form-validation"
    ],
-   "lead": "사용자에게서 값을 받아 저장하는 노드 모듈입니다."
+   "lead": "사용자에게서 값을 받아 저장하는 노드 블록입니다."
   },
   {
    "id": "node-comp-interaction",
    "title": "상호작용형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node"
    ],
    "links": [],
-   "lead": "상담사와 고객이 주고받아야 진행되는 노드 모듈입니다."
+   "lead": "상담사와 고객이 주고받아야 진행되는 노드 블록입니다."
   },
   {
    "id": "node-comp-process",
    "title": "처리형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node"
    ],
    "links": [],
-   "lead": "시스템이 작업을 처리하는 과정을 사용자에게 인지시키는 노드 모듈입니다."
+   "lead": "시스템이 작업을 처리하는 과정을 사용자에게 인지시키는 노드 블록입니다."
   },
   {
    "id": "node-comp-end",
    "title": "완결형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node"
@@ -1123,13 +1241,13 @@
    "links": [
     "node-flow-fail"
    ],
-   "lead": "업무를 종료하거나 중단하고, 이어질 조치를 안내하는 노드 모듈입니다."
+   "lead": "업무를 종료하거나 중단하고, 이어질 조치를 안내하는 노드 블록입니다."
   },
   {
    "id": "node-comp-fixed",
    "title": "기능형 모듈",
-   "section": "모듈",
-   "group": "노드 모듈",
+   "section": "블록",
+   "group": "노드 블록",
    "place": "blocks",
    "targets": [
     "b-node",
@@ -1139,13 +1257,13 @@
     "node-comp-end",
     "resp-dialog"
    ],
-   "lead": "규격이 하나로 굳어 조합을 바꿔도 형태가 달라지지 않는 노드 모듈입니다."
+   "lead": "규격이 하나로 굳어 조합을 바꿔도 형태가 달라지지 않는 노드 블록입니다."
   },
   {
    "id": "option-panel",
    "title": "사이드 패널",
-   "section": "모듈",
-   "group": "상세·처리 모듈",
+   "section": "블록",
+   "group": "상세·처리 블록",
    "place": "blocks",
    "targets": [],
    "links": [
@@ -1154,6 +1272,9 @@
     "layout-columns",
     "popup",
     "search-conditions",
+    "std-address",
+    "std-target-customer",
+    "std-value-find",
     "view-full-popup"
    ],
    "lead": "패널이 어떻게 생겼고 어떤 상태를 갖는지 정합니다."
@@ -1161,49 +1282,104 @@
   {
    "id": "popup",
    "title": "상세 팝업",
-   "section": "모듈",
-   "group": "상세·처리 모듈",
+   "section": "블록",
+   "group": "상세·처리 블록",
    "place": "blocks",
    "targets": [
     "l-popup",
     "c-modal"
    ],
    "links": [
+    "grid-fullview",
+    "layout-action",
     "option-panel",
+    "resp-dialog",
+    "utility-popup",
     "view-full-popup",
     "work-composition"
    ],
    "lead": "지금 화면 위에 작은 창을 띄워 보조 정보를 보여 주거나 가벼운 작업을 처리하는 패턴입니다."
   },
   {
+   "id": "utility-popup",
+   "title": "유틸리티 팝업",
+   "section": "블록",
+   "group": "상세·처리 블록",
+   "place": "blocks",
+   "targets": [],
+   "links": [
+    "layout-layer",
+    "layout-lnb",
+    "popup",
+    "ws-window-detach"
+   ],
+   "lead": "업무 중 곁에 두고 쓰는 도구를 메인 화면과 별개의 창으로 띄우는 팝업입니다."
+  },
+  {
    "id": "view-full-popup",
-   "title": "전체 화면 팝업 (Full Page Popup)",
-   "section": "모듈",
-   "group": "상세·처리 모듈",
+   "title": "전체 화면 팝업",
+   "section": "블록",
+   "group": "상세·처리 블록",
    "place": "blocks",
    "targets": [
     "c-modal"
    ],
    "links": [
+    "grid-fullview",
+    "layout-action",
     "layout-content",
+    "layout-node",
+    "layout-work",
     "option-panel"
    ],
    "lead": "딤으로 뒤 화면을 막는 고정 팝업이되, 화면 거의 전체를 덮는 크기로 여는 팝업입니다."
   },
   {
    "id": "view-transitions",
-   "title": "전체 화면 전환 (Full Page Transitions)",
-   "section": "모듈",
-   "group": "상세·처리 모듈",
+   "title": "전체 화면 전환",
+   "section": "블록",
+   "group": "상세·처리 블록",
    "place": "blocks",
    "targets": [],
    "links": [
+    "grid-basic-behavior",
     "layout-action",
+    "layout-columns",
+    "layout-content",
+    "layout-work",
     "option-panel",
     "popup",
     "view-full-popup"
    ],
    "lead": "목록에서 항목을 선택하면 본문이 상세 화면으로 바뀌는 전체 화면 전환입니다."
+  },
+  {
+   "id": "home-comp",
+   "title": "홈 전용 블록",
+   "section": "블록",
+   "group": "홈 블록",
+   "place": "blocks",
+   "targets": [],
+   "links": [
+    "layout-home",
+    "layout-lnb",
+    "mod-general-overview",
+    "widget-board"
+   ],
+   "lead": "홈에서만 쓰는 블록입니다."
+  },
+  {
+   "id": "widget-board",
+   "title": "위젯 보드 블록",
+   "section": "블록",
+   "group": "홈 블록",
+   "place": "blocks",
+   "targets": [],
+   "links": [
+    "adaptive",
+    "layout-work"
+   ],
+   "lead": "위젯을 놓는 바탕 블록입니다."
   },
   {
    "id": "layout-gnb",
@@ -1215,9 +1391,12 @@
     "b-gnb"
    ],
    "links": [
+    "layout-mobile",
+    "resp-dialog",
+    "resp-masking",
     "work-connect"
    ],
-   "lead": "사용자가 진행 중인 업무를 한 줄에 모아 두는 상단 영역입니다."
+   "lead": "PC 앱의 GNB입니다."
   },
   {
    "id": "layout-lnb",
@@ -1230,9 +1409,11 @@
    ],
    "links": [
     "layout-common",
-    "resp-permission"
+    "layout-mobile",
+    "resp-permission",
+    "utility-popup"
    ],
-   "lead": "화면 왼쪽에 고정되어 업무를 찾고 진행하는 데 쓰는 것과 사용자 자신에 관한 것을 담는 영역입니다."
+   "lead": "화면 왼쪽(모바일 앱은 화면 하단)에 고정되어 업무를 찾고 진행하는 데 쓰는 것과 사용자 자신에 관한 것을 담는 영역입니다."
   },
   {
    "id": "layout-action",
@@ -1256,8 +1437,7 @@
     "node-comp-process",
     "node-comp-select",
     "node-comp-view",
-    "resp-dialog",
-    "view-transitions"
+    "resp-dialog"
    ],
    "lead": "조회·목록 화면에서 버튼이 놓이는 자리와 묶는 방법입니다."
   },
@@ -1271,7 +1451,11 @@
     "c-button"
    ],
    "links": [
+    "grid-basic-behavior",
     "layout-action",
+    "std-value-copy",
+    "std-value-find",
+    "utility-popup",
     "view-transitions"
    ],
    "lead": "버튼에 무엇이라 쓰고 어떤 아이콘을 붙이는지 정의합니다."
@@ -1288,7 +1472,7 @@
     "c-password-field",
     "c-search-field",
     "c-select",
-    "c-date-field",
+    "c-date-picker",
     "c-checkbox",
     "c-radio",
     "c-radio-group",
@@ -1297,8 +1481,11 @@
    ],
    "links": [
     "form-big",
+    "form-format-input",
     "resp-form-validation",
-    "search-conditions"
+    "search-conditions",
+    "std-value-copy",
+    "ui-comp-autocomplete-osk"
    ],
    "lead": "값을 선택하거나 입력하는 UI 컴포넌트를 규정합니다."
   },
@@ -1310,7 +1497,7 @@
    "place": "components",
    "targets": [
     "c-text-field",
-    "c-date-field"
+    "c-date-picker"
    ],
    "links": [
     "grid-composite",
@@ -1320,11 +1507,42 @@
     "option-panel",
     "std-address",
     "std-target-customer",
+    "std-value-find",
     "ui-comp-container",
     "ui-comp-input",
     "ui-comp-list"
    ],
    "lead": "입력란 하나로 끝나지 않는 입력을 받는 컴포넌트 일곱을 규정합니다."
+  },
+  {
+   "id": "form-format-input",
+   "title": "형식 입력",
+   "section": "컴포넌트",
+   "group": "입력",
+   "place": "components",
+   "targets": [],
+   "links": [
+    "grid-inline",
+    "resp-form-validation",
+    "resp-masking",
+    "search-conditions",
+    "ui-comp-input"
+   ],
+   "lead": "형식이 정해진 값을 입력할 때 구분 기호를 넣고 값을 맞추는 동작을 규정합니다."
+  },
+  {
+   "id": "ui-comp-autocomplete-osk",
+   "title": "자동완성 · 가상 키보드 대응",
+   "section": "컴포넌트",
+   "group": "입력",
+   "place": "components",
+   "targets": [],
+   "links": [
+    "popup",
+    "std-value-find",
+    "ui-comp-input"
+   ],
+   "lead": "가상 키보드(Virtual Keyboard)가 올라오는 기기에서 쓰는 자동완성 방식을 규정합니다."
   },
   {
    "id": "ui-comp-table",
@@ -1349,9 +1567,28 @@
     "grid-select",
     "grid-sum",
     "grid-tree",
-    "ui-comp-input"
+    "ui-comp-input",
+    "ui-comp-pagination"
    ],
-   "lead": "### Table"
+   "lead": "모든 테이블이 공통으로 갖추는 틀과, 값을 어떻게 표현하는지를 규정합니다."
+  },
+  {
+   "id": "ui-comp-pagination",
+   "title": "페이지네이션",
+   "section": "컴포넌트",
+   "group": "",
+   "place": "components",
+   "targets": [
+    "c-pagination"
+   ],
+   "links": [
+    "form-big",
+    "grid-basic-behavior",
+    "grid-tree",
+    "layout-content",
+    "ui-comp-input-extended"
+   ],
+   "lead": "여러 건의 결과를 나누어 보여 주는 방식을 규정합니다."
   },
   {
    "id": "ui-comp-list",
@@ -1380,10 +1617,46 @@
     "c-modal"
    ],
    "links": [
+    "fd-color-policy",
     "layout-layer",
     "ui-comp-list"
    ],
-   "lead": "### Container"
+   "lead": "내용을 담아 구분하는 틀을 규정합니다."
+  },
+  {
+   "id": "ui-comp-divider",
+   "title": "구분선",
+   "section": "컴포넌트",
+   "group": "",
+   "place": "components",
+   "targets": [
+    "c-divider"
+   ],
+   "links": [
+    "fd-color-policy",
+    "form-big",
+    "ui-comp-container",
+    "ui-comp-feedback",
+    "ui-comp-list"
+   ],
+   "lead": "영역이나 항목 사이에 긋는 구분선을 규정합니다."
+  },
+  {
+   "id": "ui-comp-bottom-sheet",
+   "title": "바텀 시트",
+   "section": "컴포넌트",
+   "group": "",
+   "place": "components",
+   "targets": [],
+   "links": [
+    "layout-layer",
+    "option-panel",
+    "resp-dialog",
+    "std-value-find",
+    "ui-comp-input",
+    "view-full-popup"
+   ],
+   "lead": "모바일 앱에서 화면 아래에서 올라와 짧은 상호작용을 처리하는 시트를 규정합니다."
   },
   {
    "id": "ui-comp-graph",
@@ -1426,7 +1699,7 @@
   },
   {
    "id": "resp-dialog",
-   "title": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "title": "확인·경고 다이얼로그",
    "section": "컴포넌트",
    "group": "피드백·알림",
    "place": "components",
@@ -1445,7 +1718,7 @@
   },
   {
    "id": "resp-toast",
-   "title": "토스트·스낵바 (Toast & Snackbar)",
+   "title": "토스트·스낵바",
    "section": "컴포넌트",
    "group": "피드백·알림",
    "place": "components",
@@ -1457,6 +1730,7 @@
     "layout-node",
     "mod-general-overview",
     "msg-system",
+    "node-flow-fail",
     "node-flow-reverse",
     "resp-dialog",
     "resp-error-page",
@@ -1733,7 +2007,7 @@
    "doc": "device-spec",
    "section": "디바이스 정책",
    "kind": "권장",
-   "text": "두 앱에 같은 컴포넌트 규정 · 룩앤필 · 디자인 코드를 적용합니다.",
+   "text": "두 앱에 같은 컴포넌트 규정과 디자인 시스템을 적용합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1759,8 +2033,8 @@
    "id": "DEVICE-SPEC-07",
    "doc": "device-spec",
    "section": "디바이스 정책",
-   "kind": "금지",
-   "text": "화면 폭으로 PC 앱과 모바일 앱을 전환하지 않습니다.",
+   "kind": "권장",
+   "text": "마우스 오버로 보이던 정보는 태블릿에서도 탭 · 길게 누르기 · 항상 표시로 볼 수 있게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1769,7 +2043,7 @@
    "doc": "device-spec",
    "section": "디바이스 정책",
    "kind": "금지",
-   "text": "한 앱 안에 PC 레이아웃과 모바일 레이아웃을 함께 두지 않습니다.",
+   "text": "화면 폭으로 PC 앱과 모바일 앱을 전환하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1778,7 +2052,7 @@
    "doc": "device-spec",
    "section": "디바이스 정책",
    "kind": "금지",
-   "text": "PC 앱에 1024px 미만용 레이아웃을 따로 만들지 않습니다.",
+   "text": "한 앱 안에 PC 레이아웃과 모바일 레이아웃을 함께 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1787,7 +2061,43 @@
    "doc": "device-spec",
    "section": "디바이스 정책",
    "kind": "금지",
+   "text": "PC 앱에 1024px 미만용 레이아웃을 따로 만들지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "DEVICE-SPEC-11",
+   "doc": "device-spec",
+   "section": "디바이스 정책",
+   "kind": "금지",
    "text": "화면마다 다른 최소 폭 · 경계값을 임의로 정하지 않습니다. (예. 800px)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "DEVICE-SPEC-12",
+   "doc": "device-spec",
+   "section": "디바이스 정책",
+   "kind": "금지",
+   "text": "마우스를 올려야만 보이는 정보나 기능을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "DEVICE-SPEC-13",
+   "doc": "device-spec",
+   "section": "디바이스 정책",
+   "kind": "금지",
+   "text": "태블릿에서 창 분리 · 멀티스크린 버튼을 표시하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "DEVICE-SPEC-14",
+   "doc": "device-spec",
+   "section": "디바이스 정책",
+   "kind": "금지",
+   "text": "단축키로만 동작하는 기능을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1886,7 +2196,7 @@
    "doc": "layout-common",
    "section": "PC 앱 레이아웃",
    "kind": "권장",
-   "text": "1024 ~ 1920px에서는 모듈 규격을 유지하고 개수 · 배치로 폭을 채웁니다.",
+   "text": "1024 ~ 1920px에서는 화면 전체를 1920px 기준 비율로 맞추고 배치는 바꾸지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1904,7 +2214,7 @@
    "doc": "layout-common",
    "section": "PC 앱 레이아웃",
    "kind": "권장",
-   "text": "1920px보다 넓으면 본문을 상한 없이 늘리고, 넓어진 폭에는 같은 규격의 모듈을 더 배치합니다.",
+   "text": "1920px보다 넓으면 테이블은 본문 폭만큼 늘리고, 위젯 같은 고정 규격 블록은 늘어난 폭에 맞게 다시 배치합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1931,7 +2241,7 @@
    "doc": "layout-common",
    "section": "PC 앱 레이아웃",
    "kind": "금지",
-   "text": "화면 폭이 넓어졌다고 모듈 자체를 늘리지 않습니다.",
+   "text": "화면 폭이 넓어졌다고 위젯 같은 고정 규격 블록의 크기를 늘리지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1940,7 +2250,7 @@
    "doc": "layout-common",
    "section": "PC 앱 레이아웃",
    "kind": "금지",
-   "text": "모바일용 레이아웃(하단 사이드 내비게이션 바 · 세로 쌓기)을 넣지 않습니다.",
+   "text": "모바일용 레이아웃(하단에 두는 사이드 내비게이션 바 · 세로 쌓기)을 넣지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1958,7 +2268,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "권장",
-   "text": "주 업무세션은 지금 업무 대상을 중심으로 간략하게 표시합니다.",
+   "text": "GNB에는 지금 보는 업무 대상 하나만 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1967,7 +2277,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "권장",
-   "text": "하단 바에 두지 않은 항목은 전체메뉴에서 찾을 수 있게 합니다.",
+   "text": "사이드 내비게이션 바에 두지 않은 항목은 전체메뉴에서 찾을 수 있게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1976,7 +2286,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "권장",
-   "text": "하단 사이드 내비게이션 바의 항목은 한 번에 하나만 엽니다.",
+   "text": "사이드 내비게이션 바의 항목은 한 번에 하나만 엽니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -1994,7 +2304,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "권장",
-   "text": "PC 앱과 같은 룩앤필 · 디자인 코드를 적용합니다.",
+   "text": "PC 앱과 같은 디자인 시스템(컬러 · 아이콘 · 컴포넌트 형태)을 적용합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2021,7 +2331,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "금지",
-   "text": "하단 사이드 내비게이션 바의 항목마다 여는 방식을 다르게 하지 않습니다.",
+   "text": "콘텍스트 바에 업무 대상의 기본정보를 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2030,7 +2340,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "금지",
-   "text": "자리를 옮긴 기능을 모바일 앱에서 없애지 않습니다.",
+   "text": "사이드 내비게이션 바의 항목마다 여는 방식을 다르게 하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2039,7 +2349,7 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "금지",
-   "text": "본문에 가로 스크롤을 기본으로 두지 않습니다.",
+   "text": "자리를 옮긴 기능을 모바일 앱에서 없애지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2048,12 +2358,39 @@
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "금지",
-   "text": "PC 앱과 다른 룩앤필 · 디자인 코드를 따로 두지 않습니다.",
+   "text": "본문에 가로 스크롤을 기본으로 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "LAYOUT-MOBILE-12",
+   "doc": "layout-mobile",
+   "section": "모바일 앱 레이아웃",
+   "kind": "금지",
+   "text": "블록 안에 세로 스크롤 영역을 따로 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-MOBILE-13",
+   "doc": "layout-mobile",
+   "section": "모바일 앱 레이아웃",
+   "kind": "금지",
+   "text": "무한 스크롤로 목록을 끝없이 잇지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-MOBILE-14",
+   "doc": "layout-mobile",
+   "section": "모바일 앱 레이아웃",
+   "kind": "금지",
+   "text": "PC 앱과 다른 컬러 · 아이콘 · 컴포넌트 형태를 따로 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-MOBILE-15",
    "doc": "layout-mobile",
    "section": "모바일 앱 레이아웃",
    "kind": "금지",
@@ -2084,7 +2421,7 @@
    "doc": "layout-layer",
    "section": "레이어 구조",
    "kind": "권장",
-   "text": "앱 셸과 겹치는 문제는 위치·폭으로 해결합니다.",
+   "text": "고정 슬롯과 겹치는 문제는 위치·폭으로 해결합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2278,11 +2615,92 @@
    "source": "UX 패턴 가이드"
   },
   {
+   "id": "FD-COLOR-POLICY-01",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "권장",
+   "text": "색은 다섯 키 안에서 고릅니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-02",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "권장",
+   "text": "색의 뜻을 세 가지 읽기 표에서 찾아 키를 정합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-03",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "권장",
+   "text": "색과 함께 아이콘 · 문구를 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-04",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "권장",
+   "text": "문서와 설계서에서 색을 키 이름으로 부릅니다. (예. warning)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-05",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "금지",
+   "text": "컴포넌트 · 화면 전용 색을 새로 만들지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-06",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "금지",
+   "text": "정상인 항목에 성공 색을 칠하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-07",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "금지",
+   "text": "분류에 상태 키를 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-08",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "금지",
+   "text": "한 화면에서 한 키를 서로 다른 뜻으로 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FD-COLOR-POLICY-09",
+   "doc": "fd-color-policy",
+   "section": "컬러 정책",
+   "kind": "금지",
+   "text": "주황 · 강조 색 · 범례 색처럼 키가 아닌 이름으로 색을 지정하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
    "id": "LAYOUT-WORK-01",
    "doc": "layout-work",
    "section": "일반형 화면 구조",
    "kind": "권장",
-   "text": "조회조건 → 상세정보 → 컨텐트 모듈 순의 수직 구조를 유지합니다.",
+   "text": "조회조건 → 상세정보 → 컨텐트 블록 순의 수직 구조를 유지합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2300,7 +2718,7 @@
    "doc": "layout-work",
    "section": "일반형 화면 구조",
    "kind": "권장",
-   "text": "컨텐트 모듈의 내부 구성은 컨텐트 모듈 개요를 따릅니다.",
+   "text": "컨텐트 블록의 내부 구성은 컨텐트 블록 개요를 따릅니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2318,7 +2736,7 @@
    "doc": "layout-work",
    "section": "일반형 화면 구조",
    "kind": "금지",
-   "text": "페이지 타이틀 외에 서브 제목이나 모듈별 타이틀을 만들지 않습니다. (조회조건·다단 중간 선택 영역은 예외)",
+   "text": "페이지 타이틀 외에 서브 제목이나 블록별 타이틀을 만들지 않습니다. (조회조건·다단 중간 선택 영역은 예외)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2381,7 +2799,7 @@
    "doc": "layout-columns",
    "section": "다단 구성",
    "kind": "권장",
-   "text": "줄마다 span 합을 12로 맞춥니다.",
+   "text": "줄마다 span 합을 24로 맞춥니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2566,6 +2984,60 @@
    "source": "UX 패턴 가이드"
   },
   {
+   "id": "LAYOUT-HOME-01",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "권장",
+   "text": "로그인한 뒤 첫 화면을 홈으로 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-HOME-02",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "권장",
+   "text": "업무는 GNB의 업무 탭으로 열어 처리합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-HOME-03",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "권장",
+   "text": "한 블록이 실패해도 나머지 블록은 그대로 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-HOME-04",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "금지",
+   "text": "홈 안에서 저장 · 처리 같은 업무를 수행하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-HOME-05",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "금지",
+   "text": "홈 화면 자체를 사용자군마다 따로 개발하지 않습니다. (사용자군에 따라 달라지는 것은 위젯 배치처럼 블록 안의 구성입니다)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-HOME-06",
+   "doc": "layout-home",
+   "section": "홈",
+   "kind": "금지",
+   "text": "업무 현황을 조건으로 조회하는 화면을 홈으로 만들지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
    "id": "LAYOUT-NODE-01",
    "doc": "layout-node",
    "section": "노드형 화면",
@@ -2615,7 +3087,7 @@
    "doc": "layout-node",
    "section": "노드형 화면",
    "kind": "권장",
-   "text": "상시 참조가 필요한 고객 상세 정보는 우측 하단 고객정보 위젯으로 분리합니다.",
+   "text": "상시 참조가 필요한 고객 상세 정보는 우측 하단 서랍형 위젯 보드 블록으로 분리합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2632,8 +3104,8 @@
    "id": "LAYOUT-NODE-08",
    "doc": "layout-node",
    "section": "노드형 화면",
-   "kind": "금지",
-   "text": "화면마다 HUD·액션바 위치를 임의로 변경하지 않습니다.",
+   "kind": "권장",
+   "text": "노드를 본문에 한 열로 쌓고 세로 스크롤로 봅니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -2641,13 +3113,58 @@
    "id": "LAYOUT-NODE-09",
    "doc": "layout-node",
    "section": "노드형 화면",
-   "kind": "금지",
-   "text": "고객정보 위젯을 항상 펼쳐 둬 캔버스를 과도하게 가리지 않습니다.",
+   "kind": "권장",
+   "text": "단계가 바뀌면 진행 중 노드로 자동 스크롤합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "LAYOUT-NODE-10",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "권장",
+   "text": "완료한 노드는 요약으로 접습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-11",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "권장",
+   "text": "다음 단계로 넘기는 버튼은 액션바에만 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-12",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "권장",
+   "text": "지금 단계와 진척은 콘텍스트 바의 스테퍼로 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-13",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "화면마다 HUD·액션바 위치를 임의로 변경하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-14",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "서랍형 위젯 보드 블록을 항상 펼쳐 둬 캔버스를 과도하게 가리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-15",
    "doc": "layout-node",
    "section": "노드형 화면",
    "kind": "금지",
@@ -2656,11 +3173,56 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-NODE-11",
+   "id": "LAYOUT-NODE-16",
    "doc": "layout-node",
    "section": "노드형 화면",
    "kind": "금지",
    "text": "상태 색상을 임의로 재정의하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-17",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "캔버스 · 화면 이동 · 확대 · 축소를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-18",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "HUD를 따로 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-19",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "노드 안에 다음 단계로 넘기는 버튼을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-20",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "범례를 화면에 상시 띄우지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-NODE-21",
+   "doc": "layout-node",
+   "section": "노드형 화면",
+   "kind": "금지",
+   "text": "서랍형 위젯 보드 블록을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -3011,7 +3573,7 @@
    "doc": "ws-shortcuts",
    "section": "단축키 체계",
    "kind": "권장",
-   "text": "복사 · 붙여넣기는 민감한 정보에서만 막습니다.",
+   "text": "복사는 민감한 정보에서만 막고, 붙여넣기는 막지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -3954,16 +4516,16 @@
   {
    "id": "GRID-EXPAND-01",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
-   "text": "목록 맥락을 유지한 채 제자리에서 상세를 확인·편집합니다.",
+   "text": "목록 맥락을 유지한 채 제자리에서 상세를 확인합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-EXPAND-02",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
    "text": "한 번에 한 행만 펼칩니다. (단일 오픈)",
    "targets": [],
@@ -3972,16 +4534,16 @@
   {
    "id": "GRID-EXPAND-03",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
-   "text": "펼친 행에는 확장 영역의 상태(편집 · 조회)에 맞는 활성 색을 유지합니다.",
+   "text": "펼친 행에는 조회 상태의 활성 색을 유지합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-EXPAND-04",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
    "text": "좌우로는 넓게 쓰되, 세로로는 단순한 상세만 담습니다.",
    "targets": [],
@@ -3990,7 +4552,7 @@
   {
    "id": "GRID-EXPAND-05",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
    "text": "단계가 더 필요하면 펼친 상태에서 팝업·사이드 패널로 한 단계 확장합니다.",
    "targets": [],
@@ -3999,16 +4561,16 @@
   {
    "id": "GRID-EXPAND-06",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "권장",
-   "text": "확장 영역의 액션은 하단 우측에 두고, 각 영역의 주 동작(예. 편집 폼의 저장)은 Primary 1개로 한정합니다.",
+   "text": "확장 영역의 액션은 하단 우측에 두고, 수정은 그 버튼으로 연 사이드 패널 · 팝업에서 바로 반영합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-EXPAND-07",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "금지",
    "text": "상세가 세로로 길어 확장 영역에 스크롤이 생기게 만들지 않습니다. (→ 팝업 · 풀페이지)",
    "targets": [],
@@ -4017,7 +4579,7 @@
   {
    "id": "GRID-EXPAND-08",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "금지",
    "text": "여러 행을 동시에 펼쳐 화면을 산만하게 만들지 않습니다.",
    "targets": [],
@@ -4026,7 +4588,7 @@
   {
    "id": "GRID-EXPAND-09",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "금지",
    "text": "복잡하고 무거운 상세 업무를 확장 영역에 밀어 넣지 않습니다.",
    "targets": [],
@@ -4035,9 +4597,27 @@
   {
    "id": "GRID-EXPAND-10",
    "doc": "grid-expand",
-   "section": "행확장 편집",
+   "section": "행확장 조회",
    "kind": "금지",
    "text": "한 영역에 Primary 버튼을 여러 개 두어 그 영역의 주 동작을 흐리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-EXPAND-11",
+   "doc": "grid-expand",
+   "section": "행확장 조회",
+   "kind": "금지",
+   "text": "분명한 이유 없이 펼친 영역 안에 입력 폼이나 인라인 편집을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-EXPAND-12",
+   "doc": "grid-expand",
+   "section": "행확장 조회",
+   "kind": "금지",
+   "text": "테이블 우상단에 전체 일괄 저장 버튼을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -4134,7 +4714,7 @@
   {
    "id": "FORM-BIG-01",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "권장",
    "text": "입력은 폼에, 결과·프리뷰는 표시 요소로 분리합니다.",
    "targets": [],
@@ -4143,7 +4723,7 @@
   {
    "id": "FORM-BIG-02",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "권장",
    "text": "큰 입력은 폼 그룹으로 묶고, 필요한 그룹·필드만 조건부로 노출합니다.",
    "targets": [],
@@ -4152,7 +4732,7 @@
   {
    "id": "FORM-BIG-03",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "권장",
    "text": "복잡한 선택·입력은 사이드 패널·인라인 편집 테이블로 폼 안에서 처리합니다.",
    "targets": [],
@@ -4161,7 +4741,7 @@
   {
    "id": "FORM-BIG-04",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "권장",
    "text": "미충족 항목을 알리고, 제출까지 같은 페이지에서 완결합니다.",
    "targets": [],
@@ -4170,7 +4750,7 @@
   {
    "id": "FORM-BIG-05",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "권장",
    "text": "특이 데이터 입력 컴포넌트를 쓰는 폼에는 CTA 왼쪽에 ‘임시저장’을 둡니다.",
    "targets": [],
@@ -4179,7 +4759,7 @@
   {
    "id": "FORM-BIG-06",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "금지",
    "text": "조회·결과 항목을 폼 컨트롤로 표시하지 않습니다.",
    "targets": [],
@@ -4188,7 +4768,7 @@
   {
    "id": "FORM-BIG-07",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "금지",
    "text": "입력을 그룹으로 묶지 않고 한 덩어리로 늘어놓지 않습니다.",
    "targets": [],
@@ -4197,7 +4777,7 @@
   {
    "id": "FORM-BIG-08",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "금지",
    "text": "쓰지 않는 그룹·필드를 처음부터 모두 노출하지 않습니다.",
    "targets": [],
@@ -4206,7 +4786,7 @@
   {
    "id": "FORM-BIG-09",
    "doc": "form-big",
-   "section": "빅 폼 (Big Form)",
+   "section": "빅 폼",
    "kind": "금지",
    "text": "맥락을 끊는 팝업 남발이나 페이지 이동을 만들지 않습니다.",
    "targets": [],
@@ -4215,7 +4795,7 @@
   {
    "id": "RESP-FORM-VALIDATION-01",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
    "text": "오류를 해당 필드 아래에 인라인으로 표시합니다.",
    "targets": [],
@@ -4224,7 +4804,7 @@
   {
    "id": "RESP-FORM-VALIDATION-02",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
    "text": "메시지에 원인과 해결을 함께 적습니다.",
    "targets": [],
@@ -4233,214 +4813,232 @@
   {
    "id": "RESP-FORM-VALIDATION-03",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "형식은 필드를 벗어날 때, 필수와 종합 검사는 제출할 때 판정합니다.",
+   "text": "필수 항목이 비어 있으면 CTA를 잠그고, 모두 채우면 활성으로 바꿉니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-04",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "오류가 2건 이상일 때 요약 배너를 더하고, 항목에서 필드로 이동할 수 있게 합니다.",
+   "text": "형식은 필드를 벗어날 때, 종합 검사는 제출할 때 판정합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-05",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "수정된 항목은 요약에서 즉시 빼고, 모두 정상이 되면 요약 배너를 없앱니다.",
+   "text": "오류가 2건 이상일 때 요약 배너를 더하고, 항목에서 필드로 이동할 수 있게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-06",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "제출할 때 첫 오류 필드로 스크롤하고 포커스를 옮깁니다.",
+   "text": "수정된 항목은 요약에서 즉시 빼고, 모두 정상이 되면 요약 배너를 없앱니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-07",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "오류가 있으면 처리를 진행하지 않고 결과 영역을 그대로 둡니다.",
+   "text": "제출할 때 첫 오류 필드로 스크롤하고 포커스를 옮깁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-08",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "필수 항목이 비어 있으면 하단 CTA를 잠그고, 모두 채우면 활성으로 바꿉니다.",
+   "text": "오류가 있으면 처리를 진행하지 않고 결과 영역을 그대로 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-09",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "비활성은 주 버튼을 흐리게 두어 무엇을 누르는 자리인지 남깁니다.",
+   "text": "필수 항목이 비어 있으면 하단 CTA를 잠그고, 모두 채우면 활성으로 바꿉니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-10",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "값이 있는데 틀리면 잠그지 않고 필드 인라인으로 알립니다.",
+   "text": "비활성은 주 버튼을 흐리게 두어 무엇을 누르는 자리인지 남깁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-11",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "자동으로 채운 값에는 배지를 붙이고 읽기 전용으로 둡니다.",
+   "text": "값이 있는데 틀리면 잠그지 않고 필드 인라인으로 알립니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-12",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "서버에 확인해야 아는 항목에만 정상 표시를 두고, 값이 바뀌면 걷습니다.",
+   "text": "자동으로 채운 값에는 배지를 붙이고 읽기 전용으로 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-13",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "권장",
-   "text": "고르는 항목은 셀렉트로 두고 기본 문구에 항목 이름을 넣습니다.",
+   "text": "서버에 확인해야 아는 항목에만 정상 표시를 두고, 값이 바뀌면 걷습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-14",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "입력하는 중에 오류를 표시하지 않습니다.",
+   "section": "폼 유효성 체크",
+   "kind": "권장",
+   "text": "고르는 항목은 셀렉트로 두고 기본 문구에 항목 이름을 넣습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-15",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "금지",
-   "text": "검증 오류를 사라지는 토스트로만 알리지 않습니다.",
+   "text": "입력하는 중에 오류를 표시하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-16",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "검증 오류를 전역 안내 메시지에 올리지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-17",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "플레이스홀더로 필수 안내를 대체하지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-18",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "오류가 하나일 때 요약 배너를 새로 띄우지 않습니다. (이미 띄운 배너는 1건이 남아도 닫지 않습니다)",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-19",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "색과 테두리만으로 오류를 전달하지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-20",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "조건부로 꺼진 필드를 검증에 포함하지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-21",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
-   "kind": "금지",
-   "text": "좁은 자리에 요약 배너를 두지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "RESP-FORM-VALIDATION-22",
-   "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "금지",
    "text": "빈 필수 항목에 인라인 메시지를 달지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
+   "id": "RESP-FORM-VALIDATION-17",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "검증 오류를 사라지는 토스트로만 알리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-18",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "검증 오류를 전역 안내 메시지에 올리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-19",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "플레이스홀더로 필수 안내를 대체하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-20",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "오류가 하나일 때 요약 배너를 새로 띄우지 않습니다. (이미 띄운 배너는 1건이 남아도 닫지 않습니다)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-21",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "색과 테두리만으로 오류를 전달하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-22",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "조건부로 꺼진 필드를 검증에 포함하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
    "id": "RESP-FORM-VALIDATION-23",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "금지",
-   "text": "비활성 주 버튼을 회색 버튼으로 바꾸지 않습니다.",
+   "text": "좁은 자리에 요약 배너를 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-24",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "금지",
-   "text": "형식 위반과 서버 확인을 잠금 조건으로 쓰지 않습니다.",
+   "text": "빈 필수 항목에 인라인 메시지를 달지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-25",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
    "kind": "금지",
-   "text": "노드 본문과 사이드 패널에 서로 다른 검증 방식을 두지 않습니다.",
+   "text": "비활성 주 버튼을 회색 버튼으로 바꾸지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-FORM-VALIDATION-26",
    "doc": "resp-form-validation",
-   "section": "폼 유효성 체크 (Form Validation)",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "형식 위반과 서버 확인을 잠금 조건으로 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-27",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
+   "kind": "금지",
+   "text": "노드 본문과 사이드 패널에 서로 다른 검증 방식을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "RESP-FORM-VALIDATION-28",
+   "doc": "resp-form-validation",
+   "section": "폼 유효성 체크",
    "kind": "금지",
    "text": "‘선택’을 고르라는 뜻과 선택 항목이라는 뜻으로 겹쳐 쓰지 않습니다.",
    "targets": [],
@@ -4645,9 +5243,18 @@
    "source": "UX 패턴 가이드"
   },
   {
+   "id": "RESP-MASKING-09",
+   "doc": "resp-masking",
+   "section": "마스킹 처리",
+   "kind": "금지",
+   "text": "보안을 이유로 붙여넣기를 막지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
    "id": "RESP-ERROR-PAGE-01",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
    "text": "상황마다 복구 CTA를 하나 이상 둡니다.",
    "targets": [],
@@ -4656,7 +5263,7 @@
   {
    "id": "RESP-ERROR-PAGE-02",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
    "text": "제목과 설명을 사용자가 겪은 일로 씁니다.",
    "targets": [],
@@ -4665,7 +5272,7 @@
   {
    "id": "RESP-ERROR-PAGE-03",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
    "text": "세션 만료만 전체 뷰포트를 덮고, 나머지 셋은 본문만 덮습니다.",
    "targets": [],
@@ -4674,7 +5281,7 @@
   {
    "id": "RESP-ERROR-PAGE-04",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
    "text": "에러코드를 화면 맨 아래에 보조로 작게 노출합니다.",
    "targets": [],
@@ -4683,16 +5290,16 @@
   {
    "id": "RESP-ERROR-PAGE-05",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
-   "text": "스트라이프의 전역 공지와 시스템 상태를 상태 팔레트의 서로 다른 색으로 구분합니다.",
+   "text": "스트라이프의 색은 내용의 상태를 따르고, 문구 · 아이콘과 함께 씁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-ERROR-PAGE-06",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "권장",
    "text": "눌러서 생긴 처리 실패는 정보 Alert에 맡깁니다.",
    "targets": [],
@@ -4701,7 +5308,7 @@
   {
    "id": "RESP-ERROR-PAGE-07",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "복구 CTA 없이 ‘오류가 발생했습니다’만 띄우지 않습니다.",
    "targets": [],
@@ -4710,7 +5317,7 @@
   {
    "id": "RESP-ERROR-PAGE-08",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "기술 에러코드만 화면에 크게 내세우지 않습니다.",
    "targets": [],
@@ -4719,7 +5326,7 @@
   {
    "id": "RESP-ERROR-PAGE-09",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "입력값 검증에 이 화면을 쓰지 않습니다.",
    "targets": [],
@@ -4728,7 +5335,7 @@
   {
    "id": "RESP-ERROR-PAGE-10",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "처리만 실패했을 때 화면 전체를 덮지 않습니다.",
    "targets": [],
@@ -4737,7 +5344,7 @@
   {
    "id": "RESP-ERROR-PAGE-11",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "유형이 달라도 같은 CTA 문구를 돌려 쓰지 않습니다.",
    "targets": [],
@@ -4746,7 +5353,7 @@
   {
    "id": "RESP-ERROR-PAGE-12",
    "doc": "resp-error-page",
-   "section": "전역 예외 화면 (Error Pages)",
+   "section": "전역 예외 화면",
    "kind": "금지",
    "text": "전역 공지를 특정 화면에서만 띄우지 않습니다.",
    "targets": [],
@@ -5036,7 +5643,7 @@
    "doc": "node-flow-fail",
    "section": "오류처리",
    "kind": "권장",
-   "text": "노드 프로세스를 진행하다 발생한 오류는 완결형 노드 모듈로 처리합니다.",
+   "text": "노드 프로세스를 진행하다 발생한 오류는 완결형 노드 블록으로 처리합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -5441,7 +6048,7 @@
    "doc": "std-target-customer",
    "section": "단계별 조회조건 지정하기",
    "kind": "금지",
-   "text": "단계를 조회조건 모듈이나 본문에 펼치지 않습니다. (마지막 단계를 비교하며 골라야 하는 경우는 제외합니다)",
+   "text": "단계를 조회조건 블록이나 본문에 펼치지 않습니다. (마지막 단계를 비교하며 골라야 하는 경우는 제외합니다)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6097,8 +6704,8 @@
    "id": "STD-FILE-DOWNLOAD-06",
    "doc": "std-file-download",
    "section": "파일 다운로드하기",
-   "kind": "금지",
-   "text": "누른 뒤에야 권한이 없다고 알리지 않습니다.",
+   "kind": "권장",
+   "text": "범위를 고르는 메뉴에는 범위마다 건수를 함께 적습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6107,7 +6714,7 @@
    "doc": "std-file-download",
    "section": "파일 다운로드하기",
    "kind": "금지",
-   "text": "관문마다 팝업을 따로 띄우지 않습니다.",
+   "text": "누른 뒤에야 권한이 없다고 알리지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6116,7 +6723,7 @@
    "doc": "std-file-download",
    "section": "파일 다운로드하기",
    "kind": "금지",
-   "text": "관문이 없는데 확인만 받으려고 팝업을 띄우지 않습니다.",
+   "text": "관문마다 팝업을 따로 띄우지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6125,7 +6732,7 @@
    "doc": "std-file-download",
    "section": "파일 다운로드하기",
    "kind": "금지",
-   "text": "요청한 파일이 준비될 때까지 사용자를 기다리게 하지 않습니다.",
+   "text": "관문이 없는데 확인만 받으려고 팝업을 띄우지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6134,7 +6741,25 @@
    "doc": "std-file-download",
    "section": "파일 다운로드하기",
    "kind": "금지",
+   "text": "요청한 파일이 준비될 때까지 사용자를 기다리게 하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-FILE-DOWNLOAD-11",
+   "doc": "std-file-download",
+   "section": "파일 다운로드하기",
+   "kind": "금지",
    "text": "비밀번호를 파일 이름이나 알림에 적지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-FILE-DOWNLOAD-12",
+   "doc": "std-file-download",
+   "section": "파일 다운로드하기",
+   "kind": "금지",
+   "text": "파일 이름에 개인정보를 넣지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6259,8 +6884,8 @@
    "id": "STD-VALUE-FIND-05",
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
-   "kind": "권장",
-   "text": "상위 값이 바뀌면 정해 둔 하위 값을 비웁니다.",
+   "kind": "금지",
+   "text": "입력한 글자만으로 값을 정하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6269,7 +6894,7 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "입력한 글자만으로 값을 정하지 않습니다.",
+   "text": "한 화면 안에서 같은 값을 다른 표시 형식으로 섞어 표시하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6278,7 +6903,7 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "한 화면 안에서 같은 값을 다른 표시 형식으로 섞어 표시하지 않습니다.",
+   "text": "찾기 팝업에 내부 ID 칼럼을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6287,7 +6912,7 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "찾기 팝업에 내부 ID 칼럼을 두지 않습니다.",
+   "text": "단일 선택 팝업에 라디오 선택 칼럼을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6296,7 +6921,7 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "단일 선택 팝업에 라디오 선택 칼럼을 두지 않습니다.",
+   "text": "팝업 안의 입력란에 ‘찾기’ 버튼을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6305,7 +6930,7 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "팝업 안의 입력란에 ‘찾기’ 버튼을 두지 않습니다.",
+   "text": "팝업 밖에서 ‘찾기’ 버튼 없는 자동완성형을 쓰지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6314,23 +6939,68 @@
    "doc": "std-value-find",
    "section": "값 찾아 입력하기",
    "kind": "금지",
-   "text": "팝업 밖에서 ‘찾기’ 버튼 없는 자동완성형을 쓰지 않습니다.",
+   "text": "옵션이 적은 값에 찾기 팝업을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "STD-VALUE-FIND-12",
-   "doc": "std-value-find",
-   "section": "값 찾아 입력하기",
+   "id": "STD-VALUE-COPY-01",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
+   "kind": "권장",
+   "text": "복사 아이콘은 마우스를 올릴 때만이 아니라 늘 표시합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-VALUE-COPY-02",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
+   "kind": "권장",
+   "text": "복사하면 토스트로 알립니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-VALUE-COPY-03",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
+   "kind": "권장",
+   "text": "입력 필드 · 상세정보 · 테이블 셀에 같은 아이콘과 같은 동작을 씁니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-VALUE-COPY-04",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
    "kind": "금지",
-   "text": "옵션이 적은 값에 찾기 팝업을 두지 않습니다.",
+   "text": "마스킹 대상인 개인정보에 복사 아이콘을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-VALUE-COPY-05",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
+   "kind": "금지",
+   "text": "한 필드에 복사 아이콘과 입력값 삭제 아이콘을 함께 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "STD-VALUE-COPY-06",
+   "doc": "std-value-copy",
+   "section": "값 복사하기",
+   "kind": "금지",
+   "text": "복사 아이콘에 상태 색을 쓰지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "MOD-GENERAL-OVERVIEW-01",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "권장",
    "text": "페이지 타이틀을 실제 업무 화면의 행위와 일치시킵니다.",
    "targets": [],
@@ -6339,7 +7009,7 @@
   {
    "id": "MOD-GENERAL-OVERVIEW-02",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "권장",
    "text": "사용 안내는 안내할 내용이 있을 때만 둡니다.",
    "targets": [],
@@ -6348,7 +7018,7 @@
   {
    "id": "MOD-GENERAL-OVERVIEW-03",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "권장",
    "text": "조회용 데이터는 일반 텍스트(Plain Text)로 제공합니다.",
    "targets": [],
@@ -6357,7 +7027,7 @@
   {
    "id": "MOD-GENERAL-OVERVIEW-04",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "금지",
    "text": "'~관리'처럼 중간 과정 업무를 전체 명칭으로 쓰는 모호한 타이틀을 붙이지 않습니다.",
    "targets": [],
@@ -6366,7 +7036,7 @@
   {
    "id": "MOD-GENERAL-OVERVIEW-05",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "금지",
    "text": "개별 입력 · 동작의 오류를 사용 안내로 표시하지 않습니다.",
    "targets": [],
@@ -6375,7 +7045,7 @@
   {
    "id": "MOD-GENERAL-OVERVIEW-06",
    "doc": "mod-general-overview",
-   "section": "일반형 화면 모듈 개요",
+   "section": "일반형 화면 블록 개요",
    "kind": "금지",
    "text": "조회용 데이터를 Form 입력처럼 보이게 만들지 않습니다.",
    "targets": [],
@@ -6384,7 +7054,7 @@
   {
    "id": "SEARCH-CONDITIONS-01",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
    "text": "조건을 더하기 전에 업무 대상을 정하는 값인지, 노출할 데이터를 거르는 값인지 판단합니다.",
    "targets": [],
@@ -6393,7 +7063,7 @@
   {
    "id": "SEARCH-CONDITIONS-02",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
    "text": "같은 업무 대상을 쓰는 다른 업무와 같은 형태로 조회조건을 구성합니다.",
    "targets": [],
@@ -6402,7 +7072,7 @@
   {
    "id": "SEARCH-CONDITIONS-03",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
    "text": "업무세션에 대상이 정해져 있으면 그 값으로 바로 불러오고, 덜 정해져 있으면 남은 입력으로 바로 이어지게 합니다.",
    "targets": [],
@@ -6411,7 +7081,7 @@
   {
    "id": "SEARCH-CONDITIONS-04",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
    "text": "필수 조건은 첫 줄에 두어 컨트롤 배경으로 표시하고, 추가 조건은 펼치기로 접어 둡니다.",
    "targets": [],
@@ -6420,7 +7090,7 @@
   {
    "id": "SEARCH-CONDITIONS-05",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
    "text": "라벨 대신 플레이스홀더·옵션 텍스트로 설명하고, 값 패턴으로 판별되는 최소형을 우선합니다.",
    "targets": [],
@@ -6429,16 +7099,16 @@
   {
    "id": "SEARCH-CONDITIONS-06",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "권장",
-   "text": "엔터키로도 조회를 실행하고, 조회·초기화 버튼은 모듈 우하단에 정렬합니다.",
+   "text": "엔터키로도 조회를 실행하고, 조회·초기화 버튼은 블록 우하단에 정렬합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "SEARCH-CONDITIONS-07",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
    "text": "조회조건을 화면을 띄우기 위한 최소 입력 칸이나 '필수 조건'과 같은 뜻으로 다루지 않습니다.",
    "targets": [],
@@ -6447,7 +7117,7 @@
   {
    "id": "SEARCH-CONDITIONS-08",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
    "text": "업무세션에 대상이 정해져 있는데 사용자에게 다시 입력하게 하지 않습니다.",
    "targets": [],
@@ -6456,7 +7126,7 @@
   {
    "id": "SEARCH-CONDITIONS-09",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
    "text": "단일 테이블 전용 조건을 조회조건에 섞지 않습니다. (→ 상세검색으로 이관)",
    "targets": [],
@@ -6465,7 +7135,7 @@
   {
    "id": "SEARCH-CONDITIONS-10",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
    "text": "조건을 줄일 수 있는데 줄을 넘기거나, 추가 조건을 기본 펼침으로 로딩하지 않습니다.",
    "targets": [],
@@ -6474,7 +7144,7 @@
   {
    "id": "SEARCH-CONDITIONS-11",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
    "text": "조회 용도인데 '조회조건' 타이틀을 생략하거나 다른 명칭으로 바꾸지 않습니다.",
    "targets": [],
@@ -6483,9 +7153,9 @@
   {
    "id": "SEARCH-CONDITIONS-12",
    "doc": "search-conditions",
-   "section": "조회조건 모듈",
+   "section": "조회조건 블록",
    "kind": "금지",
-   "text": "오류 요약 배너를 조회조건 모듈에 두지 않습니다.",
+   "text": "오류 요약 배너를 조회조건 블록에 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6679,18 +7349,9 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "SEARCH-DETAIL-12",
-   "doc": "search-detail",
-   "section": "컨텐트 유틸리티",
-   "kind": "금지",
-   "text": "조건이 많아도 두 번째 줄로 넘기지 않습니다. (오버플로우 대신 펼치기로 넣습니다)",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
    "id": "GRID-BASIC-BEHAVIOR-01",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "조회 전·결과 없음 상태를 각각 다른 안내로 구분합니다.",
    "targets": [],
@@ -6699,7 +7360,7 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-02",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "로딩 중에는 스켈레톤으로 로딩 상태를 표시합니다.",
    "targets": [],
@@ -6708,7 +7369,7 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-03",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "정렬·필터가 적용되면 현재 상태를 화면에 표시합니다.",
    "targets": [],
@@ -6717,7 +7378,7 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-04",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "행 hover로 현재 보는 행을 표시하고, 클릭의 결과(패널·팝업 등)를 아이콘으로 미리 알립니다.",
    "targets": [],
@@ -6726,7 +7387,7 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-05",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "상태바에 검색 결과 수를 전체 건수와 함께 표시하고, 무한 스크롤 시 로딩 진행을 표시합니다.",
    "targets": [],
@@ -6735,7 +7396,7 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-06",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
    "kind": "권장",
    "text": "대량 데이터는 페이지네이션·무한 스크롤로 나누어 불러옵니다.",
    "targets": [],
@@ -6744,36 +7405,117 @@
   {
    "id": "GRID-BASIC-BEHAVIOR-07",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
-   "kind": "금지",
-   "text": "결과가 없을 때 빈 테이블만 표시하지 않습니다.",
+   "section": "테이블 블록 공통 정의",
+   "kind": "권장",
+   "text": "넓은 표는 표를 유지하고 표 안에서 가로로 스크롤합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-BASIC-BEHAVIOR-08",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
-   "kind": "금지",
-   "text": "로딩 중 아무 안내 없이 화면이 멈춘 것처럼 보이게 하지 않습니다.",
+   "section": "테이블 블록 공통 정의",
+   "kind": "권장",
+   "text": "첫 칼럼을 고정하고, 행 조작(체크박스 · 펼침 버튼)을 첫 칼럼에 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-BASIC-BEHAVIOR-09",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
-   "kind": "금지",
-   "text": "현재 적용된 정렬·필터 상태를 숨기지 않습니다.",
+   "section": "테이블 블록 공통 정의",
+   "kind": "권장",
+   "text": "행을 누르면 그 행의 모든 칼럼 값을 행 전체 보기로 보여 줍니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "GRID-BASIC-BEHAVIOR-10",
    "doc": "grid-basic-behavior",
-   "section": "테이블 모듈 공통 정의",
+   "section": "테이블 블록 공통 정의",
+   "kind": "권장",
+   "text": "행 액션은 행 전체 보기의 하단에 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-11",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "결과가 없을 때 빈 테이블만 표시하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-12",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "로딩 중 아무 안내 없이 화면이 멈춘 것처럼 보이게 하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-13",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "현재 적용된 정렬·필터 상태를 숨기지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-14",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
    "kind": "금지",
    "text": "같은 상태와 동작의 안내 방식·표시 위치를 화면마다 다르게 적용하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-15",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "넓은 표를 카드 목록으로 바꾸지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-16",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "행 전체 보기에서 표에 없는 데이터를 새로 조회하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-17",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "행 안에 행 액션 버튼을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-18",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "행 클릭으로 선택하거나 펼치지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "GRID-BASIC-BEHAVIOR-19",
+   "doc": "grid-basic-behavior",
+   "section": "테이블 블록 공통 정의",
+   "kind": "금지",
+   "text": "셀에서 바로 값을 고치게 하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6926,7 +7668,7 @@
    "doc": "mod-split-content",
    "section": "분할 모듈",
    "kind": "금지",
-   "text": "서로 다른 컨텐트를 분할 모듈로 나란히 놓지 않습니다.",
+   "text": "서로 다른 컨텐트를 분할 블록으로 나란히 놓지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -6989,7 +7731,7 @@
    "doc": "node-comp-view",
    "section": "조회형 모듈",
    "kind": "금지",
-   "text": "조회형 노드 모듈에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
+   "text": "조회형 노드 블록에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7025,7 +7767,7 @@
    "doc": "node-comp-view",
    "section": "조회형 모듈",
    "kind": "금지",
-   "text": "방대한 상세를 모듈 안에 다 펼치지 않습니다. 표는 일부만 두고 전체보기는 팝업, 상세 열람은 사이드 패널로 뺍니다.",
+   "text": "방대한 상세를 블록 안에 다 펼치지 않습니다. 표는 일부만 두고 전체보기는 팝업, 상세 열람은 사이드 패널로 뺍니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7097,7 +7839,7 @@
    "doc": "node-comp-select",
    "section": "선택형 모듈",
    "kind": "금지",
-   "text": "옵션이 많은데 라디오로 다 펼쳐 모듈을 길게 늘이지 않습니다. (→ 드롭다운·검색·사이드 패널)",
+   "text": "옵션이 많은데 라디오로 다 펼쳐 블록을 길게 늘이지 않습니다. (→ 드롭다운·검색·사이드 패널)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7241,7 +7983,7 @@
    "doc": "node-comp-input",
    "section": "입력형 모듈",
    "kind": "금지",
-   "text": "필드가 많은 입력을 노드 모듈 안에 다 펼치지 않습니다. (→ 사이드 패널·전체화면 테이블)",
+   "text": "필드가 많은 입력을 노드 블록 안에 다 펼치지 않습니다. (→ 사이드 패널·전체화면 테이블)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7295,7 +8037,7 @@
    "doc": "node-comp-interaction",
    "section": "상호작용형 모듈",
    "kind": "금지",
-   "text": "고객이 원래 아는 정보를 불러 주어 받아 적기만 하는 모듈을 상호작용형으로 두지 않습니다. (→ 입력형)",
+   "text": "고객이 원래 아는 정보를 불러 주어 받아 적기만 하는 블록을 상호작용형으로 두지 않습니다. (→ 입력형)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7358,7 +8100,7 @@
    "doc": "node-comp-process",
    "section": "처리형 모듈",
    "kind": "금지",
-   "text": "처리형 노드 모듈에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
+   "text": "처리형 노드 블록에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7457,7 +8199,7 @@
    "doc": "node-comp-end",
    "section": "완결형 모듈",
    "kind": "금지",
-   "text": "완결형 노드 모듈에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
+   "text": "완결형 노드 블록에 값을 고르거나 넣는 표현을 넣지 않습니다. (→ 선택형·입력형)",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7592,7 +8334,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "고정 폭을 전제로 요소를 한 줄에 하나씩 세로로 쌓습니다.",
+   "text": "본문 슬롯에는 컨테이너형 컴포넌트에 컴포넌트를 묶어 배치합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7601,7 +8343,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "헤더 뱃지로 패널이 하는 일을 알리고, 색은 상태 팔레트에서 그 일에 맞춰 고릅니다.",
+   "text": "고정 폭을 전제로 요소를 한 줄에 하나씩 세로로 쌓습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7610,7 +8352,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "되돌리기 어려운 동작은 오류 색으로 구분합니다.",
+   "text": "헤더 배지로 패널이 하는 일을 알리고, 색은 상태 팔레트에서 그 일에 맞춰 고릅니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7619,7 +8361,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "조회 단계를 패널로 옮겨 본문 폭을 본 업무에 씁니다.",
+   "text": "지우거나 없애는 파괴적 동작은 오류 색으로 구분합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7628,7 +8370,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "업무 진행 전에 연 패널은 대상 하나를 확정하고 화면 전체를 채웁니다.",
+   "text": "조회 단계를 패널로 옮겨 본문 폭을 본 업무에 씁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7637,7 +8379,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "대상을 바꾸면 본문 결과를 되돌립니다.",
+   "text": "업무 진행 전에 연 패널은 대상 하나를 확정하고 화면 전체를 채웁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7646,7 +8388,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "컨텐트 처리 중에 연 패널은 그 컨텐트 모듈만 갱신합니다.",
+   "text": "대상을 바꾸면 본문 결과를 되돌립니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7655,7 +8397,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "권장",
-   "text": "패널을 닫으면 하던 자리로 그대로 돌아오게 합니다.",
+   "text": "컨텐트 처리 중에 연 패널은 그 컨텐트 블록만 갱신합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7663,8 +8405,8 @@
    "id": "OPTION-PANEL-12",
    "doc": "option-panel",
    "section": "사이드 패널",
-   "kind": "금지",
-   "text": "맥락 안 편집을 딤 모달 상세 팝업으로 띄워 기준 화면을 가리지 않습니다.",
+   "kind": "권장",
+   "text": "패널을 닫으면 하던 자리로 그대로 돌아오게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7673,7 +8415,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "여는 위치에 결과를 알 수 없는 모호한 아이콘을 쓰지 않습니다.",
+   "text": "맥락 안 편집을 딤 모달 상세 팝업으로 띄워 기준 화면을 가리지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7682,7 +8424,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "한 화면에 담기지 않는 대용량 정보를 억지로 담지 않습니다.",
+   "text": "여는 위치에 결과를 알 수 없는 모호한 아이콘을 쓰지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7691,7 +8433,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "좌우 다단이나 열이 많은 표를 담아 가로 스크롤로 넘기지 않습니다.",
+   "text": "한 화면에 담기지 않는 대용량 정보를 억지로 담지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7700,7 +8442,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "패널 폭을 내용에 맞춰 늘리거나 리사이즈 핸들을 두지 않습니다.",
+   "text": "본문 슬롯에 블록을 배치하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7709,7 +8451,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "되돌리기 어려운 동작을 일반 동작과 같은 모양으로 두지 않습니다.",
+   "text": "좌우 다단이나 열이 많은 표를 담아 가로 스크롤로 넘기지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7718,7 +8460,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "사이드 패널을 한쪽 시점에서만 쓰는 것으로 한정하지 않습니다.",
+   "text": "패널 폭을 내용에 맞춰 늘리거나 리사이즈 핸들을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7727,7 +8469,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "컨텐트 처리 중에 연 패널로 화면 전체를 다시 조회하지 않습니다.",
+   "text": "지우거나 없애는 파괴적 동작을 일반 동작과 같은 모양으로 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7736,7 +8478,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "대상을 정하는 자리에 트리거를 여러 개 늘어놓지 않습니다.",
+   "text": "사이드 패널을 한쪽 시점에서만 쓰는 것으로 한정하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7745,7 +8487,7 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "대상을 정하는 단계를 본문에 두어 결과를 볼 자리를 좁히지 않습니다.",
+   "text": "컨텐트 처리 중에 연 패널로 화면 전체를 다시 조회하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7754,12 +8496,30 @@
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
-   "text": "앞 목록을 나란히 비교해야 하는 업무를 패널로 옮기지 않습니다.",
+   "text": "대상을 정하는 자리에 트리거를 여러 개 늘어놓지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "OPTION-PANEL-23",
+   "doc": "option-panel",
+   "section": "사이드 패널",
+   "kind": "금지",
+   "text": "대상을 정하는 단계를 본문에 두어 결과를 볼 자리를 좁히지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "OPTION-PANEL-24",
+   "doc": "option-panel",
+   "section": "사이드 패널",
+   "kind": "금지",
+   "text": "앞 목록을 나란히 비교해야 하는 업무를 패널로 옮기지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "OPTION-PANEL-25",
    "doc": "option-panel",
    "section": "사이드 패널",
    "kind": "금지",
@@ -7799,7 +8559,7 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "권장",
-   "text": "삭제·등록 확인은 시스템 팝업으로 처리합니다.",
+   "text": "삭제·등록 확인은 확인·경고 다이얼로그로 처리합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7817,7 +8577,7 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "권장",
-   "text": "크기는 화면 너비 기준으로 규정합니다.",
+   "text": "크기는 그리드 모델(24그리드 원칙)을 기준으로 정하고, 화면 너비의 50%를 권장합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7825,8 +8585,8 @@
    "id": "POPUP-07",
    "doc": "popup",
    "section": "상세 팝업",
-   "kind": "금지",
-   "text": "집중·복잡 입력·필수 프로세스를 팝업에 담지 않습니다.",
+   "kind": "권장",
+   "text": "본문 슬롯에는 공간 안에서 쌓는 블록과 컴포넌트를 자유롭게 배치합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7834,8 +8594,8 @@
    "id": "POPUP-08",
    "doc": "popup",
    "section": "상세 팝업",
-   "kind": "금지",
-   "text": "업무 단위로 편성될 수 있는 일을 팝업에 담지 않습니다.",
+   "kind": "권장",
+   "text": "헤더 배지는 사이드 패널과 같은 상태 팔레트로 표시합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7844,7 +8604,7 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "금지",
-   "text": "기준 화면 맥락 안 편집을 팝업으로 띄우지 않습니다.",
+   "text": "집중·복잡 입력·필수 프로세스를 팝업에 담지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7853,7 +8613,7 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "금지",
-   "text": "여는 위치에 결과를 알 수 없는 모호한 아이콘을 쓰지 않습니다.",
+   "text": "업무 단위로 편성될 수 있는 일을 팝업에 담지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7862,7 +8622,7 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "금지",
-   "text": "팝업 안에서 또 다른 사이드 패널이나 팝업을 열지 않습니다.",
+   "text": "기준 화면 맥락 안 편집을 팝업으로 띄우지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -7871,14 +8631,140 @@
    "doc": "popup",
    "section": "상세 팝업",
    "kind": "금지",
+   "text": "여는 위치에 결과를 알 수 없는 모호한 아이콘을 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "POPUP-13",
+   "doc": "popup",
+   "section": "상세 팝업",
+   "kind": "금지",
+   "text": "팝업 안에서 또 다른 사이드 패널이나 상세 팝업 · 전체 화면 팝업을 열지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "POPUP-14",
+   "doc": "popup",
+   "section": "상세 팝업",
+   "kind": "금지",
+   "text": "팝업 본문에 페이지 CTA를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "POPUP-15",
+   "doc": "popup",
+   "section": "상세 팝업",
+   "kind": "금지",
+   "text": "팝업 안에 스크롤을 둘 이상 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "POPUP-16",
+   "doc": "popup",
+   "section": "상세 팝업",
+   "kind": "금지",
    "text": "장황한 메시지를 담지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-01",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "권장",
+   "text": "곁에 두고 쓰는 도구는 유틸리티 팝업으로 엽니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-02",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "권장",
+   "text": "유틸리티 팝업은 사이드 내비게이션 바의 유틸리티에서 엽니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-03",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "권장",
+   "text": "유틸리티 팝업을 메인 화면보다 위에 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-04",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "권장",
+   "text": "메뉴 화면 이동 · 업무 탭 전환에도 유틸리티 팝업을 유지합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-05",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "권장",
+   "text": "도구의 동작 버튼은 본문 안에 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-06",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "금지",
+   "text": "일반 업무 화면에서 유틸리티 팝업을 열지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-07",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "금지",
+   "text": "업무 화면의 보조 정보 확인 · 처리를 유틸리티 팝업에 담지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-08",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "금지",
+   "text": "도구마다 다른 형태의 창을 만들지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-09",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "금지",
+   "text": "유틸리티 팝업에 운영체제의 제목 표시줄을 따로 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UTILITY-POPUP-10",
+   "doc": "utility-popup",
+   "section": "유틸리티 팝업",
+   "kind": "금지",
+   "text": "팝업 안에 스크롤을 둘 이상 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-FULL-POPUP-01",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
+   "section": "전체 화면 팝업",
    "kind": "권장",
    "text": "대용량 목록·데이터를 넓게 펼쳐 검토·처리할 때 사용합니다.",
    "targets": [],
@@ -7887,7 +8773,7 @@
   {
    "id": "VIEW-FULL-POPUP-02",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
+   "section": "전체 화면 팝업",
    "kind": "권장",
    "text": "표는 헤더를 고정하고 표 영역만 스크롤합니다.",
    "targets": [],
@@ -7896,7 +8782,7 @@
   {
    "id": "VIEW-FULL-POPUP-03",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
+   "section": "전체 화면 팝업",
    "kind": "권장",
    "text": "총 건수·페이지 이동·페이지 크기는 본문 하단에 한 줄로 둡니다.",
    "targets": [],
@@ -7905,34 +8791,70 @@
   {
    "id": "VIEW-FULL-POPUP-04",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
-   "kind": "금지",
-   "text": "잠깐 참고·조회하거나 간단히 수정하는 가벼운 작업에 사용하지 않습니다.",
+   "section": "전체 화면 팝업",
+   "kind": "권장",
+   "text": "팝업 헤더가 레코드 타이틀의 역할을 대신합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-FULL-POPUP-05",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
-   "kind": "금지",
-   "text": "여러 단계를 거치는 복잡한 절차를 담지 않습니다.",
+   "section": "전체 화면 팝업",
+   "kind": "권장",
+   "text": "본문 스크롤은 일반형 화면 구조의 스크롤 원칙을 따릅니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-FULL-POPUP-06",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
-   "kind": "금지",
-   "text": "전체 화면 팝업 안에서 또 다른 사이드 패널이나 팝업을 열지 않습니다.",
+   "section": "전체 화면 팝업",
+   "kind": "권장",
+   "text": "헤더 배지는 사이드 패널과 같은 상태 팔레트로 표시합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-FULL-POPUP-07",
    "doc": "view-full-popup",
-   "section": "전체 화면 팝업 (Full Page Popup)",
+   "section": "전체 화면 팝업",
+   "kind": "금지",
+   "text": "잠깐 참고·조회하거나 간단히 수정하는 가벼운 작업에 사용하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-FULL-POPUP-08",
+   "doc": "view-full-popup",
+   "section": "전체 화면 팝업",
+   "kind": "금지",
+   "text": "여러 단계를 거치는 복잡한 절차를 담지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-FULL-POPUP-09",
+   "doc": "view-full-popup",
+   "section": "전체 화면 팝업",
+   "kind": "금지",
+   "text": "전체 화면 팝업 안에서 또 다른 사이드 패널이나 상세 팝업 · 전체 화면 팝업을 열지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-FULL-POPUP-10",
+   "doc": "view-full-popup",
+   "section": "전체 화면 팝업",
+   "kind": "금지",
+   "text": "본문에 페이지 CTA를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-FULL-POPUP-11",
+   "doc": "view-full-popup",
+   "section": "전체 화면 팝업",
    "kind": "금지",
    "text": "헤더 드래그·최소화 컨트롤을 두지 않습니다.",
    "targets": [],
@@ -7941,16 +8863,16 @@
   {
    "id": "VIEW-TRANSITIONS-01",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "권장",
-   "text": "앞 화면으로 돌아오는 길(뒤로·브레드크럼)을 항상 제공합니다.",
+   "text": "앞 화면으로 돌아오는 `← 뒤로` 버튼과 `Esc` 단축키를 항상 제공합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-02",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "권장",
    "text": "복귀할 때 목록의 조회조건·스크롤 위치·페이지를 유지합니다.",
    "targets": [],
@@ -7959,63 +8881,288 @@
   {
    "id": "VIEW-TRANSITIONS-03",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "권장",
-   "text": "레코드 타이틀은 요약으로, 기본정보는 접이식으로 둡니다.",
+   "text": "레코드 타이틀 블록을 최상단에 배치하고, 그 아래에는 업무 목적에 맞는 블록을 배치합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-04",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "권장",
-   "text": "페이지 CTA와 모듈 버튼을 자리로 분리합니다.",
+   "text": "레코드 타이틀에는 레코드명과 데이터의 기준을 알리는 값만 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-05",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "권장",
-   "text": "복합 화면에서 표는 최소 높이를 확보합니다.",
+   "text": "상세정보 블록을 둘 때는 접이식으로 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-06",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
-   "kind": "금지",
-   "text": "앞 화면의 맥락을 잃게 하지 않습니다.",
+   "section": "전체 화면 전환",
+   "kind": "권장",
+   "text": "저장이 끝나는 범위에 맞춰 블록 CTA 또는 페이지 CTA를 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-07",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
-   "kind": "금지",
-   "text": "페이지 CTA와 모듈 버튼을 한 줄에 섞지 않습니다.",
+   "section": "전체 화면 전환",
+   "kind": "권장",
+   "text": "페이지 CTA 블록은 화면 하단에 고정해 스크롤해도 보이게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-08",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "금지",
-   "text": "가벼운 확인·편집에 전체 화면 전환을 쓰지 않습니다. (→ 사이드 패널 · 상세 팝업)",
+   "text": "앞 화면의 맥락을 잃게 하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "VIEW-TRANSITIONS-09",
    "doc": "view-transitions",
-   "section": "전체 화면 전환 (Full Page Transitions)",
+   "section": "전체 화면 전환",
    "kind": "금지",
-   "text": "기본정보를 접기 없이 길게 늘어놓지 않습니다.",
+   "text": "전환된 상세 화면에서 다시 페이지 전환을 제공하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-10",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "레코드 타이틀 블록을 생략하거나 다른 블록 아래로 내리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-11",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "레코드 타이틀에서 레코드명을 빼지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-12",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "레코드 타이틀에 CTA를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-13",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "컨텐트 블록 안에서 끝나는 저장을 페이지 CTA로 올리지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-14",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "조회만 하는 화면에 페이지 CTA를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-15",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "페이지 CTA와 블록 버튼을 한 줄에 섞지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-16",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "조회 컨텐트의 양이 많지 않은 레코드에 전체 화면 전환을 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-17",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "가벼운 확인·편집에 전체 화면 전환을 쓰지 않습니다. (→ 사이드 패널 · 상세 팝업)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "VIEW-TRANSITIONS-18",
+   "doc": "view-transitions",
+   "section": "전체 화면 전환",
+   "kind": "금지",
+   "text": "상세정보 블록을 접기 없이 길게 늘어놓지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-01",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "권장",
+   "text": "그리팅 블록에 로그인한 사용자의 이름을 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-02",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "권장",
+   "text": "첫 행동 버튼은 하나만 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-03",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "권장",
+   "text": "즐겨찾기 블록은 사이드 내비게이션 바 메뉴의 즐겨찾기를 그대로 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-04",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "금지",
+   "text": "오늘의 메시지를 여러 줄로 늘이지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-05",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "금지",
+   "text": "그리팅 블록에 버튼을 여러 개 늘어놓지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-06",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "금지",
+   "text": "즐겨찾기 블록에서 즐겨찾기를 따로 편집하게 하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "HOME-COMP-07",
+   "doc": "home-comp",
+   "section": "홈 전용 블록",
+   "kind": "금지",
+   "text": "홈 전용 블록을 업무 화면에 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-01",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "권장",
+   "text": "처음부터 사용자군과 업무 대상에 맞춘 기본 구성으로 채워 제공합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-02",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "권장",
+   "text": "위젯 보드 블록에 위젯 추가 기능을 반드시 제공합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-03",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "권장",
+   "text": "보드가 차지하는 폭에 맞춰 열 수를 바꾸고, 사용자가 정한 순서는 유지합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-04",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "권장",
+   "text": "고정 위젯은 이동 위젯과 구별되게 표시합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-05",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "금지",
+   "text": "빈 보드로 시작하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-06",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "금지",
+   "text": "위젯을 위젯 보드 블록 밖에 따로 놓지 않습니다. (예. 그리팅 블록과 즐겨찾기 블록 사이)",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-07",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "금지",
+   "text": "고정 위젯을 사용자가 옮기거나 빼게 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-08",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "금지",
+   "text": "위젯 보드 블록 안에 스크롤을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "WIDGET-BOARD-09",
+   "doc": "widget-board",
+   "section": "위젯 보드 블록",
+   "kind": "금지",
+   "text": "위젯 보드 블록 안에서 저장 · 처리 같은 업무를 수행하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8041,13 +9188,67 @@
    "id": "LAYOUT-GNB-03",
    "doc": "layout-gnb",
    "section": "GNB",
+   "kind": "권장",
+   "text": "GNB는 한 줄로 두고, 업무 대상과 지원업무 중 지금 보는 쪽을 강조해 표시합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-04",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "권장",
+   "text": "업무는 업무 대상 목록에서 업무세션별 카드로 모두 펼쳐 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-05",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "권장",
+   "text": "Task Flow로 편성한 업무는 세로 선으로 이어 순서를 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-06",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "권장",
+   "text": "지원업무를 누르면 최근에 본 지원업무로 바로 전환합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-07",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "권장",
+   "text": "업무 대상의 정보는 업무 대상명을 눌러 Workspace에서 확인하게 합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-08",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "권장",
+   "text": "통화 중에 다른 세션을 보면 통화 중 복귀 바를 GNB 위에 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-09",
+   "doc": "layout-gnb",
+   "section": "GNB",
    "kind": "금지",
    "text": "완료했다는 이유로 업무를 GNB에서 내리지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-GNB-04",
+   "id": "LAYOUT-GNB-10",
    "doc": "layout-gnb",
    "section": "GNB",
    "kind": "금지",
@@ -8056,7 +9257,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-GNB-05",
+   "id": "LAYOUT-GNB-11",
    "doc": "layout-gnb",
    "section": "GNB",
    "kind": "금지",
@@ -8065,11 +9266,56 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-GNB-06",
+   "id": "LAYOUT-GNB-12",
    "doc": "layout-gnb",
    "section": "GNB",
    "kind": "금지",
-   "text": "진행 중이거나 대기 중인 탭이 있는 세션을 한 번에 닫게 하지 않습니다.",
+   "text": "진행 중이거나 대기 중인 탭이 있는 세션을 확인 없이 닫지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-13",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "금지",
+   "text": "업무 대상을 GNB에 여럿 늘어놓지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-14",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "금지",
+   "text": "업무 탭을 GNB 아래에 한 줄로 늘어놓지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-15",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "금지",
+   "text": "진행 중이거나 대기 중인 업무에 닫기를 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-16",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "금지",
+   "text": "GNB의 지원업무에 열려 있는 지원업무의 수를 표시하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "LAYOUT-GNB-17",
+   "doc": "layout-gnb",
+   "section": "GNB",
+   "kind": "금지",
+   "text": "마우스 오버로만 확인되는 정보를 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8141,7 +9387,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "권장",
-   "text": "한 모듈로 끝나는 확정은 그 모듈의 액션 영역 우측 맨 끝에 모듈 CTA로 둡니다.",
+   "text": "한 블록으로 끝나는 확정은 그 블록의 액션 영역 우측 맨 끝에 블록 CTA로 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8150,7 +9396,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "권장",
-   "text": "여러 모듈에 걸치는 확정은 페이지 CTA 하나로 두고, 저장 단위를 함께 밝힙니다.",
+   "text": "여러 블록에 걸치는 확정은 페이지 CTA 하나로 두고, 저장 단위를 함께 밝힙니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8159,7 +9405,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "권장",
-   "text": "페이지 CTA를 쓰는 화면에서는 모듈 CTA를 Secondary 스타일로 낮춥니다.",
+   "text": "페이지 CTA를 쓰는 화면에서는 블록 CTA를 Secondary 스타일로 낮춥니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8240,7 +9486,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "권장",
-   "text": "다음 단계로 넘어가는 버튼에는 `→`를, 그 자리에서 끝나는 버튼에는 `✓`를 붙입니다.",
+   "text": "다음 노드로 넘어가는 버튼에는 라벨 오른쪽에 `→`를, 노드 흐름을 끝내는 버튼에는 라벨 왼쪽에 `✓`를 붙입니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8267,7 +9513,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "금지",
-   "text": "다른 모듈의 값까지 확정하는 버튼을 한 모듈 안에 두지 않습니다.",
+   "text": "다른 블록의 값까지 확정하는 버튼을 한 블록 안에 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8312,7 +9558,7 @@
    "doc": "layout-action",
    "section": "버튼 구조 및 동작",
    "kind": "금지",
-   "text": "한 노드 모듈에 Primary를 둘 이상 두지 않습니다.",
+   "text": "한 노드 블록에 Primary를 둘 이상 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8384,7 +9630,7 @@
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "권장",
-   "text": "다음 노드로 넘어가는 버튼에는 `→`를, 노드 흐름을 끝내는 버튼에는 `✓`를 붙입니다.",
+   "text": "다음 노드로 넘어가는 버튼에는 `→`를, 데이터를 저장하고 그 자리에서 확정하는 버튼(노드 흐름의 끝 포함)에는 `✓`를 붙입니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8393,7 +9639,7 @@
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "권장",
-   "text": "브라우저가 별도 창을 띄우는 버튼에는 브라우저 팝업 아이콘을 붙여 창이 분리된다는 것을 미리 알립니다.",
+   "text": "접어 둔 버튼을 펼치는 버튼에는 버튼 그룹 아이콘을 붙입니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8402,7 +9648,7 @@
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "권장",
-   "text": "접어 둔 버튼을 펼치는 버튼에는 버튼 그룹 아이콘을 붙입니다.",
+   "text": "`→`·`↗`만 라벨 오른쪽에 두고, `✓`를 포함한 그 밖의 아이콘은 노드 하단 CTA까지 라벨 왼쪽에 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8411,21 +9657,12 @@
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "권장",
-   "text": "노드 하단 CTA는 아이콘 종류와 상관없이 라벨 오른쪽에 둡니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "LAYOUT-BUTTON-LABEL-08",
-   "doc": "layout-button-label",
-   "section": "버튼 라벨 · 아이콘",
-   "kind": "권장",
    "text": "아이콘 단독으로 쓸 때는 접근성을 위해 대체 텍스트를 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-09",
+   "id": "LAYOUT-BUTTON-LABEL-08",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8434,7 +9671,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-10",
+   "id": "LAYOUT-BUTTON-LABEL-09",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8443,7 +9680,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-11",
+   "id": "LAYOUT-BUTTON-LABEL-10",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8452,7 +9689,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-12",
+   "id": "LAYOUT-BUTTON-LABEL-11",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8461,7 +9698,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-13",
+   "id": "LAYOUT-BUTTON-LABEL-12",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8470,7 +9707,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-14",
+   "id": "LAYOUT-BUTTON-LABEL-13",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8479,16 +9716,7 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "LAYOUT-BUTTON-LABEL-15",
-   "doc": "layout-button-label",
-   "section": "버튼 라벨 · 아이콘",
-   "kind": "금지",
-   "text": "레이어로 열리는 팝업에 브라우저 팝업 아이콘을 쓰지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
-   "id": "LAYOUT-BUTTON-LABEL-16",
+   "id": "LAYOUT-BUTTON-LABEL-14",
    "doc": "layout-button-label",
    "section": "버튼 라벨 · 아이콘",
    "kind": "금지",
@@ -8578,15 +9806,6 @@
    "source": "UX 패턴 가이드"
   },
   {
-   "id": "UI-COMP-INPUT-10",
-   "doc": "ui-comp-input",
-   "section": "일반 입력",
-   "kind": "금지",
-   "text": "직접 입력한 없는 날짜를 다른 날짜로 고쳐 넣지 않습니다.",
-   "targets": [],
-   "source": "UX 패턴 가이드"
-  },
-  {
    "id": "UI-COMP-INPUT-EXTENDED-01",
    "doc": "ui-comp-input-extended",
    "section": "특이 데이터 입력",
@@ -8600,7 +9819,7 @@
    "doc": "ui-comp-input-extended",
    "section": "특이 데이터 입력",
    "kind": "권장",
-   "text": "뎁스 구조로 골라야 하거나 항목이 방대한 값은 사이드 패널에서 고르게 합니다.",
+   "text": "뎁스 구조로 골라야 하거나 항목이 방대한 값은 표준 기능으로 고르게 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8672,7 +9891,7 @@
    "doc": "ui-comp-input-extended",
    "section": "특이 데이터 입력",
    "kind": "금지",
-   "text": "사이드 패널의 ‘저장’으로 값을 바로 저장하지 않습니다.",
+   "text": "폼에 값을 담기만 하는 사이드 패널의 버튼을 ‘저장’으로 쓰지 않습니다. 확정은 폼의 CTA로 합니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8700,6 +9919,159 @@
    "section": "특이 데이터 입력",
    "kind": "금지",
    "text": "멀티선택형에서 고른 행에 삭제 등의 일괄 액션을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-01",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "권장",
+   "text": "사용자는 숫자만 입력하고, 구분 기호는 화면이 넣습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-02",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "권장",
+   "text": "구분 기호를 직접 넣거나 붙여 넣은 값도 표기 형식으로 맞춥니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-03",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "권장",
+   "text": "입력할 때와 조회할 때 같은 형식으로 표시합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-04",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "금지",
+   "text": "뜻이 하나로 읽히지 않는 값을 다른 값으로 고쳐 넣지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-05",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "금지",
+   "text": "직접 입력한 없는 날짜를 다른 날짜로 고쳐 넣지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-06",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "금지",
+   "text": "오류를 알릴 때 입력한 값을 지우지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "FORM-FORMAT-INPUT-07",
+   "doc": "form-format-input",
+   "section": "형식 입력",
+   "kind": "금지",
+   "text": "형식을 하나로 정할 수 없는 값에 구분 기호를 넣지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-01",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "권장",
+   "text": "가상 키보드가 올라오는지로 이 컴포넌트를 쓸지 판단합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-02",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "권장",
+   "text": "팝업을 가상 키보드 바로 위까지 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-03",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "권장",
+   "text": "검색 결과 칸에는 여는 자리의 PC 자동완성과 같은 기능을 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-04",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "권장",
+   "text": "버튼 · 칩 · 탭 · 검색 결과 줄은 손가락으로 누르기 충분한 크기로 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-05",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "권장",
+   "text": "커스텀 영역에 보여 줄 정보가 없으면 그 영역 안에서 대신할 내용을 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-06",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "금지",
+   "text": "기기 종류만 보고 이 컴포넌트를 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-07",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "금지",
+   "text": "헤더와 검색 입력을 가상 키보드에 가린 채로 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-08",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "금지",
+   "text": "팝업으로 바뀌었다는 이유로 PC 자동완성의 탭 · 즐겨찾기 · 더보기를 빼지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-09",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "금지",
+   "text": "마우스를 올렸을 때의 표시나 키 안내에 기대지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-AUTOCOMPLETE-OSK-10",
+   "doc": "ui-comp-autocomplete-osk",
+   "section": "자동완성 · 가상 키보드 대응",
+   "kind": "금지",
+   "text": "커스텀 영역에 검색 결과 칸과 같은 목록을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8789,7 +10161,7 @@
    "doc": "ui-comp-table",
    "section": "테이블",
    "kind": "금지",
-   "text": "합계나 그룹이 있는 표를 페이지로 끊지 않습니다.",
+   "text": "집계 행이나 그룹이 있는 표를 페이지로 끊지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8798,7 +10170,7 @@
    "doc": "ui-comp-table",
    "section": "테이블",
    "kind": "금지",
-   "text": "값을 고치는 표에 무한 스크롤을 쓰지 않습니다.",
+   "text": "목록 끝에 붙은 집계 행을 이어서 불러오는 목록 아래에 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8808,6 +10180,78 @@
    "section": "테이블",
    "kind": "금지",
    "text": "꼭 읽어야 하는 값을 툴팁이나 보조 텍스트에만 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-01",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "권장",
+   "text": "조건이 바뀌면 1페이지부터 다시 보여 줍니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-02",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "권장",
+   "text": "첫 페이지와 마지막 페이지에서도 `‹` `›` 를 남겨 두고 눌리지 않게 합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-03",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "권장",
+   "text": "좁은 자리에서는 묶음의 개수를 줄이거나 축약형을 씁니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-04",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "권장",
+   "text": "무한 스크롤에서는 `표시 n건 / 총 N건` 으로 어디까지 불러왔는지 알립니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-05",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "금지",
+   "text": "한 화면에 다 들어가는 결과를 페이지로 나누지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-06",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "금지",
+   "text": "집계 행이나 그룹이 있는 목록을 페이지로 끊지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-07",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "금지",
+   "text": "목록 끝에 붙은 집계 행을 이어서 불러오는 목록 아래에 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-PAGINATION-08",
+   "doc": "ui-comp-pagination",
+   "section": "페이지네이션",
+   "kind": "금지",
+   "text": "무한 스크롤에 개수 선택을 두지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8879,7 +10323,7 @@
    "doc": "ui-comp-container",
    "section": "컨테이너",
    "kind": "권장",
-   "text": "상태를 표현할 때는 범례 색을 쓰고, 헤더가 있으면 헤더에 씁니다.",
+   "text": "상태를 표현할 때는 상태 색을 쓰고, 헤더가 있으면 헤더에 씁니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8933,7 +10377,7 @@
    "doc": "ui-comp-container",
    "section": "컨테이너",
    "kind": "금지",
-   "text": "범례에 없는 색을 배경에 새로 만들지 않습니다.",
+   "text": "상태 색에 없는 색을 배경에 새로 만들지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8951,7 +10395,7 @@
    "doc": "ui-comp-container",
    "section": "컨테이너",
    "kind": "금지",
-   "text": "고르거나 알리는 카드가 아닌데 범례 색을 칠하지 않습니다.",
+   "text": "고르거나 알리는 카드가 아닌데 상태 색을 칠하지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -8970,6 +10414,159 @@
    "section": "컨테이너",
    "kind": "금지",
    "text": "탭을 바꿀 때 보고 있는 대상까지 바꾸지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-01",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "권장",
+   "text": "간격만으로 갈려 보이지 않을 때 구분선을 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-02",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "권장",
+   "text": "묶음끼리 이어지는 방식은 Badge 가 있는 구분선으로 알립니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-03",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "권장",
+   "text": "상태를 나타낼 때만 Badge 에 상태 색을 씁니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-04",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "권장",
+   "text": "바꿀 수 있는 Badge 에는 화살표를 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-05",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "금지",
+   "text": "상태가 아닌 값을 상태 색으로 칠하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-DIVIDER-06",
+   "doc": "ui-comp-divider",
+   "section": "구분선",
+   "kind": "금지",
+   "text": "화살표 없는 Badge 를 누르게 하지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-01",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "권장",
+   "text": "짧게 끝나는 상호작용에만 바텀 시트를 씁니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-02",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "권장",
+   "text": "값이나 동작 하나를 고르면 끝나는 일은 선택형 바텀 시트로 엽니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-03",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "권장",
+   "text": "선택형 바텀 시트는 고르는 즉시 반영하고 닫습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-04",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "권장",
+   "text": "지금 고른 값에 선택 표시를 둡니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-05",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "권장",
+   "text": "딤 · 아래로 끌기 · 뒤로가기로 시트를 닫을 수 있게 합니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-06",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "PC 앱에서 바텀 시트를 쓰지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-07",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "여러 단계로 이어지는 일을 바텀 시트에 담지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-08",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "바텀 시트로 여러 개를 골라 입력받지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-09",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "선택형 바텀 시트에 확인 버튼을 두지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-10",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "찾아서 골라야 할 만큼 많은 선택지를 선택형 바텀 시트에 넣지 않습니다.",
+   "targets": [],
+   "source": "UX 패턴 가이드"
+  },
+  {
+   "id": "UI-COMP-BOTTOM-SHEET-11",
+   "doc": "ui-comp-bottom-sheet",
+   "section": "바텀 시트",
+   "kind": "금지",
+   "text": "바텀 시트 위에 다른 시트나 팝업을 겹쳐 열지 않습니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
@@ -9147,7 +10744,7 @@
   {
    "id": "RESP-DIALOG-01",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "제목에 하려는 행위를 씁니다. (예. ‘항목 삭제’)",
    "targets": [],
@@ -9156,7 +10753,7 @@
   {
    "id": "RESP-DIALOG-02",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "되돌릴 수 없는 동작은 영향 범위(건수)와 복구 불가를 본문에 함께 밝힙니다.",
    "targets": [],
@@ -9165,7 +10762,7 @@
   {
    "id": "RESP-DIALOG-03",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "실행 버튼 라벨을 동사로 씁니다. (예. 삭제 · 저장 · 이동)",
    "targets": [],
@@ -9174,7 +10771,7 @@
   {
    "id": "RESP-DIALOG-04",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "취소를 왼쪽, 실행을 오른쪽에 두고 푸터는 최대 2개로 둡니다.",
    "targets": [],
@@ -9183,16 +10780,16 @@
   {
    "id": "RESP-DIALOG-05",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
-   "text": "위험 동작의 실행 버튼을 위험색으로 구분하고 기본 포커스를 취소에 둡니다.",
+   "text": "위험 동작의 실행 버튼을 오류 색(danger)으로 구분하고 기본 포커스를 취소에 둡니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-DIALOG-06",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "실행 결과는 토스트로 알립니다.",
    "targets": [],
@@ -9201,16 +10798,16 @@
   {
    "id": "RESP-DIALOG-07",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
-   "text": "눌러서 생긴 실패와 실패 건수는 정보 Alert으로 인지시킵니다.",
+   "text": "눌러서 생긴 실패로 아무것도 반영되지 않았으면 정보 Alert으로 인지시킵니다. 일부라도 반영되었으면 스낵바로 알립니다.",
    "targets": [],
    "source": "UX 패턴 가이드"
   },
   {
    "id": "RESP-DIALOG-08",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "딤을 화면 전체에 걸고 다이얼로그를 화면 중앙에 둡니다.",
    "targets": [],
@@ -9219,7 +10816,7 @@
   {
    "id": "RESP-DIALOG-09",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "다이얼로그를 캔버스 밖에 두어 배율과 이동을 따르지 않게 합니다.",
    "targets": [],
@@ -9228,7 +10825,7 @@
   {
    "id": "RESP-DIALOG-10",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "묻기 전에 노드 안 예고 문구와 버튼 라벨로 먼저 알립니다.",
    "targets": [],
@@ -9237,7 +10834,7 @@
   {
    "id": "RESP-DIALOG-11",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "다이얼로그 본문에 예고와 같은 것을 씁니다.",
    "targets": [],
@@ -9246,7 +10843,7 @@
   {
    "id": "RESP-DIALOG-12",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "영향 범위를 뒤에 오는 노드 개수로 밝힙니다.",
    "targets": [],
@@ -9255,7 +10852,7 @@
   {
    "id": "RESP-DIALOG-13",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "권장",
    "text": "실행한 결과는 노드 안 결과 배너에 남깁니다.",
    "targets": [],
@@ -9264,7 +10861,7 @@
   {
    "id": "RESP-DIALOG-14",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "행위가 안 보이는 제목을 쓰지 않습니다. (예. ‘정말 하시겠어요?’)",
    "targets": [],
@@ -9273,7 +10870,7 @@
   {
    "id": "RESP-DIALOG-15",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "단순 성공 알림을 다이얼로그로 띄우지 않습니다. (→ 토스트·스낵바)",
    "targets": [],
@@ -9282,7 +10879,7 @@
   {
    "id": "RESP-DIALOG-16",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "정보 Alert에 토스트를 겹쳐 띄우지 않습니다. 같은 내용을 두 번 알리게 됩니다.",
    "targets": [],
@@ -9291,7 +10888,7 @@
   {
    "id": "RESP-DIALOG-17",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "값만 바뀌는 저장에 확인을 붙이지 않습니다. 확인 문구를 읽지 않고 누르는 습관이 생깁니다.",
    "targets": [],
@@ -9300,7 +10897,7 @@
   {
    "id": "RESP-DIALOG-18",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "추가·등록 버튼에 확인 다이얼로그를 붙이지 않습니다. 폼을 띄우는 트리거입니다.",
    "targets": [],
@@ -9309,7 +10906,7 @@
   {
    "id": "RESP-DIALOG-19",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "푸터 버튼을 3개 이상 늘리지 않습니다.",
    "targets": [],
@@ -9318,7 +10915,7 @@
   {
    "id": "RESP-DIALOG-20",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "실패를 자동으로 사라지는 토스트에 맡기지 않습니다. 놓치면 다시 볼 방법이 없습니다.",
    "targets": [],
@@ -9327,7 +10924,7 @@
   {
    "id": "RESP-DIALOG-21",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "딤을 캔버스에만 걸지 않습니다.",
    "targets": [],
@@ -9336,7 +10933,7 @@
   {
    "id": "RESP-DIALOG-22",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "단계를 넘길 때마다 확인을 붙이지 않습니다.",
    "targets": [],
@@ -9345,7 +10942,7 @@
   {
    "id": "RESP-DIALOG-23",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "예고에 없던 조건을 다이얼로그에서 처음 꺼내지 않습니다.",
    "targets": [],
@@ -9354,7 +10951,7 @@
   {
    "id": "RESP-DIALOG-24",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "처리할 수 없다는 결과를 Alert으로 알리지 않습니다.",
    "targets": [],
@@ -9363,7 +10960,7 @@
   {
    "id": "RESP-DIALOG-25",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "실행 버튼 라벨에 ‘취소’를 넣지 않습니다.",
    "targets": [],
@@ -9372,7 +10969,7 @@
   {
    "id": "RESP-DIALOG-26",
    "doc": "resp-dialog",
-   "section": "확인·경고 다이얼로그 (Dialog & Alert)",
+   "section": "확인·경고 다이얼로그",
    "kind": "금지",
    "text": "영향 범위를 건수로만 말하지 않습니다.",
    "targets": [],
@@ -9381,7 +10978,7 @@
   {
    "id": "RESP-TOAST-01",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "성공·완료는 토스트로 짧게 알립니다.",
    "targets": [],
@@ -9390,7 +10987,7 @@
   {
    "id": "RESP-TOAST-02",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "건수가 갈리는 결과는 스낵바로 처리 현황까지 보여 줍니다.",
    "targets": [],
@@ -9399,7 +10996,7 @@
   {
    "id": "RESP-TOAST-03",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "되돌릴 수 있는 변경에는 ‘실행 취소’를 함께 줍니다.",
    "targets": [],
@@ -9408,7 +11005,7 @@
   {
    "id": "RESP-TOAST-04",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "오류가 섞인 결과에는 ‘실행 취소’ 대신 ‘오류 내역 보기’를 줍니다.",
    "targets": [],
@@ -9417,7 +11014,7 @@
   {
    "id": "RESP-TOAST-05",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "되돌릴 수 없는 동작은 실행 전에 묻고, 실행 후에 알립니다.",
    "targets": [],
@@ -9426,7 +11023,7 @@
   {
    "id": "RESP-TOAST-06",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "위치와 폭을 화면마다 같게 둡니다.",
    "targets": [],
@@ -9435,7 +11032,7 @@
   {
    "id": "RESP-TOAST-07",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "보조 동작의 결과는 토스트로 한 줄만 알립니다.",
    "targets": [],
@@ -9444,7 +11041,7 @@
   {
    "id": "RESP-TOAST-08",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "노드에 남아야 하는 결과는 노드 안 결과 배너에 둡니다.",
    "targets": [],
@@ -9453,7 +11050,7 @@
   {
    "id": "RESP-TOAST-09",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "토스트를 액션바 위에 놓고, 액션바가 움직이면 함께 움직입니다.",
    "targets": [],
@@ -9462,7 +11059,7 @@
   {
    "id": "RESP-TOAST-10",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "사이드 패널과 모달은 저장에 성공했을 때만 닫고 토스트를 얹습니다.",
    "targets": [],
@@ -9471,7 +11068,7 @@
   {
    "id": "RESP-TOAST-11",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "노드 UI 토스트에는 선행 아이콘을 둡니다.",
    "targets": [],
@@ -9480,7 +11077,7 @@
   {
    "id": "RESP-TOAST-12",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "권장",
    "text": "후속 업무를 만들었을 때는 만들었다는 사실만 알립니다.",
    "targets": [],
@@ -9489,7 +11086,7 @@
   {
    "id": "RESP-TOAST-13",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "실패를 자동으로 사라지는 알림에 단독으로 담지 않습니다.",
    "targets": [],
@@ -9498,7 +11095,7 @@
   {
    "id": "RESP-TOAST-14",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "실패 건수를 경고 토스트에 담지 않습니다.",
    "targets": [],
@@ -9507,7 +11104,7 @@
   {
    "id": "RESP-TOAST-15",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "‘오류 내역 보기’를 오류를 확인하는 유일한 경로로 두지 않습니다.",
    "targets": [],
@@ -9516,7 +11113,7 @@
   {
    "id": "RESP-TOAST-16",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "버튼을 두 개 이상 넣지 않습니다.",
    "targets": [],
@@ -9525,7 +11122,7 @@
   {
    "id": "RESP-TOAST-17",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "여러 개를 겹쳐 쌓지 않습니다.",
    "targets": [],
@@ -9534,7 +11131,7 @@
   {
    "id": "RESP-TOAST-18",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "‘성공적으로’처럼 상투적인 문구를 쓰지 않습니다.",
    "targets": [],
@@ -9543,7 +11140,7 @@
   {
    "id": "RESP-TOAST-19",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "노드 UI에 스낵바를 두지 않습니다.",
    "targets": [],
@@ -9552,7 +11149,7 @@
   {
    "id": "RESP-TOAST-20",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "단계가 넘어갔다는 것을 토스트로 겹쳐 알리지 않습니다.",
    "targets": [],
@@ -9561,7 +11158,7 @@
   {
    "id": "RESP-TOAST-21",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "노드 처리의 결과 · 사유 · 건수를 토스트에 담지 않습니다.",
    "targets": [],
@@ -9570,7 +11167,7 @@
   {
    "id": "RESP-TOAST-22",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "액션바 안내 문구 자리에 결과를 넣지 않습니다.",
    "targets": [],
@@ -9579,7 +11176,7 @@
   {
    "id": "RESP-TOAST-23",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "저장하지 못한 사이드 패널을 닫고 토스트로 알리지 않습니다.",
    "targets": [],
@@ -9588,7 +11185,7 @@
   {
    "id": "RESP-TOAST-24",
    "doc": "resp-toast",
-   "section": "토스트·스낵바 (Toast & Snackbar)",
+   "section": "토스트·스낵바",
    "kind": "금지",
    "text": "토스트를 뷰포트 기준으로 고정하지 않습니다.",
    "targets": [],

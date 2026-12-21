@@ -1,0 +1,112 @@
+{
+ "id": "ui-comp-divider",
+ "title": "구분선",
+ "section": "컴포넌트",
+ "group": "",
+ "place": "components",
+ "lead": "영역이나 항목 사이에 긋는 구분선을 규정합니다.\n가르기만 하는 기본 구분선과, 묶음끼리 어떻게 이어지는지 알리는 Badge 가 있는 구분선을 정합니다.",
+ "overview": [
+  {
+   "type": "text",
+   "text": "Divider 는 영역이나 항목 사이에 긋는 선입니다.\n어디에 긋는지는 구분선을 쓰는 각 문서가 정하고, 이 문서는 구분선의 형태만 정합니다."
+  }
+ ],
+ "when": {
+  "use": [
+   "간격만으로는 영역이나 항목이 갈려 보이지 않는 경우",
+   "묶음끼리 어떻게 이어지는지 알려야 하는 경우 (예. 조건 묶음 사이의 AND · OR)"
+  ],
+  "avoid": [
+   {
+    "text": "내용을 담아 하나의 구역으로 떼어 놓는 경우",
+    "alt": "[Container](ui-comp-container.html)"
+   }
+  ],
+  "useTitle": "이럴 때 사용합니다",
+  "avoidTitle": "다른 패턴을 사용합니다"
+ },
+ "sections": [
+  {
+   "title": "기본 구분선",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "영역이나 항목을 가르는 선입니다."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**가로 구분선**: 위아래로 놓인 묶음을 가릅니다.",
+      "**세로 구분선**: 나란히 놓인 텍스트를 가릅니다.",
+      "**값은 디자인 가이드가 정합니다**: 굵기 · 색 · 여백이 그렇습니다.",
+      "**긋는 자리는 쓰는 문서가 정합니다**: [List](ui-comp-list.html) · [빅 폼](form-big.html) · [Feedback & Notification](ui-comp-feedback.html)의 Context Menu · 노드 블록이 각자 정합니다."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Badge 가 있는 구분선",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "구분선 가운데에 Badge 를 얹어, 묶음끼리 어떻게 이어지는지 알립니다.\n기본 구분선은 가르는 것이 목적이고, 이 구분선은 이어지는 방식을 보여 주는 것이 목적입니다."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**구분선은 넣거나 뺄 수 있습니다**: Badge 만 둘 수 있습니다."
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Badge 는 글자로 구별합니다**: AND · OR 는 상태가 아니라 연결 방식의 종류이므로 둘 다 중립(neutral)으로 두고 글자로 구별합니다. ([컬러 정책](fd-color-policy.html) — 분류에는 상태 키를 쓰지 않습니다)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Badge 형태"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Badge 는 단일로 둘 수 있습니다**: 이어지는 방식을 보여 주기만 하고, 누르지 않습니다.",
+      "**바꿀 수 있게 할 때는 드롭다운으로 둡니다**: Badge 안에 화살표(▾)를 두고, 누르면 고를 수 있는 값이 열립니다. (예. AND ↔ OR)"
+     ]
+    }
+   ]
+  }
+ ],
+ "do": [
+  "간격만으로 갈려 보이지 않을 때 구분선을 둡니다.",
+  "묶음끼리 이어지는 방식은 Badge 가 있는 구분선으로 알립니다.",
+  "상태를 나타낼 때만 Badge 에 상태 색을 씁니다.",
+  "바꿀 수 있는 Badge 에는 화살표를 둡니다."
+ ],
+ "dont": [
+  "상태가 아닌 값을 상태 색으로 칠하지 않습니다.",
+  "화살표 없는 Badge 를 누르게 하지 않습니다."
+ ],
+ "targets": [
+  "c-divider"
+ ],
+ "links": [
+  "fd-color-policy",
+  "form-big",
+  "ui-comp-container",
+  "ui-comp-feedback",
+  "ui-comp-list"
+ ],
+ "ruleIds": {
+  "do": [
+   "UI-COMP-DIVIDER-01",
+   "UI-COMP-DIVIDER-02",
+   "UI-COMP-DIVIDER-03",
+   "UI-COMP-DIVIDER-04"
+  ],
+  "dont": [
+   "UI-COMP-DIVIDER-05",
+   "UI-COMP-DIVIDER-06"
+  ]
+ }
+}

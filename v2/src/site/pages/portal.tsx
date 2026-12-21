@@ -216,7 +216,7 @@ function Updates() {
     <>
       <Head eyebrow="BSS Design" title="업데이트" lead="게시된 버전과 변경 노트입니다. MAJOR는 기존 것을 고치거나 지울 때(이미 만든 SB 재검수), MINOR는 추가 · 승격, PATCH는 설명 수정입니다." />
       <p className="note">
-        UX 패턴 가이드는 {guideSource.release} 릴리스를 반영했습니다 ({guideSource.generated} 추출). 파운데이션 · 패턴 · 모듈 · 컴포넌트 가이드는 각 섹션에, 권장 · 금지는 규칙에, 용어는 용어사전에 있습니다.
+        UX 패턴 가이드는 {guideSource.release} 릴리스를 반영했습니다 ({guideSource.generated} 추출). 파운데이션 · 패턴 · 블록 · 컴포넌트 가이드는 각 섹션에, 권장 · 금지는 규칙에, 용어는 용어사전에 있습니다.
       </p>
       {P.history().map((h, i) => (
         <div key={i}>
@@ -268,7 +268,7 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
       <Head
         eyebrow={isComp ? 'Components' : 'Blocks'}
         title={isComp ? '컴포넌트' : '블록'}
-        lead={isComp ? '블록 안에 들어가는 최소 부품입니다. ✓ 표시는 Figma 디자인 에셋과 사용 가이드가 있는 것입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 모듈 정의에 있습니다.'}
+        lead={isComp ? '블록 안에 들어가는 최소 부품입니다. ✓ 표시는 Figma 디자인 에셋과 사용 가이드가 있는 것입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 블록 정의에 있습니다.'}
       />
       {isComp && can('figma') ? (
         <p className="row">
@@ -334,7 +334,7 @@ function BlockSections({ list: I }: { list: Item[] }) {
   const promos = P.promotions().filter((p) => /^tb-/.test(p.code));
   return (
     <>
-      <p className="note">공통 · 기능 · BO 블록은 같은 성격으로 나눕니다: {P.BLOCK_TYPES.join(' · ')}. 성격은 블록이 놓이는 슬롯과 모듈 정의를 따르므로, 같은 성격끼리 비교해 겹치는 업무 블록을 공통 블록으로 승격합니다.</p>
+      <p className="note">공통 · 기능 · BO 블록은 같은 성격으로 나눕니다: {P.BLOCK_TYPES.join(' · ')}. 성격은 블록이 놓이는 슬롯과 블록 정의를 따르므로, 같은 성격끼리 비교해 겹치는 업무 블록을 공통 블록으로 승격합니다.</p>
       <h2 id="common">공통 블록</h2>
       <TypeGrid list={I.filter((i) => !P.isSb(i))} />
       {P.SB_DOMAINS.map((dm) => {
@@ -367,13 +367,13 @@ function BlockSections({ list: I }: { list: Item[] }) {
           />
         </>
       ) : null}
-      <h2 id="modules">모듈 정의</h2>
-      <p className="note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 모듈 문서입니다. 그 안의 지켜야 할 규칙은 거버넌스 › 규칙에 번호로 모여 있습니다.</p>
-      {[...new Set(docsIn('blocks').map((d) => d.group.split(' › ')[0] || '모듈'))].map((g) => (
+      <h2 id="modules">블록 정의</h2>
+      <p className="note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 블록 문서입니다. 그 안의 지켜야 할 규칙은 거버넌스 › 규칙에 번호로 모여 있습니다.</p>
+      {[...new Set(docsIn('blocks').map((d) => d.group.split(' › ')[0] || '블록'))].map((g) => (
         <p key={g}>
           <b>{g}</b>{' '}
           {docsIn('blocks')
-            .filter((d) => (d.group.split(' › ')[0] || '모듈') === g)
+            .filter((d) => (d.group.split(' › ')[0] || '블록') === g)
             .map((d, j) => (
               <span key={d.id}>
                 {j ? ' · ' : ''}
@@ -424,7 +424,7 @@ function UxGuide() {
       </p>
       <h2 id="parts">블록 · 컴포넌트 가이드</h2>
       <p>
-        모듈 정의는 <a href="#blocks">DS라이브러리 › 블록</a>, 컴포넌트 가이드는 <a href="#components">DS라이브러리 › 컴포넌트</a>의 각 문서 03 Guidelines에 있습니다.
+        블록 정의는 <a href="#blocks">DS라이브러리 › 블록</a>, 컴포넌트 가이드는 <a href="#components">DS라이브러리 › 컴포넌트</a>의 각 문서 03 Guidelines에 있습니다.
       </p>
     </>
   );
@@ -966,7 +966,7 @@ function Process() {
         cols={['역할', '맡는 것', '배포']}
         rows={[
           ['보기', '문서 읽기 · Workboard', '-'],
-          ['UX 담당자', 'UX 가이드라인 · 모듈 정의 · UX 규칙 · 업무 블록 설명 · 놓이는 슬롯 · 승격 1단 심사', '배포 요청'],
+          ['UX 담당자', 'UX 가이드라인 · 블록 정의 · UX 규칙 · 업무 블록 설명 · 놓이는 슬롯 · 승격 1단 심사', '배포 요청'],
           ['DS 담당자', 'UI 규칙 · 토큰 · 컴포넌트 · 블록 모양(Figma) · 소스 변환 · 디자인 요청 · 승격 2단 심사', '배포 요청'],
           ['관리자', '운영 서버 배포 · 롤백 · 재검수 대상 알림 · 권한 확인', '정기 · 수동 배포'],
         ].map((r) => (

@@ -17,8 +17,8 @@ List 는 항목을 **어떤 표현으로 늘어놓을지**를 규정합니다.
 
 ###### ✕ 다른 패턴을 사용합니다
 
-- 행과 열로 나눠 보거나 정렬 · 필터가 필요한 경우 → [테이블 모듈 공통 정의](grid-basic-behavior.html)
-- 값을 입력받거나 고르게 하는 경우 → [Input](ui-comp-input.html) · [입력 폼 모듈 공통 정의](form-basic.html)
+- 행과 열로 나눠 보거나 정렬 · 필터가 필요한 경우 → [테이블 블록 공통 정의](grid-basic-behavior.html)
+- 값을 입력받거나 고르게 하는 경우 → [Input](ui-comp-input.html) · [입력 폼 블록 공통 정의](form-basic.html)
 - 한 건만 담아 보이거나, 박스를 쌓아 배치하는 경우 → [Container](ui-comp-container.html)
 
 #### 공통 기준

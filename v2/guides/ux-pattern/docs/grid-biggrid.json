@@ -45,7 +45,7 @@
    "blocks": [
     {
      "type": "text",
-     "text": "빅 테이블은 [컨텐트 모듈 개요](layout-content.html)의 컨텐트 영역 안에 놓이며, 위→아래 구성은 [일반목록](grid-board.html)과 동일합니다.\n테이블 영역만 고정열 + 스크롤열로 나뉜다는 점이 다릅니다."
+     "text": "빅 테이블은 [컨텐트 블록 개요](layout-content.html)의 컨텐트 영역 안에 놓이며, 위→아래 구성은 [일반목록](grid-board.html)과 동일합니다.\n테이블 영역만 고정열 + 스크롤열로 나뉜다는 점이 다릅니다."
     },
     {
      "type": "parts",
@@ -102,7 +102,7 @@
    "blocks": [
     {
      "type": "text",
-     "text": "기본 동작(정렬 · 필터 · 상태 처리)은 [테이블 모듈 공통 정의](grid-basic-behavior.html)와 [일반목록](grid-board.html)을 따르며, 빅 테이블은 좌우 분할에서 오는 다음 동작을 추가로 갖춥니다."
+     "text": "기본 동작(정렬 · 필터 · 상태 처리)은 [테이블 블록 공통 정의](grid-basic-behavior.html)와 [일반목록](grid-board.html)을 따르며, 빅 테이블은 좌우 분할에서 오는 다음 동작을 추가로 갖춥니다."
     },
     {
      "type": "list",
