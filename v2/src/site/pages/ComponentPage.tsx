@@ -9,7 +9,7 @@ import { patterns } from '../data';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import type { ComponentData, Layer, PropValues } from '../../ds/figma/types';
-import { analyze, defaultSelection, defaultValues, findVariant, fixSelection, optionsFor, propsFor, usedProps, variantOf } from '../../ds/figma/variants';
+import { analyze, defaultSelection, defaultValues, findVariant, fixSelection, optionsFor, propPlaces, propsFor, usedProps, variantOf } from '../../ds/figma/variants';
 import { isRenderable } from '../../ds/figma/tree';
 import { FigmaView } from '../../ds/figma/FigmaView';
 import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
@@ -246,7 +246,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                     </figure>
                   ) : null}
                 </ZoomCanvas>
-                <Controls c={base} icons={live.meta.icons} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} />
+                <Controls c={base} icons={live.meta.icons} defaults={live.meta.texts} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} />
               </div>
             ) : (
               <div className="sb-body sb-code">
@@ -637,18 +637,35 @@ function UsageExamples({ k }: { k: string }) {
 
 // ---------- 미리보기 조절 ----------
 
-function Controls({ c, icons, sel, values, texts, onSel, onValues, onTexts }: { c: ComponentData; icons?: Record<string, string>; sel: Sel; values: PropValues; texts: Record<string, string>; onSel: (s: Sel) => void; onValues: (v: PropValues) => void; onTexts: (t: Record<string, string>) => void }) {
+function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onTexts }: { c: ComponentData; icons?: Record<string, string>; defaults: Record<string, string>; sel: Sel; values: PropValues; texts: Record<string, string>; onSel: (s: Sel) => void; onValues: (v: PropValues) => void; onTexts: (t: Record<string, string>) => void }) {
   const a = analyze(c);
+  const layer = findVariant(c, sel).layer!;
   // 이 변형이 쓰는 불리언 속성만 (Figma 레이어 기준)
-  const used = usedProps(c, findVariant(c, sel).layer!, values);
-  // Figma 속성 패널처럼: 변형 = 드롭다운, 켜기/끄기 = 토글, 글 = 입력칸, 아이콘 = 목록에서 고르기
+  const used = usedProps(c, layer, values);
+  const iconKeys = Object.keys(icons || {});
+  const textKeys = Object.keys(texts).filter((k) => !icons?.[k]);
+  // 글 · 아이콘 · 켜기/끄기가 지금 변형에서 쓰이는지, 어느 켜기/끄기의 하위 속성인지
+  const { places, bools } = propPlaces(c, layer, values, Object.fromEntries(textKeys.map((k) => [k, defaults[k] ?? ''])), iconKeys);
+  const flags = [...a.flags, ...(a.focusFlag ? [a.focusFlag] : [])].filter((p) => used.top.has(p.figmaName));
+  const shown = new Set(flags.map((p) => p.figmaName));
+  const parentOf = (fig?: string) => (fig && shown.has(fig) ? fig : undefined);
+  const textRow = (k: string, sub: number) => <CtlText key={`t-${k}`} sub={sub} name={k === 'value' ? 'value (처음 값)' : k} value={texts[k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />;
+  const iconRow = (k: string, sub: number) => <CtlIcon key={`i-${k}`} sub={sub} name={k} value={texts[k] ?? icons![k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />;
+  // Figma 속성 패널처럼: 변형 = 드롭다운, 켜기/끄기 = 토글, 글 = 입력칸, 아이콘 = 목록에서 고르기. 켜기/끄기에 딸린 속성은 켰을 때만 그 아래에 들여 쓴다
   const rows: ReactNode[] = a.vprops.map((p) => <CtlSelect key={p.name} name={p.name} value={String(sel[p.name] ?? '')} options={optionsFor(c, p, sel)} onChange={(o) => onSel({ ...sel, [p.name]: o })} />);
-  for (const p of [...a.flags, ...(a.focusFlag ? [a.focusFlag] : [])]) {
-    if (!used.top.has(p.figmaName)) continue;
-    rows.push(<CtlToggle key={p.figmaName} name={p.name} checked={!!values[p.figmaName]} onChange={(v) => onValues({ ...values, [p.figmaName]: v })} />);
+  // 하위 속성 순서: 글 · 아이콘 먼저, 그 다음 딸린 켜기/끄기 (그 아래 또 딸린 것은 한 단 더 들여 쓴다)
+  const subsOf = (fig: string, depth: number): ReactNode[] => [
+    ...textKeys.filter((k) => places[k]?.show && parentOf(places[k].parent) === fig).map((k) => textRow(k, depth)),
+    ...iconKeys.filter((k) => places[k]?.show && parentOf(places[k].parent) === fig).map((k) => iconRow(k, depth)),
+    ...flags.filter((p) => parentOf(bools[p.figmaName]) === fig).flatMap((p) => flagRows(p, depth)),
+  ];
+  function flagRows(p: (typeof flags)[number], depth: number): ReactNode[] {
+    const row = <CtlToggle key={p.figmaName} sub={depth} name={p.name} checked={!!values[p.figmaName]} onChange={(v) => onValues({ ...values, [p.figmaName]: v })} />;
+    return values[p.figmaName] && depth < 4 ? [row, ...subsOf(p.figmaName, depth + 1)] : [row];
   }
-  for (const [k, v] of Object.entries(texts)) if (!icons?.[k]) rows.push(<CtlText key={`t-${k}`} name={k === 'value' ? 'value (처음 값)' : k} value={v} onChange={(x) => onTexts({ ...texts, [k]: x })} />);
-  const iconRows = Object.keys(icons || {}).map((k) => <CtlIcon key={`i-${k}`} name={k} value={texts[k] ?? icons![k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />);
+  for (const p of flags) if (!parentOf(bools[p.figmaName])) rows.push(...flagRows(p, 0));
+  for (const k of textKeys) if ((places[k]?.show ?? true) && !parentOf(places[k]?.parent)) rows.push(textRow(k, 0));
+  const iconRows = iconKeys.filter((k) => (places[k]?.show ?? true) && !parentOf(places[k]?.parent)).map((k) => iconRow(k, 0));
   return (
     <div className="sb-controls">
       <p className="ctl2-title">{c.name}</p>

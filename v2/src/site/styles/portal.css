@@ -640,6 +640,9 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2-title { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--fg); }
 .ctl2 { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 10px; min-height: 36px; font-size: 13px; }
 .ctl2-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); }
+/* 하위 속성: 위 켜기/끄기에 딸린 속성. 들여 쓰고 ㄴ자 선으로 잇는다 (Figma 속성 패널처럼) */
+.ctl2.sub .ctl2-name { position: relative; padding-left: calc(var(--ctl-depth, 1) * 14px + 6px); }
+.ctl2.sub .ctl2-name::before { content: ''; position: absolute; left: calc(var(--ctl-depth, 1) * 14px - 8px); top: 0; width: 9px; height: 50%; border: solid var(--border-strong, var(--fg-muted)); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 3px; opacity: 0.7; }
 .ctl2-val { min-width: 0; display: flex; }
 .ctl2-select { position: relative; display: block; width: 100%; }
 .ctl2-select::after { content: ''; position: absolute; right: 11px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--fg-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }

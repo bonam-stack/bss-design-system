@@ -128,6 +128,103 @@ export function usedProps(c: ComponentData, layer: Layer, values: PropValues): {
   return { top, groups: [...groups.values()].filter((g) => g.items.length) };
 }
 
+export interface PropPlace {
+  /** 이 변형 · 켜기/끄기 값에서 보여 줄지 */
+  show: boolean;
+  /** 딸린 켜기/끄기 속성 (Figma 이름). 하위 속성으로 그 아래에 둔다 */
+  parent?: string;
+}
+
+const lc = (s: string) => s.toLowerCase();
+const refName = (s?: string) => (s ? lc(s.replace(/#.*$/, '')) : '');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+interface Hit {
+  l: Layer;
+  /** 가장 가까운 맨 위 켜기/끄기 속성 (Figma 이름) */
+  gate?: string;
+  /** 켜기/끄기(안쪽 인스턴스 것 포함)가 걸린 자리 안인지 */
+  gated: boolean;
+}
+
+/** 레이어를 돌며 각 레이어에 걸린 켜기/끄기를 함께 넘긴다 (숨은 레이어도 돈다) */
+function eachLayer(layer: Layer, top: Set<string>, fn: (h: Hit) => void) {
+  const walk = (l: Layer, gate: string | undefined, gated: boolean) => {
+    const vis = l.propRefs?.visible;
+    const g = vis && top.has(vis) ? vis : gate;
+    const gd = gated || !!vis;
+    fn({ l, gate: g, gated: gd });
+    (l.children || []).forEach((ch) => walk(ch, g, gd));
+  };
+  walk(layer, undefined, false);
+}
+
+const textHit = (key: string, l: Layer) => {
+  const k = lc(key);
+  if (l.type === 'TEXT') return lc(l.name) === k || refName(l.propRefs?.characters) === k;
+  return l.type === 'INSTANCE' || l.type === 'FRAME' ? lc(l.name) === k : false;
+};
+
+/** showX 켜기/끄기 중 이름이 key 앞부분과 같은 것 (badgeLabel → showBadge) */
+function showBool(c: ComponentData, key: string, exact = false) {
+  let best: PropDef | undefined;
+  for (const p of c.props) {
+    if (p.type !== 'boolean') continue;
+    const m = /^show(.+)$/.exec(p.name);
+    if (!m) continue;
+    const ok = exact ? lc(m[1]) === lc(key) : lc(key).startsWith(lc(m[1]));
+    if (ok && (!best || p.name.length > best.name.length)) best = p;
+  }
+  return best?.figmaName;
+}
+
+/** 미리보기 조절 칸 배치: React 글 · 아이콘 속성이 지금 변형에서 쓰이는지, 어느 켜기/끄기 아래인지 (Figma 레이어 기준).
+ *  - 글: 이름이 같은 레이어(글 레이어 · 글 속성 · 인스턴스 이름), 없으면 기본 글이 같은 글 레이어(trailingLabel '유효성 검사')를 찾는다.
+ *    다른 변형에만 있으면 숨긴다(placeholder ↔ value).
+ *    레이어가 어디에도 없으면 showX 이름으로 잇고, 그것도 없으면 늘 보인다.
+ *  - 아이콘: show + 이름(leadingIcon → showLeadingIcon) 아래. 그런 켜기/끄기가 없으면 켜기/끄기 없이 늘 보이는 아이콘이 있는 변형에서만 보인다.
+ *  - 켜기/끄기: 다른 맨 위 켜기/끄기 레이어 안에 있으면 그 하위 속성. */
+export function propPlaces(c: ComponentData, layer: Layer, values: PropValues, texts: Record<string, string>, icons: string[]) {
+  const top = new Set(c.props.filter((p) => p.type === 'boolean').map((p) => p.figmaName));
+  const used = usedProps(c, layer, values).top;
+  const on = (fig: string) => used.has(fig) && !!values[fig];
+  const hits: Hit[] = [];
+  eachLayer(layer, top, (h) => hits.push(h));
+  const bools: Record<string, string | undefined> = {};
+  for (const h of hits) {
+    const vis = h.l.propRefs?.visible;
+    if (!vis || !top.has(vis) || vis in bools) continue;
+    const up = hits.find((x) => x.l.children?.some((ch) => ch === h.l));
+    bools[vis] = up?.gate && up.gate !== vis ? up.gate : undefined;
+  }
+  const out: Record<string, PropPlace> = {};
+  const valueHit = (key: string, l: Layer) => l.type === 'TEXT' && !!texts[key] && l.text?.characters === texts[key];
+  const find = (key: string, L: Hit[]) => L.find((h) => textHit(key, h.l)) || L.find((h) => valueHit(key, h.l));
+  const all = c.variants.map((v) => {
+    const L: Hit[] = [];
+    if (v.layer) eachLayer(v.layer, top, (h) => L.push(h));
+    return L;
+  });
+  for (const key of Object.keys(texts)) {
+    const here = find(key, hits);
+    if (here) {
+      out[key] = { show: !here.gate || on(here.gate), parent: here.gate };
+      continue;
+    }
+    const anywhere = all.some((L) => find(key, L));
+    const b = anywhere ? undefined : showBool(c, key);
+    out[key] = anywhere ? { show: false } : b ? { show: on(b), parent: b } : { show: true };
+  }
+  const isIcon = (l: Layer) => !!l.propRefs?.mainComponent;
+  const anyFree = all.some((L) => L.some((h) => isIcon(h.l) && !h.gated));
+  for (const key of icons) {
+    const b = showBool(c, key, true);
+    if (b) out[key] = { show: on(b), parent: b };
+    else out[key] = { show: !anyFree || hits.some((h) => isIcon(h.l) && !h.gated) };
+  }
+  return { places: out, bools };
+}
+
 /** 컴포넌트 안에서 쓰는 아이콘의 Figma 컴포넌트 키 */
 export function iconKeys(c: ComponentData, known: Set<string>): string[] {
   const keys = new Set<string>();
