@@ -1643,7 +1643,10 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .sbm .sbm-c-name { width: 120px; }
   .studio-panel .content .sbm .sbm-c-ds { width: 116px; }
   .studio-panel .content .sbm .sbm-c-sb { width: 160px; }
-  .studio-panel .content .sbm .sbm-c-ai { width: 22%; }
+  .studio-panel .content .sbm .sbm-c-ai { width: 20%; }
+  /* 사용 안내 칸 최소 280: 고정 열 596(200 + 120 + 116 + 160) + 사용 안내 280 = 표의 80%(AI 설명글 20%) → 표 최소 1095.
+     칸(.sbm-scroll)이 그보다 좁아지면 표는 1095로 두고 가로 스크롤. 넓을 때는 스크롤 칸을 만들지 않아 표 머리가 위에 붙는다(sticky). */
+  .studio-panel .content .sbm-scroll { container: sbm / inline-size; }
   /* 머리 줄은 스크롤해도 위에 붙는다 (아래 선은 그림자로: 붙은 칸에서도 선이 따라오게) */
   .studio-panel .content .sbm thead th { position: sticky; top: 0; z-index: 2; border-bottom: 0; box-shadow: inset 0 calc(-1 * var(--border-width-thin)) 0 var(--color-border-neutral-strong); }
   .studio-panel .content .sbm tr.sbm-grp th { position: static; padding: 24px 12px 8px; background: var(--color-bg-base); border-top: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-strong); box-shadow: none; font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
@@ -1762,3 +1765,9 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbl-fig { margin: 24px 0 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); text-align: center; }
 .sbl-fig figcaption { margin: 0 0 12px; text-align: left; font-size: 13px; color: var(--fg-muted); }
 .sbl-fig img { display: inline-block; max-width: 100%; height: auto; vertical-align: top; }
+
+/* 매핑표 가로 스크롤 (위 '사용 안내 칸 최소 280'): 칸이 1095보다 좁을 때만 */
+@container sbm (max-width: 1094px) {
+  .studio-panel .content .sbm-wrap { overflow-x: auto; }
+  .studio-panel .content table.sbm { min-width: 1095px; }
+}

@@ -389,6 +389,7 @@ export function DsMapPage() {
       {!shown.length ? (
         <p className="note">고른 조건에 맞는 {KIND[kind]}이(가) 없습니다.</p>
       ) : (
+        <div className="sbm-scroll">
         <div className="sbm-wrap">
           <table className="sbm">
             <colgroup>
@@ -485,6 +486,7 @@ export function DsMapPage() {
               </tbody>
             ))}
           </table>
+        </div>
         </div>
       )}
       {popRow ? <QuickView r={popRow} ready={!!secs} onPick={pick} onClose={() => setPop(null)} /> : null}
