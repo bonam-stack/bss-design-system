@@ -1245,3 +1245,15 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .sidebar .nav-foot { position: sticky; bottom: calc(-1 * var(--space-24)); z-index: 1; margin: auto -12px calc(-1 * var(--space-24)); padding: var(--space-8) 12px; justify-content: flex-end; gap: 0; border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); background: var(--color-bg-base); }
   .sidebar .nav-search.q ~ .nav-foot { display: none; }
 }
+
+/* ---------- 왼쪽 목록 폭 조절 (2026-12-22): 접기 동그라미 대신 오른쪽 가장자리 손잡이 ----------
+   시안 7-2 Y-104 가장자리 손잡이 모양: 손잡이 칸 8 · 평소 투명, 올리거나 끄는 동안 · 초점 때 선 3(space-2 + 선 1) brand.
+   폭은 NavResizer가 --nav-w로 넘긴다(기본 248 · 200~400). 목록은 접지 않는다 */
+@media (min-width: 861px) {
+  :root { --sidebar-w: var(--nav-w, 248px); }
+  .nav-rs { position: fixed; z-index: 30; top: var(--topbar-h); bottom: var(--space-8); left: calc(var(--space-8) + var(--sidebar-w) - var(--space-4)); width: var(--space-8); cursor: col-resize; touch-action: none; outline: none; }
+  .nav-rs::after { content: ''; position: absolute; inset: 0 auto 0 50%; width: calc(var(--space-2) + var(--border-width-thin)); transform: translateX(-50%); background: var(--color-border-brand-strong-default); opacity: 0; }
+  .nav-rs:hover::after, .nav-rs:focus-visible::after, body.nav-rs-on .nav-rs::after { opacity: 1; }
+  body.nav-rs-on, body.nav-rs-on * { cursor: col-resize !important; user-select: none; }
+}
+@media (max-width: 860px) { .nav-rs { display: none; } }

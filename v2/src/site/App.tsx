@@ -5,7 +5,7 @@ import type { PortalComp, Role } from './portal/store';
 import { Ctx, emptyUi } from './portal/ctx';
 import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
-import { Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
+import { NavResizer, Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
 import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
@@ -93,14 +93,6 @@ export function App() {
   const [textEdit, setTextEdit] = useState(false);
   const [pending, setPending] = useState<Record<string, PendingText>>({});
   const [menuOpen, setMenuOpen] = useState(false);
-  // 왼쪽 메뉴 접기 (넓은 화면). 보는 사람 브라우저에만 기억한다
-  const [navHidden, setNavHidden] = useState(() => {
-    try {
-      return localStorage.getItem('bss-ds-v2.nav-hidden') === '1';
-    } catch {
-      return false;
-    }
-  });
   const [toastMsg, setToastMsg] = useState<{ text: string; n: number } | null>(null);
   const [toc, setToc] = useState<{ title: string; items: TocItem[] }>({ title: '', items: [] });
   const content = useRef<HTMLElement>(null);
@@ -265,29 +257,12 @@ export function App() {
             <PortalTabs route={route} />
           </nav>
         </div>
-      <div className={`layout${navHidden ? ' nav-hidden' : ''}${route === 'ds-map' ? ' wide' : ''}`}>
+      <div className={`layout${route === 'ds-map' ? ' wide' : ''}`}>
         <nav className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar" aria-label="문서 탐색">
           <SideNav route={route} />
         </nav>
-        <button
-          type="button"
-          className="nav-fold"
-          aria-controls="sidebar"
-          aria-expanded={!navHidden}
-          aria-label={navHidden ? '왼쪽 메뉴 펴기' : '왼쪽 메뉴 접기'}
-          title={navHidden ? '왼쪽 메뉴 펴기' : '왼쪽 메뉴 접기'}
-          onClick={() => {
-            const v = !navHidden;
-            setNavHidden(v);
-            try {
-              localStorage.setItem('bss-ds-v2.nav-hidden', v ? '1' : '');
-            } catch {
-              /* 저장 못 해도 지금 화면에는 적용 */
-            }
-          }}
-        >
-          <Icon name={navHidden ? 'line/chevron-right' : 'line/chevron-left'} size={14} />
-        </button>
+        {/* 왼쪽 목록은 접지 않고, 오른쪽 가장자리를 끌어 폭만 바꾼다 */}
+        <NavResizer />
         <main className="content" id="content" data-kind={pageKind(route)} tabIndex={-1} ref={content}>
           {redirect ? null : (
             <>

@@ -1,7 +1,7 @@
 // 디자인 포털 (BSS SB Studio의 1뎁스 메뉴). 위쪽 1줄 = Studio 1뎁스 메뉴, 2줄 = 포털 2뎁스 탭(DS라이브러리 · SB라이브러리 · 거버넌스 · Workboard), 왼쪽 = 3뎁스 → 문서.
 // 누구에게나 같은 문서와 "Workboard"가 보이고, 역할(SB Studio 계정에서 받음)에 따라 작업 메뉴와 문서 안 편집 칸이 켜진다.
 // 작업 메뉴: UX 담당자 = UX 편집, DS 담당자 = DS 작업, 관리자 = 관리자.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import * as P from './portal/store';
 import type { Role } from './portal/store';
@@ -470,6 +470,84 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
         children
       )}
     </div>
+  );
+}
+
+/** 왼쪽 목록 폭 (넓은 화면): 접지 않고 오른쪽 가장자리 손잡이를 끌어 바꾼다 — 시안 7-2 Y-104 가장자리 손잡이.
+ *  기본 248(size-40 × 6 + space-8, Y-154) · 200~400 · 방향키 16씩 · Home/End 끝 · 두 번 누르기/Enter 기본 폭.
+ *  폭은 보는 사람 브라우저에만 기억하고, 못 읽으면 기본 폭. CSS는 --nav-w를 --sidebar-w로 쓴다 */
+const NAV_W = 'bss-ds-v2.nav-w';
+const NAV_DEF = 248;
+const NAV_MIN = 200;
+const NAV_MAX = 400;
+const NAV_STEP = 16;
+const clampNav = (w: number) => Math.round(Math.min(NAV_MAX, Math.max(NAV_MIN, w)));
+const savedNav = () => {
+  try {
+    const v = Number(localStorage.getItem(NAV_W));
+    return v ? clampNav(v) : null;
+  } catch {
+    return null;
+  }
+};
+export function NavResizer() {
+  const [w, setW] = useState<number | null>(savedNav);
+  const drag = useRef<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const s = document.documentElement.style;
+    if (w == null) s.removeProperty('--nav-w');
+    else s.setProperty('--nav-w', `${w}px`);
+  }, [w]);
+  const cur = w ?? NAV_DEF;
+  const save = (v: number | null) => {
+    setW(v);
+    try {
+      if (v == null) localStorage.removeItem(NAV_W);
+      else localStorage.setItem(NAV_W, String(v));
+    } catch {
+      /* 저장 못 해도 지금 화면에는 적용 */
+    }
+  };
+  const end = (x: number) => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    document.body.classList.remove('nav-rs-on');
+    save(clampNav(d.w + x - d.x));
+  };
+  return (
+    <div
+      className="nav-rs"
+      role="separator"
+      aria-orientation="vertical"
+      aria-controls="sidebar"
+      aria-label="왼쪽 메뉴 폭"
+      aria-valuenow={cur}
+      aria-valuemin={NAV_MIN}
+      aria-valuemax={NAV_MAX}
+      tabIndex={0}
+      title="끌어서 폭 조절 · 두 번 누르면 기본 폭"
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, w: cur };
+        document.body.classList.add('nav-rs-on');
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (d) setW(clampNav(d.w + e.clientX - d.x));
+      }}
+      onPointerUp={(e) => end(e.clientX)}
+      onPointerCancel={(e) => end(e.clientX)}
+      onDoubleClick={() => save(null)}
+      onKeyDown={(e) => {
+        const next = e.key === 'ArrowLeft' ? cur - NAV_STEP : e.key === 'ArrowRight' ? cur + NAV_STEP : e.key === 'Home' ? NAV_MIN : e.key === 'End' ? NAV_MAX : e.key === 'Enter' ? NAV_DEF : null;
+        if (next == null) return;
+        e.preventDefault();
+        save(e.key === 'Enter' ? null : clampNav(next));
+      }}
+    />
   );
 }
 
