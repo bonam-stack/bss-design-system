@@ -2,8 +2,8 @@
 # 맥에서 디자인 포털 v2를 자동으로 띄우고 최신으로 유지하게 등록한다 (launchd · 이 맥 사용자에게만).
 #  - 매일 아침 정한 시각: 최신 받기 → 개발 서버 켜기 → 브라우저 열기 (daily-dev.sh)
 #  - 1분마다: 화면 서버가 꺼져 있으면 다시 켜기 · 지금 브랜치에 새로 올라온 변경 받기 → 켜 둔 화면에 바로 반영 (sync.sh)
-#   등록: bash v2/scripts/mac/install-daily.sh          (기본 매일 9시 0분)
-#         bash v2/scripts/mac/install-daily.sh 8 30     (매일 8시 30분)
+#   등록: bash v2/scripts/mac/install-daily.sh          (기본 매일 8시 30분)
+#         bash v2/scripts/mac/install-daily.sh 9 0      (매일 9시 0분)
 #   끄기: bash v2/scripts/mac/install-daily.sh off
 # 받는 브랜치는 이 폴더에서 지금 고른 브랜치다 (git checkout <브랜치>로 바꾼다).
 # 맥이 잠자기 중이면 깨어날 때 실행된다. 기록: ~/Library/Logs/bss-portal-v2.log
@@ -21,8 +21,8 @@ if [ "$1" = "off" ]; then
   exit 0
 fi
 
-HOUR=${1:-9}
-MIN=${2:-0}
+HOUR=${1:-8}
+MIN=${2:-30}
 mkdir -p "$AGENTS" "$HOME/Library/Logs"
 
 # $1 = 이름, $2 = 스크립트, $3 = 언제 (plist 조각)
