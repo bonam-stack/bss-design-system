@@ -1780,3 +1780,12 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .panel-name { flex: none; }
   .panel-sub { flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; }
 }
+
+/* Do / Don't 카드: 둘 다 같은 흰 카드 → 옅은 색 바탕 (12-22 사용자 '동일하게 안하고, bg 연하게 컬러 깔면') —
+   Do = success-faint, Don't = danger-faint를 흰색과 반씩 섞어 더 옅게(배지 바탕 green/red-100이 묻히지 않게), 테두리 없음.
+   배지 · 판정 코드 칩 · 본문 구성은 그대로. 컴포넌트 · SB 블록 · 가이드 문서 공통 */
+@media (min-width: 861px) {
+  .studio-panel .content .gd-dodont > .gd-do { border-color: transparent; background: color-mix(in srgb, var(--color-bg-success-faint) 50%, var(--color-bg-base)); }
+  .studio-panel .content .gd-dodont > .gd-dont { border-color: transparent; background: color-mix(in srgb, var(--color-bg-danger-faint) 50%, var(--color-bg-base)); }
+  .studio-panel .content .gd-dodont code.rid { background: var(--color-bg-base); }
+}
