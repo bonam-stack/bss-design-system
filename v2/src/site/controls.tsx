@@ -12,7 +12,8 @@ export function CtlRow({ name, hint, children, wide, sub = 0 }: { name: string; 
   return (
     <div className={`ctl2${wide ? ' wide' : ''}${sub ? ' sub' : ''}`} style={sub ? ({ '--ctl-depth': sub } as CSSProperties) : undefined}>
       <span className="ctl2-name" title={name}>
-        {name}
+        {/* 긴 속성 이름(showBoundaryControls)은 말줄임으로 자르지 않고 낱말 경계(소문자 → 대문자)에서 줄을 바꾼다 */}
+        {name.split(/(?<=[a-z0-9])(?=[A-Z])/).flatMap((w, i) => (i ? [<wbr key={i} />, w] : [w]))}
         {hint ? <span className="ctl-hint">{hint}</span> : null}
       </span>
       <div className="ctl2-val">{children}</div>

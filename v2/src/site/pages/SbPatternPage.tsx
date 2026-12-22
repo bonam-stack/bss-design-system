@@ -311,6 +311,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
     }
     const measure = () => {
       const base = el.getBoundingClientRect();
+      // 미리보기 상자는 좁으면 가로로 스크롤된다: 스크롤한 만큼 더해 상자 안 자리로 잰다 (번호 층은 내용과 함께 스크롤)
+      const sx = el.scrollLeft, sy = el.scrollTop;
       const out: { n: string; x: number; y: number; w: number; h: number; dx: number; dy: number }[] = [];
       el.querySelectorAll<HTMLElement>('[data-sbp-n]').forEach((m) => {
         // 자식이 상자 없는 번호 표시(display: contents)면 그 안까지 들어가 잰다 (번호 안에 하위 번호를 둔 경우)
@@ -319,7 +321,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
         if (!rs.length) return;
         const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
         const r = Math.max(...rs.map((q) => q.right)), b = Math.max(...rs.map((q) => q.bottom));
-        out.push({ n: m.dataset.sbpN || '', x: l - base.left, y: t - base.top, w: r - l, h: b - t, dx: 0, dy: 0 });
+        out.push({ n: m.dataset.sbpN || '', x: l - base.left + sx, y: t - base.top + sy, w: r - l, h: b - t, dx: 0, dy: 0 });
       });
       // 배지 자리 정하기: 기본은 상자 왼쪽 위. 다른 배지 · 글자 · 아이콘 · 입력 요소를 가리면
       // 위 줄에서 오른쪽으로 밀기 → 상자 왼쪽 바깥 → 오른쪽 바깥 → 한 줄 더 위 순서로 빈 자리를 찾는다 (배지 폭은 글자 수로 어림)
@@ -327,7 +329,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       // 배지는 상자 윗선 바로 위에 붙여 앉는다(배지 아래 끝 = 윗선, 왼쪽 끝 = 상자 왼쪽 끝): 번호가 그 영역 선에 붙어 줄이 맞아 보이고 안쪽 글자를 가리지 않게
       const BH = 18, OFF = BH + 1, bw = (n: string) => Math.max(18, 8 + n.length * 7);
       const hitArea = (a: R, c: R) => Math.max(0, Math.min(a.r, c.r) - Math.max(a.l, c.l)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.t, c.t));
-      const rel = (q: DOMRect): R => ({ l: q.left - base.left, t: q.top - base.top, r: q.right - base.left, b: q.bottom - base.top });
+      const rel = (q: DOMRect): R => ({ l: q.left - base.left + sx, t: q.top - base.top + sy, r: q.right - base.left + sx, b: q.bottom - base.top + sy });
       // 가리면 안 되는 것: 글자 줄 · 아이콘 · 입력 요소 (번호 층은 뺀다)
       const ink: R[] = [];
       const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -358,7 +360,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
         const me = boxR(mk), w = bw(mk.n);
         const side = stacked(mk);
         // 세로로 쌓인 줄: 왼쪽 바깥 → (좁은 줄이면) 줄 안 오른쪽 끝. 그 밖: 왼쪽 위 → 같은 윗선 오른쪽으로. 다 막히면 왼쪽 바깥 · 한 줄 위
-        const sideCands: [number, number][] = side ? [[-w - 4 + 1, sideDy(mk)], ...(mk.w <= 240 ? [[mk.w - w - 6 + 1, sideDy(mk)] as [number, number]] : [])] : [];
+        // (줄 안 오른쪽 끝은 폭과 상관없이 후보: 넓은 화면에서 줄 사이 윗선에 걸리면 어느 줄 번호인지 헷갈린다)
+        const sideCands: [number, number][] = side ? [[-w - 4 + 1, sideDy(mk)], [mk.w - w - 6 + 1, sideDy(mk)]] : [];
         const cands: [number, number][] = [...sideCands, [0, 0]];
         for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
         cands.push([-w - 4 + 1, 0], [0, -BH - 2]);
@@ -372,7 +375,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
           for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
           // 줄 옆에 둘 때는 다른 번호 상자(제 상위 번호 상자는 빼고) 안에 들어가면 그 상자 번호로 읽히므로 피한다
           if (ci < sideCands.length) for (const o of out) if (o !== mk && !mk.n.startsWith(o.n + '-')) cost += hitArea(a, boxR(o)) * 50;
-          if (a.l < 0 || a.t < 0 || a.r > base.width) cost += 1e6;
+          if (a.l < 0 || a.t < 0 || a.r > Math.max(base.width, el.scrollWidth)) cost += 1e6;
           if (cost < bestCost) [best, bestCost] = [[dx, dy], cost];
           if (!cost) break;
         }
@@ -429,7 +432,7 @@ function useDescRows(id: string) {
 }
 
 const DRAWER_KEY = 'bss-ds-v2.sbp-desc-open';
-/** 처음 상태: 고른 적이 있으면 그대로, 없으면 떠 있는 창이 미리보기를 거의 가리지 않는 넓은 화면에서만 열어 둔다 */
+/** 처음 상태: 고른 적이 있으면 그대로, 없으면 넓은 화면(본문이 붙인 창 옆에 넉넉히 남는 1680 이상)에서만 열어 둔다 */
 const drawerDefault = () => {
   let saved: string | null = null;
   try {
@@ -504,7 +507,8 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
   const body = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLElement>(null);
   const [win, setWin] = useState<Win | null>(winSaved);
-  const [dock, setDockState] = useState(() => lsGet(MODE_KEY) === 'dock');
+  // 고른 적이 없으면 오른쪽에 붙여 연다: 떠 있는 창은 넓은 화면에서도 미리보기 오른쪽(표 끝 열 · 버튼)을 가린다. 붙이면 본문이 그 폭만큼 비켜 가려지는 곳이 없다
+  const [dock, setDockState] = useState(() => (lsGet(MODE_KEY) ?? 'dock') === 'dock');
   const [dockW, setDockW] = useState(() => Number(lsGet(DOCKW_KEY)) || 420);
   const [snap, setSnap] = useState(false);
   const setDock = (v: boolean) => {
@@ -649,7 +653,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       {open ? null : (
         <button type="button" className="sbp-desc-fab" aria-expanded={false} aria-controls="sbp-desc-drawer" onClick={() => setOpen(true)} title="디스크립션 열기">
           <Icon name="line/side-panel" size={16} />
-          디스크립션{rows ? ` ${rows.length}행` : ''}
+          디스크립션
         </button>
       )}
       <aside

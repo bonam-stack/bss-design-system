@@ -38,7 +38,8 @@ export function N({ n, children }: { n: string; children: ReactNode }) {
 export function Mock({ note, children, maxWidth }: { note?: ReactNode; children: ReactNode; maxWidth?: string }) {
   return (
     <div className="sbp-mock">
-      <div className="sbp-mock-body" style={{ display: 'flex', flexDirection: 'column', gap: tok('space-12'), maxWidth }}>
+      {/* 폭을 정하지 않은 그림은 최소 840(데스크톱 컨텐트 슬롯 기준)으로: 창이 좁아지면(디스크립션 창을 붙일 때 등) 표 글자가 두 줄로 꺾이지 않고 미리보기 상자 안에서 가로로 스크롤된다 */}
+      <div className="sbp-mock-body" style={{ display: 'flex', flexDirection: 'column', gap: tok('space-12'), maxWidth, minWidth: maxWidth ? undefined : `calc(${tok('size-40')} * 21)` }}>
         {children}
       </div>
       {note ? <p className="sbp-mock-note">{note}</p> : null}

@@ -1135,9 +1135,31 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
   const examples = [an.example, ...(an.more || [])];
   const slots = useRef<(HTMLSpanElement | null)[]>([]);
   const [marks, setMarks] = useState<Mark[]>([]);
+  // 펼친 목록 · 달력이 큰 예시는 2.5배로 그리면 그림이 화면보다 길어진다: 한 번 재어 크면 1.5배로 줄여 다시 잰다
+  const [pop, setPop] = useState(false);
   useMeasure(() => {
     if (!host.current) return;
     const out: Mark[] = [];
+    // 펼친 목록 · 달력처럼 떠 있는(absolute) 부분은 예시 상자 높이에 안 잡힌다: 그 아래 끝까지 재서
+    // 그림 상자 아래 여백을 그만큼 늘리고(잘리지 않게), 아래로 빼는 번호도 그 아래로 내린다
+    // (스크롤 · 잘림 상자 안쪽은 보이는 상자 끝까지만: 목록 안에서 스크롤로 가려진 항목은 세지 않는다)
+    const fullBottom = (sl: Element) => {
+      let m = sl.getBoundingClientRect().bottom;
+      const walk = (e: Element) => {
+        for (const c of e.children) {
+          m = Math.max(m, c.getBoundingClientRect().bottom);
+          if (getComputedStyle(c).overflowY === 'visible') walk(c);
+        }
+      };
+      walk(sl);
+      return m;
+    };
+    const extra = Math.max(0, ...slots.current.map((sl) => (sl ? fullBottom(sl) - sl.getBoundingClientRect().bottom : 0)));
+    if (!pop && extra > 480) {
+      setPop(true);
+      return;
+    }
+    host.current.style.paddingBottom = extra > 1 ? `calc(72px + ${Math.ceil(extra)}px)` : ''; // 72 = .gd-canvas 아래 여백
     // 번호: 바깥 틀(1번)은 위, 포커스 링은 오른쪽, 안쪽 요소는 아래로 빼서 서로 겹치지 않게
     for (const p of an.parts) {
       const slot = slots.current.find((sl) => sl && part(sl, c.key, p.layer));
@@ -1145,10 +1167,25 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
       const el = part(slot, c.key, p.layer)!;
       const r = rel(el, host.current);
       const box = rel(slot, host.current);
-      const side = p.n === 1 ? 'top' : /focus/i.test(p.layer) ? 'right' : 'bottom';
+      box.h = fullBottom(slot) - slot.getBoundingClientRect().top;
+      let side = p.n === 1 ? 'top' : /focus/i.test(p.layer) ? 'right' : 'bottom';
+      // 오른쪽에 옆 요소(이웃 탭 · 글자)가 붙어 있어 번호가 그 글자를 덮으면 위쪽 오른쪽 끝으로 옮긴다
+      let topX = r.x + r.w / 2;
+      if (side === 'right') {
+        const bx = r.x + r.w, by = r.y + r.h / 2;
+        const hit = [...slot.parentElement!.querySelectorAll('*')].some((e) => {
+          if (el.contains(e) || e.contains(el)) return false;
+          const q = rel(e as HTMLElement, host.current!);
+          return q.w > 0 && q.h > 0 && q.x < bx + 44 && q.x + q.w > bx + 2 && q.y < by + 12 && q.y + q.h > by - 12;
+        });
+        if (hit) {
+          side = 'top';
+          topX = r.x + r.w - 16;
+        }
+      }
       const style: CSSProperties & Record<string, string> =
         side === 'top'
-          ? { left: `${r.x + r.w / 2}px`, top: `${r.y - 12}px` }
+          ? { left: `${topX}px`, top: `${r.y - 12}px` }
           : side === 'right'
             ? { left: `${r.x + r.w + 14}px`, top: `${r.y + r.h / 2}px` }
             : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${Math.max(16, box.y + box.h - (r.y + r.h) + 16)}px` };
@@ -1163,14 +1200,14 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
       last = x;
     }
     setMarks(out);
-  }, [c.key, an]);
+  }, [c.key, an, pop]);
   return (
     <>
       <h3>
         <Editable path="anatomy.title" label="Anatomy 제목" value={an.title} />
       </h3>
       <Editable as="p" className="note" path="anatomy.lead" label="Anatomy 설명" value={an.lead} />
-      <div className="gd-canvas gd-anatomy" ref={host}>
+      <div className={`gd-canvas gd-anatomy${pop ? ' gd-anatomy--pop' : ''}`} ref={host}>
         {examples.map((ex, i) => (
           <Example key={i} sc={sc} props={propsFor(c, ex)} zoom slotRef={(el) => (slots.current[i] = el)} />
         ))}
