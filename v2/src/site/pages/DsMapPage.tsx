@@ -1,7 +1,10 @@
 // 매핑표 (2뎁스 탭, #ds-map): DS라이브러리 중심. 컴포넌트 · 블록마다 DS라이브러리에 있는지(포털 주소 · Figma 키),
 // SB라이브러리에 있는지(SB 블록 주소), 사용 안내, AI 설명글. AI는 화면을 만들 때 브라우저로 이 화면을 가장 먼저 연다
 // (AI 규칙 묶음 llms.txt가 이 주소를 가리킨다). 계산과 글은 src/site/map-core.js
+// 위 탭(DS Tabs)으로 컴포넌트 · 블록을 나누고, 표 하나에 미리보기 · 이름 · DS · SB · 사용 안내 · AI 설명글(앞부분)을 둔다.
+// 미리보기 · 이름 · 대신 코드 · '전체 보기'를 누르면 페이지를 떠나지 않고 빠른 보기(DS Modal)로 본다. 문서로는 '문서 열기'로만 간다
 import { useEffect, useMemo, useState } from 'react';
+import type { MouseEvent } from 'react';
 import { Head, copy as copyText } from '../ui';
 import { catalog, components } from '../data';
 import { pascal, repoComponent, sampleFor } from '../live';
@@ -11,11 +14,14 @@ import type { SbSection } from '../sbp/data';
 import mapJson from '../../../catalog/sb-ds-map.json';
 import { AI_BASE, SITE, aiText, buildMap, groupRows } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
+import { PREVIEWS } from '../sbp/previews';
+import { CaseCtx } from '../sbp/kit';
+import { Button, Modal, Select, Tabs } from '../../ds';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
 
-/** DS 컴포넌트 기본 모양 (Figma 기본 속성 + 미리보기 글) */
-function CompThumb({ code }: { code: string }) {
+/** DS 컴포넌트 기본 모양 (Figma 기본 속성 + 미리보기 글). 표에서는 줄여서(sbm-cthumb), 빠른 보기에서는 제 크기로(big) */
+function CompThumb({ code, big = false }: { code: string; big?: boolean }) {
   const sc = components.find((c) => c.data.key === code.slice(2));
   const C = repoComponent(pascal(code.slice(2)));
   if (!sc || !C) return <span className="sbm-none">미리보기 없음</span>;
@@ -23,7 +29,7 @@ function CompThumb({ code }: { code: string }) {
   for (const p of sc.data.props || []) if ((p.type === 'variant' || p.type === 'boolean') && p.default != null) props[p.name.replace(/[^a-zA-Z0-9]/g, '')] = p.type === 'boolean' ? p.default === true || p.default === 'true' : p.default;
   const all = { ...props, ...(C.meta?.texts || {}), ...(sampleFor(C.meta, props) || {}) };
   return (
-    <span className="sbm-cthumb" aria-hidden="true">
+    <span className={big ? 'sbm-cbig' : 'sbm-cthumb'} aria-hidden="true">
       <Boundary resetKey={code}>
         <C {...all} />
       </Boundary>
@@ -55,38 +61,51 @@ function SbLinks({ items }: { items: MapRow['sb']['items'] }) {
   );
 }
 
-/** 사용 안내 칸: 용도(굵게) · 자리 · 무엇, 그 아래 쓸 때 | 쓰지 않을 때를 나란히 */
-function Usage({ r }: { r: MapRow }) {
+/** 그냥 누름이면 페이지 안에서 처리하고(빠른 보기), Ctrl · ⌘ · Shift · 가운데 단추면 링크대로(새 탭 등) */
+const plainClick = (e: MouseEvent, act: () => void) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  act();
+};
+
+/** 사용 안내. 표(compact): 용도(굵게) · 자리 · 쓸 때 / 쓰지 않을 때 앞 2개씩. 빠른 보기: 무엇까지 전부, 쓸 때 | 쓰지 않을 때 나란히.
+ *  대신 코드는 빠른 보기로(onPick) */
+function Usage({ r, onPick, compact = false }: { r: MapRow; onPick?: (code: string) => void; compact?: boolean }) {
   const u = r.usage;
+  const N = compact ? 2 : 4;
+  const more = (n: number) => (compact && n > N ? <li className="sbm-moreli">외 {n - N}개</li> : null);
   return (
-    <div className="sbm-use">
+    <div className={`sbm-use${compact ? ' is-compact' : ''}`}>
       {r.short ? <p className="sbm-short">{r.short}</p> : null}
       {r.place.length ? (
         <p className="sbm-place">
           <span className="sbm-role">자리</span> {r.place.join(' / ')}
         </p>
       ) : null}
-      {u.what && u.what !== r.short ? <p className="sbm-what">{u.what}</p> : null}
+      {!compact && u.what && u.what !== r.short ? <p className="sbm-what">{u.what}</p> : null}
       {u.use.length || u.avoid.length ? (
         <div className="sbm-when">
           {u.use.length ? (
             <div>
               <span className="sbm-role">쓸 때</span>
-              <ul>{u.use.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul>
+                {u.use.slice(0, N).map((x) => <li key={x}>{x}</li>)}
+                {more(u.use.length)}
+              </ul>
             </div>
           ) : null}
           {u.avoid.length ? (
             <div>
               <span className="sbm-role">쓰지 않을 때</span>
               <ul>
-                {u.avoid.slice(0, 4).map((a) => (
+                {u.avoid.slice(0, N).map((a) => (
                   <li key={a.text}>
                     {a.text}
                     {a.alt ? (
                       <span className="sbm-alt">
                         {' '}→ {a.alt}
                         {a.codes.map((c) => (
-                          <a key={c} href={`#${c}`} className="mono sbm-altc">
+                          <a key={c} href={`#${c}`} className="mono sbm-altc" onClick={onPick ? (e) => plainClick(e, () => onPick(c)) : undefined}>
                             {c}
                           </a>
                         ))}
@@ -94,6 +113,7 @@ function Usage({ r }: { r: MapRow }) {
                     ) : null}
                   </li>
                 ))}
+                {more(u.avoid.length)}
               </ul>
             </div>
           ) : null}
@@ -103,9 +123,156 @@ function Usage({ r }: { r: MapRow }) {
   );
 }
 
+/** 줄의 문서 주소: DS에 있으면 DS 문서, 없으면 첫 SB 블록 문서 */
+const homeOf = (r: MapRow) => (r.ds.exists ? `#${r.code}` : r.sb.items[0] ? `#${r.sb.items[0].url.split('#')[1]}` : null);
+/** SB 블록 주소(#sbp-<id>) → 미리보기 id */
+const sbPreviewId = (url: string) => {
+  const h = url.split('#')[1] || '';
+  return h.startsWith('sbp-') ? h.slice(4) : null;
+};
+
+/** 미리보기는 그림일 뿐: 안의 단추 · 입력이 Tab · 스크린리더에 잡히지 않게 inert (React 18은 inert 속성을 모른다) */
+const inert = (el: HTMLElement | null) => el?.setAttribute('inert', '');
+/** 블록 미리보기에서는 첫 케이스(기본 상태)만 */
+const noCases = { one: true, sel: 0, setCaps: () => {} };
+/** 블록 미리보기에 쓸 SB 블록 (미리보기가 있는 것만) */
+const sbWithPreview = (r: MapRow) => r.sb.items.filter((x) => { const id = sbPreviewId(x.url); return !!id && !!PREVIEWS[id]; });
+
+/** 표 미리보기 칸: 컴포넌트는 기본 모양, 블록은 SB 블록 미리보기를 줄여서 */
+function Thumb({ r }: { r: MapRow }) {
+  if (r.kind === 'comp' && r.ds.exists) return <CompThumb code={r.code} />;
+  const it = sbWithPreview(r)[0];
+  const Pv = it ? PREVIEWS[sbPreviewId(it.url)!] : null;
+  if (!Pv) return <span className="sbm-none">미리보기 없음</span>;
+  return (
+    <span className="sbm-bthumb" aria-hidden="true">
+      <span className="sbm-bzoom">
+        <Boundary resetKey={r.code}>
+          <CaseCtx.Provider value={noCases}>
+            <Pv />
+          </CaseCtx.Provider>
+        </Boundary>
+      </span>
+    </span>
+  );
+}
+
+/** 빠른 보기 (DS Modal): 미리보기(컴포넌트는 제 크기 · 블록은 SB 블록 미리보기와 상태 고르기) + 사용 안내 + DS · SB. 문서로는 '문서 열기'로만 */
+function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; onPick: (code: string) => void; onClose: () => void }) {
+  const pvs = sbWithPreview(r);
+  const [sb, setSb] = useState(0);
+  const [caps, setCaps] = useState<string[]>([]);
+  const [sel, setSel] = useState(0);
+  useEffect(() => setSb(0), [r.code]);
+  useEffect(() => {
+    setSel(0);
+    setCaps([]);
+  }, [r.code, sb]);
+  const ctx = useMemo(() => ({ one: true, sel, setCaps }), [sel]);
+  const cur = pvs[sb] || pvs[0];
+  const Preview = r.kind === 'block' && cur ? PREVIEWS[sbPreviewId(cur.url)!] : null;
+  const home = homeOf(r);
+  const go = (h: string) => {
+    onClose();
+    location.hash = h;
+  };
+  return (
+    <Modal
+      open
+      portal
+      className="sbm-pop"
+      size={r.kind === 'block' ? 'large' : 'medium'}
+      title={r.name}
+      showBadge
+      badgeLabel={KIND[r.kind]}
+      showHeaderActions={false}
+      onClose={onClose}
+      content={
+        <div className="sbm-pop-body">
+          {r.kind === 'block' && (pvs.length > 1 || caps.length > 1) ? (
+            <div className="sbm-pop-tools">
+              {pvs.length > 1 ? (
+                <label>
+                  <span>SB 블록</span>
+                  <Select aria-label="SB 블록" size="small" portal minWidth={220} value={String(sb)} onChange={(v: string) => setSb(Number(v))} options={pvs.map((x, i) => ({ value: String(i), label: sbPreviewId(x.url)! }))} />
+                </label>
+              ) : null}
+              {caps.length > 1 ? (
+                <label>
+                  <span>상태</span>
+                  <Select aria-label="상태" size="small" portal minWidth={280} value={String(sel)} onChange={(v: string) => setSel(Number(v))} options={caps.map((c, i) => ({ value: String(i), label: c }))} />
+                </label>
+              ) : null}
+            </div>
+          ) : null}
+          <div className={`sbm-pop-pv${r.kind === 'block' ? ' is-block' : ''}`} ref={inert}>
+            {r.kind === 'comp' && r.ds.exists ? (
+              <CompThumb code={r.code} big />
+            ) : Preview ? (
+              <CaseCtx.Provider value={ctx}>
+                <Preview />
+              </CaseCtx.Provider>
+            ) : (
+              <span className="sbm-none">미리보기 없음</span>
+            )}
+          </div>
+          <div className="sbm-pop-info">
+            <Usage r={r} onPick={onPick} />
+            <dl className="sbm-pop-meta">
+              <div>
+                <dt>코드</dt>
+                <dd className="mono">{r.code}</dd>
+              </div>
+              <div>
+                <dt>DS라이브러리</dt>
+                <dd>
+                  {r.ds.exists ? <b>있음</b> : <span className="sbm-no">없음</span>}
+                  {r.ds.figmaKey ? (
+                    <button type="button" className="sbm-key" title={`Figma 컴포넌트 키 ${r.ds.figmaKey} · 눌러서 복사`} onClick={(e) => copyText(r.ds.figmaKey!, e.currentTarget)}>
+                      Figma 키 복사
+                    </button>
+                  ) : null}
+                </dd>
+              </div>
+              <div>
+                <dt>SB라이브러리</dt>
+                <dd>
+                  {r.sb.exists ? <b>있음</b> : <span className="sbm-no">없음</span>}
+                  {r.sb.items.map((x) => (
+                    <a key={x.id} href={`#${x.url.split('#')[1]}`} className="mono sbm-url" title={`${x.url} (문서로 이동)`}>
+                      {x.url.split('#')[1]}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div className="sbm-pop-ai">
+            <p className="sbm-pop-ai-t">
+              AI 설명글
+              <button type="button" className="btn2 sm" disabled={!ready} onClick={(e) => copyText(`${AI_BASE}\n\n${aiText(r)}`, e.currentTarget)}>
+                복사
+              </button>
+            </p>
+            <pre>{ready ? aiText(r) : '불러오는 중…'}</pre>
+          </div>
+        </div>
+      }
+      trailingActions={
+        <>
+          <Button appearance="secondary" size="large" label="닫기" onClick={onClose} />
+          {home ? <Button appearance="primary" size="large" label="문서 열기" onClick={() => go(home)} /> : null}
+        </>
+      }
+    />
+  );
+}
+
 type Filter = 'all' | 'both' | 'ds' | 'sb';
-type Kind = 'all' | 'comp' | 'block';
+type Kind = 'comp' | 'block';
 const KIND = { comp: '컴포넌트', block: '블록' } as const;
+/** 묶음 이름: 탭이 이미 컴포넌트 · 블록을 나누므로 앞의 '컴포넌트 › '는 뺀다 */
+const groupLabel = (g: string) => (g === '블록' ? 'DS에 있는 블록' : g.replace(/^컴포넌트 › /, ''));
 
 export function DsMapPage() {
   const [secs, setSecs] = useState<Record<string, SbSection[]> | null>(null);
@@ -118,21 +285,21 @@ export function DsMapPage() {
   }, []);
   const rows = useMemo(() => groupRows(buildMap({ items: catalog.items, slots: (catalog as { slots?: unknown[] }).slots, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } })).flatMap((g) => g.rows), [secs]);
   const [f, setF] = useState<Filter>('all');
-  const [kind, setKind] = useState<Kind>('all');
-  // 사람은 표로, AI는 설명글로 본다. 표에 설명글 칸까지 두면 줄이 너무 길어져서 보기를 나눈다
-  const [view, setView] = useState<'table' | 'ai'>('table');
+  const [kind, setKind] = useState<Kind>('comp');
+  // 빠른 보기로 연 줄 (코드). 대신 코드처럼 지금 탭 밖의 것도 열 수 있게 전체 줄에서 찾는다
+  const [pop, setPop] = useState<string | null>(null);
+  const popRow = pop ? rows.find((r) => r.code === pop) || null : null;
+  const pick = (code: string) => (rows.some((r) => r.code === code) ? setPop(code) : (location.hash = code));
   const test = (r: MapRow, v: Filter) => (v === 'all' ? true : v === 'both' ? r.ds.exists && r.sb.exists : v === 'ds' ? r.ds.exists && !r.sb.exists : !r.ds.exists);
-  const testKind = (r: MapRow, k: Kind) => k === 'all' || r.kind === k;
-  const n = (v: Filter) => rows.filter((r) => test(r, v) && testKind(r, kind)).length;
-  const nk = (k: Kind) => rows.filter((r) => test(r, f) && testKind(r, k)).length;
-  const shown = rows.filter((r) => test(r, f) && testKind(r, kind));
+  const inKind = rows.filter((r) => r.kind === kind);
+  const n = (v: Filter) => inKind.filter((r) => test(r, v)).length;
+  const shown = inKind.filter((r) => test(r, f));
   const groups = groupRows(shown);
-  const chip = (on: boolean, label: string, count: number, pick: () => void) => (
-    <button key={label} type="button" className={`sbm-cat${on ? ' on' : ''}`} aria-pressed={on} onClick={pick}>
-      {label} <span>{count}</span>
+  const chip = (v: Filter, label: string) => (
+    <button key={v} type="button" className={`sbm-cat${f === v ? ' on' : ''}`} aria-pressed={f === v} disabled={!n(v) && f !== v} onClick={() => setF(v)}>
+      {label} <span>{n(v)}</span>
     </button>
   );
-  const open = (r: MapRow) => (r.ds.exists ? `#${r.code}` : r.sb.items[0] ? `#${r.sb.items[0].url.split('#')[1]}` : null);
   return (
     <>
       <Head
@@ -144,94 +311,109 @@ export function DsMapPage() {
         <p className="sbm-howto-t">AI가 읽는 법</p>
         <ol>
           <li>
-            <b>표에서 고른다.</b> 줄은 블록 → 컴포넌트(버튼 · 입력 · 내비게이션 · 피드백 · 알림 · 컨테이너 · 테이블 …) → SB에만 있는 것 순서로 묶여 있다. 사용 안내 칸의 굵은 글(용도)로 고르고, 맞지 않으면 쓰지 않을 때의 → 대신 코드로 간다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.
+            <b>탭에서 컴포넌트 · 블록을 고르고 표에서 고른다.</b> 표는 묶음(컴포넌트: 버튼 · 입력 · 내비게이션 · 피드백 · 알림 · 컨테이너 · 테이블 … / 블록: DS에 있는 블록 → SB에만 있는 것)으로 나뉘어 있다. 사용 안내 칸의 굵은 글(용도)로 고르고, 맞지 않으면 쓰지 않을 때의 → 대신 코드로 간다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.
           </li>
           <li>
-            <b>고른 것의 AI 설명글을 읽는다.</b> 표 오른쪽 위 보기를 'AI 설명글'로 바꾸면 이름마다 설명글이 나온다 ('AI 설명글 모두 복사'는 거른 것 전체). 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).
+            <b>고른 줄의 AI 설명글 칸을 읽는다.</b> 칸에는 앞부분만 보이니 '전체 보기'로 펼치거나 '복사'한다 ('AI 설명글 모두 복사'는 지금 탭에서 거른 줄 전체). 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).
           </li>
           <li>
             <b>속성 · 상태는 DS 주소의 포털 문서에서 본다.</b> {AI_BASE}
           </li>
         </ol>
       </section>
+      <Tabs
+        className="sbm-tabs"
+        type="underline"
+        size="medium"
+        showCount
+        aria-label="종류"
+        value={kind}
+        onValueChange={(v) => {
+          setKind(v as Kind);
+          setF('all');
+        }}
+        items={(['comp', 'block'] as const).map((k) => ({ value: k, label: KIND[k], count: rows.filter((r) => r.kind === k).length }))}
+      />
       <div className="sbm-bar">
-        <span className="sbm-filters">
-          <span className="sbm-cats" role="group" aria-label="있는 곳으로 거르기">
-            {chip(f === 'all', '전체', n('all'), () => setF('all'))}
-            {chip(f === 'both', 'DS · SB 모두 있음', n('both'), () => setF('both'))}
-            {chip(f === 'ds', 'DS에만 있음', n('ds'), () => setF('ds'))}
-            {chip(f === 'sb', 'SB에만 있음', n('sb'), () => setF('sb'))}
-          </span>
-          <span className="sbm-sep" aria-hidden="true" />
-          <span className="sbm-cats" role="group" aria-label="종류">
-            {(['all', 'comp', 'block'] as const).map((k) => chip(kind === k, k === 'all' ? '모든 종류' : KIND[k], nk(k), () => setKind(k)))}
-          </span>
+        <span className="sbm-cats" role="group" aria-label="있는 곳으로 거르기">
+          {chip('all', '전체')}
+          {chip('both', 'DS · SB 모두 있음')}
+          {chip('ds', 'DS에만 있음')}
+          {chip('sb', 'SB에만 있음')}
         </span>
         <span className="sbm-actions">
-          {view === 'ai' ? (
-            <>
-              <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText([AI_BASE, ...shown.map(aiText)].join('\n\n'), e.currentTarget)}>
-                AI 설명글 모두 복사
-              </button>
-              <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(JSON.stringify(shown, null, 2), e.currentTarget)}>
-                JSON 복사
-              </button>
-            </>
-          ) : null}
-          <span className="sbp-view sbm-view" role="tablist" aria-label="보기">
-            <button type="button" role="tab" className={`sbp-view-t${view === 'table' ? ' on' : ''}`} aria-selected={view === 'table'} onClick={() => setView('table')}>
-              표
-            </button>
-            <button type="button" role="tab" className={`sbp-view-t${view === 'ai' ? ' on' : ''}`} aria-selected={view === 'ai'} onClick={() => setView('ai')}>
-              AI 설명글
-            </button>
-          </span>
+          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText([AI_BASE, ...shown.map(aiText)].join('\n\n'), e.currentTarget)}>
+            AI 설명글 모두 복사
+          </button>
+          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(JSON.stringify(shown, null, 2), e.currentTarget)}>
+            JSON 복사
+          </button>
         </span>
       </div>
       {!shown.length ? (
-        <p className="note">고른 조건에 맞는 컴포넌트 · 블록이 없습니다.</p>
-      ) : view === 'table' ? (
+        <p className="note">고른 조건에 맞는 {KIND[kind]}이(가) 없습니다.</p>
+      ) : (
         <div className="sbm-wrap">
           <table className="sbm">
             <colgroup>
+              <col className="sbm-c-pv" />
               <col className="sbm-c-name" />
               <col className="sbm-c-ds" />
               <col className="sbm-c-sb" />
               <col />
+              <col className="sbm-c-ai" />
             </colgroup>
             <thead>
               <tr>
+                <th>미리보기</th>
                 <th>이름</th>
                 <th>DS라이브러리</th>
                 <th>SB라이브러리</th>
                 <th>사용 안내</th>
+                <th>AI 설명글</th>
               </tr>
             </thead>
             {groups.map((g) => (
               <tbody key={g.group}>
                 <tr className="sbm-grp">
-                  <th colSpan={4} scope="colgroup">
-                    {g.group} <span>{g.rows.length}</span>
+                  <th colSpan={6} scope="colgroup">
+                    {groupLabel(g.group)} <span>{g.rows.length}</span>
                   </th>
                 </tr>
                 {g.rows.map((r) => {
-                  const home = open(r);
+                  const home = homeOf(r);
+                  const text = aiText(r);
                   return (
                     <tr key={r.code}>
-                      <td className="sbm-name">
+                      <td>
+                        <div
+                          className="sbm-thumb"
+                          role="button"
+                          tabIndex={0}
+                          title={`${r.name} 빠른 보기`}
+                          aria-label={`${r.name} 빠른 보기`}
+                          onClick={() => setPop(r.code)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setPop(r.code);
+                            }
+                          }}
+                        >
+                          <span className="sbm-thumb-in" ref={inert}>
+                            <Thumb r={r} />
+                          </span>
+                        </div>
+                      </td>
+                      <td>
                         {home ? (
-                          <a href={home} className="sbm-id">
+                          <a href={home} className="sbm-id" title="눌러서 빠른 보기 (Ctrl · ⌘ + 누르면 새 탭으로 문서)" onClick={(e) => plainClick(e, () => setPop(r.code))}>
                             {r.name}
                           </a>
                         ) : (
                           <span className="sbm-id">{r.name}</span>
                         )}
                         {r.name !== r.code ? <span className="mono sbm-code">{r.code}</span> : null}
-                        {r.kind === 'comp' && r.ds.exists ? (
-                          <div className="sbm-thumb" title={`${r.name} 열기`} onClick={() => home && (location.hash = home)}>
-                            <CompThumb code={r.code} />
-                          </div>
-                        ) : null}
                       </td>
                       <td className="sbm-lib">
                         {r.ds.exists ? <b className="sbm-has on">있음</b> : <span className="sbm-has">없음</span>}
@@ -248,7 +430,18 @@ export function DsMapPage() {
                         <SbLinks items={r.sb.items} />
                       </td>
                       <td>
-                        <Usage r={r} />
+                        <Usage r={r} onPick={pick} compact />
+                      </td>
+                      <td className="sbm-ai">
+                        <pre>{secs ? text : '불러오는 중…'}</pre>
+                        <span className="sbm-aiacts">
+                          <button type="button" className="btn2 sm" onClick={() => setPop(r.code)}>
+                            전체 보기
+                          </button>
+                          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(`${AI_BASE}\n\n${text}`, e.currentTarget)}>
+                            복사
+                          </button>
+                        </span>
                       </td>
                     </tr>
                   );
@@ -257,30 +450,8 @@ export function DsMapPage() {
             ))}
           </table>
         </div>
-      ) : (
-        <div className="sbm-ailist">
-          {groups.map((g) => (
-            <section key={g.group} className="sbm-aigrp" aria-label={g.group}>
-              <p className="sbm-grp-t">
-                {g.group} <span>{g.rows.length}</span>
-              </p>
-              <div className="sbm-aigrid">
-                {g.rows.map((r) => {
-                  const text = aiText(r);
-                  return (
-                    <div key={r.code} className="sbm-aicard">
-                      <pre>{secs ? text : '불러오는 중…'}</pre>
-                      <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(`${AI_BASE}\n\n${text}`, e.currentTarget)}>
-                        복사
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
       )}
+      {popRow ? <QuickView r={popRow} ready={!!secs} onPick={pick} onClose={() => setPop(null)} /> : null}
       <p className="note">
         SB라이브러리 있음 = 이 DS를 바탕으로 SB라이브러리에 블록이 있음 (catalog/sb-ds-map.json). 사용 안내 · AI 설명글은 컴포넌트 사용 가이드 · 블록 정책 · SB 블록 스펙에서 옮겼습니다.
       </p>
