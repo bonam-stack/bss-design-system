@@ -1725,21 +1725,23 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbm-cat:disabled { color: var(--color-fg-neutral-disabled); border-color: var(--color-border-neutral-faint); cursor: default; }
 .sbm-cat:disabled span { color: var(--color-fg-neutral-disabled); }
 
-/* ========== 컴포넌트 미리보기 = 스튜디오 SB 화면 캔버스 (지침 P-18 · 점 무늬 회색 칸, 2026-12-22) ==========
-   판(.sb)은 흰 바탕(테두리 muted · 모서리 20), 점 무늬 회색 칸만 판 끝에서 왼쪽 · 아래 4 들인다.
+/* ========== 컴포넌트 미리보기 = 스튜디오 SB 화면 캔버스 틀 (지침 P-18 들임 · 모서리 · 그림자, 2026-12-22) ==========
+   색은 스튜디오와 반대(12-22 사용자 '컬러 캔버스랑 바꿔죠 · 캔버스는 하얀색'): 판(.sb)은 회색(gray-80 · 테두리 없음 · 모서리 20),
+   점 무늬 캔버스는 흰색. 캔버스만 판 끝에서 왼쪽 · 아래 4 들인다.
    오른쪽에 속성 칸이 붙으면 그쪽은 들이지 않고 위 · 아래 오른쪽 모서리 0(속성 칸과 맞닿음), 속성 칸이 없으면 오른쪽도 4 · 둥글게.
-   칸: gray-80 위 점 1 · 20 간격(border-neutral-strong), 윗선 안쪽 그림자(아래 4 · 흐림 6 · 퍼짐 −4 · gray-alpha-8),
+   칸: 흰 바탕 위 점 1 · 20 간격(border-neutral-muted — 흰 바탕이라 회색 칸의 strong보다 한 단계 옅게), 윗선 안쪽 그림자(아래 4 · 흐림 6 · 퍼짐 −4 · gray-alpha-8),
    모서리 위 8(radius-medium) · 아래 20(radius-xxlarge, 판 모서리와 같음). 탭 줄 · 속성 칸 · 확대 줄은 그대로.
-   코드 탭도 같은 자리에 회색 칸(점 없음)을 두고 코드 상자는 흰색 그대로(코드 구분). */
+   코드 탭은 회색 판 위에 흰 코드 상자를 그대로 둔다(코드 구분). */
 @media (min-width: 861px) {
-  .studio-panel .sb { background: var(--color-bg-base); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-xxlarge); }
+  .studio-panel .sb { background: var(--color-bg-neutral-muted); border: 0; border-radius: var(--radius-xxlarge); }
   .studio-panel .sb-tabs { border-bottom: 0; }
+  .studio-panel .sb-tabs button[aria-selected='true'] { background: var(--color-bg-base); }
   .studio-panel .sb-body:not(.sb-code) { padding: 0 0 var(--space-4) var(--space-4); }
   .studio-panel .sb > .sb-body:first-child { padding-top: var(--space-4); }
   .studio-panel .sb-body:not(.sb-code):not(:has(> .sb-controls)) { padding-right: var(--space-4); }
   .studio-panel .sb .sb-canvas {
-    background-color: var(--color-bg-neutral-muted);
-    background-image: radial-gradient(var(--color-border-neutral-strong) var(--border-width-thin), transparent var(--border-width-thin));
+    background-color: var(--color-bg-base);
+    background-image: radial-gradient(var(--color-border-neutral-muted) var(--border-width-thin), transparent var(--border-width-thin));
     background-size: var(--space-20) var(--space-20);
     background-position: 0 0;
     border-radius: var(--radius-medium) 0 0 var(--radius-xxlarge);
@@ -1747,7 +1749,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   }
   .studio-panel .sb-body:not(:has(> .sb-controls)) > .sb-canvas { border-radius: var(--radius-medium) var(--radius-medium) var(--radius-xxlarge) var(--radius-xxlarge); }
   .studio-panel .sb-controls { border-left: 0; }
-  .studio-panel .sb .sb-code { margin: 0 var(--space-4) var(--space-4); border-radius: var(--radius-medium) var(--radius-medium) var(--radius-xxlarge) var(--radius-xxlarge); background: var(--color-bg-neutral-muted); box-shadow: inset var(--effect-offset-x-0) var(--effect-offset-y-4) var(--effect-blur-6) calc(var(--effect-offset-y-4) * -1) var(--color-gray-alpha-8); }
+  .studio-panel .sb .sb-code { background: transparent; }
 }
 
 /* SB라이브러리 › Block List (#sb-list · #sbl-…) */
