@@ -1268,7 +1268,6 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content { --mono: var(--font-family-pretendard); }
   .studio-panel .content :is(.mono, code, .rid, .rule-id, .gd-prop, .gd-token, .copy, .cmp-name) { font-family: var(--font-family-pretendard); font-variant-numeric: tabular-nums; letter-spacing: 0; }
   .studio-panel .content :is(pre, pre *, .ce-gutter, .ce-text) { font-family: var(--code-font); }
-  .studio-panel .content code:not(.rid):not(pre code) { font-size: 0.93em; }
 
   /* 섹션 번호 01 · 02 … */
   .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { min-width: calc(var(--size-24) + var(--space-2)); margin-right: var(--space-10); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); vertical-align: baseline; }
@@ -1414,3 +1413,100 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .content .sbp-impl ul { margin: 0; padding: 0 var(--space-16) var(--space-12) var(--space-32); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
 /* Do / Don't 카드(컴포넌트 문서와 같은 꼴) */
 .content .sbp-sec .gd-dodont { margin: 0 0 var(--space-12); }
+
+/* ---------- 글자 토큰 정리 (2026-12-22, 포털 전체) ----------
+   전 페이지를 1440에서 훑어 글자 토큰 짝(크기/줄 높이/굵기)에 없는 값을 토큰으로 바꾼다 — 11/16 · 12/16 · 13/20 · 14/20 · 15/24 · 16/24 …
+   (12.5 · 13.02(0.93em) · 줄 높이 18 · 20.8 · 22.4 · 28 · 굵기 800 같은 값 없앰). 미리보기 · DS 컴포넌트 안은 그대로 */
+@media (min-width: 861px) {
+  /* 판 머리: 제목 title-16-700 → 부제 label-13-400 (S-09: 글 상자 사이 2 = 보이는 틈 12) */
+  .panel-name { font: var(--font-title-16-700); }
+  .panel-sub { margin-top: var(--space-2); font: var(--font-label-13-400); }
+  /* 2뎁스 탭 = DS Tabs underline medium 글자(label-14-600) */
+  .portal-tabs a, .portal-tabs a.on { font: var(--font-label-14-600); }
+  .portal-tabs em { font: var(--font-label-11-500); }
+  /* 왼쪽 목록 */
+  .sidebar .nav-all button { font: var(--font-label-13-400); }
+  .sidebar .nv-st, .nv-st { font: var(--font-caption-11-400); }
+  /* 앞뒤 문서 · 작은 단추 · 보기 전환 */
+  .studio-panel .content .nx span, .studio-panel .pager span { font: var(--font-caption-12-400); }
+  .studio-panel .btn2.sm { font: var(--font-label-13-500); }
+  .studio-panel .sbp-view-t, .studio-panel .sbp-view-t.on { font: var(--font-label-13-500); }
+  /* 코드: 둘레 글자 크기 그대로(0.93em 없앰). 속성 값(size:medium)은 판정 코드처럼 회색 꼬리표 */
+  .studio-panel .content code:not(.rid):not(.sbp-prop):not(pre code) { font-size: inherit; line-height: inherit; }
+  .studio-panel .content code.sbp-prop { display: inline-flex; align-items: center; height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-xsmall); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); vertical-align: 1px; white-space: nowrap; }
+  /* SB 블록 DS 칩 */
+  .studio-panel .content .sbp-ds { font: var(--font-label-13-400); padding: var(--space-2) var(--space-8); }
+  /* 머리 점검 줄 */
+  .studio-panel .content .checks .ck { font: var(--font-label-15-500); }
+  .studio-panel .content .checks.sm .ck, .studio-panel .content span.checks .ck { font: var(--font-caption-12-400); }
+  .studio-panel .content .checks .st { font: var(--font-caption-12-400); }
+  /* 첫 화면 카드 */
+  .studio-panel .content .card > b { font: var(--font-label-16-700); }
+  .studio-panel .content .card .card-eb { font: var(--font-label-12-600); }
+  .studio-panel .content .row > b.mono { font: var(--font-label-12-600); }
+  /* 표 머리 · 제목 안 링크는 둘레 글자 그대로 */
+  .studio-panel .content th a.mono, .studio-panel .content h4 a.mono { font: inherit; }
+  /* 토큰 · 스타일 페이지 */
+  .studio-panel .content .fd-sub, .studio-panel .content .fd-sub2 { font: var(--font-caption-12-400); }
+  .studio-panel .content .fd-step b, .studio-panel .content .fd-chip b.mono { font: var(--font-label-12-600); }
+  .studio-panel .content .fd-step span.mono, .studio-panel .content .fd-type-meta span { font: var(--font-caption-12-400); }
+  /* 매핑표 */
+  .studio-panel .content .sbm-role, .studio-panel .content .sbm-empty, .studio-panel .content .sbm-key { font: var(--font-caption-12-400); }
+  .studio-panel .content .sbm-tag { font: var(--font-label-11-500); }
+  .studio-panel .content .sbm-short { font: var(--font-label-13-500); }
+  /* 그림 번호 배지 (UX 가이드 휴리스틱 등) */
+  .studio-panel .content .pt-num-badge { font: var(--font-label-14-700); font-variant-numeric: tabular-nums; }
+}
+
+/* 글자 토큰 정리 2: 남은 곳 + 사이트 꼬리표의 헥스 색을 DS 색으로 (G-01 토큰만 · C-12 Tag 기본색 · 상태 색은 배지 꼴에만) */
+@media (min-width: 861px) {
+  .studio-panel .seg button { font: var(--font-label-12-500); }
+  .studio-panel .content .line-kind { font: var(--font-label-12-600); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); }
+  .studio-panel .content .line-kind.k-rule { background: var(--color-bg-brand-faint-default); color: var(--color-fg-brand-strong-default, var(--color-fg-neutral-strongest)); }
+  .studio-panel .content .line-kind.k-elem { background: var(--badge-basic-warning-color-bg-default); color: var(--badge-basic-warning-color-fg-default); }
+  .studio-panel .content .line-kind.k-slot { background: var(--color-bg-success-faint, var(--tag-basic-color-bg-default)); color: var(--color-fg-success-strongest, var(--tag-basic-neutral-color-fg-default)); }
+  .studio-panel .content .us-sample { font: var(--font-label-12-600); background: var(--badge-basic-warning-color-bg-default); color: var(--badge-basic-warning-color-fg-default); }
+  .studio-panel .content .gx-note b { font: var(--font-body-13-700); }
+  .studio-panel .content span.gx-sub { font: var(--font-caption-12-400); }
+  .studio-panel .content .tile-name { font: var(--font-caption-12-400); }
+  .studio-panel .content .tile-use { font: var(--font-label-11-500); }
+  .studio-panel .content .us-stats b { font: var(--font-label-18-700); }
+  .studio-panel .content .us-stats span { font: var(--font-caption-12-400); }
+  .studio-panel .content .us-stats .warn { border-color: var(--color-border-warning-muted); background: var(--color-bg-warning-faint); }
+  /* 요청 양식 라벨 = DS 입력 칸 라벨(T-06: field-label-subtle · label-14-500) */
+  .studio-panel .content .ef label { font: var(--font-label-14-500); color: var(--field-label-subtle-color-fg-default); }
+}
+
+/* 글자 토큰 정리 3: 왼쪽 목록 꼬리표 · new/updated · 미리보기 확대 줄 · 가이드 카드 (전 페이지 215개 훑음) */
+@media (min-width: 861px) {
+  .sidebar .nv-tag { font: var(--font-label-12-500); }
+  .nv-flag { font: var(--font-label-11-500); }
+  h1 .nv-flag, .h1-row .nv-flag { font: var(--font-label-12-600); }
+  .studio-panel .sb-zoom button, .studio-panel .sb-zoom-v { font: var(--font-label-12-500); }
+  .studio-panel .content .pt-type > span.gd-prop { font: var(--font-caption-12-400); }
+  .studio-panel .content .case-name { font: var(--font-caption-12-400); }
+  .studio-panel .content .gx-tag { font: var(--font-caption-12-400); }
+  .studio-panel .content .gx-card h4 { font: var(--font-label-15-600); }
+  .studio-panel .content .gx-chip { font: var(--font-label-12-600); background: var(--badge-basic-info-color-bg-default); color: var(--badge-basic-info-color-fg-default); }
+  .studio-panel .content .ctl-hint { font: var(--font-caption-11-400); }
+  .studio-panel .content .ctl2-slot { font: var(--font-caption-12-400); }
+  .studio-panel .content .gx-ex-hint, .studio-panel .content .gx-ex-note { font: var(--font-caption-12-400); }
+  .studio-panel .content .gd-mark > span { font: var(--font-label-11-500); }
+}
+
+/* 간격 2의 배수 정리 (Y-83, 전 페이지 215개 훑음): 3 · 5 · 7px 여백을 2의 배수 토큰으로. 테두리 1을 더해 짝수가 되는 칩 · 고르기 단추 · 글줄 맞춤 1(border-width-thin)은 그대로 */
+@media (min-width: 861px) {
+  .sidebar .nav-all button { padding: var(--space-2) var(--space-6); }
+  .nv-flag, h1 .nv-flag, .h1-row .nv-flag { padding: 0 var(--space-6); }
+  .studio-panel .sb-zoom, .studio-panel .content .sbp-view { padding: var(--space-2); }
+  .studio-panel .sb-zoom button { padding: 0 var(--space-6); }
+  .studio-panel .sb-compare input { margin: 0; }
+  .studio-panel .content .pt-parts strong, .studio-panel .content .pt-parts li > span:last-child, .studio-panel .content .pt-parts .gx-wide strong { padding-top: var(--space-4); }
+  .studio-panel .content .sbp-sec li { margin: var(--space-2) 0; }
+  .studio-panel .content .sbp-rules > li, .studio-panel .content .sbp-rules ul li { margin: 0; }
+  .studio-panel .content :is(.ux-doc, .gx-table, .pt-text, .gx-list, .pt-parts, td, li, p, span, strong) > code:not(.rid):not(.sbp-prop) { padding: 0 var(--space-4); }
+  .studio-panel .content .gd-mark > span { padding: 0 var(--space-4); }
+  .studio-panel .content .gx-chip { padding: var(--space-2) var(--space-10); }
+  .studio-panel .content .steps { gap: var(--space-4); }
+  .studio-panel .content .gd-dodont li > code.rid, .studio-panel .content .rl li > code.rid { margin-top: var(--border-width-thin); }
+}
