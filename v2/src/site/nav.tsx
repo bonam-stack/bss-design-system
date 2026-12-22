@@ -332,7 +332,6 @@ function groupItems(items: NavItem[]) {
 }
 
 const hasRoute = (g: NavGroup, route: string): boolean => g.items.some(([r]) => r === route) || g.groups.some((x) => hasRoute(x, route));
-const countOf = (g: NavGroup): number => g.items.filter(([r]) => r).length + g.groups.reduce((n, x) => n + countOf(x), 0);
 
 const flagged = (g: NavGroup): boolean => g.items.some(([r]) => !!r && !!P.flagOf(r)) || g.groups.some(flagged);
 
@@ -609,9 +608,8 @@ export function SideNav({ route: here }: { route: string }) {
     return (
       <div key={k} className={`nav-grp d${depth}${on ? ' open' : ''}`}>
         <button type="button" className={`nav-acc${hasRoute(g, route) ? ' has' : ''}`} aria-expanded={on} aria-controls={id} onClick={() => toggle(k)}>
-          {/* 시안 7-2 Y-192: 이름 → 개수(이름 바로 뒤) → 오른쪽 끝 28 칸에 화살표(닫힘 ⌄ · 열림 ^) */}
+          {/* 시안 7-2 Y-192: 이름 → 오른쪽 끝 28 칸에 화살표(닫힘 ⌄ · 열림 ^). 이름 뒤 개수는 12-22 사용자 '갯수가 필요없을것같아'로 뺌 */}
           <span className="nav-acc-l">{g.label}</span>
-          <span className="nav-cnt">{countOf(g)}</span>
           {flagged(g) ? <i className="nv-flag-dot" title="최근 바뀐 항목 있음" /> : null}
           <span className="nav-chev" aria-hidden="true"><Icon name="line/chevron-down" size={16} /></span>
         </button>
