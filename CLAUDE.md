@@ -17,6 +17,7 @@
 
 - 답은 한국어로 하고, 시간은 KST(UTC+9)로 적는다.
 - 작업 브랜치는 `claude/optimistic-planck-j1dehr` 하나다. 시작할 때 `git pull --rebase`로 최신을 받고, 고칠 때마다 바로 커밋 · 푸시한다. 맥의 보기용 폴더가 1분마다 이 브랜치를 받아 화면에 반영한다(`v2/scripts/mac/sync.sh`).
+- 사용자가 말하는 "로컬 주소"(메인으로 보는 화면)는 맥의 `http://localhost:5199/` 다. 화면 확인을 안내할 때는 이 주소로 적는다(5173은 1분마다 받는 보기용 폴더). 맥에서 고친 내용은 커밋 · 푸시해야 작업 브랜치 · 클라우드 Claude · main에 간다.
 - main(배포)에는 사용자가 "배포해"라고 하거나 승인했을 때만 올린다: `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`.
 - 로컬 검사는 `npx tsc --noEmit -p .`, `node v2/scripts/check/run.mjs --fast`, 고친 곳에 맞는 개별 검사만 돌린다. 전체 검사는 main CI가 한다.
 - 화면을 모바일용으로 바꾸지 않는다. GNB의 계정 자리는 역할 표시("보기") 그대로 둔다. Figma에서 온 영문 이름은 고치지 않는다.
