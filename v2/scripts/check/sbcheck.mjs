@@ -1,4 +1,4 @@
-// SB 블록 ↔ DS · UX 패턴 다른 점 점검 (v2/catalog/sb-ds-check.json)
+// SB 블록 점검: ① DS · UX 패턴 다른 점 (v2/catalog/sb-ds-check.json) ② 레이어 ID가 Figma 규칙 그대로인지 (sb-masters)
 // 인용(quote)이 원문에 그대로 있는지 확인한다. 원문(SB 스펙 · 디스크립션 · DS 컴포넌트 · 블록 · UX 가이드)이 바뀌어
 // 인용이 사라지면 실패 → 그 블록을 다시 점검하고 항목을 고치거나 뺀다. SB 원문은 고치지 않는다.
 import { existsSync, readdirSync } from 'node:fs';
@@ -13,7 +13,7 @@ const text = (o) => {
 };
 
 export default function sbcheck() {
-  const r = report('SB 블록 ↔ DS · UX 다른 점 (인용 원문 확인)');
+  const r = report('SB 블록 (DS · UX 다른 점 인용 · 레이어 ID 규칙)');
   const data = readJson(V2 + 'catalog/sb-ds-check.json');
   const spec = Object.fromEntries(readJson(V2 + 'catalog/sb-patterns-full.json').patterns.map((p) => [p.id, text(p)]));
   for (const p of readJson(V2 + 'catalog/sb-blocks-figma.json').patterns || []) spec[p.id] ??= text(p);
@@ -44,6 +44,23 @@ export default function sbcheck() {
         else if (!t.includes(s.quote)) r.fail(`${at}: 인용이 원문에 없음 (${s.kind} ${s.code}) "${s.quote}" — 원문이 바뀌었으면 다시 점검`);
       }
     });
+  }
+
+  // 레이어 ID: Figma BSS Block List 표기 그대로 (#b-ps- PC 블록 · #b-ms- 모바일 블록 · #TB-ps- …). 블록 이름이 이 규칙으로 정해지므로
+  // 바꾸거나 새로 짓지 않는다 — 12-22 사용자. Figma에 ID가 없는 블록은 비워 둔다. 마스터 파일(sb-masters/*.json)은 설정에서 만든 그대로여야 한다
+  const cfg = readJson(V2 + 'catalog/sb-masters.config.json').masters;
+  const seen = new Map();
+  for (const [k, m] of Object.entries(cfg)) {
+    if (!m.layer) continue;
+    if (!/^#(b|TB)-(ps|ms)-[A-Za-z][A-Za-z0-9]*$/.test(m.layer)) r.fail(`sb-masters.config ${k}: 레이어 ID "${m.layer}"가 Figma 규칙(#b-ps-… · #b-ms-… · #TB-ps-…) 모양이 아님 — Figma 표기 그대로 적는다`);
+    if (seen.has(m.layer)) r.fail(`sb-masters.config ${k}: 레이어 ID ${m.layer}가 ${seen.get(m.layer)}와 겹침`);
+    seen.set(m.layer, k);
+  }
+  const mdir = V2 + 'catalog/sb-masters/';
+  for (const f of readdirSync(mdir).filter((f) => f.endsWith('.json'))) {
+    const d = readJson(mdir + f);
+    if (!cfg[d.key]) r.fail(`sb-masters/${f}: 설정(sb-masters.config.json)에 없는 마스터`);
+    else if ((d.layerId || null) !== (cfg[d.key].layer || null)) r.fail(`sb-masters/${f}: 레이어 ID ${d.layerId}가 설정 ${cfg[d.key].layer}와 다름 — 손으로 고치지 말고 build_sb_masters.mjs로 다시 만든다`);
   }
   return r.done();
 }
