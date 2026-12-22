@@ -94,7 +94,7 @@ export function sections(role: Role): Section[] {
       'sblib',
       'SB라이브러리',
       [
-        // 블록: 업무 구분(기능 · BO) 안을 블록 성격으로 나눈다. 블록이 아직 없어도 자리를 둔다 (경로가 빈 항목 = 안내 글)
+        // 블록: 업무 구분(기능 · BO) 안을 블록 성격으로 나눈다. 블록이 하나도 없는 업무 구분(지금 BO)은 묶음째 빼고, 블록이 생기면 다시 보인다 (기능정의서 BR-401-01)
         // Storyboard에 등록된 UI 패턴 50개는 따로 묶지 않고 기능 블록의 같은 성격 아래에 블록과 함께 둔다 (미리보기는 DS 컴포넌트로 그린다)
         ...P.SB_DOMAINS.flatMap((dm) => {
           const blocks = I.filter((i) => P.sbDomain(i) === dm);
@@ -103,7 +103,7 @@ export function sections(role: Role): Section[] {
             ...blocks.filter((i) => P.blockType(i) === t).map((i): NavItem => [i.code, i.name, `블록 › ${P.SB_GROUP[dm]} › ${t}`]),
             ...pats.filter((p) => sbBlockType(p) === t).map((p): NavItem => [sbRoute(p.id), p.id, `블록 › ${P.SB_GROUP[dm]} › ${t}`]),
           ]);
-          return L.length ? L : [['', '—', `블록 › ${P.SB_GROUP[dm]}`] as NavItem];
+          return L;
         }),
         // 임시 블록: 맞는 블록이 없을 때 AI가 임시로 만든 부품 (자동 동기화 · 관리하지 않음)
         ['', 'AI가 임시로 만든 부품 · 자동 동기화', '임시 블록'],

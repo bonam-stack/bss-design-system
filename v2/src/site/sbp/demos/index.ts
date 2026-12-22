@@ -9,5 +9,6 @@ import { shell } from './shell';
 import { node } from './node';
 import { popup } from './popup';
 import { content } from './content';
+import { layer } from './layer';
 
-export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar, ...shell, ...node, ...popup, ...content };
+export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar, ...shell, ...node, ...popup, ...content, ...layer };
