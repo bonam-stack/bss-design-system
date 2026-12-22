@@ -44,7 +44,21 @@
     "alert": "c-alert",
     "dialog": "c-dialog",
     "snackbar": "c-snackbar",
-    "toast": "c-toast"
+    "toast": "c-toast",
+    "node_block": "b-node",
+    "node_control_bar": "b-hud",
+    "node_action_bar": "b-actionbar",
+    "popup_utility": "c-viewer-modal",
+    "address_search": "c-modal",
+    "file_upload": "c-modal",
+    "excel_upload": "c-modal",
+    "file_download": "c-modal",
+    "table_fullview": "b-table-big",
+    "text_search": "c-toolbar",
+    "column_setting": "c-popover",
+    "value_find": "c-lookup-field",
+    "form_input_wait": "c-text-field",
+    "content_progress": "c-progress-bar"
   },
   "componentAlias": {
     "dateField": "c-date-picker",

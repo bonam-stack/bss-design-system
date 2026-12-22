@@ -67,7 +67,7 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     const t = p.variable && tokenByFigma.get(p.variable);
     return t ? `var(${t.css}, ${p.color})` : String(p.color);
   };
-  const firstSolid = (list?: Paint[]) => (list || []).find((p) => p.visible !== false && p.type === 'SOLID');
+  const firstSolid = (list?: Paint[]) => (list || []).find((p) => p.visible !== false && (p.type === 'SOLID' || !!p.color));
   const descendantColor = (node: Layer): string | null => {
     const own = firstSolid(node.fills);
     if (own) return paint(own);
@@ -242,7 +242,7 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     if (t.autoResize === 'WIDTH_AND_HEIGHT') css['white-space'] = 'nowrap';
     else css['overflow-wrap'] = 'anywhere';
     // NONE은 고정 글상자: 긴 글은 높이 안에서 스크롤되고(textarea처럼) 프레임을 키우지 않는다.
-    if (t.autoResize === 'NONE' && node.sizing && node.sizing[1] !== 'HUG') Object.assign(css, { height: px(node.size[1]), 'overflow-y': 'auto' });
+    if (t.autoResize === 'NONE' && node.sizing && node.sizing[1] !== 'HUG') Object.assign(css, { height: px(node.size[1]), 'overflow-y': node.oneLine ? 'visible' : 'auto' });
     if (t.case === 'UPPER') css['text-transform'] = 'uppercase';
     if (t.decoration === 'UNDERLINE') css['text-decoration'] = 'underline';
     if (t.truncate) {
@@ -306,6 +306,7 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
     }
     if (node.type === 'TEXT') {
       textRules(node, css);
+      if (node.oneLine) css['white-space'] = 'nowrap';
       if (inside) typingText(inside, css);
       const ref = node.propRefs && node.propRefs.characters;
       const text = ref && ref in opts.values ? String(opts.values[ref]) : node.text!.characters;

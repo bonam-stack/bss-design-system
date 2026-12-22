@@ -17,7 +17,16 @@ function textLines(s: string): ReactNode {
   return parts.map((p, i) => (i ? [<br key={i} />, p] : p));
 }
 
-function node(n: RNode, slot: ReactNode | undefined, key?: number): ReactNode {
+/** 디스크립션 번호 표시 (레이어 id → 번호). 자리만 표시하고 모양에는 영향 없음 */
+type Marks = Record<string, string>;
+function node(n: RNode, slot: ReactNode | undefined, key?: number, marks?: Marks): ReactNode {
+  const no = n.kind !== 'line' && n.layer?.id ? marks?.[n.layer.id] : undefined;
+  if (no)
+    return (
+      <span key={key} data-sbp-n={no} style={{ display: 'contents' }}>
+        {node(n, slot, undefined, { ...marks, [n.layer!.id!]: '' })}
+      </span>
+    );
   const style = toStyle(n.css);
   switch (n.kind) {
     case 'caret':
@@ -33,13 +42,13 @@ function node(n: RNode, slot: ReactNode | undefined, key?: number): ReactNode {
     case 'line':
       return (
         <span key={key} className={n.cls} style={style}>
-          {(n.children || []).map((c, i) => node(c, slot, i))}
+          {(n.children || []).map((c, i) => node(c, slot, i, marks))}
         </span>
       );
     default:
       return (
         <div key={key} className={n.cls} style={style}>
-          {n.slot && slot !== undefined ? slot : (n.children || []).map((c, i) => node(c, slot, i))}
+          {n.slot && slot !== undefined ? slot : (n.children || []).map((c, i) => node(c, slot, i, marks))}
         </div>
       );
   }
@@ -55,12 +64,14 @@ export interface FigmaViewProps {
   /** Figma SLOT 자리에 넣을 내용 */
   slot?: ReactNode;
   prefix?: string;
+  /** 레이어 id → 디스크립션 번호 */
+  marks?: Record<string, string>;
 }
 
 /** 고른 변형 하나를 그대로 그린다 (상호작용 없음) */
-export function FigmaView({ data, icons, selection, values, slot, prefix }: FigmaViewProps) {
+export function FigmaView({ data, icons, selection, values, slot, prefix, marks }: FigmaViewProps) {
   const variant = findVariant(data, selection);
   const tree = useMemo(() => (variant.layer ? buildTree(data, variant.layer, { values, icons, prefix: prefix || `ds-${data.key}` }) : null), [data, variant, values, icons, prefix]);
   if (!tree) return null;
-  return <>{node(tree.root, slot)}</>;
+  return <>{node(tree.root, slot, undefined, marks)}</>;
 }

@@ -792,6 +792,12 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-preview { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow-x: auto; }
 .sbp-mock + .sbp-mock { margin-top: 24px; }
 .sbp-mock-body { min-width: 0; }
+.sbp-layer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.sbp-layer .note { margin: 0; }
+.sbp-layer-id { display: inline-flex; align-items: center; gap: 4px; }
+/* Figma 마스터 (sbp/master.tsx): 넓은 블록은 칸에 맞춰 줄이고, 그래도 넘치면 미리보기 상자가 가로 스크롤 */
+.sbp-master { width: max-content; }
+.sbp-mock:has(> .sbp-master) { padding-top: 22px; }
 .sbp-mock-note { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-muted); }
 .sbp-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
 .sbp-ds { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; }
@@ -1759,12 +1765,6 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .sb-controls { border-left: 0; }
   .studio-panel .sb .sb-code { background: transparent; }
 }
-
-/* SB라이브러리 › Block List (#sb-list · #sbl-…) */
-.sbl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.sbl-fig { margin: 24px 0 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); text-align: center; }
-.sbl-fig figcaption { margin: 0 0 12px; text-align: left; font-size: 13px; color: var(--fg-muted); }
-.sbl-fig img { display: inline-block; max-width: 100%; height: auto; vertical-align: top; }
 
 /* 매핑표 가로 스크롤 (위 '사용 안내 칸 최소 280'): 칸이 1095보다 좁을 때만 */
 @container sbm (max-width: 1094px) {

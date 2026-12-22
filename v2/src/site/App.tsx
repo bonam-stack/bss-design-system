@@ -26,8 +26,6 @@ import { GlossaryPage } from './pages/GlossaryPage';
 import { SbPatternPage } from './pages/SbPatternPage';
 import { DsMapPage } from './pages/DsMapPage';
 import { sbPattern } from './sbp/data';
-import { SbBlockList, SbBlockPage } from './pages/SbBlockListPage';
-import { sblBlock } from './sbl/data';
 import { guideDoc , shownDoc } from './guide';
 import { familyOf } from './family';
 
@@ -61,7 +59,7 @@ function lsSet(k: string, v: string) {
 
 // 예전 주소(#cmp, #gov 탭 등)도 열리게
 // 예전 주소 → 컴포넌트 이름과 맞춘 주소 (c-popup → c-modal 등, 2026-12)
-const ALIAS: Record<string, string> = { 'c-popup': 'c-modal', 'c-chip': 'c-filter-chip', 'c-table-column-header': 'c-table-header', 'c-table-text-cell': 'c-table-cell', 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
+const ALIAS: Record<string, string> = { 'sb-list': 'blocks', 'c-popup': 'c-modal', 'c-chip': 'c-filter-chip', 'c-table-column-header': 'c-table-header', 'c-table-text-cell': 'c-table-cell', 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
 const readRoute = () => location.hash.replace(/^#/, '') || 'overview';
 const codeOf = (key: string) => P.itemByKey(key)?.code || `c-${key}`;
 
@@ -161,12 +159,6 @@ export function App() {
   }
   else if (route === 'sb-map') redirect = 'ds-map';
   else if (route === 'ds-map') page = <DsMapPage />;
-  else if (route === 'sb-list') page = <SbBlockList />;
-  else if (sblBlock(route)) {
-    // SB라이브러리 › Block List (Figma 레이어 ID가 있는 블록 · 패턴)
-    page = <SbBlockPage key={route} b={sblBlock(route)!} />;
-    withUpdated = true;
-  }
   else if (sbPattern(route)) {
     // SB라이브러리 › 블록 › 기능 블록 (Storyboard 등록 UI 패턴)
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;

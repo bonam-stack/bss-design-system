@@ -4,11 +4,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { LayerIds } from './SbBlockListPage';
 import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
+import { LayerIds, MasterInfo, MasterPreview, mastersOf } from '../sbp/master';
+import { guideDoc, guideRoute } from '../guide';
 import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
 import { SpecNeat, specCount } from '../sbp/SpecNeat';
@@ -123,17 +124,24 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
       on = false;
     };
   }, [p.id]);
-  const Preview = PREVIEWS[p.id];
+  const Preview = PREVIEWS[p.id] as (typeof PREVIEWS)[string] | undefined;
   const Demo = DEMOS[p.id] as (typeof DEMOS)[string] | undefined;
-  // 보기: 상태 그림(스펙의 State 조합을 정지 화면으로) · 직접 해보기(동작 예시). 브라우저에 기억
-  const [view, setViewState] = useState<'states' | 'try'>(() => {
+  // Figma 마스터: 등록 UI 패턴은 '상태 그림' 옆 보기로, Block List에서 분리한 블록은 이것이 본 미리보기
+  const ms = mastersOf(p.id);
+  const [mid, setMid] = useState(ms[0]?.id);
+  useEffect(() => setMid(mastersOf(p.id)[0]?.id), [p.id]);
+  const master = ms.find((m) => m.id === mid) || ms[0];
+  // 보기: 상태 그림(스펙의 State 조합을 정지 화면으로) · Figma 마스터(마스터 컴포넌트 값) · 직접 해보기(동작 예시). 브라우저에 기억
+  type View = 'states' | 'master' | 'try';
+  const [view, setViewState] = useState<View>(() => {
     try {
-      return localStorage.getItem('bss-ds-v2.sbp-view') === 'try' ? 'try' : 'states';
+      const v = localStorage.getItem('bss-ds-v2.sbp-view');
+      return v === 'try' || v === 'master' ? v : 'states';
     } catch {
       return 'states';
     }
   });
-  const setView = (v: 'states' | 'try') => {
+  const setView = (v: View) => {
     setViewState(v);
     try {
       localStorage.setItem('bss-ds-v2.sbp-view', v);
@@ -142,6 +150,9 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
     }
   };
   const tryOn = !!Demo && view === 'try';
+  const masterOn = !!master && !tryOn && (!Preview || view === 'master');
+  const views: [View, string][] = [...(Preview ? [['states', '상태 그림'] as [View, string]] : []), ...(master ? [['master', 'Figma 마스터'] as [View, string]] : []), ...(Demo ? [['try', '직접 해보기'] as [View, string]] : [])];
+  const nowView: View = tryOn ? 'try' : masterOn ? 'master' : 'states';
   const [active, setActive] = useState<string | null>(null);
   const [nums, setNumsState] = useState(() => {
     try {
@@ -186,6 +197,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 기능 블록 · ${sbBlockType(p)}`} title={p.id} lead={p.summary} />
+      <LayerIds code={p.id} />
       {noDs.length ? (
         <p className="sbp-nods">
           <b>DS에 없는 컴포넌트</b>
@@ -193,14 +205,22 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
         </p>
       ) : null}
-      {Demo ? (
+      {views.length > 1 ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
-          <button type="button" role="tab" className={`sbp-view-t${tryOn ? '' : ' on'}`} aria-selected={!tryOn} onClick={() => setView('states')}>
-            상태 그림
-          </button>
-          <button type="button" role="tab" className={`sbp-view-t${tryOn ? ' on' : ''}`} aria-selected={tryOn} onClick={() => setView('try')}>
-            직접 해보기
-          </button>
+          {views.map(([v, name]) => (
+            <button key={v} type="button" role="tab" className={`sbp-view-t${nowView === v ? ' on' : ''}`} aria-selected={nowView === v} onClick={() => setView(v)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {masterOn && ms.length > 1 ? (
+        <div className="sbp-cases" role="group" aria-label="마스터 고르기">
+          {ms.map((m) => (
+            <button key={m.id} type="button" className={`sbp-case${m.id === master!.id ? ' on' : ''}`} aria-pressed={m.id === master!.id} onClick={() => setMid(m.id)}>
+              {m.layer || m.frames?.[0]?.[0] || m.id}
+            </button>
+          ))}
         </div>
       ) : null}
       {tryOn && Demo ? (
@@ -232,12 +252,12 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
         </div>
       ) : null}
       <div className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
-        <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
+        <CaseCtx.Provider value={caseCtx}>{masterOn ? <MasterPreview key={master!.id} id={master!.id} /> : Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
         <NumMarks show={nums && !tryOn} active={active} />
       </div>
       <p className="note">
         {tryOn ? '직접 해보기는 같은 블록을 눌러 보고 끌어 볼 수 있게 만든 동작 예시입니다(저장 · 조회는 화면 안에서만 흉내 냅니다). 규격은 상태 그림과 스펙이 기준입니다. ' : ''}
-        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.
+        {masterOn ? `미리보기는 Figma ${master!.node ? '마스터 컴포넌트' : '견본 프레임'}의 값을 코드로 그린 것입니다. 이미지가 아니며, 사진 자리는 회색으로 비워 둡니다.` : '미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.'}
       </p>
       <SbDescription id={p.id} nums={nums} setNums={setNums} setActive={setActive} />
       {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
@@ -245,6 +265,23 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
 
       {/* 본문 = 항목 문서 틀 (v2/PAGE_RULES.md §3-B): 01 Anatomy · 02 Properties · 03 Guidelines · 04 개발 정보 · 05 Usage. 없는 섹션은 빼고 번호는 차례로 */}
       {secs === null ? <p className="note">불러오는 중…</p> : <PatternBody p={p} secs={secs} base={base} comps={comps} />}
+    </>
+  );
+}
+
+/** DS라이브러리 · 카탈로그 블록 문서의 미리보기: Figma 마스터 + 같은 블록의 디스크립션 (번호 연동) */
+export function MasterDoc({ code, desc }: { code: string; desc: string | null }) {
+  const [active, setActive] = useState<string | null>(null);
+  const [nums, setNums] = useState(true);
+  const m = mastersOf(code)[0];
+  return (
+    <>
+      <div className={`sbp-preview${nums ? ' nums-on' : ''}`}>
+        <MasterPreview id={m.id} />
+        <NumMarks show={nums} active={active} />
+      </div>
+      <p className="note">미리보기는 Figma 마스터 컴포넌트의 값을 코드로 그린 것입니다.</p>
+      {desc ? <SbDescription id={desc} nums={nums} setNums={setNums} setActive={setActive} /> : null}
     </>
   );
 }
@@ -836,7 +873,6 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
         </>
       ) : null}
       <h2 className="sec-n">개발 정보</h2>
-      <LayerIds code={p.id} />
       <h3>DS라이브러리 연결</h3>
       <dl className="kv">
         <dt>바탕 DS</dt>
@@ -856,6 +892,13 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
           </>
         ) : null}
       </dl>
+      <MasterInfo code={p.id} />
+      {p.guides?.length ? (
+        <>
+          <h3>근거 가이드</h3>
+          <p className="chips">{joinNodes(p.guides.map((g) => <a key={g} href={`#${guideRoute(g)}`}>{guideDoc(g)?.title || g}</a>), ' · ')}</p>
+        </>
+      ) : null}
       {n.parts ? spec(['parts']) : null}
       {usedBy.length ? (
         <>

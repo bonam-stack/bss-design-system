@@ -43,6 +43,8 @@ export interface Layer {
   constraints?: [string, string];
   minMaxWidth?: [number | null, number | null];
   minMaxHeight?: [number | null, number | null];
+  /** 한 줄 글자: 줄바꿈하지 않는다 */
+  oneLine?: boolean;
   layout?: { mode: 'HORIZONTAL' | 'VERTICAL'; wrap?: boolean; gap?: number; padding: [number, number, number, number]; align: [string, string] };
   radius?: number | number[];
   fills?: Paint[];

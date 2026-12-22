@@ -11,7 +11,6 @@ import { FlagChip } from './ui';
 import { Icon } from '../ds/shared';
 import { Button, SearchField } from '../ds';
 import { sbBlockType, sbPatterns, sbRoute } from './sbp/data';
-import { sblBlocks, sblHasDoc, sblRoute } from './sbl/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
 import { familyParent } from './family';
@@ -95,9 +94,6 @@ export function sections(role: Role): Section[] {
       'sblib',
       'SB라이브러리',
       [
-        // Block List: Figma 레이어 ID(#b-ps-… · #b-ms-…)로 정리된 블록 · 패턴. 견본이 없는 것(정의 전 · 작업필요)은 전체 표에만
-        ['sb-list', '전체', 'Block List'],
-        ...sblBlocks.filter(sblHasDoc).map((b): NavItem => [sblRoute(b.id), b.name, `Block List › ${b.group}`]),
         // 블록: 업무 구분(기능 · BO) 안을 블록 성격으로 나눈다. 블록이 아직 없어도 자리를 둔다 (경로가 빈 항목 = 안내 글)
         // Storyboard에 등록된 UI 패턴 50개는 따로 묶지 않고 기능 블록의 같은 성격 아래에 블록과 함께 둔다 (미리보기는 DS 컴포넌트로 그린다)
         ...P.SB_DOMAINS.flatMap((dm) => {
@@ -286,14 +282,14 @@ function hostRoute(here: string) {
 export type PageKind = 'home' | 'list' | 'item' | 'doc' | 'tool' | 'pending';
 const KIND_OF: Record<string, PageKind> = {
   overview: 'home', updates: 'home',
-  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', 'sb-list': 'list', patterns: 'list',
+  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
   foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
   motion: 'pending', writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
 };
 export function pageKind(route: string): PageKind {
   if (KIND_OF[route]) return KIND_OF[route];
   if (route.startsWith('g-')) return hostOf(route.slice(2)) ? 'item' : 'doc';
-  if (route.startsWith('sbp-') || route.startsWith('sbl-') || route.startsWith('compare-') || route.startsWith('pattern-') || P.item(route)) return 'item';
+  if (route.startsWith('sbp-') || route.startsWith('compare-') || route.startsWith('pattern-') || P.item(route)) return 'item';
   return 'tool';
 }
 

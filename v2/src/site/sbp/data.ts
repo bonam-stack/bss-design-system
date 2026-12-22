@@ -2,6 +2,7 @@
 // DS라이브러리와의 연결: 패턴이 쓰는 DS 컴포넌트(components → c-코드)와 바탕이 되는 DS 블록 · 컴포넌트(BASE).
 // 본문(스펙)은 catalog/sb-patterns-full.json에서 페이지를 열 때 불러온다.
 import indexJson from '../../../catalog/sb-patterns.json';
+import figmaJson from '../../../catalog/sb-blocks-figma.json';
 import mapJson from '../../../catalog/sb-ds-map.json';
 
 export interface SbPattern {
@@ -13,6 +14,10 @@ export interface SbPattern {
   subpatterns: string[];
   components: string[];
   keywords: string[];
+  /** 블록 성격 (Figma Block List에서 분리한 블록만. 등록 UI 패턴은 카테고리로 정한다) */
+  type?: string;
+  /** 근거 UX 패턴 가이드 문서 (Figma Block List에서 분리한 블록만) */
+  guides?: string[];
 }
 export interface SbSection {
   title: string;
@@ -20,7 +25,9 @@ export interface SbSection {
 }
 
 const index = indexJson as { source: { name: string; count: number; imported: string }; patterns: SbPattern[] };
-export const sbPatterns = index.patterns;
+/** Figma Block List에서 분리한 기능 블록 (catalog/sb-blocks-figma.json): 등록 UI 패턴에 없던 것 */
+const figmaBlocks = (figmaJson as { patterns: (SbPattern & { sections: SbSection[] })[] }).patterns;
+export const sbPatterns: SbPattern[] = [...index.patterns, ...figmaBlocks];
 export const sbSource = index.source;
 /** 주소: #sbp-<패턴 id> (제목 = 패턴 id) */
 export const sbRoute = (id: string) => `sbp-${id}`;
@@ -44,11 +51,11 @@ const TYPE_OF_CATEGORY: Record<string, string> = {
   '팝업·사이드 패널': '오버레이',
   '피드백': '오버레이',
 };
-export const sbBlockType = (p: SbPattern) => (p.id.startsWith('contextbar_') ? '앱 구조' : p.id === 'detail_info' ? '컨텐트' : TYPE_OF_CATEGORY[p.category] || '컨텐트');
+export const sbBlockType = (p: SbPattern) => p.type || (p.id.startsWith('contextbar_') ? '앱 구조' : p.id === 'detail_info' ? '컨텐트' : TYPE_OF_CATEGORY[p.category] || '컨텐트');
 
 let full: Promise<Record<string, SbSection[]>> | null = null;
 export const loadSections = () =>
-  (full ??= import('../../../catalog/sb-patterns-full.json').then((m) => Object.fromEntries((m.default as { patterns: { id: string; sections: SbSection[] }[] }).patterns.map((p) => [p.id, p.sections]))));
+  (full ??= import('../../../catalog/sb-patterns-full.json').then((m) => Object.fromEntries((m.default as { patterns: { id: string; sections: SbSection[] }[] }).patterns.concat(figmaBlocks).map((p) => [p.id, p.sections]))));
 
 /** Storyboard 컴포넌트 이름 → DS라이브러리 카탈로그 코드 (없으면 null = DS에 아직 없음) */
 const COMP_ALIAS: Record<string, string | null> = (mapJson as { componentAlias: Record<string, string | null> }).componentAlias;
@@ -72,7 +79,7 @@ let descs: Promise<Record<string, SbDescRow[]>> | null = null;
 export const loadDescriptions = () =>
   (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
 /** DS라이브러리 항목에 띄울 디스크립션 (DS 코드 → SB 블록 아이디 · 같은 것을 그린 SB 블록의 디스크립션을 그대로 쓴다) */
-const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title' };
+const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title', 'b-gnb': 'b-gnb', 'b-lnb': 'b-lnb', 'b-node': 'node_block', 'b-hud': 'node_control_bar', 'b-actionbar': 'node_action_bar' };
 export const dsDescId = (code: string): string | null => DS_DESC[code] || null;
 /** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
 export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');
