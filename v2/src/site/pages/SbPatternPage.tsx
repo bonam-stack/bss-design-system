@@ -14,7 +14,7 @@ import { CaseCtx } from '../sbp/kit';
 import { SpecNeat, specCount } from '../sbp/SpecNeat';
 import type { G } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
-import { Badge, Button, Switch, Tag } from '../../ds';
+import { Badge, Button, Switch } from '../../ds';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
 const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
@@ -682,10 +682,10 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
           <Button className="sbp-x" type="iconPlain" size="large" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={() => setOpen(false)} />
         </div>
         <div className="sbp-drawer-body" ref={body}>
-          {/* 기준 자료 상자(시안 Y-55 ①: 회색 면 · 제목 + 건수) · 그 아래 오른쪽 끝 '번호 표시' 스위치(Y-55 ②: 글 → 스위치) */}
+          {/* 기준 자료 상자(시안 Y-55 ①: 회색 면 · 제목. 건수(N행)는 쓸모없어 뺌 — 12-22 사용자) · 그 아래 오른쪽 끝 '번호 표시' 스위치(Y-55 ②: 글 → 스위치) */}
           <div className="sbp-d-src">
             <p className="sbp-d-src-h">
-              1차 초안 {rows ? <Tag type="keyword" appearance="outlined" tone="neutral" label={`${rows.length}행`} /> : null}
+              1차 초안
             </p>
             <p className="sbp-d-src-n">
               <Badge type="basic" tone="highlight" label="AI 판단" /> 스펙 근거 없이 AI가 정한 줄 · <Badge type="basic" tone="warning" label="추후 결정" /> (TBD) 줄이 있는 항목 · 그림의 번호나 [@번호]를 누르면 그 항목으로
