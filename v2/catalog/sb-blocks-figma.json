@@ -1,5 +1,5 @@
 {
- "$description": "Figma Block List(NEXT BSS StoryBoard Guide)에서 분리한 SB 기능 블록. 항목은 sb-patterns.json과 같고 type = 블록 성격, guides = 근거 UX 패턴 가이드 문서, sections = 스펙(가이드 · 마스터 설명에서 정리). 미리보기는 sb-masters의 마스터 값으로 그린다",
+ "$description": "Figma Block List(NEXT BSS StoryBoard Guide)에서 분리한 SB 기능 블록. 항목은 sb-patterns.json과 같고 type = 블록 성격, guides = 근거 UX 패턴 가이드 문서, sections = 스펙(가이드 · 마스터 설명에서 정리). 미리보기는 src/site/sbp/previews · demos에 DS 컴포넌트로 짠다",
  "source": {
   "name": "NEXT BSS StoryBoard Guide · Block List",
   "version": "2.6",

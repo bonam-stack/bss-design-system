@@ -9,8 +9,8 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
-import { MasterDoc, SbDescription, SbUsedBy } from './SbPatternPage';
-import { dsDescId, sbUsing } from '../sbp/data';
+import { BlockPreview, SbDescription, SbUsedBy } from './SbPatternPage';
+import { dsDescId, dsPreviewId, sbUsing } from '../sbp/data';
 import { LayerIds, MasterInfo, mastersOf } from '../sbp/master';
 import { SbSpec } from './SbSpec';
 import { commonDocs, compGroups } from '../nav';
@@ -479,7 +479,7 @@ function ItemPage({ it }: { it: Item }) {
   const ru = P.rulesFor(it.code);
   const slotsOf = P.slots().filter((s) => s.owner === it.code);
   const editing = ui.edit === `item:${it.code}`;
-  const hasMaster = mastersOf(it.code).length > 0;
+  const preview = dsPreviewId(it.code);
   const d = P.openDraft('item', it.code);
   const kv: [string, ReactNode][] = (
     [
@@ -510,12 +510,12 @@ function ItemPage({ it }: { it: Item }) {
       />
       <Drafts type="item" target={it.code} />
       <LayerIds code={it.code} />
-      {/* Figma 마스터가 있으면 그 값을 코드로 그린다 (번호는 같은 블록의 디스크립션) */}
-      {hasMaster ? <MasterDoc key={it.code} code={it.code} desc={dsDescId(it.code)} /> : <div className="sb-ph">
+      {/* 같은 것을 짠 SB 블록이 있으면 그 상태 그림 · 직접 해보기 · 디스크립션을 그대로 보인다 (DS 컴포넌트로 조립한 코드) */}
+      {preview ? <BlockPreview key={it.code} id={preview} /> : <div className="sb-ph">
         <span>{it.design ? '디자인 에셋은 Figma 디자인 시스템에 있습니다 · 미리보기는 노드의 레이어 데이터를 받으면 그려집니다' : '디자인 에셋 없음 · UX 패턴 가이드 기준'}</span>
       </div>}
       {/* 디스크립션: 같은 것을 그린 SB 블록의 디스크립션 (SB라이브러리와 같은 창) */}
-      {!hasMaster && dsDescId(it.code) ? <SbDescription id={dsDescId(it.code)!} /> : null}
+      {!preview && dsDescId(it.code) ? <SbDescription id={dsDescId(it.code)!} /> : null}
       {/* 핵심 요약은 미리보기 아래 */}
       {it.kind !== 'layout' ? (
         <AiSummary
@@ -621,7 +621,7 @@ function ItemPage({ it }: { it: Item }) {
           <RulesBlock list={ru} />
         </>
       ) : null}
-      {hasMaster ? (
+      {mastersOf(it.code).length ? (
         <>
           <h2 className="sec-n">개발 정보</h2>
           <MasterInfo code={it.code} />

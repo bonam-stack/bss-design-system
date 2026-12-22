@@ -1,5 +1,5 @@
 {
- "$description": "SB 블록에 넣는 Figma 마스터 (scripts/build_sb_masters.mjs가 읽는다). layer = Figma 레이어 ID, node = 마스터 노드, frames = 마스터가 없어 견본 프레임 값을 쓰는 것 [보기, 노드], variants = 쓸 변형(없으면 전부), marks = 디스크립션 번호 → 레이어 이름",
+ "$description": "SB 블록에 넣는 Figma 마스터 (scripts/build_sb_masters.mjs가 읽는다). layer = Figma 레이어 ID, node = 마스터 노드, frames = 마스터가 없어 견본 프레임 값을 쓰는 것 [보기, 노드], variants = 쓸 변형(없으면 전부)",
  "source": {
   "fileKey": "AHtYIiVZpu0CIhUkD0labD",
   "nodeId": "95578:701450",
@@ -12,27 +12,14 @@
    "layer": "#b-ps-gnb",
    "on": [
     "b-gnb"
-   ],
-   "marks": {
-    "1": "GNB",
-    "1-1": "Item/Task Tab 1",
-    "1-2": "Item/Task Tab 1@3",
-    "1-3": "08_Functional",
-    "1-4": "Item/Task Tab 2"
-   }
+   ]
   },
   "lnb": {
    "node": "97860:206644",
    "layer": "#b-ps-sideNavigationBar",
    "on": [
     "b-lnb"
-   ],
-   "marks": {
-    "1": "container",
-    "1-1": "logo",
-    "1-2": "group",
-    "1-3": "group@2"
-   }
+   ]
   },
   "context_bar": {
    "node": "96476:75085",
@@ -47,14 +34,7 @@
    "layer": "#b-ps-communicator",
    "on": [
     "communicator"
-   ],
-   "marks": {
-    "1": "[#b-ps-communicator]",
-    "1-1": "item/Communicator Button",
-    "1-2": "Solt-Tab",
-    "1-3": "Name",
-    "1-4": "List"
-   }
+   ]
   },
   "layout_body": {
    "layer": "#b-ps-body",
@@ -66,15 +46,7 @@
    ],
    "on": [
     "layout_body"
-   ],
-   "marks": {
-    "1": "본문영역",
-    "1-1": "[#b-ps-pageTitle]",
-    "1-2": "[#b-ps-guide]",
-    "1-3": "[#b-ps-search]",
-    "1-4": "[#b-ps-detail]",
-    "1-5": "[#b-ps-tab]"
-   }
+   ]
   },
   "page_title": {
    "node": "90876:203932",
@@ -195,13 +167,7 @@
    ],
    "on": [
     "detail_page"
-   ],
-   "marks": {
-    "1": "본문영역",
-    "1-1": "[#b-ps-contextBar]",
-    "1-2": "[#TB-ps-detailTitle]",
-    "1-3": "[#b-ps-detail]"
-   }
+   ]
   },
   "side_panel": {
    "node": "104436:158268",
@@ -223,12 +189,7 @@
    "layer": "#b-ps-popUtility",
    "on": [
     "popup_utility"
-   ],
-   "marks": {
-    "1-1": "header",
-    "1-2": "content",
-    "1-3": "footer"
-   }
+   ]
   },
   "pop_full": {
    "node": "114262:3731",
@@ -270,23 +231,14 @@
    "layer": "#b-ps-errorScreen",
    "on": [
     "error_screen"
-   ],
-   "marks": {
-    "1-1": "이미지",
-    "1-2": "text",
-    "1-3": "Button"
-   }
+   ]
   },
   "node_canvas": {
    "layer": "#b-ps-canvas",
    "node": "104314:127761",
    "on": [
     "node_canvas"
-   ],
-   "marks": {
-    "1": "[#b-ps-canvas]",
-    "1-1": "Task Area Slot"
-   }
+   ]
   },
   "node_block": {
    "layer": "#b-ps-node",
@@ -294,13 +246,7 @@
    "on": [
     "node_block",
     "b-node"
-   ],
-   "marks": {
-    "1": "[#b-ps-node]",
-    "1-1": "Title Area",
-    "1-2": "Contents Area",
-    "1-3": "CTA"
-   }
+   ]
   },
   "node_control_bar": {
    "layer": "#b-ps-canvasControlBar",
@@ -308,13 +254,7 @@
    "on": [
     "node_control_bar",
     "b-hud"
-   ],
-   "marks": {
-    "1": "Toolbar",
-    "1-1": "c-steps.02",
-    "1-2": "Page Number",
-    "1-3": "c-dropdown.04"
-   }
+   ]
   },
   "node_action_bar": {
    "layer": "#b-ps-actionBar",
@@ -322,128 +262,65 @@
    "on": [
     "node_action_bar",
     "b-actionbar"
-   ],
-   "marks": {
-    "1": "[#b-ps-actionBar]",
-    "1-1": "Workflow",
-    "1-2": "Button"
-   }
+   ]
   },
   "node_legend": {
    "layer": "#b-ps-legend",
    "node": "104246:125716",
    "on": [
     "node_legend"
-   ],
-   "marks": {
-    "1-1": "Item Group"
-   }
+   ]
   },
   "node_customer_widget": {
    "layer": "#b-ps-custWidget",
    "node": "104314:135287",
    "on": [
     "node_customer_widget"
-   ],
-   "marks": {
-    "1": "[#b-ps-custWidget]",
-    "1-1": "title",
-    "1-2": "icon_"
-   }
+   ]
   },
   "address_search": {
    "node": "107803:31977",
    "on": [
     "address_search"
-   ],
-   "marks": {
-    "1": "[#b-ps-popFixed]",
-    "1-1": "text+button",
-    "1-2": "결과",
-    "1-3": "주소찾기 결과",
-    "1-4": "trailingActions"
-   }
+   ]
   },
   "file_upload": {
    "node": "107823:32340",
    "on": [
     "file_upload"
-   ],
-   "marks": {
-    "1-1": "Container",
-    "1-2": "List",
-    "1-3": "Title@2",
-    "1-4": "trailingActions"
-   }
+   ]
   },
   "excel_upload": {
    "node": "107845:34019",
    "on": [
     "excel_upload"
-   ],
-   "marks": {
-    "1": "[#b-ps-popFixed]",
-    "1-1": "btn-detail",
-    "1-2": "File Search",
-    "1-3": "Notice Container",
-    "1-4": "Frame 2147248563",
-    "1-5": "trailingActions"
-   }
+   ]
   },
   "file_download": {
    "node": "107864:34166",
    "on": [
     "file_download"
-   ],
-   "marks": {
-    "1": "[#b-ps-popFixed]",
-    "1-1": "Activity",
-    "1-2": "Radio",
-    "1-3": "Select",
-    "1-4": "PasswordField",
-    "1-5": "trailingActions"
-   }
+   ]
   },
   "text_search": {
    "node": "121915:602",
    "layer": "#TB-ps-textSearch",
    "on": [
     "text_search"
-   ],
-   "marks": {
-    "1": "[#TB-ps-textSearch]",
-    "1-1": "TC-SearchField",
-    "1-2": "searchCount",
-    "1-3": "columnSelect",
-    "1-4": "prev",
-    "1-5": "close"
-   }
+   ]
   },
   "value_find": {
    "node": "118289:123253",
    "on": [
     "value_find"
-   ],
-   "marks": {
-    "1-1": "searchFieldBox",
-    "1-2": "Button",
-    "1-3": "selectGroup"
-   }
+   ]
   },
   "table_fullview": {
    "node": "119276:170738",
    "layer": "#TB-ps-FullView",
    "on": [
     "table_fullview"
-   ],
-   "marks": {
-    "1": "Popup",
-    "1-1": "header",
-    "1-2": "[#b-ps-search]",
-    "1-3": "[#b-ps-action]",
-    "1-4": "TB-lookup_normal",
-    "1-5": "[#b-ps-statusBar]"
-   }
+   ]
   },
   "value_copy": {
    "frames": [
@@ -470,10 +347,7 @@
    ],
    "on": [
     "value_copy"
-   ],
-   "marks": {
-    "1-1": "copyButton"
-   }
+   ]
   },
   "step_search": {
    "frames": [
@@ -491,15 +365,7 @@
    "layer": "#TB-ps-searchPopup",
    "on": [
     "autocomplete_keyboard"
-   ],
-   "marks": {
-    "1": "[#TB-ps-searchPopup]",
-    "1-1": "header",
-    "1-2": "TC-SearchField",
-    "1-3": "custom",
-    "1-4": "Tabs",
-    "1-5": "body"
-   }
+   ]
   },
   "list": {
    "frames": [
@@ -522,13 +388,7 @@
    ],
    "on": [
     "content_list"
-   ],
-   "marks": {
-    "1-1": "DataItem",
-    "1-2": "ActivityList",
-    "1-3": "ActionList",
-    "1-4": "BulletList"
-   }
+   ]
   },
   "container": {
    "frames": [
@@ -575,12 +435,7 @@
    ],
    "on": [
     "content_container"
-   ],
-   "marks": {
-    "1-1": "Checkbox",
-    "1-2": "Accordion",
-    "1-3": "Carousel"
-   }
+   ]
   },
   "graph": {
    "frames": [
@@ -603,12 +458,7 @@
    ],
    "on": [
     "content_graph"
-   ],
-   "marks": {
-    "1-1": "Chart Title",
-    "1-2": "주석",
-    "1-3": "범례"
-   }
+   ]
   },
   "transfer": {
    "frames": [
@@ -642,26 +492,14 @@
    ],
    "on": [
     "form_input_wait"
-   ],
-   "marks": {
-    "1-1": "TextField",
-    "1-2": "Button",
-    "1-3": "Frame 2147248149"
-   }
+   ]
   },
   "column_setting": {
    "node": "121223:893",
    "layer": "#TB-ps-column",
    "on": [
     "column_setting"
-   ],
-   "marks": {
-    "1": "[#TB-ps-column]",
-    "1-1": "header",
-    "1-2": "selectAllRow",
-    "1-3": "content",
-    "1-4": "footer"
-   }
+   ]
   },
   "progress": {
    "frames": [
@@ -676,11 +514,7 @@
    ],
    "on": [
     "content_progress"
-   ],
-   "marks": {
-    "1-1": "Spinner@2",
-    "1-2": "ProgressBar"
-   }
+   ]
   },
   "split_block": {
    "frames": [

@@ -5,5 +5,9 @@ import { overlay } from './overlay';
 import { search } from './search';
 import { statusbar } from './statusbar';
 import { table } from './table';
+import { shell } from './shell';
+import { node } from './node';
+import { popup } from './popup';
+import { content } from './content';
 
-export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar };
+export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar, ...shell, ...node, ...popup, ...content };

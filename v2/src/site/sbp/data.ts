@@ -80,8 +80,27 @@ let descs: Promise<Record<string, SbDescRow[]>> | null = null;
 export const loadDescriptions = () =>
   (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
 /** DS라이브러리 항목에 띄울 디스크립션 (DS 코드 → SB 블록 아이디 · 같은 것을 그린 SB 블록의 디스크립션을 그대로 쓴다) */
-const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title', 'b-gnb': 'b-gnb', 'b-lnb': 'b-lnb', 'b-node': 'node_block', 'b-hud': 'node_control_bar', 'b-actionbar': 'node_action_bar' };
+const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title' };
 export const dsDescId = (code: string): string | null => DS_DESC[code] || null;
+/** DS라이브러리 블록 문서에 보일 미리보기 (DS 코드 → SB 블록 아이디). 여러 SB 블록이 한 DS 블록을 바탕으로 하면 기본이 되는 것 */
+const DS_PREVIEW: Record<string, string> = {
+  'b-gnb': 'b-gnb',
+  'b-lnb': 'b-lnb',
+  'b-context-bar': 'contextbar_basic',
+  'b-top': 'page_title',
+  'b-callout': 'page_callout',
+  'b-search-general': 'search_input',
+  'b-detail-info': 'detail_info',
+  'b-content': 'layout_content_basic',
+  'b-action': 'action_basic',
+  'b-table-basic': 'table_basic',
+  'b-table-big': 'table_big',
+  'b-statusbar': 'statusbar_paging',
+  'b-node': 'node_block',
+  'b-hud': 'node_control_bar',
+  'b-actionbar': 'node_action_bar',
+};
+export const dsPreviewId = (code: string): string | null => DS_PREVIEW[code] || null;
 /** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
 export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');
 

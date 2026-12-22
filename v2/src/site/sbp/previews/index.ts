@@ -4,5 +4,9 @@ import { area } from './area';
 import { search } from './search';
 import { table } from './table';
 import { overlay } from './overlay';
+import { shell } from './shell';
+import { node } from './node';
+import { popup } from './popup';
+import { content } from './content';
 
-export const PREVIEWS: Record<string, FC> = { ...area, ...search, ...table, ...overlay };
+export const PREVIEWS: Record<string, FC> = { ...area, ...search, ...table, ...overlay, ...shell, ...node, ...popup, ...content };

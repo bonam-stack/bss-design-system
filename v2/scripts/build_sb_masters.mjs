@@ -1,6 +1,6 @@
-// Figma BSS Block List의 블록 → v2/catalog/sb-masters/<이름>.json (마스터 컴포넌트의 속성 · 변형 · 레이어 값)
-//   FIGMA_TOKEN=<토큰> node v2/scripts/build_sb_masters.mjs [이름 …]
-// 미리보기는 이 값을 포털이 코드로 그린다(src/ds/figma/FigmaView). 그림 파일은 쓰지 않는다.
+// Figma BSS Block List의 블록 → v2/catalog/sb-masters/<이름>.json (마스터 컴포넌트의 속성 · 변형 · 크기 · 쓰는 컴포넌트)
+//   FIGMA_TOKEN=<토큰> [SB_LAYERS=<폴더>] node v2/scripts/build_sb_masters.mjs [이름 …]
+// 미리보기는 이 값으로 그리지 않는다. SB_LAYERS로 받은 레이어 값(간격 · 토큰 · 글자)을 보고 src/site/sbp/previews · demos에 DS 컴포넌트로 짠다.
 // 무엇을 어느 SB 블록에 넣을지는 v2/catalog/sb-masters.config.json에 적는다.
 //   nodes: 마스터(세트) 노드 id · 마스터가 없으면 frames: [보기 이름, 견본 프레임 id]
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -190,23 +190,11 @@ for (const [id, m, c] of built) {
     const p = `${id}-${i}-`;
     return [k, s.trim().replace(/\bid="([^"]+)"/g, `id="${p}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${p}$1)`).replace(/href="#([^"]+)"/g, `href="#${p}$1"`)];
   }));
-  // 번호: 디스크립션 번호 → 레이어 이름(여럿이면 앞의 것). '이름@2'는 두 번째 것
-  const missing = [];
-  for (const v of c.variants) {
-    v.marks = {};
-    for (const [n, where] of Object.entries(m.marks || {})) {
-      const [name, nth] = where.split('@');
-      const hit = [];
-      walk(v.layer, (x) => (x.name.trim() === name || x.text?.characters === name) && x.visible !== false && hit.push(x.id));
-      const h = hit[(Number(nth) || 1) - 1];
-      if (h) v.marks[h] = n;
-    }
-  }
-  for (const n of Object.keys(m.marks || {})) if (!c.variants.some((v) => Object.values(v.marks).includes(n))) missing.push(`${n} ${m.marks[n]}`);
-  if (missing.length) console.log(`주의 ${id}: 번호를 붙일 레이어가 없음 — ${missing.join(' · ')}`);
   delete c.otherStyles;
-  const out = { ...c, key: id, layerId: m.layer || null, isMaster: !!m.node, uses: [...names].sort(), svg };
-  writeFileSync(`${OUT}${id}.json`, JSON.stringify(out) + '\n');
+  // 포털에는 속성 · 변형 · 크기 · 쓰는 컴포넌트만 둔다. 레이어 값(간격 · 토큰 · 글자)은 블록을 코드로 짤 때 보는 것이라 SB_LAYERS=<폴더>일 때만 따로 쓴다
+  const meta = { key: id, name: c.name, layerId: m.layer || null, isMaster: !!m.node, uses: [...names].sort(), props: c.props, variants: c.variants.map(({ nodeId, props, size }) => ({ nodeId, props, size })) };
+  writeFileSync(`${OUT}${id}.json`, JSON.stringify(meta, null, 1) + '\n');
+  if (process.env.SB_LAYERS) { mkdirSync(process.env.SB_LAYERS, { recursive: true }); writeFileSync(`${process.env.SB_LAYERS}/${id}.json`, JSON.stringify({ ...c, ...meta, variants: c.variants, svg })); }
 }
 if (!only.length) for (const f of readdirSync(OUT)) if (!cfg.masters[f.replace(/\.json$/, '')]) unlinkSync(OUT + f);
 console.log(`${built.length}개 · SVG ${Object.keys(svgs).length}개`);

@@ -795,9 +795,6 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-layer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
 .sbp-layer .note { margin: 0; }
 .sbp-layer-id { display: inline-flex; align-items: center; gap: 4px; }
-/* Figma 마스터 (sbp/master.tsx): 넓은 블록은 칸에 맞춰 줄이고, 그래도 넘치면 미리보기 상자가 가로 스크롤 */
-.sbp-master { width: max-content; }
-.sbp-mock:has(> .sbp-master) { padding-top: 22px; }
 .sbp-mock-note { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-muted); }
 .sbp-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
 .sbp-ds { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; }
