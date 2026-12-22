@@ -71,5 +71,8 @@ const descFiles = import.meta.glob<{ default: Record<string, { rows: SbDescRow[]
 let descs: Promise<Record<string, SbDescRow[]>> | null = null;
 export const loadDescriptions = () =>
   (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
+/** DS라이브러리 항목에 띄울 디스크립션 (DS 코드 → SB 블록 아이디 · 같은 것을 그린 SB 블록의 디스크립션을 그대로 쓴다) */
+const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title' };
+export const dsDescId = (code: string): string | null => DS_DESC[code] || null;
 /** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
 export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');

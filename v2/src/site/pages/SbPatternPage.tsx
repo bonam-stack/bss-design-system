@@ -487,7 +487,7 @@ const SNAP = 24;
  * 떠 있는 창을 화면 오른쪽 끝으로 끌어 놓아도 붙고, 붙은 창의 머리 줄을 끌어 내면 다시 뜬다. 본문 폭을 줄이지 않고 위에 뜬다.
  * 머리 줄을 끌어 옮기고, 아래 두 모서리를 끌어 크기를 바꾸며, 접으면 머리 줄만 남는다. 머리 줄을 두 번 누르면 처음 자리로. 위치 · 크기는 브라우저에 기억
  */
-function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boolean; setNums: (v: boolean) => void; setActive: (n: string | null) => void }) {
+export function SbDescription({ id, nums = false, setNums, setActive = () => {} }: { id: string; nums?: boolean; setNums?: (v: boolean) => void; setActive?: (n: string | null) => void }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
   const [sel, setSel] = useState<string | null>(null);
@@ -661,9 +661,11 @@ function SbDescription({ id, nums, setNums, setActive }: { id: string; nums: boo
         >
           <b>디스크립션</b>
           <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
-          <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
-            번호 {nums ? '켬' : '끔'}
-          </button>
+          {setNums ? (
+            <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
+              번호 {nums ? '켬' : '끔'}
+            </button>
+          ) : null}
           <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
             복사
           </button>

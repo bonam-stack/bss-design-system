@@ -9,8 +9,8 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
-import { SbUsedBy } from './SbPatternPage';
-import { sbUsing } from '../sbp/data';
+import { SbDescription, SbUsedBy } from './SbPatternPage';
+import { dsDescId, sbUsing } from '../sbp/data';
 import { SbSpec } from './SbSpec';
 import { compGroups, docGroup, hostOf } from '../nav';
 import { GuideEmbed } from './GuidePage';
@@ -509,6 +509,8 @@ function ItemPage({ it }: { it: Item }) {
       <div className="sb-ph">
         <span>{it.design ? '디자인 에셋은 Figma 디자인 시스템에 있습니다 · 미리보기는 노드의 레이어 데이터를 받으면 그려집니다' : '디자인 에셋 없음 · UX 패턴 가이드 기준'}</span>
       </div>
+      {/* 디스크립션: 같은 것을 그린 SB 블록의 디스크립션 (SB라이브러리와 같은 창) */}
+      {dsDescId(it.code) ? <SbDescription id={dsDescId(it.code)!} /> : null}
       {/* 핵심 요약은 미리보기 아래 */}
       {it.kind !== 'layout' ? (
         <AiSummary
