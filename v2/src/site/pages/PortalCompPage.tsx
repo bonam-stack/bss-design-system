@@ -16,22 +16,13 @@ import { codeFromFigma } from '../figma-codegen';
 import { generateComponent, getApiKey } from '../codechat';
 import { fetchFigmaLayers, getFigmaToken, saveFigmaToken } from '../figma';
 import { AiSummary } from './AiSummary';
-import { DraftBox, Editable, Table, TextEditToggle, TextScope, TocInline, Crumb } from '../ui';
+import { DraftBox, Editable, Table, TextEditToggle, TextScope, TocInline, Crumb, download } from '../ui';
 import { CompChecks, CompEditor, CompRules, CompUsage, compRules } from './compPortal';
 import { Boundary, CodeBlock, CodeChat } from './ComponentPage';
 
 type C = PortalComp & { draftId?: string; code?: string };
 
 const EXAMPLE = 'Checkbox';
-
-/** 파일 내려받기 (저장소에 커밋할 것) */
-function download(file: string, text: string) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  a.download = file;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
 
 /** 저장소 components/<key>/component.json 모양 (포털이 아는 만큼) */
 const componentJson = (c: C) => JSON.stringify({ key: c.key, name: c.name, description: c.description, figma: c.figma, props: c.props, variants: c.variants }, null, 2) + '\n';

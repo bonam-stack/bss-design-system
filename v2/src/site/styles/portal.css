@@ -1631,7 +1631,9 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
    줄은 묶음마다 머리 줄. 사용 안내는 앞 2개씩, AI 설명글 칸은 앞 7줄만 보인다(글은 칸에 모두 들어 있다).
    미리보기 · 이름 · '전체 보기'를 누르면 빠른 보기(DS Modal, body에 뜸)로 전부 본다. */
 @media (min-width: 861px) {
-  .studio-panel .content .sbm-tabs { margin: 0 0 16px; }
+  /* 탭 아래 선: 줄 안쪽 맨 아래 1(inset) · border-neutral-faint — 고른 탭 밑줄이 선 위에 겹침 (스튜디오 X-07 · P-04) */
+  .studio-panel .content .sbm-tabbar { margin: 0 0 16px; box-shadow: inset 0 calc(-1 * var(--border-width-thin)) 0 var(--color-border-neutral-faint); }
+  .studio-panel .content .sbm-tabs { margin: 0; }
   .studio-panel .content .sbm-bar { margin: 0 0 12px; gap: 8px 16px; }
   .studio-panel .content .sbm-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -1704,7 +1706,10 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 /* 빠른 보기 (DS Modal · body에 뜬다): 위 미리보기 → 16 → 사용 안내 | DS · SB → 16 → AI 설명글. 본문만 스크롤 */
 .sbm-pop { --mono: var(--font-family-pretendard); max-height: calc(100vh - 48px); }
 .sbm-pop-body { display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 48px - var(--sbm-pop-chrome, 176px)); padding: 24px; overflow: auto; box-sizing: border-box; }
-.sbm-pop-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.sbm-pop-tools { display: flex; flex-direction: column; gap: var(--space-8); }
+/* 빠른 보기 고르기 칩 (SB 블록 · 상태): 이름 칸 고정폭 + 칩 줄 (넘치면 다음 줄) */
+.sbm-pop-pick { display: flex; align-items: flex-start; gap: var(--space-12); }
+.sbm-pop-pick-t { flex: none; min-width: 56px; padding-top: var(--space-4); font: var(--font-label-13-500); color: var(--color-fg-neutral-muted-default); }
 .sbm-pop-tools label { display: inline-flex; align-items: center; gap: 8px; font: var(--font-label-13-500); color: var(--color-fg-neutral-muted-default); }
 .sbm-pop-pv { display: flex; align-items: center; justify-content: center; flex: none; min-height: 160px; padding: 32px; overflow: auto; box-sizing: border-box; border-radius: var(--radius-large); background: var(--color-bg-neutral-faint); }
 .sbm-pop-pv.is-block { display: block; max-height: 480px; padding: 24px; background: var(--color-bg-base); border: var(--border-width-thin) solid var(--color-border-neutral-muted); }

@@ -26,6 +26,15 @@ export const setToast = (fn: (msg: string) => void) => {
 };
 export const toast = (msg: string) => toastFn(msg);
 
+/** 글을 파일로 내려받는다 (.md · .json · .tsx 등, UTF-8) */
+export function download(file: string, text: string, type = 'text/plain') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+  a.download = file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 /** 클릭 안에서 불러야 한다. 클립보드가 막히면 글을 선택해 둔다. */
 export function copy(text: string, el?: Element | null) {
   const fail = () => {

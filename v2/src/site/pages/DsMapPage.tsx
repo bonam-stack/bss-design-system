@@ -5,7 +5,7 @@
 // 미리보기 · 이름 · 대신 코드 · '전체 보기'를 누르면 페이지를 떠나지 않고 빠른 보기(DS Modal)로 본다. 문서로는 '문서 열기'로만 간다
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { Head, copy as copyText } from '../ui';
+import { Head, copy as copyText, download } from '../ui';
 import { catalog, components } from '../data';
 import { pascal, repoComponent, sampleFor } from '../live';
 import { Boundary } from './ComponentPage';
@@ -16,7 +16,7 @@ import { AI_BASE, SITE, aiText, buildMap, groupRows } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
 import { PREVIEWS } from '../sbp/previews';
 import { CaseCtx } from '../sbp/kit';
-import { Button, Modal, Select, Tabs } from '../../ds';
+import { Button, Modal, Tabs } from '../../ds';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
 
@@ -158,6 +158,22 @@ function Thumb({ r }: { r: MapRow }) {
 }
 
 /** 빠른 보기 (DS Modal): 미리보기(컴포넌트는 제 크기 · 블록은 SB 블록 미리보기와 상태 고르기) + 사용 안내 + DS · SB. 문서로는 '문서 열기'로만 */
+/** 빠른 보기 고르기: 드롭다운 대신 칩을 다 펼쳐 둔다 (한 번에 눌러 바꿈 · 표의 거르기 칩과 같은 모양) */
+function Chips({ label, items, value, onPick }: { label: string; items: string[]; value: number; onPick: (i: number) => void }) {
+  return (
+    <div className="sbm-pop-pick">
+      <span className="sbm-pop-pick-t">{label}</span>
+      <span className="sbm-cats" role="group" aria-label={label}>
+        {items.map((t, i) => (
+          <button key={t + i} type="button" className={`sbm-cat${value === i ? ' on' : ''}`} aria-pressed={value === i} onClick={() => onPick(i)}>
+            {t}
+          </button>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; onPick: (code: string) => void; onClose: () => void }) {
   const pvs = sbWithPreview(r);
   const [sb, setSb] = useState(0);
@@ -191,18 +207,8 @@ function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; o
         <div className="sbm-pop-body">
           {r.kind === 'block' && (pvs.length > 1 || caps.length > 1) ? (
             <div className="sbm-pop-tools">
-              {pvs.length > 1 ? (
-                <label>
-                  <span>SB 블록</span>
-                  <Select aria-label="SB 블록" size="small" portal minWidth={220} value={String(sb)} onChange={(v: string) => setSb(Number(v))} options={pvs.map((x, i) => ({ value: String(i), label: sbPreviewId(x.url)! }))} />
-                </label>
-              ) : null}
-              {caps.length > 1 ? (
-                <label>
-                  <span>상태</span>
-                  <Select aria-label="상태" size="small" portal minWidth={280} value={String(sel)} onChange={(v: string) => setSel(Number(v))} options={caps.map((c, i) => ({ value: String(i), label: c }))} />
-                </label>
-              ) : null}
+              {pvs.length > 1 ? <Chips label="SB 블록" items={pvs.map((x) => sbPreviewId(x.url)!)} value={sb} onPick={setSb} /> : null}
+              {caps.length > 1 ? <Chips label="상태" items={caps} value={sel} onPick={setSel} /> : null}
             </div>
           ) : null}
           <div className={`sbm-pop-pv${r.kind === 'block' ? ' is-block' : ''}`} ref={inert}>
@@ -273,6 +279,34 @@ type Kind = 'comp' | 'block';
 const KIND = { comp: '컴포넌트', block: '블록' } as const;
 /** 묶음 이름: 탭이 이미 컴포넌트 · 블록을 나누므로 앞의 '컴포넌트 › '는 뺀다 */
 const groupLabel = (g: string) => (g === '블록' ? 'DS에 있는 블록' : g.replace(/^컴포넌트 › /, ''));
+const FILTER: Record<Filter, string> = { all: '전체', both: 'DS · SB 모두 있음', ds: 'DS에만 있음', sb: 'SB에만 있음' };
+
+/** 'AI 설명글 .md 받기' 파일 이름: bss-ds-sb-map-<종류>[-<거르기>]-<날짜>.md */
+const mdFile = (kind: Kind, f: Filter) => `bss-ds-sb-map-${kind === 'comp' ? 'components' : 'blocks'}${f === 'all' ? '' : `-${f}`}-${new Date().toISOString().slice(0, 10)}.md`;
+
+/** 지금 탭 · 거르기의 줄을 마크다운 한 파일로: 머리(출처 · 받은 날 · 읽는 법) → 묶음(##) → 줄마다 AI 설명글(###) */
+function mapMarkdown(rows: MapRow[], kind: Kind, f: Filter) {
+  const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const L = [
+    `# DS ↔ SB 매핑표 · ${KIND[kind]}${f === 'all' ? '' : ` (${FILTER[f]})`}`,
+    '',
+    `- 출처: ${SITE}#ds-map`,
+    `- 받은 날: ${day}`,
+    `- 줄 수: ${rows.length}`,
+    `- ${AI_BASE}`,
+    '',
+    '## 읽는 법',
+    '',
+    '1. 묶음에서 용도로 고르고, 맞지 않으면 "쓰지 않을 때"의 → 대신 코드로 간다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다. 여기 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.',
+    '2. 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).',
+    '3. 속성 · 상태는 DS 주소의 포털 문서에서 본다.',
+  ];
+  for (const g of groupRows(rows)) {
+    L.push('', `## ${groupLabel(g.group)} (${g.rows.length})`);
+    for (const r of g.rows) L.push('', aiText(r));
+  }
+  return `${L.join('\n')}\n`;
+}
 
 export function DsMapPage() {
   const [secs, setSecs] = useState<Record<string, SbSection[]> | null>(null);
@@ -314,13 +348,14 @@ export function DsMapPage() {
             <b>탭에서 컴포넌트 · 블록을 고르고 표에서 고른다.</b> 표는 묶음(컴포넌트: 버튼 · 입력 · 내비게이션 · 피드백 · 알림 · 컨테이너 · 테이블 … / 블록: DS에 있는 블록 → SB에만 있는 것)으로 나뉘어 있다. 사용 안내 칸의 굵은 글(용도)로 고르고, 맞지 않으면 쓰지 않을 때의 → 대신 코드로 간다. DS에 있는 것을 먼저 쓰고, SB에만 있는 것은 DS에 맞는 것이 없을 때 쓴다. 표에 없는 것은 지어내지 않고 "DS에 없음"으로 남긴다.
           </li>
           <li>
-            <b>고른 줄의 AI 설명글 칸을 읽는다.</b> 칸에는 앞부분만 보이니 '전체 보기'로 펼치거나 '복사'한다 ('AI 설명글 모두 복사'는 지금 탭에서 거른 줄 전체). 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).
+            <b>고른 줄의 AI 설명글 칸을 읽는다.</b> 칸에는 앞부분만 보이니 '전체 보기'로 펼치거나 '복사'한다 ('AI 설명글 .md 받기'는 지금 탭에서 거른 줄 전체를 파일 하나로). 항목은 늘 이 순서다: 용도 · 자리(블록) · DS · SB · 무엇 · 쓸 때 · 쓰지 않을 때 · 지킬 것 · 하지 말 것. 끝의 "정리 전:" 줄은 아직 안 적은 항목이다 (제한이 없다는 뜻이 아니다).
           </li>
           <li>
             <b>속성 · 상태는 DS 주소의 포털 문서에서 본다.</b> {AI_BASE}
           </li>
         </ol>
       </section>
+      <div className="sbm-tabbar">
       <Tabs
         className="sbm-tabs"
         type="underline"
@@ -334,6 +369,7 @@ export function DsMapPage() {
         }}
         items={(['comp', 'block'] as const).map((k) => ({ value: k, label: KIND[k], count: rows.filter((r) => r.kind === k).length }))}
       />
+      </div>
       <div className="sbm-bar">
         <span className="sbm-cats" role="group" aria-label="있는 곳으로 거르기">
           {chip('all', '전체')}
@@ -342,8 +378,8 @@ export function DsMapPage() {
           {chip('sb', 'SB에만 있음')}
         </span>
         <span className="sbm-actions">
-          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText([AI_BASE, ...shown.map(aiText)].join('\n\n'), e.currentTarget)}>
-            AI 설명글 모두 복사
+          <button type="button" className="btn2 sm" disabled={!secs} title="지금 탭에서 거른 줄의 AI 설명글을 .md 파일 하나로 받습니다" onClick={() => download(mdFile(kind, f), mapMarkdown(shown, kind, f), 'text/markdown')}>
+            AI 설명글 .md 받기
           </button>
           <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(JSON.stringify(shown, null, 2), e.currentTarget)}>
             JSON 복사
