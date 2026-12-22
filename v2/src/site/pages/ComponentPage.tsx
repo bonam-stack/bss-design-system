@@ -1126,6 +1126,8 @@ interface Mark {
   style: CSSProperties;
   text?: ReactNode;
   side?: string;
+  y0?: number;
+  y1?: number;
 }
 
 function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['anatomy']> }) {
@@ -1143,23 +1145,35 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
     // 펼친 목록 · 달력처럼 떠 있는(absolute) 부분은 예시 상자 높이에 안 잡힌다: 그 아래 끝까지 재서
     // 그림 상자 아래 여백을 그만큼 늘리고(잘리지 않게), 아래로 빼는 번호도 그 아래로 내린다
     // (스크롤 · 잘림 상자 안쪽은 보이는 상자 끝까지만: 목록 안에서 스크롤로 가려진 항목은 세지 않는다)
-    const fullBottom = (sl: Element) => {
-      let m = sl.getBoundingClientRect().bottom;
+    // 위쪽도 같은 방법으로: 요소 밖으로 그려지는 포커스 링 등의 위 끝까지
+    const fullEdge = (sl: Element, side: 'top' | 'bottom') => {
+      const pick = side === 'top' ? Math.min : Math.max;
+      let m = sl.getBoundingClientRect()[side];
       const walk = (e: Element) => {
         for (const c of e.children) {
-          m = Math.max(m, c.getBoundingClientRect().bottom);
+          const q = c.getBoundingClientRect();
+          if (q.width || q.height) m = pick(m, q[side]); // 숨은 요소(display: none)는 0,0으로 잡혀 건너뜀
           if (getComputedStyle(c).overflowY === 'visible') walk(c);
         }
       };
       walk(sl);
       return m;
     };
+    const fullBottom = (sl: Element) => fullEdge(sl, 'bottom');
     const extra = Math.max(0, ...slots.current.map((sl) => (sl ? fullBottom(sl) - sl.getBoundingClientRect().bottom : 0)));
     if (!pop && extra > 480) {
       setPop(true);
       return;
     }
-    host.current.style.paddingBottom = extra > 1 ? `calc(72px + ${Math.ceil(extra)}px)` : ''; // 72 = .gd-canvas 아래 여백
+    // 위아래 간격 규칙: 번호 ↔ 요소 점선은 위 · 아래 모두 요소 끝에 붙여 LINE, 그림 상자 끝 ↔ 그림(번호 포함) 끝은 위 · 아래 모두 PAD.
+    // 먼저 위아래 여백을 PAD로 두고 재서, 번호까지 넣은 그림의 위 · 아래 끝을 구한 뒤 여백을 그만큼 늘린다
+    const PAD = 40; // --space-40
+    const LINE = 24; // --space-24
+    const BADGE = 28; // .pt-num-badge 높이
+    const hs = host.current.style;
+    hs.paddingTop = hs.paddingBottom = `${PAD}px`;
+    // 예시가 여러 줄로 놓이면 줄 사이도 같은 규칙: 위 줄 요소 → 점선 LINE → 번호 → PAD → 다음 줄
+    hs.rowGap = `${LINE + BADGE + PAD}px`;
     // 번호: 바깥 틀(1번)은 위, 포커스 링은 오른쪽, 안쪽 요소는 아래로 빼서 서로 겹치지 않게
     for (const p of an.parts) {
       const slot = slots.current.find((sl) => sl && part(sl, c.key, p.layer));
@@ -1178,18 +1192,43 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
           const q = rel(e as HTMLElement, host.current!);
           return q.w > 0 && q.h > 0 && q.x < bx + 44 && q.x + q.w > bx + 2 && q.y < by + 12 && q.y + q.h > by - 12;
         });
-        if (hit) {
+        // 예시가 상자 폭을 다 써서 오른쪽에 번호 자리(14 + 16 + 28)가 없을 때도 위로 (확대율 표시 '215%'를 피해 조금 안쪽)
+        const noRoom = bx + 14 + 16 + BADGE > host.current.clientWidth - 8;
+        if (hit || noRoom) {
           side = 'top';
-          topX = r.x + r.w - 16;
+          topX = r.x + r.w - (noRoom ? 64 : 16);
         }
       }
+      // 점선은 요소 끝에서 시작해 예시 전체(포커스 링 · 떠 있는 목록 포함) 바깥으로 LINE만큼 나온다
+      const len = Math.max(LINE, box.y + box.h - (r.y + r.h) + LINE);
+      const lenTop = Math.max(LINE, r.y - (fullEdge(slot, 'top') - host.current.getBoundingClientRect().top) + LINE);
       const style: CSSProperties & Record<string, string> =
         side === 'top'
-          ? { left: `${topX}px`, top: `${r.y - 12}px` }
+          ? { left: `${topX}px`, top: `${r.y}px`, '--len': `${lenTop}px` }
           : side === 'right'
             ? { left: `${r.x + r.w + 14}px`, top: `${r.y + r.h / 2}px` }
-            : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${Math.max(16, box.y + box.h - (r.y + r.h) + 16)}px` };
-      out.push({ cls: 'gd-mark gd-badge', side, style, text: <span className="pt-num-badge">{p.n}</span> });
+            : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${len}px` };
+      // 번호 동그라미의 위 · 아래 끝 (그림 범위 계산용)
+      const y0 = side === 'top' ? r.y - lenTop - BADGE : side === 'right' ? r.y + r.h / 2 - BADGE / 2 : r.y + r.h + len;
+      out.push({ cls: 'gd-mark gd-badge', side, style, text: <span className="pt-num-badge">{p.n}</span>, y0, y1: y0 + BADGE });
+    }
+    // 그림(예시 + 떠 있는 목록 + 번호)의 위 · 아래 끝 → 위아래 여백을 PAD로 맞춘다
+    const hb = host.current.getBoundingClientRect();
+    let top = Infinity, bottom = -Infinity;
+    for (const sl of slots.current) {
+      if (!sl) continue;
+      top = Math.min(top, sl.getBoundingClientRect().top - hb.top);
+      bottom = Math.max(bottom, fullBottom(sl) - hb.top);
+    }
+    for (const m of out) {
+      top = Math.min(top, m.y0!);
+      bottom = Math.max(bottom, m.y1!);
+    }
+    if (Number.isFinite(top)) {
+      const shift = Math.max(0, Math.ceil(PAD - top));
+      hs.paddingTop = `${PAD + shift}px`;
+      hs.paddingBottom = `${PAD + Math.max(0, Math.ceil(bottom - (hb.height - PAD)))}px`;
+      if (shift) for (const m of out) m.style = { ...m.style, top: `${parseFloat(String(m.style.top)) + shift}px` };
     }
     // 아래로 빼는 번호끼리 겹치면 오른쪽으로 민다 (가운데가 같은 요소: 입력 상자 · 도움말 등)
     const px = (m: Mark) => parseFloat(String(m.style.left));

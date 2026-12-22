@@ -1549,3 +1549,10 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .ctl2-toggle:hover { border-color: var(--color-border-neutral-stronger); }
 .ctl2-toggle i { background: var(--color-border-neutral-stronger); box-shadow: none; }
 .ctl2-toggle[aria-checked='true'] i { background: var(--color-bg-base); }
+/* Anatomy 그림: 위아래 여백은 그림(번호 포함) 끝에서 같은 값(40)으로 코드가 정한다 → 최소 높이로 가운데 몰리지 않게.
+   위 번호 점선도 아래처럼 요소 끝에 붙여 같은 길이(--len)로 */
+.gd-anatomy { min-height: 0; }
+.gd-badge[data-side='top'] .pt-num-badge { bottom: var(--len, 16px); }
+.gd-badge[data-side='top']::after { height: var(--len, 16px); }
+/* Spec 그림(체크박스 규격): 위는 캡션 글자, 아래는 간격 숫자가 끝이라 64/72 여백이면 보이는 여백이 69/62로 달랐음 → 둘 다 40으로 보이게 */
+.gd-spec { min-height: 0; padding-top: 36px; padding-bottom: 50px; } /* 36 = 40 − 캡션 글자 위 빈칸 4, 50 = 40 + 아래로 나온 간격 숫자 10 */
