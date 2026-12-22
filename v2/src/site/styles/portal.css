@@ -1257,3 +1257,60 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   body.nav-rs-on, body.nav-rs-on * { cursor: col-resize !important; user-select: none; }
 }
 @media (max-width: 860px) { .nav-rs { display: none; } }
+
+/* ---------- 문서 본문 정리 (2026-12-22) 3: 고정폭 글꼴 없앰 · 섹션 번호 · 판정 코드 꼬리표 · Do/Don't 카드 ----------
+   시안 7-2: 글자는 모두 Pretendard(DS 글자 토큰). 고정폭은 DS 토큰에 없어 코드 블록(pre · 코드 편집 칸)만 예외(Y-157).
+   숫자는 고정폭 숫자(tabular-nums)로 폭만 맞춘다(T-03). 섹션 번호 = label-12-600 strongest · 칸 26 · 번호–제목 10(Y-156 ⑪ · 시안 .y154-no).
+   판정 코드 · 옵션 값 = 보조 태그(T-04 높이 18 · caption-12-400, 색은 Tag basic — C-12). 상태 색은 배지에만(C-02): Do/Don't 카드 색 윗선 대신 DS Badge.
+   묶음 안 줄 사이 8(S-01), 카드 머리 → 목록 12, 카드 안쪽 20, 모서리 8(Y-156) */
+:root { --code-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+@media (min-width: 861px) {
+  .studio-panel .content { --mono: var(--font-family-pretendard); }
+  .studio-panel .content :is(.mono, code, .rid, .rule-id, .gd-prop, .gd-token, .copy, .cmp-name) { font-family: var(--font-family-pretendard); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .studio-panel .content :is(pre, pre *, .ce-gutter, .ce-text) { font-family: var(--code-font); }
+  .studio-panel .content code:not(.rid):not(pre code) { font-size: 0.93em; }
+
+  /* 섹션 번호 01 · 02 … */
+  .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { min-width: calc(var(--size-24) + var(--space-2)); margin-right: var(--space-10); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); vertical-align: baseline; }
+
+  /* 판정 코드 꼬리표 (UX-BUTTON-01 · R-SC-04) · 속성 옵션 값 */
+  .studio-panel .content :is(code.rid, .rule-id, .pt-opts code) { display: inline-flex; align-items: center; height: var(--size-18); margin: 0; padding: 0 var(--space-6); border-radius: var(--radius-xsmall); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle; }
+  .studio-panel .content .pt-opts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
+
+  /* 기준 표: 코드 칸 = 흐린 13/500, 속성 표: 이름 14/500 진하게 · 기본값 흐리게 */
+  .studio-panel .content .gd-rules td:first-child { font: var(--font-label-13-500); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
+  .studio-panel .content .pt-props td:first-child { font: var(--font-label-14-500); color: var(--color-fg-neutral-strongest); }
+  .studio-panel .content .pt-props td:nth-child(3) { font: var(--font-label-13-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
+  .studio-panel .content .gd-prop { margin-top: var(--space-2); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+
+  /* 이럴 때 · 다른 컴포넌트 · Do · Don't 카드: 색 윗선 없이 흰 카드 + 가는 선, Do/Don't는 머리에 DS Badge */
+  .studio-panel .content :is(.gd-when-col, .gd-do, .gd-dont) { padding: var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: 8px; background: var(--color-bg-base); }
+  .studio-panel .content :is(.gd-when, .gd-dodont) { gap: var(--space-12); }
+  .studio-panel .content :is(.gd-when, .gd-dodont) h4 { display: flex; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-12); font: var(--font-label-14-700); color: var(--color-fg-neutral-strongest); }
+  .studio-panel .content :is(.gd-when, .gd-dodont) ul { gap: var(--space-8); }
+  .studio-panel .content .gd-dodont ul { padding-left: 0; list-style: none; }
+  .studio-panel .content .gd-dodont li:has(> code.rid) { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }
+  .studio-panel .content .gd-dodont li > code.rid { margin-top: var(--border-width-thin); }
+
+  /* 사용 규칙 줄(R-SC-04 · 동작 · 글) */
+  .studio-panel .content .rl { gap: var(--space-8); }
+  .studio-panel .content .rl li { gap: var(--space-8) var(--space-10); border-radius: 8px; background: var(--color-bg-neutral-muted); }
+  .studio-panel .content .rl li > code.rid { background: var(--color-bg-base); }
+  /* 섹션 제목 바로 아래 접는 칸(개발 정보)은 제목 → 12만 (전 48) */
+  .studio-panel .content h2.sec-n + details { margin-top: 0; }
+  .studio-panel .content .rk { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+
+  /* 쓰는 SB 블록: 이름 꼬리표 줄(칩 사이 8 — S-01) */
+  .studio-panel .content .sb-used { display: flex; flex-wrap: wrap; gap: var(--space-8); line-height: normal; }
+  .studio-panel .content a.tagl { display: inline-flex; align-items: center; height: var(--tag-basic-size-height); padding: 0 var(--tag-basic-space-padding-x); border-radius: var(--tag-basic-radius); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-label-13-400); text-decoration: none; white-space: nowrap; }
+  .studio-panel .content a.tagl:hover { background: var(--color-bg-neutral-stronger-default, var(--tag-basic-color-bg-default)); color: var(--color-fg-neutral-strongest); }
+  .studio-panel .content a.tagl:focus-visible { outline: 2px solid var(--color-border-brand-strong-default); outline-offset: 2px; }
+}
+/* 번호 목록(원칙 등) = 시안 .y154-ol: 번호 칸 20(label-12-600 · 회색 면) · 번호–글 10 · 제목 label-14-600 → 설명 4(D-12 가까운 것끼리) · 항목 사이 12 */
+@media (min-width: 861px) {
+  .studio-panel .content ol.flow { gap: var(--space-12); }
+  .studio-panel .content ol.flow li { grid-template-columns: var(--size-20) minmax(0, 1fr); gap: var(--space-4) var(--space-10); align-items: start; }
+  .studio-panel .content ol.flow li::before { width: var(--size-20); height: var(--size-20); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; }
+  .studio-panel .content ol.flow strong { font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
+  .studio-panel .content ol.flow span { font: var(--font-body-14-400); color: var(--color-fg-neutral-strong-default); }
+}

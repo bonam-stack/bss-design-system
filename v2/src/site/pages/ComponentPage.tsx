@@ -18,6 +18,7 @@ import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta, SlotMeta, SlotValue } from '../live';
 import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human } from '../ui';
 import { AiSummary } from './AiSummary';
+import { Badge } from '../../ds';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { ZoomCanvas } from '../ZoomCanvas';
 import { familyOf } from '../family';
@@ -317,7 +318,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
           속성 목록 <span className="count">{base.props.length}</span>
         </h3>
         <div className="table-wrap">
-          <table className="data">
+          <table className="data pt-props">
             <thead>
               <tr>
                 <th>이름</th>
@@ -332,7 +333,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                   <td className="mono">{p.type === 'slot' ? 'children' : p.name}</td>
                   <td>{p.type}</td>
                   <td className="mono">{JSON.stringify(p.default)}</td>
-                  <td>{p.options ? p.options.map((o, i) => <span key={o}>{i ? ' ' : ''}<code>{o}</code></span>) : '-'}</td>
+                  <td>{p.options ? <span className="pt-opts">{p.options.map((o) => <code key={o}>{o}</code>)}</span> : '-'}</td>
                 </tr>
               ))}
             </tbody>
@@ -860,13 +861,13 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
         <div className="gd-dodont">
           {(pl.do || []).length ? (
             <section className="gd-do">
-              <h4>Do · 이렇게 합니다</h4>
+              <h4><Badge type="basic" tone="success" label="Do" /> 이렇게 합니다</h4>
               <ul>{pl.do!.map((t, i) => <li key={i}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Do`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}
           {(pl.dont || []).length ? (
             <section className="gd-dont">
-              <h4>Don't · 이건 피합니다</h4>
+              <h4><Badge type="basic" tone="danger" label="Don't" /> 이건 피합니다</h4>
               <ul>{pl.dont!.map((t, i) => <li key={i}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Don't`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}

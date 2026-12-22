@@ -862,7 +862,7 @@ export function SbUsedBy({ list }: { list: SbPattern[] }) {
   return (
     <>
       <h3>쓰는 SB 블록</h3>
-      <p className="chips">{joinNodes(list.map((x) => <a key={x.id} href={`#${sbRoute(x.id)}`} className="mono">{x.id}</a>), ' · ')}</p>
+      <p className="chips sb-used">{list.map((x) => <a key={x.id} href={`#${sbRoute(x.id)}`} className="tagl">{x.id}</a>)}</p>
     </>
   );
 }
