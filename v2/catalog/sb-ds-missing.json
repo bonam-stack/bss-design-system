@@ -1,0 +1,472 @@
+{
+ "$description": "DS라이브러리에 없어 SB 블록 미리보기에서 토큰으로 직접 그린 부분. 미리보기 위 줄 · 그림 번호(주황) · 디스크립션 제목에 표시한다. level: none = 컴포넌트가 없음, shape = 비슷한 컴포넌트(near)는 있지만 이 모양이 없음, swap = 색 · 아이콘이 없어 DS의 다른 것으로 대신함. nums = 그림 번호(번호가 없는 부분은 빈 배열). DS에 생기면 미리보기를 그 컴포넌트로 바꾸고 줄을 뺀다. 검사 scripts/check/sbnods.mjs",
+ "blocks": {
+  "action_basic": [
+   {
+    "name": "메뉴 목록",
+    "level": "none",
+    "nums": ["1-6-1", "1-6-2", "1-6-3", "1-6-4", "1-6-5"],
+    "note": "버튼을 누르면 열리는 메뉴 (제목 + 설명)"
+   }
+  ],
+  "detail_info": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "layout_form_big": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": [],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "layout_form_stack": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": [],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "layout_form_split": [
+   {
+    "name": "세로 탭 · 다단 탭",
+    "level": "shape",
+    "near": "c-tabs",
+    "nums": ["1-1", "1-3"],
+    "note": "Tabs는 가로 배치만 있음"
+   },
+   {
+    "name": "세로 단계",
+    "level": "shape",
+    "near": "c-steps",
+    "nums": ["1-4"],
+    "note": "Steps는 가로 배치만 있음"
+   }
+  ],
+  "form_input": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": [],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "form_preview": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["2-1", "2-2"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "sidepanel_basic": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": [],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "search_assist": [
+   {
+    "name": "자동완성 후보 목록",
+    "level": "none",
+    "nums": ["1-1-1", "1-1-2", "1-1-3", "1-1-4"],
+    "note": "입력칸 아래에 뜨는 후보 목록. Select 목록 토큰으로 그림"
+   }
+  ],
+  "search_sub_assist": [
+   {
+    "name": "자동완성 후보 목록",
+    "level": "none",
+    "nums": ["1-1-1", "1-1-2", "1-1-3"],
+    "note": "입력칸 아래에 뜨는 후보 목록. Select 목록 토큰으로 그림"
+   }
+  ],
+  "table_big": [
+   {
+    "name": "행 퀵 액션",
+    "level": "none",
+    "nums": ["1-7"],
+    "note": "행에 마우스를 올리면 오른쪽 끝에 뜨는 버튼 자리"
+   }
+  ],
+  "table_form_drag": [
+   {
+    "name": "드래그 손잡이 아이콘",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "끌기 손잡이 아이콘이 없어 점 여섯 개로 그림"
+   }
+  ],
+  "communicator": [
+   {
+    "name": "콜 제어 버튼",
+    "level": "shape",
+    "near": "c-button",
+    "nums": ["1-1"],
+    "note": "이름이 아래에 붙는 큰 원형 버튼. Button에 없음"
+   },
+   {
+    "name": "1뎁스 탭",
+    "level": "shape",
+    "near": "c-tabs",
+    "nums": ["1-2"],
+    "note": "둥근 바탕 안에서 고르는 아이콘 탭. Tabs에 없음"
+   },
+   {
+    "name": "2뎁스 알약 탭",
+    "level": "shape",
+    "near": "c-tabs",
+    "nums": ["1-4-1"],
+    "note": "알약 모양 탭. Tabs에 없음"
+   },
+   {
+    "name": "요청사항 카드",
+    "level": "none",
+    "nums": ["1-4-2"],
+    "note": "제목 · 배지 · 접기 · 업무 버튼을 담은 카드"
+   },
+   {
+    "name": "대화 말풍선",
+    "level": "none",
+    "nums": [],
+    "note": "STT 대화 내용"
+   },
+   {
+    "name": "AI 그라데이션 색",
+    "level": "swap",
+    "nums": ["1-2"],
+    "note": "토큰이 없어 가까운 파랑 토큰으로 이음"
+   }
+  ],
+  "layout_body": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["1-4"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "detail_page": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["1-3"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "error_screen": [
+   {
+    "name": "예외 안내",
+    "level": "none",
+    "nums": ["1-1", "1-2"],
+    "note": "아이콘 · 제목 · 설명을 가운데 모은 안내"
+   }
+  ],
+  "b-gnb": [
+   {
+    "name": "업무 대상 버튼 · 목록",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "둘로 나뉜 버튼과 펼친 대상 목록"
+   },
+   {
+    "name": "업무세션",
+    "level": "none",
+    "nums": ["1-2", "1-3", "1-4", "1-5"],
+    "note": "업무 탭을 담고 펼치고 접는 묶음"
+   }
+  ],
+  "b-lnb": [
+   {
+    "name": "메뉴 버튼",
+    "level": "none",
+    "nums": ["1-2", "1-3"],
+    "note": "아이콘 아래 이름과 건수가 붙는 버튼"
+   },
+   {
+    "name": "옆 메뉴 패널",
+    "level": "none",
+    "nums": [],
+    "note": "항목을 누르면 바로 옆에 열리는 목록"
+   }
+  ],
+  "node_canvas": [
+   {
+    "name": "캔버스",
+    "level": "none",
+    "nums": ["1"],
+    "note": "노드를 놓고 끌고 확대하는 바탕"
+   },
+   {
+    "name": "노드 카드",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "단계 하나를 담은 카드와 연결선"
+   },
+   {
+    "name": "범례",
+    "level": "none",
+    "nums": ["1-3"],
+    "note": "상태 색 안내"
+   },
+   {
+    "name": "액션바",
+    "level": "none",
+    "nums": ["1-4"],
+    "note": "단계 안내와 진행 버튼을 담은 바"
+   },
+   {
+    "name": "서랍형 위젯",
+    "level": "none",
+    "nums": ["1-5"],
+    "note": "고객 정보를 펼치는 칩"
+   }
+  ],
+  "node_block": [
+   {
+    "name": "노드 카드",
+    "level": "none",
+    "nums": ["1"],
+    "note": "단계 하나를 담은 카드"
+   },
+   {
+    "name": "선택 카드",
+    "level": "shape",
+    "near": "c-radio",
+    "nums": ["1-2-1"],
+    "note": "카드 전체를 눌러 고름. Radio에 없음"
+   }
+  ],
+  "node_action_bar": [
+   {
+    "name": "액션바",
+    "level": "none",
+    "nums": ["1"],
+    "note": "단계 안내와 진행 버튼을 담은 바 (안의 버튼은 DS Button)"
+   }
+  ],
+  "node_legend": [
+   {
+    "name": "범례",
+    "level": "none",
+    "nums": ["1"],
+    "note": "접으면 원형 버튼, 펴면 상태 색 안내"
+   }
+  ],
+  "node_customer_widget": [
+   {
+    "name": "위젯 칩 · 위젯 카드",
+    "level": "none",
+    "nums": ["1", "1-3"],
+    "note": "고객 정보를 펼치는 칩과 넘겨 보는 카드"
+   },
+   {
+    "name": "AI 그라데이션 원",
+    "level": "swap",
+    "nums": ["1-1"],
+    "note": "그림이 없어 DS AI 아이콘으로 대신함"
+   }
+  ],
+  "address_search": [
+   {
+    "name": "주소 결과 줄",
+    "level": "none",
+    "nums": ["1-2-1", "1-2-2"],
+    "note": "구분 배지와 주소를 한 번에 누르는 줄"
+   }
+  ],
+  "file_upload": [
+   {
+    "name": "파일 드롭존",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "파일을 끌어다 놓는 자리 (안의 버튼은 DS Button)"
+   },
+   {
+    "name": "추가 타일",
+    "level": "none",
+    "nums": ["1-1-2"],
+    "note": "카드 끝에서 파일을 더하는 자리"
+   },
+   {
+    "name": "파일 줄 · 파일 카드",
+    "level": "none",
+    "nums": ["1-2"],
+    "note": "파일 이름 · 크기 · 진행률 · 상태를 담은 묶음"
+   },
+   {
+    "name": "PDF · JPG 아이콘",
+    "level": "swap",
+    "nums": ["1-2"],
+    "note": "형식별 아이콘이 없어 공통 문서 아이콘으로 대신함"
+   }
+  ],
+  "autocomplete_keyboard": [
+   {
+    "name": "두 칸 팝업",
+    "level": "shape",
+    "near": "c-modal",
+    "nums": ["1"],
+    "note": "Modal은 머리가 전체 폭이라 좌우로 나눌 수 없음"
+   },
+   {
+    "name": "검색 결과 줄",
+    "level": "none",
+    "nums": ["1-5-1"],
+    "note": "찾은 글자를 강조하고 줄 전체를 누름"
+   }
+  ],
+  "text_search": [
+   {
+    "name": "찾기 바",
+    "level": "none",
+    "nums": ["1"],
+    "note": "화면 안 글자를 찾는 바 (안의 입력칸 · 버튼은 DS)"
+   },
+   {
+    "name": "찾은 글자 강조",
+    "level": "none",
+    "nums": [],
+    "note": "표 안에서 찾은 글자 바탕색"
+   }
+  ],
+  "column_setting": [
+   {
+    "name": "설정 팝오버",
+    "level": "shape",
+    "near": "c-popover",
+    "nums": ["1"],
+    "note": "머리 · 스크롤 목록 · 아래 버튼을 담는 틀. Popover에 없음"
+   }
+  ],
+  "value_find": [
+   {
+    "name": "다중 선택 입력칸",
+    "level": "shape",
+    "near": "c-lookup-field",
+    "nums": ["1-3"],
+    "note": "칩을 담는 입력칸. SearchField · LookupField에 없음"
+   },
+   {
+    "name": "자동완성 후보 목록",
+    "level": "none",
+    "nums": ["1-1-1"],
+    "note": "입력칸 아래에 뜨는 후보 목록. Select 목록 토큰으로 그림"
+   }
+  ],
+  "value_copy": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["1-2"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   }
+  ],
+  "form_input_wait": [
+   {
+    "name": "남은 시간",
+    "level": "none",
+    "nums": ["1-1-4", "1-2-4"],
+    "note": "줄어드는 시간 글자 ([재발송]은 DS Button)"
+   },
+   {
+    "name": "인증 완료 칸",
+    "level": "shape",
+    "near": "c-text-field",
+    "nums": [],
+    "note": "초록 바탕의 완료 표시. TextField에 없음"
+   }
+  ],
+  "content_list": [
+   {
+    "name": "레이블-값 쌍",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "항목 이름과 값을 나란히 보이는 글자 묶음"
+   },
+   {
+    "name": "이력 목록",
+    "level": "none",
+    "nums": ["1-2"],
+    "note": "구분 · 제목 · 시각 줄과 진행 흐름"
+   },
+   {
+    "name": "이동 목록 줄",
+    "level": "none",
+    "nums": ["1-3"],
+    "note": "줄 전체를 눌러 이동"
+   },
+   {
+    "name": "글머리 목록",
+    "level": "none",
+    "nums": ["1-4"],
+    "note": "점 · 번호 목록"
+   }
+  ],
+  "content_container": [
+   {
+    "name": "카드",
+    "level": "none",
+    "nums": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-7"],
+    "note": "값 · 이미지 · 미디어 · 바로가기 · 수치 · 추가 카드"
+   },
+   {
+    "name": "하나를 고르는 카드",
+    "level": "shape",
+    "near": "c-radio",
+    "nums": ["1-6-1"],
+    "note": "카드 전체를 눌러 고름. Radio에 없음"
+   },
+   {
+    "name": "여럿을 고르는 카드",
+    "level": "shape",
+    "near": "c-checkbox",
+    "nums": ["1-6-2"],
+    "note": "Checkbox를 카드로 감쌈"
+   },
+   {
+    "name": "아코디언 머리의 스위치 · 체크박스 자리",
+    "level": "shape",
+    "near": "c-accordion",
+    "nums": ["1-8-1", "1-8-2"],
+    "note": "Accordion 머리에 자리가 없어 겹쳐 놓음"
+   },
+   {
+    "name": "캐러셀",
+    "level": "none",
+    "nums": ["1-9"],
+    "note": "카드를 한 장씩 넘겨 봄 (이전 · 다음은 DS Button)"
+   }
+  ],
+  "content_graph": [
+   {
+    "name": "그래프",
+    "level": "none",
+    "nums": ["1-4"],
+    "note": "바 · 라인 · 파이 · 영역 (툴팁은 DS Tooltip)"
+   },
+   {
+    "name": "범례",
+    "level": "none",
+    "nums": ["1-3"],
+    "note": "색과 이름"
+   }
+  ],
+  "content_progress": [
+   {
+    "name": "스피너",
+    "level": "none",
+    "nums": ["1-1"],
+    "note": "진행 정도를 알 수 없을 때 도는 표시"
+   }
+  ]
+ }
+}

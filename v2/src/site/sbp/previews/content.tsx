@@ -905,6 +905,8 @@ export const ProgressCard = ({ text, value, status = 'default', hidePct }: { tex
 
 // ---------- 상태 그림 ----------
 
+/** 왼쪽에 붙는 번호 상자. 그림 함수 안에서 만들면 다시 그릴 때마다 새 컴포넌트가 되어 카드가 지워졌다 생기기를 되풀이한다(화면이 멈춤) */
+const O = ({ n, children }: { n: string; children: ReactNode }) => <Out n={n} style={{ alignSelf: 'flex-start' }}>{children}</Out>;
 const nn = mk(true);
 const only = (...ks: string[]) => mk(ks);
 export const content: Record<string, FC> = {
@@ -984,7 +986,6 @@ export const content: Record<string, FC> = {
     />
   ),
   content_container: () => {
-    const O = ({ n, children }: { n: string; children: ReactNode }) => <Out n={n} style={{ alignSelf: 'flex-start' }}>{children}</Out>;
     return (
       <States
         all

@@ -802,9 +802,13 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-cgrp-row { display: contents; }
 .sbp-cgrp-k { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
 .sbp-ds--none { color: var(--fg-muted); border-style: dashed; }
-.sbp-nods { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-fg); font-size: 13px; }
-.sbp-nods span:not(.note) { font-family: var(--mono, monospace); }
-.sbp-nods .note { margin: 0; color: inherit; opacity: .85; }
+/* DS에 없어 직접 그린 것: 미리보기 위 목록 · 그림의 주황 번호 */
+.sbp-nods { margin: 0 0 12px; padding: 12px; border-radius: 8px; background: var(--warn-bg); font-size: 13px; }
+.content .sbp-nods-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--warn-fg); }
+.sbp-nods-h .note { margin: 0; color: inherit; }
+.content .sbp-nods ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.content .sbp-nods li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+.sbp-nods-n { min-width: 22px; height: 20px; padding: 0 6px; border: 0; border-radius: 9999px; background: var(--warn-fg); color: var(--bg); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
 .sbp-sec { font-size: 14px; line-height: 1.65; }
 .sbp-sec ul { margin: 4px 0 10px; padding-left: 18px; }
 .sbp-sec li { margin: 3px 0; }
@@ -875,6 +879,7 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-mark:has(> b:hover) { border-color: var(--sbp-n-line); }
 .sbp-mark b { position: absolute; left: -1px; top: -20px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px; background: var(--sbp-n-badge); color: var(--shell-on-ink); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg); }
 .sbp-mark.on { border-style: solid; border-color: var(--sbp-n-on); background: color-mix(in srgb, var(--shell-muted) 6%, transparent); }
+.sbp-mark.hand b { background: var(--warn-fg); }
 .sbp-mark.on b { background: var(--shell-ink); transform: scale(1.1); }
 .sbp-num { display: inline-block; min-width: 22px; padding: 0 5px; border-radius: 9999px; background: var(--shell-ink); color: var(--shell-on-ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .sbp-num-t.on { box-shadow: inset 0 0 0 1px var(--shell-ink); background: var(--shell-sel); }

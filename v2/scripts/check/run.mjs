@@ -5,6 +5,7 @@
 import source from './source.mjs';
 import extract from './extract.mjs';
 import sbcheck from './sbcheck.mjs';
+import sbnods from './sbnods.mjs';
 import pages from './pages.mjs';
 import figmaCompare from './figma-compare.mjs';
 import codegen from './codegen.mjs';
@@ -16,6 +17,7 @@ let fails = 0;
 fails += source();
 fails += extract();
 fails += sbcheck();
+fails += sbnods();
 if (!fast) {
   const site = await serve();
   const b = await browser();

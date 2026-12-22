@@ -5,6 +5,7 @@ import indexJson from '../../../catalog/sb-patterns.json';
 import figmaJson from '../../../catalog/sb-blocks-figma.json';
 import mapJson from '../../../catalog/sb-ds-map.json';
 import diffJson from '../../../catalog/sb-ds-check.json';
+import missJson from '../../../catalog/sb-ds-missing.json';
 
 export interface SbPattern {
   id: string;
@@ -121,3 +122,15 @@ export interface SbDiffItem {
 }
 const diffs = (diffJson as unknown as { blocks: Record<string, { checked: string; items: SbDiffItem[] }> }).blocks;
 export const sbDiff = (id: string) => diffs[id] || null;
+
+/** DS라이브러리에 없어 미리보기에서 직접 그린 부분 (catalog/sb-ds-missing.json) */
+export interface SbMissing {
+  name: string;
+  /** none = 컴포넌트가 없음 · shape = 비슷한 컴포넌트(near)에 이 모양이 없음 · swap = DS의 다른 색 · 아이콘으로 대신함 */
+  level: 'none' | 'shape' | 'swap';
+  near?: string;
+  nums: string[];
+  note: string;
+}
+const missing = (missJson as unknown as { blocks: Record<string, SbMissing[]> }).blocks;
+export const sbMissing = (id: string): SbMissing[] => missing[id] || [];

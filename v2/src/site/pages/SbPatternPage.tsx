@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbPatterns, sbRoute } from '../sbp/data';
-import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbMissing, sbPatterns, sbRoute } from '../sbp/data';
+import type { SbDescRow, SbDiffRef, SbMissing, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { LayerIds, MasterInfo } from '../sbp/master';
@@ -114,6 +114,46 @@ function CompGroups({ comps }: { comps: string[] }) {
   );
 }
 
+/* DS에 없어 직접 그린 것 — 데이터 catalog/sb-ds-missing.json, 검사 scripts/check/sbnods.mjs */
+const MISS_LEVEL: Record<SbMissing['level'], { label: string; desc: string }> = {
+  none: { label: 'DS에 없음', desc: '컴포넌트가 없어 토큰으로 직접 그림' },
+  shape: { label: '이 모양 없음', desc: '비슷한 컴포넌트는 있지만 이 모양이 없어 직접 그림' },
+  swap: { label: '대신 씀', desc: '색 · 아이콘이 없어 DS의 다른 것으로 대신함' },
+};
+const handDrawn = (id: string) => new Set(sbMissing(id).flatMap((x) => x.nums));
+
+/** 미리보기 위: 직접 그린 부분 목록. 번호를 누르면 그림 번호 · 디스크립션 행으로 */
+function SbMissingBar({ id, onPick }: { id: string; onPick: () => void }) {
+  const list = sbMissing(id);
+  if (!list.length) return null;
+  return (
+    <section className="sbp-nods" aria-label="DS에 없어 직접 그린 것">
+      <p className="sbp-nods-h">
+        <b>DS에 없어 직접 그린 것 {list.length}</b>
+        <span className="note">나머지는 DS라이브러리 컴포넌트입니다. 그림에서는 주황색 번호로 표시합니다.</span>
+      </p>
+      <ul>
+        {list.map((x) => {
+          const near = x.near ? P.item(x.near) : null;
+          return (
+            <li key={x.name}>
+              <Badge type="basic" tone={x.level === 'none' ? 'attention' : 'neutral'} label={MISS_LEVEL[x.level].label} title={MISS_LEVEL[x.level].desc} />
+              <b>{x.name}</b>
+              <span>{x.note}</span>
+              {near ? <a href={`#${near.code}`}>{near.name}</a> : null}
+              {x.nums.map((n) => (
+                <button key={n} type="button" className="sbp-nods-n" aria-label={`${n}번 보기`} onClick={() => (onPick(), pickNum(n))}>
+                  {n}
+                </button>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 /** 블록 미리보기: 상태 그림 · 직접 해보기 · 케이스 고르기 · 번호 · 디스크립션. SB 블록 문서와 DS라이브러리 블록 문서가 같이 쓴다 (id = SB 블록 아이디) */
 export function BlockPreview({ id }: { id: string }) {
   const Preview = PREVIEWS[id] as (typeof PREVIEWS)[string] | undefined;
@@ -174,8 +214,10 @@ export function BlockPreview({ id }: { id: string }) {
   const [sel, setSel] = useState(0);
   useEffect(() => setSel(0), [id]);
   const caseCtx = useMemo(() => ({ one, sel, setCaps }), [one, sel]);
+  const handNums = useMemo(() => handDrawn(id), [id]);
   return (
     <>
+      <SbMissingBar id={id} onPick={() => (setView('states'), setNums(true))} />
       {views.length > 1 ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
           {views.map(([v, name]) => (
@@ -215,11 +257,11 @@ export function BlockPreview({ id }: { id: string }) {
       ) : null}
       <div className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
         <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
-        <NumMarks show={nums && !tryOn} active={active} />
+        <NumMarks show={nums && !tryOn} active={active} hand={handNums} />
       </div>
       <p className="note">
         {tryOn ? '직접 해보기는 같은 블록을 눌러 보고 끌어 볼 수 있게 만든 동작 예시입니다(저장 · 조회는 화면 안에서만 흉내 냅니다). 규격은 상태 그림과 스펙이 기준입니다. ' : ''}
-        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.
+        미리보기는 DS라이브러리 컴포넌트로 다시 그린 것입니다.{sbMissing(id).length ? ' DS에 없는 부분은 토큰으로 직접 그렸고, 그 번호는 주황색입니다.' : ''}
       </p>
       <SbDescription id={id} nums={nums} setNums={setNums} setActive={setActive} />
     </>
@@ -239,19 +281,10 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
   const base = sbBase(p.id);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
-  // DS라이브러리에 아직 없는 컴포넌트: 미리보기에서 포털이 임시로 그린 것이라 확인이 필요하다고 위에 알린다
-  const noDs = comps.filter((c) => { const k = dsCode(c); return !k || !P.item(k); });
   return (
     <>
       <Head eyebrow={`SB라이브러리 · 블록 · 기능 블록 · ${sbBlockType(p)}`} title={p.id} lead={p.summary} />
       <LayerIds code={p.id} />
-      {noDs.length ? (
-        <p className="sbp-nods">
-          <b>DS에 없는 컴포넌트</b>
-          <span>{noDs.join(' · ')}</span>
-          <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
-        </p>
-      ) : null}
       <SbDiffBar id={p.id} />
       <BlockPreview key={p.id} id={p.id} />
       {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
@@ -314,7 +347,7 @@ function DescLine({ l }: { l: string }) {
 const caseName = (cap: string) => cap.split(/ · | — /)[0];
 
 /** 미리보기 위 디스크립션 번호: [data-sbp-n] 영역(자식들의 합친 상자)에 점선 테두리와 번호 배지 */
-function NumMarks({ show, active }: { show: boolean; active: string | null }) {
+function NumMarks({ show, active, hand }: { show: boolean; active: string | null; hand: Set<string> }) {
   // 자기 부모(미리보기 상자)를 잰다 (부모 ref는 자식 효과보다 늦게 붙어 쓰지 않는다)
   const layer = useRef<HTMLDivElement>(null);
   const [marks, setMarks] = useState<{ n: string; x: number; y: number; w: number; h: number; dx: number; dy: number }[]>([]);
@@ -422,8 +455,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
   return (
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
       {marks.map((m, i) => (
-        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}${m.n.split('-').length <= 2 ? ' big' : ''}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
-          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx || m.dy ? { left: m.dx - 1, top: m.dy - 19 } : undefined}>
+        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${hand.has(m.n) ? ' hand' : ''}${m.n.includes('-') ? '' : ' top'}${m.n.split('-').length <= 2 ? ' big' : ''}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기${hand.has(m.n) ? ' · DS에 없어 직접 그림' : ''}`} style={m.dx || m.dy ? { left: m.dx - 1, top: m.dy - 19 } : undefined}>
             {m.n}
           </b>
         </span>
@@ -729,6 +762,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
                       <b className="sbp-d-title">
                         {r.title}
                         {/\(TBD\)/.test(r.body) ? <Badge className="sbp-d-tbdb" type="basic" tone="warning" label="추후 결정" /> : null}
+                        {sbMissing(id).filter((x) => x.nums.includes(r.num)).map((x) => <Badge key={x.name} className="sbp-d-tbdb" type="basic" tone="attention" label={MISS_LEVEL[x.level].label} title={`${x.name} · ${x.note}`} />)}
                       </b>
                       {r.body.split('\n').map((l, i) => (
                         <DescLine key={i} l={l} />
