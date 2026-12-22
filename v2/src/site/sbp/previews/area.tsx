@@ -54,12 +54,13 @@ const States = ({ note, items, all }: { note: string; items: [string, ReactNode]
   return <Mock note={note}>{all ? <N n="1">{list}</N> : list}</Mock>;
 };
 
-/** 컴포넌트 번호 상자를 왼쪽 바깥(space-32)으로 내민다: 상자 왼쪽 위 끝에 바로 붙은 동작 번호 배지와 컴포넌트 배지가 겹치지 않게 */
-const Out = ({ n, children, style, far }: { n: string; children: ReactNode; style?: CSSProperties; far?: boolean }) => (
+/** 컴포넌트 번호 상자 = 그 칸 그대로(2026-12-22: 번호를 켜면 큰 틀은 점선으로 보이므로 바깥으로 내밀지 않는다 — 내밀면 옆 칸 점선과 겹침).
+ *  배지는 상자 윗선 위에 앉고, 왼쪽 위에 바로 붙은 동작 번호 배지와 겹치면 같은 윗선을 따라 오른쪽으로 비킨다(SbPatternPage NumMarks). far는 예전 호출 호환용 */
+const Out = ({ n, children, style }: { n: string; children: ReactNode; style?: CSSProperties; far?: boolean }) => (
   <div style={{ position: 'relative', minWidth: 0, ...style }}>
     {children}
     <N n={n}>
-      <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: `calc(-1 * ${tok(far ? 'space-40' : 'space-32')})`, pointerEvents: 'none' }} />
+      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     </N>
   </div>
 );

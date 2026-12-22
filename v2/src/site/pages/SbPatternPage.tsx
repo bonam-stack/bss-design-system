@@ -13,6 +13,7 @@ import { CaseCtx } from '../sbp/kit';
 import { SpecNeat, specCount } from '../sbp/SpecNeat';
 import type { G } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
+import { Badge, Button, Switch, Tag } from '../../ds';
 
 // ---------- 스펙 글: HTML은 넣지 않고 목록 · 표 · 코드 · 굵게만. 글 속 다른 SB 블록 이름은 링크로 ----------
 const ID_RX = new RegExp(`\\b(${sbPatterns.map((x) => x.id).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
@@ -268,11 +269,27 @@ function DescLine({ l }: { l: string }) {
   if (/^<[^>]+>$/.test(s)) return <div className="sbp-d-tag">{s}</div>;
   const depth = l.length - l.trimStart().length >= 2 ? ' sbp-d-sub' : '';
   const tbd = /\(TBD\)/.test(s) ? ' sbp-d-tbd' : '';
+  // '- ' 줄은 글머리(•) 줄로: 기호는 회색, 두 줄로 넘치면 글 시작선에 맞춰 들여 쓴다 (시안 디스크립션)
+  if (/^- /.test(s)) {
+    const t = s.slice(2);
+    const ai2 = t.match(/^(.*?)\s*\(AI 판단(?::\s*(묶음 전체))?\)$/);
+    return (
+      <div className={`sbp-d-line sbp-d-li${depth}${tbd}`}>
+        {ai2 ? (
+          <>
+            {refs(ai2[1])} <Badge className="sbp-d-ai" type="basic" tone="highlight" label={ai2[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'} title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요." />
+          </>
+        ) : (
+          refs(t)
+        )}
+      </div>
+    );
+  }
   const ai = s.match(/^(.*?)\s*\(AI 판단(?::\s*(묶음 전체))?\)$/);
   if (ai)
     return (
       <div className={`sbp-d-line sbp-d-ailine${depth}${tbd}`}>
-        {refs(ai[1])} <span className="sbp-d-ai" title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요.">{ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'}</span>
+        {refs(ai[1])} <Badge className="sbp-d-ai" type="basic" tone="highlight" label={ai[2] ? 'AI 판단 · 묶음 전체' : 'AI 판단'} title="스펙에 근거가 없어 AI가 정한 내용입니다. 확인 후 확정하거나 고쳐 주세요." />
       </div>
     );
   return <div className={`sbp-d-line${depth}${tbd}`}>{refs(s)}</div>;
@@ -307,7 +324,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       // 배지 자리 정하기: 기본은 상자 왼쪽 위. 다른 배지 · 글자 · 아이콘 · 입력 요소를 가리면
       // 위 줄에서 오른쪽으로 밀기 → 상자 왼쪽 바깥 → 오른쪽 바깥 → 한 줄 더 위 순서로 빈 자리를 찾는다 (배지 폭은 글자 수로 어림)
       type R = { l: number; t: number; r: number; b: number };
-      const BH = 18, bw = (n: string) => Math.max(18, 8 + n.length * 7);
+      // 배지는 상자 윗선 바로 위에 붙여 앉는다(배지 아래 끝 = 윗선, 왼쪽 끝 = 상자 왼쪽 끝): 번호가 그 영역 선에 붙어 줄이 맞아 보이고 안쪽 글자를 가리지 않게
+      const BH = 18, OFF = BH + 1, bw = (n: string) => Math.max(18, 8 + n.length * 7);
       const hitArea = (a: R, c: R) => Math.max(0, Math.min(a.r, c.r) - Math.max(a.l, c.l)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.t, c.t));
       const rel = (q: DOMRect): R => ({ l: q.left - base.left, t: q.top - base.top, r: q.right - base.left, b: q.bottom - base.top });
       // 가리면 안 되는 것: 글자 줄 · 아이콘 · 입력 요소 (번호 층은 뺀다)
@@ -332,34 +350,26 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
       const parentN = (n: string) => n.slice(0, n.lastIndexOf('-'));
       const stacked = (m: (typeof out)[number]) =>
         out.some((o) => o !== m && o.n.includes('-') && parentN(o.n) === parentN(m.n) && Math.abs(o.x - m.x) < 3 && (Math.abs(o.y - (m.y + m.h)) <= 24 || Math.abs(m.y - (o.y + o.h)) <= 24));
-      const sideDy = (m: (typeof out)[number]) => 20 + Math.round((m.h - BH) / 2);
-      const home = (m: (typeof out)[number]): R =>
-        stacked(m) ? { l: m.x - bw(m.n) - 4, t: m.y + Math.round((m.h - BH) / 2), r: m.x - 4, b: m.y + Math.round((m.h - BH) / 2) + BH } : { l: m.x - 1, t: m.y - 20, r: m.x - 1 + bw(m.n), b: m.y - 20 + BH };
-      for (const mk of out) {
-        if (!mk.n.includes('-')) continue;
+      const sideDy = (m: (typeof out)[number]) => OFF + Math.round((m.h - BH) / 2);
+      // 얕은 번호부터 자리를 정한다: 상위(1-1 · 1-2 …) 배지는 늘 제 상자 왼쪽 위 윗선에 두고, 하위 배지가 겹치면 하위가 같은 윗선을 따라 오른쪽으로 비킨다
+      const depth = (n: string) => n.split('-').length;
+      const order = out.filter((m) => m.n.includes('-')).sort((a, b) => depth(a.n) - depth(b.n) || a.y - b.y || a.x - b.x);
+      for (const mk of order) {
         const me = boxR(mk), w = bw(mk.n);
-        // 하위 번호 배지가 기본 자리에서 이 배지와 붙거나 겹치면(같은 줄에서 시작하는 상위 · 하위 상자) 상위 배지를 위로 올린다.
-        // 한 줄 위가 글자에 걸리면 조금만(8) 올려 엇갈리게 둔다. 선과 겹치는 것은 괜찮다 (하위 배지는 제자리에 둔다)
-        const near = (a: R, c: R) => a.l < c.r + 6 && a.r > c.l - 6 && a.t < c.b && a.b > c.t;
-        const kids = out.filter((o) => o !== mk && o.n.startsWith(mk.n + '-')).map(home);
-        const lift = kids.some((k) => near(home(mk), k));
-        const side = !lift && stacked(mk);
-        // 줄 옆 자리: 왼쪽 바깥 → (좁은 줄이면) 줄 안 오른쪽 끝. 둘 다 막히면 아래 보통 자리(왼쪽 위부터)로
+        const side = stacked(mk);
+        // 세로로 쌓인 줄: 왼쪽 바깥 → (좁은 줄이면) 줄 안 오른쪽 끝. 그 밖: 왼쪽 위 → 같은 윗선 오른쪽으로. 다 막히면 왼쪽 바깥 · 한 줄 위
         const sideCands: [number, number][] = side ? [[-w - 4 + 1, sideDy(mk)], ...(mk.w <= 240 ? [[mk.w - w - 6 + 1, sideDy(mk)] as [number, number]] : [])] : [];
-        const cands: [number, number][] = lift ? [[0, -BH - 2], [0, -8], [-w - 4 + 1, 0]] : [...sideCands, [0, 0]];
-        if (!lift) {
-          for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
-          cands.push([-w - 4 + 1, BH + 2], [mk.w + 4 + 1, BH + 2], [0, -BH - 2]);
-        }
+        const cands: [number, number][] = [...sideCands, [0, 0]];
+        for (let dx = 8; dx <= Math.max(0, mk.w - w); dx += 8) cands.push([dx, 0]);
+        cands.push([-w - 4 + 1, 0], [0, -BH - 2]);
         let best: [number, number] = [0, 0], bestCost = Infinity;
         for (const [ci, [dx, dy]] of cands.entries()) {
-          const a: R = { l: mk.x - 1 + dx, t: mk.y - 20 + dy, r: mk.x - 1 + dx + w, b: mk.y - 20 + dy + BH };
-          const pad: R = { l: a.l - 2, t: a.t - 2, r: a.r + 2, b: a.b + 2 };
+          const a: R = { l: mk.x - 1 + dx, t: mk.y - OFF + dy, r: mk.x - 1 + dx + w, b: mk.y - OFF + dy + BH };
+          const pad: R = { l: a.l - 3, t: a.t - 2, r: a.r + 3, b: a.b + 2 };
           let cost = 0;
           for (const q of placed) cost += hitArea(pad, q) * 100;
-          if (lift) for (const q of kids) cost += hitArea(pad, q) * 100;
-          // 올릴 때는 한 줄 위 자리만 글자를 따진다 (조금 올린 자리는 글자에 살짝 걸려도 쓴다)
-          if (!lift || dy === -BH - 2) for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
+          // 제 상자 안의 그림(아이콘 · 입력)은 따지지 않는다: 배지는 제 상자에 붙어 읽히는 편이 낫다
+          for (const q of ink) if (!inside(q, me)) cost += hitArea(a, q) * 10;
           // 줄 옆에 둘 때는 다른 번호 상자(제 상위 번호 상자는 빼고) 안에 들어가면 그 상자 번호로 읽히므로 피한다
           if (ci < sideCands.length) for (const o of out) if (o !== mk && !mk.n.startsWith(o.n + '-')) cost += hitArea(a, boxR(o)) * 50;
           if (a.l < 0 || a.t < 0 || a.r > base.width) cost += 1e6;
@@ -367,7 +377,7 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
           if (!cost) break;
         }
         [mk.dx, mk.dy] = best;
-        placed.push({ l: mk.x - 1 + best[0], t: mk.y - 20 + best[1], r: mk.x - 1 + best[0] + w, b: mk.y - 20 + best[1] + BH });
+        placed.push({ l: mk.x - 1 + best[0], t: mk.y - OFF + best[1], r: mk.x - 1 + best[0] + w, b: mk.y - OFF + best[1] + BH });
       }
       setMarks(out);
     };
@@ -394,8 +404,8 @@ function NumMarks({ show, active }: { show: boolean; active: string | null }) {
   return (
     <div className="sbp-marks" aria-hidden="true" ref={layer} hidden={!show}>
       {marks.map((m, i) => (
-        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
-          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx || m.dy ? { left: m.dx - 1, top: m.dy - 20 } : undefined}>
+        <span key={i} className={`sbp-mark${active === m.n ? ' on' : ''}${m.n.includes('-') ? '' : ' top'}${m.n.split('-').length <= 2 ? ' big' : ''}`} style={{ left: m.x, top: m.y, width: m.w, height: m.h }}>
+          <b onClick={() => pickNum(m.n)} title={`${m.n}번 디스크립션 보기`} style={m.dx || m.dy ? { left: m.dx - 1, top: m.dy - 19 } : undefined}>
             {m.n}
           </b>
         </span>
@@ -494,14 +504,12 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
   const body = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLElement>(null);
   const [win, setWin] = useState<Win | null>(winSaved);
-  const [folded, setFolded] = useState(false);
   const [dock, setDockState] = useState(() => lsGet(MODE_KEY) === 'dock');
   const [dockW, setDockW] = useState(() => Number(lsGet(DOCKW_KEY)) || 420);
   const [snap, setSnap] = useState(false);
   const setDock = (v: boolean) => {
     setDockState(v);
     lsSet(MODE_KEY, v ? 'dock' : 'float');
-    if (v) setFolded(false);
   };
   // 오른쪽에 붙어 열려 있으면 본문을 그 폭만큼 민다 (CSS: body.sbp-dock-on · --sbp-dock-w, 화면 폭이 바뀌면 폭을 다시 맞춘다)
   const docked = open && dock && rows !== null;
@@ -620,7 +628,6 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
     const on = (e: Event) => {
       const n = (e as CustomEvent<string>).detail;
       setOpen(true);
-      setFolded(false);
       setSel(n);
       setActive(n);
       requestAnimationFrame(() => {
@@ -648,10 +655,10 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       <aside
         id="sbp-desc-drawer"
         ref={box}
-        className={`sbp-drawer${open ? ' open' : ''}${dock ? ' docked' : ''}${folded && !dock ? ' folded' : ''}${snap ? ' snap' : ''}`}
+        className={`sbp-drawer${open ? ' open' : ''}${dock ? ' docked' : ''}${snap ? ' snap' : ''}`}
         aria-label="디스크립션"
         hidden={!open}
-        style={!dock && win ? { left: win.x, top: win.y, width: win.w, height: folded ? undefined : win.h, right: 'auto', bottom: 'auto' } : undefined}
+        style={!dock && win ? { left: win.x, top: win.y, width: win.w, height: win.h, right: 'auto', bottom: 'auto' } : undefined}
       >
         <div
           className="sbp-drawer-head"
@@ -659,52 +666,50 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
           onDoubleClick={(e) => !dock && !(e.target as HTMLElement).closest('button') && resetWin()}
           title={dock ? '끌어 내면 떠 있는 창으로' : '끌어서 옮기기 · 오른쪽 끝에 놓으면 붙이기 · 두 번 누르면 처음 자리로'}
         >
-          <b>디스크립션</b>
-          <span className="sbp-drawer-sub">1차 초안 · Num. / Description</span>
-          {setNums ? (
-            <button type="button" className={`btn2 sm sbp-num-t${nums ? ' on' : ''}`} aria-pressed={nums} onClick={() => setNums(!nums)} title="미리보기에 번호 표시">
-              번호 {nums ? '켬' : '끔'}
-            </button>
-          ) : null}
-          <button type="button" className="btn2 sm" onClick={copy} disabled={!rows}>
-            복사
+          <b className="sbp-drawer-t">디스크립션</b>
+          {/* 머리 오른쪽: 복사 · 오른쪽 고정(핀 토글, 시안 7-2 B-14) · 닫기 — DS Button iconPlain large(칸 20) */}
+          <Button type="iconPlain" size="large" icon="line/copy" label="디스크립션 복사" title="디스크립션 복사" onClick={copy} disabled={!rows} />
+          <button type="button" className={`sbp-pin${dock ? ' on' : ''}`} aria-pressed={dock} aria-label="오른쪽에 고정" title={dock ? '끄면 떠 있는 창으로 바뀌어 끌어 옮길 수 있음' : '켜면 화면 오른쪽에 붙여 고정'} onClick={() => setDock(!dock)}>
+            <svg data-pi="draft/pin" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 2.5h4M6.8 2.5v3.7L4.8 8.6v1h6.4v-1L9.2 6.2V2.5M8 9.6v3.9" />
+            </svg>
           </button>
-          <button type="button" className={`sbp-drawer-x${dock ? ' on' : ''}`} aria-pressed={dock} aria-label={dock ? '떠 있는 창으로' : '오른쪽에 붙이기'} title={dock ? '떠 있는 창으로' : '오른쪽에 붙이기'} onClick={() => setDock(!dock)}>
-            <Icon name="line/side-panel" size={16} />
-          </button>
-          {dock ? null : (
-            <button type="button" className="sbp-drawer-x" aria-label={folded ? '디스크립션 펼치기' : '디스크립션 접기'} aria-expanded={!folded} title={folded ? '펼치기' : '접기'} onClick={() => setFolded(!folded)}>
-              <Icon name={folded ? 'line/chevron-down' : 'line/chevron-up'} size={16} />
-            </button>
-          )}
-          <button type="button" className="sbp-drawer-x" aria-label="디스크립션 닫기" onClick={() => setOpen(false)}>
-            <Icon name="line/close" size={16} />
-          </button>
+          <Button className="sbp-x" type="iconPlain" size="large" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={() => setOpen(false)} />
         </div>
-        <div className="sbp-drawer-body" ref={body} hidden={folded}>
-          <p className="note">
-            <span className="sbp-d-ai">AI 판단</span> 스펙 근거 없이 AI가 정한 줄(확인 필요) · <span className="sbp-d-tbdb">추후 결정</span> (TBD) 줄이 있는 행 · 배지나 [@번호]를 누르면 그 행으로 이동
-          </p>
+        <div className="sbp-drawer-body" ref={body}>
+          {/* 기준 자료 상자(시안 Y-55 ①: 회색 면 · 제목 + 건수) · 그 아래 오른쪽 끝 '번호 표시' 스위치(Y-55 ②: 글 → 스위치) */}
+          <div className="sbp-d-src">
+            <p className="sbp-d-src-h">
+              1차 초안 {rows ? <Tag type="keyword" appearance="outlined" tone="neutral" label={`${rows.length}행`} /> : null}
+            </p>
+            <p className="sbp-d-src-n">
+              <Badge type="basic" tone="highlight" label="AI 판단" /> 스펙 근거 없이 AI가 정한 줄 · <Badge type="basic" tone="warning" label="추후 결정" /> (TBD) 줄이 있는 항목 · 그림의 번호나 [@번호]를 누르면 그 항목으로
+            </p>
+          </div>
+          {setNums ? (
+            <label className="sbp-d-opt">
+              번호 표시
+              <Switch size="small" selection={nums ? 'checked' : 'unchecked'} onSelectionChange={(v) => setNums(v === 'checked')} aria-label="상태 그림에 번호 표시" />
+            </label>
+          ) : null}
           {rows === undefined ? (
             <p className="note">불러오는 중…</p>
           ) : (
             <table className="data sbp-desc">
               <thead>
                 <tr>
-                  <th>Num.</th>
-                  <th>Description</th>
+                  <th>Num</th>
+                  <th>디스크립션</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.num} data-num={r.num} className={r.num === sel ? 'on' : undefined} onClick={() => { setSel(r.num); setActive(r.num); }} onMouseEnter={() => setActive(r.num)} onMouseLeave={() => setActive(sel)}>
-                    <td className="mono">
-                      <span className="sbp-num">{r.num}</span>
-                    </td>
+                    <td className="sbp-d-n">{r.num}</td>
                     <td>
                       <b className="sbp-d-title">
                         {r.title}
-                        {/\(TBD\)/.test(r.body) ? <span className="sbp-d-tbdb">추후 결정</span> : null}
+                        {/\(TBD\)/.test(r.body) ? <Badge className="sbp-d-tbdb" type="basic" tone="warning" label="추후 결정" /> : null}
                       </b>
                       {r.body.split('\n').map((l, i) => (
                         <DescLine key={i} l={l} />
