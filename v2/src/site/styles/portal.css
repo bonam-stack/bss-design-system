@@ -1154,3 +1154,49 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .sbm-url, .studio-panel .content .sbm-code { font-size: 13px; }
   .studio-panel .content .card .card-eb { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--color-gray-600); }
 }
+
+/* ========== 규칙서 맞춤 (2026-12-22): SB Studio 공통 UI 지침 시안 7-2 ==========
+   Y-192 왼쪽 문서 목록 = Studio 업무 목록 틀. 시안 디자인 포털 창을 1440 폭에서 잰 값 그대로, 토큰으로만.
+   묶음 줄 48(label-15-600 · 개수 label-13-400 faint 이름 뒤 6 · 화살표 28 칸 오른쪽 끝 · 묶음 사이 가는 선 · 열린 묶음 아래 18)
+   하위 묶음 줄 32(label-14-700 strong) · 문서 줄 32(label-14-400 strongest · 단계마다 10 들여쓰기 · 고르면 회색 바탕만 · 모서리 6) · 검색 칸 36 */
+@media (min-width: 861px) {
+  .sidebar button, .sidebar input { letter-spacing: inherit; }
+  .sidebar .nav-grp { margin: 0; }
+  .sidebar .nav-grp.d0 { padding: 4px 0; }
+  .sidebar .nav-grp.d0 + .nav-grp.d0 { border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); }
+  .sidebar .nav-acc { gap: 0; min-height: 0; border-radius: 6px; }
+  .sidebar .nav-grp.d0 > .nav-acc { height: 48px; padding: 0 4px 0 12px; font: var(--font-label-15-600); color: var(--color-fg-neutral-strongest); }
+  .sidebar .nav-grp.d1 > .nav-acc, .sidebar .nav-grp.d2 > .nav-acc { height: 32px; padding: 0 4px 0 12px; font: var(--font-label-14-700); color: var(--color-fg-neutral-strong-default); }
+  .sidebar .nav-grp.d2 > .nav-acc { padding-left: 22px; }
+  .sidebar .nav-grp.open > .nav-acc { color: var(--color-fg-neutral-strongest); }
+  .sidebar .nav-grp.d1.open > .nav-acc, .sidebar .nav-grp.d2.open > .nav-acc { color: var(--color-fg-neutral-strong-default); }
+  .sidebar .nav-acc:hover { background: var(--color-gray-alpha-5); }
+  .sidebar .nav-acc-l { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar .nav-cnt { flex: none; margin-left: 6px; font: var(--font-label-13-400); color: var(--color-fg-neutral-faint); }
+  .sidebar .nav-chev { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: auto; color: var(--color-fg-neutral-muted-default); }
+  .sidebar .nav-grp.open > .nav-acc .nav-chev { transform: rotate(180deg); }
+  .sidebar .nav-grp.d0.open > .nav-grp-body { padding-bottom: 18px; }
+
+  /* 문서 줄 */
+  .sidebar a, .sidebar .nav-empty { min-height: 32px; padding: 6px 12px; border-radius: 6px; font: var(--font-label-14-400); color: var(--color-fg-neutral-strongest); }
+  .sidebar .nav-grp.d0 > .nav-grp-body > a, .sidebar .nav-grp.d0 > .nav-grp-body > .nav-empty { padding-left: 22px; }
+  .sidebar .nav-grp.d1 > .nav-grp-body > a, .sidebar .nav-grp.d1 > .nav-grp-body > .nav-empty { padding-left: 32px; }
+  .sidebar .nav-grp.d2 > .nav-grp-body > a, .sidebar .nav-grp.d2 > .nav-grp-body > .nav-empty { padding-left: 42px; }
+  .sidebar .nav-empty { color: var(--color-fg-neutral-faint); }
+  .sidebar a:hover { background: var(--color-gray-alpha-5); color: var(--color-fg-neutral-strongest); }
+  .sidebar a.on, .sidebar a.on:hover { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); font-weight: inherit; }
+
+  /* 검색 칸 → 첫 묶음 12, 묶음 사이에는 틈 없음(가는 선만) */
+  .nav-search { gap: 0; }
+  .nav-search > div:first-child { margin: 0 4px 12px; }
+
+  /* 검색 결과: 이름 줄 + 경로 줄 */
+  .sidebar .nav-results a { padding: 6px 12px; }
+  .nav-res-h { margin: 6px 12px 4px; font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+  .nav-res-l { font: var(--font-label-14-400); }
+  .nav-res-p { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+  .nav-res-none { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+
+  /* 목록 접기 원: 28 · 테두리 muted · shadow-xsmall */
+  .nav-fold { border-color: var(--color-border-neutral-muted); border-radius: 9999px; color: var(--color-fg-neutral-muted-default); box-shadow: var(--shadow-xsmall); }
+}

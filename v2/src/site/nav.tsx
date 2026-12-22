@@ -407,7 +407,7 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
     <div className="nav-search">
       <div ref={box}>
         <SearchField
-          size="small"
+          size="medium"
           width="100%"
           placeholder="DS라이브러리 검색  /"
           aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
@@ -506,10 +506,11 @@ export function SideNav({ route: here }: { route: string }) {
     return (
       <div key={k} className={`nav-grp d${depth}${on ? ' open' : ''}`}>
         <button type="button" className={`nav-acc${hasRoute(g, route) ? ' has' : ''}`} aria-expanded={on} aria-controls={id} onClick={() => toggle(k)}>
-          <span className="nav-chev" aria-hidden="true"><Icon name="line/chevron-right" size={14} /></span>
+          {/* 시안 7-2 Y-192: 이름 → 개수(이름 바로 뒤) → 오른쪽 끝 28 칸에 화살표(닫힘 ⌄ · 열림 ^) */}
           <span className="nav-acc-l">{g.label}</span>
-          {flagged(g) ? <i className="nv-flag-dot" title="최근 바뀐 항목 있음" /> : null}
           <span className="nav-cnt">{countOf(g)}</span>
+          {flagged(g) ? <i className="nv-flag-dot" title="최근 바뀐 항목 있음" /> : null}
+          <span className="nav-chev" aria-hidden="true"><Icon name="line/chevron-down" size={16} /></span>
         </button>
         {on ? (
           <div id={id} className="nav-grp-body">
