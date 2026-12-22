@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import type { SbSection } from './data';
+import { Badge } from '../../ds';
 
 /**
  * SB 블록 스펙을 묶어서 보여 준다 (스펙 글은 그대로, 보여 주는 방식만 정리).
@@ -7,6 +8,9 @@ import type { SbSection } from './data';
  * - "항목: 설명" 줄은 표, "~않는다" 규칙은 금지 표시, 긴 규칙은 첫 문장 + 세부 줄
  * - UX 사용 규칙 안의 굵은 머리 문단(State 조합 · 화면 생성 케이스)은 따로 떼어 상태별 화면으로
  * - 컴포넌트 속성 · 마크업 지시 줄은 '개발 참고'로 접는다
+ * - 구조 섹션이 4개 이상이면 배치(위치 · 슬롯 · 조합) → 구성(영역 · 유형) → 동작 · 상태로 나눠 묶는다 (2026-12-22)
+ * - 규칙 목록 안의 짧은 머리 줄('- 세로 탭'처럼 마침표 없는 줄 다음에 규칙이 이어지면)은 작은 소제목으로 떼고 번호를 다시 1부터
+ * - '구분 | 내용' 표의 Do · Don't 줄은 컴포넌트 문서와 같은 Do / Don't 카드로
  */
 
 type Inline = (t: string) => ReactNode[];
@@ -14,7 +18,9 @@ type Sec = { title: string; text: string; lead?: string };
 
 export const SPEC_GROUPS = [
   ['use', '사용 기준'],
-  ['build', '구조'],
+  ['place', '배치'],
+  ['build', '구성'],
+  ['behave', '동작 · 상태'],
   ['rules', '규칙'],
   ['states', '상태별 화면'],
   ['parts', '사용 컴포넌트'],
@@ -26,8 +32,13 @@ function groupOf(t: string): G {
   if (t.includes('Component') || t.includes('아이콘') || t.includes('UI 패턴')) return 'parts';
   if (t.includes('State') || t.includes('예시') || t.includes('케이스')) return 'states';
   if (['규칙', '예외', '결과', '복귀', 'Do', '원칙', '처리', '흐름', '미저장'].some((k) => t.includes(k))) return 'rules';
+  // 구조 섹션을 셋으로: 배치(어디에 · 무엇과 함께) → 구성(무엇으로 이뤄지나) → 동작 · 상태(어떻게 바뀌나)
+  if (/위치|배치|슬롯|조합|레이아웃|폼 안에서|고정 요소|단에 올릴|단끼리/.test(t)) return 'place';
+  if (/구성|구조|유형|(?:^|\s)열$|영역$/.test(t)) return 'build';
+  if (/동작|상태|연동|정렬|선택|스크롤|검증|오류|저장|이탈|변경|hover|클릭|펼침|필터|전환|툴팁|표시/.test(t)) return 'behave';
   return 'build';
 }
+const ANATOMY: G[] = ['place', 'build', 'behave'];
 
 const IMPL = /data-component|`|\(컴포넌트 미정의\)|Tailwind|flex|shrink-0|w-full/;
 const KV = /^([^:：()]{1,40}?(?:\([^)]*\))?)\s*[:：]\s+(.+)$/;
@@ -41,7 +52,8 @@ const isKv = (x: string) => {
   const m = x.match(KV);
   if (!m) return null;
   const k = m[1].trim();
-  return k.length <= 44 && !k.includes('다 ') && !/[은는이가다]$/.test(k) ? ([k, m[2]] as const) : null;
+  // 문장 속 비율(내비게이션 3 : 컨텐트 9)은 항목으로 떼지 않는다
+  return k.length <= 44 && !/다[ .]/.test(k) && !/[은는이가다]$/.test(k) && !/\d$/.test(k) ? ([k, m[2]] as const) : null;
 };
 
 /** UX 사용 규칙 안의 '**머리**' 문단부터는 따로 뗀다 */
@@ -75,6 +87,7 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
   let st: string[][] = [];
   let rows: string[][] = [];
   let para: string[] = [];
+  let rn = 0; // 규칙 번호: 섹션 안에서 이어 세고, 소제목에서 1부터 다시
   const k = () => out.length;
   const flush = () => {
     if (kv.length)
@@ -98,9 +111,10 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
           {rules.map((x, i) => {
             const neg = isNeg(x);
             const ss = sentences(x);
+            rn += 1;
             return (
-              <li key={i} className={neg ? 'neg' : undefined}>
-                {neg ? <span className="sbp-no">금지</span> : null}
+              <li key={i} className={neg ? 'neg' : undefined} data-n={rn}>
+                {neg ? <Badge className="sbp-no" type="basic" tone="danger" label="금지" /> : null}
                 <div>
                   {x.length > 150 && ss.length > 1 ? (
                     <>
@@ -139,8 +153,27 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
           </table>
         </div>,
       );
-    if (rows.length) {
-      const rs = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c)));
+    const dd = (r: string[]) => (/^do$/i.test(r[0]) ? 'do' : /^don['’]t$/i.test(r[0]) ? 'dont' : null);
+    const rs = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c)));
+    if (rs.length > 1 && rs[0][0] === '구분' && rs.slice(1).every(dd)) {
+      const pick = (w: string) => rs.slice(1).filter((r) => dd(r) === w);
+      out.push(
+        <div key={k()} className="gd-dodont">
+          {pick('do').length ? (
+            <section className="gd-do">
+              <h4><Badge type="basic" tone="success" label="Do" /> 이렇게 합니다</h4>
+              <ul>{pick('do').map((r, i) => <li key={i}>{rich(r.slice(1).join(' · '))}</li>)}</ul>
+            </section>
+          ) : null}
+          {pick('dont').length ? (
+            <section className="gd-dont">
+              <h4><Badge type="basic" tone="danger" label="Don't" /> 이건 피합니다</h4>
+              <ul>{pick('dont').map((r, i) => <li key={i}>{rich(r.slice(1).join(' · '))}</li>)}</ul>
+            </section>
+          ) : null}
+        </div>,
+      );
+    } else if (rows.length) {
       out.push(
         <div key={k()} className="table-wrap">
           <table className="data sbp-table">
@@ -163,9 +196,10 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
     rows = [];
     para = [];
   };
-  for (const raw of text.split('\n')) {
-    const l = raw.trim();
-    if (!l) continue;
+  const lines = text.split('\n').map((x) => x.trim()).filter(Boolean);
+  // 규칙 목록 안의 머리 줄: 짧고(24자 이하) 한글이 있고 마침표 · 쌍점이 없으며, 다음 줄이 머리 줄이 아닌 규칙일 때
+  const headish = (x: string) => x.length <= 24 && /[가-힣]/.test(x) && !/[.다)]$/.test(x) && !/[:：]/.test(x);
+  for (const [li, l] of lines.entries()) {
     if (l.startsWith('| ') && l.endsWith('|')) {
       if (!rows.length) flush();
       rows.push(l.slice(1, -1).split('|').map((c) => c.trim()));
@@ -181,6 +215,14 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
     }
     if (l.startsWith('- ')) {
       const x = l.slice(2);
+      const nx = lines[li + 1];
+      const pv = lines[li - 1];
+      if (headish(x) && !/때$/.test(x) && nx?.startsWith('- ') && !headish(nx.slice(2)) && !(pv?.startsWith('- ') && headish(pv.slice(2)))) {
+        flush();
+        rn = 0;
+        out.push(<h5 key={k()} className="sbp-subh">{inline(x)}</h5>);
+        continue;
+      }
       if (IMPL.test(x)) {
         impl.push(x);
         continue;
@@ -224,10 +266,20 @@ export function specCount(secs: SbSection[], skip?: (s: SbSection) => boolean) {
   return n;
 }
 
+/** 구조 섹션이 3개 이하면 나누지 않고 한 묶음('구조')으로 */
+const anatomySplit = (by: Map<G, Sec[]>) => ANATOMY.reduce((a, g) => a + by.get(g)!.length, 0) >= 4;
+
 /** 스펙 본문. only를 주면 그 묶음만 (페이지 규칙의 섹션마다 나눠 그릴 때) — 이때는 묶음 바로가기를 두지 않는다 */
 export function SpecNeat({ secs, inline, skip, only }: { secs: SbSection[]; inline: Inline; skip?: (s: SbSection) => boolean; only?: G[] }) {
   const by = new Map<G, Sec[]>(SPEC_GROUPS.map(([g]) => [g, []]));
   for (const s of secs.filter((x) => !skip?.(x)).flatMap(splitUx)) by.get(groupOf(s.title))!.push(s);
+  const split = anatomySplit(by);
+  if (!split) {
+    by.set('build', secs.filter((x) => !skip?.(x)).flatMap(splitUx).filter((x) => ANATOMY.includes(groupOf(x.title))));
+    by.set('place', []);
+    by.set('behave', []);
+  }
+  const label = (g: G, name: string) => (g === 'build' && !split ? '구조' : name);
   const gs = SPEC_GROUPS.filter(([g]) => by.get(g)!.length && (!only || only.includes(g)));
   const go = (g: string) => document.getElementById(`sbp-g-${g}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
@@ -236,7 +288,7 @@ export function SpecNeat({ secs, inline, skip, only }: { secs: SbSection[]; inli
         <nav className="sbp-gnav" aria-label="스펙 묶음 바로가기">
           {gs.map(([g, name]) => (
             <button key={g} type="button" onClick={() => go(g)}>
-              {name}
+              {label(g, name)}
               <i>{by.get(g)!.length}</i>
             </button>
           ))}
@@ -244,7 +296,9 @@ export function SpecNeat({ secs, inline, skip, only }: { secs: SbSection[]; inli
       )}
       {gs.map(([g, name]) => (
         <section key={g} id={`sbp-g-${g}`} className="sbp-grp">
-          <h3>{name}</h3>
+          <h3>
+            {label(g, name)} {only && split && ANATOMY.includes(g) ? <span className="sbp-grp-n">{by.get(g)!.length}</span> : null}
+          </h3>
           {by.get(g)!.map((s, i) => (
             <div key={i} className="sbp-sec">
               {s.title ? <h4>{inline(s.title)}</h4> : null}

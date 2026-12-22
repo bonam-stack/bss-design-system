@@ -812,10 +812,10 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
   const spec = (only: G[]) => <SpecNeat secs={secs} inline={inline} skip={skip} only={only} />;
   return (
     <>
-      {n.build ? (
+      {n.place + n.build + n.behave ? (
         <>
           <h2 className="sec-n">Anatomy</h2>
-          {spec(['build'])}
+          {spec(['place', 'build', 'behave'])}
         </>
       ) : null}
       {n.states ? (

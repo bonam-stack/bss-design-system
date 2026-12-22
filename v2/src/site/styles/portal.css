@@ -1373,3 +1373,44 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbp-mark.top { border-color: var(--color-fg-neutral-muted-default); }
 .sbp-mark b { top: -19px; }
 .sbp-mark.top b { left: -30px; top: -1px; }
+
+/* ---------- SB 블록 본문 정리 (2026-12-22, 시안 7-2 Y-154 · S-06) ----------
+   위계: 섹션 h2 title-16-700 → 묶음 h3 label-14-700 + 개수(아래 선 strong, 묶음 사이 40) → 항목 h4 label-14-600(항목 사이 24) → 소제목 h5 label-13-500.
+   본문 body-14-400 · 규칙 번호는 회색 칸 20(label-12-600) · 금지는 DS Badge(상태 색은 배지에만 C-02) · 줄 사이 8 · 굵은 검정 2px 선 · 점선 구분 없앰 */
+.content .sbp-grp { margin-top: 40px; padding: 0; border-top: 0; }
+.content h2.sec-n + .sbp-grp { margin-top: 28px; }
+.content .sbp-grp > h3 { display: flex; align-items: baseline; gap: var(--space-6); margin: 0; padding: 0 0 var(--space-10); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-strong); font: var(--font-label-14-700); color: var(--color-fg-neutral-strongest); }
+.sbp-grp-n { font: var(--font-label-12-600); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
+.content .sbp-grp .sbp-sec { margin-top: 24px; padding: 0; border: 0; font: var(--font-body-14-400); color: var(--color-fg-neutral-strongest); }
+.content .sbp-grp > h3 + .sbp-sec { margin-top: 16px; }
+.content .sbp-grp .sbp-sec > h4 { margin: 0 0 var(--space-8); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
+.content .sbp-grp .sbp-sec > h5 { margin: var(--space-16) 0 var(--space-8); font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
+.content .sbp-grp .sbp-sec > h5.sbp-subh { display: flex; align-items: center; gap: var(--space-8); }
+.content .sbp-grp .sbp-sec > h5.sbp-subh::after { content: ''; flex: 1; height: var(--border-width-thin); background: var(--color-border-neutral-muted); }
+.content .sbp-sec > .note { margin: 0 0 var(--space-8); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.content .sbp-sec > p { margin: 0 0 var(--space-8); }
+/* 규칙 목록 */
+.content .sbp-rules { display: flex; flex-direction: column; gap: var(--space-8); margin: 0 0 var(--space-12); padding: 0 !important; list-style: none; }
+.content .sbp-rules > li { display: flex; gap: var(--space-10); align-items: flex-start; margin: 0 !important; padding: 0; border: 0; }
+.content .sbp-rules > li::before { content: attr(data-n); flex: none; display: inline-grid; place-items: center; width: var(--size-20); min-width: var(--size-20); height: var(--size-20); margin: 0; padding: 0; border-radius: var(--radius-xsmall); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; }
+.content .sbp-rules > li.neg::before { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); }
+.content .sbp-rules > li > .sbp-no { flex: none; margin: 0; }
+.content .sbp-rules ul { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-4) 0 0; padding-left: var(--space-16); list-style: disc; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.content .sbp-rules ul li { margin: 0; }
+.content .sbp-rules ul li::marker { color: var(--color-fg-neutral-muted-default); }
+.content .sbp-lead { font: var(--font-label-14-500); }
+/* 항목 표 · 상태 표 · 일반 표: 글자 14/20, 머리 label-14-600(공통 표 규칙), 항목 칸은 회색 면 label-14-600 */
+.content .sbp-sec .table-wrap { margin: 0 0 var(--space-12); }
+.content .sbp-table, .content .sbp-st, .content .sbp-kv { font-size: inherit; }
+.content .sbp-table th { white-space: nowrap; }
+.content .sbp-kv th { width: calc(var(--size-40) * 4 + var(--space-32)); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); background: var(--color-bg-neutral-muted); vertical-align: top; border-top: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+.content .sbp-kv tr:first-child > * { border-top: var(--border-width-thin) solid var(--color-border-neutral-strong); }
+.content .sbp-st td.n { width: calc(var(--size-40) + var(--space-4)); font: var(--font-label-14-600); font-variant-numeric: tabular-nums; }
+.content .sbp-st td.k { width: calc(var(--size-40) * 4); font: var(--font-label-14-600); }
+/* 개발 참고 */
+.content .sbp-impl { margin: var(--space-12) 0 0; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); }
+.content .sbp-impl summary { padding: var(--space-10) var(--space-16); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); cursor: pointer; }
+.content .sbp-impl summary span { margin-left: var(--space-6); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.content .sbp-impl ul { margin: 0; padding: 0 var(--space-16) var(--space-12) var(--space-32); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+/* Do / Don't 카드(컴포넌트 문서와 같은 꼴) */
+.content .sbp-sec .gd-dodont { margin: 0 0 var(--space-12); }
