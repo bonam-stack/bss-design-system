@@ -1,9 +1,16 @@
 #!/bin/bash
-# 1분마다 자동 실행 (install-daily.sh가 등록): 지금 브랜치에 새로 올라온 변경을 받는다.
+# 1분마다 자동 실행 (install-daily.sh가 등록): 화면 서버가 꺼져 있으면 다시 켜고, 지금 브랜치에 새로 올라온 변경을 받는다.
 # 켜 둔 개발 서버(npm run dev:v2)가 바뀐 파일을 바로 다시 그리므로, 올라오고 1분 안에 화면이 바뀐다.
 export PATH="/usr/local/bin:/opt/homebrew/bin:$HOME/.volta/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
+PORT=5173
+LOG="$HOME/Library/Logs/bss-portal-v2.log"
 cd "$REPO" || exit 1
+# 화면 서버(http://localhost:5173/)가 꺼져 있으면(맥 재시작 · 잠자기 · 터미널 닫힘) 다시 켠다. 브라우저는 열지 않는다.
+if ! lsof -ti tcp:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "$(date '+%m-%d %H:%M') 화면 서버가 꺼져 있어 다시 켬: http://localhost:$PORT/"
+  nohup npm run dev:v2 -- --port $PORT --strictPort >> "$LOG" 2>&1 &
+fi
 git fetch -q origin 2>/dev/null || exit 0
 UP=$(git rev-parse -q --verify '@{u}') || exit 0
 [ "$(git rev-parse HEAD)" = "$UP" ] && exit 0

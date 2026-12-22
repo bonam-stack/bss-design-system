@@ -1,7 +1,7 @@
 #!/bin/bash
 # 맥에서 디자인 포털 v2를 자동으로 띄우고 최신으로 유지하게 등록한다 (launchd · 이 맥 사용자에게만).
 #  - 매일 아침 정한 시각: 최신 받기 → 개발 서버 켜기 → 브라우저 열기 (daily-dev.sh)
-#  - 1분마다: 지금 브랜치에 새로 올라온 변경 받기 → 켜 둔 화면에 바로 반영 (sync.sh)
+#  - 1분마다: 화면 서버가 꺼져 있으면 다시 켜기 · 지금 브랜치에 새로 올라온 변경 받기 → 켜 둔 화면에 바로 반영 (sync.sh)
 #   등록: bash v2/scripts/mac/install-daily.sh          (기본 매일 9시 0분)
 #         bash v2/scripts/mac/install-daily.sh 8 30     (매일 8시 30분)
 #   끄기: bash v2/scripts/mac/install-daily.sh off
@@ -49,7 +49,7 @@ write $SYNC "$DIR/sync.sh" "<key>StartInterval</key><integer>60</integer>"
 ok=1
 for L in $DAILY $SYNC; do launchctl bootstrap "gui/$(id -u)" "$AGENTS/$L.plist" || ok=0; done
 if [ $ok = 1 ]; then
-  printf '등록했어요.\n- 매일 %d시 %02d분: 최신 받기 → 포털 v2 켜기 → 브라우저 열기\n- 1분마다: 새로 올라온 변경 받기 (켜 둔 화면에 바로 반영)\n' "$HOUR" "$MIN"
+  printf '등록했어요.\n- 매일 %d시 %02d분: 최신 받기 → 포털 v2 켜기 → 브라우저 열기\n- 1분마다: 화면 서버가 꺼져 있으면 다시 켜기 · 새로 올라온 변경 받기 (켜 둔 화면에 바로 반영)\n' "$HOUR" "$MIN"
   echo "- 받는 브랜치: $(git -C "$REPO" rev-parse --abbrev-ref HEAD)"
   echo "지금 바로 켜려면: bash \"$DIR/daily-dev.sh\""
 else
