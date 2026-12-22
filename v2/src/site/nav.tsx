@@ -31,23 +31,20 @@ export const hostOf = (docId: string) => {
   const L = d.targets.map((c) => P.item(c)).filter(Boolean) as P.Item[];
   return L.find((i) => i.kind === 'comp') || L[0] || null;
 };
+/** 컴포넌트 공통: UX 패턴 가이드 컴포넌트 장 문서 중 딸린 컴포넌트가 없는 것 (형식 입력 · 리스트 …) → 거버넌스 › UX 패턴 가이드 › 컴포넌트 공통 */
+export const commonDocs = () => docsIn('components').filter((d) => !hostOf(d.id));
 /** 컴포넌트 묶음 순서 (UX 패턴 가이드의 컴포넌트 분류) */
 export const compGroups = () => {
   const order = P.catalogMeta().compGroups || [];
-  const used = [...new Set([...P.items().filter((i) => i.kind === 'comp').map((i) => i.group || '기타'), ...docsIn('components').map(docGroup)])];
+  const used = [...new Set([...P.items().filter((i) => i.kind === 'comp').map((i) => i.group || '기타'), ...docsIn('components').filter((d) => hostOf(d.id)).map(docGroup)])];
   return [...order, ...used.filter((g) => !order.includes(g))];
 };
 
-/** Components 목록: 묶음마다 컴포넌트(이름순) → 그 묶음의 사용 가이드 문서 */
+/** Components 목록: 묶음마다 컴포넌트(이름순). 컴포넌트에 딸린 가이드는 그 페이지 안, 딸린 곳이 없는 가이드는 거버넌스 › 컴포넌트 공통 */
 function componentItems(I: P.Item[]): NavItem[] {
   // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 페이지 안에서 고른다
   const comps = I.filter((i) => i.kind === 'comp' && !familyParent(i.key));
-  const docs = docsIn('components');
-  return compGroups().flatMap((g) => [
-    ...comps.filter((i) => (i.group || '기타') === g).sort((a, b) => a.name.localeCompare(b.name, 'en')).map((i): NavItem => [i.code, i.name, g]),
-    // 컴포넌트 · 블록에 딸린 가이드는 그 페이지 안에 있으므로 목록에는 딸린 곳이 없는 문서만
-    ...docs.filter((d) => docGroup(d) === g && !hostOf(d.id)).map((d): NavItem => [guideRoute(d.id), d.title, g, '가이드']),
-  ]);
+  return compGroups().flatMap((g) => comps.filter((i) => (i.group || '기타') === g).sort((a, b) => a.name.localeCompare(b.name, 'en')).map((i): NavItem => [i.code, i.name, g]));
 }
 
 export function sections(role: Role): Section[] {
@@ -121,6 +118,7 @@ export function sections(role: Role): Section[] {
         ...guideItems('start', () => 'UX 패턴 가이드 › 시작'),
         ...guideItems('foundations', (g) => `UX 패턴 가이드 › 화면 구조${g ? ` › ${g}` : ''}`),
         ...guideItems('patterns', (g) => `UX 패턴 가이드 › 화면 가이드${g ? ` › ${g}` : ''}`),
+        ...commonDocs().map((d): NavItem => [guideRoute(d.id), d.title, 'UX 패턴 가이드 › 컴포넌트 공통']),
         ...docsIn('governance').map((d): NavItem => [d.id === 'glossary' ? 'glossary' : guideRoute(d.id), d.title, 'UX 패턴 가이드 › 작성 · 용어']),
         ['ui-rules', 'UI 규칙', 'UI 가이드라인'],
         ['design-review', '디자인 검수 기준', 'UI 가이드라인'],

@@ -12,7 +12,7 @@ import { UsagePanel } from './UsagePanel';
 import { SbDescription, SbUsedBy } from './SbPatternPage';
 import { dsDescId, sbUsing } from '../sbp/data';
 import { SbSpec } from './SbSpec';
-import { compGroups, docGroup, hostOf } from '../nav';
+import { commonDocs, compGroups } from '../nav';
 import { GuideEmbed } from './GuidePage';
 import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPages';
 import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
@@ -75,7 +75,7 @@ function Overview() {
     ['tokens', 'DS라이브러리', '토큰 · 스타일 · 아이콘', '모든 부품이 쓰는 디자인 에셋'],
     ['components', 'DS라이브러리', '컴포넌트', 'BSS DS library에 정의된 Figma 컴포넌트 · 사용 가이드'],
     ['blocks', 'DS라이브러리 · SB라이브러리', '블록', '화면에서 하나의 역할을 하는 단위 · 코어 블록 · 블록'],
-    ['ux-guide', '거버넌스', 'UX 패턴 가이드', '시작 · 화면 구조 · 화면 가이드 · SB 작성 가이드 · 용어사전'],
+    ['ux-guide', '거버넌스', 'UX 패턴 가이드', '시작 · 화면 구조 · 화면 가이드 · 컴포넌트 공통 · SB 작성 가이드 · 용어사전'],
     ['ui-rules', '거버넌스', 'UI 가이드라인', 'UI 규칙 · 디자인 검수 기준 · Figma 작성 기준'],
     ['workboard', 'Workboard', '요청이 어디까지 진행됐나', '단계별 건수 · 요청 목록 · 요청하기'],
   ];
@@ -270,6 +270,17 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
         title={isComp ? '컴포넌트' : '블록'}
         lead={isComp ? '블록 안에 들어가는 최소 부품입니다. ✓ 표시는 Figma 디자인 에셋과 사용 가이드가 있는 것입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 블록 정의에 있습니다.'}
       />
+      {isComp ? (
+        <p className="note">
+          여러 컴포넌트에 같이 쓰는 사용 가이드는 거버넌스 › UX 패턴 가이드 › 컴포넌트 공통에 있습니다:{' '}
+          {commonDocs().map((d, j) => (
+            <span key={d.id}>
+              {j ? ' · ' : ''}
+              <a href={`#${guideRoute(d.id)}`}>{d.title}</a>
+            </span>
+          ))}
+        </p>
+      ) : null}
       {isComp && can('figma') ? (
         <p className="row">
           <a className="btn2 sm" href="#convert">
@@ -280,25 +291,13 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
       {isComp ? (
         compGroups().map((g) => {
           const L = I.filter((i) => (i.group || '기타') === g);
-          const docs = docsIn('components').filter((d) => docGroup(d) === g && !hostOf(d.id));
-          if (!L.length && !docs.length) return null;
+          if (!L.length) return null;
           return (
             <div key={g}>
               <h2 id={`g-${g}`}>
                 {g} <span className="count">{L.length}</span>
               </h2>
-              {docs.length ? (
-                <p className="note">
-                  사용 가이드{' '}
-                  {docs.map((d, j) => (
-                    <span key={d.id}>
-                      {j ? ' · ' : ''}
-                      <a href={`#${guideRoute(d.id)}`}>{d.title}</a>
-                    </span>
-                  ))}
-                </p>
-              ) : null}
-              {L.length ? <Grid list={L} /> : <p className="note">아직 이 묶음의 컴포넌트가 없습니다.</p>}
+              <Grid list={L} />
             </div>
           );
         })
@@ -413,6 +412,8 @@ function UxGuide() {
           <b>{g || '기타'}</b> {join(doc('patterns').filter((d) => d.group.split(' › ')[0] === g).map((d) => link(d.id, d.title)))}
         </p>
       ))}
+      <h2 id="common">컴포넌트 공통</h2>
+      <p>{join(commonDocs().map((d) => link(d.id, d.title)))}</p>
       <h2 id="writing">작성 · 용어</h2>
       <p>{join(doc('governance').map((d) => (d.id === 'glossary' ? <a key="glossary" href="#glossary">{d.title}</a> : link(d.id, d.title))))}</p>
       <h2 id="ai">AI가 읽는 규칙</h2>
@@ -424,7 +425,7 @@ function UxGuide() {
       </p>
       <h2 id="parts">블록 · 컴포넌트 가이드</h2>
       <p>
-        블록 정의는 <a href="#blocks">DS라이브러리 › 블록</a>, 컴포넌트 가이드는 <a href="#components">DS라이브러리 › 컴포넌트</a>의 각 문서 03 Guidelines에 있습니다.
+        블록 정의는 <a href="#blocks">DS라이브러리 › 블록</a>, 컴포넌트 가이드는 <a href="#components">DS라이브러리 › 컴포넌트</a>의 각 문서 03 Guidelines에 있습니다. 한 컴포넌트에 딸리지 않고 여러 컴포넌트에 같이 쓰는 가이드는 위 컴포넌트 공통에 있습니다.
       </p>
     </>
   );
