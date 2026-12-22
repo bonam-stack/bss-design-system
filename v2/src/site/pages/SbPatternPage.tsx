@@ -929,7 +929,7 @@ const diffCount = (id: string) => {
 /** 제목 아래 한 줄: 다른 점 개수 → 누르면 개발 정보 › DS · UX 패턴과 다른 점으로 */
 function SbDiffBar({ id }: { id: string }) {
   const n = diffCount(id);
-  if (!n) return null;
+  if (!n || !n.d.items.length) return null;
   const go = () => document.getElementById(DIFF_ID)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   return (
     <p className="sbp-diffbar">
@@ -979,6 +979,13 @@ function DiffRefs({ list, self }: { list: SbDiffRef[]; self: string }) {
 function SbDiffs({ id }: { id: string }) {
   const n = diffCount(id);
   if (!n) return null;
+  if (!n.d.items.length)
+    return (
+      <>
+        <h3 id={DIFF_ID}>DS · UX 패턴과 다른 점</h3>
+        <p className="note sbd-lead">점검 결과 DS라이브러리 · UX 패턴 가이드와 다른 점이 없습니다. 점검 {n.d.checked}</p>
+      </>
+    );
   return (
     <>
       <h3 id={DIFF_ID}>DS · UX 패턴과 다른 점</h3>

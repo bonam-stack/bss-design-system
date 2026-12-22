@@ -12,12 +12,12 @@ const text = (o) => {
   return out.join('\n').replace(/\u200b/g, '');
 };
 
-export default function sbcheck() {
-  const r = report('SB 블록 (DS · UX 다른 점 인용 · 레이어 ID 규칙)');
-  const data = readJson(V2 + 'catalog/sb-ds-check.json');
+/** 다른 점 데이터({ blocks: { id: { checked, items } } })의 칸 · 인용 확인. r = report */
+function diffs(r, data) {
   const spec = Object.fromEntries(readJson(V2 + 'catalog/sb-patterns-full.json').patterns.map((p) => [p.id, text(p)]));
-  for (const p of readJson(V2 + 'catalog/sb-blocks-figma.json').patterns || []) spec[p.id] ??= text(p);
-  const known = new Set(readJson(V2 + 'catalog/sb-patterns.json').patterns.map((p) => p.id));
+  const figma = readJson(V2 + 'catalog/sb-blocks-figma.json').patterns || [];
+  for (const p of figma) spec[p.id] ??= text(p);
+  const known = new Set([...readJson(V2 + 'catalog/sb-patterns.json').patterns.map((p) => p.id), ...figma.map((p) => p.id)]);
   const descDir = V2 + 'catalog/sb-descriptions/';
   const desc = {};
   for (const f of readdirSync(descDir).filter((f) => f.endsWith('.json'))) for (const [k, v] of Object.entries(readJson(descDir + f))) desc[k] = (desc[k] || '') + '\n' + text(v);
@@ -41,10 +41,16 @@ export default function sbcheck() {
         }
         const t = src(s);
         if (t == null) r.fail(`${at}: 원문 없음 (${s.kind} ${s.code})`);
+        else if (!s.quote) r.fail(`${at}: quote 없음 (${s.kind} ${s.code})`);
         else if (!t.includes(s.quote)) r.fail(`${at}: 인용이 원문에 없음 (${s.kind} ${s.code}) "${s.quote}" — 원문이 바뀌었으면 다시 점검`);
       }
     });
   }
+}
+
+export default function sbcheck() {
+  const r = report('SB 블록 (DS · UX 다른 점 인용 · 레이어 ID 규칙)');
+  diffs(r, readJson(V2 + 'catalog/sb-ds-check.json'));
 
   // 레이어 ID: Figma BSS Block List 표기 그대로 (#b-ps- PC 블록 · #b-ms- 모바일 블록 · #TB-ps- …). 블록 이름이 이 규칙으로 정해지므로
   // 바꾸거나 새로 짓지 않는다 — 12-22 사용자. Figma에 ID가 없는 블록은 비워 둔다. 마스터 파일(sb-masters/*.json)은 설정에서 만든 그대로여야 한다
@@ -63,4 +69,11 @@ export default function sbcheck() {
     else if ((d.layerId || null) !== (cfg[d.key].layer || null)) r.fail(`sb-masters/${f}: 레이어 ID ${d.layerId}가 설정 ${cfg[d.key].layer}와 다름 — 손으로 고치지 말고 build_sb_masters.mjs로 다시 만든다`);
   }
   return r.done();
+}
+
+// 따로 돌리기: node v2/scripts/check/sbcheck.mjs <파일.json> — 저장소에 넣기 전의 다른 점 데이터(같은 모양)만 확인한다
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()) && process.argv[2]) {
+  const r = report(`다른 점 데이터 확인 (${process.argv[2]})`);
+  diffs(r, readJson(process.argv[2]));
+  process.exit(r.done() ? 1 : 0);
 }
