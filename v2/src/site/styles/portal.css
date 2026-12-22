@@ -1771,3 +1771,12 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .sbm-wrap { overflow-x: auto; }
   .studio-panel .content table.sbm { min-width: 1095px; }
 }
+
+/* 판 머리: 기준 버전(부제)은 제목 줄 오른쪽 끝 (12-22 사용자 '기준버전이 오른쪽 끝 · 높이값이 문제') —
+   제목 아래 부제 줄(2 + 18)이 없어져 머리가 그만큼 낮아지고 본문이 더 보인다. 부제 끝 = 판 안쪽 24(탭 밑줄 끝과 같음) */
+@media (min-width: 861px) {
+  :root { --panel-head-h: calc(var(--space-24) + 28px + var(--space-20) + var(--tab-underline-medium-size-height)); }
+  .panel-title { display: flex; align-items: center; gap: var(--space-16); min-width: 0; height: 28px; } /* 제목 줄 28 (M-04) */
+  .panel-name { flex: none; }
+  .panel-sub { flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; }
+}
