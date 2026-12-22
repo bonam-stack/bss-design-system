@@ -1556,3 +1556,67 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .gd-badge[data-side='top']::after { height: var(--len, 16px); }
 /* Spec 그림(체크박스 규격): 위는 캡션 글자, 아래는 간격 숫자가 끝이라 64/72 여백이면 보이는 여백이 69/62로 달랐음 → 둘 다 40으로 보이게 */
 .gd-spec { min-height: 0; padding-top: 36px; padding-bottom: 50px; } /* 36 = 40 − 캡션 글자 위 빈칸 4, 50 = 40 + 아래로 나온 간격 숫자 10 */
+
+/* ===== 문서 간격 규칙 (포털 간격 규칙 시트 컨펌 2026-12-22 · 제목 ↔ 설명 12) =====
+   값은 아래 변수 한곳에서 정하고, 컴포넌트 · 블록 · SB 블록 · 가이드 · 토큰 · 거버넌스 문서가 같이 쓴다. 번호는 규칙 시트의 자리 번호.
+   글 묶음 = 본문 · 가이드 본문 · 가이드 안 묶음(div) · 개발 정보 펼침의 바로 아래 요소.
+   글 = 설명 글 · 본문 글(p) / 블록 = 표 · 그림 · 상자 · Do/Don't · 펼침 상자 · 목록 · 칩 줄 */
+@media (min-width: 861px) {
+  .studio-panel {
+    --doc-title-desc: var(--space-12);       /* 3 제목 ↔ 설명 (Y-154) */
+    --doc-desc-source: var(--space-12);      /* 머리 설명 ↔ 출처 줄 (Y-154) */
+    --doc-text-text: var(--space-8);         /* 22 글 ↔ 글 · 24 소개 글 다음 */
+    --doc-text-block: var(--space-12);       /* 23 글 ↔ 블록 (S-06) · 24 블록 앞 · ul/ol 아래 */
+    --doc-block-block: var(--space-12);      /* 26 블록 ↔ 블록 */
+    --doc-caption: var(--space-8);           /* 8 미리보기 · 검색 줄 아래 안내 글 (S-07) */
+    --doc-stack: var(--space-8);             /* 27 펼침 상자 사이 (S-01) */
+    --doc-source-top: var(--space-8);        /* 28 출처 · 함께 보기 줄 위 */
+    --doc-h4-top: var(--space-20);           /* 21 작은 소제목 위 */
+    --doc-h4-bottom: var(--space-8);         /* 21 작은 소제목 아래 */
+    --doc-section-top: var(--size-48);       /* 섹션 위 · 36 게시 정보 줄 위 */
+    --doc-card-radius: var(--radius-large);  /* 11 카드 모서리 12 */
+    --doc-card-head: var(--space-12);        /* 12 카드 제목 ↔ 내용 */
+    --doc-key-col: calc(var(--size-56) * 2); /* 13 · 30 이름 칸 112 */
+    --doc-toc-top: var(--space-24);          /* 32 목차 위 */
+    --doc-toc-row: var(--size-28);           /* 34 목차 줄 간격 */
+  }
+  /* 2 · 3 머리: 제목 줄 28(배지는 줄 가운데), 제목 ↔ 설명 12, 설명 ↔ 출처 줄 12 */
+  .studio-panel .content .h1-row h1, .studio-panel .content > h1 { margin-bottom: 0; }
+  .studio-panel .content > :is(.h1-row, h1) + :is(.lead, .ed-field) { margin-top: var(--doc-title-desc); }
+  .studio-panel .content > p.lead:has(+ p.gd-source) { margin-bottom: 0; }
+  /* 11 · 12 · 13 핵심 요약 카드 */
+  .studio-panel .content .ai-sum { border-radius: var(--doc-card-radius); }
+  .studio-panel .content .ai-sum-head { margin-bottom: var(--doc-card-head); }
+  .studio-panel .content .ai-sum-grid { grid-template-columns: var(--doc-key-col) minmax(0, 1fr); }
+  /* 섹션: 위 48 (번호 없는 섹션 제목도 같게) · 17 번호 칸 26 + 줄 사이 10 = 제목 36에서 시작 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > h2:not(.sec-n):not(.sr) { margin-top: var(--doc-section-top); }
+  .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { margin-right: 0; }
+  /* 21 작은 소제목 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > h4 { margin: var(--doc-h4-top) 0 var(--doc-h4-bottom); font: var(--font-label-14-600); }
+  /* 22 · 24 글: 위 0, 다음이 글이면 8 · 블록이면 12. ul/ol 아래 12 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(p.note, p.pt-text, p:not([class])) { margin-top: 0; margin-bottom: var(--doc-text-text); }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(p.note, p.pt-text, p:not([class])):has(+ :is(.table-wrap, .tw, table, .gd-canvas, .gd-when, .gd-dodont, ul:not(.gd-notes), ol, dl, details, .filters, section, figure, pre, div, .chips)) { margin-bottom: var(--doc-text-block); }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(ul:not([class]), ol:not([class])) { margin-top: 0; margin-bottom: var(--doc-text-block); }
+  /* 26 블록 ↔ 블록 12 · 블록 → 글 12 (제목 바로 아래는 제목 간격 그대로) */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(.gd-when, .gd-dodont, .filters, .sb-used, p.chips) { margin-top: var(--doc-block-block); margin-bottom: 0; }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(.table-wrap, .tw, table, .gd-canvas, ul.rl, details.gx-embed, dl) + :is(.table-wrap, .tw, table, .gd-canvas, ul.rl) { margin-top: var(--doc-block-block); }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(.table-wrap, .tw, table, .gd-canvas, .gd-when, .gd-dodont, ul.rl, details, dl, .filters, figure, pre) + :is(p.note, p.pt-text, p:not([class])) { margin-top: var(--doc-text-block); }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(h2, h3, h4) + :is(.gd-when, .gd-dodont, .filters, .sb-used, p.chips) { margin-top: 0; }
+  /* 8 미리보기 · 검색 줄 바로 아래 안내 글 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(.sb, .sbp-preview, .toolbar) + p.note { margin-top: var(--doc-caption); }
+  /* 27 펼침 상자 사이 8 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > details.gx-embed { margin-bottom: 0; }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > details.gx-embed + details.gx-embed { margin-top: var(--doc-stack); }
+  /* 28 출처 · 함께 보기 줄 위 8 (머리 설명 바로 아래 출처 줄은 12), 그 아래 메모 글도 글 ↔ 글 8 */
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > :is(p.gd-source, p.gd-related) { margin-top: var(--doc-source-top); margin-bottom: 0; }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > p.lead:not(.pt-text) + p.gd-source { margin-top: var(--doc-desc-source); }
+  .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > ul.gd-notes { margin-top: var(--doc-text-text); }
+  /* 30 정의 목록: 이름 칸 112, 줄 사이 10 */
+  .studio-panel .content dl.dl { grid-template-columns: var(--doc-key-col) minmax(0, 1fr); row-gap: var(--space-10); }
+  /* 32 · 34 목차: 위 24, 줄 간격 28 */
+  .studio-panel .toc { padding-top: var(--doc-toc-top); }
+  .studio-panel .toc ul { gap: 0; }
+  .studio-panel .toc li { min-height: var(--doc-toc-row); }
+  /* 36 게시 정보 줄: caption-12-400, 위 48 */
+  .studio-panel .content p.updated { margin-top: var(--doc-section-top); font: var(--font-caption-12-400); }
+}
