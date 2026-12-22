@@ -2,6 +2,7 @@
 // SB라이브러리에 있는지(SB 블록 주소), 사용 안내, AI 설명글. AI는 화면을 만들 때 브라우저로 이 화면을 가장 먼저 연다
 // (AI 규칙 묶음 llms.txt가 이 주소를 가리킨다). 계산과 글은 src/site/map-core.js
 // 위 탭(DS Tabs)으로 컴포넌트 · 블록을 나누고, 표 하나에 미리보기 · 이름 · DS · SB · 사용 안내 · AI 설명글(앞부분)을 둔다.
+// 세 번째 탭 'DS에 없는 것'은 SB 블록 미리보기에서 직접 그린 부품을 부품별로 모은다 (catalog/sb-ds-missing.json)
 // 미리보기 · 이름 · 대신 코드 · '전체 보기'를 누르면 페이지를 떠나지 않고 빠른 보기(DS Modal)로 본다. 문서로는 '문서 열기'로만 간다
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
@@ -9,14 +10,14 @@ import { Head, copy as copyText, download } from '../ui';
 import { catalog, components } from '../data';
 import { pascal, repoComponent, sampleFor } from '../live';
 import { Boundary } from './ComponentPage';
-import { loadSections, sbPatterns } from '../sbp/data';
-import type { SbSection } from '../sbp/data';
+import { MISS_LEVEL, loadSections, sbMissingParts, sbPatterns, sbRoute } from '../sbp/data';
+import type { SbMissingPart, SbSection } from '../sbp/data';
 import mapJson from '../../../catalog/sb-ds-map.json';
 import { AI_BASE, SITE, aiText, buildMap, groupRows } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
 import { PREVIEWS } from '../sbp/previews';
 import { CaseCtx } from '../sbp/kit';
-import { Button, Modal, Tabs } from '../../ds';
+import { Badge, Button, Modal, Tabs } from '../../ds';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
 
@@ -308,6 +309,112 @@ function mapMarkdown(rows: MapRow[], kind: Kind, f: Filter) {
   return `${L.join('\n')}\n`;
 }
 
+// ---------- DS에 없는 것: 부품마다 이유 · 비슷한 DS 컴포넌트 · 쓰는 SB 블록 ----------
+type Level = SbMissingPart['level'];
+const LEVELS = ['none', 'shape', 'swap'] as const;
+const compName = (code?: string) => (code ? catalog.items.find((i) => i.code === code)?.name || code : '');
+const blockHash = (id: string) => (id.startsWith('b-') ? id : sbRoute(id));
+const blockText = (b: SbMissingPart['blocks'][number]) => (b.nums.length ? `${b.id} (${b.nums.join(', ')})` : b.id);
+/** 엑셀에 붙여 넣을 표 (탭으로 나눔) */
+const missTsv = (list: SbMissingPart[]) =>
+  [['부품', '이유', '비슷한 DS 컴포넌트', '설명', '블록 수', '쓰는 SB 블록 (그림 번호)'], ...list.map((x) => [x.name, MISS_LEVEL[x.level].label, compName(x.near), x.notes.join(' / '), String(x.blocks.length), x.blocks.map(blockText).join(', ')])].map((row) => row.join('\t')).join('\n');
+/** DS 담당에게 보낼 목록 (.md) */
+const missMd = (list: SbMissingPart[]) => {
+  const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const L = ['# DS라이브러리에 없는 것', '', `- 출처: ${SITE}#ds-map`, `- 받은 날: ${day}`, `- 부품 ${list.length}개 · SB 블록 미리보기에서 토큰으로 직접 그린 것`];
+  for (const l of LEVELS) {
+    const rows = list.filter((x) => x.level === l);
+    if (!rows.length) continue;
+    L.push('', `## ${MISS_LEVEL[l].label} (${rows.length})`, '', MISS_LEVEL[l].desc);
+    for (const x of rows) L.push('', `### ${x.name}`, '', ...x.notes.map((t) => `- ${t}`), ...(x.near ? [`- 비슷한 DS 컴포넌트: ${compName(x.near)}`] : []), `- 쓰는 SB 블록: ${x.blocks.map(blockText).join(' · ')}`);
+  }
+  return `${L.join('\n')}\n`;
+};
+
+function MissingTable() {
+  const [f, setF] = useState<Level | 'all'>('all');
+  const n = (v: Level | 'all') => sbMissingParts.filter((x) => v === 'all' || x.level === v).length;
+  const list = sbMissingParts.filter((x) => f === 'all' || x.level === f);
+  return (
+    <>
+      <div className="sbm-bar">
+        <span className="sbm-cats" role="group" aria-label="이유로 거르기">
+          {(['all', ...LEVELS] as const).map((v) => (
+            <button key={v} type="button" className={`sbm-cat${f === v ? ' on' : ''}`} aria-pressed={f === v} onClick={() => setF(v)}>
+              {v === 'all' ? '전체' : MISS_LEVEL[v].label} <span>{n(v)}</span>
+            </button>
+          ))}
+        </span>
+        <span className="sbm-actions">
+          <button type="button" className="btn2 sm" title="지금 거른 줄을 .md 파일 하나로 받습니다" onClick={() => download(`bss-ds-missing${f === 'all' ? '' : `-${f}`}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })}.md`, missMd(list), 'text/markdown')}>
+            목록 .md 받기
+          </button>
+          <button type="button" className="btn2 sm" title="엑셀에 붙여 넣을 수 있게 복사합니다" onClick={(e) => copyText(missTsv(list), e.currentTarget)}>
+            표 복사
+          </button>
+        </span>
+      </div>
+      <div className="sbm-scroll">
+        <div className="sbm-wrap">
+          <table className="sbm sbm--miss">
+            <colgroup>
+              <col className="sbm-m-name" />
+              <col />
+              <col className="sbm-m-near" />
+              <col className="sbm-m-n" />
+              <col className="sbm-m-blk" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>부품</th>
+                <th>설명</th>
+                <th>비슷한 DS 컴포넌트</th>
+                <th>블록 수</th>
+                <th>쓰는 SB 블록 · 그림 번호</th>
+              </tr>
+            </thead>
+            {LEVELS.filter((l) => list.some((x) => x.level === l)).map((l) => (
+              <tbody key={l}>
+                <tr className="sbm-grp">
+                  <th colSpan={5} scope="colgroup">
+                    {MISS_LEVEL[l].label} <span>{n(l)} · {MISS_LEVEL[l].desc}</span>
+                  </th>
+                </tr>
+                {list.filter((x) => x.level === l).map((x) => (
+                  <tr key={x.name}>
+                    <td>
+                      <b className="sbm-id">{x.name}</b>
+                      <Badge type="basic" tone={l === 'none' ? 'attention' : 'neutral'} label={MISS_LEVEL[l].label} />
+                    </td>
+                    <td>
+                      {x.notes.map((t) => (
+                        <p key={t}>{t}</p>
+                      ))}
+                    </td>
+                    <td>{x.near ? <a href={`#${x.near}`}>{compName(x.near)}</a> : <span className="sbm-empty">없음</span>}</td>
+                    <td>{x.blocks.length}</td>
+                    <td>
+                      {x.blocks.map((b) => (
+                        <p key={b.id}>
+                          <a href={`#${blockHash(b.id)}`} className="mono">
+                            {b.id}
+                          </a>
+                          {b.nums.length ? <span className="sbm-m-nums">{b.nums.join(' · ')}</span> : null}
+                        </p>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </div>
+      <p className="note">SB 블록 미리보기를 만들면서 DS라이브러리에 없어 토큰으로 직접 그린 부품입니다 (catalog/sb-ds-missing.json). 그림 번호는 그 블록 문서의 주황색 번호이고, 번호가 없으면 번호 없이 그린 부분입니다.</p>
+    </>
+  );
+}
+
 export function DsMapPage() {
   const [secs, setSecs] = useState<Record<string, SbSection[]> | null>(null);
   useEffect(() => {
@@ -319,7 +426,8 @@ export function DsMapPage() {
   }, []);
   const rows = useMemo(() => groupRows(buildMap({ items: catalog.items, slots: (catalog as { slots?: unknown[] }).slots, comps, patterns: sbPatterns, sections: secs, map: mapJson as { base: Record<string, string>; sbBlocks: Record<string, string> } })).flatMap((g) => g.rows), [secs]);
   const [f, setF] = useState<Filter>('all');
-  const [kind, setKind] = useState<Kind>('comp');
+  const [tab, setTab] = useState<Kind | 'miss'>('comp');
+  const kind: Kind = tab === 'block' ? 'block' : 'comp';
   // 빠른 보기로 연 줄 (코드). 대신 코드처럼 지금 탭 밖의 것도 열 수 있게 전체 줄에서 찾는다
   const [pop, setPop] = useState<string | null>(null);
   const popRow = pop ? rows.find((r) => r.code === pop) || null : null;
@@ -362,14 +470,18 @@ export function DsMapPage() {
         size="medium"
         showCount
         aria-label="종류"
-        value={kind}
+        value={tab}
         onValueChange={(v) => {
-          setKind(v as Kind);
+          setTab(v as Kind | 'miss');
           setF('all');
         }}
-        items={(['comp', 'block'] as const).map((k) => ({ value: k, label: KIND[k], count: rows.filter((r) => r.kind === k).length }))}
+        items={[...(['comp', 'block'] as const).map((k) => ({ value: k, label: KIND[k], count: rows.filter((r) => r.kind === k).length })), { value: 'miss', label: 'DS에 없는 것', count: sbMissingParts.length }]}
       />
       </div>
+      {tab === 'miss' ? (
+        <MissingTable />
+      ) : (
+      <>
       <div className="sbm-bar">
         <span className="sbm-cats" role="group" aria-label="있는 곳으로 거르기">
           {chip('all', '전체')}
@@ -493,6 +605,8 @@ export function DsMapPage() {
       <p className="note">
         SB라이브러리 있음 = 이 DS를 바탕으로 SB라이브러리에 블록이 있음 (catalog/sb-ds-map.json). 사용 안내 · AI 설명글은 컴포넌트 사용 가이드 · 블록 정책 · SB 블록 스펙에서 옮겼습니다.
       </p>
+      </>
+      )}
     </>
   );
 }

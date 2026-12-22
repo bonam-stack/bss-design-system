@@ -970,6 +970,8 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbm-pv:has(.sbm-thumb--ds), .sbm-thumb--ds { width: 240px; }
 .sbm-cthumb { display: flex; align-items: center; justify-content: center; max-width: 360px; max-height: 190px; overflow: hidden; zoom: .6; transform: translateZ(0); pointer-events: none; }
 .sbm-none { color: var(--fg-muted); font-size: 13px; }
+.content .sbm--miss td p { margin: 0 0 4px; }
+.sbm-m-nums { margin-left: 8px; color: var(--fg-muted); font-size: 12px; }
 .sbm-code { display: block; color: var(--fg-muted); font-size: 12px; margin-bottom: 6px; }
 /* 매핑표: 있음 · 없음 글자 · 주소 · 사용 안내 */
 .sbm-has { display: block; font-weight: 600; color: var(--fg-muted); margin-bottom: 4px; }
@@ -1652,6 +1654,10 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .sbm .sbm-c-ds { width: 116px; }
   .studio-panel .content .sbm .sbm-c-sb { width: 160px; }
   .studio-panel .content .sbm .sbm-c-ai { width: 20%; }
+  .studio-panel .content .sbm .sbm-m-name { width: 220px; }
+  .studio-panel .content .sbm .sbm-m-near { width: 160px; }
+  .studio-panel .content .sbm .sbm-m-n { width: 80px; }
+  .studio-panel .content .sbm .sbm-m-blk { width: 34%; }
   /* 사용 안내 칸 최소 280: 고정 열 596(200 + 120 + 116 + 160) + 사용 안내 280 = 표의 80%(AI 설명글 20%) → 표 최소 1095.
      칸(.sbm-scroll)이 그보다 좁아지면 표는 1095로 두고 가로 스크롤. 넓을 때는 스크롤 칸을 만들지 않아 표 머리가 위에 붙는다(sticky). */
   .studio-panel .content .sbm-scroll { container: sbm / inline-size; }

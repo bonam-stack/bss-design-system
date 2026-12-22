@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbMissing, sbPatterns, sbRoute } from '../sbp/data';
-import type { SbDescRow, SbDiffRef, SbMissing, SbPattern, SbSection } from '../sbp/data';
+import { MISS_LEVEL, descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbMissing, sbPatterns, sbRoute } from '../sbp/data';
+import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { LayerIds, MasterInfo } from '../sbp/master';
@@ -115,11 +115,6 @@ function CompGroups({ comps }: { comps: string[] }) {
 }
 
 /* DS에 없어 직접 그린 것 — 데이터 catalog/sb-ds-missing.json, 검사 scripts/check/sbnods.mjs */
-const MISS_LEVEL: Record<SbMissing['level'], { label: string; desc: string }> = {
-  none: { label: 'DS에 없음', desc: '컴포넌트가 없어 토큰으로 직접 그림' },
-  shape: { label: '이 모양 없음', desc: '비슷한 컴포넌트는 있지만 이 모양이 없어 직접 그림' },
-  swap: { label: '대신 씀', desc: '색 · 아이콘이 없어 DS의 다른 것으로 대신함' },
-};
 const handDrawn = (id: string) => new Set(sbMissing(id).flatMap((x) => x.nums));
 
 /** 미리보기 위: 직접 그린 부분 목록. 번호를 누르면 그림 번호 · 디스크립션 행으로 */

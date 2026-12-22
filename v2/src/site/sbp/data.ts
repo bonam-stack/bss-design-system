@@ -134,3 +134,25 @@ export interface SbMissing {
 }
 const missing = (missJson as unknown as { blocks: Record<string, SbMissing[]> }).blocks;
 export const sbMissing = (id: string): SbMissing[] => missing[id] || [];
+export const MISS_LEVEL: Record<SbMissing['level'], { label: string; desc: string }> = {
+  none: { label: 'DS에 없음', desc: '컴포넌트가 없어 토큰으로 직접 그림' },
+  shape: { label: '이 모양 없음', desc: '비슷한 컴포넌트는 있지만 이 모양이 없어 직접 그림' },
+  swap: { label: '대신 씀', desc: '색 · 아이콘이 없어 DS의 다른 것으로 대신함' },
+};
+/** 부품별로 모은 것 (매핑표 › DS에 없는 것): 이름 · 이유가 같으면 한 줄, 많이 쓰는 것부터 */
+export interface SbMissingPart extends Omit<SbMissing, 'nums' | 'note'> {
+  notes: string[];
+  blocks: { id: string; nums: string[] }[];
+}
+export const sbMissingParts: SbMissingPart[] = (() => {
+  const by = new Map<string, SbMissingPart>();
+  for (const [id, list] of Object.entries(missing))
+    for (const { name, level, near, nums, note } of list) {
+      const k = `${level}|${name}`;
+      const x = by.get(k) || { name, level, near, notes: [], blocks: [] };
+      if (!x.notes.includes(note)) x.notes.push(note);
+      x.blocks.push({ id, nums });
+      by.set(k, x);
+    }
+  return [...by.values()].sort((a, b) => b.blocks.length - a.blocks.length);
+})();

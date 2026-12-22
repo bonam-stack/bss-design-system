@@ -9,6 +9,7 @@ export default function sbnods() {
   const { blocks } = readJson(V2 + 'catalog/sb-ds-missing.json');
   const dir = V2 + 'catalog/sb-descriptions/';
   const desc = Object.assign({}, ...readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(dir + f)));
+  const same = {};
   for (const [id, list] of Object.entries(blocks)) {
     if (!desc[id]) {
       r.fail(`${id}: 디스크립션이 없는 블록`);
@@ -17,6 +18,8 @@ export default function sbnods() {
     const nums = new Set(desc[id].rows.map((x) => x.num));
     for (const x of list) {
       const at = `${id} · ${x.name}`;
+      const why = `${x.level} ${x.near || ''}`;
+      if ((same[x.name] ??= why) !== why) r.fail(`${at}: 같은 이름인데 level · near가 다름 (매핑표에서 두 줄로 갈림)`);
       if (!x.name || !x.note || !['none', 'shape', 'swap'].includes(x.level) || !Array.isArray(x.nums)) r.fail(`${at}: name · level · nums · note를 모두 적는다`);
       for (const n of x.nums || []) if (!nums.has(n)) r.fail(`${at}: 디스크립션에 없는 번호 ${n}`);
       if ((x.level === 'shape') !== !!x.near) r.fail(`${at}: near는 level이 shape일 때만, 꼭 적는다`);
