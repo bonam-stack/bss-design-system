@@ -68,7 +68,16 @@ function useRoute() {
   useEffect(() => {
     const on = () => setRoute(readRoute());
     window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    // 미리보기 속 예시 링크(href="#", 브레드크럼 등)를 눌러도 홈으로 가지 않게. 포털 자체 링크는 "#주소"라 그대로 간다
+    const stay = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href]');
+      if (a && a.getAttribute('href') === '#') e.preventDefault();
+    };
+    document.addEventListener('click', stay, true);
+    return () => {
+      window.removeEventListener('hashchange', on);
+      document.removeEventListener('click', stay, true);
+    };
   }, []);
   return route;
 }

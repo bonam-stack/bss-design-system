@@ -644,6 +644,7 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2.sub .ctl2-name { position: relative; padding-left: calc(var(--ctl-depth, 1) * 14px + 6px); }
 .ctl2.sub .ctl2-name::before { content: ''; position: absolute; left: calc(var(--ctl-depth, 1) * 14px - 8px); top: 0; width: 9px; height: 50%; border: solid var(--border-strong, var(--fg-muted)); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 3px; opacity: 0.7; }
 .ctl2-val { min-width: 0; display: flex; }
+.ctl2-slot { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--fg-muted); }
 .ctl2-select { position: relative; display: block; width: 100%; }
 .ctl2-select::after { content: ''; position: absolute; right: 11px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--fg-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
 .ctl2-select select, .ctl2-text, .ctl2-icon-btn { width: 100%; height: 32px; padding: 0 28px 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; }

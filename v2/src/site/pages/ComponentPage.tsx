@@ -3,7 +3,7 @@
 // DS 담당자은 같은 페이지에서 코드를 고치고(미리보기 · 예시가 바로 바뀜) Figma 원본과 견준 뒤 초안으로 저장한다.
 import { Component as ReactComponent, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { CtlGroup, CtlIcon, CtlSelect, CtlText, CtlToggle } from '../controls';
+import { CtlGroup, CtlIcon, CtlRow, CtlSelect, CtlText, CtlToggle } from '../controls';
 import type { SiteComponent, Guide, GuideRow } from '../data';
 import { patterns } from '../data';
 import * as P from '../portal/store';
@@ -12,10 +12,10 @@ import type { ComponentData, Layer, PropValues } from '../../ds/figma/types';
 import { analyze, defaultSelection, defaultValues, findVariant, fixSelection, optionsFor, propPlaces, propsFor, usedProps, variantOf } from '../../ds/figma/variants';
 import { isRenderable } from '../../ds/figma/tree';
 import { FigmaView } from '../../ds/figma/FigmaView';
-import { compile, fileOf, liveComponent, repoSource, sampleFor } from '../live';
+import { compile, fileOf, fixSlot, liveComponent, repoSource, sampleFor, slotDefaults, slotProps } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
-import type { LiveComponent, Meta } from '../live';
+import type { LiveComponent, Meta, SlotMeta, SlotValue } from '../live';
 import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human } from '../ui';
 import { AiSummary } from './AiSummary';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
@@ -87,7 +87,7 @@ function Render({ sel, values, texts, interactive = true, extra, k }: { sel: Sel
 const jsxValue = (v: unknown) => (typeof v === 'boolean' ? `{${v}}` : typeof v === 'string' && !/["\n]/.test(v) ? `"${v}"` : `{${JSON.stringify(v)}}`);
 
 /** 이 미리보기를 그대로 쓰는 JSX (기본값과 다른 속성만) */
-function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values: PropValues, texts: Record<string, string>) {
+function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values: PropValues, texts: Record<string, string>, slotV: Record<string, SlotValue> = {}) {
   const def = defaultSelection(c);
   const defV = defaultValues(c);
   const attrs: string[] = [];
@@ -96,6 +96,9 @@ function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values:
     if (p.type === 'boolean' && values[p.figmaName] !== defV[p.figmaName]) attrs.push(`${p.name}=${jsxValue(values[p.figmaName])}`);
   }
   for (const [k, v] of Object.entries(texts)) if (v !== (meta.texts[k] ?? meta.icons?.[k] ?? '')) attrs.push(`${k === 'value' ? 'defaultValue' : k}=${jsxValue(v)}`);
+  // 슬롯 칸에서 바꾼 값 (기본값과 다른 것만)
+  const sp = slotProps(meta.slot, slotV);
+  for (const ct of meta.slot?.controls || []) if (JSON.stringify(slotV[ct.prop] ?? ct.default) !== JSON.stringify(ct.default)) attrs.push(`${ct.prop}=${jsxValue(sp[ct.prop])}`);
   const open = attrs.length > 2 ? `<${name}\n${attrs.map((a) => `  ${a}`).join('\n')}\n/>` : `<${name}${attrs.length ? ` ${attrs.join(' ')}` : ''} />`;
   return `import { ${name} } from './ds'; // 이 저장소의 src/ds\n\n${open}`;
 }
@@ -164,6 +167,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const [sel, setSel] = useState<Sel>(() => fixSelection(base, defaultSelection(base)));
   const [values, setValues] = useState<PropValues>(() => defaultValues(base));
   const [texts, setTexts] = useState<Record<string, string>>(() => ({ ...live.meta.texts, ...live.meta.icons }));
+  const [slotV, setSlotV] = useState<Record<string, SlotValue>>(() => slotDefaults(live.meta.slot));
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
   const [compare, setCompare] = useState(false);
   const sbRef = useRef<HTMLElement>(null);
@@ -234,7 +238,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                   <figure className="sb-fig">
                     {compare ? <figcaption>React{editing ? ' · 편집 중' : published ? ' · 게시된 코드' : ''}</figcaption> : null}
                     <div className="sb-stage">
-                      <Render sel={sel} values={values} texts={texts} extra={{ onSelectionChange: onSel }} />
+                      <Render sel={sel} values={values} texts={texts} extra={{ onSelectionChange: onSel, ...slotProps(live.meta.slot, slotV) }} />
                     </div>
                   </figure>
                   {compare ? (
@@ -246,11 +250,11 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                     </figure>
                   ) : null}
                 </ZoomCanvas>
-                <Controls c={base} icons={live.meta.icons} defaults={live.meta.texts} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} />
+                <Controls c={base} icons={live.meta.icons} defaults={live.meta.texts} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} slot={live.meta.slot} slotV={slotV} onSlot={(v) => setSlotV(fixSlot(live.meta.slot, v))} />
               </div>
             ) : (
               <div className="sb-body sb-code">
-                <CodeBlock label="사용 예" text={reactCode(sc.name, base, live.meta, sel, values, texts)} />
+                <CodeBlock label="사용 예" text={reactCode(sc.name, base, live.meta, sel, values, texts, slotV)} />
                 <CodeBlock label={`${fileOf(sc.name)}${published ? ' (포털에 게시된 코드)' : ''}`} text={current} />
               </div>
             )}
@@ -637,7 +641,7 @@ function UsageExamples({ k }: { k: string }) {
 
 // ---------- 미리보기 조절 ----------
 
-function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onTexts }: { c: ComponentData; icons?: Record<string, string>; defaults: Record<string, string>; sel: Sel; values: PropValues; texts: Record<string, string>; onSel: (s: Sel) => void; onValues: (v: PropValues) => void; onTexts: (t: Record<string, string>) => void }) {
+function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onTexts, slot, slotV = {}, onSlot }: { c: ComponentData; icons?: Record<string, string>; defaults: Record<string, string>; sel: Sel; values: PropValues; texts: Record<string, string>; onSel: (s: Sel) => void; onValues: (v: PropValues) => void; onTexts: (t: Record<string, string>) => void; slot?: SlotMeta; slotV?: Record<string, SlotValue>; onSlot?: (v: Record<string, SlotValue>) => void }) {
   const a = analyze(c);
   const layer = findVariant(c, sel).layer!;
   // 이 변형이 쓰는 불리언 속성만 (Figma 레이어 기준)
@@ -666,6 +670,32 @@ function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onT
   for (const p of flags) if (!parentOf(bools[p.figmaName])) rows.push(...flagRows(p, 0));
   for (const k of textKeys) if ((places[k]?.show ?? true) && !parentOf(places[k]?.parent)) rows.push(textRow(k, 0));
   const iconRows = iconKeys.filter((k) => (places[k]?.show ?? true) && !parentOf(places[k]?.parent)).map((k) => iconRow(k, 0));
+  // 슬롯: Figma처럼 슬롯 이름 줄 아래에 슬롯 안 항목의 속성을 하위 속성으로
+  const slotProp = c.props.find((p) => p.type === 'slot');
+  if (slot && slotProp && onSlot) {
+    rows.push(
+      <CtlRow key="slot" name={slotProp.name} hint="슬롯">
+        <span className="ctl2-slot" title={slot.item}>{slot.item}</span>
+      </CtlRow>,
+    );
+    for (const ct of slot.controls) {
+      const v = slotV[ct.prop] ?? ct.default;
+      const name = ct.name || ct.prop;
+      const set = (x: SlotValue) => onSlot({ ...slotV, [ct.prop]: x });
+      if (Array.isArray(v)) {
+        const [min, max] = ct.count || [1, 9];
+        const n = v.length;
+        // 항목 수를 바꾸면 마지막 항목(현재 위치 등)은 그대로 두고 그 앞을 늘이거나 줄인다
+        const resize = (m: number) => set(m > n ? [...v.slice(0, -1), ...Array.from({ length: m - n }, (_, i) => `Item ${n + i}`), v[n - 1]] : [...v.slice(0, m - 1), v[n - 1]]);
+        rows.push(<CtlSelect key={`s-${ct.prop}`} sub={1} name={`${name} 수`} value={String(n)} options={Array.from({ length: max - min + 1 }, (_, i) => String(min + i))} onChange={(o) => resize(Number(o))} />);
+        v.forEach((label, i) => rows.push(<CtlText key={`s-${ct.prop}-${i}`} sub={2} name={ct.itemName ? ct.itemName(i, n) : `${name} ${i + 1}`} value={label} onChange={(x) => set(v.map((y, j) => (j === i ? x : y)))} />));
+      } else if (typeof v === 'boolean') rows.push(<CtlToggle key={`s-${ct.prop}`} sub={1} name={name} checked={v} onChange={set} />);
+      else if (ct.options) {
+        const opts = typeof ct.options === 'function' ? ct.options(slotV) : ct.options;
+        rows.push(<CtlSelect key={`s-${ct.prop}`} sub={1} name={name} value={String(v)} options={opts.map(String)} onChange={(o) => set(typeof opts[0] === 'number' ? Number(o) : o)} />);
+      } else rows.push(<CtlText key={`s-${ct.prop}`} sub={1} name={name} value={String(v)} onChange={set} />);
+    }
+  }
   return (
     <div className="sb-controls">
       <p className="ctl2-title">{c.name}</p>

@@ -86,5 +86,22 @@ export const Breadcrumb = ds<HTMLElement, BreadcrumbProps>(function Breadcrumb({
   );
 });
 
-/** 포털 미리보기 · 예시의 기본 글 */
-Breadcrumb.meta = { texts: {} };
+/** 포털 미리보기 · 예시의 기본 글 · 슬롯 칸 (Figma content 슬롯 안 _Item/Breadcrumb/Item: position link · current, state) */
+Breadcrumb.meta = {
+  texts: {},
+  slot: {
+    item: '_Item/Breadcrumb/Item',
+    controls: [
+      {
+        prop: 'items',
+        name: 'Item',
+        default: ['Home', 'Category', 'Current Page'],
+        count: [2, 5] as [number, number],
+        itemName: (i: number, n: number) => `${i + 1} · ${i === n - 1 ? 'current' : 'link'}`,
+        toProp: (v: unknown) => (v as string[]).map((label, i, all) => (i === all.length - 1 ? { label } : { label, href: '#' })),
+      },
+      { prop: 'state', name: 'state (link)', default: 'default', options: ['default', 'hover', 'pressed'] },
+      { prop: 'showFocus', name: 'Focus Ring', default: false },
+    ],
+  },
+};

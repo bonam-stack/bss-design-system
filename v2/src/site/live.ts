@@ -35,7 +35,51 @@ export interface Meta {
   icons?: Record<string, string>;
   /** 놓는 자리의 높이를 채운다 (Figma에서 높이를 고정한 패널). 미리보기 · 비교는 Figma 높이의 자리에 놓는다 */
   fill?: boolean;
+  /** Figma 슬롯 안을 고르는 칸 (속성이 슬롯 하나뿐인 Breadcrumb · Steps). 조절 칸에서 슬롯 이름 아래 하위 속성으로 보인다 */
+  slot?: SlotMeta;
 }
+/** 슬롯 안 항목(Figma 안쪽 컴포넌트)과 그 속성을 미리보기에서 고르는 칸 */
+export interface SlotMeta {
+  /** 슬롯 안에 넣는 Figma 컴포넌트 이름 (원본 그대로) */
+  item: string;
+  controls: SlotControl[];
+}
+export type SlotValue = string | number | boolean | string[];
+export interface SlotControl {
+  /** 컴포넌트 속성 이름 */
+  prop: string;
+  /** 조절 칸에 보일 이름 (없으면 prop) */
+  name?: string;
+  default: SlotValue;
+  /** 고르기 선택지 (다른 칸 값에 따라 바뀌면 함수). 없으면 기본값 종류로: 참거짓 → 켜기/끄기, 글 → 입력칸, 글 목록 → 항목 수 + 항목마다 입력칸 */
+  options?: (string | number)[] | ((v: Record<string, SlotValue>) => (string | number)[]);
+  /** 글 목록: 고를 수 있는 항목 수 [최소, 최대] · 항목마다 붙일 이름 (i번째, 전체 n개) */
+  count?: [number, number];
+  itemName?: (i: number, n: number) => string;
+  /** 칸 값 → 컴포넌트에 넘길 값 (없으면 그대로) */
+  toProp?: (v: SlotValue) => unknown;
+}
+/** 슬롯 칸 값 → 컴포넌트 속성 (선택지가 바뀌어 벗어난 값은 가까운 값으로) */
+export function slotProps(slot: SlotMeta | undefined, v: Record<string, SlotValue>) {
+  const out: Record<string, unknown> = {};
+  for (const c of slot?.controls || []) {
+    const x = v[c.prop] ?? c.default;
+    out[c.prop] = c.toProp ? c.toProp(x) : x;
+  }
+  return out;
+}
+/** 다른 칸에 따라 선택지가 바뀐 칸: 벗어난 값은 선택지 안 가장 가까운 값으로 (Step 수를 줄이면 지금 단계도 줄인다) */
+export function fixSlot(slot: SlotMeta | undefined, v: Record<string, SlotValue>) {
+  const out = { ...v };
+  for (const c of slot?.controls || []) {
+    if (typeof c.options !== 'function') continue;
+    const opts = c.options(out);
+    const x = out[c.prop] ?? c.default;
+    if (opts.length && !opts.includes(x as string | number)) out[c.prop] = typeof x === 'number' && typeof opts[0] === 'number' ? Math.min(Math.max(x, opts[0] as number), opts[opts.length - 1] as number) : opts[0];
+  }
+  return out;
+}
+export const slotDefaults = (slot: SlotMeta | undefined): Record<string, SlotValue> => Object.fromEntries((slot?.controls || []).map((c) => [c.prop, c.default]));
 export type LiveComponent = ComponentType<Record<string, unknown>> & { meta?: Meta };
 
 // ---------- 컴포넌트끼리 연결 ----------

@@ -69,4 +69,14 @@ export const Steps = ds<HTMLOListElement, StepsProps>(function Steps({ total = 5
   );
 });
 
-Steps.meta = { texts: {} };
+/** 포털 미리보기 · 슬롯 칸 (Figma content 슬롯 안 _Item/Steps/Step: status completed · current · upcoming) */
+Steps.meta = {
+  texts: {},
+  slot: {
+    item: '_Item/Steps/Step',
+    controls: [
+      { prop: 'total', name: 'Step 수', default: 5, options: [2, 3, 4, 5, 6, 7] },
+      { prop: 'current', name: 'current', default: 2, options: (v: Record<string, unknown>) => Array.from({ length: Number(v.total) || 5 }, (_, i) => i + 1) },
+    ],
+  },
+};
