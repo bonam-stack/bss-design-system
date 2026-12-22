@@ -1,6 +1,7 @@
 // 컴포넌트 상세 페이지의 포털 조각: 확인 표시, 담당 편집 칸, 게시된 규칙, 쓰이는 곳, Figma에서만 읽은 컴포넌트 페이지.
 import type { FormEvent } from 'react';
 import * as P from '../portal/store';
+import { LayerIds } from './SbBlockListPage';
 import { SbUsedBy } from './SbPatternPage';
 import { sbUsing } from '../sbp/data';
 import type { GuideRule } from '../portal/store';
@@ -197,6 +198,7 @@ export function CompUsage({ k }: { k: string }) {
         </>
       ) : null}
       <SbUsedBy list={sbs} />
+      {r ? <LayerIds code={r.code} /> : null}
     </>
   );
 }

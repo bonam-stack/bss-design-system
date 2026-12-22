@@ -1749,3 +1749,9 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .sb-controls { border-left: 0; }
   .studio-panel .sb .sb-code { margin: 0 var(--space-4) var(--space-4); border-radius: var(--radius-medium) var(--radius-medium) var(--radius-xxlarge) var(--radius-xxlarge); background: var(--color-bg-neutral-muted); box-shadow: inset var(--effect-offset-x-0) var(--effect-offset-y-4) var(--effect-blur-6) calc(var(--effect-offset-y-4) * -1) var(--color-gray-alpha-8); }
 }
+
+/* SB라이브러리 › Block List (#sb-list · #sbl-…) */
+.sbl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sbl-fig { margin: 24px 0 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); text-align: center; }
+.sbl-fig figcaption { margin: 0 0 12px; text-align: left; font-size: 13px; color: var(--fg-muted); }
+.sbl-fig img { display: inline-block; max-width: 100%; height: auto; vertical-align: top; }

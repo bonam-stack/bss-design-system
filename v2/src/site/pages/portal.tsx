@@ -9,6 +9,7 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
+import { LayerIds } from './SbBlockListPage';
 import { SbDescription, SbUsedBy } from './SbPatternPage';
 import { dsDescId, sbUsing } from '../sbp/data';
 import { SbSpec } from './SbSpec';
@@ -591,6 +592,7 @@ function ItemPage({ it }: { it: Item }) {
           {kv.map(([k, v]) => [<dt key={`t-${k}`}>{k}</dt>, <dd key={`d-${k}`}>{v}</dd>])}
         </dl>
       )}
+      <LayerIds code={it.code} />
       {(it.lines || []).length ? (
         <>
           <h3 id="lines">동작</h3>

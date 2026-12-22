@@ -26,6 +26,8 @@ import { GlossaryPage } from './pages/GlossaryPage';
 import { SbPatternPage } from './pages/SbPatternPage';
 import { DsMapPage } from './pages/DsMapPage';
 import { sbPattern } from './sbp/data';
+import { SbBlockList, SbBlockPage } from './pages/SbBlockListPage';
+import { sblBlock } from './sbl/data';
 import { guideDoc , shownDoc } from './guide';
 import { familyOf } from './family';
 
@@ -159,6 +161,12 @@ export function App() {
   }
   else if (route === 'sb-map') redirect = 'ds-map';
   else if (route === 'ds-map') page = <DsMapPage />;
+  else if (route === 'sb-list') page = <SbBlockList />;
+  else if (sblBlock(route)) {
+    // SB라이브러리 › Block List (Figma 레이어 ID가 있는 블록 · 패턴)
+    page = <SbBlockPage key={route} b={sblBlock(route)!} />;
+    withUpdated = true;
+  }
   else if (sbPattern(route)) {
     // SB라이브러리 › 블록 › 기능 블록 (Storyboard 등록 UI 패턴)
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;

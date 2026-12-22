@@ -1,0 +1,2011 @@
+{
+ "$description": "SB라이브러리 › Block List. Figma BSS Block List의 블록 · 패턴과 레이어 ID. 생성: scripts/build_sb_block_list.py (직접 고치지 않는다). status: ready 견본 있음 · tbd 정의 전(TBD) · todo 작업필요 · off 쓰지 않음",
+ "source": {
+  "name": "NEXT BSS StoryBoard Guide · Block List",
+  "version": "2.6",
+  "date": "2026-12-22",
+  "fileKey": "AHtYIiVZpu0CIhUkD0labD",
+  "nodeId": "95578:701450"
+ },
+ "groups": [
+  "PC Shell",
+  "PC Shell › 노드 화면",
+  "Mobile Shell",
+  "패턴 › 표준기능",
+  "패턴 › 편집",
+  "컴포넌트",
+  "블록",
+  "임시 · ID 미정"
+ ],
+ "blocks": [
+  {
+   "id": "b-ps-gnb",
+   "layerId": "#b-ps-gnb",
+   "name": "GNB",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "97860:205659",
+   "images": [
+    {
+     "file": "b-ps-gnb.webp",
+     "w": 1516,
+     "h": 245,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "b-gnb"
+   ],
+   "components": [
+    "c-divider",
+    "c-badge"
+   ],
+   "docs": [
+    "layout-gnb"
+   ],
+   "notes": [
+    "필요시 임시 사용(수정 불가)"
+   ]
+  },
+  {
+   "id": "b-ps-sideNavigationBar",
+   "layerId": "#b-ps-sideNavigationBar",
+   "name": "사이드네비게이션바",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "97860:136346",
+   "images": [
+    {
+     "file": "b-ps-sideNavigationBar.webp",
+     "w": 432,
+     "h": 1238,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "b-lnb"
+   ],
+   "components": [],
+   "docs": [
+    "layout-lnb"
+   ],
+   "notes": [
+    "필요시 임시 사용(수정 불가)"
+   ]
+  },
+  {
+   "id": "b-ps-contextBar",
+   "layerId": "#b-ps-contextBar",
+   "name": "콘텍스트바",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "97860:136198",
+   "images": [
+    {
+     "file": "b-ps-contextBar.webp",
+     "w": 1418,
+     "h": 326,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "contextbar_basic",
+    "contextbar_sub"
+   ],
+   "ds": [
+    "b-context-bar"
+   ],
+   "components": [
+    "c-button",
+    "c-breadcrumb"
+   ],
+   "docs": [],
+   "notes": [
+    "브레드크럼/에러메시지/타이머/단축기 안내등 v2.4버전에서는 브레드크럼 부분만"
+   ]
+  },
+  {
+   "id": "b-ps-communicator",
+   "layerId": "#b-ps-communicator",
+   "name": "커뮤니케이터",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "97860:136124",
+   "images": [
+    {
+     "file": "b-ps-communicator.webp",
+     "w": 490,
+     "h": 1279,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-divider"
+   ],
+   "docs": [],
+   "notes": [
+    "필요시 임시 사용(수정 불가)"
+   ]
+  },
+  {
+   "id": "b-ps-body",
+   "layerId": "#b-ps-body",
+   "name": "본문영역",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "97860:136272",
+   "images": [
+    {
+     "file": "b-ps-body.webp",
+     "w": 3112,
+     "h": 3465,
+     "caption": ""
+    },
+    {
+     "file": "b-ps-body-2.webp",
+     "w": 3112,
+     "h": 1616,
+     "caption": "팝업, 사이드패널을 얹는 경우"
+    }
+   ],
+   "inner": [
+    "b-ps-pageTitle",
+    "b-ps-guide",
+    "b-ps-search",
+    "b-ps-detail",
+    "b-ps-tab",
+    "b-ps-content",
+    "TB-ps-contentTitle",
+    "b-ps-utility",
+    "b-ps-action",
+    "b-ps-contentArea",
+    "b-ps-contextBar",
+    "b-ps-statusBar"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-callout",
+    "c-radio",
+    "c-select",
+    "c-text-field",
+    "c-button",
+    "c-tabs",
+    "c-badge",
+    "c-filter-chip",
+    "c-table-cell",
+    "c-pagination",
+    "c-breadcrumb"
+   ],
+   "docs": [
+    "layout-work",
+    "mod-general-overview"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-pageTitle",
+   "layerId": "#b-ps-pageTitle",
+   "name": "페이지 타이틀",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "95578:701491",
+   "images": [
+    {
+     "file": "b-ps-pageTitle.webp",
+     "w": 175,
+     "h": 71,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "page_title"
+   ],
+   "ds": [
+    "b-top"
+   ],
+   "components": [],
+   "docs": [
+    "mod-general-overview"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-guide",
+   "layerId": "#b-ps-guide",
+   "name": "사용안내 (콜아웃)",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "95578:701471",
+   "images": [
+    {
+     "file": "b-ps-guide.webp",
+     "w": 1368,
+     "h": 169,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "page_callout"
+   ],
+   "ds": [
+    "b-callout"
+   ],
+   "components": [
+    "c-callout"
+   ],
+   "docs": [
+    "mod-general-overview"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-search",
+   "layerId": "#b-ps-search",
+   "name": "조회조건",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96160:81915",
+   "images": [
+    {
+     "file": "b-ps-search.webp",
+     "w": 1794,
+     "h": 1265,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "search_input",
+    "search_select",
+    "search_select_target",
+    "search_assist",
+    "search_multi_toggle",
+    "search_multi_wrap"
+   ],
+   "ds": [
+    "b-search-general"
+   ],
+   "components": [
+    "c-radio",
+    "c-select",
+    "c-text-field",
+    "c-button",
+    "c-checkbox"
+   ],
+   "docs": [
+    "search-conditions"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-detail",
+   "layerId": "#b-ps-detail",
+   "name": "상세정보",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "95578:701451",
+   "images": [
+    {
+     "file": "b-ps-detail.webp",
+     "w": 1418,
+     "h": 250,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "detail_info"
+   ],
+   "ds": [
+    "b-detail-info"
+   ],
+   "components": [],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "b-ps-tab",
+   "layerId": "#b-ps-tab",
+   "name": "탭",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96261:85176",
+   "images": [
+    {
+     "file": "b-ps-tab.webp",
+     "w": 366,
+     "h": 85,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "tab_page",
+    "tab_anchor",
+    "tab_content"
+   ],
+   "ds": [
+    "c-tabs"
+   ],
+   "components": [
+    "c-badge"
+   ],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "b-ps-content",
+   "layerId": "#b-ps-content",
+   "name": "컨텐트",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "98345:163504",
+   "images": [
+    {
+     "file": "b-ps-content.webp",
+     "w": 1418,
+     "h": 790,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-utility",
+    "b-ps-guide",
+    "b-ps-action",
+    "b-ps-contentArea",
+    "b-ps-statusBar"
+   ],
+   "sb": [
+    "layout_content_basic",
+    "layout_content_columns"
+   ],
+   "ds": [
+    "b-content"
+   ],
+   "components": [
+    "c-callout",
+    "c-select",
+    "c-button",
+    "c-radio",
+    "c-text-field",
+    "c-filter-chip",
+    "c-table-cell",
+    "c-badge",
+    "c-pagination"
+   ],
+   "docs": [
+    "layout-content"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-utility",
+   "layerId": "#b-ps-utility",
+   "name": "컨텐트 유틸리티",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96160:85054",
+   "images": [
+    {
+     "file": "b-ps-utility.webp",
+     "w": 1538,
+     "h": 476,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-guide"
+   ],
+   "sb": [
+    "search_sub_general",
+    "search_sub_instant",
+    "search_sub_assist",
+    "search_sub_multi"
+   ],
+   "ds": [],
+   "components": [
+    "c-select",
+    "c-button",
+    "c-radio",
+    "c-text-field",
+    "c-callout"
+   ],
+   "docs": [
+    "search-detail"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-action",
+   "layerId": "#b-ps-action",
+   "name": "액션영역",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "98580:190992",
+   "images": [
+    {
+     "file": "b-ps-action.webp",
+     "w": 1418,
+     "h": 100,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "action_basic"
+   ],
+   "ds": [
+    "b-action"
+   ],
+   "components": [
+    "c-filter-chip",
+    "c-button"
+   ],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "b-ps-footerAction",
+   "layerId": "#b-ps-footerAction",
+   "name": "Footer Action (페이지 CTA)",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "109110:168300",
+   "images": [
+    {
+     "file": "b-ps-footerAction.webp",
+     "w": 1426,
+     "h": 128,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "action_bottom"
+   ],
+   "ds": [],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "layout-action"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-contentArea",
+   "layerId": "#b-ps-contentArea",
+   "name": "컨텐트 영역",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "108734:216433",
+   "images": [
+    {
+     "file": "b-ps-contentArea.webp",
+     "w": 1794,
+     "h": 577,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "table_basic"
+   ],
+   "ds": [
+    "b-table-basic"
+   ],
+   "components": [
+    "c-table-cell",
+    "c-badge",
+    "c-button"
+   ],
+   "docs": [
+    "grid-basic-behavior"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-statusBar",
+   "layerId": "#b-ps-statusBar",
+   "name": "상태바",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "99227:186204",
+   "images": [
+    {
+     "file": "b-ps-statusBar.webp",
+     "w": 1418,
+     "h": 99,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "statusbar_paging",
+    "statusbar_scroll",
+    "statusbar_tree",
+    "statusbar_pivot"
+   ],
+   "ds": [
+    "b-statusbar"
+   ],
+   "components": [
+    "c-pagination",
+    "c-select",
+    "c-button"
+   ],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "b-ps-detailPage",
+   "layerId": "#b-ps-detailPage",
+   "name": "상세페이지(화면전환)",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96274:78597",
+   "images": [
+    {
+     "file": "b-ps-detailPage.webp",
+     "w": 1418,
+     "h": 1612,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-contextBar",
+    "TB-ps-detailTitle",
+    "b-ps-detail",
+    "b-ps-content",
+    "TB-ps-contentTitle",
+    "b-ps-utility",
+    "b-ps-guide",
+    "b-ps-action",
+    "b-ps-contentArea",
+    "b-ps-statusBar"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-breadcrumb",
+    "c-badge",
+    "c-select",
+    "c-callout",
+    "c-radio",
+    "c-text-field",
+    "c-filter-chip",
+    "c-table-cell",
+    "c-pagination"
+   ],
+   "docs": [
+    "view-transitions"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-sidePanel",
+   "layerId": "#b-ps-sidePanel",
+   "name": "사이드 패널",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96274:79529",
+   "images": [
+    {
+     "file": "b-ps-sidePanel.webp",
+     "w": 819,
+     "h": 1318,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "sidepanel_basic",
+    "sidepanel_search"
+   ],
+   "ds": [
+    "c-side-panel"
+   ],
+   "components": [
+    "c-badge",
+    "c-accordion",
+    "c-table-header",
+    "c-table-cell",
+    "c-button"
+   ],
+   "docs": [
+    "option-panel"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-popFixed",
+   "layerId": "#b-ps-popFixed",
+   "name": "고정 팝업",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96274:92800",
+   "images": [
+    {
+     "file": "b-ps-popFixed.webp",
+     "w": 1222,
+     "h": 2553,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "popup_fixed"
+   ],
+   "ds": [
+    "c-modal"
+   ],
+   "components": [
+    "c-badge",
+    "c-button",
+    "c-accordion",
+    "c-text-field",
+    "c-label"
+   ],
+   "docs": [
+    "popup"
+   ],
+   "notes": [
+    "가로 사이즈 조절 가능하도록 변경 되었습니다. (11/24)"
+   ]
+  },
+  {
+   "id": "b-ps-popUtility",
+   "layerId": "#b-ps-popUtility",
+   "name": "유틸리티 팝업",
+   "group": "PC Shell",
+   "status": "off",
+   "isNew": false,
+   "nodeId": "96274:93419",
+   "images": [
+    {
+     "file": "b-ps-popUtility.webp",
+     "w": 1421,
+     "h": 842,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-badge",
+    "c-table-cell",
+    "c-checkbox"
+   ],
+   "docs": [
+    "utility-popup"
+   ],
+   "notes": [
+    "유틸리티 팝업은 사용하지 않습니다. 꼭 필요한 경우 PL분들께 문의 주세요",
+    "유틸리티 아이콘 업데이트 예정 디자인 요청중"
+   ]
+  },
+  {
+   "id": "b-ps-popFull",
+   "layerId": "#b-ps-popFull",
+   "name": "전체 화면 팝업",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96274:79440",
+   "images": [
+    {
+     "file": "b-ps-popFull.webp",
+     "w": 1656,
+     "h": 1022,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-statusBar"
+   ],
+   "sb": [
+    "popup_full"
+   ],
+   "ds": [
+    "c-modal"
+   ],
+   "components": [
+    "c-badge",
+    "c-button",
+    "c-table-cell",
+    "c-checkbox",
+    "c-pagination",
+    "c-select"
+   ],
+   "docs": [
+    "view-full-popup"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-dialog",
+   "layerId": "#b-ps-dialog",
+   "name": "다이얼로그",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96619:131952",
+   "images": [
+    {
+     "file": "b-ps-dialog.webp",
+     "w": 408,
+     "h": 230,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "dialog"
+   ],
+   "ds": [
+    "c-dialog"
+   ],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "resp-dialog"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-alert",
+   "layerId": "#b-ps-alert",
+   "name": "얼럿",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96619:133314",
+   "images": [
+    {
+     "file": "b-ps-alert.webp",
+     "w": 818,
+     "h": 222,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "alert"
+   ],
+   "ds": [
+    "c-alert"
+   ],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "resp-dialog"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-toast",
+   "layerId": "#b-ps-toast",
+   "name": "토스트",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96619:133342",
+   "images": [
+    {
+     "file": "b-ps-toast.webp",
+     "w": 144,
+     "h": 100,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "toast"
+   ],
+   "ds": [
+    "c-toast"
+   ],
+   "components": [],
+   "docs": [
+    "resp-toast"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-snackbar",
+   "layerId": "#b-ps-snackbar",
+   "name": "스낵바",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96619:133370",
+   "images": [
+    {
+     "file": "b-ps-snackbar.webp",
+     "w": 554,
+     "h": 120,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "snackbar"
+   ],
+   "ds": [
+    "c-snackbar"
+   ],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "resp-toast"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-errorScreen",
+   "layerId": "#b-ps-errorScreen",
+   "name": "에러 스크린",
+   "group": "PC Shell",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "96619:133398",
+   "images": [
+    {
+     "file": "b-ps-errorScreen.webp",
+     "w": 1794,
+     "h": 2420,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-contextBar",
+    "b-ps-pageTitle"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-breadcrumb",
+    "c-button"
+   ],
+   "docs": [
+    "resp-error-page",
+    "resp-permission"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-canvas",
+   "layerId": "#b-ps-canvas",
+   "name": "캔버스",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:166480",
+   "images": [
+    {
+     "file": "b-ps-canvas.webp",
+     "w": 1458,
+     "h": 950,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-node",
+   "layerId": "#b-ps-node",
+   "name": "노드블록",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:165756",
+   "images": [
+    {
+     "file": "b-ps-node.webp",
+     "w": 400,
+     "h": 541,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "b-node"
+   ],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-canvasControlBar",
+   "layerId": "#b-ps-canvasControlBar",
+   "name": "Canvas Control Bar",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:166092",
+   "images": [
+    {
+     "file": "b-ps-canvasControlBar.webp",
+     "w": 600,
+     "h": 230,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "b-hud"
+   ],
+   "components": [],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-actionBar",
+   "layerId": "#b-ps-actionBar",
+   "name": "액션바(노드화면)",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:165840",
+   "images": [
+    {
+     "file": "b-ps-actionBar.webp",
+     "w": 760,
+     "h": 140,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "b-actionbar"
+   ],
+   "components": [
+    "c-button"
+   ],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-legend",
+   "layerId": "#b-ps-legend",
+   "name": "범례(노드화면)",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:165924",
+   "images": [
+    {
+     "file": "b-ps-legend.webp",
+     "w": 326,
+     "h": 218,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ps-custWidget",
+   "layerId": "#b-ps-custWidget",
+   "name": "고객정보위젯(노드화면)",
+   "group": "PC Shell › 노드 화면",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107493:166008",
+   "images": [
+    {
+     "file": "b-ps-custWidget.webp",
+     "w": 305,
+     "h": 131,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-node"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-gnb",
+   "layerId": "#b-ms-gnb",
+   "name": "GNB",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "97860:128966",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-contextBar",
+   "layerId": "#b-ms-contextBar",
+   "name": "콘텍스트바",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "107450:160720",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-canvasControlBar",
+   "layerId": "#b-ms-canvasControlBar",
+   "name": "Canvas Contrl Bar",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "107450:161013",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-body",
+   "layerId": "#b-ms-body",
+   "name": "본문",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "107450:161131",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-actionBar",
+   "layerId": "#b-ms-actionBar",
+   "name": "액션바",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "107450:161205",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-ms-sideNavigationBar",
+   "layerId": "#b-ms-sideNavigationBar",
+   "name": "사이드네비게이션바",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "107450:161240",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "ms-bottom-sheet",
+   "layerId": null,
+   "name": "바텀시트",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153842",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "ui-comp-bottom-sheet"
+   ],
+   "notes": []
+  },
+  {
+   "id": "ms-side-navigation",
+   "layerId": null,
+   "name": "사이드내비게이션바",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153856",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "layout-mobile"
+   ],
+   "notes": []
+  },
+  {
+   "id": "ms-file-upload",
+   "layerId": null,
+   "name": "파일 업로드",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153884",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "form-file-upload"
+   ],
+   "notes": []
+  },
+  {
+   "id": "ms-input",
+   "layerId": null,
+   "name": "입력",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153978",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "ms-table-common",
+   "layerId": null,
+   "name": "모바일 테이블 블록 공통 정의필요",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153870",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [],
+   "notes": []
+  },
+  {
+   "id": "ms-table-fullview",
+   "layerId": null,
+   "name": "모바일 테이블 전체보기",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153950",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "grid-fullview"
+   ],
+   "notes": []
+  },
+  {
+   "id": "ms-virtual-keyboard",
+   "layerId": null,
+   "name": "가상 키보드",
+   "group": "Mobile Shell",
+   "status": "tbd",
+   "isNew": false,
+   "nodeId": "125202:153964",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "ui-comp-autocomplete-osk"
+   ],
+   "notes": []
+  },
+  {
+   "id": "address-search",
+   "layerId": null,
+   "name": "주소찾기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107591:34874",
+   "images": [
+    {
+     "file": "address-search.webp",
+     "w": 806,
+     "h": 1243,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-popFixed"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-modal",
+    "c-badge",
+    "c-button",
+    "c-text-field",
+    "c-divider",
+    "c-label"
+   ],
+   "docs": [
+    "std-address"
+   ],
+   "notes": []
+  },
+  {
+   "id": "file-upload",
+   "layerId": null,
+   "name": "파일 업로드 하기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "107591:32885",
+   "images": [
+    {
+     "file": "file-upload.webp",
+     "w": 1046,
+     "h": 2710,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-popFixed",
+    "b-ps-sidePanel"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-modal",
+    "c-badge",
+    "c-button",
+    "c-scrollbar",
+    "c-tag",
+    "c-progress-bar",
+    "c-accordion"
+   ],
+   "docs": [
+    "form-file-upload"
+   ],
+   "notes": []
+  },
+  {
+   "id": "excel-upload",
+   "layerId": null,
+   "name": "엑셀 업로드하기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107591:32281",
+   "images": [
+    {
+     "file": "excel-upload.webp",
+     "w": 806,
+     "h": 2679,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-popFixed",
+    "b-ps-action",
+    "b-ps-statusBar"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-modal",
+    "c-badge",
+    "c-button",
+    "c-label",
+    "c-radio",
+    "c-text-field",
+    "c-progress-bar",
+    "c-filter-chip",
+    "c-table-cell",
+    "c-pagination"
+   ],
+   "docs": [
+    "grid-excel-upload"
+   ],
+   "notes": []
+  },
+  {
+   "id": "file-download",
+   "layerId": null,
+   "name": "파일 다운로드하기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107790:152570",
+   "images": [
+    {
+     "file": "file-download.webp",
+     "w": 1004,
+     "h": 3023,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-popFixed"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-modal",
+    "c-badge",
+    "c-button",
+    "c-select",
+    "c-label",
+    "c-divider",
+    "c-password-field",
+    "c-switch",
+    "c-radio"
+   ],
+   "docs": [
+    "std-file-download"
+   ],
+   "notes": []
+  },
+  {
+   "id": "text-search",
+   "layerId": null,
+   "name": "컨텐트 텍스트 검색",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105362:32915",
+   "images": [
+    {
+     "file": "text-search.webp",
+     "w": 655,
+     "h": 339,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "TB-ps-textSearch"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-search-field",
+    "c-button",
+    "c-divider"
+   ],
+   "docs": [
+    "std-text-search"
+   ],
+   "notes": []
+  },
+  {
+   "id": "value-find",
+   "layerId": null,
+   "name": "값 찾아 입력하기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125061:197437",
+   "images": [
+    {
+     "file": "value-find.webp",
+     "w": 2071,
+     "h": 2411,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-popFixed",
+    "b-ps-search",
+    "b-ps-statusBar"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-search-field",
+    "c-label",
+    "c-button",
+    "c-divider",
+    "c-modal",
+    "c-badge",
+    "c-text-field",
+    "c-scrollbar",
+    "c-pagination",
+    "c-select",
+    "c-text-area"
+   ],
+   "docs": [
+    "std-value-find"
+   ],
+   "notes": []
+  },
+  {
+   "id": "table-fullview",
+   "layerId": null,
+   "name": "테이블 전체보기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125720:68011",
+   "images": [
+    {
+     "file": "table-fullview.webp",
+     "w": 1366,
+     "h": 1155,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "TB-ps-FullView",
+    "b-ps-utility",
+    "b-ps-statusBar"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-modal",
+    "c-badge",
+    "c-button",
+    "c-select",
+    "c-search-field",
+    "c-scrollbar",
+    "c-pagination"
+   ],
+   "docs": [
+    "grid-fullview"
+   ],
+   "notes": []
+  },
+  {
+   "id": "value-copy",
+   "layerId": null,
+   "name": "값 복사하기",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125202:213388",
+   "images": [
+    {
+     "file": "value-copy.webp",
+     "w": 343,
+     "h": 600,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-toast"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-helper-text",
+    "c-toast"
+   ],
+   "docs": [
+    "std-value-copy"
+   ],
+   "notes": []
+  },
+  {
+   "id": "step-search",
+   "layerId": null,
+   "name": "단계별 조회조건 지정",
+   "group": "패턴 › 표준기능",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "107591:35425",
+   "images": [
+    {
+     "file": "step-search.webp",
+     "w": 738,
+     "h": 870,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "b-ps-sidePanel"
+   ],
+   "sb": [
+    "sidepanel_search",
+    "search_assist"
+   ],
+   "ds": [],
+   "components": [
+    "c-badge",
+    "c-accordion",
+    "c-search-field",
+    "c-button",
+    "c-pagination"
+   ],
+   "docs": [
+    "std-target-customer"
+   ],
+   "notes": []
+  },
+  {
+   "id": "autocomplete-keyboard",
+   "layerId": null,
+   "name": "자동완성.가상 키보드 대응",
+   "group": "패턴 › 편집",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125720:131903",
+   "images": [
+    {
+     "file": "autocomplete-keyboard.webp",
+     "w": 726,
+     "h": 896,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "TB-ps-searchPopup"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-search-field",
+    "c-tabs",
+    "c-divider",
+    "c-scrollbar"
+   ],
+   "docs": [
+    "ui-comp-autocomplete-osk"
+   ],
+   "notes": []
+  },
+  {
+   "id": "list",
+   "layerId": null,
+   "name": "리스트",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105362:31429",
+   "images": [
+    {
+     "file": "list.webp",
+     "w": 548,
+     "h": 1504,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-divider",
+    "c-badge"
+   ],
+   "docs": [
+    "ui-comp-list"
+   ],
+   "notes": []
+  },
+  {
+   "id": "container",
+   "layerId": null,
+   "name": "컨테이너",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "105362:31647",
+   "images": [
+    {
+     "file": "container.webp",
+     "w": 548,
+     "h": 2605,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-badge",
+    "c-checkbox",
+    "c-accordion",
+    "c-switch",
+    "c-filter-chip"
+   ],
+   "docs": [
+    "ui-comp-container"
+   ],
+   "notes": []
+  },
+  {
+   "id": "graph",
+   "layerId": null,
+   "name": "그래프",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105362:56352",
+   "images": [
+    {
+     "file": "graph.webp",
+     "w": 354,
+     "h": 1332,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-filter-chip"
+   ],
+   "docs": [
+    "ui-comp-graph"
+   ],
+   "notes": []
+  },
+  {
+   "id": "special-input",
+   "layerId": null,
+   "name": "입력 > 특이데이터입력",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105667:29919",
+   "images": [
+    {
+     "file": "special-input.webp",
+     "w": 1419,
+     "h": 992,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "form_input_transfer"
+   ],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-label",
+    "c-text-field",
+    "c-table-cell",
+    "c-badge"
+   ],
+   "docs": [
+    "ui-comp-input-extended"
+   ],
+   "notes": []
+  },
+  {
+   "id": "column-setting",
+   "layerId": null,
+   "name": "테이블 > 칼럼 표시 설정",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125202:212758",
+   "images": [
+    {
+     "file": "column-setting.webp",
+     "w": 331,
+     "h": 495,
+     "caption": ""
+    }
+   ],
+   "inner": [
+    "TB-ps-column"
+   ],
+   "sb": [],
+   "ds": [],
+   "components": [
+    "c-checkbox",
+    "c-divider",
+    "c-scrollbar",
+    "c-button"
+   ],
+   "docs": [
+    "ui-comp-table"
+   ],
+   "notes": []
+  },
+  {
+   "id": "feedback",
+   "layerId": null,
+   "name": "피드백.알림",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105362:31918",
+   "images": [
+    {
+     "file": "feedback.webp",
+     "w": 548,
+     "h": 893,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "c-progress-bar"
+   ],
+   "components": [],
+   "docs": [
+    "ui-comp-feedback"
+   ],
+   "notes": []
+  },
+  {
+   "id": "pagination-short",
+   "layerId": null,
+   "name": "페이지네이션 (축약형)",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125182:152792",
+   "images": [
+    {
+     "file": "pagination-short.webp",
+     "w": 396,
+     "h": 154,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "c-pagination"
+   ],
+   "components": [],
+   "docs": [
+    "ui-comp-pagination"
+   ],
+   "notes": []
+  },
+  {
+   "id": "divider",
+   "layerId": null,
+   "name": "구분선",
+   "group": "컴포넌트",
+   "status": "ready",
+   "isNew": true,
+   "nodeId": "125720:70117",
+   "images": [
+    {
+     "file": "divider.webp",
+     "w": 1322,
+     "h": 813,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "c-divider"
+   ],
+   "components": [
+    "c-badge"
+   ],
+   "docs": [
+    "ui-comp-divider"
+   ],
+   "notes": []
+  },
+  {
+   "id": "split-block",
+   "layerId": null,
+   "name": "일반형 화면 블록 > 컨텐트 블록 > 분할 블록",
+   "group": "블록",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "105362:32208",
+   "images": [
+    {
+     "file": "split-block.webp",
+     "w": 1418,
+     "h": 2604,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [
+    "layout_form_split"
+   ],
+   "ds": [],
+   "components": [
+    "c-button",
+    "c-text-field",
+    "c-label",
+    "c-scrollbar",
+    "c-filter-chip",
+    "c-text-area",
+    "c-helper-text"
+   ],
+   "docs": [
+    "mod-split-content"
+   ],
+   "notes": []
+  },
+  {
+   "id": "table-header",
+   "layerId": null,
+   "name": "테이블 - 헤더",
+   "group": "임시 · ID 미정",
+   "status": "ready",
+   "isNew": false,
+   "nodeId": "125202:212184",
+   "images": [
+    {
+     "file": "table-header.webp",
+     "w": 540,
+     "h": 673,
+     "caption": ""
+    }
+   ],
+   "inner": [],
+   "sb": [],
+   "ds": [
+    "c-table-header"
+   ],
+   "components": [],
+   "docs": [
+    "ui-comp-table"
+   ],
+   "notes": [
+    "컴포넌트 리스트에 존재. 추가 수록 필요"
+   ]
+  },
+  {
+   "id": "widget-board",
+   "layerId": null,
+   "name": "위젯 보드 블록",
+   "group": "임시 · ID 미정",
+   "status": "todo",
+   "isNew": false,
+   "nodeId": "125202:213362",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "widget-board"
+   ],
+   "notes": []
+  },
+  {
+   "id": "home-block",
+   "layerId": null,
+   "name": "홈 전용 블록",
+   "group": "임시 · ID 미정",
+   "status": "todo",
+   "isNew": false,
+   "nodeId": "125202:213290",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "home-comp"
+   ],
+   "notes": []
+  },
+  {
+   "id": "utility-popup-tmp",
+   "layerId": null,
+   "name": "유틸리티 팝업",
+   "group": "임시 · ID 미정",
+   "status": "todo",
+   "isNew": false,
+   "nodeId": "125202:213375",
+   "images": [],
+   "inner": [],
+   "sb": [],
+   "ds": [],
+   "components": [],
+   "docs": [
+    "utility-popup"
+   ],
+   "notes": []
+  }
+ ]
+}

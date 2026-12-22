@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
+import { LayerIds } from './SbBlockListPage';
 import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
@@ -835,6 +836,7 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
         </>
       ) : null}
       <h2 className="sec-n">개발 정보</h2>
+      <LayerIds code={p.id} />
       <h3>DS라이브러리 연결</h3>
       <dl className="kv">
         <dt>바탕 DS</dt>
