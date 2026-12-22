@@ -988,7 +988,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .layout.wide .sbm-id { min-width: 110px; }
 .sbm-short { font-weight: 600; color: var(--fg); }
 .sbm-altc { margin-left: 6px; font-size: 12px; }
-.sbm-howto { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); font-size: 14px; max-width: 120ch; }
+.sbm-howto { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); font-size: 14px; }
 .sbm-howto-t { margin: 0 0 6px; font-weight: 600; }
 .sbm-howto ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 /* SB 블록: 상태 그림 · 직접 해보기 전환 */
