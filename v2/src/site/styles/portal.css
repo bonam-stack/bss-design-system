@@ -1540,3 +1540,12 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 }
 /* 가이드 '→ 대신 쓸 것' 글: 한 줄 고정(nowrap)이라 좁은 폭(1280)에서 본문 칸 밖으로 나가 가로 스크롤이 생겼음 → 줄바꿈 허용 */
 .gd-alt { white-space: normal; }
+/* 조절 칸: 글 입력 칸이 회색 바탕 · 투명 테두리라 판과 구분이 안 됐음 → 고르기 칸과 같은 흰 바탕 + 가는 테두리.
+   꺼진 토글도 회색 바탕이라 판에 묻혔음 → 흰 바탕 + 진한 테두리, 손잡이는 회색(켜면 흰색) */
+.ctl2-text { background: var(--color-bg-base); border-color: var(--color-border-neutral-muted); }
+.ctl2-text:hover { border-color: var(--color-border-neutral-stronger); }
+.ctl2-text::placeholder { color: var(--color-fg-neutral-muted-default); }
+.ctl2-toggle { background: var(--color-bg-base); border-color: var(--color-border-neutral-strong); }
+.ctl2-toggle:hover { border-color: var(--color-border-neutral-stronger); }
+.ctl2-toggle i { background: var(--color-border-neutral-stronger); box-shadow: none; }
+.ctl2-toggle[aria-checked='true'] i { background: var(--color-bg-base); }
