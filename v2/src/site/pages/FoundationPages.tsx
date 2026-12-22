@@ -192,7 +192,8 @@ export function TypographyPage() {
   );
 }
 
-const COLL = ['Semantic', 'Component', 'Primitive'] as const;
+// 층 칩: 전체 → 계층 순서(Primitive 원값 → Semantic 용도 → Component 컴포넌트별)
+const COLL = ['Primitive', 'Semantic', 'Component'] as const;
 
 export function TokensPage() {
   const { can } = usePortal();
@@ -200,7 +201,7 @@ export function TokensPage() {
   const liveBy = new Map(ALL.map((t) => [t.name, t]));
   // 왼쪽 DS라이브러리 검색에서 넘어오면 그 검색어로, 층은 전체에서 찾는다
   const [handed] = useState(() => takeSearch('tokens'));
-  const [coll, setColl] = useState<string>(handed ? '' : 'Semantic');
+  const [coll, setColl] = useState<string>('');
   const [q, setQ] = useState(handed);
   const [comp, setComp] = useState('');
   const query = q.trim().toLowerCase();
@@ -223,14 +224,14 @@ export function TokensPage() {
       {can('token') ? <TokenEditor /> : null}
       <div className="toolbar">
         <div className="seg" role="group" aria-label="토큰 층">
+          <button aria-pressed={coll === ''} onClick={() => setColl('')}>
+            전체
+          </button>
           {COLL.map((c) => (
             <button key={c} aria-pressed={coll === c} onClick={() => setColl(c)}>
               {c} {count(c)}
             </button>
           ))}
-          <button aria-pressed={coll === ''} onClick={() => setColl('')}>
-            전체
-          </button>
         </div>
         {coll === 'Component' ? (
           <select className="in-sm" aria-label="컴포넌트" value={comp} onChange={(e) => setComp(e.target.value)}>
