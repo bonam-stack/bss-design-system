@@ -1234,3 +1234,14 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .toc .toc-n { font-weight: 500; }
   .studio-panel .toc button { line-height: 20px; }
 }
+
+/* ---------- 왼쪽 목록: 머리 돋보기 단추 · 아래 고정 펼치기/접기 (2026-12-22) ----------
+   시안 7-2 P-13(업무 목록 검색 = 머리 돋보기 단추 하나, 누르면 칸이 열리고 초점). 펼치기 · 접기는 목록 맨 아래에 붙여 둔다.
+   목록이 짧아도 아래 끝(목록 칸 아래 테두리)에 놓이게 목록 칸을 세로 흐름으로 */
+@media (min-width: 861px) {
+  .sidebar { display: flex; flex-direction: column; }
+  .sidebar > * { flex: none; }
+  .sidebar .nav-head { min-height: 28px; }
+  .sidebar .nav-foot { position: sticky; bottom: calc(-1 * var(--space-24)); z-index: 1; margin: auto -12px calc(-1 * var(--space-24)); padding: var(--space-8) 12px; justify-content: flex-end; gap: 0; border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); background: var(--color-bg-base); }
+  .sidebar .nav-search.q ~ .nav-foot { display: none; }
+}

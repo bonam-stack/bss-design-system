@@ -1,7 +1,7 @@
 // 디자인 포털 (BSS SB Studio의 1뎁스 메뉴). 위쪽 1줄 = Studio 1뎁스 메뉴, 2줄 = 포털 2뎁스 탭(DS라이브러리 · SB라이브러리 · 거버넌스 · Workboard), 왼쪽 = 3뎁스 → 문서.
 // 누구에게나 같은 문서와 "Workboard"가 보이고, 역할(SB Studio 계정에서 받음)에 따라 작업 메뉴와 문서 안 편집 칸이 켜진다.
 // 작업 메뉴: UX 담당자 = UX 편집, DS 담당자 = DS 작업, 관리자 = 관리자.
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import * as P from './portal/store';
 import type { Role } from './portal/store';
@@ -9,7 +9,7 @@ import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
 import { Icon } from '../ds/shared';
-import { SearchField } from '../ds';
+import { Button, SearchField } from '../ds';
 import { sbBlockType, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
@@ -357,32 +357,42 @@ const handoff = (page: 'tokens' | 'icons', q: string) => {
 };
 const norm = (s: unknown) => String(s ?? '').toLowerCase().replace(/\s+/g, ' ');
 
-/** DS라이브러리 검색: 문서(이름 · 한글명 · 코드 · 설명 · 묶음) · 아이콘 · 토큰 */
-function LibSearch({ items, route, children }: { items: NavItem[]; route: string; children: ReactNode }) {
-  const [q, setQ] = useState(() => {
-    try {
-      return sessionStorage.getItem('bss-ds-v2.lib-q') || '';
-    } catch {
-      return '';
-    }
-  });
+const LIB_Q = 'bss-ds-v2.lib-q';
+const savedLibQ = () => {
+  try {
+    return sessionStorage.getItem(LIB_Q) || '';
+  } catch {
+    return '';
+  }
+};
+
+/** DS라이브러리 검색: 문서(이름 · 한글명 · 코드 · 설명 · 묶음) · 아이콘 · 토큰.
+ *  시안 7-2 P-13(업무 목록 검색)과 같은 틀: 칸은 목록 머리 돋보기 단추로 열고 닫는다. 열면 칸에 초점, 닫으면 검색어를 비운다 */
+function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: { items: NavItem[]; route: string; open: boolean; focusKey: number; onOpen: () => void; onClose: (refocus: boolean) => void; children: ReactNode }) {
+  const [q, setQ] = useState(savedLibQ);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try {
-      sessionStorage.setItem('bss-ds-v2.lib-q', q);
+      sessionStorage.setItem(LIB_Q, q);
     } catch {}
   }, [q]);
-  // '/' 키로 검색칸에 (입력 중이 아닐 때)
+  useEffect(() => {
+    if (!open) setQ('');
+  }, [open]);
+  useEffect(() => {
+    if (focusKey) box.current?.querySelector('input')?.focus();
+  }, [focusKey]);
+  // '/' 키로 검색칸을 열고 초점 (입력 중이 아닐 때)
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
       e.preventDefault();
-      box.current?.querySelector('input')?.focus();
+      onOpen();
     };
     document.addEventListener('keydown', on);
     return () => document.removeEventListener('keydown', on);
-  }, []);
+  }, [onOpen]);
   const words = norm(q).trim().split(' ').filter(Boolean);
   const hit = (hay: string) => words.every((w) => hay.includes(w));
   const docs = words.length
@@ -404,23 +414,28 @@ function LibSearch({ items, route, children }: { items: NavItem[]; route: string
   const tokenHits = words.length ? Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
   const first = docs[0]?.it[0];
   return (
-    <div className="nav-search">
-      <div ref={box}>
-        <SearchField
-          size="medium"
-          width="100%"
-          placeholder="DS라이브러리 검색  /"
-          aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
-          value={q}
-          onChange={setQ}
-          onSearch={() => {
-            if (first) location.hash = `#${first}`;
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setQ('');
-          }}
-        />
-      </div>
+    <div className={`nav-search${words.length ? ' q' : ''}`}>
+      {open ? (
+        <div ref={box} id="nav-find">
+          <SearchField
+            size="medium"
+            width="100%"
+            placeholder="DS라이브러리 검색  /"
+            aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
+            value={q}
+            onChange={setQ}
+            onSearch={() => {
+              if (first) location.hash = `#${first}`;
+            }}
+            onKeyDown={(e) => {
+              // Esc: 검색어가 있으면 비우고, 비어 있으면 칸을 닫고 돋보기 단추로
+              if (e.key !== 'Escape') return;
+              if (q) setQ('');
+              else onClose(true);
+            }}
+          />
+        </div>
+      ) : null}
       {words.length ? (
         <div className="nav-results" aria-live="polite">
           <p className="nav-res-h">
@@ -479,6 +494,18 @@ export function SideNav({ route: here }: { route: string }) {
     if (want.some((k) => !open.has(k))) setOpen((o) => new Set([...o, ...want]));
   }, [route, cur]); // eslint-disable-line react-hooks/exhaustive-deps
   const allKeys = (gs: NavGroup[], path: string[]): string[] => gs.flatMap((g) => [keyOf([...path, g.label]), ...allKeys(g.groups, [...path, g.label])]);
+  // DS라이브러리 검색 칸: 머리 돋보기 단추로 열고 닫음. 남은 검색어가 있으면 열린 채로 시작
+  const [find, setFind] = useState(() => !!savedLibQ());
+  const [findFocus, setFindFocus] = useState(0);
+  const findBtn = useRef<HTMLButtonElement>(null);
+  const openFind = useCallback(() => {
+    setFind(true);
+    setFindFocus((n) => n + 1);
+  }, []);
+  const closeFind = useCallback((refocus: boolean) => {
+    setFind(false);
+    if (refocus) findBtn.current?.focus();
+  }, []);
   const toggle = (k: string) => setOpen((o) => {
     const n = new Set(o);
     if (n.has(k)) n.delete(k);
@@ -527,19 +554,25 @@ export function SideNav({ route: here }: { route: string }) {
       {/* 2뎁스는 위쪽 탭(PortalTabs). 왼쪽 목록은 고른 2뎁스의 3뎁스 묶음 → 문서만 */}
       <div className="nav-head">
         <div className="nav-title">{cur === 'home' ? '디자인 포털' : label}</div>
-        {groups.length ? (
-          <div className="nav-all">
-            <button type="button" title="목록 전체 펼침" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
-              펼치기 <Icon name="line/chevron-down" size={12} />
-            </button>
-            <button type="button" title="목록 전체 닫힘" onClick={() => setOpen(new Set())}>
-              접기 <Icon name="line/chevron-up" size={12} />
-            </button>
-          </div>
+        {/* 시안 7-2 P-13: 검색은 목록 머리 돋보기 단추 하나(DS Button iconPlain large · 열림 = 눌림 표시) — DS라이브러리 탭만 */}
+        {cur === 'dslib' ? (
+          <Button
+            ref={findBtn}
+            className="nav-find-btn"
+            type="iconPlain"
+            size="large"
+            icon="line/search"
+            label="DS라이브러리 검색 (/)"
+            title="DS라이브러리 검색 (/)"
+            aria-expanded={find}
+            aria-controls="nav-find"
+            state={find ? 'pressed' : undefined}
+            onClick={() => (find ? closeFind(false) : openFind())}
+          />
         ) : null}
       </div>
       {cur === 'dslib' ? (
-        <LibSearch items={items} route={route}>
+        <LibSearch items={items} route={route} open={find} focusKey={findFocus} onOpen={openFind} onClose={closeFind}>
           {top.map(link)}
           {groups.map((g) => group(g, [g.label], 0))}
         </LibSearch>
@@ -549,6 +582,17 @@ export function SideNav({ route: here }: { route: string }) {
           {groups.map((g) => group(g, [g.label], 0))}
         </>
       )}
+      {/* 목록 전체 펼치기 · 접기: 목록 맨 아래에 고정 (검색 결과를 보는 동안은 숨김) */}
+      {groups.length ? (
+        <div className="nav-all nav-foot">
+          <button type="button" title="목록 전체 펼침" onClick={() => setOpen(new Set(allKeys(groups, [])))}>
+            펼치기 <Icon name="line/chevron-down" size={12} />
+          </button>
+          <button type="button" title="목록 전체 닫힘" onClick={() => setOpen(new Set())}>
+            접기 <Icon name="line/chevron-up" size={12} />
+          </button>
+        </div>
+      ) : null}
     </>
   );
 }
