@@ -1620,3 +1620,8 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   /* 36 게시 정보 줄: caption-12-400, 위 48 */
   .studio-panel .content p.updated { margin-top: var(--doc-section-top); font: var(--font-caption-12-400); }
 }
+/* 조절 칸 고르기 = DS Select (꺾쇠 · 테두리는 DS Select가 그림: 예전 select용 꺾쇠는 숨김) */
+.ctl2-select--ds { display: flex; }
+.ctl2-select--ds::after { content: none; }
+/* 글 입력 칸 글자도 DS Select(small) 글자와 같게 */
+.ctl2-text { font: var(--font-label-14-400); }

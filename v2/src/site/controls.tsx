@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon } from '../ds/shared';
+import { Select } from '../ds/components/Select';
 import { icons } from './data';
 
 /** 아이콘 이름 (Icon name과 같은 꼴: line/search) */
@@ -24,14 +25,10 @@ export function CtlRow({ name, hint, children, wide, sub = 0 }: { name: string; 
 export function CtlSelect({ sub, name, value, options, onChange }: { sub?: number; name: string; value: string; options: string[]; onChange: (v: string) => void }) {
   return (
     <CtlRow name={name} sub={sub}>
-      <span className="ctl2-select">
-        <select aria-label={name} value={value} onChange={(e) => onChange(e.target.value)}>
-          {options.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
+      {/* 브라우저 기본 select는 펼치면 OS 메뉴(맥: 파란 줄)로 그려진다 → 스튜디오 공통 셀렉트 규칙(Y-113 · Y-118)대로 DS Select:
+          목록 모양 · 키보드(방향키 · Enter · Esc)는 DS Select 그대로, 목록은 화면 맨 위 층에 칸 바로 아래 · 칸 폭으로 */}
+      <span className="ctl2-select ctl2-select--ds">
+        <Select aria-label={name} size="small" width="100%" minWidth={0} portal value={value} onChange={onChange} options={options} />
       </span>
     </CtlRow>
   );
