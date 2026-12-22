@@ -1,0 +1,186 @@
+{
+  "$description": "SB 블록 정책이 DS라이브러리(컴포넌트 · 블록) · UX 패턴 가이드와 다른 곳. SB라이브러리는 기획자가 쓴 스펙이라 DS와 다를 수 있어, 확인용으로 그 블록 문서(개발 정보 › DS · UX 패턴과 다른 점)에 표시만 한다. SB 원문은 고치지 않는다. level: conflict(둘 다 지킬 수 없음) · check(확인 필요). 인용(quote)은 원문 그대로이며 v2/scripts/check/sbcheck.mjs가 원문에 있는지 확인한다(원문이 바뀌면 다시 점검). kind: spec(SB 블록 스펙 sb-patterns-full) · desc(SB 디스크립션) · comp(DS 컴포넌트 component.json · guide.json) · block(DS 블록 catalog.json) · ux(UX 패턴 가이드 문서) · fact(확인한 사실, 인용 아님)",
+  "blocks": {
+    "search_assist": {
+      "checked": "2026-12-22",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "필수 칸이 비었을 때: 조회 버튼 잠금 ↔ 눌러서 인라인 오류",
+          "sb": [
+            { "kind": "spec", "code": "search_assist", "quote": "조회: 대상 필드가 비어 있으면 해당 필드를 invalid:true, showHelperText:true로 바꿔" },
+            { "kind": "desc", "code": "search_assist", "quote": "[조회] → 기본값은 활성이며, 오류 문구 노출 여부와 관계없이 위치와 활성 상태를 유지한다." }
+          ],
+          "ds": [
+            { "kind": "block", "code": "b-search-general", "quote": "조회 버튼 비활성" },
+            { "kind": "ux", "code": "resp-form-validation", "quote": "필수가 비어 있으면 CTA를 잠그고" },
+            { "kind": "ux", "code": "resp-form-validation", "quote": "빈 필수 항목에 인라인 메시지를 달지 않습니다." },
+            { "kind": "comp", "code": "button", "quote": "필수 항목이 비어 있거나 함께 고를 수 없는 조건을 동시에 골랐을 때 조회 · 저장 버튼을 비활성으로" }
+          ],
+          "why": "버튼이 잠겨 있으면 누를 수 없어, 누르면 뜨는 오류 문구가 생길 수 없습니다. DS · 가이드 안에서도 SearchField 가이드('비어 있는 필수 필드는 제출할 때 표시합니다')와 UX 조회조건 문서('오류는 해당 입력란에 인라인으로 표시합니다')는 SB 쪽이라 거버넌스에서 하나로 정해야 합니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "읽기 전용 값 표시 칸(textField)의 필수 · 오류 표시",
+          "sb": [
+            { "kind": "spec", "code": "search_assist", "quote": "textField: importance:required, state:readOnly" },
+            { "kind": "spec", "code": "search_assist", "quote": "오류 시 textField를 invalid:true, showHelperText:true로 두면" }
+          ],
+          "ds": [
+            { "kind": "comp", "code": "text-field", "quote": "Disabled·ReadOnly에서는 오류를 표시하지 않습니다." },
+            { "kind": "comp", "code": "text-field", "quote": "Required + ReadOnly는 필수 배경을 해제하고" },
+            { "kind": "comp", "code": "helper-text", "quote": "ReadOnly·Disabled이면 Error여도 기본 스타일을 유지합니다." }
+          ],
+          "why": "DS TextField는 읽기 전용이면 필수 배경 · 빨간 테두리 · 오류 색 도움말을 그리지 않습니다(DS 코드도 같음). 그래서 이 칸의 필수 · 오류는 화면에 보이지 않습니다.",
+          "hint": "고른 값을 보여 주는 DS 컴포넌트 LookupField는 필수 · 오류를 지원합니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "검색 칸(searchField) 입력 중 상태",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "입력 중에는 state:entered로 두고" }],
+          "ds": [{ "kind": "comp", "code": "search-field", "quote": "entered 값 입력 완료(포커스 없음, 값 있음)" }],
+          "why": "후보 목록이 떠 있는 동안은 칸에 포커스가 있어 DS의 entered(포커스 없음)와 맞지 않습니다. DS 기준으로는 입력 중 focus, 고른 뒤 entered입니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "버튼 값이 DS Button에 없음 (size:fixed · 아이콘 20)",
+          "sb": [
+            { "kind": "spec", "code": "search_assist", "quote": "type:text, appearance:base, size:fixed" },
+            { "kind": "spec", "code": "search_assist", "quote": "IconSlot.size:20" }
+          ],
+          "ds": [
+            { "kind": "comp", "code": "button", "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)" },
+            { "kind": "fact", "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음). 글자 버튼 아이콘은 16입니다(button-text-icon-size = size-icon-medium)." }
+          ],
+          "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. DS Button 가이드에도 예전 문구 'Text는 Fixed(20) 하나입니다.'가 남아 있어 DS 안에서도 어긋납니다. 같은 버튼 값이 search_input · search_select_target · search_multi_toggle · search_multi_wrap에도 있습니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "잠금 아이콘(lock)을 DS로 그릴 수 없음",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "값 앞에 아이콘 lock을 두어" }],
+          "ds": [{ "kind": "fact", "text": "DS 아이콘(v2/icons/svg)에 lock 아이콘이 없고, DS TextField에 값 앞 아이콘 칸이 없습니다." }],
+          "why": "지정할 속성도 아이콘도 없어 DS 컴포넌트만으로는 그릴 수 없습니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "잠그는 범위: 이어받은 값 전부 ↔ 고객만",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "업무세션에서 이어받은 값은 값 앞에 아이콘 lock을 두어 이 화면에서 바꿀 수 없는 값임을 알린다." }],
+          "ds": [
+            { "kind": "ux", "code": "std-target-customer", "quote": "업무세션에서 이어받은 고객은 바꿀 수 없습니다" },
+            { "kind": "spec", "code": "sidepanel_search", "quote": "업무세션에서 이어받은 고객은 이 패널에서 바꾸게 하지 않는다." }
+          ],
+          "why": "SB는 업무세션에서 받은 값(계약 · 주소 등) 전부를 잠그지만, 가이드와 사이드 패널 블록은 고객만 잠급니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "후보 목록의 연락처 마스킹 방식",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "홍*동 · 010-****-5678" }],
+          "ds": [
+            { "kind": "ux", "code": "resp-masking", "quote": "010-12**-5***" },
+            { "kind": "ux", "code": "resp-masking", "quote": "다른 화면은 `010-****-5678`로 마스킹하면 두 화면을 합쳐 전체 번호를 알 수 있습니다." }
+          ],
+          "why": "SB 예시는 가이드가 '하지 말라'고 든 바로 그 방식입니다. 가이드의 연락처(무선) 방식은 010-12**-5***입니다. 이름 '홍*동'은 가이드와 맞습니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "필수 칸이 둘인데, 필수 2개 이상이면 다른 블록을 쓰라고 함",
+          "sb": [
+            { "kind": "spec", "code": "search_assist", "quote": "searchField: importance:required" },
+            { "kind": "spec", "code": "search_assist", "quote": "textField: importance:required" }
+          ],
+          "ds": [
+            { "kind": "spec", "code": "search_assist", "quote": "필수 조건이 2개 이상이면 search_multi_toggle 또는 search_multi_wrap을 쓰고" },
+            { "kind": "spec", "code": "search_multi_toggle", "quote": "필수 조건이 1개 이하이면 search_input·search_select·search_select_target·search_assist 중" }
+          ],
+          "why": "필드 구성은 검색 칸 · 값 표시 칸 둘 다 필수인데, 같은 문서와 search_multi_toggle은 필수가 2개 이상이면 다른 블록을 쓰라고 합니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "상품 · 조직은 어느 블록이 맡는가",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "고객·계약·주소·상품처럼 검색해서 찾아야 하거나" }],
+          "ds": [
+            { "kind": "spec", "code": "search_select_target", "quote": "조직·매장·상품처럼 정해진 목록에서 업무 대상을 고르는" },
+            { "kind": "ux", "code": "search-conditions", "quote": "조직 · 코드처럼 정해진 데이터에서 조건을 더 주어 찾아야 하는 값은" }
+          ],
+          "why": "상품을 두 SB 블록이 각자 맡고, 조직은 SB(search_select_target, 연쇄 select)와 가이드(값 찾아 입력하기)가 다르게 보냅니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "여러 건을 확정했을 때 요약 형식",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "서울시 강남구 외 2건" }],
+          "ds": [
+            { "kind": "spec", "code": "sidepanel_search", "quote": "다건이면 \"{대상} N건\"으로 요약한다." },
+            { "kind": "ux", "code": "std-target-customer", "quote": "(예. 계약 3건)" }
+          ],
+          "why": "같은 확정 값을 SB는 '… 외 N건', 사이드 패널 블록과 가이드는 '{대상} N건'으로 적습니다."
+        },
+        {
+          "level": "conflict",
+          "topic": "다른 SB 블록의 공통 규칙이 이 블록의 레이어를 막음",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "후보 목록을 필드 바로 아래에 `absolute`" }],
+          "ds": [
+            { "kind": "spec", "code": "search_select_target", "quote": "search_assist 공통 문구" },
+            { "kind": "spec", "code": "search_select_target", "quote": "옵션 목록은 select state:open이 제공하는 최상위 레이어로만 표시하며 추가 레이어를 만들지 않는다." }
+          ],
+          "why": "search_select_target의 공통 규칙(search_assist 포함)은 select 레이어 말고 추가 레이어를 막는데, search_assist는 자동완성 목록과 사이드 패널로 이루어진 블록입니다."
+        },
+        {
+          "level": "check",
+          "topic": "후보 목록이 떠 있을 때 Enter",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "엔터키는 조회 버튼과 같은 동작이다" }],
+          "ds": [{ "kind": "ux", "code": "std-value-find", "quote": "위 · 아래 방향키로 후보를 옮기고 `Enter`로 고릅니다." }],
+          "why": "후보가 떠 있을 때 Enter가 후보 선택인지 조회인지 SB에 없습니다(직접 해보기 데모는 후보 선택을 먼저 합니다)."
+        },
+        {
+          "level": "check",
+          "topic": "후보에서 입력한 글자와 일치하는 구간 표시",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "각 후보는 좌측 정렬된 단순 텍스트 한 줄이다" }],
+          "ds": [{ "kind": "ux", "code": "ui-comp-input", "quote": "후보에서 입력한 글자와 일치하는 구간을 구분하여 표시합니다." }],
+          "why": "SB는 단순 텍스트, 가이드는 일치 구간 구분 표시입니다."
+        },
+        {
+          "level": "check",
+          "topic": "값 표시 칸 폭: 내용 길이 ↔ 고정 폭",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "textField는 값·플레이스홀더 길이에 맞춘다" }],
+          "ds": [{ "kind": "comp", "code": "text-field", "quote": "기본 너비 200px" }],
+          "why": "값에 따라 폭이 바뀌는지, DS 고정형(기본 200 · 최소 120 · 최대 400)인지 정해야 합니다."
+        },
+        {
+          "level": "check",
+          "topic": "조회 · 초기화 버튼의 세로 위치",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "입력 컨트롤 줄의 세로 위치(`self-start`)를 유지한다" }],
+          "ds": [{ "kind": "ux", "code": "search-conditions", "quote": "조회·초기화 버튼은 블록 우하단(오른쪽 끝, 마지막 줄 기준 하단)에 정렬합니다." }],
+          "why": "오류 문구로 높이가 늘었을 때 버튼을 위에 둘지 아래에 둘지 해석이 갈립니다."
+        },
+        {
+          "level": "check",
+          "topic": "아이콘만 있는 '검색 패널 열기' 버튼",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20 (패널 열기 버튼)" }],
+          "ds": [{ "kind": "comp", "code": "button", "quote": "더보기 · 추가 · 초기화 · 닫기 · 다운로드 · 업로드 · 찾기 · 복사 여덟만 라벨 없이 아이콘만 쓰며" }],
+          "why": "'검색 패널 열기'를 '찾기'로 볼지 정해야 합니다."
+        },
+        {
+          "level": "check",
+          "topic": "초기화 버튼을 Danger로 볼지",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "초기화: button type:text, appearance:base" }],
+          "ds": [{ "kind": "comp", "code": "button", "quote": "삭제·해지·초기화·탈퇴처럼 되돌릴 수 없는 파괴적 행동에만 씁니다." }],
+          "why": "조회조건 초기화는 되돌릴 수 있어 Danger가 아니라고 보는 게 자연스럽지만, DS 문구만 보면 초기화가 Danger에 들어 있습니다."
+        },
+        {
+          "level": "check",
+          "topic": "선택 조건 펼치기가 필요한 화면",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "토글은 없다." }],
+          "ds": [{ "kind": "ux", "code": "search-conditions", "quote": "펼치기로 접어 둔 추가 조건" }],
+          "why": "필수 1개 + 선택 조건 펼치기가 필요한 화면은 search_assist(토글 없음)도 search_multi_toggle(필수 2개 이상)도 맞지 않습니다."
+        },
+        {
+          "level": "check",
+          "topic": "주소를 사이드 패널로 받는 것",
+          "sb": [{ "kind": "spec", "code": "search_assist", "quote": "고객·계약·주소·상품처럼 검색해서 찾아야 하거나" }],
+          "ds": [{ "kind": "ux", "code": "std-value-find", "quote": "주소를 받는 경우" }],
+          "why": "가이드(값 찾아 입력하기)는 주소를 받을 때 주소찾기를 쓰라고 합니다. 조회조건에서 주소를 고르는 것도 그 범위에 들어가는지 확인이 필요합니다."
+        }
+      ]
+    }
+  }
+}

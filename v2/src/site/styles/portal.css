@@ -1789,3 +1789,26 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .gd-dodont > .gd-dont { border-color: transparent; background: color-mix(in srgb, var(--color-bg-danger-faint) 50%, var(--color-bg-base)); }
   .studio-panel .content .gd-dodont code.rid { background: var(--color-bg-base); }
 }
+
+/* SB 블록 · DS · UX 패턴과 다른 점 (catalog/sb-ds-check.json). 확인용 표시 — 제목 아래 한 줄 + 개발 정보 › 목록 */
+.sbp-diffbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin: 0 0 var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-medium); background: var(--color-bg-neutral-faint); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.sbp-diffbar > b { font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
+.sbp-diffbar .note { margin: 0; flex: 1 1 auto; min-width: 0; }
+.sbp-diffbar-go { margin-left: auto; }
+.content .sbd-lead { margin: 0 0 var(--space-12); }
+.sbd-legend { display: inline-flex; align-items: center; gap: var(--space-4); margin: var(--space-8) var(--space-16) 0 0; }
+.content ul.sbd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+.content .sbd-item { margin: 0; padding: var(--space-16) var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-medium); background: var(--color-bg-base); }
+.content .sbd-item.conflict { box-shadow: inset var(--border-width-thick) 0 0 var(--color-border-danger-strong); }
+.content .sbd-item.check { box-shadow: inset var(--border-width-thick) 0 0 var(--color-border-warning-strong); }
+.sbd-head { display: flex; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-12); }
+.sbd-head > b { font: var(--font-label-15-600); color: var(--color-fg-neutral-strong-default); }
+.content .sbd-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-8) var(--space-20); margin: 0; font: var(--font-body-14-400); }
+.sbd-grid dt { font: var(--font-label-13-500); color: var(--color-fg-neutral-muted-default); padding-top: var(--space-2); }
+.sbd-grid dd { margin: 0; min-width: 0; color: var(--color-fg-neutral-strong-default); }
+.content ul.sbd-refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.content ul.sbd-refs > li { margin: 0; }
+.sbd-refs q { quotes: '“' '”'; }
+.sbd-src { margin-left: var(--space-8); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
+.sbd-src::before { content: '— '; }
+.sbd-hint { display: block; margin-top: var(--space-4); color: var(--color-fg-neutral-muted-default); }

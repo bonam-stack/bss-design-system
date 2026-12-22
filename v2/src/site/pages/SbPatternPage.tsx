@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
-import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbPatterns, sbRoute } from '../sbp/data';
-import type { SbDescRow, SbPattern, SbSection } from '../sbp/data';
+import { descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbPatterns, sbRoute } from '../sbp/data';
+import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { LayerIds, MasterInfo, MasterPreview, mastersOf } from '../sbp/master';
@@ -205,6 +205,7 @@ export function SbPatternPage({ p }: { p: SbPattern }) {
           <span className="note">DS라이브러리에 아직 없어 미리보기에서 임시로 그렸습니다. 확인 필요</span>
         </p>
       ) : null}
+      <SbDiffBar id={p.id} />
       {views.length > 1 ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
           {views.map(([v, name]) => (
@@ -892,6 +893,7 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
           </>
         ) : null}
       </dl>
+      <SbDiffs id={p.id} />
       <MasterInfo code={p.id} />
       {p.guides?.length ? (
         <>
@@ -906,6 +908,102 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
           <SbUsedBy list={usedBy} />
         </>
       ) : null}
+    </>
+  );
+}
+
+/* DS · UX 패턴과 다른 점 — SB라이브러리는 기획자가 쓴 스펙이라 DS라이브러리(컴포넌트 · 블록) · UX 패턴 가이드와 다를 수 있다.
+   확인용으로 표시만 하고 SB 원문은 고치지 않는다(12-22 사용자). 데이터 catalog/sb-ds-check.json, 인용 원문 확인 scripts/check/sbcheck.mjs */
+const DIFF_ID = 'sb-diff';
+const DIFF_LEVEL = { conflict: { label: '충돌', tone: 'danger', desc: '둘 다 지킬 수 없음' }, check: { label: '확인', tone: 'warning', desc: '해석이 갈림 · 정해야 함' } } as const;
+const diffCount = (id: string) => {
+  const d = sbDiff(id);
+  return d ? { d, conflict: d.items.filter((x) => x.level === 'conflict').length, check: d.items.filter((x) => x.level === 'check').length } : null;
+};
+
+/** 제목 아래 한 줄: 다른 점 개수 → 누르면 개발 정보 › DS · UX 패턴과 다른 점으로 */
+function SbDiffBar({ id }: { id: string }) {
+  const n = diffCount(id);
+  if (!n) return null;
+  const go = () => document.getElementById(DIFF_ID)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  return (
+    <p className="sbp-diffbar">
+      <b>DS · UX 패턴과 다른 점</b>
+      {n.conflict ? <Badge type="basic" tone="danger" label={`충돌 ${n.conflict}`} /> : null}
+      {n.check ? <Badge type="basic" tone="warning" label={`확인 ${n.check}`} /> : null}
+      <span className="note">기획 스펙이 DS라이브러리 · UX 패턴 가이드와 다른 곳 · 확인용 표시 · 점검 {n.d.checked}</span>
+      <Button className="sbp-diffbar-go" type="text" appearance="accent" size="medium" label="보기" showTrailingIcon trailingIcon="line/chevron-down" onClick={go} />
+    </p>
+  );
+}
+
+/** 인용의 출처 이름 (DS · 가이드는 그 문서로 링크) */
+function DiffSrc({ r, self }: { r: SbDiffRef; self: string }) {
+  const code = r.code || '';
+  if (r.kind === 'spec' || r.kind === 'desc') {
+    const what = r.kind === 'spec' ? '스펙' : '디스크립션';
+    return code === self ? <>이 블록 {what}</> : <><SbLink id={code} /> {what}</>;
+  }
+  if (r.kind === 'comp' || r.kind === 'block') {
+    const it = P.item(r.kind === 'comp' ? `c-${code}` : code);
+    return <>{it ? <a href={`#${it.code}`}>{it.name}</a> : code} {r.kind === 'comp' ? '컴포넌트' : 'DS 블록'}</>;
+  }
+  if (r.kind === 'ux') {
+    const g = guideDoc(code);
+    return <>{g ? <a href={`#${guideRoute(code)}`}>{g.title}</a> : code} · UX 패턴 가이드</>;
+  }
+  return <>DS 확인</>;
+}
+
+function DiffRefs({ list, self }: { list: SbDiffRef[]; self: string }) {
+  return (
+    <ul className="sbd-refs">
+      {list.map((r, i) => (
+        <li key={i}>
+          {r.kind === 'fact' ? <span>{r.text}</span> : <q>{r.quote}</q>}
+          <span className="sbd-src">
+            <DiffSrc r={r} self={self} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 개발 정보 › DS · UX 패턴과 다른 점 */
+function SbDiffs({ id }: { id: string }) {
+  const n = diffCount(id);
+  if (!n) return null;
+  return (
+    <>
+      <h3 id={DIFF_ID}>DS · UX 패턴과 다른 점</h3>
+      <p className="note sbd-lead">
+        SB 블록 스펙은 기획자가 쓴 것이라 DS라이브러리 · UX 패턴 가이드와 다를 수 있습니다. 확인용 표시이며 SB 원문은 고치지 않습니다. 인용은 원문 그대로이고, 원문이 바뀌면 검사가 다시 점검하라고 알립니다.
+        <br />
+        {(['conflict', 'check'] as const).map((l) => (n[l] ? <span key={l} className="sbd-legend"><Badge type="basic" tone={DIFF_LEVEL[l].tone} label={`${DIFF_LEVEL[l].label} ${n[l]}`} /> {DIFF_LEVEL[l].desc}</span> : null))}
+        <span className="sbd-legend">점검 {n.d.checked}</span>
+      </p>
+      <ul className="sbd-list">
+        {n.d.items.map((it, i) => (
+          <li key={i} className={`sbd-item ${it.level}`}>
+            <div className="sbd-head">
+              <Badge type="basic" tone={DIFF_LEVEL[it.level].tone} label={DIFF_LEVEL[it.level].label} />
+              <b>{it.topic}</b>
+            </div>
+            <dl className="sbd-grid">
+              <dt>SB 블록</dt>
+              <dd><DiffRefs list={it.sb} self={id} /></dd>
+              <dt>DS · UX</dt>
+              <dd><DiffRefs list={it.ds} self={id} /></dd>
+              <dt>다른 점</dt>
+              <dd>
+                {it.why}
+                {it.hint ? <span className="sbd-hint">{it.hint}</span> : null}
+              </dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

@@ -4,6 +4,7 @@
 import indexJson from '../../../catalog/sb-patterns.json';
 import figmaJson from '../../../catalog/sb-blocks-figma.json';
 import mapJson from '../../../catalog/sb-ds-map.json';
+import diffJson from '../../../catalog/sb-ds-check.json';
 
 export interface SbPattern {
   id: string;
@@ -83,3 +84,21 @@ const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title', 'b-gnb'
 export const dsDescId = (code: string): string | null => DS_DESC[code] || null;
 /** 디스크립션을 Figma [#description]에 붙여 넣을 글로 (행마다 번호 · 제목 · 본문) */
 export const descText = (rows: SbDescRow[]) => rows.map((r) => `[@${r.num}]\n${r.title}\n${r.body}`).join('\n\n');
+
+/** SB 블록이 DS라이브러리 · UX 패턴 가이드와 다른 곳 (catalog/sb-ds-check.json). 확인용 표시만, SB 원문은 고치지 않음 */
+export interface SbDiffRef {
+  kind: 'spec' | 'desc' | 'comp' | 'block' | 'ux' | 'fact';
+  code?: string;
+  quote?: string;
+  text?: string;
+}
+export interface SbDiffItem {
+  level: 'conflict' | 'check';
+  topic: string;
+  sb: SbDiffRef[];
+  ds: SbDiffRef[];
+  why: string;
+  hint?: string;
+}
+const diffs = (diffJson as unknown as { blocks: Record<string, { checked: string; items: SbDiffItem[] }> }).blocks;
+export const sbDiff = (id: string) => diffs[id] || null;

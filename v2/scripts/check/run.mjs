@@ -4,6 +4,7 @@
 // 로컬에 미리 깔린 Chrome을 쓰려면 CHROME_PATH=/usr/bin/google-chrome
 import source from './source.mjs';
 import extract from './extract.mjs';
+import sbcheck from './sbcheck.mjs';
 import pages from './pages.mjs';
 import figmaCompare from './figma-compare.mjs';
 import codegen from './codegen.mjs';
@@ -14,6 +15,7 @@ const fast = process.argv.includes('--fast');
 let fails = 0;
 fails += source();
 fails += extract();
+fails += sbcheck();
 if (!fast) {
   const site = await serve();
   const b = await browser();
