@@ -1820,3 +1820,19 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbd-src { margin-left: var(--space-8); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
 .sbd-src::before { content: '— '; }
 .sbd-hint { display: block; margin-top: var(--space-4); color: var(--color-fg-neutral-muted-default); }
+/* SB 블록 인터랙션 정책 · 필수값 설정 · 컴포넌트 키 표 (sbp/BlockSpec.tsx) */
+table.data.sbp-pol { min-width: var(--size-720); font: var(--font-body-14-400); }
+table.data.sbp-pol td.sbp-keys-k { white-space: nowrap; font: var(--font-label-13-400); }
+table.data.sbp-pol td { vertical-align: top; }
+table.data.sbp-pol tr.more td { border-bottom-color: transparent; padding-bottom: var(--space-4); }
+.sbp-pol-t { white-space: nowrap; }
+.sbp-pol-t b { font: var(--font-label-14-500); margin-right: var(--space-4); }
+.sbp-pol-k { white-space: nowrap; }
+.sbp-pol-note { display: block; margin-top: var(--space-4); color: var(--color-fg-neutral-muted-default); font: var(--font-label-13-400); }
+ul.sbp-keys-v { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+ul.sbp-keys-v li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+ul.sbp-keys-v li .copy { font: var(--font-label-13-400); }
+ul.sbp-keys-v code { font: var(--font-label-13-400); }
+.sbp-keys-miss { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--color-fg-neutral-muted-default); font: var(--font-label-13-400); }
+.sbp-bj { margin-bottom: var(--space-16); }
+

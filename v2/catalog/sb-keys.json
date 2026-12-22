@@ -1,0 +1,7149 @@
+{
+ "$description": "SB 블록이 쓰는 DS 컴포넌트의 Figma 키 (scripts/build_sb_keys.mjs가 만든 파일, 손으로 고치지 않음). componentKey = 컴포넌트 세트 키, variants = 블록 스펙의 속성 조합과 맞는 변형 키(맞지 않으면 key null · miss). 원문이 바뀌면 다시 만든다(검사 sbcheck).",
+ "fileKey": "WcoI745J38TaON7iCKcutW",
+ "blocks": {
+  "layout_content_basic": [
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "Button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "Callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "FilterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "layout_content_columns": [
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "Button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "Callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "FilterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "layout_form_big": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939"
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786"
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "lookupField",
+    "ds": "c-lookup-field",
+    "title": "LookupField",
+    "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
+    "nodeId": "5168:16374"
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   }
+  ],
+  "layout_form_split": [
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095",
+    "variants": [
+     {
+      "spec": "최신 등록본 재사용",
+      "props": {
+       "type": "underline",
+       "size": "large"
+      },
+      "key": "35201af62332fa6e1b48f0135b06862d20407f77",
+      "nodeId": "7242:1096"
+     }
+    ]
+   },
+   {
+    "name": "steps",
+    "ds": "c-steps",
+    "title": "Steps",
+    "componentKey": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
+    "nodeId": "7885:17523",
+    "variants": [
+     {
+      "spec": "최신 등록본 재사용",
+      "props": {},
+      "key": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
+      "nodeId": "7885:17523"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "최신 등록본 재사용",
+      "props": {
+       "type": "basic",
+       "tone": "highlight",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "nodeId": "7275:531"
+     }
+    ]
+   },
+   {
+    "name": "Button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "FilterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "HelperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "Scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "TextArea",
+    "ds": "c-text-area",
+    "title": "TextArea",
+    "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
+    "nodeId": "4971:33462"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "layout_form_stack": [],
+  "contextbar_basic": [
+   {
+    "name": "breadcrumb",
+    "ds": "c-breadcrumb",
+    "title": "Breadcrumb",
+    "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
+    "nodeId": "8822:541"
+   },
+   {
+    "name": "Button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   }
+  ],
+  "contextbar_sub": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "breadcrumb",
+    "ds": "c-breadcrumb",
+    "title": "Breadcrumb",
+    "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
+    "nodeId": "8822:541"
+   }
+  ],
+  "page_title": [],
+  "page_callout": [
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80",
+    "variants": [
+     {
+      "spec": "tone별 인스턴스, layout",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   }
+  ],
+  "action_basic": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:square, appearance:secondary, size:medium, showLeadingIcon:true",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "secondary",
+       "state": "default"
+      },
+      "key": "c69bf27df031c713d5711459ec7fc9db2ab0b925",
+      "nodeId": "7225:1009"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "FilterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   }
+  ],
+  "action_bottom": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:square, appearance:secondary, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "large",
+       "appearance": "secondary",
+       "state": "default"
+      },
+      "key": "1172cbf221ec717b602266c2afc733082ba0937c",
+      "nodeId": "7225:1004"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:large, state:disabled, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "large",
+       "appearance": "primary",
+       "state": "disabled"
+      },
+      "key": "86fb6ba309d2f5d44f33c7c06512760c22309dcd",
+      "nodeId": "7225:984"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "large",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "1200e0cb1c5d438dbabedccbe037415eab0fd9f2",
+      "nodeId": "7225:924"
+     }
+    ]
+   }
+  ],
+  "form_input": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "importance:required, state:default, invalid:false, size:large",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "fbf7b1edf92bfc98f3949787ac1742783b988243",
+      "nodeId": "4971:32003"
+     },
+     {
+      "spec": "importance:required, state:default, invalid:false, size:medium",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "0794005429987209f976ee5a3c5642d8f4db36a9",
+      "nodeId": "4971:32009"
+     },
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "ece0538e4d93237ccf13b1f41ed2ff8be8797cec",
+      "nodeId": "4971:31874"
+     }
+    ]
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178",
+    "variants": [
+     {
+      "spec": "emphasis:subtle",
+      "props": {
+       "emphasis": "subtle"
+      },
+      "key": "0f9fcf11141d4bc5ee0f44e86f3d6b27752941ed",
+      "nodeId": "9944:174"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:required, state:selected, invalid:false, size:large",
+      "props": {
+       "importance": "required",
+       "state": "selected",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "7f975e26d73e36443e7e2581cbc0d937476df5c5",
+      "nodeId": "13892:2492"
+     },
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     },
+     {
+      "spec": "importance:none, state:selected, invalid:false, size:medium",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     }
+    ]
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939",
+    "variants": [
+     {
+      "spec": "mode:date, importance:required, state:default, invalid:false, size:large, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:small",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     },
+     {
+      "spec": "mode:date, importance:required, state:default, invalid:false, size:medium, _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:large, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:small",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     }
+    ]
+   },
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172",
+    "variants": [
+     {
+      "spec": "showBoundaryControls:true",
+      "props": {},
+      "key": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+      "nodeId": "4012:33172"
+     }
+    ]
+   },
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095",
+    "variants": [
+     {
+      "spec": "type:anchor, size:large",
+      "props": {
+       "type": "anchor",
+       "size": "large"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, tone:attention, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "attention",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "643059d1798829e7c2389c211addffd45419e8b9",
+      "nodeId": "7275:546"
+     }
+    ]
+   },
+   {
+    "name": "radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497",
+    "variants": [
+     {
+      "spec": "selection:unchecked, size:medium, state:default",
+      "props": {
+       "selection": "unchecked",
+       "size": "medium",
+       "state": "default"
+      },
+      "key": "52334cc70fdc0768331ee12379c1979a3ba75e8a",
+      "nodeId": "4971:31507"
+     },
+     {
+      "spec": "selection:checked, size:medium, state:default",
+      "props": {
+       "selection": "checked",
+       "size": "medium",
+       "state": "default"
+      },
+      "key": "2abc6e30ab0eaaf9ee21ebe5a66f7462472a5890",
+      "nodeId": "4971:31519"
+     }
+    ]
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890",
+    "variants": [
+     {
+      "spec": "selection:unchecked, size:medium, state:default",
+      "props": {
+       "selection": "unchecked",
+       "size": "medium",
+       "state": "default"
+      },
+      "key": "d757ac4cef5d0527880c3f7ed7bc9c72c90bbc25",
+      "nodeId": "2778:16899"
+     }
+    ]
+   }
+  ],
+  "form_input_transfer": [
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:checkbox, 담기는 쪽 본문 행의 선택 칸",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "담기는 쪽 본문 행의 칸",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "state:disabled",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "disabled"
+      },
+      "key": "fb2c6b073760ab39e4a0bfcc92326b414b69ef98",
+      "nodeId": "7225:1139"
+     },
+     {
+      "spec": "type:text, showLeadingIcon:true, state:default",
+      "props": {
+       "type": "text",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:none, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "b50936a56852df7d2ff43743723e8c3813862609",
+      "nodeId": "5168:15713"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "size:medium, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "ece0538e4d93237ccf13b1f41ed2ff8be8797cec",
+      "nodeId": "4971:31874"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "size:medium, 기본은 importance:none + state:selected, 필수 입력 칸은 importance:required + state:selected, 항목 목록이 열린 상태는 state:open",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     }
+    ]
+   }
+  ],
+  "form_preview": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:action, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "action",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "type:action"
+      ]
+     },
+     {
+      "spec": "type:action, appearance:primary, size:medium, state:default",
+      "props": {
+       "type": "action",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "type:action"
+      ]
+     },
+     {
+      "spec": "state:disabled",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "disabled"
+      },
+      "key": "fb2c6b073760ab39e4a0bfcc92326b414b69ef98",
+      "nodeId": "7225:1139"
+     },
+     {
+      "spec": "type:action, appearance:secondary, size:medium, state:default",
+      "props": {
+       "type": "action",
+       "size": "medium",
+       "appearance": "secondary",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "type:action"
+      ]
+     },
+     {
+      "spec": "type:inline, appearance:base, size:small",
+      "props": {
+       "type": "inline",
+       "size": "small",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "type:inline"
+      ]
+     },
+     {
+      "spec": "type:square, showTrailingIcon:true",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     }
+    ]
+   },
+   {
+    "name": "tableHeader",
+    "ds": "c-table-header",
+    "title": "TableHeader",
+    "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+    "nodeId": "5088:6298",
+    "variants": [
+     {
+      "spec": "content:text, align:left, showSecondLabel:false, showRequired:false",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     }
+    ]
+   },
+   {
+    "name": "tableCell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324",
+    "variants": [
+     {
+      "spec": "type:plain",
+      "props": {},
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+      "nodeId": "5220:1324"
+     }
+    ]
+   },
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80",
+    "variants": [
+     {
+      "spec": "성공·위험·주의 성격",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     }
+    ]
+   }
+  ],
+  "detail_info": [
+   {
+    "name": "dataItem",
+    "ds": null,
+    "componentKey": null
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786",
+    "variants": [
+     {
+      "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "listState": "collapsed"
+      },
+      "key": "161ed5824dae28a0c5aaa81255d29353332ed3b4",
+      "nodeId": "8544:2763"
+     },
+     {
+      "spec": "type:text, size:fixed, listState:expanded, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "listState": "expanded"
+      },
+      "key": "d34fe85eba769e5bb9795a2e78351156ad17f258",
+      "nodeId": "8544:2772"
+     }
+    ]
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931",
+    "variants": [
+     {
+      "spec": "type:solid, direction:vertical",
+      "props": {
+       "type": "solid",
+       "direction": "vertical"
+      },
+      "key": "70f4ed5a4bcc7b578fc4a3d8170b726b4e68f8dc",
+      "nodeId": "2376:267"
+     }
+    ]
+   }
+  ],
+  "search_assist": [
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:false, showSearchButton:true, showHelperText:false",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
+      "nodeId": "5168:15872"
+     },
+     {
+      "spec": "importance:required, size:medium, state:entered, invalid:false, showSearchButton:true, showHelperText:false",
+      "props": {
+       "importance": "required",
+       "state": "entered",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "020e7fcea390b67846a323d39beb748e52675cc4",
+      "nodeId": "13855:801"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true, showSearchButton:true, showHelperText:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "2e2507a3940326598f7daf96ef0f3f6c619e3e2f",
+      "nodeId": "12330:8715"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "importance:required, state:readOnly, invalid:false, size:medium, showHelperText:false",
+      "props": {
+       "importance": "required",
+       "state": "readOnly",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "238482a8999c822cf272b7c1621c6e87d42c6f6a",
+      "nodeId": "12196:8366"
+     },
+     {
+      "spec": "importance:required, state:readOnly, invalid:true, size:medium, showHelperText:true",
+      "props": {
+       "importance": "required",
+       "state": "readOnly",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "e9c3cce48ec809e2f78e3b84147bf396207a2c41",
+      "nodeId": "12196:8744"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   }
+  ],
+  "search_input": [
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:default",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
+      "nodeId": "5168:15872"
+     },
+     {
+      "spec": "state:entered",
+      "props": {
+       "importance": "none",
+       "state": "entered",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "29831a3509fdb59cf01e8f830c92e991544f0580",
+      "nodeId": "13855:697"
+     },
+     {
+      "spec": "state:error",
+      "props": {
+       "importance": "none",
+       "state": "error",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": null,
+      "miss": [
+       "state:error"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437",
+    "variants": [
+     {
+      "spec": "state:error",
+      "props": {
+       "state": "error"
+      },
+      "key": "df38527ec48ffd98d8413be361045a78ce90467d",
+      "nodeId": "2359:22438"
+     }
+    ]
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_multi_toggle": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:selected",
+      "props": {
+       "importance": "required",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "d334e3f6c24f9272623631f9f993072095d7967c",
+      "nodeId": "13892:2505"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "86bc3bf686bc983be9b1e9ca55ea484a6cf9f920",
+      "nodeId": "12292:135249"
+     },
+     {
+      "spec": "size:medium, state:selected",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     },
+     {
+      "spec": "size:medium, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437",
+    "variants": [
+     {
+      "spec": "state:error",
+      "props": {
+       "state": "error"
+      },
+      "key": "df38527ec48ffd98d8413be361045a78ce90467d",
+      "nodeId": "2359:22438"
+     }
+    ]
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786",
+    "variants": [
+     {
+      "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "listState": "collapsed"
+      },
+      "key": "161ed5824dae28a0c5aaa81255d29353332ed3b4",
+      "nodeId": "8544:2763"
+     },
+     {
+      "spec": "type:text, size:fixed, listState:expanded, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "listState": "expanded"
+      },
+      "key": "d34fe85eba769e5bb9795a2e78351156ad17f258",
+      "nodeId": "8544:2772"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "size:medium, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
+      "nodeId": "5168:15725"
+     }
+    ]
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939",
+    "variants": [
+     {
+      "spec": "mode:dateRange, importance:required, state:default, invalid:true, size:medium, _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:large, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:small",
+      "props": {
+       "mode": "dateRange"
+      },
+      "key": "7f50d70a4406a9be8403161ba34a2d13f913ab28",
+      "nodeId": "12794:14573"
+     }
+    ]
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_multi_wrap": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:selected, invalid:false",
+      "props": {
+       "importance": "required",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "d334e3f6c24f9272623631f9f993072095d7967c",
+      "nodeId": "13892:2505"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "86bc3bf686bc983be9b1e9ca55ea484a6cf9f920",
+      "nodeId": "12292:135249"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:false",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "9a36953873ffae787eea9b327453a7bb4e49d47c",
+      "nodeId": "4084:34414"
+     },
+     {
+      "spec": "importance:none, size:medium, state:default, invalid:false",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:entered, invalid:false",
+      "props": {
+       "importance": "required",
+       "state": "entered",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "c9a54d9f03c4ba10f81520488a63b6d560661792",
+      "nodeId": "13855:65"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "8ce43d5150008da1041b6650446861831619eaab",
+      "nodeId": "12196:8510"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:false",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "0794005429987209f976ee5a3c5642d8f4db36a9",
+      "nodeId": "4971:32009"
+     },
+     {
+      "spec": "importance:none, size:medium, state:default, invalid:false",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "ece0538e4d93237ccf13b1f41ed2ff8be8797cec",
+      "nodeId": "4971:31874"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437",
+    "variants": [
+     {
+      "spec": "state:error",
+      "props": {
+       "state": "error"
+      },
+      "key": "df38527ec48ffd98d8413be361045a78ce90467d",
+      "nodeId": "2359:22438"
+     }
+    ]
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   }
+  ],
+  "search_select": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, size:medium, state:selected",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:required, size:medium, state:default",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
+      "nodeId": "5168:15872"
+     },
+     {
+      "spec": "importance:required, size:medium, state:entered",
+      "props": {
+       "importance": "required",
+       "state": "entered",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "020e7fcea390b67846a323d39beb748e52675cc4",
+      "nodeId": "13855:801"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "2e2507a3940326598f7daf96ef0f3f6c619e3e2f",
+      "nodeId": "12330:8715"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437",
+    "variants": [
+     {
+      "spec": "state:error",
+      "props": {
+       "state": "error"
+      },
+      "key": "df38527ec48ffd98d8413be361045a78ce90467d",
+      "nodeId": "2359:22438"
+     }
+    ]
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_select_target": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, size:medium, state:selected",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "9a36953873ffae787eea9b327453a7bb4e49d47c",
+      "nodeId": "4084:34414"
+     },
+     {
+      "spec": "importance:required, size:medium, state:open",
+      "props": {
+       "importance": "required",
+       "state": "open",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "0324bad76875143d97f6b6f36b3318bda5772cf8",
+      "nodeId": "4084:34538"
+     },
+     {
+      "spec": "importance:required, size:medium, state:selected",
+      "props": {
+       "importance": "required",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "d334e3f6c24f9272623631f9f993072095d7967c",
+      "nodeId": "13892:2505"
+     },
+     {
+      "spec": "importance:required, size:medium, state:default, invalid:true",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "true",
+       "size": "medium"
+      },
+      "key": "86bc3bf686bc983be9b1e9ca55ea484a6cf9f920",
+      "nodeId": "12292:135249"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:none, size:medium, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
+      "nodeId": "5168:15725"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
+      "nodeId": "7225:929"
+     }
+    ]
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437",
+    "variants": [
+     {
+      "spec": "state:error",
+      "props": {
+       "state": "error"
+      },
+      "key": "df38527ec48ffd98d8413be361045a78ce90467d",
+      "nodeId": "2359:22438"
+     }
+    ]
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_sub_assist": [
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "size:medium, state:default, importance:none",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
+      "nodeId": "5168:15725"
+     },
+     {
+      "spec": "size:medium, state:default, importance:required",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
+      "nodeId": "5168:15872"
+     },
+     {
+      "spec": "size:medium, state:entered, importance:none",
+      "props": {
+       "importance": "none",
+       "state": "entered",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "1cd1289e8f190f45819fa78741078c8a927205f7",
+      "nodeId": "13855:714"
+     },
+     {
+      "spec": "size:medium, state:entered, importance:required",
+      "props": {
+       "importance": "required",
+       "state": "entered",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "020e7fcea390b67846a323d39beb748e52675cc4",
+      "nodeId": "13855:801"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "size:medium, state:readOnly, importance:none",
+      "props": {
+       "importance": "none",
+       "state": "readOnly",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "e7ff2ad21bdeece5f6a526c298e193b8cd885ef1",
+      "nodeId": "4971:31955"
+     },
+     {
+      "spec": "size:medium, state:readOnly, importance:required",
+      "props": {
+       "importance": "required",
+       "state": "readOnly",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "238482a8999c822cf272b7c1621c6e87d42c6f6a",
+      "nodeId": "12196:8366"
+     }
+    ]
+   },
+   {
+    "name": "removeChip",
+    "ds": "c-remove-chip",
+    "title": "RemoveChip",
+    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
+    "nodeId": "5768:1693",
+    "variants": [
+     {
+      "spec": "appearance:outlined, selection:selected, state:default, showLeadingIcon:false",
+      "props": {
+       "appearance": "outlined",
+       "selection": "selected",
+       "state": "default"
+      },
+      "key": "d8dc51589fb94e641b015592e623f96ee1c8b0c8",
+      "nodeId": "5768:1748"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "size:medium, state:selected, importance:none",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     },
+     {
+      "spec": "importance:required",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "07fae23e581cca19032c3cca2168158fa90c29d7",
+      "nodeId": "4084:34408"
+     }
+    ]
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939",
+    "variants": [
+     {
+      "spec": "size:medium, importance:none",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     },
+     {
+      "spec": "importance:required",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     }
+    ]
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424",
+    "variants": [
+     {
+      "spec": "size:medium, state:default, selection:selected",
+      "props": {
+       "size": "medium",
+       "selection": "selected",
+       "state": "default"
+      },
+      "key": "fabd88e90ff41724c0e46455486d6343d63b99d5",
+      "nodeId": "5768:1425"
+     },
+     {
+      "spec": "size:medium, state:default, selection:unselected",
+      "props": {
+       "size": "medium",
+       "selection": "unselected",
+       "state": "default"
+      },
+      "key": "dea32620a9f9883dbc53bb4272b511ee6a3f43e8",
+      "nodeId": "5768:1491"
+     }
+    ]
+   },
+   {
+    "name": "Callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   }
+  ],
+  "search_sub_general": [
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80",
+    "variants": [
+     {
+      "spec": "tone:neutral",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "info",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "success",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "attention",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "warning",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "danger",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     },
+     {
+      "spec": "highlight , layout:horizontal, showBackground:false",
+      "props": {
+       "tone": "neutral",
+       "layout": "horizontal"
+      },
+      "key": "28db972b2f77093a5048adfedb539f2b8c4ac103",
+      "nodeId": "10112:1312"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:none",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "b50936a56852df7d2ff43743723e8c3813862609",
+      "nodeId": "5168:15713"
+     },
+     {
+      "spec": "required, state:default, invalid:false",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "b50936a56852df7d2ff43743723e8c3813862609",
+      "nodeId": "5168:15713"
+     },
+     {
+      "spec": "true, size:medium, showHelperText:false , _Item/SearchField/InputText.state:default, _Item/SearchField/InputText.content:empty, _Item/SearchField/InputText.size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
+      "nodeId": "5168:15725"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     }
+    ]
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939",
+    "variants": [
+     {
+      "spec": "mode:dateRange, importance:none",
+      "props": {
+       "mode": "dateRange"
+      },
+      "key": "7f50d70a4406a9be8403161ba34a2d13f913ab28",
+      "nodeId": "12794:14573"
+     },
+     {
+      "spec": "required, state:default, invalid:false",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     },
+     {
+      "spec": "true, size:medium, showHelperText:false , _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:medium, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:medium",
+      "props": {
+       "mode": "date"
+      },
+      "key": "b425d5450da5f9dc4e0eac35a826aa68d4cf9e8a",
+      "nodeId": "12794:14569"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "5cca062c6296b1c7673b28647110d27b0eb38a80",
+      "nodeId": "3053:37865"
+     },
+     {
+      "spec": "required, size:medium, state:default",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     },
+     {
+      "spec": "selected",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "5cca062c6296b1c7673b28647110d27b0eb38a80",
+      "nodeId": "3053:37865"
+     },
+     {
+      "spec": "open, showHelperText:false",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "5cca062c6296b1c7673b28647110d27b0eb38a80",
+      "nodeId": "3053:37865"
+     }
+    ]
+   },
+   {
+    "name": "removeChip",
+    "ds": "c-remove-chip",
+    "title": "RemoveChip",
+    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
+    "nodeId": "5768:1693",
+    "variants": [
+     {
+      "spec": "appearance:outlined, selection:selected, state:default",
+      "props": {
+       "appearance": "outlined",
+       "selection": "selected",
+       "state": "default"
+      },
+      "key": "d8dc51589fb94e641b015592e623f96ee1c8b0c8",
+      "nodeId": "5768:1748"
+     }
+    ]
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424",
+    "variants": [
+     {
+      "spec": "size:medium, selection:selected",
+      "props": {
+       "size": "medium",
+       "selection": "selected",
+       "state": "default"
+      },
+      "key": "fabd88e90ff41724c0e46455486d6343d63b99d5",
+      "nodeId": "5768:1425"
+     },
+     {
+      "spec": "unselected, state:default",
+      "props": {
+       "size": "large",
+       "selection": "unselected",
+       "state": "default"
+      },
+      "key": "c30c678667bbe9185ac4cf438d3fe219d1b35012",
+      "nodeId": "5768:1494"
+     }
+    ]
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_sub_instant": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "size:medium, state:selected, importance:none",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     }
+    ]
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424",
+    "variants": [
+     {
+      "spec": "size:medium, selection:selected, state:default",
+      "props": {
+       "size": "medium",
+       "selection": "selected",
+       "state": "default"
+      },
+      "key": "fabd88e90ff41724c0e46455486d6343d63b99d5",
+      "nodeId": "5768:1425"
+     },
+     {
+      "spec": "size:medium, selection:unselected, state:default",
+      "props": {
+       "size": "medium",
+       "selection": "unselected",
+       "state": "default"
+      },
+      "key": "dea32620a9f9883dbc53bb4272b511ee6a3f43e8",
+      "nodeId": "5768:1491"
+     }
+    ]
+   },
+   {
+    "name": "Button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "Callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "search_sub_multi": [
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80",
+    "variants": [
+     {
+      "spec": "tone:neutral | info | success | attention | warning | danger | highlight 중 선택, layout:horizontal, showBackground:false",
+      "props": {
+       "tone": "neutral | info | success | attention | warning | danger | highlight 중 선택",
+       "layout": "horizontal"
+      },
+      "key": null,
+      "miss": [
+       "tone: 여러 값 중 선택"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium, _Item/Select/Value.state:default, _Item/Select/Value.content:empty, _Item/Select/Value.size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     }
+    ]
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939",
+    "variants": [
+     {
+      "spec": "mode:dateRange, importance:none, state:default, invalid:false, size:medium, _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:medium, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:medium",
+      "props": {
+       "mode": "dateRange"
+      },
+      "key": "7f50d70a4406a9be8403161ba34a2d13f913ab28",
+      "nodeId": "12794:14573"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     }
+    ]
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712",
+    "variants": [
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium, _Item/SearchField/InputText.state:default, _Item/SearchField/InputText.content:empty, _Item/SearchField/InputText.size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
+      "nodeId": "5168:15725"
+     }
+    ]
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786",
+    "variants": [
+     {
+      "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "listState": "collapsed"
+      },
+      "key": "161ed5824dae28a0c5aaa81255d29353332ed3b4",
+      "nodeId": "8544:2763"
+     }
+    ]
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "removeChip",
+    "ds": "c-remove-chip",
+    "title": "RemoveChip",
+    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
+    "nodeId": "5768:1693"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "table_basic": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:center, showSort:false, showLeadingSpace:true",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:left, showSort:true",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:center, showSort:true",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:right, showSort:true, showTrailingSpace:true",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     },
+     {
+      "spec": "content:checkbox, align:center, showLeadingSpace:true, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "checkbox",
+       "align": "center"
+      },
+      "key": "54f8ac25bb4e28433951ae4555d40ac6602b40b0",
+      "nodeId": "9264:9975"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "state:default, align:center, type:basic, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "center",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2ddcf931bec9ec1ca939a5f2ff32c65b5cc7269e",
+      "nodeId": "18448:1128"
+     },
+     {
+      "spec": "state:default, align:left, type:basic, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "state:default, align:right, type:basic, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "success",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "a81f86e832edac50d3107e320b0f43223294e4ff",
+      "nodeId": "7275:537"
+     },
+     {
+      "spec": "type:basic, tone:warning, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "warning",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "853d50da587b6faf6a5b7199c2212e0eeafc5875",
+      "nodeId": "7275:543"
+     },
+     {
+      "spec": "type:basic, tone:danger, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "danger",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0f304b6f429951702c0064907fd5f7c97c21f8cc",
+      "nodeId": "7275:540"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "table_big": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:center, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "state:default, align:center, importance:none, invalid:false, type:basic, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "center",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2ddcf931bec9ec1ca939a5f2ff32c65b5cc7269e",
+      "nodeId": "18448:1128"
+     },
+     {
+      "spec": "state:default, align:left, importance:none, invalid:false, type:basic, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "state:default, align:right, importance:none, invalid:false, type:basic, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, size:fixed, tone:info, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "info",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7581c37f6f4f1a92a303f3db7af0fb0d23d7d569",
+      "nodeId": "7275:534"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:warning, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "warning",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "853d50da587b6faf6a5b7199c2212e0eeafc5875",
+      "nodeId": "7275:543"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:danger, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "danger",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0f304b6f429951702c0064907fd5f7c97c21f8cc",
+      "nodeId": "7275:540"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:neutral, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "neutral",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0d374cd1352725f1944e2a49e7fa86d064824f4a",
+      "nodeId": "7275:549"
+     }
+    ]
+   }
+  ],
+  "table_form_drag": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:center, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:basic, align:center, importance:none, state:default, invalid:false, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "center",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2ddcf931bec9ec1ca939a5f2ff32c65b5cc7269e",
+      "nodeId": "18448:1128"
+     },
+     {
+      "spec": "type:basic, align:left, importance:none, state:default, invalid:false, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "type:basic, align:right, importance:none, state:default, invalid:false, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none, showTrailingSpace:true (월 요금 열의 모든 행 본문 칸에 적용)",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "small",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "b6628051c8f1f3230457093299d6d9621005315d",
+      "nodeId": "7225:1701"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:dot, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "dot",
+       "tone": "success",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "268819a4d6a7819c4f1bec49627e19111043e29c",
+      "nodeId": "7275:651"
+     },
+     {
+      "spec": "type:dot, tone:attention, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "dot",
+       "tone": "attention",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "6578f8c9659f72fcb7128fef969997fe1837b2a6",
+      "nodeId": "7275:660"
+     },
+     {
+      "spec": "type:dot, tone:danger, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "dot",
+       "tone": "danger",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "c21902a8ed097333c4b1ec5a0bd9da0d375c6681",
+      "nodeId": "7275:654"
+     }
+    ]
+   }
+  ],
+  "table_form_expand": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:tree, size:medium, state:selected, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:expanded, Expander.state:default",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "selected",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "10e3333174ba324bd38bc1b42bc9eaf8c75d539d",
+      "nodeId": "18448:1589"
+     },
+     {
+      "spec": "type:tree, size:medium, state:default, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "68643411e3b39247f772d1f40d24a119ed442545",
+      "nodeId": "18448:1565"
+     },
+     {
+      "spec": "type:tree, size:medium, state:hover, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "hover",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "a814c77626f80362ff1dbeeddd9499e627fa8252",
+      "nodeId": "18448:1577"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     },
+     {
+      "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:medium, state:disabled, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "primary",
+       "state": "disabled"
+      },
+      "key": "d4407fe53cd405909dcc83f8185a9073eb394a40",
+      "nodeId": "7225:989"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:basic, size:medium, align:left, importance:none, state:selected, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2541d122f42ce118ca25a8028a6fefeda19400cf",
+      "nodeId": "18448:1164"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:selected, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "36f6c905d26d47ec828446802dc0d056102aeb7f",
+      "nodeId": "18448:1178"
+     },
+     {
+      "spec": "type:basic, size:medium, align:left, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "type:basic, size:medium, align:left, importance:none, state:hover, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "hover",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "ab17b9139cf2d70cb4b7e95fa8302f3e66600b7b",
+      "nodeId": "18448:1142"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:hover, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "hover",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "fa5aa84a72c5c34f2016d61a2d396436c52be04d",
+      "nodeId": "18448:1156"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:dot, tone:neutral, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "dot",
+       "tone": "neutral",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "5b87c83ee5de8fa26228ef34844e773c8bac6a51",
+      "nodeId": "7275:663"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "importance:required, state:default, invalid:false, size:medium",
+      "props": {
+       "importance": "required",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "0794005429987209f976ee5a3c5642d8f4db36a9",
+      "nodeId": "4971:32009"
+     },
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "ece0538e4d93237ccf13b1f41ed2ff8be8797cec",
+      "nodeId": "4971:31874"
+     }
+    ]
+   },
+   {
+    "name": "lookupField",
+    "ds": "c-lookup-field",
+    "title": "LookupField",
+    "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
+    "nodeId": "5168:16374",
+    "variants": [
+     {
+      "spec": "actionType:round, importance:none, state:default, invalid:false, size:medium, showActionButton:true, showLabel:true",
+      "props": {
+       "actionType": "round",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "c4c71afa50f4eac3d44c29ea9ea68647bf9826af",
+      "nodeId": "15454:2972"
+     }
+    ]
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178",
+    "variants": [
+     {
+      "spec": "emphasis:subtle",
+      "props": {
+       "emphasis": "subtle"
+      },
+      "key": "0f9fcf11141d4bc5ee0f44e86f3d6b27752941ed",
+      "nodeId": "9944:174"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, state:selected, invalid:false, size:medium",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     }
+    ]
+   }
+  ],
+  "table_form_inline": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "lookupField",
+    "ds": "c-lookup-field",
+    "title": "LookupField",
+    "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
+    "nodeId": "5168:16374"
+   }
+  ],
+  "table_multi_select": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:checkbox, align:center, Checkbox.selection:indeterminate",
+      "props": {
+       "content": "checkbox",
+       "align": "center"
+      },
+      "key": "54f8ac25bb4e28433951ae4555d40ac6602b40b0",
+      "nodeId": "9264:9975"
+     },
+     {
+      "spec": "content:text, align:center, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:checkbox, size:medium, state:selected, showLeadingSpace:true, Checkbox.selection:checked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "selected",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "61c86244fd0a8c5341062a75fd11bcdf7ee0b39a",
+      "nodeId": "18448:1541"
+     },
+     {
+      "spec": "type:checkbox, size:medium, state:default, showLeadingSpace:true, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     },
+     {
+      "spec": "type:checkbox, size:medium, state:disabled, showLeadingSpace:true, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:disabled",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "disabled",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "fc15d8662117945f8523303de85d2f246e289ad4",
+      "nodeId": "18448:1547"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "small",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "b6628051c8f1f3230457093299d6d9621005315d",
+      "nodeId": "7225:1701"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:basic, align:center, state:selected, size:medium, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "center",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "ce974f975eebd048b1f03d32a3b8d9e0fe3797ff",
+      "nodeId": "18448:1172"
+     },
+     {
+      "spec": "type:basic, align:left, state:selected, size:medium, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2541d122f42ce118ca25a8028a6fefeda19400cf",
+      "nodeId": "18448:1164"
+     },
+     {
+      "spec": "type:basic, align:right, state:selected, size:medium, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "36f6c905d26d47ec828446802dc0d056102aeb7f",
+      "nodeId": "18448:1178"
+     },
+     {
+      "spec": "type:basic, align:center, state:default, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "center",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2ddcf931bec9ec1ca939a5f2ff32c65b5cc7269e",
+      "nodeId": "18448:1128"
+     },
+     {
+      "spec": "type:basic, align:left, state:default, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "type:basic, align:right, state:default, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "success",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "a81f86e832edac50d3107e320b0f43223294e4ff",
+      "nodeId": "7275:537"
+     },
+     {
+      "spec": "type:basic, tone:warning, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "warning",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "853d50da587b6faf6a5b7199c2212e0eeafc5875",
+      "nodeId": "7275:543"
+     },
+     {
+      "spec": "type:basic, tone:danger, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "danger",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0f304b6f429951702c0064907fd5f7c97c21f8cc",
+      "nodeId": "7275:540"
+     }
+    ]
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   }
+  ],
+  "table_pivot": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "small",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "b6628051c8f1f3230457093299d6d9621005315d",
+      "nodeId": "7225:1701"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     }
+    ]
+   },
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:total, size:medium, state:default, invalid:false, depth:none, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "total",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "edf76252379eb0664fb4f44f82eeafc36f32c664",
+      "nodeId": "18448:1557"
+     },
+     {
+      "spec": "type:tree, size:medium, state:selected, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "selected",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "10e3333174ba324bd38bc1b42bc9eaf8c75d539d",
+      "nodeId": "18448:1589"
+     },
+     {
+      "spec": "type:leaf, size:medium, state:default, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium",
+      "props": {
+       "type": "leaf",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "2f8336422434be118c7a598dafb6a340d2bb39c0",
+      "nodeId": "18448:1725"
+     },
+     {
+      "spec": "type:tree, size:medium, state:default, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "68643411e3b39247f772d1f40d24a119ed442545",
+      "nodeId": "18448:1565"
+     },
+     {
+      "spec": "appearance:inverse, size:medium",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     },
+     {
+      "spec": "label:A2",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     },
+     {
+      "spec": "label:A3",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     },
+     {
+      "spec": "label:A4",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     },
+     {
+      "spec": "label:A1",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:total, size:medium, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "total",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "c61f991646258044079d786983b6a4c6479ac5c5",
+      "nodeId": "18448:1300"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:selected, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none, showTrailingSpace:true",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "36f6c905d26d47ec828446802dc0d056102aeb7f",
+      "nodeId": "18448:1178"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none, showTrailingSpace:true",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "appearance:inverse, size:medium, emphasis:strong, trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:strong",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   }
+  ],
+  "table_sum": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:right, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "small",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "b6628051c8f1f3230457093299d6d9621005315d",
+      "nodeId": "7225:1701"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:basic, size:medium, align:left, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "type:basic, size:medium, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "10dc1fc4ae50f4101b6a907aa898ccc9c48b26ae",
+      "nodeId": "18448:1134"
+     },
+     {
+      "spec": "type:average, size:large, align:right, importance:none, state:default, invalid:false",
+      "props": {
+       "type": "average",
+       "size": "large",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "a994d078500dc6312edd56de9b27478ca77483ff",
+      "nodeId": "18448:1296"
+     },
+     {
+      "spec": "type:total, size:large, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
+      "props": {
+       "type": "total",
+       "size": "large",
+       "align": "right",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "a84d85d83704859a698a2e8097c04abdd92417ea",
+      "nodeId": "18448:1304"
+     },
+     {
+      "spec": "appearance:default, size:medium, emphasis:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     },
+     {
+      "spec": "appearance:default, size:large, emphasis:default, trend:none",
+      "props": {
+       "type": "basic",
+       "size": "large",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     },
+     {
+      "spec": "appearance:inverse, size:large, emphasis:strong, trend:none",
+      "props": {
+       "type": "basic",
+       "size": "large",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:average, size:large, state:default, invalid:false, depth:none, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "average",
+       "size": "large",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "1c40e0b86e97b8da93ee0fe3f93d135bdeab13bc",
+      "nodeId": "18448:1553"
+     },
+     {
+      "spec": "type:total, size:large, state:default, invalid:false, depth:none, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
+      "props": {
+       "type": "total",
+       "size": "large",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "fafeea5cbdf71ea8349dd8dcfbc35eb1aef91ac5",
+      "nodeId": "18448:1561"
+     },
+     {
+      "spec": "appearance:inverse, size:large",
+      "props": {
+       "type": "checkbox",
+       "size": "large",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": null,
+      "miss": [
+       "이 조합의 변형 없음"
+      ]
+     }
+    ]
+   }
+  ],
+  "table_tree": [
+   {
+    "name": "gridHeader",
+    "ds": "c-grid-header",
+    "title": "GridHeader",
+    "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
+    "nodeId": "9264:9962",
+    "variants": [
+     {
+      "spec": "content:text, align:left, showSort:true, showInfo:false",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:left, showSort:false, showInfo:false",
+      "props": {
+       "content": "text",
+       "align": "left"
+      },
+      "key": "b16f555e31a68bf62ac18c9488d983b0e426c894",
+      "nodeId": "9264:9963"
+     },
+     {
+      "spec": "content:text, align:center, showSort:false, showInfo:false",
+      "props": {
+       "content": "text",
+       "align": "center"
+      },
+      "key": "a49006b4ccf114149b21d8b1f340a345eb164d4a",
+      "nodeId": "16521:161"
+     },
+     {
+      "spec": "content:text, align:right, showSort:true, showInfo:false",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     },
+     {
+      "spec": "content:text, align:right, showSort:false, showInfo:false",
+      "props": {
+       "content": "text",
+       "align": "right"
+      },
+      "key": "bc8ca5aa48b290581cf94854ce684e7577076a54",
+      "nodeId": "9264:9971"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:text, appearance:outline, tone:base, size:small, state:default",
+      "props": {
+       "type": "text",
+       "size": "small",
+       "appearance": "outline",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "appearance:outline"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gridRowHeader",
+    "ds": "c-grid-row-header",
+    "title": "_GridRowHeader",
+    "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
+    "nodeId": "18448:1528",
+    "variants": [
+     {
+      "spec": "type:tree, size:medium, state:selected, depth:1, Expander",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "selected",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "10e3333174ba324bd38bc1b42bc9eaf8c75d539d",
+      "nodeId": "18448:1589"
+     },
+     {
+      "spec": "type:tree, size:medium, state:default, depth:1, Expander",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "1",
+       "active": "none"
+      },
+      "key": "68643411e3b39247f772d1f40d24a119ed442545",
+      "nodeId": "18448:1565"
+     },
+     {
+      "spec": "type:tree, size:medium, state:selected, depth:2, Expander",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "selected",
+       "invalid": "false",
+       "depth": "2",
+       "active": "none"
+      },
+      "key": "14d8ad47c6af5f900db39f4143ddd79cd3565e2f",
+      "nodeId": "18448:1641"
+     },
+     {
+      "spec": "type:tree, size:medium, state:default, depth:2, Expander",
+      "props": {
+       "type": "tree",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "2",
+       "active": "none"
+      },
+      "key": "2f3bc9d34aba4ccb29b5d0829a9a42394449a6c5",
+      "nodeId": "18448:1613"
+     },
+     {
+      "spec": "type:leaf, size:medium, state:default, depth:2",
+      "props": {
+       "type": "leaf",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "2",
+       "active": "none"
+      },
+      "key": "afa2de06e226126761688d756772b457b67278ab",
+      "nodeId": "18448:1773"
+     },
+     {
+      "spec": "label, count — gridRowHeader 안의 라벨 구성",
+      "props": {
+       "type": "checkbox",
+       "size": "medium",
+       "state": "default",
+       "invalid": "false",
+       "depth": "none",
+       "active": "none"
+      },
+      "key": "263c0364c3ccc3a15920d0a70a7862bcf9630ae2",
+      "nodeId": "18448:1529"
+     }
+    ]
+   },
+   {
+    "name": "gridCell",
+    "ds": "c-grid-cell",
+    "title": "_GridCell",
+    "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
+    "nodeId": "18448:1119",
+    "variants": [
+     {
+      "spec": "type:basic, size:medium, state:selected",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "2541d122f42ce118ca25a8028a6fefeda19400cf",
+      "nodeId": "18448:1164"
+     },
+     {
+      "spec": "type:basic, size:medium, state:default — 헤더가 align:right인 숫자 열의 셀은 모두 align:right를 함께 적용",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "align": "left",
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "active": "none"
+      },
+      "key": "976d6899eb8abd39ae95665fb9309a4874ca0572",
+      "nodeId": "18448:1120"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, color:info, size:fixed",
+      "props": {
+       "type": "basic",
+       "tone": "highlight",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "nodeId": "7275:531"
+     },
+     {
+      "spec": "type:basic, color:success, size:fixed",
+      "props": {
+       "type": "basic",
+       "tone": "highlight",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "nodeId": "7275:531"
+     },
+     {
+      "spec": "type:basic, color:neutral, size:fixed",
+      "props": {
+       "type": "basic",
+       "tone": "highlight",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "nodeId": "7275:531"
+     }
+    ]
+   }
+  ],
+  "table_vertical": [
+   {
+    "name": "tableHeader",
+    "ds": "c-table-header",
+    "title": "TableHeader",
+    "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+    "nodeId": "5088:6298",
+    "variants": [
+     {
+      "spec": "별도 아이콘·버튼 없이 속성만 사용 — showSecondLabel:false, showRequired:true, showInfo:false, showTopDivider:true, label:법인/기관명",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     },
+     {
+      "spec": "showRequired:false, showInfo:false, showTopDivider:false, label:계약번호",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     },
+     {
+      "spec": "... label:상품명",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     },
+     {
+      "spec": "... label:가입일",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     },
+     {
+      "spec": "showInfo:true, label:부가서비스",
+      "props": {},
+      "key": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+      "nodeId": "5088:6298"
+     }
+    ]
+   },
+   {
+    "name": "tableCell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324",
+    "variants": [
+     {
+      "spec": "showTopDivider:true",
+      "props": {},
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+      "nodeId": "5220:1324"
+     },
+     {
+      "spec": "showTopDivider:false",
+      "props": {},
+      "key": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+      "nodeId": "5220:1324"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   }
+  ],
+  "tab_anchor": [
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095",
+    "variants": [
+     {
+      "spec": "type:anchor, size:small",
+      "props": {
+       "type": "anchor",
+       "size": "small"
+      },
+      "key": "b1edf55dd9e17e2e70f09e8e33d8c4d1d3c1049e",
+      "nodeId": "7242:1111"
+     }
+    ]
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   }
+  ],
+  "tab_content": [
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095",
+    "variants": [
+     {
+      "spec": "type:contained, size:medium",
+      "props": {
+       "type": "contained",
+       "size": "medium"
+      },
+      "key": "214ff4365c31e7a6e9bfba8e739f208a88cf5f42",
+      "nodeId": "7242:1106"
+     }
+    ]
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   }
+  ],
+  "tab_page": [
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095",
+    "variants": [
+     {
+      "spec": "type:underline, size:large 또는 medium",
+      "props": {
+       "type": "underline",
+       "size": "large 또는 medium"
+      },
+      "key": null,
+      "miss": [
+       "size: 여러 값 중 선택"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:count, tone:highlight, size:small, state:default, emphasis:subtle, indicator:new",
+      "props": {
+       "type": "count",
+       "tone": "highlight",
+       "size": "small",
+       "state": "default",
+       "emphasis": "subtle",
+       "indicator": "new"
+      },
+      "key": "29645b8534e69802a9f20745cd9380b3f2cf7344",
+      "nodeId": "7275:773"
+     }
+    ]
+   }
+  ],
+  "statusbar_paging": [
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172",
+    "variants": [
+     {
+      "spec": "showBoundaryControls:false",
+      "props": {},
+      "key": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+      "nodeId": "4012:33172"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, state:default, invalid:false, size:medium, _Item/Select/Value.state:default, _Item/Select/Value.content:empty, _Item/Select/Value.size:large",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "4237de40691c481e714db1c6318bad102790aa76",
+      "nodeId": "3053:38099"
+     },
+     {
+      "spec": "importance:none, state:disabled, invalid:false, size:medium, _Item/Select/Value.state:default, _Item/Select/Value.content:empty, _Item/Select/Value.size:large",
+      "props": {
+       "importance": "none",
+       "state": "disabled",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "9cfacb404074ccbb64dab042ee13b79a7f3a9406",
+      "nodeId": "3053:38000"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   }
+  ],
+  "statusbar_pivot": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:text, size:fixed, state:default, appearance:base, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:text, size:fixed, state:disabled, appearance:base, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "base",
+       "state": "disabled"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     },
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     }
+    ]
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931",
+    "variants": [
+     {
+      "spec": "direction:vertical, type:solid",
+      "props": {
+       "type": "solid",
+       "direction": "vertical"
+      },
+      "key": "70f4ed5a4bcc7b578fc4a3d8170b726b4e68f8dc",
+      "nodeId": "2376:267"
+     }
+    ]
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   }
+  ],
+  "statusbar_scroll": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:accent, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "accent",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   }
+  ],
+  "statusbar_tree": [
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864",
+    "variants": [
+     {
+      "spec": "importance:none, size:medium, state:selected, invalid:false",
+      "props": {
+       "importance": "none",
+       "state": "selected",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "73119b16441c0c7d2b6a3805b475069a7cd7ebfe",
+      "nodeId": "13892:2427"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "icon",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
+      "nodeId": "7225:1590"
+     },
+     {
+      "spec": "type:text, appearance:accent, size:fixed, state:default, IconSlot.size:20",
+      "props": {
+       "type": "text",
+       "size": "fixed",
+       "appearance": "accent",
+       "state": "default"
+      },
+      "key": null,
+      "miss": [
+       "size:fixed"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "skeleton",
+    "ds": "c-skeleton",
+    "title": "Skeleton",
+    "componentKey": "34867945f3362adce25948bfdc4d1e24c76315d4",
+    "nodeId": "9037:18",
+    "variants": [
+     {
+      "spec": "shape:rectangle",
+      "props": {
+       "shape": "rectangle"
+      },
+      "key": "ebeac4c51c9784c681eb32a166cc8f5241a1e868",
+      "nodeId": "9037:3"
+     }
+    ]
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   }
+  ],
+  "popup_fixed": [
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861",
+    "variants": [
+     {
+      "spec": "size:small",
+      "props": {
+       "size": "small"
+      },
+      "key": "ea4b7035e02dfe3d6c943b5c5ad1f3242e14da3f",
+      "nodeId": "3863:768"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     },
+     {
+      "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     },
+     {
+      "spec": "type:square, appearance:secondary, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "secondary",
+       "state": "default"
+      },
+      "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
+      "nodeId": "7225:999"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     },
+     {
+      "spec": "type:square, appearance:danger, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "danger",
+       "state": "default"
+      },
+      "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
+      "nodeId": "7225:1239"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, size:fixed, tone:neutral, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "neutral",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0d374cd1352725f1944e2a49e7fa86d064824f4a",
+      "nodeId": "7275:549"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:info, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "info",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7581c37f6f4f1a92a303f3db7af0fb0d23d7d569",
+      "nodeId": "7275:534"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:attention, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "attention",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "643059d1798829e7c2389c211addffd45419e8b9",
+      "nodeId": "7275:546"
+     }
+    ]
+   },
+   {
+    "name": "Accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "TextField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   }
+  ],
+  "popup_full": [
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861",
+    "variants": [
+     {
+      "spec": "size:large",
+      "props": {
+       "size": "large"
+      },
+      "key": "086fc5b60db0207182c27980a5a37504161149a5",
+      "nodeId": "4554:14321"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     },
+     {
+      "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     },
+     {
+      "spec": "type:square, appearance:secondary, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "secondary",
+       "state": "default"
+      },
+      "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
+      "nodeId": "7225:999"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, size:fixed, tone:neutral, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "neutral",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "0d374cd1352725f1944e2a49e7fa86d064824f4a",
+      "nodeId": "7275:549"
+     },
+     {
+      "spec": "type:basic, size:fixed, tone:attention, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
+      "props": {
+       "type": "basic",
+       "tone": "attention",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "643059d1798829e7c2389c211addffd45419e8b9",
+      "nodeId": "7275:546"
+     }
+    ]
+   },
+   {
+    "name": "Checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "sidepanel_basic": [
+   {
+    "name": "sidePanel",
+    "ds": "c-side-panel",
+    "title": "SidePanel",
+    "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
+    "nodeId": "7916:479",
+    "variants": [
+     {
+      "spec": "ColorIconSlot.size:16",
+      "props": {},
+      "key": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
+      "nodeId": "7916:479"
+     }
+    ]
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300",
+    "variants": [
+     {
+      "spec": "type:basic, size:fixed, emphasis:strong, showLeadingIcon:false",
+      "props": {
+       "type": "basic",
+       "tone": "highlight",
+       "size": "fixed",
+       "state": "default",
+       "emphasis": "strong",
+       "indicator": "new"
+      },
+      "key": "7d3e0411a906a4d84f93bd0a70598a9f70c73019",
+      "nodeId": "7275:531"
+     }
+    ]
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786",
+    "variants": [
+     {
+      "spec": "type:basic, size:medium, listState:expanded, header.type:basic, header.size:medium, header.listState:expanded, header.state:default, header.showFocus:false, header.showBadge:false",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "listState": "expanded"
+      },
+      "key": "ddba85dcfaca9e99c1738e9fb17c29a0b2069b53",
+      "nodeId": "8544:2717"
+     },
+     {
+      "spec": "type:basic, size:medium, listState:collapsed, header.type:basic, header.size:medium, header.listState:collapsed, header.state:default, header.showFocus:false, header.showBadge:false",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "listState": "collapsed"
+      },
+      "key": "aa1a6a001b8b87a762dedbf78ff350b890b98517",
+      "nodeId": "8544:2704"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:square, appearance:base, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     },
+     {
+      "spec": "type:square, appearance:danger, size:xlarge, state:default",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "danger",
+       "state": "default"
+      },
+      "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
+      "nodeId": "7225:1239"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "state:entered",
+      "props": {
+       "importance": "none",
+       "state": "entered",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "131f964efae8b37f6574cb450d7a3de24fe3ea14",
+      "nodeId": "13855:2"
+     }
+    ]
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "TableCell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   },
+   {
+    "name": "TableHeader",
+    "ds": "c-table-header",
+    "title": "TableHeader",
+    "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+    "nodeId": "5088:6298"
+   },
+   {
+    "name": "Tag",
+    "ds": "c-tag",
+    "title": "Tag",
+    "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
+    "nodeId": "3085:30771"
+   },
+   {
+    "name": "TextArea",
+    "ds": "c-text-area",
+    "title": "TextArea",
+    "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
+    "nodeId": "4971:33462"
+   }
+  ],
+  "sidepanel_search": [
+   {
+    "name": "sidePanel",
+    "ds": "c-side-panel",
+    "title": "SidePanel",
+    "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
+    "nodeId": "7916:479",
+    "variants": [
+     {
+      "spec": "컴포넌트 기본 형태. 각 패널 정보는 이 컴포넌트 하나에 그린다",
+      "props": {},
+      "key": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
+      "nodeId": "7916:479"
+     }
+    ]
+   },
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786",
+    "variants": [
+     {
+      "spec": "size:medium, listState:expanded, header.size:medium, header.listState:expanded, header.state:default",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "listState": "expanded"
+      },
+      "key": "ddba85dcfaca9e99c1738e9fb17c29a0b2069b53",
+      "nodeId": "8544:2717"
+     },
+     {
+      "spec": "size:medium, listState:collapsed, header.size:medium, header.listState:collapsed, header.state:disabled. 단계마다 accordion 한 칸을 쓰며 최상위 태그에 data-component-name=\"accordion\"만 붙이고 내부는 컴포넌트 정의를 따른다",
+      "props": {
+       "type": "basic",
+       "size": "medium",
+       "listState": "collapsed"
+      },
+      "key": "aa1a6a001b8b87a762dedbf78ff350b890b98517",
+      "nodeId": "8544:2704"
+     }
+    ]
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873",
+    "variants": [
+     {
+      "spec": "size:medium",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "medium"
+      },
+      "key": "ece0538e4d93237ccf13b1f41ed2ff8be8797cec",
+      "nodeId": "4971:31874"
+     },
+     {
+      "spec": "결과 없음 State는 값이 채워진 상태",
+      "props": {
+       "importance": "none",
+       "state": "default",
+       "invalid": "false",
+       "size": "large"
+      },
+      "key": "e5fcdba6e47f93bf9ac72c7e635705059fab045c",
+      "nodeId": "4971:32039"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, size:medium",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     },
+     {
+      "spec": "type:square, size:medium",
+      "props": {
+       "type": "square",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
+      "nodeId": "7225:1089"
+     },
+     {
+      "spec": "type:square, appearance:base, size:xlarge",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge. 기본값인 축은 data-component-props에 적지 않는다",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     }
+    ]
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "HelperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "Select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "TableCell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   },
+   {
+    "name": "TableHeader",
+    "ds": "c-table-header",
+    "title": "TableHeader",
+    "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
+    "nodeId": "5088:6298"
+   },
+   {
+    "name": "Tag",
+    "ds": "c-tag",
+    "title": "Tag",
+    "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
+    "nodeId": "3085:30771"
+   },
+   {
+    "name": "TextArea",
+    "ds": "c-text-area",
+    "title": "TextArea",
+    "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
+    "nodeId": "4971:33462"
+   }
+  ],
+  "alert": [
+   {
+    "name": "alert",
+    "ds": "c-alert",
+    "title": "Alert",
+    "componentKey": "f4fb66e0cfedabf8a7dd7dbe0af1cf174664fa4b",
+    "nodeId": "7414:324",
+    "variants": [
+     {
+      "spec": "primaryAction.type:square, primaryAction.appearance:primary, primaryAction.size:large, primaryAction.state:default",
+      "props": {},
+      "key": "f4fb66e0cfedabf8a7dd7dbe0af1cf174664fa4b",
+      "nodeId": "7414:324"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:square, appearance:primary, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "large",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "1200e0cb1c5d438dbabedccbe037415eab0fd9f2",
+      "nodeId": "7225:924"
+     }
+    ]
+   }
+  ],
+  "dialog": [
+   {
+    "name": "dialog",
+    "ds": "c-dialog",
+    "title": "Dialog",
+    "componentKey": "120bda9de7ae7a62215adb2f17d6fe1978769b4c",
+    "nodeId": "4224:36893",
+    "variants": [
+     {
+      "spec": "showClose:true, showSecondaryAction:true, title:항목 삭제, message:선택한 12건이 삭제되며 복구할 수 없습니다., showTitle:true, showHeader:true",
+      "props": {},
+      "key": "120bda9de7ae7a62215adb2f17d6fe1978769b4c",
+      "nodeId": "4224:36893"
+     },
+     {
+      "spec": "showClose:true, showSecondaryAction:true, title:항목 이동, message:선택한 3개 항목을 '법인 요금제 그룹'으로 이동합니다. 이동하면 대상 그룹의 요금 조건이 함께 적용되며 이전 그룹으로 되돌리려면 다시 이동해야 합니다., showTitle:true, showHeader:true",
+      "props": {},
+      "key": "120bda9de7ae7a62215adb2f17d6fe1978769b4c",
+      "nodeId": "4224:36893"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
+      "nodeId": "7225:1695"
+     },
+     {
+      "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "a757f2fd46ce020496aa5e4852c3807500050343",
+      "nodeId": "7225:1079"
+     },
+     {
+      "spec": "type:square, appearance:danger, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "danger",
+       "state": "default"
+      },
+      "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
+      "nodeId": "7225:1239"
+     },
+     {
+      "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
+      "props": {
+       "type": "square",
+       "size": "xlarge",
+       "appearance": "primary",
+       "state": "default"
+      },
+      "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
+      "nodeId": "7225:919"
+     }
+    ]
+   }
+  ],
+  "snackbar": [
+   {
+    "name": "snackbar",
+    "ds": "c-snackbar",
+    "title": "Snackbar",
+    "componentKey": "90a32c16dc37c49e79467dd249b0d962a8674b64",
+    "nodeId": "18766:4752",
+    "variants": [
+     {
+      "spec": "showAction:false, showClose:false",
+      "props": {
+       "type": "status"
+      },
+      "key": "691c9f5c65847fa6e41b1862a741ae1fa66c7c01",
+      "nodeId": "7436:389"
+     }
+    ]
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918",
+    "variants": [
+     {
+      "spec": "type:round, appearance:base, size:large, state:default, IconSlot.size:20",
+      "props": {
+       "type": "round",
+       "size": "large",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "8e8bc5c541359a66b7e12de0ee604705391c1031",
+      "nodeId": "7225:1379"
+     },
+     {
+      "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
+      "props": {
+       "type": "iconPlain",
+       "size": "medium",
+       "appearance": "base",
+       "state": "default"
+      },
+      "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
+      "nodeId": "7225:1698"
+     }
+    ]
+   }
+  ],
+  "toast": [
+   {
+    "name": "toast",
+    "ds": "c-toast",
+    "title": "Toast",
+    "componentKey": "b55ca564347c9c947811a59e70543a80e3d95435",
+    "nodeId": "7427:238"
+   }
+  ],
+  "communicator": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095"
+   },
+   {
+    "name": "toolbar",
+    "ds": "c-toolbar",
+    "title": "Toolbar",
+    "componentKey": "d7ec3c261e7ea08fa66144e5aa7c9233df617a47",
+    "nodeId": "9080:243"
+   }
+  ],
+  "layout_body": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172"
+   },
+   {
+    "name": "radioGroup",
+    "ds": "c-radio-group",
+    "title": "RadioGroup",
+    "componentKey": "9d95daa66589ba56101684a7a17724cfe7eba929",
+    "nodeId": "4971:31723"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "detail_page": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "breadcrumb",
+    "ds": "c-breadcrumb",
+    "title": "Breadcrumb",
+    "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
+    "nodeId": "8822:541"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "callout",
+    "ds": "c-callout",
+    "title": "Callout",
+    "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
+    "nodeId": "7430:80"
+   },
+   {
+    "name": "dateField",
+    "ds": "c-date-picker",
+    "title": "DatePicker",
+    "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
+    "nodeId": "5711:15939"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "error_screen": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   }
+  ],
+  "node_canvas": [],
+  "node_block": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   }
+  ],
+  "node_control_bar": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "steps",
+    "ds": "c-steps",
+    "title": "Steps",
+    "componentKey": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
+    "nodeId": "7885:17523"
+   }
+  ],
+  "node_action_bar": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   }
+  ],
+  "node_legend": [],
+  "node_customer_widget": [],
+  "popup_utility": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   }
+  ],
+  "address_search": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   }
+  ],
+  "file_upload": [
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786"
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "progressBar",
+    "ds": "c-progress-bar",
+    "title": "ProgressBar",
+    "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
+    "nodeId": "8980:137"
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "sidePanel",
+    "ds": "c-side-panel",
+    "title": "SidePanel",
+    "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
+    "nodeId": "7916:479"
+   },
+   {
+    "name": "tag",
+    "ds": "c-tag",
+    "title": "Tag",
+    "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
+    "nodeId": "3085:30771"
+   }
+  ],
+  "excel_upload": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172"
+   },
+   {
+    "name": "progressBar",
+    "ds": "c-progress-bar",
+    "title": "ProgressBar",
+    "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
+    "nodeId": "8980:137"
+   },
+   {
+    "name": "radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "file_download": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "passwordField",
+    "ds": "c-password-field",
+    "title": "PasswordField",
+    "componentKey": "4eed8a2207180f288487764b787bd29507a1abd1",
+    "nodeId": "4971:32526"
+   },
+   {
+    "name": "radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "Label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   }
+  ],
+  "table_fullview": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "modal",
+    "ds": "c-modal",
+    "title": "Modal",
+    "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
+    "nodeId": "3863:861"
+   },
+   {
+    "name": "pagination",
+    "ds": "c-pagination",
+    "title": "Pagination",
+    "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
+    "nodeId": "4012:33172"
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "select",
+    "ds": "c-select",
+    "title": "Select",
+    "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
+    "nodeId": "3053:37864"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   }
+  ],
+  "autocomplete_keyboard": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712"
+   },
+   {
+    "name": "tabs",
+    "ds": "c-tabs",
+    "title": "Tabs",
+    "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
+    "nodeId": "7242:1095"
+   }
+  ],
+  "text_search": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712"
+   }
+  ],
+  "column_setting": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   },
+   {
+    "name": "popover",
+    "ds": "c-popover",
+    "title": "Popover",
+    "componentKey": "35435a7865ec8f2ec59fa3faa550d604b06b5220",
+    "nodeId": "7324:3459"
+   },
+   {
+    "name": "scrollbar",
+    "ds": "c-scrollbar",
+    "title": "Scrollbar",
+    "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
+    "nodeId": "5815:140"
+   }
+  ],
+  "value_find": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "lookupField",
+    "ds": "c-lookup-field",
+    "title": "LookupField",
+    "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
+    "nodeId": "5168:16374"
+   },
+   {
+    "name": "removeChip",
+    "ds": "c-remove-chip",
+    "title": "RemoveChip",
+    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
+    "nodeId": "5768:1693"
+   },
+   {
+    "name": "searchField",
+    "ds": "c-search-field",
+    "title": "SearchField",
+    "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
+    "nodeId": "5168:15712"
+   }
+  ],
+  "value_copy": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "helperText",
+    "ds": "c-helper-text",
+    "title": "HelperText",
+    "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
+    "nodeId": "2359:22437"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "toast",
+    "ds": "c-toast",
+    "title": "Toast",
+    "componentKey": "b55ca564347c9c947811a59e70543a80e3d95435",
+    "nodeId": "7427:238"
+   }
+  ],
+  "form_input_wait": [
+   {
+    "name": "button",
+    "ds": "c-button",
+    "title": "Button",
+    "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
+    "nodeId": "7225:918"
+   },
+   {
+    "name": "label",
+    "ds": "c-label",
+    "title": "Label",
+    "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
+    "nodeId": "9944:178"
+   },
+   {
+    "name": "textField",
+    "ds": "c-text-field",
+    "title": "TextField",
+    "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
+    "nodeId": "4971:31873"
+   },
+   {
+    "name": "Badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "table-cell",
+    "ds": "c-table-cell",
+    "title": "TableCell",
+    "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
+    "nodeId": "5220:1324"
+   }
+  ],
+  "content_list": [
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "divider",
+    "ds": "c-divider",
+    "title": "Divider",
+    "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
+    "nodeId": "2366:22931"
+   }
+  ],
+  "content_container": [
+   {
+    "name": "accordion",
+    "ds": "c-accordion",
+    "title": "Accordion",
+    "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
+    "nodeId": "8544:2786"
+   },
+   {
+    "name": "badge",
+    "ds": "c-badge",
+    "title": "Badge",
+    "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
+    "nodeId": "7261:300"
+   },
+   {
+    "name": "checkbox",
+    "ds": "c-checkbox",
+    "title": "Checkbox",
+    "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
+    "nodeId": "2778:16890"
+   },
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   },
+   {
+    "name": "radio",
+    "ds": "c-radio",
+    "title": "Radio",
+    "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
+    "nodeId": "4971:31497"
+   },
+   {
+    "name": "switch",
+    "ds": "c-switch",
+    "title": "Switch",
+    "componentKey": "f171056a872147f9d0b8f15e01987b63ab9fc88b",
+    "nodeId": "7324:1141"
+   }
+  ],
+  "content_graph": [
+   {
+    "name": "filterChip",
+    "ds": "c-filter-chip",
+    "title": "FilterChip",
+    "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
+    "nodeId": "5768:1424"
+   }
+  ],
+  "content_progress": [
+   {
+    "name": "progressBar",
+    "ds": "c-progress-bar",
+    "title": "ProgressBar",
+    "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
+    "nodeId": "8980:137"
+   }
+  ]
+ }
+}

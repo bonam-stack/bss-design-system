@@ -9,6 +9,7 @@ import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { LayerIds, MasterInfo } from '../sbp/master';
+import { BlockJsonBar, SbKeysView, SbPolicy } from '../sbp/BlockSpec';
 import { guideDoc, guideRoute } from '../guide';
 import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
@@ -876,9 +877,13 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
         <>
           <h2 className="sec-n">Guidelines</h2>
           {spec(['use', 'rules'])}
+          <SbPolicy id={p.id} />
         </>
-      ) : null}
+      ) : (
+        <SbPolicy id={p.id} head />
+      )}
       <h2 className="sec-n">개발 정보</h2>
+      <BlockJsonBar id={p.id} />
       <h3>DS라이브러리 연결</h3>
       <dl className="kv">
         <dt>바탕 DS</dt>
@@ -898,6 +903,7 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
           </>
         ) : null}
       </dl>
+      <SbKeysView id={p.id} />
       <SbDiffs id={p.id} />
       <MasterInfo code={p.id} />
       {p.guides?.length ? (
