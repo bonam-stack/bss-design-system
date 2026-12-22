@@ -15,6 +15,29 @@ export interface DsMeta {
   samples?: Record<string, unknown>;
   /** 문서 미리보기에서 칸을 꽉 채워 그린다 */
   fill?: boolean;
+  /** Figma 슬롯 안을 고르는 칸 (속성이 슬롯 하나뿐인 Breadcrumb · Steps). 문서 조절 칸에서 슬롯 이름 아래 하위 속성으로 보인다 */
+  slot?: DsSlotMeta;
+}
+/** 슬롯 안 항목(Figma 안쪽 컴포넌트)과 그 속성을 미리보기에서 고르는 칸 */
+export interface DsSlotMeta {
+  /** 슬롯 안에 넣는 Figma 컴포넌트 이름 (원본 그대로) */
+  item: string;
+  controls: DsSlotControl[];
+}
+export type DsSlotValue = string | number | boolean | string[];
+export interface DsSlotControl {
+  /** 컴포넌트 속성 이름 */
+  prop: string;
+  /** 조절 칸에 보일 이름 (없으면 prop) */
+  name?: string;
+  default: DsSlotValue;
+  /** 고르기 선택지 (다른 칸 값에 따라 바뀌면 함수). 없으면 기본값 종류로: 참거짓 → 켜기/끄기, 글 → 입력칸, 글 목록 → 항목 수 + 항목마다 입력칸 */
+  options?: (string | number)[] | ((v: Record<string, DsSlotValue>) => (string | number)[]);
+  /** 글 목록: 고를 수 있는 항목 수 [최소, 최대] · 항목마다 붙일 이름 (i번째, 전체 n개) */
+  count?: [number, number];
+  itemName?: (i: number, n: number) => string;
+  /** 칸 값 → 컴포넌트에 넘길 값 (없으면 그대로) */
+  toProp?: (v: DsSlotValue) => unknown;
 }
 /** DS 컴포넌트: ref를 주 요소(입력 · 버튼 · 바깥 칸)에 넘기고 meta를 단다 */
 export type Ds<P, E> = ForwardRefExoticComponent<PropsWithoutRef<P> & RefAttributes<E>> & { meta?: DsMeta };

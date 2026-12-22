@@ -38,27 +38,9 @@ export interface Meta {
   /** Figma 슬롯 안을 고르는 칸 (속성이 슬롯 하나뿐인 Breadcrumb · Steps). 조절 칸에서 슬롯 이름 아래 하위 속성으로 보인다 */
   slot?: SlotMeta;
 }
-/** 슬롯 안 항목(Figma 안쪽 컴포넌트)과 그 속성을 미리보기에서 고르는 칸 */
-export interface SlotMeta {
-  /** 슬롯 안에 넣는 Figma 컴포넌트 이름 (원본 그대로) */
-  item: string;
-  controls: SlotControl[];
-}
-export type SlotValue = string | number | boolean | string[];
-export interface SlotControl {
-  /** 컴포넌트 속성 이름 */
-  prop: string;
-  /** 조절 칸에 보일 이름 (없으면 prop) */
-  name?: string;
-  default: SlotValue;
-  /** 고르기 선택지 (다른 칸 값에 따라 바뀌면 함수). 없으면 기본값 종류로: 참거짓 → 켜기/끄기, 글 → 입력칸, 글 목록 → 항목 수 + 항목마다 입력칸 */
-  options?: (string | number)[] | ((v: Record<string, SlotValue>) => (string | number)[]);
-  /** 글 목록: 고를 수 있는 항목 수 [최소, 최대] · 항목마다 붙일 이름 (i번째, 전체 n개) */
-  count?: [number, number];
-  itemName?: (i: number, n: number) => string;
-  /** 칸 값 → 컴포넌트에 넘길 값 (없으면 그대로) */
-  toProp?: (v: SlotValue) => unknown;
-}
+// 슬롯 칸 타입은 DS 쪽(DsMeta.slot)과 같은 것을 쓴다
+export type { DsSlotMeta as SlotMeta, DsSlotControl as SlotControl, DsSlotValue as SlotValue } from '../ds/shared';
+import type { DsSlotMeta as SlotMeta, DsSlotValue as SlotValue } from '../ds/shared';
 /** 슬롯 칸 값 → 컴포넌트 속성 (선택지가 바뀌어 벗어난 값은 가까운 값으로) */
 export function slotProps(slot: SlotMeta | undefined, v: Record<string, SlotValue>) {
   const out: Record<string, unknown> = {};

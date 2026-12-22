@@ -6,6 +6,8 @@ import type { Draft, Rule } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { docsFor, guideDoc, guideRef, guideRoute, shownDoc } from './guide';
 import { crumbOf } from './nav';
+import { Badge } from '../ds';
+import type { BadgeTone } from '../ds/components/Badge';
 
 export const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
 export const figmaUrl = (fileKey: string, nodeId: string) => `https://www.figma.com/design/${fileKey}/?node-id=${nodeId.replace(':', '-')}`;
@@ -92,7 +94,9 @@ export const joinNodes = (L: ReactNode[], sep: ReactNode) => L.flatMap((x, i) =>
 
 // ---------- 표시 ----------
 
-export const St = ({ c, t }: { c: string; t: string }) => <span className={`st ${c}`}>{t}</span>;
+// 상태 꼬리표 = DS Badge basic (시안 7-2 C-07 · Y-156: 포털 Badge 모양 · 크기 그대로, 게시 success · 그 밖 neutral 쪽 색)
+const ST_TONE: Record<string, BadgeTone> = { ok: 'success', hold: 'warning', ng: 'danger', ai: 'highlight' };
+export const St = ({ c, t }: { c: string; t: string }) => <Badge className={`st-b ${c}`} type="basic" tone={ST_TONE[c] || 'neutral'} label={t} />;
 export const StOf = ({ s }: { s: P.Status }) => <St c={s === 'pub' ? 'ok' : s === 'tmp' ? 'ai' : 'wait'} t={P.STATUS[s] || s} />;
 export const BumpTag = ({ b }: { b?: string }) => (b ? <span className={`bp ${b}`}>{b}</span> : null);
 

@@ -137,7 +137,6 @@ export interface PropPlace {
 
 const lc = (s: string) => s.toLowerCase();
 const refName = (s?: string) => (s ? lc(s.replace(/#.*$/, '')) : '');
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 interface Hit {
   l: Layer;
