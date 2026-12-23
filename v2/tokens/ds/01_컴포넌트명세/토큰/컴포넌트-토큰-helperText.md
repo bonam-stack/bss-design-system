@@ -18,16 +18,16 @@
 
 ## 토큰 (8개: confirmed 8)
 
-| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 | 미결 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `helperText-color-fg-default` | `--helper-text-color-fg-default` | 도움말 메시지 글자와 앞 아이콘의 기본 색(gray 600)으로, 필드 아래 도움말에 쓰며, 오류일 때는 helperText-color-fg-error를 쓴다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 2359:22437 state=default, text: #697582 |  |
-| `helperText-color-fg-error` | `--helper-text-color-fg-error` | 오류 메시지 글자와 앞 아이콘 색(빨강)으로, 입력 오류일 때 도움말에 쓰며, 글자 수의 현재 숫자는 helperText-count-color-fg-error를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 2359:22437 state=error, text: #ED3B3E |  |
-| `helperText-count-color-fg-default` | `--helper-text-count-color-fg-default` | 도움말 오른쪽 글자 수(「현재 / 최대」)의 기본 색(gray 600)으로, 글자 수 전체에 쓰며, 오류일 때도 「/」와 최대 글자 수는 이 색을 유지한다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 2336:22072 state=default, count·/·max: #697582<br>2336:22072 state=error, /·max: #697582 |  |
-| `helperText-count-color-fg-error` | `--helper-text-count-color-fg-error` | 글자 수가 넘었을 때 현재 글자 수 숫자의 색(빨강)으로, 오류 상태의 현재 숫자에만 쓰며, 「/」와 최대 글자 수는 helperText-count-color-fg-default를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 2336:22072 state=error, count: #ED3B3E |  |
-| `helperText-count-space-gap` | `--helper-text-count-space-gap` | 글자 수 안 「현재」, 「/」, 「최대」 사이 간격(2px)으로, helperText 글자 수에만 쓴다. | 2px | space-2 | confirmed | O | 2336:22072 모든 상태: 2 |  |
-| `helperText-icon-size` | `--helper-text-icon-size` | 도움말 앞 아이콘의 크기(12px)로, helperText 아이콘에만 쓴다. | 12px | size-icon-xsmall → size-12 | confirmed | O | 2359:22437 모든 상태, IconSlot: 12 |  |
-| `helperText-icon-space-paddingTop` | `--helper-text-icon-space-padding-top` | 도움말 앞 아이콘 칸의 위쪽 여백(2px)으로, 12px 아이콘을 16px 글자 줄 가운데에 맞추며, helperText 아이콘에만 쓴다. | 2px | space-2 | confirmed | O | 2359:22437 모든 상태, icon 프레임 위쪽: 2 |  |
-| `helperText-space-gap` | `--helper-text-space-gap` | 도움말 메시지와 오른쪽 글자 수 사이 간격(4px)으로, helperText에만 쓴다. | 4px | space-4 | confirmed | O | 2359:22437 helperGroup: 4 |  |
+| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `helperText-color-fg-default` | `--helper-text-color-fg-default` | 도움말 메시지 글자와 앞 아이콘의 기본 색(gray 600)으로, 필드 아래 도움말에 쓰며, 오류일 때는 helperText-color-fg-error를 쓴다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 2359:22437 state=default, text: #697582 |
+| `helperText-color-fg-error` | `--helper-text-color-fg-error` | 오류 메시지 글자와 앞 아이콘 색(빨강)으로, 입력 오류일 때 도움말에 쓰며, 글자 수의 현재 숫자는 helperText-count-color-fg-error를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 2359:22437 state=error, text: #ED3B3E |
+| `helperText-count-color-fg-default` | `--helper-text-count-color-fg-default` | 도움말 오른쪽 글자 수(「현재 / 최대」)의 기본 색(gray 600)으로, 글자 수 전체에 쓰며, 오류일 때도 「/」와 최대 글자 수는 이 색을 유지한다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 2336:22072 state=default, count·/·max: #697582<br>2336:22072 state=error, /·max: #697582 |
+| `helperText-count-color-fg-error` | `--helper-text-count-color-fg-error` | 글자 수가 넘었을 때 현재 글자 수 숫자의 색(빨강)으로, 오류 상태의 현재 숫자에만 쓰며, 「/」와 최대 글자 수는 helperText-count-color-fg-default를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 2336:22072 state=error, count: #ED3B3E |
+| `helperText-count-space-gap` | `--helper-text-count-space-gap` | 글자 수 안 「현재」, 「/」, 「최대」 사이 간격(2px)으로, helperText 글자 수에만 쓴다. | 2px | space-2 | confirmed | O | 2336:22072 모든 상태: 2 |
+| `helperText-icon-size` | `--helper-text-icon-size` | 도움말 앞 아이콘의 크기(12px)로, helperText 아이콘에만 쓴다. | 12px | size-icon-xsmall → size-12 | confirmed | O | 2359:22437 모든 상태, IconSlot: 12 |
+| `helperText-icon-space-paddingTop` | `--helper-text-icon-space-padding-top` | 도움말 앞 아이콘 칸의 위쪽 여백(2px)으로, 12px 아이콘을 16px 글자 줄 가운데에 맞추며, helperText 아이콘에만 쓴다. | 2px | space-2 | confirmed | O | 2359:22437 모든 상태, icon 프레임 위쪽: 2 |
+| `helperText-space-gap` | `--helper-text-space-gap` | 도움말 메시지와 오른쪽 글자 수 사이 간격(4px)으로, helperText에만 쓴다. | 4px | space-4 | confirmed | O | 2359:22437 helperGroup: 4 |
 
 ## 참고
 

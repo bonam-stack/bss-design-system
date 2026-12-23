@@ -19,11 +19,11 @@
 
 ## 토큰 (3개: confirmed 3)
 
-| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 | 미결 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `dataItem-value-color-fg-default` | `--data-item-value-color-fg-default` | 데이터 항목의 값 글자 색(가장 진한 회색)으로, 레이블·값 한 쌍에서 값 글자에만 쓰며, 레이블은 dataItem-label-color-fg-default를 쓴다. | #1C1F23 | color-fg-neutral-strongest → color-gray-900 | confirmed | O | 8466:1835 value: #1C1F23 |  |
-| `dataItem-label-color-fg-default` | `--data-item-label-color-fg-default` | 데이터 항목의 레이블 글자 색(흐린 회색)으로, 레이블·값 한 쌍에서 레이블에만 쓰며, 값 글자는 dataItem-value-color-fg-default를 쓴다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 8466:1835 label: #697582 | DI-02 |
-| `dataItem-space-gap` | `--data-item-space-gap` | 데이터 항목의 레이블과 값 사이 간격(12px, 가로)으로, 데이터 항목 안에만 쓴다. | 12px | space-12 | confirmed | O | 8466:1835 label·value 사이: 12 | DI-01, DI-03 |
+| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dataItem-value-color-fg-default` | `--data-item-value-color-fg-default` | 데이터 항목의 값 글자 색(가장 진한 회색)으로, 레이블·값 한 쌍에서 값 글자에만 쓰며, 레이블은 dataItem-label-color-fg-default를 쓴다. | #1C1F23 | color-fg-neutral-strongest → color-gray-900 | confirmed | O | 8466:1835 value: #1C1F23 |
+| `dataItem-label-color-fg-default` | `--data-item-label-color-fg-default` | 데이터 항목의 레이블 글자 색(흐린 회색)으로, 레이블·값 한 쌍에서 레이블에만 쓰며, 값 글자는 dataItem-value-color-fg-default를 쓴다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 8466:1835 label: #697582 |
+| `dataItem-space-gap` | `--data-item-space-gap` | 데이터 항목의 레이블과 값 사이 간격(12px, 가로)으로, 데이터 항목 안에만 쓴다. | 12px | space-12 | confirmed | O | 8466:1835 label·value 사이: 12 |
 
 ## 참고
 

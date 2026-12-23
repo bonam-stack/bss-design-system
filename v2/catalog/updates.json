@@ -12,7 +12,7 @@
       "code": "tokens",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "인터랙션 토큰 20개를 함께 보이고, 토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시"
+      "note": "인터랙션 토큰 20개를 함께 보이고, 토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 새 토큰 51개(stripe 25 · table 21 · divider 2 · switch 1 · select 1 · Semantic 1), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개"
     },
     {
       "code": "token-guide",
@@ -556,9 +556,9 @@
     },
     {
       "code": "c-stripe",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Stripe (11/27 업데이트) 새 컴포넌트"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "토큰 명세 v2.0.1: stripe 토큰 25개가 DS 명세에 들어옴 · 그림자를 stripe-shadow 토큰으로 연결 (값 같음)"
     },
     {
       "code": "c-scrollbar",
@@ -647,14 +647,14 @@
     {
       "code": "c-grid-cell",
       "flag": "updated",
-      "at": "2026-12-04",
-      "note": "행 활성(active: new · edit · view · search · delete) 추가 · Figma ❖ Grid 활성 상태 테스트(18448:1118) 데이터"
+      "at": "2026-12-23",
+      "note": "토큰 명세 v2.0.1: 증감 숫자 색(table-increase · decrease · total-increase · total-decrease)을 대신 쓰던 색에서 table 토큰으로 연결 (값 같음)"
     },
     {
       "code": "c-grid-row-header",
       "flag": "updated",
-      "at": "2026-12-04",
-      "note": "행 활성(active: new · edit · view · search · delete) 추가 · Figma ❖ Grid 활성 상태 테스트(18448:1118) 데이터"
+      "at": "2026-12-23",
+      "note": "토큰 명세 v2.0.1: 펼침 단추 hover · pressed 색과 큰 칸(요약 영역) 아이템 높이를 table 토큰으로 연결 (값 같음)"
     },
     {
       "code": "c-steps",
@@ -682,9 +682,9 @@
     },
     {
       "code": "c-switch",
-      "flag": "new",
-      "at": "2026-12-04",
-      "note": "BSS DS Library v2.0.1 ❖ Switch에서 새로 추가 (Figma 추출 · React · 가이드)"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "토큰 명세 v2.0.1: 손잡이 그림자를 switch-thumb-shadow 토큰으로 연결 (값 같음, shadow-xsmall)"
     },
     {
       "code": "c-lookup-field",

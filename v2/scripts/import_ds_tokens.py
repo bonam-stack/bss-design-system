@@ -76,11 +76,11 @@ def main():
         "collections": {},
         "tokens": tokens,
     }
-    # Figma 보충(status patch): tokens.css 끝 "Figma 보충" 묶음에 손으로 넣은 토큰. 새 전달본에 아직 없으면 남기고,
-    # 들어왔으면 전달본 값을 쓴다 (그때 tokens.css의 보충 묶음도 지운다)
+    # 포털이 tokens.css 끝 묶음에 넣은 토큰: Figma 보충(status patch)과 명세만 받은 판의 토큰(spec, 예: "명세 v2.0.1 반영").
+    # 새 전달본에 아직 없으면 남기고, 들어왔으면 전달본 값을 쓴다 (그때 tokens.css의 그 묶음도 지운다)
     if OUT.exists():
         for k, t in json.loads(OUT.read_text())["tokens"].items():
-            if t.get("status") == "patch" and k not in tokens:
+            if (t.get("status") == "patch" or t.get("spec")) and k not in tokens:
                 tokens[k] = t
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     from collections import Counter

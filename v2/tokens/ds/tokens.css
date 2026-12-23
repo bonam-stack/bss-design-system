@@ -1115,7 +1115,7 @@
   --tag-keyword-info-color-fg-default: var(--color-blue-600);
   --tag-keyword-success-color-fg-default: var(--color-green-700);
   --tag-keyword-danger-color-fg-default: var(--color-red-600);
-  --tag-keyword-neutral-color-fg-default: var(--color-gray-700);
+  --tag-keyword-neutral-color-fg-default: var(--color-fg-neutral-strong-default); /* 명세 v2.0.1: 전달본 v2.0.4는 color-gray-700 직접 참조, 값 같음 */
   --tag-keyword-filled-color-bg-default: var(--color-bg-base);
   --tag-keyword-outlined-color-bg-default: var(--color-bg-transparent);
   --tag-keyword-color-border-default: var(--color-border-neutral-muted);
@@ -1236,7 +1236,7 @@
   --overlay-space-padding-y: var(--space-24);
   --overlay-header-space-gap: var(--space-8);
   --overlay-group-space-gap: var(--space-8);
-  --alert-content-space-gap: var(--space-12); /* Figma 보충 2026-12-07: 전달본 v2.0.4는 space-8, Figma 변수는 space-12 */
+  --alert-content-space-gap: var(--space-12); /* 명세 v2.0.1: 전달본 v2.0.4는 space-8 */
   --alert-size-width: var(--size-360);
   --alert-shadow: var(--shadow-medium);
   --dialog-content-space-gap: var(--space-12);
@@ -1363,8 +1363,8 @@
   --context-menu-menu-item-space-padding-x: var(--space-12);
   --context-menu-menu-item-space-padding-y: var(--space-8);
   --context-menu-menu-item-space-gap: var(--space-2);
-  --context-menu-menu-item-radius: var(--radius-small);
-  --context-menu-menu-item-focus-ring-radius: var(--radius-8);
+  --context-menu-menu-item-radius: var(--radius-xsmall); /* 명세 v2.0.1: 전달본 v2.0.4는 radius-small(6px) */
+  --context-menu-menu-item-focus-ring-radius: var(--radius-6); /* 명세 v2.0.1: 전달본 v2.0.4는 radius-8 */
   --context-menu-sub-label-color-fg-default: var(--color-fg-neutral-muted-default);
   --context-menu-sub-label-color-fg-hover: var(--color-fg-neutral-muted-default);
   --context-menu-sub-label-color-fg-pressed: var(--color-fg-neutral-muted-default);
@@ -1580,16 +1580,17 @@
   --field-label-icon-size: var(--size-icon-xsmall);
   --field-label-space-gap: var(--space-2);
 
-  /* ── Figma 보충 (2026-12-07) ─────────────────────────────────────────────
-     전달본 v2.0.4에 아직 없는 토큰을 Figma 변수(BSS_DS_Library_Component_v2.0.1)에서 그대로 옮겨 넣었다.
-     새 전달본을 받으면 이 묶음과 비교해 빠진 것이 없는지 보고 지운다. */
+  /* ── 명세 v2.0.1 반영 (2026-12-23) ─────────────────────────────────────────
+     DS 컴포넌트 토큰 명세 v2.0.1(2026-11-27, 01_컴포넌트명세/토큰)에 있는데 전달본 v2.0.4 tokens.css에 없는 토큰이다.
+     값 · 참조는 명세 그대로 옮겼고, Figma 변수(BSS_DS_Library_Component_v2.0.1)와도 같다. 맨 앞 Semantic 4개는 명세의 참조 칸에 나오는 토큰이다.
+     새 전달본(tokens.css)을 받으면 이 묶음과 비교해 빠진 것이 없는지 보고 지운다. */
   --color-border-attention-strong: var(--color-yellow-600);
   --color-border-info-strong: var(--color-blue-500);
   --color-border-warning-strong: var(--color-orange-500);
+  --color-fg-success-strong: var(--color-green-600);
   --divider-border-width: var(--border-width-thin);
   --divider-color-border-default: var(--color-border-neutral-muted);
   --select-small-option-space-padding-x: var(--space-8);
-  --snackbar-message-color-fg-default: var(--color-fg-neutral-on-inverse);
   --stripe-attention-color-bg-default: var(--color-bg-attention-faint);
   --stripe-attention-color-border-default: var(--color-border-attention-strong);
   --stripe-attention-icon-color-fg-default: var(--color-fg-attention-muted);
@@ -1607,6 +1608,7 @@
   --stripe-info-message-color-fg-default: var(--color-fg-info-strongest);
   --stripe-message-space-gap: var(--space-8);
   --stripe-radius: var(--radius-medium);
+  --stripe-shadow: var(--shadow-xsmall);
   --stripe-space-gap: var(--space-24);
   --stripe-space-padding-x: var(--space-20);
   --stripe-space-padding-y: var(--space-16);
@@ -1614,18 +1616,30 @@
   --stripe-warning-color-border-default: var(--color-border-warning-strong);
   --stripe-warning-icon-color-fg-default: var(--color-fg-warning-muted);
   --stripe-warning-message-color-fg-default: var(--color-fg-warning-strongest);
+  --switch-thumb-shadow: var(--shadow-xsmall);
   --table-average-cell-color-bg-default: var(--color-bg-neutral-faint);
   --table-average-label-color-fg-default: var(--color-fg-neutral-strong-default);
   --table-content-space-gap: var(--space-4);
   --table-count-color-fg-default: var(--color-fg-neutral-muted-default);
+  --table-decrease-color-fg-default: var(--color-fg-danger-strong);
+  --table-grid-cell-large-content-size-height: var(--size-40);
   --table-grid-cell-large-size-min-height: var(--size-48);
   --table-grid-row-header-expander-color-bg-default: var(--color-bg-transparent);
   --table-grid-row-header-expander-color-fg-default: var(--color-fg-neutral-muted-default);
   --table-grid-row-header-expander-color-fg-disabled: var(--color-fg-neutral-disabled);
+  --table-grid-row-header-expander-color-fg-hover: var(--color-fg-neutral-muted-hover);
+  --table-grid-row-header-expander-color-fg-pressed: var(--color-fg-neutral-muted-pressed);
   --table-grid-row-header-expander-size: var(--size-20);
   --table-grid-row-header-expander-space-gap: var(--space-12);
   --table-grid-row-header-space-indent: var(--space-32);
+  --table-increase-color-fg-default: var(--color-fg-success-strong);
   --table-separator-size: var(--size-8);
   --table-total-cell-color-bg-default: var(--color-gray-700);
   --table-total-cell-color-fg-default: var(--color-fg-on-inverse);
+  --table-total-decrease-color-fg-default: var(--color-red-200);
+  --table-total-increase-color-fg-default: var(--color-green-200);
+
+  /* ── Figma 보충 (2026-12-07) ─────────────────────────────────────────────
+     명세 v2.0.1에도 없고 Figma 변수에만 있는 토큰이다(Snackbar는 12-04 Figma 갱신). 새 전달본을 받으면 비교해 보고 지운다. */
+  --snackbar-message-color-fg-default: var(--color-fg-neutral-on-inverse);
 }

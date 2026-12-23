@@ -76,7 +76,7 @@ export const Switch = ds<HTMLInputElement, SwitchProps>(function Switch({ select
           height: tok(`switch-${size}-thumb-size`),
           borderRadius: tok('switch-thumb-radius'),
           background: tok('switch-thumb-color-bg-default'),
-          boxShadow: tok('shadow-xsmall'),
+          boxShadow: tok('switch-thumb-shadow'),
         }}
       />
       {showFocus || it.focusVisible ? <FocusRing radius={tok(`switch-${size}-focus-ring-radius`)} /> : null}

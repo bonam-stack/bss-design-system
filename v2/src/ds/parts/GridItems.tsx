@@ -5,22 +5,9 @@
 //  - GridTotalLabel (Item/GridCell/TotalLabel 15135:13600): 합계 행 제목 · 보조 라벨 · 구분점
 //  - GridAverageLabel · GridGroupLabel: 평균 행 제목 · 트리 그룹 이름(건수)
 //  - GridExpander (_Item/GridCell/Expander 15135:13501): 트리 펼침 버튼 20 (listState collapsed · expanded)
-// 토큰: DS 전달본 tokens.css에 아직 없는 table/* 배리어블은 Figma 별칭 토큰을 쓴다 (gridToken 아래 표)
+// 토큰: table-* (증감 숫자 색 · 펼침 단추 hover/pressed · 큰 칸 아이템 높이는 DS 명세 v2.0.1에서 들어왔다)
 import type { ButtonHTMLAttributes, CSSProperties, HTMLAttributes } from 'react';
 import { FocusRing, Icon, textStyle, tok, useInteraction } from '../shared';
-
-/** DS 전달본에 없는 table/* 토큰 → Figma 별칭 (전달본에 들어오면 이 표에서 지운다) */
-const ALIAS: Record<string, string> = {
-  'table-grid-cell-large-content-size-height': 'size-40',
-  'table-grid-row-header-expander-color-fg-hover': 'color-fg-neutral-muted-hover',
-  'table-grid-row-header-expander-color-fg-pressed': 'color-fg-neutral-muted-pressed',
-  'table-increase-color-fg-default': 'color-green-600',
-  'table-decrease-color-fg-default': 'color-fg-danger-strong',
-  'table-total-increase-color-fg-default': 'color-green-200',
-  'table-total-decrease-color-fg-default': 'color-red-200',
-};
-/** 그리드 토큰 (전달본에 없으면 별칭) */
-export const gridToken = (name: string) => tok(ALIAS[name] ?? name);
 
 export type GridState = 'default' | 'hover' | 'selected' | 'disabled';
 /** 행 활성: 행의 액션(신규 · 수정 · 조회 · 검색 · 삭제)으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행을 표시 (Figma 테스트 ❖ Grid 활성 상태 18448:1118) */
@@ -63,8 +50,8 @@ export interface GridTextProps extends ItemBase {
 
 export function GridText({ text = 'Text', appearance = 'default', size = 'medium', align = 'left', emphasis = 'default', style, ...rest }: GridTextProps) {
   return (
-    <div data-part="Item/GridCell/Text" {...rest} style={{ display: 'flex', alignItems: 'center', gap: gridToken('table-content-space-gap'), flex: '1 1 0', minWidth: 0, ...style }}>
-      <span data-part="text" style={{ flex: '1 1 0', minWidth: 0, textAlign: align, ...textStyle(TEXT[size][emphasis]), color: appearance === 'inverse' ? gridToken('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default') }}>
+    <div data-part="Item/GridCell/Text" {...rest} style={{ display: 'flex', alignItems: 'center', gap: tok('table-content-space-gap'), flex: '1 1 0', minWidth: 0, ...style }}>
+      <span data-part="text" style={{ flex: '1 1 0', minWidth: 0, textAlign: align, ...textStyle(TEXT[size][emphasis]), color: appearance === 'inverse' ? tok('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default') }}>
         {text}
       </span>
     </div>
@@ -80,9 +67,9 @@ export interface GridNumberProps extends ItemBase {
 export function GridNumber({ value = '0,000', appearance = 'default', size = 'medium', emphasis = 'default', trend = 'none', style, ...rest }: GridNumberProps) {
   const inv = appearance === 'inverse';
   const color =
-    trend === 'positive' ? gridToken(inv ? 'table-total-increase-color-fg-default' : 'table-increase-color-fg-default')
-    : trend === 'negative' ? gridToken(inv ? 'table-total-decrease-color-fg-default' : 'table-decrease-color-fg-default')
-    : inv ? gridToken('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default');
+    trend === 'positive' ? tok(inv ? 'table-total-increase-color-fg-default' : 'table-increase-color-fg-default')
+    : trend === 'negative' ? tok(inv ? 'table-total-decrease-color-fg-default' : 'table-decrease-color-fg-default')
+    : inv ? tok('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default');
   return (
     <div data-part="Number" {...rest} style={{ display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0, ...style }}>
       <span data-part="value" style={{ flex: '1 1 0', minWidth: 0, textAlign: 'right', ...textStyle(TEXT[size][emphasis]), color }}>
@@ -99,14 +86,14 @@ export interface GridTotalLabelProps extends Omit<ItemBase, 'emphasis'> {
 }
 
 export function GridTotalLabel({ label = '총계', secondLabel = '0개 항목', showSecondLabel = true, appearance = 'default', size = 'medium', style, ...rest }: GridTotalLabelProps) {
-  const color = appearance === 'inverse' ? gridToken('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default');
+  const color = appearance === 'inverse' ? tok('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default');
   const text = { ...textStyle(size === 'large' ? 'font-label-16-600' : 'font-label-14-700'), color, whiteSpace: 'nowrap' as const };
   return (
-    <div data-part="TotalLabel" {...rest} style={{ display: 'flex', alignItems: 'center', gap: gridToken('table-content-space-gap'), height: size === 'large' ? gridToken('table-grid-cell-large-content-size-height') : undefined, ...style }}>
+    <div data-part="TotalLabel" {...rest} style={{ display: 'flex', alignItems: 'center', gap: tok('table-content-space-gap'), height: size === 'large' ? tok('table-grid-cell-large-content-size-height') : undefined, ...style }}>
       <span data-part="label" style={text}>{label}</span>
       {showSecondLabel ? (
         <>
-          <span data-part="dotGroup" aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', width: gridToken('table-separator-size') }}>
+          <span data-part="dotGroup" aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', width: tok('table-separator-size') }}>
             <span style={{ width: tok('table-bullet-size'), height: tok('table-bullet-size'), borderRadius: tok('table-bullet-radius'), background: color }} />
           </span>
           <span data-part="secondLabel" style={text}>{secondLabel}</span>
@@ -119,8 +106,8 @@ export function GridTotalLabel({ label = '총계', secondLabel = '0개 항목', 
 /** 평균 행 제목 (Item/GridCell/AverageLabel · 높이 40) */
 export function GridAverageLabel({ label = '평균' }: { label?: string }) {
   return (
-    <div data-part="AverageLabel" style={{ display: 'flex', alignItems: 'center', gap: gridToken('table-content-space-gap'), height: gridToken('table-grid-cell-large-content-size-height') }}>
-      <span data-part="label" style={{ ...textStyle('font-label-16-500'), color: gridToken('table-average-label-color-fg-default'), whiteSpace: 'nowrap' }}>{label}</span>
+    <div data-part="AverageLabel" style={{ display: 'flex', alignItems: 'center', gap: tok('table-content-space-gap'), height: tok('table-grid-cell-large-content-size-height') }}>
+      <span data-part="label" style={{ ...textStyle('font-label-16-500'), color: tok('table-average-label-color-fg-default'), whiteSpace: 'nowrap' }}>{label}</span>
     </div>
   );
 }
@@ -129,9 +116,9 @@ export function GridAverageLabel({ label = '평균' }: { label?: string }) {
 export function GridGroupLabel({ label = '그룹명', count = '(0)' }: { label?: string; count?: string }) {
   const text = { ...textStyle('font-label-14-700'), whiteSpace: 'nowrap' as const };
   return (
-    <div data-part="GroupLabel" style={{ display: 'flex', alignItems: 'center', gap: gridToken('table-content-space-gap') }}>
+    <div data-part="GroupLabel" style={{ display: 'flex', alignItems: 'center', gap: tok('table-content-space-gap') }}>
       <span data-part="label" style={{ ...text, color: tok('table-cell-color-fg-default') }}>{label}</span>
-      <span data-part="count" style={{ ...text, color: gridToken('table-count-color-fg-default') }}>{count}</span>
+      <span data-part="count" style={{ ...text, color: tok('table-count-color-fg-default') }}>{count}</span>
     </div>
   );
 }
@@ -157,9 +144,9 @@ export function GridExpander({ listState = 'collapsed', state, showFocus = false
       {...it.pointer}
       {...it.focus}
       {...rest}
-      style={{ position: 'relative', display: 'flex', padding: 0, border: 0, margin: 0, background: gridToken('table-grid-row-header-expander-color-bg-default'), cursor: off ? 'not-allowed' : 'pointer', outline: 'none', ...style }}
+      style={{ position: 'relative', display: 'flex', padding: 0, border: 0, margin: 0, background: tok('table-grid-row-header-expander-color-bg-default'), cursor: off ? 'not-allowed' : 'pointer', outline: 'none', ...style }}
     >
-      <Icon name={listState === 'expanded' ? 'line/chevron-down' : 'line/chevron-right'} size={tok('size-icon-large')} color={gridToken(`table-grid-row-header-expander-color-fg-${look}`)} />
+      <Icon name={listState === 'expanded' ? 'line/chevron-down' : 'line/chevron-right'} size={tok('size-icon-large')} color={tok(`table-grid-row-header-expander-color-fg-${look}`)} />
       {showFocus || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
     </button>
   );

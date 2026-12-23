@@ -20,11 +20,11 @@
 
 ## 토큰 (3개: confirmed 3)
 
-| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 | 미결 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `skeleton-color-bg-default` | `--skeleton-color-bg-default` | 스켈레톤 자리 표시 채움 색으로, 모든 모양(사각·원·알약)에 같게 쓴다. | #E8ECEF | color-bg-neutral-strong → color-gray-100 | confirmed | O | 9037:18 모든 변형: #E8ECEF |  |
-| `skeleton-radius` | `--skeleton-radius` | 스켈레톤 사각(rectangle, 기본) 모양의 모서리로, 글줄·이미지·카드 자리에 쓰며, 실제 콘텐츠 모서리가 다르면 인스턴스에서 그 반경 토큰으로 바꾼다. | 4px | radius-xsmall → radius-4 | confirmed | O | 9037:18 shape=rectangle: 4 |  |
-| `skeleton-full-radius` | `--skeleton-full-radius` | 스켈레톤 원(circle)·알약(capsule) 모양의 모서리(끝이 둥근 모양)로, 아바타·아이콘 자리(원, 너비=높이)와 칩·태그·버튼 자리(알약)에 쓰며, 사각 모양은 skeleton-radius를 쓴다. | 9999px | radius-full → radius-9999 | confirmed | O | 9037:18 shape=circle: 9999<br>9037:18 shape=capsule: 9999 |  |
+| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `skeleton-color-bg-default` | `--skeleton-color-bg-default` | 스켈레톤 자리 표시 채움 색으로, 모든 모양(사각·원·알약)에 같게 쓴다. | #E8ECEF | color-bg-neutral-strong → color-gray-100 | confirmed | O | 9037:18 모든 변형: #E8ECEF |
+| `skeleton-radius` | `--skeleton-radius` | 스켈레톤 사각(rectangle, 기본) 모양의 모서리로, 글줄·이미지·카드 자리에 쓰며, 실제 콘텐츠 모서리가 다르면 인스턴스에서 그 반경 토큰으로 바꾼다. | 4px | radius-xsmall → radius-4 | confirmed | O | 9037:18 shape=rectangle: 4 |
+| `skeleton-full-radius` | `--skeleton-full-radius` | 스켈레톤 원(circle)·알약(capsule) 모양의 모서리(끝이 둥근 모양)로, 아바타·아이콘 자리(원, 너비=높이)와 칩·태그·버튼 자리(알약)에 쓰며, 사각 모양은 skeleton-radius를 쓴다. | 9999px | radius-full → radius-9999 | confirmed | O | 9037:18 shape=circle: 9999<br>9037:18 shape=capsule: 9999 |
 
 ## 참고
 

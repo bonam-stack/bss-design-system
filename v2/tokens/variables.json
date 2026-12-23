@@ -1,9 +1,14 @@
 {
  "source": {
-  "name": "DS 토큰 v2.0.4 · BSS_DS_library_Component_v2.0",
+  "name": "DS 토큰 v2.0.4 · BSS_DS_library_Component_v2.0 · 컴포넌트 명세 v2.0.1(2026-11-27)",
   "fileKey": "WcoI745J38TaON7iCKcutW",
   "version": "2.0.4",
-  "note": "DS 토큰 전달본(v2/tokens/ds)에서 생성. 전달본은 직접 고치지 않는다"
+  "note": "DS 토큰 전달본(v2/tokens/ds)에서 생성. 전달본은 직접 고치지 않는다",
+  "spec": {
+   "version": "2.0.1",
+   "date": "2026-11-27",
+   "note": "컴포넌트 토큰 명세(01_컴포넌트명세/토큰)만 받은 판. tokens.css에 없는 토큰은 tokens.css 끝 \"명세 v2.0.1 반영\" 묶음에 넣었다"
+  }
  },
  "collections": {},
  "tokens": {
@@ -5704,7 +5709,7 @@
    "type": "COLOR",
    "value": "#2F15B2",
    "ref": "--color-fg-brand-strongest-default",
-   "description": "button-text 브랜드색 글자 버튼(type=text, variants=accent, 밑줄 없음)의 기본 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(variants=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
+   "description": "button-text 브랜드색 글자 버튼(type=text, appearance=accent, 밑줄 없음)의 기본 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(appearance=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
    "status": "confirmed"
   },
   "--button-text-color-fg-hover": {
@@ -5714,7 +5719,7 @@
    "type": "COLOR",
    "value": "#261091",
    "ref": "--color-fg-brand-strongest-hover",
-   "description": "button-text 브랜드색 글자 버튼(type=text, variants=accent, 밑줄 없음)의 hover 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(variants=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
+   "description": "button-text 브랜드색 글자 버튼(type=text, appearance=accent, 밑줄 없음)의 hover 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(appearance=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
    "status": "confirmed"
   },
   "--button-text-color-fg-pressed": {
@@ -5724,7 +5729,7 @@
    "type": "COLOR",
    "value": "#231080",
    "ref": "--color-fg-brand-strongest-pressed",
-   "description": "button-text 브랜드색 글자 버튼(type=text, variants=accent, 밑줄 없음)의 pressed 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(variants=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
+   "description": "button-text 브랜드색 글자 버튼(type=text, appearance=accent, 밑줄 없음)의 pressed 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(appearance=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
    "status": "confirmed"
   },
   "--button-text-color-fg-disabled": {
@@ -5734,7 +5739,7 @@
    "type": "COLOR",
    "value": "#B3B9C0",
    "ref": "--color-fg-neutral-disabled",
-   "description": "button-text 브랜드색 글자 버튼(type=text, variants=accent, 밑줄 없음)의 disabled 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(variants=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
+   "description": "button-text 브랜드색 글자 버튼(type=text, appearance=accent, 밑줄 없음)의 disabled 상태 글자 색으로, 이 버튼에만 쓰며 회색 글자 버튼(appearance=base)은 button-text-base-color-fg-*, 윤곽 있는 accent 버튼(type=square·round)은 button-accent-color-fg-*를 쓴다.",
    "status": "confirmed"
   },
   "--button-text-color-bg-default": {
@@ -5744,7 +5749,7 @@
    "type": "COLOR",
    "value": "#00000000",
    "ref": "--color-bg-transparent",
-   "description": "button-text의 바탕 색(variants=accent·base 모든 상태 투명)으로, button-text에만 쓰며 바탕이 있는 버튼은 button-[유형]-color-bg-*를 쓴다.",
+   "description": "button-text의 바탕 색(appearance=accent·base 모든 상태 투명)으로, button-text에만 쓰며 바탕이 있는 버튼은 button-[유형]-color-bg-*를 쓴다.",
    "status": "confirmed"
   },
   "--button-text-base-color-fg-default": {
@@ -5794,7 +5799,7 @@
    "type": "FLOAT",
    "value": "4px",
    "ref": "--space-4",
-   "description": "button-text 글자와 앞뒤 아이콘(showLeadingIcon·showTrailingIcon) 사이 간격(4px)으로, button-text(variants=accent·base)에만 쓴다.",
+   "description": "button-text 글자와 앞뒤 아이콘(showLeadingIcon·showTrailingIcon) 사이 간격(4px)으로, button-text(appearance=accent·base)에만 쓴다.",
    "status": "confirmed"
   },
   "--button-text-icon-size": {
@@ -5804,7 +5809,7 @@
    "type": "FLOAT",
    "value": "16px",
    "ref": "--size-icon-medium",
-   "description": "button-text 앞뒤 아이콘의 크기(16px)로, button-text(variants=accent·base)에만 쓴다.",
+   "description": "button-text 앞뒤 아이콘의 크기(16px)로, button-text(appearance=accent·base)에만 쓴다.",
    "status": "confirmed"
   },
   "--button-action-small-size-height": {
@@ -7034,7 +7039,7 @@
    "type": "FLOAT",
    "value": "10px",
    "ref": "--space-10",
-   "description": "셀렉트 옵션 항목의 좌우 안쪽 여백(10px, 모든 사이즈)으로, 옵션 항목에만 쓴다.",
+   "description": "셀렉트 옵션 항목의 좌우 안쪽 여백(10px, large·medium)으로, 옵션 항목에만 쓰며, small 옵션은 select-small-option-space-paddingX(8px)를 쓴다.",
    "status": "confirmed"
   },
   "--select-option-radius": {
@@ -8254,7 +8259,7 @@
    "type": "FLOAT",
    "value": "8px",
    "ref": "--space-8",
-   "description": "lookupField에서 입력 상자와 검색 버튼(button-iconOnly) 사이 간격(8px, 모든 사이즈)으로, lookupField에만 쓴다.",
+   "description": "lookupField에서 입력 상자와 조회 버튼(actionButton, icon·round 공통) 사이 간격(8px, 모든 사이즈)으로, lookupField에만 쓴다.",
    "status": "confirmed"
   },
   "--lookup-field-helper-space-gap": {
@@ -10723,7 +10728,7 @@
    "collection": "Component",
    "type": "COLOR",
    "value": "#454F59",
-   "ref": "--color-gray-700",
+   "ref": "--color-fg-neutral-strong-default",
    "description": "키워드 태그 neutral 톤(회색, gray 700)의 라벨 색으로, tone=neutral 태그에만 쓰며, 다른 톤은 tag-keyword-[tone]-color-fg-default를 쓴다.",
    "status": "confirmed"
   },
@@ -11504,7 +11509,7 @@
    "type": "COLOR",
    "value": "#1C1F23",
    "ref": "--color-fg-neutral-strongest",
-   "description": "표 칸 안 글자와 목록 점의 색으로, 표 본문 칸의 글자 부품(Item/GridCell/Text·Item/TableCell/Text)에 쓰며, 머리 칸 글자는 table-header-color-fg-default를 쓴다.",
+   "description": "표 칸 안 글자의 색으로, 표 본문 칸의 글자 부품(Item/GridCell/Text·Number·GroupLabel·TotalLabel, Item/TableCell/Text)과 합계 행 제목 구분점에 쓰며, 머리 칸 글자는 table-header-color-fg-default를 쓴다.",
    "status": "confirmed"
   },
   "--table-bullet-color-bg-default": {
@@ -11524,7 +11529,7 @@
    "type": "FLOAT",
    "value": "3px",
    "ref": "--size-bullet-small",
-   "description": "표 칸 글머리 점의 너비·높이(3px)로, 글머리 점에만 쓰며, 상태를 알리는 점 크기에는 size-dot-*을 쓴다.",
+   "description": "표 칸 글머리 점과 합계 행 제목 구분점의 너비·높이(3px)로, 이 두 점에만 쓰며, 상태를 알리는 점 크기에는 size-dot-*을 쓴다.",
    "status": "confirmed"
   },
   "--table-bullet-radius": {
@@ -11534,7 +11539,7 @@
    "type": "FLOAT",
    "value": "9999px",
    "ref": "--radius-full",
-   "description": "표 칸 글머리 점을 동그랗게 만드는 모서리로, 글머리 점에만 쓴다.",
+   "description": "표 칸 글머리 점과 합계 행 제목 구분점을 동그랗게 만드는 모서리로, 이 두 점에만 쓴다.",
    "status": "confirmed"
   },
   "--table-bullet-space-gap": {
@@ -11544,7 +11549,7 @@
    "type": "FLOAT",
    "value": "4px",
    "ref": "--space-4",
-   "description": "표·그리드 셀 글머리 목록(type=bullet)에서 점과 글자 사이 가로 간격(4px)으로, 셀 글머리 목록에만 쓴다.",
+   "description": "표 셀 글머리 목록(Item/TableCell/Text type=bullet)에서 점과 글자 사이 가로 간격(4px)으로, 셀 글머리 목록에만 쓴다.",
    "status": "confirmed"
   },
   "--table-selected-cell-color-bg-default": {
@@ -11754,7 +11759,7 @@
    "type": "FLOAT",
    "value": "40px",
    "ref": "--size-40",
-   "description": "그리드 칸(table-gridCell)의 최소 높이(40px, 내용이 많으면 늘어남)로, table-gridCell에만 쓴다.",
+   "description": "그리드 칸(table-gridCell)의 최소 높이(40px, size=medium, 내용이 많으면 늘어남)로, 그리드 칸과 행 머리 칸(GridRowHeader)의 medium에 쓰며, large(표 아래 요약 영역)는 table-gridCell-large-size-minHeight를 쓴다.",
    "status": "confirmed"
   },
   "--table-grid-cell-color-border-default": {
@@ -11934,8 +11939,8 @@
    "type": "FLOAT",
    "value": "12px",
    "ref": "--space-12",
-   "description": "알림(alert, 확인 버튼 하나인 짧은 대화상자)의 제목과 메시지 사이 간격(8px)으로, 알림 안에만 쓰며, 다이얼로그(선택지가 여럿인 대화상자)는 dialog-content-space-gap(12px)을 쓴다.",
-   "status": "patch"
+   "description": "알림(alert, 확인 버튼 하나인 짧은 대화상자)의 제목과 메시지 사이 간격(12px)으로, 알림 안에만 쓰며, 다이얼로그(선택지가 여럿인 대화상자)는 값이 같아도 dialog-content-space-gap을 쓴다.",
+   "status": "confirmed"
   },
   "--alert-size-width": {
    "figma": "alert/size/width",
@@ -13054,7 +13059,7 @@
    "type": "FLOAT",
    "value": "6px",
    "ref": "--radius-small",
-   "description": "컨텍스트 메뉴 상자의 모서리(6px)로, 메뉴 상자에만 쓰며, 항목 모서리는 contextMenu-menuItem-radius를 쓴다.",
+   "description": "컨텍스트 메뉴 상자의 모서리(6px)로, 메뉴 상자에만 쓰며, 항목 모서리는 contextMenu-menuItem-radius(4px)를 쓴다.",
    "status": "confirmed"
   },
   "--context-menu-border-width": {
@@ -13202,9 +13207,9 @@
    "path": "contextMenu/menuItem/radius",
    "collection": "Component",
    "type": "FLOAT",
-   "value": "6px",
-   "ref": "--radius-small",
-   "description": "컨텍스트 메뉴 항목의 모서리(6px, 메뉴 상자 모서리와 같음)로, 메뉴 항목의 바탕(hover·pressed)에만 쓴다.",
+   "value": "4px",
+   "ref": "--radius-xsmall",
+   "description": "컨텍스트 메뉴 항목의 모서리(4px, 메뉴 상자 모서리 6보다 작음)로, 메뉴 항목의 바탕(hover·pressed)에만 쓴다.",
    "status": "confirmed"
   },
   "--context-menu-menu-item-focus-ring-radius": {
@@ -13212,9 +13217,9 @@
    "path": "contextMenu/menuItem/focusRing/radius",
    "collection": "Component",
    "type": "FLOAT",
-   "value": "8px",
-   "ref": "--radius-8",
-   "description": "컨텍스트 메뉴 항목 키보드 포커스 링의 모서리(8px, 항목 모서리 6 + 2)로, 메뉴 항목의 :focus-visible 링에만 쓰며, 규칙 도출값이라 Semantic 없이 Primitive를 직접 참조한다.",
+   "value": "6px",
+   "ref": "--radius-6",
+   "description": "컨텍스트 메뉴 항목 키보드 포커스 링의 모서리(6px, 항목 모서리 4 + 2)로, 메뉴 항목의 :focus-visible 링에만 쓰며, 규칙 도출값이라 Semantic 없이 Primitive를 직접 참조한다.",
    "status": "confirmed"
   },
   "--context-menu-sub-label-color-fg-default": {
@@ -15364,7 +15369,7 @@
    "type": "COLOR",
    "value": "#F5B54F",
    "ref": "--color-yellow-600",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "description": "주의(노랑) 진한 테두리로, 스트라이프 attention 테두리(stripe-attention-color-border-default)가 참조한다. 전달본 v2.0.4에는 없고, 명세 v2.0.1의 참조 칸과 Figma 변수에서 옮겼다.",
    "status": "patch"
   },
   "--color-border-info-strong": {
@@ -15374,7 +15379,7 @@
    "type": "COLOR",
    "value": "#5895FF",
    "ref": "--color-blue-500",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "description": "정보(파랑) 진한 테두리로, 스트라이프 info 테두리(stripe-info-color-border-default)가 참조한다. 전달본 v2.0.4에는 없고, 명세 v2.0.1의 참조 칸과 Figma 변수에서 옮겼다.",
    "status": "patch"
   },
   "--color-border-warning-strong": {
@@ -15384,7 +15389,7 @@
    "type": "COLOR",
    "value": "#FF9D3B",
    "ref": "--color-orange-500",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "description": "경고(주황) 진한 테두리로, 스트라이프 warning 테두리(stripe-warning-color-border-default)가 참조한다. 전달본 v2.0.4에는 없고, 명세 v2.0.1의 참조 칸과 Figma 변수에서 옮겼다.",
    "status": "patch"
   },
   "--divider-border-width": {
@@ -15394,8 +15399,9 @@
    "type": "FLOAT",
    "value": "1px",
    "ref": "--border-width-thin",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "구분선 두께(1px)로, Divider 선(실선·점선, 가로·세로)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--divider-color-border-default": {
    "figma": "divider/color/border/default",
@@ -15404,8 +15410,9 @@
    "type": "COLOR",
    "value": "#DCE0E5",
    "ref": "--color-border-neutral-muted",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "구분선 색(gray 200)으로, 영역·항목 사이를 나누는 Divider 선(실선·점선, 가로·세로)에만 쓰며, 표 칸 구분선은 table 토큰을 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--select-small-option-space-padding-x": {
    "figma": "select/small/option/space/paddingX",
@@ -15414,8 +15421,9 @@
    "type": "FLOAT",
    "value": "8px",
    "ref": "--space-8",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "작은 셀렉트(small) 옵션 항목의 좌우 안쪽 여백(8px)으로, small 옵션 항목에만 쓰며, 목록 여백 4px와 합쳐 옵션 글자가 선택 상자 글자(paddingStart 12px)와 같은 위치에 온다. large·medium은 select-option-space-paddingX(10px)를 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--snackbar-message-color-fg-default": {
    "figma": "snackbar/message/color/fg/default",
@@ -15434,8 +15442,9 @@
    "type": "COLOR",
    "value": "#FFF7DC",
    "ref": "--color-bg-attention-faint",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "주의 스트라이프의 바탕 색으로, tone=attention 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-attention-color-border-default": {
    "figma": "stripe/attention/color/border/default",
@@ -15444,8 +15453,9 @@
    "type": "COLOR",
    "value": "#F5B54F",
    "ref": "--color-border-attention-strong",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "주의 스트라이프의 테두리 색(1px, 안쪽)으로, tone=attention 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-attention-icon-color-fg-default": {
    "figma": "stripe/attention/icon/color/fg/default",
@@ -15454,8 +15464,9 @@
    "type": "COLOR",
    "value": "#F5B54F",
    "ref": "--color-fg-attention-muted",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "주의 스트라이프 앞 아이콘 색으로, tone=attention 스트라이프의 아이콘에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-attention-message-color-fg-default": {
    "figma": "stripe/attention/message/color/fg/default",
@@ -15464,8 +15475,9 @@
    "type": "COLOR",
    "value": "#D17E28",
    "ref": "--color-fg-attention-strongest",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "주의 스트라이프 문구 색으로, tone=attention 스트라이프의 문구에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-border-width": {
    "figma": "stripe/borderWidth",
@@ -15474,8 +15486,9 @@
    "type": "FLOAT",
    "value": "1px",
    "ref": "--border-width-thin",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 테두리 두께(1px, 안쪽)로, 스트라이프 테두리에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-close-button-size": {
    "figma": "stripe/closeButton/size",
@@ -15484,8 +15497,9 @@
    "type": "FLOAT",
    "value": "24px",
    "ref": "--size-24",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 닫기 버튼 틀(closeBox)의 크기(가로·세로 24px)로, 20px 닫기 버튼을 문구 줄 높이(24)에 맞춰 가운데 두는 영역에 쓰며, 버튼 크기는 button-iconOnly-large-icon-size를 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-danger-color-bg-default": {
    "figma": "stripe/danger/color/bg/default",
@@ -15494,8 +15508,9 @@
    "type": "COLOR",
    "value": "#FFE9E9",
    "ref": "--color-bg-danger-faint",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "위험 스트라이프의 바탕 색으로, tone=danger 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-danger-color-border-default": {
    "figma": "stripe/danger/color/border/default",
@@ -15504,8 +15519,9 @@
    "type": "COLOR",
    "value": "#ED3B3E",
    "ref": "--color-border-danger-strong",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "위험 스트라이프의 테두리 색(1px, 안쪽)으로, tone=danger 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-danger-icon-color-fg-default": {
    "figma": "stripe/danger/icon/color/fg/default",
@@ -15514,8 +15530,9 @@
    "type": "COLOR",
    "value": "#EA5154",
    "ref": "--color-fg-danger-muted",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "위험 스트라이프 앞 아이콘 색으로, tone=danger 스트라이프의 아이콘에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-danger-message-color-fg-default": {
    "figma": "stripe/danger/message/color/fg/default",
@@ -15524,8 +15541,9 @@
    "type": "COLOR",
    "value": "#B8282B",
    "ref": "--color-fg-danger-strongest",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "위험 스트라이프 문구 색으로, tone=danger 스트라이프의 문구에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-icon-size": {
    "figma": "stripe/icon/size",
@@ -15534,8 +15552,9 @@
    "type": "FLOAT",
    "value": "20px",
    "ref": "--size-icon-large",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 앞 아이콘 크기(20px)로, 스트라이프 아이콘에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-info-color-bg-default": {
    "figma": "stripe/info/color/bg/default",
@@ -15544,8 +15563,9 @@
    "type": "COLOR",
    "value": "#EAF3FF",
    "ref": "--color-bg-info-faint",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "정보 스트라이프의 바탕 색으로, tone=info 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-info-color-border-default": {
    "figma": "stripe/info/color/border/default",
@@ -15554,8 +15574,9 @@
    "type": "COLOR",
    "value": "#5895FF",
    "ref": "--color-border-info-strong",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "정보 스트라이프의 테두리 색(1px, 안쪽)으로, tone=info 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-info-icon-color-fg-default": {
    "figma": "stripe/info/icon/color/fg/default",
@@ -15564,8 +15585,9 @@
    "type": "COLOR",
    "value": "#5895FF",
    "ref": "--color-fg-info-muted",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "정보 스트라이프 앞 아이콘 색으로, tone=info 스트라이프의 아이콘에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-info-message-color-fg-default": {
    "figma": "stripe/info/message/color/fg/default",
@@ -15574,8 +15596,9 @@
    "type": "COLOR",
    "value": "#135BE0",
    "ref": "--color-fg-info-strongest",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "정보 스트라이프 문구 색으로, tone=info 스트라이프의 문구에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-message-space-gap": {
    "figma": "stripe/message/space/gap",
@@ -15584,8 +15607,9 @@
    "type": "FLOAT",
    "value": "8px",
    "ref": "--space-8",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 앞 아이콘과 문구 사이 간격(8px)으로, 스트라이프 문구 영역(messageBox)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-radius": {
    "figma": "stripe/radius",
@@ -15594,8 +15618,9 @@
    "type": "FLOAT",
    "value": "8px",
    "ref": "--radius-medium",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 상자의 모서리(8px)로, 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-space-gap": {
    "figma": "stripe/space/gap",
@@ -15604,8 +15629,9 @@
    "type": "FLOAT",
    "value": "24px",
    "ref": "--space-24",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 문구 영역과 닫기 버튼 사이 간격(24px)으로, 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-space-padding-x": {
    "figma": "stripe/space/paddingX",
@@ -15614,8 +15640,9 @@
    "type": "FLOAT",
    "value": "20px",
    "ref": "--space-20",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 좌우 안쪽 여백(20px)으로, 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-space-padding-y": {
    "figma": "stripe/space/paddingY",
@@ -15624,8 +15651,9 @@
    "type": "FLOAT",
    "value": "16px",
    "ref": "--space-16",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "스트라이프 위아래 안쪽 여백(16px)으로, 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-warning-color-bg-default": {
    "figma": "stripe/warning/color/bg/default",
@@ -15634,8 +15662,9 @@
    "type": "COLOR",
    "value": "#FFEEDA",
    "ref": "--color-bg-warning-faint",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "경고 스트라이프의 바탕 색으로, tone=warning 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-warning-color-border-default": {
    "figma": "stripe/warning/color/border/default",
@@ -15644,8 +15673,9 @@
    "type": "COLOR",
    "value": "#FF9D3B",
    "ref": "--color-border-warning-strong",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "경고 스트라이프의 테두리 색(1px, 안쪽)으로, tone=warning 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-warning-icon-color-fg-default": {
    "figma": "stripe/warning/icon/color/fg/default",
@@ -15654,8 +15684,9 @@
    "type": "COLOR",
    "value": "#FF9D3B",
    "ref": "--color-fg-warning-muted",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "경고 스트라이프 앞 아이콘 색으로, tone=warning 스트라이프의 아이콘에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--stripe-warning-message-color-fg-default": {
    "figma": "stripe/warning/message/color/fg/default",
@@ -15664,8 +15695,9 @@
    "type": "COLOR",
    "value": "#D66400",
    "ref": "--color-fg-warning-strongest",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "경고 스트라이프 문구 색으로, tone=warning 스트라이프의 문구에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-average-cell-color-bg-default": {
    "figma": "table/average/cell/color/bg/default",
@@ -15674,8 +15706,9 @@
    "type": "COLOR",
    "value": "#F8F9FB",
    "ref": "--color-bg-neutral-faint",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "평균 행 칸의 바탕 색(gray 50)으로, 그리드 평균 행의 행 머리 칸과 값 칸에 쓰며, 평균 행은 상태 변화 없이 이 바탕만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-average-label-color-fg-default": {
    "figma": "table/average/label/color/fg/default",
@@ -15684,8 +15717,9 @@
    "type": "COLOR",
    "value": "#454F59",
    "ref": "--color-fg-neutral-strong-default",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "평균 행 제목 글자 색(gray 700)으로, 평균 행 제목 아이템(Item/GridCell/AverageLabel)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-content-space-gap": {
    "figma": "table/content/space/gap",
@@ -15694,8 +15728,9 @@
    "type": "FLOAT",
    "value": "4px",
    "ref": "--space-4",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 아이템 안 요소 사이 간격(4px)으로, 칸 글자·숫자·그룹명–건수·합계 제목–구분점–보조 라벨 사이에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-count-color-fg-default": {
    "figma": "table/count/color/fg/default",
@@ -15704,8 +15739,9 @@
    "type": "COLOR",
    "value": "#697582",
    "ref": "--color-fg-neutral-muted-default",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 그룹 행의 하위 건수 글자 색(gray 600)으로, 그룹명 옆 건수(예: (9))에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-cell-large-size-min-height": {
    "figma": "table/gridCell/large/size/minHeight",
@@ -15714,8 +15750,9 @@
    "type": "FLOAT",
    "value": "48px",
    "ref": "--size-48",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "큰 그리드 칸(size=large)의 최소 높이(48px)로, 표 아래 요약 영역의 평균·합계 행 칸과 행 머리 칸에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-expander-color-bg-default": {
    "figma": "table/gridRowHeader/expander/color/bg/default",
@@ -15724,8 +15761,9 @@
    "type": "COLOR",
    "value": "#00000000",
    "ref": "--color-bg-transparent",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸 펼침 버튼의 바탕 색(모든 상태 투명)으로, 펼침 버튼에만 쓰며, 상태는 아이콘 색(table-gridRowHeader-expander-color-fg-*)으로만 표시한다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-expander-color-fg-default": {
    "figma": "table/gridRowHeader/expander/color/fg/default",
@@ -15734,8 +15772,9 @@
    "type": "COLOR",
    "value": "#697582",
    "ref": "--color-fg-neutral-muted-default",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸 펼침 버튼 아이콘의 기본 상태 색으로, 그리드 행 머리 칸의 펼침 버튼(_Item/GridCell/Expander)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-expander-color-fg-disabled": {
    "figma": "table/gridRowHeader/expander/color/fg/disabled",
@@ -15744,8 +15783,9 @@
    "type": "COLOR",
    "value": "#B3B9C0",
    "ref": "--color-fg-neutral-disabled",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸 펼침 버튼 아이콘의 비활성 상태 색으로, 그리드 행 머리 칸의 펼침 버튼(_Item/GridCell/Expander)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-expander-size": {
    "figma": "table/gridRowHeader/expander/size",
@@ -15754,8 +15794,9 @@
    "type": "FLOAT",
    "value": "20px",
    "ref": "--size-20",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸의 펼침 버튼 자리(가로·세로 20px)로, tree 행의 펼침 버튼(_Item/GridCell/Expander)과 leaf 행의 빈 자리에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-expander-space-gap": {
    "figma": "table/gridRowHeader/expander/space/gap",
@@ -15764,8 +15805,9 @@
    "type": "FLOAT",
    "value": "12px",
    "ref": "--space-12",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸의 펼침 버튼 자리와 그룹명·글자 사이 간격(12px)으로, type=tree·leaf에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-grid-row-header-space-indent": {
    "figma": "table/gridRowHeader/space/indent",
@@ -15774,8 +15816,9 @@
    "type": "FLOAT",
    "value": "32px",
    "ref": "--space-32",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "그리드 행 머리 칸의 계층 한 단계 들여쓰기(32px)로, type=tree·leaf의 depth 2는 1번, depth 3은 2번 쓴다(depth 1은 들여쓰기 없음).",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-separator-size": {
    "figma": "table/separator/size",
@@ -15784,8 +15827,9 @@
    "type": "FLOAT",
    "value": "8px",
    "ref": "--size-8",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "합계 행 제목의 구분점 자리 너비(8px)로, 제목과 보조 라벨 사이 구분점(table-bullet)을 가운데 두는 영역에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-total-cell-color-bg-default": {
    "figma": "table/total/cell/color/bg/default",
@@ -15794,8 +15838,9 @@
    "type": "COLOR",
    "value": "#454F59",
    "ref": "--color-gray-700",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
-   "status": "patch"
+   "description": "합계 행 칸의 바탕 색(gray 700, 어두운 바탕)으로, 그리드 합계 행의 행 머리 칸과 값 칸에 쓰며, 합계 행은 상태 변화 없이 이 바탕만 쓰고 위 글자는 반전색(inverse)이다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
   },
   "--table-total-cell-color-fg-default": {
    "figma": "table/total/cell/color/fg/default",
@@ -15804,7 +15849,117 @@
    "type": "COLOR",
    "value": "#FFFFFF",
    "ref": "--color-fg-on-inverse",
-   "description": "Figma 보충 (전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "description": "합계 행 칸의 글자 색(흰색)으로, 어두운 합계 행(GridCell·GridRowHeader type=total) 위 글자·숫자(아이템 appearance=inverse)에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--stripe-shadow": {
+   "figma": "stripe/shadow",
+   "path": "stripe/shadow",
+   "collection": "Component",
+   "type": "SHADOW",
+   "value": "0px 1px 6px 0px #00000033",
+   "ref": "--shadow-xsmall",
+   "description": "스트라이프 상자의 그림자(xsmall)로, 화면 상단에 겹쳐 뜨는 스트라이프에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--switch-thumb-shadow": {
+   "figma": "switch/thumb/shadow",
+   "path": "switch/thumb/shadow",
+   "collection": "Component",
+   "type": "SHADOW",
+   "value": "0px 1px 6px 0px #00000033",
+   "ref": "--shadow-xsmall",
+   "description": "스위치 동그라미(thumb)의 그림자(xsmall, 모든 선택·상태·사이즈)로, 동그라미에만 쓰며, 트랙에는 그림자를 쓰지 않는다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-total-increase-color-fg-default": {
+   "figma": "table/total/increase/color/fg/default",
+   "path": "table/total/increase/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#A4E7C8",
+   "ref": "--color-green-200",
+   "description": "합계 행의 증가 표시 숫자 색(green 200)으로, 어두운 합계 행에서 trend=positive 숫자(Item/GridCell/Number appearance=inverse)에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-total-decrease-color-fg-default": {
+   "figma": "table/total/decrease/color/fg/default",
+   "path": "table/total/decrease/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#FCB9B9",
+   "ref": "--color-red-200",
+   "description": "합계 행의 감소 표시 숫자 색(red 200)으로, 어두운 합계 행에서 trend=negative 숫자(Item/GridCell/Number appearance=inverse)에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-increase-color-fg-default": {
+   "figma": "table/increase/color/fg/default",
+   "path": "table/increase/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#00A058",
+   "ref": "--color-fg-success-strong",
+   "description": "그리드 증가 표시 숫자 색(green 600)으로, trend=positive 숫자(Item/GridCell/Number)에 쓰며, 감소는 table-decrease-color-fg-default를 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-decrease-color-fg-default": {
+   "figma": "table/decrease/color/fg/default",
+   "path": "table/decrease/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#ED3B3E",
+   "ref": "--color-fg-danger-strong",
+   "description": "그리드 감소 표시 숫자 색(red 600)으로, trend=negative 숫자(Item/GridCell/Number)에 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-grid-cell-large-content-size-height": {
+   "figma": "table/gridCell/large/content/size/height",
+   "path": "table/gridCell/large/content/size/height",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "40px",
+   "ref": "--size-40",
+   "description": "큰 그리드 칸(size=large, 표 아래 요약 영역)의 아이템 높이(40px)로, 평균·합계 행 제목 아이템(AverageLabel·TotalLabel size=large)에 쓰며, 칸 높이는 위아래 여백을 더해 48이 된다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-grid-row-header-expander-color-fg-hover": {
+   "figma": "table/gridRowHeader/expander/color/fg/hover",
+   "path": "table/gridRowHeader/expander/color/fg/hover",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#454F59",
+   "ref": "--color-fg-neutral-muted-hover",
+   "description": "그리드 행 머리 칸 펼침 버튼 아이콘의 hover 상태 색으로, 그리드 행 머리 칸의 펼침 버튼(_Item/GridCell/Expander)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--table-grid-row-header-expander-color-fg-pressed": {
+   "figma": "table/gridRowHeader/expander/color/fg/pressed",
+   "path": "table/gridRowHeader/expander/color/fg/pressed",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#303942",
+   "ref": "--color-fg-neutral-muted-pressed",
+   "description": "그리드 행 머리 칸 펼침 버튼 아이콘의 pressed 상태 색으로, 그리드 행 머리 칸의 펼침 버튼(_Item/GridCell/Expander)에만 쓴다.",
+   "status": "confirmed",
+   "spec": "2.0.1"
+  },
+  "--color-fg-success-strong": {
+   "figma": "color/fg/success/strong",
+   "path": "color/fg/success/strong",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "value": "#00A058",
+   "ref": "--color-green-600",
+   "description": "성공 기본 글자·아이콘(green 600)으로, 그리드 증가 표시 숫자(table-increase-color-fg-default)가 참조한다. 전달본 v2.0.4에는 없고, 명세 v2.0.1의 참조 칸과 Figma 변수에서 옮겼다.",
    "status": "patch"
   }
  }

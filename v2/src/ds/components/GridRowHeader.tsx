@@ -8,7 +8,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { bool, tok, useInteraction, ds } from '../shared';
 import { Checkbox } from './Checkbox';
 import type { CheckboxSelection } from './Checkbox';
-import { GridAverageLabel, GridDivider, GridExpander, GridGroupLabel, GridText, GridTotalLabel, cellBackground, gridToken } from '../parts/GridItems';
+import { GridAverageLabel, GridDivider, GridExpander, GridGroupLabel, GridText, GridTotalLabel, cellBackground } from '../parts/GridItems';
 import type { GridActive, GridState } from '../parts/GridItems';
 
 export interface GridRowHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -72,9 +72,9 @@ export const GridRowHeader = ds<HTMLDivElement, GridRowHeaderProps>(function Gri
         alignItems: 'center',
         justifyContent: type === 'checkbox' ? 'center' : 'flex-start',
         width: width ?? (type === 'checkbox' ? tok('size-44') : `calc(${tok('size-20')} * 13)`),
-        minHeight: size === 'large' ? gridToken('table-grid-cell-large-size-min-height') : tok('table-grid-cell-size-min-height'),
+        minHeight: size === 'large' ? tok('table-grid-cell-large-size-min-height') : tok('table-grid-cell-size-min-height'),
         padding: `${tok('table-grid-cell-space-padding-y')} ${tok('table-grid-cell-space-padding-x')}`,
-        background: type === 'average' ? gridToken('table-average-cell-color-bg-default') : type === 'total' ? gridToken('table-total-cell-color-bg-default') : cellBackground(look, 'none', bad, summary ? 'none' : active),
+        background: type === 'average' ? tok('table-average-cell-color-bg-default') : type === 'total' ? tok('table-total-cell-color-bg-default') : cellBackground(look, 'none', bad, summary ? 'none' : active),
         borderBottom: summary ? undefined : `${tok('table-border-width')} solid ${tok('table-grid-cell-color-border-default')}`,
         ...style,
       }}
@@ -84,8 +84,8 @@ export const GridRowHeader = ds<HTMLDivElement, GridRowHeaderProps>(function Gri
       {type === 'average' ? <GridAverageLabel label={label ?? '평균'} /> : null}
       {type === 'total' ? <GridTotalLabel appearance="inverse" size={size} label={label ?? '총계'} secondLabel={secondLabel} showSecondLabel={showSecondLabel} /> : null}
       {tree ? (
-        <div data-part="treeLeadingGroup" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, paddingRight: gridToken('table-grid-row-header-expander-space-gap'), paddingLeft: steps ? `calc(${gridToken('table-grid-row-header-space-indent')} * ${steps})` : undefined }}>
-          <span data-part="expanderBox" style={{ display: 'flex', width: gridToken('table-grid-row-header-expander-size'), height: gridToken('table-grid-row-header-expander-size') }}>
+        <div data-part="treeLeadingGroup" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, paddingRight: tok('table-grid-row-header-expander-space-gap'), paddingLeft: steps ? `calc(${tok('table-grid-row-header-space-indent')} * ${steps})` : undefined }}>
+          <span data-part="expanderBox" style={{ display: 'flex', width: tok('table-grid-row-header-expander-size'), height: tok('table-grid-row-header-expander-size') }}>
             {type === 'tree' ? <GridExpander listState={expanded ? 'expanded' : 'collapsed'} state={off ? 'disabled' : undefined} onClick={() => onExpandedChange?.(!expanded)} /> : null}
           </span>
         </div>

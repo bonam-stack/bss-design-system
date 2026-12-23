@@ -2,7 +2,7 @@
 // 업무처리 결과는 Toast · Snackbar, 입력 오류는 HelperText를 쓴다. 여러 개면 danger → warning → attention → info 순으로 먼저 보인다.
 // showClose를 켜면 고정형(× 눌러 닫을 때까지), 끄면 삭제형(DS 기준 4초 뒤 사라짐: duration={4000}).
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Stripe › Stripe (15072:520) · tone 4, message · showClose
-// 토큰: stripe-* (Figma stripe/* 배리어블). 그림자는 shadow/xsmall
+// 토큰: stripe-* (DS 명세 v2.0.1 · Figma stripe/* 배리어블). 그림자는 stripe-shadow(= shadow-xsmall)
 import { useEffect, useState } from 'react';
 import type { HTMLAttributes } from 'react';
 import { Icon, textStyle, tok, ds } from '../shared';
@@ -59,7 +59,7 @@ export const Stripe = ds<HTMLDivElement, StripeProps>(function Stripe({ tone = '
         background: tok(t.bg),
         // Figma는 테두리를 자리에 넣는다 (테두리 1 + 안쪽 여백)
         border: `${tok('stripe-border-width')} solid ${tok(t.border)}`,
-        boxShadow: tok('shadow-xsmall'),
+        boxShadow: tok('stripe-shadow'),
         ...style,
       }}
     >

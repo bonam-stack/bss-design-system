@@ -6,7 +6,7 @@
 // 토큰: table/gridCell/* · table/cell/* (전달본에 없는 평균 · 합계 토큰은 parts/GridItems의 별칭)
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { bool, tok, useInteraction, ds } from '../shared';
-import { GridDivider, GridNumber, GridText, cellBackground, gridToken } from '../parts/GridItems';
+import { GridDivider, GridNumber, GridText, cellBackground } from '../parts/GridItems';
 import type { GridActive, GridState } from '../parts/GridItems';
 
 export interface GridCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -57,9 +57,9 @@ export const GridCell = ds<HTMLDivElement, GridCellProps>(function GridCell({ ty
     alignItems: 'center',
     justifyContent: JUSTIFY[right],
     width,
-    minHeight: size === 'large' ? gridToken('table-grid-cell-large-size-min-height') : tok('table-grid-cell-size-min-height'),
+    minHeight: size === 'large' ? tok('table-grid-cell-large-size-min-height') : tok('table-grid-cell-size-min-height'),
     padding: `${tok('table-grid-cell-space-padding-y')} ${tok('table-grid-cell-space-padding-x')}`,
-    background: type === 'average' ? gridToken('table-average-cell-color-bg-default') : type === 'total' ? gridToken('table-total-cell-color-bg-default') : cellBackground(look, importance, bad, active),
+    background: type === 'average' ? tok('table-average-cell-color-bg-default') : type === 'total' ? tok('table-total-cell-color-bg-default') : cellBackground(look, importance, bad, active),
     borderBottom: basic ? `${tok('table-border-width')} solid ${tok('table-grid-cell-color-border-default')}` : undefined,
     ...style,
   };

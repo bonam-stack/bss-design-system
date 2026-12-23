@@ -18,13 +18,13 @@
 
 ## 토큰 (5개: confirmed 5)
 
-| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 | 미결 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `fieldLabel-color-fg-default` | `--field-label-color-fg-default` | 필드 위 항목명 글자의 기본 색(gray 900)으로, 피그마 Label emphasis=strong에 쓰며, 회색 항목명(emphasis=subtle)은 fieldLabel-subtle-color-fg-default, 필수 표시 별표는 fieldLabel-icon-color-fg-default를 쓴다. | #1C1F23 | color-fg-neutral-strongest → color-gray-900 | confirmed | O | 9944:178 emphasis=strong, label: #1C1F23 | LBL-04 |
-| `fieldLabel-subtle-color-fg-default` | `--field-label-subtle-color-fg-default` | 회색 항목명 글자 색(gray 600)으로, 피그마 Label emphasis=subtle([data-emphasis=subtle])에만 쓰며, 기본 항목명은 fieldLabel-color-fg-default를 쓴다. 필수 표시 별표 색은 바뀌지 않는다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 9944:178 emphasis=subtle, label: #697582 | LBL-04 |
-| `fieldLabel-icon-color-fg-default` | `--field-label-icon-color-fg-default` | 항목명 뒤 필수 표시 별표 아이콘 색(red 600)으로, showRequired일 때 별표에만 쓰며, 두 emphasis 모두 같다. 오류 도움말(helperText-color-fg-error)과 같은 Semantic을 쓴다. 항목명 글자는 fieldLabel-color-fg-default를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 9944:178 emphasis=strong, requiredMark/Icon/Line/Asterisk: #ED3B3E<br>9944:178 emphasis=subtle, requiredMark/Icon/Line/Asterisk: #ED3B3E | LBL-01, LBL-02, LBL-03 |
-| `fieldLabel-icon-size` | `--field-label-icon-size` | 항목명 뒤 필수 표시 별표 아이콘의 크기(12px)로, fieldLabel 별표에만 쓴다. | 12px | size-icon-xsmall → size-12 | confirmed | O | 9944:178 모든 변형, requiredMark/IconSlot: 12 | LBL-02 |
-| `fieldLabel-space-gap` | `--field-label-space-gap` | 항목명 글자와 필수 표시 별표 사이 간격(2px)으로, fieldLabel에만 쓴다. | 2px | space-2 | confirmed | O | 9944:178 모든 변형, 루트 itemSpacing: 2 |  |
+| 토큰 | CSS | 설명 | 값 | 참조 | 상태 | 운영 | 피그마 근거 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `fieldLabel-color-fg-default` | `--field-label-color-fg-default` | 필드 위 항목명 글자의 기본 색(gray 900)으로, 피그마 Label emphasis=strong에 쓰며, 회색 항목명(emphasis=subtle)은 fieldLabel-subtle-color-fg-default, 필수 표시 별표는 fieldLabel-icon-color-fg-default를 쓴다. | #1C1F23 | color-fg-neutral-strongest → color-gray-900 | confirmed | O | 9944:178 emphasis=strong, label: #1C1F23 |
+| `fieldLabel-subtle-color-fg-default` | `--field-label-subtle-color-fg-default` | 회색 항목명 글자 색(gray 600)으로, 피그마 Label emphasis=subtle([data-emphasis=subtle])에만 쓰며, 기본 항목명은 fieldLabel-color-fg-default를 쓴다. 필수 표시 별표 색은 바뀌지 않는다. | #697582 | color-fg-neutral-muted-default → color-gray-600 | confirmed | O | 9944:178 emphasis=subtle, label: #697582 |
+| `fieldLabel-icon-color-fg-default` | `--field-label-icon-color-fg-default` | 항목명 뒤 필수 표시 별표 아이콘 색(red 600)으로, showRequired일 때 별표에만 쓰며, 두 emphasis 모두 같다. 오류 도움말(helperText-color-fg-error)과 같은 Semantic을 쓴다. 항목명 글자는 fieldLabel-color-fg-default를 쓴다. | #ED3B3E | color-fg-danger-strong → color-red-600 | confirmed | O | 9944:178 emphasis=strong, requiredMark/Icon/Line/Asterisk: #ED3B3E<br>9944:178 emphasis=subtle, requiredMark/Icon/Line/Asterisk: #ED3B3E |
+| `fieldLabel-icon-size` | `--field-label-icon-size` | 항목명 뒤 필수 표시 별표 아이콘의 크기(12px)로, fieldLabel 별표에만 쓴다. | 12px | size-icon-xsmall → size-12 | confirmed | O | 9944:178 모든 변형, requiredMark/IconSlot: 12 |
+| `fieldLabel-space-gap` | `--field-label-space-gap` | 항목명 글자와 필수 표시 별표 사이 간격(2px)으로, fieldLabel에만 쓴다. | 2px | space-2 | confirmed | O | 9944:178 모든 변형, 루트 itemSpacing: 2 |
 
 ## 참고
 
