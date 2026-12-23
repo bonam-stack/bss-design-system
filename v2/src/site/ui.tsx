@@ -116,7 +116,7 @@ export function FigmaOpen({ url, label = 'Figma' }: { url: string; label?: strin
     <a className="ck on ck-go" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} 원본 열기 (새 창)`} title="Figma 원본을 새 창으로 엽니다">
       <CheckMark on />
       {label}
-      <Icon name="line/arrow-up-right" size="var(--size-icon-medium)" />
+      <Icon name="line/arrow-up-right" size="var(--size-icon-xsmall)" />
     </a>
   );
 }
