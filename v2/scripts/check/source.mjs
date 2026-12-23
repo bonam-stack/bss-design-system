@@ -5,7 +5,7 @@ import { validate } from './schema.mjs';
 
 export default function source() {
   const r = report('소스 점검 (토큰 · 아이콘 · 속성)');
-  const css = readFileSync(V2 + 'tokens/ds/tokens.css', 'utf8');
+  const css = readFileSync(V2 + 'tokens/ds/tokens.css', 'utf8') + readFileSync(V2 + 'tokens/interaction/interaction.css', 'utf8');
   const tokens = new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1].slice(2)));
   const icons = new Set();
   const walk = (d, p = '') => { for (const f of readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(d + '/' + f.name, p + f.name + '/') : f.name.endsWith('.svg') && icons.add(p + f.name.replace(/\.svg$/, '')); };

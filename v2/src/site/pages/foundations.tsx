@@ -1,4 +1,4 @@
-// Foundations: 개요 · 토큰 편집 칸 · 준비 중 문서(모션 · 문구). 컬러 · 타이포그래피 · 여백 등 값 문서는 FoundationPages.
+// Foundations: 개요 · 토큰 편집 칸 · 준비 중 문서(문구). 컬러 · 타이포그래피 · 여백 등 값 문서는 FoundationPages.
 // 토큰 추가 · 수정은 DS 담당자 (디자인 토큰 문서의 편집 칸) → 초안 → 배포 요청 → 관리자 배포.
 import { useState } from 'react';
 import type { FormEvent } from 'react';
@@ -16,7 +16,7 @@ export function FoundationsOverview() {
     ['shadow', '그림자', '화면 층', '카드 · 팝업 · 토스트가 쓰는 그림자'],
     ['icons', '아이콘', 'Line · Filled · Colored', `아이콘 ${icons.icons.length}개`],
     ['tokens', '디자인 토큰', 'Primitive → Semantic → Component', '토큰 목록 · 편집'],
-    ['motion', '모션', '준비 중', '열기 · 닫기 · 전환의 시간과 곡선'],
+    ['motion', '모션', '인터랙션 토큰 (제안)', '상태 변화 · 등장 · 퇴장의 시간과 곡선'],
     ['writing', '문구', '준비 중', '말투 · 버튼 · 오류 문구 · 표기'],
   ];
   return (
@@ -34,7 +34,7 @@ export function FoundationsOverview() {
         </li>
         <li>
           <strong>Figma가 원본입니다</strong>
-          <span>DS 담당자가 토큰을 고치면 초안 → 배포 요청 → 관리자 배포로 반영됩니다. 지금 토큰 {n}개.</span>
+          <span>DS 담당자가 토큰을 고치면 초안 → 배포 요청 → 관리자 배포로 반영됩니다. 지금 토큰 {n}개. 전달본에 없는 움직임(시간 · 곡선)만 포털이 따로 관리합니다.</span>
         </li>
       </ol>
       <h2 id="assets">디자인 에셋</h2>

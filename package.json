@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
     "build:ds": "vite build --config v2/package/vite.config.ts --logLevel warn && tsc -p v2/package && node v2/package/finish.mjs",
-    "build:v2": "python3 v2/scripts/build_block_policy.py > /dev/null && tsc --noEmit -p v2 && vite build --config v2/vite.config.ts && node v2/scripts/build_ai_rules.mjs",
+    "build:v2": "python3 v2/scripts/build_block_policy.py > /dev/null && node v2/scripts/build_token_usage.mjs > /dev/null && tsc --noEmit -p v2 && vite build --config v2/vite.config.ts && node v2/scripts/build_ai_rules.mjs",
     "dev:v2": "vite --config v2/vite.config.ts",
     "check:v2": "npm run build:v2 && npm run build:ds && node v2/scripts/check/run.mjs"
   },

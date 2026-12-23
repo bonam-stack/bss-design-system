@@ -1,0 +1,52 @@
+{
+  "$description": "모션 문서(#motion)의 규칙 · 상태별 반응 · 알림 시간 · 연결 계획. 토큰 값은 interaction.tokens.json에만 적는다. source: figma = DS Figma 가이드 Foundations/Motion에 적힌 내용 · portal = 포털 제안(DS 확인 전) · ux = UX 패턴 가이드. check: auto = v2/scripts/check/interaction.mjs가 확인 · person = 사람이 확인.",
+  "rules": [
+    { "id": "MOTION-01", "kind": "필수", "text": "움직임의 시간과 곡선은 인터랙션 토큰으로만 씁니다. 코드에 ms · ease · cubic-bezier를 직접 적지 않습니다.", "source": "figma", "check": "auto" },
+    { "id": "MOTION-02", "kind": "필수", "text": "컴포넌트는 역할 토큰(motion-duration-state 등)만 씁니다. 원값 토큰(motion-duration-100)은 역할 토큰이 가리키는 값이라 직접 쓰지 않습니다.", "source": "portal", "check": "auto" },
+    { "id": "MOTION-03", "kind": "필수", "text": "시간과 곡선은 같은 역할끼리 짝으로 씁니다. 컴포넌트 코드에서는 motion('역할', 속성…)으로 한 번에 넣습니다.", "source": "portal", "check": "auto" },
+    { "id": "MOTION-04", "kind": "필수", "text": "사용자가 운영체제에서 '동작 줄이기'를 켜면 모든 역할의 시간이 0이 됩니다. 토큰이 한 번에 처리하므로 컴포넌트마다 따로 넣지 않습니다.", "source": "portal", "check": "auto" },
+    { "id": "MOTION-05", "kind": "필수", "text": "움직임만으로 상태를 알리지 않습니다. 글자 · 아이콘 · 색을 함께 씁니다.", "source": "figma", "check": "person" },
+    { "id": "MOTION-06", "kind": "권장", "text": "열림 · 닫힘, 완료 · 오류를 알리는 창이 뜰 때, 로딩처럼 이유가 있는 순간에만 씁니다. 입력 칸의 오류 표시는 바로 보입니다 (MOTION-09).", "source": "figma", "check": "person" },
+    { "id": "MOTION-07", "kind": "권장", "text": "자주 쓰는 동작일수록 짧게 합니다. 업무 화면은 체감 속도가 먼저입니다.", "source": "figma", "check": "person" },
+    { "id": "MOTION-08", "kind": "권장", "text": "사라지는 시간은 나타나는 시간과 같거나 더 짧게 합니다.", "source": "portal", "check": "auto" },
+    { "id": "MOTION-09", "kind": "금지", "text": "키보드 포커스 링, 입력 칸의 포커스 · 오류 테두리에는 움직임을 넣지 않습니다. 지금 위치와 오류는 바로 보여야 합니다.", "source": "portal", "check": "person" },
+    { "id": "MOTION-10", "kind": "금지", "text": "표의 행 · 칸, 목록 옵션, 달력 날짜의 마우스 올림에는 움직임을 넣지 않습니다. 여러 개를 빠르게 훑을 때 색이 따라오며 번져 보입니다.", "source": "portal", "check": "person" },
+    { "id": "MOTION-11", "kind": "금지", "text": "장식 목적의 움직임, 큰 이동, 과한 바운스, 반복 깜빡임을 넣지 않습니다.", "source": "figma", "check": "person" },
+    { "id": "MOTION-12", "kind": "금지", "text": "같은 상태를 화면마다 다른 속도와 방향으로 표현하지 않습니다.", "source": "figma", "check": "person" }
+  ],
+  "states": [
+    { "state": "마우스 올림 (hover)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "표 · 목록 · 달력은 바로 바뀝니다 (MOTION-10)" },
+    { "state": "누름 (pressed)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "크기를 줄이지 않습니다" },
+    { "state": "선택 · 해제 (selected · checked)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "스위치 손잡이처럼 움직이거나 체크 표시처럼 나타나는 작은 부품은 move" },
+    { "state": "사용 불가 (disabled)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "" },
+    { "state": "키보드 포커스 (focus)", "change": "포커스 링", "role": null, "note": "바로 나타나고 바로 사라집니다 (MOTION-09)" },
+    { "state": "오류 (error)", "change": "테두리 · 도움말", "role": null, "note": "바로 나타납니다. 흔들지 않습니다 (MOTION-09 · 11)" },
+    { "state": "펼침 · 접힘", "change": "꺾쇠 방향", "role": "move", "note": "펼쳐지는 내용의 높이는 움직이지 않습니다" },
+    { "state": "목록 · 달력 · 팝오버 · 툴팁 열림 / 닫힘", "change": "투명도", "role": "enter-small", "out": "exit-small", "note": "" },
+    { "state": "토스트 · 스낵바 · 스트라이프 나타남 / 사라짐", "change": "투명도", "role": "enter-small", "out": "exit-small", "note": "떠 있는 시간은 아래 '알림이 보이는 시간'을 따릅니다" },
+    { "state": "모달 · 다이얼로그 · 사이드 패널 열림 / 닫힘", "change": "투명도 · 짧은 이동 · 딤", "role": "enter-large", "out": "exit-large", "note": "" }
+  ],
+  "notices": [
+    { "name": "토스트", "show": "4초 뒤 저절로 사라짐", "hold": "마우스를 올리면 멈춤", "doc": "resp-toast" },
+    { "name": "스낵바 · Normal", "show": "8초 뒤 저절로 사라짐 (×로 미리 닫기)", "hold": "마우스를 올리면 멈춤", "doc": "resp-toast" },
+    { "name": "스낵바 · Action", "show": "저절로 사라지지 않음 (×로 닫기)", "hold": "—", "doc": "resp-toast" },
+    { "name": "스트라이프 · 삭제형", "show": "4초 뒤 저절로 사라짐", "hold": "—", "doc": "resp-toast" },
+    { "name": "스트라이프 · 고정형", "show": "저절로 사라지지 않음 (×로 닫기)", "hold": "—", "doc": "resp-toast" }
+  ],
+  "plan": [
+    { "stage": 1, "title": "버튼", "role": ["state"], "components": ["Button"], "note": "한 컴포넌트로 값과 규칙을 먼저 확인합니다. text 버튼은 글자와 아이콘 색이 따로 정해져 있어 바로 바뀝니다." },
+    { "stage": 2, "title": "나머지 상태 변화", "role": ["state"], "components": ["Checkbox", "Radio", "Switch", "Tabs", "FilterChip", "RemoveChip", "Pagination", "Breadcrumb", "Accordion", "Toolbar", "Select", "TextField", "SearchField", "PasswordField", "LookupField", "DateField", "Stepper", "TextArea", "Scrollbar"], "note": "입력 칸은 마우스 올림 바탕만 연결합니다. 포커스 · 오류 테두리는 바로 바뀝니다." },
+    { "stage": 3, "title": "움직임 · 열림 · 닫힘", "role": ["move", "enter-small", "exit-small", "enter-large", "exit-large"], "components": ["Switch", "Checkbox", "Accordion", "Select", "DatePicker", "Popover", "Tooltip", "Modal", "Dialog", "ViewerModal", "SidePanel", "Toast", "Snackbar", "Stripe"], "note": "닫힐 때 움직이려면 화면에서 사라지는 시점을 늦춰야 합니다. Modal · Dialog · ViewerModal · SidePanel · Select · DatePicker는 함께 쓰는 팝업 부품(parts/Layer)에서 한 번에 처리하고, Popover · Tooltip · Toast · Snackbar · Stripe는 따로 넣습니다." },
+    { "stage": 0, "title": "움직임을 넣지 않는 것", "role": [], "components": ["Calendar", "TableCell", "TableHeader", "GridCell", "GridHeader", "GridRowHeader", "HelperText", "Label", "Divider", "Badge", "Tag", "Callout", "Alert", "RadioGroup", "Steps", "ProgressBar", "Skeleton"], "note": "빠르게 훑는 곳이거나(MOTION-10) 마우스 · 키보드로 상태가 바뀌지 않는 컴포넌트입니다. ProgressBar · Skeleton의 로딩 움직임은 아직 정하지 않았습니다 (아래 DS와 정할 값)." }
+  ],
+  "ask": [
+    { "q": "상태 변화 시간", "now": "100ms", "ds": "Figma: 300ms가 마이크로 인터랙션의 기준 값 (TBD), 버튼 · 토글은 0~300ms (TBD)", "why": "버튼은 자주 누르는 부품이라 범위 안에서 짧은 쪽을 제안합니다. 역할이 가리키는 값을 바꾸고 CSS를 다시 만들면 연결된 모든 컴포넌트에 반영됩니다." },
+    { "q": "작은 층(목록 · 팝오버 · 툴팁 · 알림)이 나타나는 시간", "now": "150ms · 닫힘 100ms", "ds": "Figma: Popup · Dimmed · Fade 300~800ms (TBD)", "why": "Figma 범위보다 짧습니다. 하루에 여러 번 여닫는 목록이라 짧은 쪽을 제안하며 확인이 필요합니다." },
+    { "q": "큰 층(모달 · 사이드 패널)이 나타나는 시간", "now": "300ms · 닫힘 200ms", "ds": "Figma: Popup · Dimmed · Fade 300~800ms (TBD)", "why": "가장 짧은 값으로 제안합니다. 닫힘은 범위 밖(200ms)이라 확인이 필요합니다." },
+    { "q": "로딩처럼 반복되는 움직임", "now": "정하지 않음 (지금 컴포넌트에도 없음)", "ds": "Figma: 반복 · 로딩 800~1500ms (TBD), 진행률은 Linear, 로딩 상태는 100ms 이내에 노출 (TBD)", "why": "스피너 · 스켈레톤 · 진행 막대는 상태 변화와 성격이 달라 역할을 따로 두어야 합니다. 스켈레톤 움직임의 기준은 UX 패턴 가이드에 있습니다.", "doc": "ui-comp-feedback" },
+    { "q": "펼쳐지는 내용의 움직임", "now": "없음 (꺾쇠만 움직임)", "ds": "Figma: 인라인 섹션 펼침에 easeOutQuad", "why": "높이가 움직이면 아래 내용이 함께 밀려 업무 화면에서 읽던 자리를 놓치기 쉽습니다." },
+    { "q": "곡선의 숫자", "now": "이름마다 널리 쓰는 표준 값", "ds": "Figma: easeOutQuad(= motion-easing-out-quad) · easeInQuart 등 이름만 있고 숫자는 없음", "why": "이름이 같아도 도구마다 숫자가 조금 다릅니다. DS가 숫자를 정하면 그대로 바꿉니다." },
+    { "q": "토큰 이름과 관리 위치", "now": "포털이 motion-* 이름으로 관리", "ds": "DS 전달본에 모션 토큰 없음", "why": "전달본에 모션 토큰이 생기면 포털 것을 지우고 그 이름으로 옮깁니다." },
+    { "q": "동작 줄이기에서 색 변화도 끌지", "now": "모두 끔 (0ms)", "ds": "Figma: 필요 시 모션 감소 옵션을 지원", "why": "색만 바뀌는 짧은 변화는 남기는 방법도 있습니다. 지금은 단순하게 모두 끕니다." }
+  ]
+}

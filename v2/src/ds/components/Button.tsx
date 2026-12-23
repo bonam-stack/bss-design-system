@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0.1 ❖ Button (type → size → appearance → state · showLeadingIcon · showTrailingIcon · showUnderline · showFocus · label)
 // text(2026-12 갱신): size large(label/16/500 · 아이콘 20) · medium(label/14/400 · 아이콘 16) × appearance strong · subtle (+ medium accent). 예전 base · fixed = subtle · medium
 import type { ButtonHTMLAttributes, CSSProperties } from 'react';
-import { FocusRing, Icon, font, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, font, motion, tok, tokState, useInteraction, ds } from '../shared';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
 type Size = 'xlarge' | 'large' | 'medium' | 'small' | 'fixed';
@@ -137,6 +137,8 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
         font: 'inherit',
         cursor: off ? 'not-allowed' : 'pointer',
         WebkitTapHighlightColor: 'transparent',
+        // 상태가 바뀔 때 바탕 · 글자 · 테두리(안쪽 그림자)가 함께 바뀐다. text는 글자와 아이콘 색이 따로 정해져 어긋나 보이므로 바로 바꾼다
+        transition: type === 'text' ? undefined : motion('state', 'background-color', 'color', 'box-shadow'),
         ...box,
         ...style,
       }}

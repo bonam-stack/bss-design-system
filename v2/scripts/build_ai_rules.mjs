@@ -2,10 +2,11 @@
 // 원본은 포털과 같은 저장소 데이터: 카탈로그 규칙 · UX 패턴 가이드(문서 · Do/Don't) · 컴포넌트 정책 · 속성 · 토큰 · 용어사전.
 // 포털에서 게시만 하고 저장소에 아직 반영하지 않은 편집은 들어가지 않는다 (저장소 기준).
 //   node v2/scripts/build_ai_rules.mjs [출력 폴더]   (기본 dist/v2/ai, npm run build:v2 마지막에 돈다)
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../src/site/map-core.js';
+import { flatten, roles } from '../src/site/interaction-core.js';
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(V2, '../dist/v2/ai'));
@@ -84,10 +85,14 @@ const comps = compKeys.map((key) => {
   } catch {}
   return { key, name: c.name, code: item?.code || `c-${key}`, nameKo: item?.nameKo, group: item?.group, meaning: item?.meaning || c.description || '', props: c.props || [], tokens: (c.tokens || []).filter((t) => t.collection === 'Component').map((t) => t.css), policy, rules: compRules(key) };
 });
+const motionGuide = json('tokens/interaction/guide.json');
+const motionList = flatten(json('tokens/interaction/interaction.tokens.json'));
+const SOURCE = { figma: 'DS Figma 모션 가이드', portal: '포털 제안', ux: 'UX 패턴 가이드' };
 const allRules = [
   ...catalog.rules.map((r) => ({ id: r.id, kind: r.kind, text: r.text, source: '포털 카탈로그', doc: r.doc, section: r.section, targets: r.targets || [] })),
   ...structure.rules.map((r) => ({ id: r.id, kind: r.kind, text: r.text, source: `UX 패턴 가이드 ${release}`, doc: r.doc, section: r.section, targets: r.targets || [] })),
   ...comps.flatMap((c) => c.rules.map((r) => ({ ...r, source: `컴포넌트 ${c.name} 사용 정책`, doc: null, section: c.name, targets: [c.code] }))),
+  ...motionGuide.rules.map((r) => ({ id: r.id, kind: r.kind, text: r.text, source: `모션 (${SOURCE[r.source]})`, doc: null, section: '모션', targets: [] })),
 ];
 
 // ---------- 파일 ----------
@@ -103,7 +108,7 @@ const MOCKUP = `## HTML 목업 규칙 (반드시 지킨다)
 2. **규칙은 어기지 않는다**: "DON'T · 금지" 규칙은 하나도 어기지 않는다. 지킬 수 없으면 목업을 만들기 전에 어떤 규칙과 왜 충돌하는지 먼저 말한다.
 3. **근거를 남긴다**: 화면 구조 · 레이어 · 흐름을 정한 곳마다 HTML 주석으로 규칙 번호를 단다. 예) \`<!-- LAYOUT-LAYER-05: 팝업 트리거는 화면 안 요소에 둔다 -->\`
 4. **컴포넌트는 DS 것만 쓴다**: [components.md](components.md)에 있는 컴포넌트만 쓰고, 요소에 \`data-ds="컴포넌트 이름"\`과 고른 속성을 단다. 예) \`<div data-ds="Modal" data-ds-props='{"size":"medium"}'>\`. 없는 컴포넌트가 필요하면 지어내지 말고 목업 끝에 "DS에 없음" 목록으로 남긴다.
-5. **색 · 치수 · 글자는 토큰으로만**: [tokens.css](tokens.css)를 \`<link>\`로 불러 \`var(--토큰-이름)\`만 쓴다. 헥스 색 · 임의 px 값을 적지 않는다. 컴포넌트 토큰(예: \`--select-large-size-height\`)이 있으면 그것을 먼저 쓴다.
+5. **색 · 치수 · 글자는 토큰으로만**: [tokens.css](tokens.css)를 \`<link>\`로 불러 \`var(--토큰-이름)\`만 쓴다. 헥스 색 · 임의 px 값을 적지 않는다. 컴포넌트 토큰(예: \`--select-large-size-height\`)이 있으면 그것을 먼저 쓴다. 움직임은 [motion.md](motion.md)의 역할 토큰으로만 넣는다(ms · ease를 적지 않는다).
 6. **화면 위에 뜨는 요소는 밴드를 단다**: 팝업 · 사이드 패널 · 다이얼로그 · 토스트 등은 [레이어 구조](guides/layout-layer.md)의 밴드 이름을 \`data-band="팝업"\`처럼 달고, 같은 문서의 흐름 표(✓ · ✕)를 지킨다. 겹침 순서는 밴드 순위대로만 정한다(드롭다운 · 툴팁은 밴드 없음).
 7. **용어는 용어사전대로**: 화면 문구 · 항목 이름은 [glossary.md](glossary.md)의 대표어를 쓴다.
 8. **끝에 스스로 검사한다**: 목업 마지막에 \`<!-- 검사: ... -->\` 주석으로 확인한 규칙 번호와 결과(지킴 · 해당 없음)를 남긴다. 특히 이 화면에 해당하는 "DON'T · 금지" 규칙은 빠짐없이 적는다.`;
@@ -120,7 +125,8 @@ ${basis}
 - [components.md](components.md): DS 컴포넌트 목록 · 속성 · 사용 정책 · 쓰는 토큰
 - [guides/index.md](guides/index.md): UX 패턴 가이드 전체 문서(화면 구조 · 화면 가이드 · 작성 가이드)
 - [glossary.md](glossary.md): 용어사전(대표어 · 영문 · 약어)
-- [tokens.css](tokens.css): DS 토큰(CSS 변수). 목업에서 그대로 불러 쓴다
+- [motion.md](motion.md): 움직임의 시간 · 곡선(인터랙션 토큰)과 규칙 \`MOTION-\`
+- [tokens.css](tokens.css): DS 토큰 + 인터랙션 토큰(CSS 변수). 목업에서 그대로 불러 쓴다
 
 ## 규칙 종류
 - **판정**: 어느 화면 유형 · 구조를 쓸지 정하는 기준. 가장 먼저 적용한다
@@ -157,6 +163,7 @@ for (const id of [...new Set(structure.rules.map((r) => r.doc))]) {
 }
 parts.push('## 3. 컴포넌트 사용 정책');
 for (const c of comps.filter((x) => x.rules.length)) parts.push(`### ${c.name} \`${c.code}\`\n\n${c.rules.map((r) => ruleLine({ ...r, targets: [] })).join('\n')}`);
+parts.push(`## 4. 모션 · [문서](motion.md)\n\n${allRules.filter((r) => r.section === '모션' && r.id.startsWith('MOTION-')).map(ruleLine).join('\n')}`);
 write('rules.md', parts.join('\n\n'));
 writeFileSync(join(OUT, 'rules.json'), JSON.stringify({ basis, kinds: KIND, rules: allRules }, null, 2) + '\n');
 
@@ -211,5 +218,26 @@ write(
     glossary.terms.map((t) => [[t.section, t.group].filter(Boolean).join(' › '), t.term + (t.extra ? ` (${t.extra})` : ''), t.en, t.abbr, t.meaning, t.docs.map((x) => `[${docTitle(x)}](guides/${x}.md)`).join(' · ')]),
   )}`,
 );
-copyFileSync(join(V2, 'tokens/ds/tokens.css'), join(OUT, 'tokens.css'));
+// 모션: 역할 토큰 · 상태별 반응 · 규칙 (포털 #motion과 같은 자료)
+write(
+  'motion.md',
+  `# 모션 (인터랙션 토큰)
+
+${basis}
+
+움직임의 시간과 곡선입니다. DS 전달본에 없어 포털이 관리하는 **제안값**입니다(DS 확인 전). 목업에는 '적용 중'인 토큰만 씁니다. '예정'은 tokens.css에 없습니다.
+
+## 역할 토큰
+
+${table(['역할', '시간', '곡선', '값', '쓰는 때', '상태'], roles(motionList).map((r) => [r.role, `\`${r.duration.name}\``, `\`${r.easing.name}\``, `${r.duration.value} · ${r.easing.value}`, r.duration.description, r.status === 'proposed' ? '적용 중' : '예정']))}
+
+## 상태별 반응
+
+${table(['상태', '바뀌는 것', '역할', '참고'], motionGuide.states.map((s) => [s.state, s.change, s.role ? `${[s.role, s.out].filter(Boolean).join(' / ')}${roles(motionList).find((r) => r.role === s.role).status === 'proposed' ? '' : ' (예정 · 아직 쓰지 않는다)'}` : '바로(움직임 없음)', s.note]))}
+
+## 규칙
+
+${motionGuide.rules.map((r) => `- **[${r.id}] ${kindOf(r.kind)}** ${r.text} — 출처: ${SOURCE[r.source]}`).join('\n')}`,
+);
+writeFileSync(join(OUT, 'tokens.css'), `${readFileSync(join(V2, 'tokens/ds/tokens.css'), 'utf8').trimEnd()}\n\n${readFileSync(join(V2, 'tokens/interaction/interaction.css'), 'utf8')}`);
 console.log(`AI 규칙 묶음: ${OUT} · ${basis}`);

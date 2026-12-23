@@ -8,6 +8,7 @@ import type { Role } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { patterns, icons } from './data';
 import { FlagChip } from './ui';
+import { MOTION } from './tokenUse';
 import { Icon } from '../ds/shared';
 import { Button, SearchField } from '../ds';
 import { sbBlockType, sbPatterns, sbRoute } from './sbp/data';
@@ -283,8 +284,8 @@ export type PageKind = 'home' | 'list' | 'item' | 'doc' | 'tool' | 'pending';
 const KIND_OF: Record<string, PageKind> = {
   overview: 'home', updates: 'home',
   tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
-  foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
-  motion: 'pending', writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
+  foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', motion: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
+  writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
 };
 export function pageKind(route: string): PageKind {
   if (KIND_OF[route]) return KIND_OF[route];
@@ -408,7 +409,7 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
         .sort((a, b) => a.rank - b.rank)
     : [];
   const iconHits = words.length ? icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`))) : [];
-  const tokenHits = words.length ? Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
+  const tokenHits = words.length ? [...Object.entries(P.tokens()), ...MOTION.map((t) => [t.name, { ...t, description: `${t.description} 인터랙션 모션` }] as const)].filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
   const first = docs[0]?.it[0];
   return (
     <div className={`nav-search${words.length ? ' q' : ''}`}>

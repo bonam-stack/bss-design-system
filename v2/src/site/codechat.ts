@@ -31,6 +31,7 @@ const SYSTEM = `당신은 BSS 디자인 시스템의 React 컴포넌트 파일 �
 - 컴포넌트 이름과 export(export const <이름> = ds<요소, <이름>Props>(function <이름>({…}: <이름>Props, ref) {…}))는 그대로 둡니다. ref는 rest를 받는 요소에 그대로 붙입니다. <이름>.meta 줄도 그대로 둡니다.
 - import는 'react', '../shared', '../field', './다른컴포넌트'만 씁니다. 새 패키지를 가져오지 않습니다.
 - 스타일은 CSS 파일 없이 style 객체로 씁니다. 색 · 치수 · 글자는 tok('토큰-이름')으로 DS 디자인 토큰 이름만 씁니다. 헥스 색 · px 값을 코드에 적지 않습니다 (토큰 값은 tokens.css가 정합니다).
+- 상태가 바뀔 때의 움직임은 '../shared'의 motion('state', 'background-color', …)으로만 transition에 넣습니다. ms · ease · cubic-bezier를 직접 적지 않고, 포커스 링과 오류 테두리에는 움직임을 넣지 않습니다.
 - 실제 입력 요소(<input> · <button> · <textarea>)와 접근성 속성은 유지합니다.
 - 요청과 관계없는 부분은 바꾸지 않습니다.
 

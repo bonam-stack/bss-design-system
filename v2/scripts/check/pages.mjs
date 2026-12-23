@@ -2,7 +2,7 @@
 // 그리고 페이지 틀 규칙(v2/PAGE_RULES.md)을 지키는지 — 제목 하나 · 분류 줄 · 항목 문서 섹션 순서와 번호 · 기준 문서 손번호 없음
 import { componentKeys, readJson, V2, report } from './lib.mjs';
 
-const MAIN = ['overview', 'updates', 'tokens', 'color', 'typography', 'icons', 'components', 'blocks', 'ux-guide', 'glossary', 'ui-rules', 'figma-guide', 'workboard', 'token-guide', 'foundations', 'ds-map'];
+const MAIN = ['overview', 'updates', 'tokens', 'color', 'typography', 'icons', 'components', 'blocks', 'ux-guide', 'glossary', 'ui-rules', 'figma-guide', 'workboard', 'token-guide', 'foundations', 'motion', 'ds-map'];
 /** 항목 문서 섹션 순서 (PAGE_RULES §3-B). 없는 섹션은 빠져도 되지만 순서는 이대로 */
 const ITEM_SECTIONS = ['Anatomy', 'Properties', 'Guidelines', '개발 정보', 'Usage'];
 

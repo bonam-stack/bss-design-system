@@ -1,6 +1,6 @@
 // BSS 디자인 시스템 React 컴포넌트가 함께 쓰는 것: 토큰 값, 글자 스타일, 아이콘, 상호작용 상태, 포커스 링.
 // 스타일은 CSS 파일 없이 style 객체로 쓴다. 색 · 치수 · 글자는 모두 DS 토큰(CSS 변수)으로만 쓴다. 값(헥스 · px)을 코드에 적지 않는다.
-// 토큰 값은 DS 전달본의 tokens.css가 정한다 (v2/tokens/ds).
+// 토큰 값은 DS 전달본의 tokens.css가 정한다 (v2/tokens/ds). 움직임(시간 · 곡선)만 포털이 관리하는 인터랙션 토큰을 쓴다 (v2/tokens/interaction).
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import variables from '../../tokens/variables.json';
 import type { CSSProperties, FocusEvent, ForwardRefExoticComponent, ForwardRefRenderFunction, MutableRefObject, PointerEvent, PropsWithoutRef, Ref, RefAttributes } from 'react';
@@ -76,6 +76,14 @@ const NAMES = new Set(Object.keys((variables as { tokens: Record<string, unknown
  * DS 규칙: -default만 있는 속성은 모든 상태에서 그 값을 쓴다 (예: primary 버튼 글자색은 hover · pressed · disabled에도 default).
  */
 export const tokState = (base: string, state: string) => tok(NAMES.has(`--${base}-${state}`) ? `${base}-${state}` : `${base}-default`);
+
+/** 연결해 쓰는 인터랙션 역할 (tokens/interaction/interaction.tokens.json의 status: proposed) */
+export type MotionRole = 'state';
+/**
+ * 움직임: 역할의 시간 · 곡선 토큰을 짝으로 묶어 transition 값을 만든다. 시간(ms) · 곡선을 컴포넌트에 적지 않는다.
+ * 예) transition: motion('state', 'background-color', 'color'). 동작 줄이기 설정에서는 토큰 쪽에서 시간이 0이 된다.
+ */
+export const motion = (role: MotionRole, ...props: string[]) => props.map((p) => `${p} ${tok(`motion-duration-${role}`)} ${tok(`motion-easing-${role}`)}`).join(', ');
 
 /** 글자 스타일 토큰 (Figma 텍스트 스타일 label/16/500 → font-label-16-500-*) */
 export function font(kind: 'label' | 'body' | 'caption', size: 12 | 14 | 15 | 16, weight: 400 | 500 | 600): CSSProperties {

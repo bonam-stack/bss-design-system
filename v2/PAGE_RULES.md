@@ -27,9 +27,9 @@ v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다.
 | 홈 | `home` | 개요 · 업데이트 | 자유 |
 | 목록 | `list` | 토큰 목록 · 컴포넌트 · 블록 · 아이콘 · 용어사전 · UX 패턴 가이드 개요 | §3-A |
 | 항목 문서 | `item` | 컴포넌트(c-) · 블록(b-) · SB 블록(sbp-) · 컴포넌트 가이드 · Figma 비교 | §3-B |
-| 기준 문서 | `doc` | 디자인 에셋 개요 · 컬러 · 여백 · 크기 · 모서리 · 선 두께 · 그림자 · 타이포그래피 · 토큰 개발 가이드 · UX 패턴 가이드 문서(g-) · Figma 작성 기준 | §3-C |
+| 기준 문서 | `doc` | 디자인 에셋 개요 · 컬러 · 여백 · 크기 · 모서리 · 선 두께 · 그림자 · 타이포그래피 · 모션 · 토큰 개발 가이드 · UX 패턴 가이드 문서(g-) · Figma 작성 기준 | §3-C |
 | 도구 | `tool` | 매핑표 · Workboard · 역할별 작업 화면 | §3-D |
-| 준비 중 | `pending` | 모션 · 문구 · UI 규칙 · 디자인 검수 기준 | §3-E |
+| 준비 중 | `pending` | 문구 · UI 규칙 · 디자인 검수 기준 | §3-E |
 
 ## 3. 종류별 본문 틀
 
@@ -95,6 +95,7 @@ v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다.
 | 소스 점검 | 두 JSON이 스키마에 맞는지 · key = 폴더 이름 · 묶음이 compGroups에 있는지 (+ 토큰 · 아이콘 · 속성) | `node v2/scripts/check/run.mjs --fast` |
 | SB 블록 | `sb-ds-check.json`의 인용이 원문(SB 스펙 · 디스크립션 · DS 컴포넌트 · 블록 · UX 가이드)에 그대로 있는지(원문이 바뀌면 실패 → 그 블록을 다시 점검) · 레이어 ID가 Figma 규칙 모양(`#b-ps-` · `#b-ms-` · `#TB-ps-`)인지 · 겹치지 않는지 · 마스터 파일이 설정과 같은지 · `sb-keys.json`이 지금 원문으로 만든 것과 같은지 | `node v2/scripts/check/run.mjs --fast` |
 | DS에 없어 직접 그린 것 | `sb-ds-missing.json`의 블록 · 번호 · near가 실제로 있는지 · 빠진 칸 | `node v2/scripts/check/run.mjs --fast` |
+| 인터랙션 토큰 · 토큰 추적 | `tokens/interaction`의 원본 ↔ CSS가 같은지 · 이름 · 짝 · 동작 줄이기 · 컴포넌트가 `MOTION-` 규칙(검사가 확인하는 것)을 지키는지 · 모든 컴포넌트가 연결 현황에 있는지 · `catalog/token-usage.json`이 지금 코드와 같은지 | `node v2/scripts/check/run.mjs --fast` |
 | 화면 검사 | 제목 하나 · 분류 줄 · 항목 문서 섹션 순서와 번호 · 정해지지 않은 섹션 없음 · 기준 문서 손번호 없음 (주요 페이지 · 컴포넌트 · 블록 · SB 블록 전부) | `npm run check:v2` (배포 때 GitHub Actions가 돌림) |
 
-검사 코드: `v2/scripts/check/source.mjs` · `schema.mjs` · `pages.mjs` · `sbcheck.mjs` · `sbnods.mjs`.
+검사 코드: `v2/scripts/check/source.mjs` · `schema.mjs` · `interaction.mjs` · `pages.mjs` · `sbcheck.mjs` · `sbnods.mjs`.

@@ -83,4 +83,20 @@ const [open, setOpen] = useState(false);
 ## 알아 둘 점
 
 - 글 속성의 기본값(`label="Label"`, `placeholder="Placeholder"` 등)은 Figma 컴포넌트의 예시 글입니다. 화면에서는 꼭 실제 글을 넘기세요.
-- 토큰 값은 DS 전달본(`v2/tokens/ds/tokens.css`)이 정합니다. 테마를 바꾸려면 같은 이름의 CSS 변수를 덮어쓰세요.
+- 토큰 값은 DS 전달본(`v2/tokens/ds/tokens.css`)이 정합니다. 테마를 바꾸려면 같은 이름의 CSS 변수를 덮어쓰세요. 움직임의 시간 · 곡선(`--motion-*`)만 포털이 관리하는 제안값입니다(아래).
+
+## 움직임 (0.6.0부터)
+
+- 상태가 바뀔 때 색이 부드럽게 바뀝니다. 지금은 Button(text 제외)에만 들어 있습니다. 시간과 곡선은 `tokens.css`의 `--motion-duration-state` · `--motion-easing-state`가 정합니다.
+- 사용자가 운영체제에서 '동작 줄이기'를 켜면 시간이 0이 됩니다. 앱에서 따로 처리하지 않아도 됩니다.
+- 앱에서 시간을 바꾸려면 동작 줄이기 구역도 함께 적으세요. 빼면 동작 줄이기를 켠 사용자에게도 움직입니다.
+
+```css
+:root { --motion-duration-state: 150ms; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration-state: 0ms; }
+}
+```
+
+- 화면을 자동으로 검사(스크린샷 · 색 비교)한다면 브라우저를 `prefers-reduced-motion: reduce`로 여세요. 색이 바뀌는 도중에 찍히지 않습니다.
+- 규칙과 전체 토큰은 디자인 포털의 모션 문서(`<사이트>/v2/#motion`)에 있습니다.

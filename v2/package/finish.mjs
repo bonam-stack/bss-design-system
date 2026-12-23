@@ -1,5 +1,5 @@
 // @bss/ds 빌드 마무리: 토큰 CSS · 글꼴을 dist에 넣고, 배포 사이트에서 받을 수 있게 묶음(.tgz)을 dist/v2/ds에 둔다.
-// 토큰 값은 DS 전달본(v2/tokens/ds/tokens.css)을 그대로 복사한다 (고치지 않음).
+// tokens.css = DS 전달본(v2/tokens/ds/tokens.css, 고치지 않음) + 포털이 관리하는 인터랙션 토큰(v2/tokens/interaction/interaction.css).
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = join(here, 'dist');
 const v2 = resolve(here, '..');
-copyFileSync(join(v2, 'tokens/ds/tokens.css'), join(dist, 'tokens.css'));
+writeFileSync(join(dist, 'tokens.css'), `${readFileSync(join(v2, 'tokens/ds/tokens.css'), 'utf8').trimEnd()}\n\n${readFileSync(join(v2, 'tokens/interaction/interaction.css'), 'utf8')}`);
 mkdirSync(join(dist, 'fonts'), { recursive: true });
 copyFileSync(join(v2, 'src/site/styles/fonts/PretendardVariable.woff2'), join(dist, 'fonts/PretendardVariable.woff2'));
 // @import는 맨 앞에 와야 한다

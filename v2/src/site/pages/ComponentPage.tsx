@@ -16,7 +16,8 @@ import { compile, fileOf, fixSlot, liveComponent, repoSource, sampleFor, slotDef
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta, SlotMeta, SlotValue } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human } from '../ui';
+import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human, Table } from '../ui';
+import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
 import { Badge } from '../../ds';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
@@ -1437,6 +1438,7 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
       </dl>
       <VariantTable c={c} />
       <TokenTables c={c} />
+      <MotionTokens name={name} />
       {styles.length ? (
         <>
           <h3>
@@ -1545,6 +1547,34 @@ function VariantTable({ c }: { c: ComponentData }) {
           </tbody>
         </table>
       </div>
+    </>
+  );
+}
+
+/** 이 컴포넌트 코드가 쓰는 인터랙션 토큰 (Figma 변수가 아니라서 위 표에 없다) */
+function MotionTokens({ name }: { name: string }) {
+  const L = MOTION.filter((t) => usersOf(t.name).includes(name));
+  if (!L.length) return null;
+  return (
+    <>
+      <h3>
+        인터랙션 토큰 <span className="count">{L.length}</span>
+      </h3>
+      <p className="note">
+        코드에서 쓰는 움직임의 시간 · 곡선입니다. Figma 변수가 아니라 포털이 관리하는 제안값입니다. 규칙은 <a href="#motion">모션</a>에서 봅니다.
+      </p>
+      <Table
+        cols={['CSS 변수', '값', '쓰는 때']}
+        rows={L.map((t) => (
+          <tr key={t.name}>
+            <td>
+              <CopyBtn value={`var(${t.name})`} label={t.name} />
+            </td>
+            <td className="mono">{t.value}</td>
+            <td>{t.description}</td>
+          </tr>
+        ))}
+      />
     </>
   );
 }

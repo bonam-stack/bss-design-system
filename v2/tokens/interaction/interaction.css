@@ -1,0 +1,18 @@
+/* BSS 인터랙션 토큰 v0.1.0 — 제안 · DS 확인 전.
+   DS 전달본(tokens/ds/tokens.css)에 없는 움직임 토큰을 포털이 따로 관리한다.
+   interaction.tokens.json에서 만든 파일이라 직접 고치지 않는다 (v2 폴더에서 node scripts/build_interaction_tokens.mjs). */
+:root {
+  /* primitive: 컴포넌트에서 직접 쓰지 않는다 */
+  --motion-duration-100: 100ms;
+  --motion-easing-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
+
+  /* semantic: 역할. 시간과 곡선을 같은 역할끼리 짝으로 쓴다 */
+  --motion-duration-state: var(--motion-duration-100);
+  --motion-easing-state: var(--motion-easing-out-quad);
+}
+/* 동작 줄이기: 모든 역할의 시간을 0으로 (한 곳에서만 처리) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-state: 0ms;
+  }
+}

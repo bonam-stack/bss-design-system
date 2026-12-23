@@ -2,7 +2,8 @@
 // ref 전달 · 글꼴(포털과 같은 Pretendard) · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록.
 // 먼저 npm run build:ds (npm run build에 들어 있다)
 import { existsSync, readFileSync } from 'node:fs';
-import { V2, report } from './lib.mjs';
+import { V2, readJson, report } from './lib.mjs';
+import { flatten, roles } from '../../src/site/interaction-core.js';
 
 const PKG = V2 + 'package/dist/';
 /** ref가 가리켜야 하는 요소 (나머지는 HTML 요소이기만 하면 된다) */
@@ -24,7 +25,8 @@ export default async function behavior(_url, b) {
     define: { 'process.env.NODE_ENV': '"development"' },
     logLevel: 'silent',
   });
-  const page = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  // 색 · 모양은 바뀐 뒤의 값을 본다: 전환 도중 값을 읽지 않게 동작 줄이기로 연다 (움직임 자체는 끝에서 두 설정으로 따로 본다)
+  const page = await b.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !/useLayoutEffect|Warning: /.test(m.text()) && errors.push(m.text()));
@@ -188,6 +190,17 @@ export default async function behavior(_url, b) {
     await page.click('#panel [aria-label="Close"], #panel .ds-side-panel__close');
     await page.waitForTimeout(50);
     expect((await log()).includes('panel-close') && !(await page.$('#panel')), 'SidePanel: 닫기 버튼으로 닫히지 않음');
+
+    // ---------- 인터랙션 토큰: 묶음의 styles.css만으로 전환이 걸리고, 동작 줄이기에서는 0초 ----------
+    await mount('refs');
+    const moves = () => page.evaluate(() => { const s = getComputedStyle(document.querySelector('[data-c="Button"] button')); return `${s.transitionProperty} / ${s.transitionDuration} / ${s.transitionTimingFunction}`; });
+    const still = await moves();
+    expect(/^background-color, color, box-shadow \/ 0s(, 0s)* \//.test(still), `Button: 동작 줄이기에서 전환 시간이 0이어야 함 (지금 ${still})`);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const role = roles(flatten(readJson(V2 + 'tokens/interaction/interaction.tokens.json'))).find((x) => x.role === 'state');
+    const want = `background-color, color, box-shadow / ${role.duration.ms / 1000}s`;
+    const now = await moves();
+    expect(now.startsWith(want) && now.includes(role.easing.value), `Button: 전환이 state 역할 값과 다름 (지금 ${now} · 원본 ${want} / ${role.easing.value})`);
   } catch (e) {
     r.fail(`검사 중 오류: ${e.message.split('\n')[0]} ${(e.message.match(/waiting for (.*)/) || ['', ''])[1]}`);
   } finally {

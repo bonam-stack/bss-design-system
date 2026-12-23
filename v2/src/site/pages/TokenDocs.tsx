@@ -1,7 +1,8 @@
-// Foundations › 디자인 토큰: DS 토큰 전달본에 함께 온 개발 가이드를 그대로 보여 준다. 전달본은 직접 고치지 않는다. (변경 이력 문서는 지금 화면에 두지 않는다)
+// Foundations › 디자인 토큰: DS 토큰 전달본에 함께 온 개발 가이드를 그대로 보여 주고, 그 아래에 포털이 관리하는 안내(인터랙션 토큰 · 쓰는 곳 찾기)를 출처를 나눠 붙인다. 전달본은 직접 고치지 않는다. (변경 이력 문서는 지금 화면에 두지 않는다)
 import { Marked } from 'marked';
 import { Head } from '../ui';
 import guide from '../../../tokens/ds/00_개발-가이드.md?raw';
+import portalGuide from '../../../guides/interaction-token-guide.md?raw';
 import figmaGuide from '../../../guides/figma-guide.md?raw';
 import variables from '../../../tokens/variables.json';
 
@@ -22,9 +23,11 @@ export function TokenDoc(_: { which: 'guide' }) {
         eyebrow="Foundations · 디자인 토큰"
         title="토큰 개발 가이드"
         lead="토큰 파일을 받는 개발자를 위한 안내입니다. 받는 파일 · 이름 규칙 · 적용 방법을 정리했습니다."
-        extra={<p className="gd-source">출처 {V.source.name} 전달본 · DS가 관리하는 원본에서 생성 (포털에서 고치지 않음)</p>}
+        extra={<p className="gd-source">출처 {V.source.name} 전달본 · DS가 관리하는 원본에서 생성 (포털에서 고치지 않음) · 마지막 두 장(인터랙션 토큰 · 토큰이 쓰이는 곳 찾기)은 포털이 관리</p>}
       />
       <div className="ux-doc" dangerouslySetInnerHTML={{ __html: html(body) }} />
+      <p className="gd-source td-portal">여기부터는 DS 전달본이 아니라 포털이 관리하는 안내입니다 (v2/guides/interaction-token-guide.md)</p>
+      <div className="ux-doc" dangerouslySetInnerHTML={{ __html: html(portalGuide) }} />
     </>
   );
 }

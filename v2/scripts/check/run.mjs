@@ -3,6 +3,7 @@
 //   node v2/scripts/check/run.mjs --fast   브라우저 없이 (소스 · 변환기만)
 // 로컬에 미리 깔린 Chrome을 쓰려면 CHROME_PATH=/usr/bin/google-chrome
 import source from './source.mjs';
+import interaction from './interaction.mjs';
 import extract from './extract.mjs';
 import sbcheck from './sbcheck.mjs';
 import sbnods from './sbnods.mjs';
@@ -15,6 +16,7 @@ import { browser, serve } from './lib.mjs';
 const fast = process.argv.includes('--fast');
 let fails = 0;
 fails += source();
+fails += await interaction();
 fails += extract();
 fails += sbcheck();
 fails += sbnods();
