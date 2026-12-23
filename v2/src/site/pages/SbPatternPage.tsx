@@ -2,19 +2,23 @@
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CodeLink, Head, joinNodes } from '../ui';
+import { Check, CodeLink, CopyBtn, FigmaOpen, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
 import { MISS_LEVEL, descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbMissing, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
 import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
-import { LayerIds, MasterInfo } from '../sbp/master';
-import { BlockJsonBar, SbKeysView, SbPolicy } from '../sbp/BlockSpec';
-import { guideDoc, guideRoute } from '../guide';
+import { MasterInfo, MasterProps, layerIdsOf, loadMastersOf, masterPropRows, masterUrl, mastersOf } from '../sbp/master';
+import type { MasterData } from '../sbp/master';
+import { BlockJsonBar, InteractionTable, RequiredTable, VariantList } from '../sbp/BlockSpec';
+import { interactionsOf, loadKeys, requiredOf } from '../sbp/blockjson';
+import type { SbKeys } from '../sbp/blockjson';
+import { docsFor, guideDoc, guideRoute } from '../guide';
+import { GuideEmbed, embedDocs } from './GuidePage';
 import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
 import { TryLayer } from '../sbp/pick';
-import { SpecNeat, specCount } from '../sbp/SpecNeat';
+import { SpecNeat, groupOf, specCount } from '../sbp/SpecNeat';
 import type { G } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
 import { Badge, Button, Switch } from '../../ds';
@@ -119,35 +123,74 @@ function CompGroups({ comps }: { comps: string[] }) {
 /* DS에 없어 직접 그린 것 — 데이터 catalog/sb-ds-missing.json, 검사 scripts/check/sbnods.mjs */
 const handDrawn = (id: string) => new Set(sbMissing(id).flatMap((x) => x.nums));
 
-/** 미리보기 위: 직접 그린 부분 목록. 번호를 누르면 그림 번호 · 디스크립션 행으로 */
-function SbMissingBar({ id, onPick }: { id: string; onPick: () => void }) {
+const smoothOk = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** 본문의 그 칸으로 */
+const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: smoothOk() ? 'smooth' : 'auto', block: 'start' });
+/** 그림의 번호 보기: 미리보기를 상태 그림 · 번호 켜기로 바꾸고 그 번호를 고른다(디스크립션 창도 그 행으로) — BlockPreview가 받는다 */
+const showNum = (n: string) => window.dispatchEvent(new CustomEvent<string>('sbp-show', { detail: n }));
+
+/** 블록 본문의 소제목(h3) 묶음 — 스펙 묶음(SpecNeat)과 같은 모양으로. plain이면 틀 없이 h3만 (다른 소제목이 맨 h3인 문서) */
+function Grp({ id, title, plain, children }: { id?: string; title: string; plain?: boolean; children: ReactNode }) {
+  if (plain)
+    return (
+      <>
+        <h3 id={id}>{title}</h3>
+        {children}
+      </>
+    );
+  return (
+    <section className="sbp-grp">
+      <h3 id={id}>{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+/** 04 개발 정보 › DS에 없어 직접 그린 것: 미리보기에서 DS라이브러리에 없어 토큰으로 직접 그린 부분. 번호를 누르면 그림 · 디스크립션의 그 번호로 */
+export function SbMissingList({ id, plain }: { id: string; plain?: boolean }) {
   const list = sbMissing(id);
   if (!list.length) return null;
   return (
-    <section className="sbp-nods" aria-label="DS에 없어 직접 그린 것">
-      <p className="sbp-nods-h">
-        <b>DS에 없어 직접 그린 것 {list.length}</b>
-        <span className="note">나머지는 DS라이브러리 컴포넌트입니다. 그림에서는 주황색 번호로 표시합니다.</span>
-      </p>
-      <ul>
-        {list.map((x) => {
-          const near = x.near ? P.item(x.near) : null;
-          return (
-            <li key={x.name}>
-              <Badge type="basic" tone={x.level === 'none' ? 'attention' : 'neutral'} label={MISS_LEVEL[x.level].label} title={MISS_LEVEL[x.level].desc} />
-              <b>{x.name}</b>
-              <span>{x.note}</span>
-              {near ? <a href={`#${near.code}`}>{near.name}</a> : null}
-              {x.nums.map((n) => (
-                <button key={n} type="button" className="sbp-nods-n" aria-label={`${n}번 보기`} onClick={() => (onPick(), pickNum(n))}>
-                  {n}
-                </button>
-              ))}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <Grp id="sb-missing" title="DS에 없어 직접 그린 것" plain={plain}>
+      <p className="note">미리보기에서 DS라이브러리에 없어 토큰으로 직접 그린 부분입니다. 나머지는 DS라이브러리 컴포넌트입니다. 그림에서는 주황색 번호로 표시하고, 번호를 누르면 그림과 디스크립션의 그 번호로 갑니다.</p>
+      <div className="tw">
+        <table className="data sbp-pol sbp-miss">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>이름</th>
+              <th>설명</th>
+              <th>비슷한 컴포넌트</th>
+              <th>그림 번호</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((x) => {
+              const near = x.near ? P.item(x.near) : null;
+              return (
+                <tr key={x.name}>
+                  <td className="sbp-pol-k">
+                    <Badge type="basic" tone={x.level === 'none' ? 'attention' : 'neutral'} label={MISS_LEVEL[x.level].label} title={MISS_LEVEL[x.level].desc} />
+                  </td>
+                  <td>
+                    <b>{x.name}</b>
+                  </td>
+                  <td>{x.note}</td>
+                  <td>{near ? <a href={`#${near.code}`}>{near.name}</a> : '—'}</td>
+                  <td className="sbp-miss-n">
+                    {x.nums.map((n) => (
+                      <button key={n} type="button" className="sbp-nods-n" aria-label={`${n}번 보기`} onClick={() => showNum(n)}>
+                        {n}
+                      </button>
+                    ))}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </Grp>
   );
 }
 
@@ -214,9 +257,23 @@ export function BlockPreview({ id }: { id: string }) {
   const handNums = useMemo(() => handDrawn(id), [id]);
   const fitTry = useFitLayers();
   const fitPreview = useFitLayers();
+  // 본문(구성표 · DS에 없어 직접 그린 것)에서 번호를 누르면: 상태 그림 · 번호 켜기 → 그 번호 고르기 → 그림이 보이게
+  const box = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const n = (e as CustomEvent<string>).detail;
+      setView('states');
+      setNums(true);
+      requestAnimationFrame(() => {
+        pickNum(n);
+        box.current?.scrollIntoView({ behavior: smoothOk() ? 'smooth' : 'auto', block: 'nearest' });
+      });
+    };
+    window.addEventListener('sbp-show', on);
+    return () => window.removeEventListener('sbp-show', on);
+  });
   return (
     <>
-      <SbMissingBar id={id} onPick={() => (setView('states'), setNums(true))} />
       {views.length > 1 ? (
         <div className="sbp-view" role="tablist" aria-label="미리보기 보기 방식">
           {views.map(([v, name]) => (
@@ -256,7 +313,7 @@ export function BlockPreview({ id }: { id: string }) {
           )}
         </div>
       ) : null}
-      <div ref={fitPreview} className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
+      <div ref={(el) => ((box.current = el), fitPreview(el))} className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
         <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
         <NumMarks show={nums && !tryOn} active={active} hand={handNums} />
       </div>
@@ -303,31 +360,146 @@ const useFitLayers = () => {
   }, []);
 };
 
+/** 블록 본문이 한꺼번에 쓰는 자료 (모두 불러온 뒤 그린다: 섹션 · 소제목이 늦게 생겨 번호가 바뀌지 않게) */
+interface BodyData {
+  secs: SbSection[];
+  rows: SbDescRow[] | null;
+  keys: SbKeys;
+  masters: (MasterData | null)[];
+}
+
+/** 블록에 넣을 UX 패턴 가이드: 스펙의 근거 가이드 + 바탕 DS 블록의 가이드 */
+const blockGuides = (p: SbPattern, base: string | null | undefined) => [...new Set([...(p.guides || []), ...(base ? docsFor(base).map((d) => d.id) : [])])];
+const hasGuide = (ids: string[]) => {
+  const { own, rel } = embedDocs(ids);
+  return own.length + rel.length > 0;
+};
+
 export function SbPatternPage({ p }: { p: SbPattern }) {
-  const [secs, setSecs] = useState<SbSection[] | null>(null);
+  const [data, setData] = useState<BodyData | null>(null);
   useEffect(() => {
     let on = true;
-    setSecs(null);
-    loadSections().then((m) => on && setSecs(m[p.id] || []));
+    setData(null);
+    Promise.all([loadSections(), loadDescriptions(), loadKeys(), loadMastersOf(p.id)]).then(([S, D, K, M]) => on && setData({ secs: S[p.id] || [], rows: D[p.id] || null, keys: K, masters: M }));
     return () => {
       on = false;
     };
   }, [p.id]);
   const base = sbBase(p.id);
+  const guides = blockGuides(p, base);
   // 같은 DS 컴포넌트로 이어지는 이름(gridCell · itemGridCellText …)은 한 번만
   const comps = p.components.filter((c, i) => { const k = dsCode(c) ?? c; return p.components.findIndex((x) => (dsCode(x) ?? x) === k) === i; });
   return (
     <>
-      <Head eyebrow={`SB라이브러리 · 블록 · 기능 블록 · ${sbBlockType(p)}`} title={p.id} lead={p.summary} />
-      <LayerIds code={p.id} />
-      <SbDiffBar id={p.id} />
+      {/* 머리: 확인 줄(Figma 원본 · UX 패턴 가이드, 컴포넌트 문서와 같은 모양) → 정보 줄(레이어 ID · 디스크립션 · DS · UX 다른 점 · DS에 없어 직접 그린 것) — 12-23 사용자 */}
+      <Head
+        eyebrow={`SB라이브러리 · 블록 · 기능 블록 · ${sbBlockType(p)}`}
+        title={p.id}
+        lead={p.summary}
+        extra={
+          <>
+            <BlockChecks code={p.id} guide={hasGuide(guides)} />
+            <BlockFacts code={p.id} desc={p.id} diff={p.id} preview={p.id} />
+          </>
+        }
+      />
       <BlockPreview key={p.id} id={p.id} />
       {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
-      {secs ? <PatternSummary p={p} secs={secs} /> : null}
+      {data ? <PatternSummary p={p} secs={data.secs} /> : null}
 
       {/* 본문 = 항목 문서 틀 (v2/PAGE_RULES.md §3-B): 01 Anatomy · 02 Properties · 03 Guidelines · 04 개발 정보 · 05 Usage. 없는 섹션은 빼고 번호는 차례로 */}
-      {secs === null ? <p className="note">불러오는 중…</p> : <PatternBody p={p} secs={secs} base={base} comps={comps} />}
+      {data === null ? <p className="note">불러오는 중…</p> : <PatternBody p={p} d={data} base={base} comps={comps} guides={guides} />}
     </>
+  );
+}
+
+/** 머리 확인 줄 (컴포넌트 문서와 같은 모양): Figma 원본 ↗(마스터, 없으면 첫 견본 프레임) · UX 패턴 가이드. extra = 게시 상태 등.
+ *  Figma 링크가 없으면 design(디자인 에셋이 있나)으로 표시만 */
+export function BlockChecks({ code, guide, design = false, extra }: { code: string; guide: boolean; design?: boolean; extra?: ReactNode }) {
+  const url = masterUrl(code);
+  return (
+    <div className="checks">
+      {url ? <FigmaOpen url={url} /> : <Check on={design} label="Figma" />}
+      <Check on={guide} label="UX 패턴 가이드" />
+      {extra}
+    </div>
+  );
+}
+
+/** 머리 정보 줄 (12-23 사용자 '체크는 Figma · UX 패턴만, 아래는 다르게'): 칸마다 이름(위) · 값(아래).
+ *  레이어 ID는 늘, 디스크립션 · DS · UX 다른 점 · DS에 없어 직접 그린 것은 그 자료를 줄 때만(desc · diff · preview = SB 블록 아이디). 값이 없으면 '없음' */
+export function BlockFacts({ code, desc, diff, preview }: { code: string; desc?: string | null; diff?: string; preview?: string | null }) {
+  const rows = useDescRows(desc || '');
+  const layers = layerIdsOf(code);
+  const n = diff ? diffCount(diff) : null;
+  const miss = preview ? sbMissing(preview) : [];
+  if (!layers.length && !desc && !diff && !preview) return null;
+  const none = (t: string, title?: string) => (
+    <span className="bk-none" title={title}>
+      {t}
+    </span>
+  );
+  const ai = rows ? rows.filter((r) => /\(AI 판단/.test(`${r.title}\n${r.body}`)).length : 0;
+  const tbd = rows ? rows.filter((r) => /\(TBD\)/.test(r.body)).length : 0;
+  return (
+    <dl className="bk-facts">
+      <div className="bk-fact">
+        <dt>레이어 ID</dt>
+        <dd>{layers.length ? layers.map((x) => <CopyBtn key={x} value={x} />) : none('없음', 'Figma Block List에 ID가 없음 (새로 짓지 않음)')}</dd>
+      </div>
+      {desc ? (
+        <div className="bk-fact">
+          <dt>디스크립션</dt>
+          <dd>
+            {rows === undefined ? (
+              none('불러오는 중')
+            ) : rows === null ? (
+              none('없음')
+            ) : (
+              <>
+                {ai ? <Badge type="basic" tone="highlight" label={`AI 판단 ${ai}`} title="스펙 근거 없이 AI가 정한 줄이 있는 항목 수 · 확인 후 확정하거나 고쳐 주세요" /> : null}
+                {tbd ? <Badge type="basic" tone="warning" label={`추후 결정 ${tbd}`} title="(TBD) 줄이 있는 항목 수" /> : null}
+                {ai || tbd ? null : none('확인할 줄 없음')}
+                <Button className="bk-go" type="text" appearance="accent" size="medium" label="열기" onClick={() => window.dispatchEvent(new Event('sbp-desc'))} />
+              </>
+            )}
+          </dd>
+        </div>
+      ) : null}
+      {diff ? (
+        <div className="bk-fact" title={n ? `기획 스펙이 DS라이브러리 · UX 패턴 가이드와 다른 곳 · 확인용 표시 · 점검 ${n.d.checked}` : undefined}>
+          <dt>DS · UX 다른 점</dt>
+          <dd>
+            {!n ? (
+              none('점검 전')
+            ) : !n.d.items.length ? (
+              none('없음')
+            ) : (
+              <>
+                {n.conflict ? <Badge type="basic" tone="danger" label={`충돌 ${n.conflict}`} /> : null}
+                {n.check ? <Badge type="basic" tone="warning" label={`확인 ${n.check}`} /> : null}
+                <Button className="bk-go" type="text" appearance="accent" size="medium" label="보기" showTrailingIcon trailingIcon="line/chevron-down" onClick={() => goTo(DIFF_ID)} />
+              </>
+            )}
+          </dd>
+        </div>
+      ) : null}
+      {preview ? (
+        <div className="bk-fact">
+          <dt>DS에 없어 직접 그린 것</dt>
+          <dd>
+            {miss.length ? (
+              <>
+                <span className="bk-n">{miss.length}개</span>
+                <Button className="bk-go" type="text" appearance="accent" size="medium" label="보기" showTrailingIcon trailingIcon="line/chevron-down" onClick={() => goTo('sb-missing')} />
+              </>
+            ) : (
+              none('없음', '미리보기를 모두 DS라이브러리 컴포넌트로 그렸습니다')
+            )}
+          </dd>
+        </div>
+      ) : null}
+    </dl>
   );
 }
 
@@ -723,7 +895,13 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       });
     };
     window.addEventListener('sbp-pick', on);
-    return () => window.removeEventListener('sbp-pick', on);
+    // 머리 정보 줄의 디스크립션 '열기'
+    const open = () => setOpen(true);
+    window.addEventListener('sbp-desc', open);
+    return () => {
+      window.removeEventListener('sbp-pick', on);
+      window.removeEventListener('sbp-desc', open);
+    };
   });
   useEffect(() => setSel(null), [id]);
   if (rows === null) return null;
@@ -887,54 +1065,6 @@ function PatternSummary({ p, secs }: { p: SbPattern; secs: SbSection[] }) {
             </dd>
           </>
         ) : null}
-      </dl>
-    </section>
-  );
-}
-
-/** 본문 01~05. 스펙 묶음을 섹션에 나눠 담는다: 구조 → Anatomy, 상태별 화면 → Properties, 사용 기준 · 규칙 → Guidelines, DS 연결 · 사용 컴포넌트 → 개발 정보, 이 블록을 안에 넣는 SB 블록 → Usage */
-function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]; base: string | null | undefined; comps: string[] }) {
-  const skip = (s: SbSection) => s.title === USE;
-  const n = specCount(secs, skip);
-  const usedBy = sbPatterns.filter((x) => x.subpatterns.includes(p.id));
-  const spec = (only: G[]) => <SpecNeat secs={secs} inline={inline} skip={skip} only={only} />;
-  return (
-    <>
-      {n.place + n.build + n.behave ? (
-        <>
-          <h2 className="sec-n">Anatomy</h2>
-          {spec(['place', 'build', 'behave'])}
-        </>
-      ) : null}
-      {n.states ? (
-        <>
-          <h2 className="sec-n">Properties</h2>
-          {spec(['states'])}
-        </>
-      ) : null}
-      {n.use || n.rules ? (
-        <>
-          <h2 className="sec-n">Guidelines</h2>
-          {spec(['use', 'rules'])}
-          <SbPolicy id={p.id} />
-        </>
-      ) : (
-        <SbPolicy id={p.id} head />
-      )}
-      <h2 className="sec-n">개발 정보</h2>
-      <BlockJsonBar id={p.id} />
-      <h3>DS라이브러리 연결</h3>
-      <dl className="kv">
-        <dt>바탕 DS</dt>
-        <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
-        <dt>쓰는 DS 컴포넌트</dt>
-        <dd>{comps.length ? <CompGroups comps={comps} /> : '없음 (다른 SB 블록을 조합)'}</dd>
-        {p.subpatterns.length ? (
-          <>
-            <dt>안에 넣는 SB 블록</dt>
-            <dd>{joinNodes(p.subpatterns.map((s) => <SbLink key={s} id={s} />), ' → ')}</dd>
-          </>
-        ) : null}
         {p.keywords.length ? (
           <>
             <dt>키워드</dt>
@@ -942,21 +1072,192 @@ function PatternBody({ p, secs, base, comps }: { p: SbPattern; secs: SbSection[]
           </>
         ) : null}
       </dl>
-      <SbKeysView id={p.id} />
-      <SbDiffs id={p.id} />
-      <MasterInfo code={p.id} />
-      {p.guides?.length ? (
+    </section>
+  );
+}
+
+/** DS라이브러리 컴포넌트 이름인가 (Figma 마스터의 레이어 이름 중) */
+const isDsName = (name: string) => {
+  const c = dsCode(name);
+  return !!(c && P.item(c));
+};
+
+/**
+ * 본문 01~05 (v2/PAGE_RULES.md §3-B, 12-23 블록 페이지 정리). 소제목(h3) 이름 · 차례가 정해져 있고 없는 것은 뺀다. 스펙 글은 고치지 않고 자리만 옮긴다.
+ * 01 Anatomy: 구성표 → 배치 → 구성 → 안에 넣는 SB 블록
+ * 02 Properties: 상태별 화면 → 동작 → 인터랙션 정책 → 필수값 설정 → 속성 목록
+ * 03 Guidelines: 사용 정책 → UX 패턴 가이드 → 사용 규칙
+ * 04 개발 정보: block.json 받기 → Figma 정보 → DS라이브러리 연결 → DS에 없어 직접 그린 것 → DS · UX 패턴과 다른 점
+ * 05 Usage: 쓰는 SB 블록
+ */
+function PatternBody({ p, d, base, comps, guides }: { p: SbPattern; d: BodyData; base: string | null | undefined; comps: string[]; guides: string[] }) {
+  const n = specCount(d.secs);
+  const spec = (only: G[]) => <SpecNeat secs={d.secs} inline={inline} only={only} />;
+  const bare = (only: G[]) => <SpecNeat secs={d.secs} inline={inline} only={only} bare />;
+  const I = d.rows ? interactionsOf(d.rows) : [];
+  const R = d.rows ? requiredOf(d.rows) : [];
+  const mprops = mastersOf(p.id).some((m, i) => masterPropRows(m, d.masters[i] ?? null).length > 0);
+  const guide = hasGuide(guides);
+  const usedBy = sbPatterns.filter((x) => x.subpatterns.includes(p.id));
+  const nest = p.subpatterns.length > 0 || n.nest > 0;
+  return (
+    <>
+      {d.rows?.length || n.place || n.build || nest ? (
         <>
-          <h3>근거 가이드</h3>
-          <p className="chips">{joinNodes(p.guides.map((g) => <a key={g} href={`#${guideRoute(g)}`}>{guideDoc(g)?.title || g}</a>), ' · ')}</p>
+          <h2 className="sec-n">Anatomy</h2>
+          {d.rows?.length ? (
+            <Grp id="sb-parts" title="구성표">
+              <DescIndex id={p.id} rows={d.rows} />
+            </Grp>
+          ) : null}
+          {spec(['place', 'build'])}
+          {nest ? (
+            <Grp id="sb-nest" title="안에 넣는 SB 블록">
+              {p.subpatterns.length ? <p className="chips">{joinNodes(p.subpatterns.map((s) => <SbLink key={s} id={s} />), ' → ')}</p> : null}
+              {bare(['nest'])}
+            </Grp>
+          ) : null}
         </>
       ) : null}
-      {n.parts ? spec(['parts']) : null}
+      {n.states || n.behave || I.length || R.length || n.props || mprops ? (
+        <>
+          <h2 className="sec-n">Properties</h2>
+          {spec(['states', 'behave'])}
+          {I.length ? (
+            <Grp id="sb-interaction" title="인터랙션 정책">
+              <InteractionTable list={I} />
+            </Grp>
+          ) : null}
+          {R.length ? (
+            <Grp id="sb-required" title="필수값 설정">
+              <RequiredTable list={R} />
+            </Grp>
+          ) : null}
+          {n.props || mprops ? (
+            <Grp id="sb-props" title="속성 목록">
+              {mprops ? (
+                <>
+                  <p className="note">Figma 마스터 컴포넌트의 변형 · 속성입니다.</p>
+                  <MasterProps code={p.id} data={d.masters} />
+                </>
+              ) : null}
+              {bare(['props'])}
+            </Grp>
+          ) : null}
+        </>
+      ) : null}
+      {n.use || guide || n.rules ? (
+        <>
+          <h2 className="sec-n">Guidelines</h2>
+          {spec(['use'])}
+          {guide ? (
+            <Grp id="sb-guide" title="UX 패턴 가이드">
+              <GuideEmbed docs={guides} bare />
+            </Grp>
+          ) : null}
+          {spec(['rules'])}
+        </>
+      ) : null}
+      <h2 className="sec-n">개발 정보</h2>
+      <BlockJsonBar id={p.id} />
+      <Grp id="sb-figma" title="Figma 정보">
+        <MasterInfo code={p.id} isDs={isDsName} />
+      </Grp>
+      <Grp id="sb-keys" title="DS라이브러리 연결">
+        <DsLink id={p.id} base={base} comps={comps} keys={d.keys} secs={d.secs} />
+      </Grp>
+      <SbMissingList id={p.id} />
+      <SbDiffs id={p.id} />
       {usedBy.length ? (
         <>
           <h2 className="sec-n">Usage</h2>
-          <SbUsedBy list={usedBy} />
+          <Grp id="sb-used" title="쓰는 SB 블록">
+            <p className="chips sb-used">{usedBy.map((x) => <a key={x.id} href={`#${sbRoute(x.id)}`} className="tagl">{x.id}</a>)}</p>
+          </Grp>
         </>
+      ) : null}
+    </>
+  );
+}
+
+/** 01 Anatomy › 구성표: 디스크립션 번호 · 이름(원문 그대로). 깊이만큼 들여 쓰고, 번호를 누르면 그림 · 디스크립션의 그 번호로. DS에 없어 직접 그린 번호는 주황 */
+function DescIndex({ id, rows }: { id: string; rows: SbDescRow[] }) {
+  const hand = handDrawn(id);
+  return (
+    <>
+      <p className="note">미리보기 그림의 번호와 디스크립션 번호가 같습니다. 번호를 누르면 그림과 디스크립션의 그 번호로 갑니다.</p>
+      <ol className={`sbp-idx${rows.length > 14 ? ' two' : ''}`}>
+        {rows.map((r) => (
+          <li key={r.num} className={`d${Math.min(r.num.split('-').length - 1, 3)}`}>
+            <button type="button" className={`sbp-idx-n${hand.has(r.num) ? ' hand' : ''}`} title={`${r.num}번 그림 · 디스크립션 보기${hand.has(r.num) ? ' · DS에 없어 직접 그림' : ''}`} onClick={() => showNum(r.num)}>
+              {r.num}
+            </button>
+            <span>{r.title}</span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+const FROM: Record<string, string> = { spec: '스펙', block: '블록 목록', master: 'Figma 마스터' };
+
+/** 04 개발 정보 › DS라이브러리 연결: 바탕 DS + 쓰는 DS 컴포넌트 한 표(성격별 묶음 · 출처 · 컴포넌트 키 · 속성 조합 → 변형 키) + 사용되는 아이콘 · 스펙 원문(접기) */
+function DsLink({ id, base, comps, keys, secs }: { id: string; base: string | null | undefined; comps: string[]; keys: SbKeys; secs: SbSection[] }) {
+  const list = keys.blocks[id] || [];
+  const groups = COMP_GROUPS.map((g) => [g, list.filter((c) => compGroup(c.name) === g)] as const).filter(([, L]) => L.length);
+  const isUi = (s: SbSection) => /사용되는 UI Component/.test(s.title);
+  const isIcon = (s: SbSection) => groupOf(s.title) === 'parts' && !isUi(s);
+  return (
+    <>
+      <p className="note">
+        이 블록이 쓰는 DS라이브러리 컴포넌트입니다. 출처는 그 컴포넌트가 나온 원문(스펙의 사용되는 UI Component · 블록 목록 · Figma 마스터)입니다. 키는 BSS DS Library 파일({keys.fileKey})의 Figma 키이고, 변형 키는 블록 스펙에 적힌 속성 조합과 맞는 변형의 키입니다. 누르면 복사합니다.
+      </p>
+      <dl className="kv">
+        <dt>바탕 DS</dt>
+        <dd>{base ? <CodeLink code={base} /> : '없음 (DS라이브러리에 맞는 블록이 아직 없음)'}</dd>
+      </dl>
+      {list.length ? (
+        <div className="tw">
+          <table className="data sbp-pol sbp-dslink">
+            <thead>
+              <tr>
+                <th>컴포넌트</th>
+                <th>출처</th>
+                <th>컴포넌트 키</th>
+                <th>블록에서 쓰는 속성 조합 → 변형 키</th>
+              </tr>
+            </thead>
+            {groups.map(([g, L]) => (
+              <tbody key={g}>
+                <tr className="sbp-dslink-g">
+                  <th colSpan={4}>{g}</th>
+                </tr>
+                {L.map((c) => (
+                  <tr key={c.name}>
+                    <td className="sbp-pol-t">{c.ds ? <CodeLink code={c.ds} /> : <>{c.name} <Badge type="basic" tone="attention" label="DS에 없음" /></>}</td>
+                    <td className="sbp-dslink-from">{(c.from || []).map((f) => FROM[f]).join(' · ')}</td>
+                    <td className="sbp-keys-k">{c.componentKey ? <CopyBtn value={c.componentKey} /> : '—'}</td>
+                    <td>{c.ds ? <VariantList c={c} /> : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      ) : comps.length ? (
+        <CompGroups comps={comps} />
+      ) : (
+        <p className="note">없음 (다른 SB 블록을 조합)</p>
+      )}
+      {secs.some(isIcon) ? <SpecNeat secs={secs} inline={inline} only={['parts']} bare skip={(s) => !isIcon(s)} /> : null}
+      {secs.some(isUi) ? (
+        <details className="sbp-impl sbp-src" open={!list.length}>
+          <summary>
+            스펙 원문 · 사용되는 UI Component <span>표의 속성 조합이 나온 곳</span>
+          </summary>
+          <SpecNeat secs={secs} inline={inline} only={['parts']} bare skip={(s) => !isUi(s)} />
+        </details>
       ) : null}
     </>
   );
@@ -970,22 +1271,6 @@ const diffCount = (id: string) => {
   const d = sbDiff(id);
   return d ? { d, conflict: d.items.filter((x) => x.level === 'conflict').length, check: d.items.filter((x) => x.level === 'check').length } : null;
 };
-
-/** 제목 아래 한 줄: 다른 점 개수 → 누르면 개발 정보 › DS · UX 패턴과 다른 점으로 */
-function SbDiffBar({ id }: { id: string }) {
-  const n = diffCount(id);
-  if (!n || !n.d.items.length) return null;
-  const go = () => document.getElementById(DIFF_ID)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  return (
-    <p className="sbp-diffbar">
-      <b>DS · UX 패턴과 다른 점</b>
-      {n.conflict ? <Badge type="basic" tone="danger" label={`충돌 ${n.conflict}`} /> : null}
-      {n.check ? <Badge type="basic" tone="warning" label={`확인 ${n.check}`} /> : null}
-      <span className="note">기획 스펙이 DS라이브러리 · UX 패턴 가이드와 다른 곳 · 확인용 표시 · 점검 {n.d.checked}</span>
-      <Button className="sbp-diffbar-go" type="text" appearance="accent" size="medium" label="보기" showTrailingIcon trailingIcon="line/chevron-down" onClick={go} />
-    </p>
-  );
-}
 
 /** 인용의 출처 이름 (DS · 가이드는 그 문서로 링크) */
 function DiffSrc({ r, self }: { r: SbDiffRef; self: string }) {
@@ -1026,14 +1311,12 @@ function SbDiffs({ id }: { id: string }) {
   if (!n) return null;
   if (!n.d.items.length)
     return (
-      <>
-        <h3 id={DIFF_ID}>DS · UX 패턴과 다른 점</h3>
+      <Grp id={DIFF_ID} title="DS · UX 패턴과 다른 점">
         <p className="note sbd-lead">점검 결과 DS라이브러리 · UX 패턴 가이드와 다른 점이 없습니다. 점검 {n.d.checked}</p>
-      </>
+      </Grp>
     );
   return (
-    <>
-      <h3 id={DIFF_ID}>DS · UX 패턴과 다른 점</h3>
+    <Grp id={DIFF_ID} title="DS · UX 패턴과 다른 점">
       <p className="note sbd-lead">
         SB 블록 스펙은 기획자가 쓴 것이라 DS라이브러리 · UX 패턴 가이드와 다를 수 있습니다. 확인용 표시이며 SB 원문은 고치지 않습니다. 인용은 원문 그대로이고, 원문이 바뀌면 검사가 다시 점검하라고 알립니다.
         <br />
@@ -1061,7 +1344,7 @@ function SbDiffs({ id }: { id: string }) {
           </li>
         ))}
       </ul>
-    </>
+    </Grp>
   );
 }
 

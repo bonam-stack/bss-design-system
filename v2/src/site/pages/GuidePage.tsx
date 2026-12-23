@@ -182,15 +182,19 @@ export function GuideBody({ d, level = 2 }: { d: GuideDoc; level?: 2 | 3 }) {
 }
 
 /** 컴포넌트 · 블록 페이지 안의 UX 패턴 가이드: 문서마다 접어 두고 펼치면 본문을 그 자리에서 보여 준다 */
-export function GuideEmbed({ docs }: { docs: string[] }) {
-  // 컴포넌트 가이드는 본문을 펼쳐 보이고, 이 컴포넌트를 쓰는 패턴 · 모듈 문서는 링크로
+/** 넣을 가이드 나누기: 컴포넌트 · 블록 가이드는 본문을 펼쳐 보이고(own), 이 항목을 쓰는 패턴 · 모듈 문서는 링크로(rel) */
+export function embedDocs(docs: string[]) {
   const isOwn = (id: string) => ['components', 'blocks'].includes(guideDoc(id)?.place || '') && guideDoc(id)!.targets[0] !== undefined;
-  const own = docs.filter(isOwn);
-  const rel = docs.filter((id) => guideDoc(id) && !isOwn(id) && shownDoc(id));
+  return { own: docs.filter(isOwn), rel: docs.filter((id) => guideDoc(id) && !isOwn(id) && shownDoc(id)) };
+}
+
+/** bare면 소제목(h3) 없이 (블록 페이지가 소제목 틀을 따로 둘 때) */
+export function GuideEmbed({ docs, bare }: { docs: string[]; bare?: boolean }) {
+  const { own, rel } = embedDocs(docs);
   if (!own.length && !rel.length) return null;
   return (
     <>
-      <h3>UX 패턴 가이드</h3>
+      {bare ? null : <h3>UX 패턴 가이드</h3>}
       {own.map((id) => (
         <EmbedDoc key={id} id={id} />
       ))}

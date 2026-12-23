@@ -2,7 +2,7 @@
 // - 인터랙션 · 필수값: SB 디스크립션(catalog/sb-descriptions, 기획자 원문)의 <인터랙션> (조건) · (이벤트) · (액션) · (대상/값) 묶음과
 //   '필수'가 든 줄을 그대로 읽어 표로 나눈다. 글을 고치거나 새로 짓지 않는다.
 // - 컴포넌트 키: catalog/sb-keys.json (scripts/build_sb_keys.mjs가 DS component.json의 Figma 키와 맞춰 만든 파일)
-// 화면: 03 Guidelines › 인터랙션 정책 · 필수값 설정, 04 개발 정보 › 컴포넌트 키 · block.json 받기
+// 화면: 02 Properties › 인터랙션 정책 · 필수값 설정, 04 개발 정보 › DS라이브러리 연결(컴포넌트 키) · block.json 받기
 import type { SbDescRow } from './data';
 import { mastersOf, masterSource } from './master';
 
@@ -39,6 +39,8 @@ export interface SbKeyComp {
   title?: string;
   componentKey: string | null;
   nodeId?: string;
+  /** 나온 원문: spec 스펙 '사용되는 UI Component' · block 블록 목록 components · master Figma 마스터 uses */
+  from?: ('spec' | 'block' | 'master')[];
   variants?: SbKeyVariant[];
 }
 export interface SbKeys {
@@ -86,10 +88,12 @@ export function interactionsOf(rows: SbDescRow[]): SbInteraction[] {
   return out;
 }
 
-/** '필수'가 든 줄의 구분 (글자 그대로 보고 나눔) */
-function kindOf(s: string): SbRequiredKind {
+/** '필수'가 든 줄의 구분 (글자 그대로 보고 나눔).
+ *  '필수 조건으로 표시하지 않는다'처럼 필수를 부정하는 줄은 선택, '… 화면 → 적용하지 않는다'처럼 블록을 쓸지 정하는 줄은 규칙 (12-23 바로잡음) */
+export function kindOf(s: string): SbRequiredKind {
   if (/\(TBD\)|확정 필요/.test(s)) return '확정 필요';
-  if (/선택 항목|아니므로|필수 표시를 노출하지 않|필수 배지를 노출하지 않|필수가 아닌/.test(s)) return '선택';
+  if (/선택 항목|아니므로|필수 표시를 노출하지 않|필수 배지를 노출하지 않|필수가 아닌|필수 조건으로 표시하지 않|필수로 표시하지 않/.test(s)) return '선택';
+  if (/→\s*적용(하지 않|한다)/.test(s)) return '규칙';
   if (/조건부/.test(s)) return '조건부';
   if (/비활성|활성|미입력|미충족|검사|오류|빈 값|비어/.test(s)) return '제출 · 검증';
   if (/필수 (항목|그룹|편집 셀|상태|조건|표시|점|배지|값|입력)/.test(s)) return '필수';

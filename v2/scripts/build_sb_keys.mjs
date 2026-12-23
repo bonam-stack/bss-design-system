@@ -62,40 +62,43 @@ export function buildSbKeys() {
   for (const id of ids) {
     const order = [];
     const byName = new Map();
-    const add = (name) => {
+    // from: 이 컴포넌트가 나온 원문 — spec(스펙 '사용되는 UI Component') · block(블록 목록 components) · master(Figma 마스터 uses)
+    const add = (name, from) => {
       const f = folderOf(name, alias);
       const k = f || `?${name}`;
       if (!byName.has(k)) {
-        byName.set(k, { name, folder: f, specs: [] });
+        byName.set(k, { name, folder: f, specs: [], from: [] });
         order.push(k);
       }
-      return byName.get(k);
+      const e = byName.get(k);
+      if (!e.from.includes(from)) e.from.push(from);
+      return e;
     };
     const sec = secsOf(id).find((s) => /사용되는 UI Component/.test(s.title || ''));
     for (const ln of (sec?.text || '').split('\n')) {
       const m = ln.match(/^\s*-\s*([A-Za-z][A-Za-z0-9]*)\s*:\s*(.+)$/);
-      if (m) add(m[1]).specs.push(...combos(m[2]));
+      if (m) add(m[1], 'spec').specs.push(...combos(m[2]));
     }
-    namesOf(id).forEach(add);
+    namesOf(id).forEach((n) => add(n, 'block'));
     for (const [mk, m] of Object.entries(cfg)) {
       if (!m.on.includes(id) || !existsSync(`${V2}catalog/sb-masters/${mk}.json`)) continue;
-      for (const u of J(`catalog/sb-masters/${mk}.json`).uses || []) if (folderOf(u, alias)) add(u);
+      for (const u of J(`catalog/sb-masters/${mk}.json`).uses || []) if (folderOf(u, alias)) add(u, 'master');
     }
     blocks[id] = order.map((k) => {
       const e = byName.get(k);
-      if (!e.folder) return { name: e.name, ds: null, componentKey: null };
+      if (!e.folder) return { name: e.name, ds: null, componentKey: null, from: e.from };
       const c = load(e.folder);
       fileKey ??= c.figma.fileKey;
       const seen = new Set();
       const variants = e.specs
         .filter((s) => !seen.has(s.spec) && seen.add(s.spec))
         .map((s) => ({ spec: s.spec, ...matchVariant(c, s.pairs) }));
-      return { name: e.name, ds: `c-${e.folder}`, title: c.name, componentKey: c.figma.componentKey, nodeId: c.figma.nodeId, ...(variants.length ? { variants } : {}) };
+      return { name: e.name, ds: `c-${e.folder}`, title: c.name, componentKey: c.figma.componentKey, nodeId: c.figma.nodeId, from: e.from, ...(variants.length ? { variants } : {}) };
     });
   }
   return {
     $description:
-      'SB 블록이 쓰는 DS 컴포넌트의 Figma 키 (scripts/build_sb_keys.mjs가 만든 파일, 손으로 고치지 않음). componentKey = 컴포넌트 세트 키, variants = 블록 스펙의 속성 조합과 맞는 변형 키(맞지 않으면 key null · miss). 원문이 바뀌면 다시 만든다(검사 sbcheck).',
+      'SB 블록이 쓰는 DS 컴포넌트의 Figma 키 (scripts/build_sb_keys.mjs가 만든 파일, 손으로 고치지 않음). componentKey = 컴포넌트 세트 키, from = 나온 원문(spec 스펙 사용되는 UI Component · block 블록 목록 · master Figma 마스터), variants = 블록 스펙의 속성 조합과 맞는 변형 키(맞지 않으면 key null · miss). 원문이 바뀌면 다시 만든다(검사 sbcheck).',
     fileKey,
     blocks,
   };

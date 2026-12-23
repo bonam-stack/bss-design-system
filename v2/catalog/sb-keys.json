@@ -1,5 +1,5 @@
 {
- "$description": "SB 블록이 쓰는 DS 컴포넌트의 Figma 키 (scripts/build_sb_keys.mjs가 만든 파일, 손으로 고치지 않음). componentKey = 컴포넌트 세트 키, variants = 블록 스펙의 속성 조합과 맞는 변형 키(맞지 않으면 key null · miss). 원문이 바뀌면 다시 만든다(검사 sbcheck).",
+ "$description": "SB 블록이 쓰는 DS 컴포넌트의 Figma 키 (scripts/build_sb_keys.mjs가 만든 파일, 손으로 고치지 않음). componentKey = 컴포넌트 세트 키, from = 나온 원문(spec 스펙 사용되는 UI Component · block 블록 목록 · master Figma 마스터), variants = 블록 스펙의 속성 조합과 맞는 변형 키(맞지 않으면 key null · miss). 원문이 바뀌면 다시 만든다(검사 sbcheck).",
  "fileKey": "WcoI745J38TaON7iCKcutW",
  "blocks": {
   "layout_content_basic": [
@@ -8,56 +8,80 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Callout",
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "FilterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "layout_content_columns": [
@@ -66,56 +90,80 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Callout",
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "FilterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "layout_form_big": [
@@ -124,70 +172,100 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "dateField",
     "ds": "c-date-picker",
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
-    "nodeId": "5711:15939"
+    "nodeId": "5711:15939",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "accordion",
     "ds": "c-accordion",
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
-    "nodeId": "8544:2786"
+    "nodeId": "8544:2786",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "lookupField",
     "ds": "c-lookup-field",
     "title": "LookupField",
     "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
-    "nodeId": "5168:16374"
+    "nodeId": "5168:16374",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "block"
+    ]
    }
   ],
   "layout_form_split": [
@@ -197,6 +275,9 @@
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "nodeId": "7242:1095",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "최신 등록본 재사용",
@@ -215,6 +296,9 @@
     "title": "Steps",
     "componentKey": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
     "nodeId": "7885:17523",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "최신 등록본 재사용",
@@ -230,6 +314,9 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "최신 등록본 재사용",
@@ -251,49 +338,70 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "FilterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "HelperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextArea",
     "ds": "c-text-area",
     "title": "TextArea",
     "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
-    "nodeId": "4971:33462"
+    "nodeId": "4971:33462",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "layout_form_stack": [],
@@ -303,14 +411,21 @@
     "ds": "c-breadcrumb",
     "title": "Breadcrumb",
     "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
-    "nodeId": "8822:541"
+    "nodeId": "8822:541",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "master"
+    ]
    }
   ],
   "contextbar_sub": [
@@ -320,6 +435,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
@@ -341,7 +461,11 @@
     "ds": "c-breadcrumb",
     "title": "Breadcrumb",
     "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
-    "nodeId": "8822:541"
+    "nodeId": "8822:541",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "page_title": [],
@@ -352,6 +476,11 @@
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
     "nodeId": "7430:80",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "tone별 인스턴스, layout",
@@ -369,7 +498,10 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    }
   ],
   "action_basic": [
@@ -379,6 +511,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:square, appearance:secondary, size:medium, showLeadingIcon:true",
@@ -409,21 +546,30 @@
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    }
   ],
   "action_bottom": [
@@ -433,6 +579,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:square, appearance:secondary, size:large, state:default, IconSlot.size:20",
@@ -477,6 +628,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
@@ -543,6 +698,10 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, state:default, invalid:false, size:large",
@@ -585,6 +744,10 @@
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
     "nodeId": "9944:178",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "emphasis:subtle",
@@ -602,6 +765,10 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, state:selected, invalid:false, size:large",
@@ -644,6 +811,10 @@
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
     "nodeId": "5711:15939",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "mode:date, importance:required, state:default, invalid:false, size:large, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:small",
@@ -669,6 +840,9 @@
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
     "nodeId": "4012:33172",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "showBoundaryControls:true",
@@ -684,6 +858,9 @@
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "nodeId": "7242:1095",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "type:anchor, size:large",
@@ -704,6 +881,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, tone:attention, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
@@ -726,6 +907,10 @@
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
     "nodeId": "4971:31497",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "selection:unchecked, size:medium, state:default",
@@ -755,6 +940,10 @@
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
     "nodeId": "2778:16890",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "selection:unchecked, size:medium, state:default",
@@ -776,6 +965,9 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "type:checkbox, 담기는 쪽 본문 행의 선택 칸",
@@ -798,6 +990,9 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "담기는 쪽 본문 행의 칸",
@@ -821,6 +1016,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:icon, appearance:base, size:medium, state:default",
@@ -876,6 +1076,9 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "importance:none, state:default",
@@ -896,6 +1099,9 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:default",
@@ -916,6 +1122,9 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "size:medium, 기본은 importance:none + state:selected, 필수 입력 칸은 importance:required + state:selected, 항목 목록이 열린 상태는 state:open",
@@ -938,6 +1147,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:action, appearance:base, size:medium, state:default",
@@ -1021,6 +1234,10 @@
     "title": "TableHeader",
     "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
     "nodeId": "5088:6298",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:left, showSecondLabel:false, showRequired:false",
@@ -1036,6 +1253,10 @@
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
     "nodeId": "5220:1324",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:plain",
@@ -1051,6 +1272,10 @@
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
     "nodeId": "7430:80",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "성공·위험·주의 성격",
@@ -1068,7 +1293,11 @@
    {
     "name": "dataItem",
     "ds": null,
-    "componentKey": null
+    "componentKey": null,
+    "from": [
+     "spec",
+     "block"
+    ]
    },
    {
     "name": "accordion",
@@ -1076,6 +1305,10 @@
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "nodeId": "8544:2786",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
@@ -1105,6 +1338,10 @@
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
     "nodeId": "2366:22931",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:solid, direction:vertical",
@@ -1125,6 +1362,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:default, invalid:false, showSearchButton:true, showHelperText:false",
@@ -1167,6 +1408,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -1211,6 +1457,11 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:required, state:readOnly, invalid:false, size:medium, showHelperText:false",
@@ -1241,28 +1492,40 @@
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "Checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_input": [
@@ -1272,6 +1535,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:default",
@@ -1316,6 +1583,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -1360,6 +1632,10 @@
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
     "nodeId": "2359:22437",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:error",
@@ -1376,28 +1652,40 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_multi_toggle": [
@@ -1407,6 +1695,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:selected",
@@ -1460,6 +1753,10 @@
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
     "nodeId": "2359:22437",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:error",
@@ -1477,6 +1774,10 @@
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "nodeId": "8544:2786",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
@@ -1506,6 +1807,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
@@ -1550,6 +1856,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:default",
@@ -1570,6 +1880,10 @@
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
     "nodeId": "5711:15939",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "mode:dateRange, importance:required, state:default, invalid:true, size:medium, _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:large, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:small",
@@ -1586,21 +1900,30 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_multi_wrap": [
@@ -1610,6 +1933,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:selected, invalid:false",
@@ -1663,6 +1991,11 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:entered, invalid:false",
@@ -1716,6 +2049,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -1760,6 +2098,10 @@
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
     "nodeId": "2359:22437",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:error",
@@ -1776,14 +2118,20 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_select": [
@@ -1793,6 +2141,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none, size:medium, state:selected",
@@ -1813,6 +2166,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, size:medium, state:default",
@@ -1855,6 +2212,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
@@ -1899,6 +2261,10 @@
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
     "nodeId": "2359:22437",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:error",
@@ -1915,21 +2281,30 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_select_target": [
@@ -1939,6 +2314,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none, size:medium, state:selected",
@@ -2003,6 +2383,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:none, size:medium, state:default",
@@ -2023,6 +2407,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
@@ -2067,6 +2456,10 @@
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
     "nodeId": "2359:22437",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:error",
@@ -2083,28 +2476,40 @@
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "Checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_sub_assist": [
@@ -2114,6 +2519,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:default, importance:none",
@@ -2167,6 +2576,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
@@ -2233,6 +2647,11 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:readOnly, importance:none",
@@ -2264,6 +2683,10 @@
     "title": "RemoveChip",
     "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
     "nodeId": "5768:1693",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "appearance:outlined, selection:selected, state:default, showLeadingIcon:false",
@@ -2283,6 +2706,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:selected, importance:none",
@@ -2314,6 +2742,9 @@
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
     "nodeId": "5711:15939",
+    "from": [
+     "spec"
+    ],
     "variants": [
      {
       "spec": "size:medium, importance:none",
@@ -2339,6 +2770,10 @@
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
     "nodeId": "5768:1424",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:default, selection:selected",
@@ -2367,21 +2802,30 @@
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_sub_general": [
@@ -2391,6 +2835,11 @@
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
     "nodeId": "7430:80",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "tone:neutral",
@@ -2463,6 +2912,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:none",
@@ -2505,6 +2958,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -2549,6 +3007,10 @@
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
     "nodeId": "5711:15939",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "mode:dateRange, importance:none",
@@ -2582,6 +3044,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none",
@@ -2635,6 +3102,10 @@
     "title": "RemoveChip",
     "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
     "nodeId": "5768:1693",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "appearance:outlined, selection:selected, state:default",
@@ -2654,6 +3125,10 @@
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
     "nodeId": "5768:1424",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:medium, selection:selected",
@@ -2682,35 +3157,50 @@
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "Checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_sub_instant": [
@@ -2720,6 +3210,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "size:medium, state:selected, importance:none",
@@ -2740,6 +3235,10 @@
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
     "nodeId": "5768:1424",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:medium, selection:selected, state:default",
@@ -2768,35 +3267,50 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Callout",
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "search_sub_multi": [
@@ -2806,6 +3320,11 @@
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
     "nodeId": "7430:80",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "tone:neutral | info | success | attention | warning | danger | highlight 중 선택, layout:horizontal, showBackground:false",
@@ -2826,6 +3345,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none, state:default, invalid:false, size:medium, _Item/Select/Value.state:default, _Item/Select/Value.content:empty, _Item/Select/Value.size:medium",
@@ -2846,6 +3370,10 @@
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
     "nodeId": "5711:15939",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "mode:dateRange, importance:none, state:default, invalid:false, size:medium, _Item/DateField/Input.state:default, _Item/DateField/Input.content:empty, _Item/DateField/Input.size:medium, _Item/DateField/Input.state#2:default, _Item/DateField/Input.content#2:empty, _Item/DateField/Input.size#2:medium",
@@ -2863,6 +3391,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -2907,6 +3440,10 @@
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "nodeId": "5168:15712",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:none, state:default, invalid:false, size:medium, _Item/SearchField/InputText.state:default, _Item/SearchField/InputText.content:empty, _Item/SearchField/InputText.size:medium",
@@ -2927,6 +3464,10 @@
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "nodeId": "8544:2786",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:text, size:fixed, listState:collapsed, header.type:basic, header.size:large, header.listState:collapsed, header.state:default, ColorIconSlot.size:16",
@@ -2945,42 +3486,61 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
     "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693"
+    "nodeId": "5768:1693",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "table_basic": [
@@ -2990,6 +3550,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:center, showSort:false, showLeadingSpace:true",
@@ -3044,6 +3608,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:default, align:center, type:basic, size:medium, importance:none, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -3109,6 +3677,11 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:basic, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
@@ -3157,6 +3730,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:text, appearance:base, size:fixed, state:default",
@@ -3178,7 +3756,10 @@
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "table_big": [
@@ -3188,6 +3769,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:center, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
@@ -3224,6 +3809,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "state:default, align:center, importance:none, invalid:false, type:basic, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -3289,6 +3878,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
@@ -3309,6 +3902,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:fixed, tone:info, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
@@ -3372,6 +3969,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:center, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
@@ -3408,6 +4009,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, align:center, importance:none, state:default, invalid:false, size:medium, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -3473,6 +4078,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
@@ -3493,6 +4102,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:dot, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
@@ -3543,6 +4156,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
@@ -3570,6 +4187,10 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:tree, size:medium, state:selected, invalid:false, depth:1, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:expanded, Expander.state:default",
@@ -3618,6 +4239,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, state:default",
@@ -3662,6 +4287,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:medium, align:left, importance:none, state:selected, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -3769,6 +4398,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:dot, tone:neutral, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
@@ -3791,6 +4424,10 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:required, state:default, invalid:false, size:medium",
@@ -3822,6 +4459,10 @@
     "title": "LookupField",
     "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
     "nodeId": "5168:16374",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "actionType:round, importance:none, state:default, invalid:false, size:medium, showActionButton:true, showLabel:true",
@@ -3843,6 +4484,10 @@
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
     "nodeId": "9944:178",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "emphasis:subtle",
@@ -3860,6 +4505,10 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "importance:none, state:selected, invalid:false, size:medium",
@@ -3881,42 +4530,60 @@
     "ds": "c-grid-header",
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
-    "nodeId": "9264:9962"
+    "nodeId": "9264:9962",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "gridCell",
     "ds": "c-grid-cell",
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
-    "nodeId": "18448:1119"
+    "nodeId": "18448:1119",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "lookupField",
     "ds": "c-lookup-field",
     "title": "LookupField",
     "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
-    "nodeId": "5168:16374"
+    "nodeId": "5168:16374",
+    "from": [
+     "block"
+    ]
    }
   ],
   "table_multi_select": [
@@ -3926,6 +4593,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:checkbox, align:center, Checkbox.selection:indeterminate",
@@ -3971,6 +4642,10 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:checkbox, size:medium, state:selected, showLeadingSpace:true, Checkbox.selection:checked, Checkbox.size:medium, Checkbox.state:default",
@@ -4019,6 +4694,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
@@ -4039,6 +4718,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, align:center, state:selected, size:medium, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -4146,6 +4829,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, tone:success, size:fixed, state:default, emphasis:strong, indicator:new, ColorIconSlot.size:16",
@@ -4193,7 +4880,10 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "block"
+    ]
    }
   ],
   "table_pivot": [
@@ -4203,6 +4893,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
@@ -4230,6 +4924,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
@@ -4261,6 +4959,10 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:total, size:medium, state:default, invalid:false, depth:none, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, Expander.listState:collapsed, Expander.state:default",
@@ -4387,6 +5089,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:total, size:medium, align:right, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -4482,6 +5188,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:left, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default",
@@ -4509,6 +5219,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
@@ -4529,6 +5243,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:medium, align:left, importance:none, state:default, invalid:false, Number.appearance:default, Number.size:large, Number.emphasis:default, Number.trend:none",
@@ -4640,6 +5358,10 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:average, size:large, state:default, invalid:false, depth:none, Checkbox.selection:unchecked, Checkbox.size:medium, Checkbox.state:default, TotalLabel.appearance:inverse, TotalLabel.size:medium, Expander.listState:collapsed, Expander.state:default",
@@ -4692,6 +5414,10 @@
     "title": "GridHeader",
     "componentKey": "58bc4c44be7d590ccd76fd5d2533453403167dc1",
     "nodeId": "9264:9962",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "content:text, align:left, showSort:true, showInfo:false",
@@ -4746,6 +5472,10 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:text, appearance:outline, tone:base, size:small, state:default",
@@ -4768,6 +5498,10 @@
     "title": "_GridRowHeader",
     "componentKey": "eb3e68032c19598878e4c20839553d88f1364e8a",
     "nodeId": "18448:1528",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:tree, size:medium, state:selected, depth:1, Expander",
@@ -4855,6 +5589,10 @@
     "title": "_GridCell",
     "componentKey": "2460eca4caeb7e72f97323f3706cf9883aa79488",
     "nodeId": "18448:1119",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:medium, state:selected",
@@ -4892,6 +5630,10 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "type:basic, color:info, size:fixed",
@@ -4942,6 +5684,10 @@
     "title": "TableHeader",
     "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
     "nodeId": "5088:6298",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "별도 아이콘·버튼 없이 속성만 사용 — showSecondLabel:false, showRequired:true, showInfo:false, showTopDivider:true, label:법인/기관명",
@@ -4981,6 +5727,10 @@
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
     "nodeId": "5220:1324",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "showTopDivider:true",
@@ -5001,7 +5751,10 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    }
   ],
   "tab_anchor": [
@@ -5011,6 +5764,11 @@
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "nodeId": "7242:1095",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:anchor, size:small",
@@ -5028,7 +5786,10 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    }
   ],
   "tab_content": [
@@ -5038,6 +5799,11 @@
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "nodeId": "7242:1095",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:contained, size:medium",
@@ -5055,7 +5821,10 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    }
   ],
   "tab_page": [
@@ -5065,6 +5834,11 @@
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
     "nodeId": "7242:1095",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:underline, size:large 또는 medium",
@@ -5085,6 +5859,11 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:count, tone:highlight, size:small, state:default, emphasis:subtle, indicator:new",
@@ -5109,6 +5888,10 @@
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
     "nodeId": "4012:33172",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "showBoundaryControls:false",
@@ -5124,6 +5907,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none, state:default, invalid:false, size:medium, _Item/Select/Value.state:default, _Item/Select/Value.content:empty, _Item/Select/Value.size:large",
@@ -5155,6 +5943,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -5187,7 +5980,10 @@
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    }
   ],
   "statusbar_pivot": [
@@ -5197,6 +5993,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:text, size:fixed, state:default, appearance:base, IconSlot.size:20",
@@ -5243,6 +6044,10 @@
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
     "nodeId": "2366:22931",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "direction:vertical, type:solid",
@@ -5260,14 +6065,20 @@
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    }
   ],
   "statusbar_scroll": [
@@ -5277,6 +6088,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -5309,14 +6125,20 @@
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    }
   ],
   "statusbar_tree": [
@@ -5326,6 +6148,11 @@
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "nodeId": "3053:37864",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "importance:none, size:medium, state:selected, invalid:false",
@@ -5346,6 +6173,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
@@ -5379,6 +6211,10 @@
     "title": "Skeleton",
     "componentKey": "34867945f3362adce25948bfdc4d1e24c76315d4",
     "nodeId": "9037:18",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "shape:rectangle",
@@ -5395,7 +6231,10 @@
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    }
   ],
   "popup_fixed": [
@@ -5405,6 +6244,10 @@
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
     "nodeId": "3863:861",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:small",
@@ -5422,6 +6265,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:large, state:default",
@@ -5508,6 +6356,11 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:fixed, tone:neutral, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
@@ -5555,21 +6408,30 @@
     "ds": "c-accordion",
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
-    "nodeId": "8544:2786"
+    "nodeId": "8544:2786",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "master"
+    ]
    }
   ],
   "popup_full": [
@@ -5579,6 +6441,10 @@
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
     "nodeId": "3863:861",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "size:large",
@@ -5596,6 +6462,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:large, state:default",
@@ -5671,6 +6542,11 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:fixed, tone:neutral, emphasis:strong, state:default, indicator:new, ColorIconSlot.size:16",
@@ -5705,21 +6581,30 @@
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "sidepanel_basic": [
@@ -5729,6 +6614,10 @@
     "title": "SidePanel",
     "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
     "nodeId": "7916:479",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "ColorIconSlot.size:16",
@@ -5744,6 +6633,11 @@
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
     "nodeId": "7261:300",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:fixed, emphasis:strong, showLeadingIcon:false",
@@ -5766,6 +6660,11 @@
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "nodeId": "8544:2786",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:basic, size:medium, listState:expanded, header.type:basic, header.size:medium, header.listState:expanded, header.state:default, header.showFocus:false, header.showBadge:false",
@@ -5795,6 +6694,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
@@ -5848,6 +6752,11 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "state:entered",
@@ -5867,49 +6776,72 @@
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TableCell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TableHeader",
     "ds": "c-table-header",
     "title": "TableHeader",
     "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
-    "nodeId": "5088:6298"
+    "nodeId": "5088:6298",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Tag",
     "ds": "c-tag",
     "title": "Tag",
     "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
-    "nodeId": "3085:30771"
+    "nodeId": "3085:30771",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextArea",
     "ds": "c-text-area",
     "title": "TextArea",
     "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
-    "nodeId": "4971:33462"
+    "nodeId": "4971:33462",
+    "from": [
+     "master"
+    ]
    }
   ],
   "sidepanel_search": [
@@ -5919,6 +6851,10 @@
     "title": "SidePanel",
     "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
     "nodeId": "7916:479",
+    "from": [
+     "spec",
+     "block"
+    ],
     "variants": [
      {
       "spec": "컴포넌트 기본 형태. 각 패널 정보는 이 컴포넌트 하나에 그린다",
@@ -5934,6 +6870,11 @@
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
     "nodeId": "8544:2786",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "size:medium, listState:expanded, header.size:medium, header.listState:expanded, header.state:default",
@@ -5963,6 +6904,11 @@
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
     "nodeId": "4971:31873",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "size:medium",
@@ -5994,6 +6940,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, size:medium",
@@ -6046,56 +6997,80 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "HelperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TableCell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TableHeader",
     "ds": "c-table-header",
     "title": "TableHeader",
     "componentKey": "8201eab2cf6450b1fec38c353ee4ebfa09c9ba4b",
-    "nodeId": "5088:6298"
+    "nodeId": "5088:6298",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Tag",
     "ds": "c-tag",
     "title": "Tag",
     "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
-    "nodeId": "3085:30771"
+    "nodeId": "3085:30771",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "TextArea",
     "ds": "c-text-area",
     "title": "TextArea",
     "componentKey": "bb0e497228dc9d45d49f76b7b8aa92c3b980bbe9",
-    "nodeId": "4971:33462"
+    "nodeId": "4971:33462",
+    "from": [
+     "master"
+    ]
    }
   ],
   "alert": [
@@ -6105,6 +7080,11 @@
     "title": "Alert",
     "componentKey": "f4fb66e0cfedabf8a7dd7dbe0af1cf174664fa4b",
     "nodeId": "7414:324",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "primaryAction.type:square, primaryAction.appearance:primary, primaryAction.size:large, primaryAction.state:default",
@@ -6120,6 +7100,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:square, appearance:primary, size:large, state:default, IconSlot.size:20",
@@ -6142,6 +7127,11 @@
     "title": "Dialog",
     "componentKey": "120bda9de7ae7a62215adb2f17d6fe1978769b4c",
     "nodeId": "4224:36893",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "showClose:true, showSecondaryAction:true, title:항목 삭제, message:선택한 12건이 삭제되며 복구할 수 없습니다., showTitle:true, showHeader:true",
@@ -6163,6 +7153,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
@@ -6218,6 +7213,11 @@
     "title": "Snackbar",
     "componentKey": "90a32c16dc37c49e79467dd249b0d962a8674b64",
     "nodeId": "18766:4752",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "showAction:false, showClose:false",
@@ -6235,6 +7235,11 @@
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "nodeId": "7225:918",
+    "from": [
+     "spec",
+     "block",
+     "master"
+    ],
     "variants": [
      {
       "spec": "type:round, appearance:base, size:large, state:default, IconSlot.size:20",
@@ -6267,7 +7272,11 @@
     "ds": "c-toast",
     "title": "Toast",
     "componentKey": "b55ca564347c9c947811a59e70543a80e3d95435",
-    "nodeId": "7427:238"
+    "nodeId": "7427:238",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "communicator": [
@@ -6276,35 +7285,50 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "tabs",
     "ds": "c-tabs",
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
-    "nodeId": "7242:1095"
+    "nodeId": "7242:1095",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "toolbar",
     "ds": "c-toolbar",
     "title": "Toolbar",
     "componentKey": "d7ec3c261e7ea08fa66144e5aa7c9233df617a47",
-    "nodeId": "9080:243"
+    "nodeId": "9080:243",
+    "from": [
+     "block"
+    ]
    }
   ],
   "layout_body": [
@@ -6313,84 +7337,127 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "callout",
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "dateField",
     "ds": "c-date-picker",
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
-    "nodeId": "5711:15939"
+    "nodeId": "5711:15939",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "pagination",
     "ds": "c-pagination",
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
-    "nodeId": "4012:33172"
+    "nodeId": "4012:33172",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "radioGroup",
     "ds": "c-radio-group",
     "title": "RadioGroup",
     "componentKey": "9d95daa66589ba56101684a7a17724cfe7eba929",
-    "nodeId": "4971:31723"
+    "nodeId": "4971:31723",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "tabs",
     "ds": "c-tabs",
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
-    "nodeId": "7242:1095"
+    "nodeId": "7242:1095",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "detail_page": [
@@ -6399,77 +7466,117 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "breadcrumb",
     "ds": "c-breadcrumb",
     "title": "Breadcrumb",
     "componentKey": "20b86f71ddf1b569c84ef5d3b40a786996227b1f",
-    "nodeId": "8822:541"
+    "nodeId": "8822:541",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "callout",
     "ds": "c-callout",
     "title": "Callout",
     "componentKey": "8de3cf1a79035fb829f509c51d417d8d509a4c1d",
-    "nodeId": "7430:80"
+    "nodeId": "7430:80",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "dateField",
     "ds": "c-date-picker",
     "title": "DatePicker",
     "componentKey": "ce7da4b1cd9d902bebc4fb93bd58132a7e4af244",
-    "nodeId": "5711:15939"
+    "nodeId": "5711:15939",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "pagination",
     "ds": "c-pagination",
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
-    "nodeId": "4012:33172"
+    "nodeId": "4012:33172",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "error_screen": [
@@ -6478,14 +7585,21 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    }
   ],
   "node_canvas": [],
@@ -6495,7 +7609,11 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "node_control_bar": [
@@ -6504,28 +7622,40 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "steps",
     "ds": "c-steps",
     "title": "Steps",
     "componentKey": "4af35d802e5be85dcf324d33214fb6e6b845d41e",
-    "nodeId": "7885:17523"
+    "nodeId": "7885:17523",
+    "from": [
+     "block"
+    ]
    }
   ],
   "node_action_bar": [
@@ -6534,7 +7664,11 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "node_legend": [],
@@ -6545,21 +7679,32 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "address_search": [
@@ -6568,42 +7713,63 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    }
   ],
   "file_upload": [
@@ -6612,63 +7778,96 @@
     "ds": "c-accordion",
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
-    "nodeId": "8544:2786"
+    "nodeId": "8544:2786",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "progressBar",
     "ds": "c-progress-bar",
     "title": "ProgressBar",
     "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
-    "nodeId": "8980:137"
+    "nodeId": "8980:137",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "sidePanel",
     "ds": "c-side-panel",
     "title": "SidePanel",
     "componentKey": "62d82ed47f49eb3a27c6a78bb3da0bcd0911ccee",
-    "nodeId": "7916:479"
+    "nodeId": "7916:479",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "tag",
     "ds": "c-tag",
     "title": "Tag",
     "componentKey": "d11bfffe471e0726f336cc041fb93ec73de1b9e9",
-    "nodeId": "3085:30771"
+    "nodeId": "3085:30771",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "excel_upload": [
@@ -6677,77 +7876,115 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "pagination",
     "ds": "c-pagination",
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
-    "nodeId": "4012:33172"
+    "nodeId": "4012:33172",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "progressBar",
     "ds": "c-progress-bar",
     "title": "ProgressBar",
     "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
-    "nodeId": "8980:137"
+    "nodeId": "8980:137",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "file_download": [
@@ -6756,56 +7993,85 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "button",
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "passwordField",
     "ds": "c-password-field",
     "title": "PasswordField",
     "componentKey": "4eed8a2207180f288487764b787bd29507a1abd1",
-    "nodeId": "4971:32526"
+    "nodeId": "4971:32526",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "master"
+    ]
    }
   ],
   "table_fullview": [
@@ -6814,56 +8080,85 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "modal",
     "ds": "c-modal",
     "title": "Modal",
     "componentKey": "4a89c3df84d4c647d2cd47c8944de3c63b298f6b",
-    "nodeId": "3863:861"
+    "nodeId": "3863:861",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "pagination",
     "ds": "c-pagination",
     "title": "Pagination",
     "componentKey": "4c6641998eae43dfb243bd6f8ee940223d82fc14",
-    "nodeId": "4012:33172"
+    "nodeId": "4012:33172",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "select",
     "ds": "c-select",
     "title": "Select",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
-    "nodeId": "3053:37864"
+    "nodeId": "3053:37864",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    }
   ],
   "autocomplete_keyboard": [
@@ -6872,35 +8167,53 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "searchField",
     "ds": "c-search-field",
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
-    "nodeId": "5168:15712"
+    "nodeId": "5168:15712",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "tabs",
     "ds": "c-tabs",
     "title": "Tabs",
     "componentKey": "2873d2dfb4937e1649377919bb4c18906b6718e0",
-    "nodeId": "7242:1095"
+    "nodeId": "7242:1095",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "text_search": [
@@ -6909,21 +8222,31 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "searchField",
     "ds": "c-search-field",
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
-    "nodeId": "5168:15712"
+    "nodeId": "5168:15712",
+    "from": [
+     "block"
+    ]
    }
   ],
   "column_setting": [
@@ -6932,35 +8255,53 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "popover",
     "ds": "c-popover",
     "title": "Popover",
     "componentKey": "35435a7865ec8f2ec59fa3faa550d604b06b5220",
-    "nodeId": "7324:3459"
+    "nodeId": "7324:3459",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "scrollbar",
     "ds": "c-scrollbar",
     "title": "Scrollbar",
     "componentKey": "a0b8ee264903ae7cc3e5e5d2be01d18de362c41c",
-    "nodeId": "5815:140"
+    "nodeId": "5815:140",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "value_find": [
@@ -6969,35 +8310,52 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "lookupField",
     "ds": "c-lookup-field",
     "title": "LookupField",
     "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
-    "nodeId": "5168:16374"
+    "nodeId": "5168:16374",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
     "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693"
+    "nodeId": "5768:1693",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "searchField",
     "ds": "c-search-field",
     "title": "SearchField",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
-    "nodeId": "5168:15712"
+    "nodeId": "5168:15712",
+    "from": [
+     "block"
+    ]
    }
   ],
   "value_copy": [
@@ -7006,28 +8364,43 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "helperText",
     "ds": "c-helper-text",
     "title": "HelperText",
     "componentKey": "a5a18b22e8a32c6d2a43e3be9b6c45ec438b5d42",
-    "nodeId": "2359:22437"
+    "nodeId": "2359:22437",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "toast",
     "ds": "c-toast",
     "title": "Toast",
     "componentKey": "b55ca564347c9c947811a59e70543a80e3d95435",
-    "nodeId": "7427:238"
+    "nodeId": "7427:238",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "form_input_wait": [
@@ -7036,35 +8409,53 @@
     "ds": "c-button",
     "title": "Button",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
-    "nodeId": "7225:918"
+    "nodeId": "7225:918",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "label",
     "ds": "c-label",
     "title": "Label",
     "componentKey": "182d9de6180485dd1159a4adf03ec378e4a8a3f4",
-    "nodeId": "9944:178"
+    "nodeId": "9944:178",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "textField",
     "ds": "c-text-field",
     "title": "TextField",
     "componentKey": "6fe62fb532004ab8e6b6082d01e6b83b1902bc36",
-    "nodeId": "4971:31873"
+    "nodeId": "4971:31873",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "Badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "master"
+    ]
    },
    {
     "name": "table-cell",
     "ds": "c-table-cell",
     "title": "TableCell",
     "componentKey": "fdc9b88ee0a8f0c30924fec42aee64a49e0624c8",
-    "nodeId": "5220:1324"
+    "nodeId": "5220:1324",
+    "from": [
+     "master"
+    ]
    }
   ],
   "content_list": [
@@ -7073,14 +8464,21 @@
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "divider",
     "ds": "c-divider",
     "title": "Divider",
     "componentKey": "dd7ec6d7821aedbceb2196e892a752da111d28f0",
-    "nodeId": "2366:22931"
+    "nodeId": "2366:22931",
+    "from": [
+     "block"
+    ]
    }
   ],
   "content_container": [
@@ -7089,42 +8487,65 @@
     "ds": "c-accordion",
     "title": "Accordion",
     "componentKey": "af28e7656e346d75aa0a30a8b2305b6cd974fe6f",
-    "nodeId": "8544:2786"
+    "nodeId": "8544:2786",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "badge",
     "ds": "c-badge",
     "title": "Badge",
     "componentKey": "c548cfb920533937d99520be8f159be652be0bac",
-    "nodeId": "7261:300"
+    "nodeId": "7261:300",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "checkbox",
     "ds": "c-checkbox",
     "title": "Checkbox",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
-    "nodeId": "2778:16890"
+    "nodeId": "2778:16890",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "filterChip",
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    },
    {
     "name": "radio",
     "ds": "c-radio",
     "title": "Radio",
     "componentKey": "537ae389cd6fdbf0b28c63296738ed42a59e7158",
-    "nodeId": "4971:31497"
+    "nodeId": "4971:31497",
+    "from": [
+     "block"
+    ]
    },
    {
     "name": "switch",
     "ds": "c-switch",
     "title": "Switch",
     "componentKey": "f171056a872147f9d0b8f15e01987b63ab9fc88b",
-    "nodeId": "7324:1141"
+    "nodeId": "7324:1141",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "content_graph": [
@@ -7133,7 +8554,11 @@
     "ds": "c-filter-chip",
     "title": "FilterChip",
     "componentKey": "6685a0028fa59f6c7340583cd5dcd9036dcd6fd3",
-    "nodeId": "5768:1424"
+    "nodeId": "5768:1424",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ],
   "content_progress": [
@@ -7142,7 +8567,11 @@
     "ds": "c-progress-bar",
     "title": "ProgressBar",
     "componentKey": "1e88db41b40d59767a99ea96c7c3f150fd1cad0e",
-    "nodeId": "8980:137"
+    "nodeId": "8980:137",
+    "from": [
+     "block",
+     "master"
+    ]
    }
   ]
  }

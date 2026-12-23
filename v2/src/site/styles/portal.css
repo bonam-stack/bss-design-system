@@ -806,9 +806,6 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-preview { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow-x: auto; }
 .sbp-mock + .sbp-mock { margin-top: 24px; }
 .sbp-mock-body { min-width: 0; }
-.sbp-layer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
-.sbp-layer .note { margin: 0; }
-.sbp-layer-id { display: inline-flex; align-items: center; gap: 4px; }
 .sbp-mock-note { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-muted); }
 .sbp-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
 .sbp-ds { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; }
@@ -817,11 +814,6 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 .sbp-cgrp-k { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
 .sbp-ds--none { color: var(--fg-muted); border-style: dashed; }
 /* DS에 없어 직접 그린 것: 미리보기 위 목록 · 그림의 주황 번호 */
-.sbp-nods { margin: 0 0 12px; padding: 12px; border-radius: 8px; background: var(--warn-bg); font-size: 13px; }
-.content .sbp-nods-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--warn-fg); }
-.sbp-nods-h .note { margin: 0; color: inherit; }
-.content .sbp-nods ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.content .sbp-nods li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
 .sbp-nods-n { min-width: 22px; height: 20px; padding: 0 6px; border: 0; border-radius: 9999px; background: var(--warn-fg); color: var(--bg); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
 .sbp-sec { font-size: 14px; line-height: 1.65; }
 .sbp-sec ul { margin: 4px 0 10px; padding-left: 18px; }
@@ -1814,11 +1806,19 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .gd-dodont code.rid { background: var(--tag-basic-color-bg-default); }
 }
 
-/* SB 블록 · DS · UX 패턴과 다른 점 (catalog/sb-ds-check.json). 확인용 표시 — 제목 아래 한 줄 + 개발 정보 › 목록 */
-.sbp-diffbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin: 0 0 var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-medium); background: var(--color-bg-neutral-faint); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
-.sbp-diffbar > b { font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
-.sbp-diffbar .note { margin: 0; flex: 1 1 auto; min-width: 0; }
-.sbp-diffbar-go { margin-left: auto; }
+/* 블록 문서 머리 정보 줄 (SbPatternPage BlockFacts, 12-23 사용자 '체크는 Figma · UX 패턴만, 아래는 다르게 표현'):
+   확인 줄 바로 아래 회색 면 한 줄 · 칸마다 이름(위, 흐린 12) · 값(아래, 배지 · 복사 · 보기) · 칸 사이 세로선 */
+.checks:has(+ .bk-facts) { margin-bottom: var(--space-12); }
+.content dl.bk-facts { display: flex; flex-wrap: wrap; margin: 0 0 28px; padding: var(--space-10) 0; border-radius: var(--radius-medium); background: var(--color-bg-neutral-faint); }
+.bk-fact { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; padding: 0 var(--space-20); }
+.bk-fact + .bk-fact { border-left: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+.bk-fact > dt { font: var(--font-label-12-400); color: var(--color-fg-neutral-muted-default); }
+.bk-fact > dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); min-height: var(--size-24, 24px); margin: 0; font: var(--font-label-14-500); color: var(--color-fg-neutral-strongest); }
+.bk-fact > dd .copy { font: var(--font-label-14-500); }
+.bk-none { font: var(--font-label-14-400); color: var(--color-fg-neutral-muted-default); }
+.bk-n { font-variant-numeric: tabular-nums; }
+.bk-fact .bk-go { margin-left: var(--space-2); }
+/* SB 블록 · DS · UX 패턴과 다른 점 (catalog/sb-ds-check.json). 확인용 표시 — 머리 정보 줄 + 개발 정보 › 목록 */
 .content .sbd-lead { margin: 0 0 var(--space-12); }
 .sbd-legend { display: inline-flex; align-items: center; gap: var(--space-4); margin: var(--space-8) var(--space-16) 0 0; }
 .content ul.sbd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
@@ -1850,7 +1850,41 @@ ul.sbp-keys-v li { display: flex; flex-direction: column; align-items: flex-star
 ul.sbp-keys-v li .copy { font: var(--font-label-13-400); }
 ul.sbp-keys-v code { font: var(--font-label-13-400); }
 .sbp-keys-miss { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--color-fg-neutral-muted-default); font: var(--font-label-13-400); }
-.sbp-bj { margin-bottom: var(--space-16); }
+/* 04 개발 정보 첫 줄: block.json 받기 */
+.sbp-bj { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin: 0 0 var(--space-16); padding: var(--space-8) var(--space-12); border-radius: var(--radius-medium); background: var(--color-bg-neutral-faint); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.sbp-bj > b { font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
+.sbp-bj-go { margin-left: auto; }
+/* 블록 본문 소제목 틀(Grp) 안의 표 · 설명 · 목록: 소제목 아래 16, 사이 12 (스펙 묶음 .sbp-sec과 같은 간격) */
+.content .sbp-grp > h3 + :not(.sbp-sec) { margin-top: var(--space-16); }
+.content .sbp-grp > :not(h3):not(.sbp-sec) + :not(.sbp-sec) { margin-top: var(--space-12); }
+.content .sbp-grp > p.note { margin-bottom: 0; }
+.content .sbp-grp > :not(h3) + .sbp-sec { margin-top: var(--space-24); }
+/* 떼어 옮긴 스펙 글의 원래 섹션 이름 (h4 옆) · 원문 '(컴포넌트 미정의)' 배지 */
+.sbp-from { margin-left: var(--space-8); font: var(--font-label-12-400); color: var(--color-fg-neutral-muted-default); }
+.sbp-from::before { content: '← '; }
+.content .sbp-undef { margin-right: var(--space-4); vertical-align: 1px; }
+/* 01 Anatomy › 구성표: 디스크립션 번호 · 이름 (길면 두 단) */
+.content ol.sbp-idx { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-6); font: var(--font-body-14-400); color: var(--color-fg-neutral-strongest); }
+.content ol.sbp-idx.two { display: block; columns: 2; column-gap: var(--space-32); }
+.content ol.sbp-idx.two > li { break-inside: avoid; margin-bottom: var(--space-6); }
+.content ol.sbp-idx > li { display: flex; align-items: baseline; gap: var(--space-8); margin: 0; }
+.content ol.sbp-idx > li.d1 { padding-left: var(--space-24); }
+.content ol.sbp-idx > li.d2 { padding-left: var(--space-48, 48px); }
+.content ol.sbp-idx > li.d3 { padding-left: var(--space-64, 64px); }
+.sbp-idx-n { flex: none; min-width: 28px; height: 20px; padding: 0 var(--space-6); border: 0; border-radius: var(--radius-4); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; cursor: pointer; }
+.sbp-idx-n:hover { background: var(--color-bg-neutral-strong); }
+.sbp-idx-n.hand { background: var(--warn-bg); color: var(--warn-fg); }
+.sbp-idx-n:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
+/* 04 › DS라이브러리 연결 표: 성격별 묶음 머리 행 · 출처 칸 · 원문 접기 */
+table.data.sbp-dslink tr.sbp-dslink-g th { padding-top: var(--space-12); background: transparent; font: var(--font-label-12-600); color: var(--color-fg-neutral-muted-default); text-align: left; }
+table.data.sbp-dslink tbody:first-of-type tr.sbp-dslink-g th { padding-top: var(--space-8); }
+.sbp-dslink-from { white-space: nowrap; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.content .sbp-src .sbp-sec { margin: 0; padding: 0 var(--space-16) var(--space-12); }
+.content .sbp-src .sbp-sec > h4 { display: none; }
+table.data.sbp-mprops caption { caption-side: top; text-align: left; padding: 0 0 var(--space-6); font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
+td.sbp-miss-n { white-space: nowrap; }
+td.sbp-miss-n .sbp-nods-n + .sbp-nods-n { margin-left: var(--space-4); }
+
 
 /* 토큰 목록 · 쓰는 곳 (tokenUse.tsx) */
 .fd-flag.none { background: var(--color-bg-neutral-faint); color: var(--color-fg-neutral-muted-default); margin-left: 0; }

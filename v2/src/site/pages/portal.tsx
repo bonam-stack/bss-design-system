@@ -9,14 +9,14 @@ import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
-import { BlockPreview, SbDescription, SbUsedBy } from './SbPatternPage';
-import { dsDescId, dsPreviewId, sbUsing } from '../sbp/data';
-import { LayerIds, MasterInfo, masterUrl, mastersOf } from '../sbp/master';
+import { BlockChecks, BlockFacts, BlockPreview, SbDescription, SbMissingList, SbUsedBy } from './SbPatternPage';
+import { dsDescId, dsPreviewId, sbMissing, sbUsing } from '../sbp/data';
+import { MasterInfo, MasterProps, mastersOf } from '../sbp/master';
 import { SbSpec } from './SbSpec';
 import { commonDocs, compGroups } from '../nav';
 import { GuideEmbed } from './GuidePage';
 import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPages';
-import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, FigmaOpen, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
+import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
@@ -501,16 +501,13 @@ function ItemPage({ it }: { it: Item }) {
         lead={it.meaning}
         extra={
           <>
-          <div className="checks">
-            {masterUrl(it.code) ? <FigmaOpen url={masterUrl(it.code)!} /> : <Check on={it.design} label="Figma" />}
-            <Check on={it.ux} label="UX 가이드" />
-            <Check on={it.status === 'pub'} label={P.STATUS[it.status]} />
-          </div>
+            {/* SB 블록 문서와 같은 머리: 확인 줄(Figma 원본 · UX 패턴 가이드 + 게시 상태) → 정보 줄(레이어 ID · 디스크립션 · DS에 없어 직접 그린 것) — 12-23 */}
+            <BlockChecks code={it.code} design={it.design} guide={it.ux} extra={<StOf s={it.status} />} />
+            <BlockFacts code={it.code} desc={preview || dsDescId(it.code)} preview={preview} />
           </>
         }
       />
       <Drafts type="item" target={it.code} />
-      <LayerIds code={it.code} />
       {/* 같은 것을 짠 SB 블록이 있으면 그 상태 그림 · 직접 해보기 · 디스크립션을 그대로 보인다 (DS 컴포넌트로 조립한 코드) */}
       {preview ? <BlockPreview key={it.code} id={preview} /> : <div className="sb-ph">
         <span>{it.design ? '디자인 에셋은 Figma 디자인 시스템에 있습니다 · 미리보기는 노드의 레이어 데이터를 받으면 그려집니다' : '디자인 에셋 없음 · UX 패턴 가이드 기준'}</span>
@@ -615,6 +612,8 @@ function ItemPage({ it }: { it: Item }) {
           />
         </>
       ) : null}
+      {/* SB 블록 문서와 같은 차례: 동작 → 속성 목록(Figma 마스터 변형 · 속성) */}
+      {mastersOf(it.code).length ? <MasterProps code={it.code} head /> : null}
       {ru.length || docsFor(it.code).length ? (
         <>
           <h2 className="sec-n">Guidelines</h2>
@@ -622,10 +621,16 @@ function ItemPage({ it }: { it: Item }) {
           <RulesBlock list={ru} />
         </>
       ) : null}
-      {mastersOf(it.code).length ? (
+      {mastersOf(it.code).length || (preview && sbMissing(preview).length) ? (
         <>
           <h2 className="sec-n">개발 정보</h2>
-          <MasterInfo code={it.code} />
+          {mastersOf(it.code).length ? (
+            <>
+              <h3>Figma 정보</h3>
+              <MasterInfo code={it.code} />
+            </>
+          ) : null}
+          {preview ? <SbMissingList id={preview} plain /> : null}
         </>
       ) : null}
       {usedIn.length || uses.length || sbs.length ? (

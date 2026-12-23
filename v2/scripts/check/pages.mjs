@@ -1,10 +1,58 @@
 // 화면 검사 (빌드 결과): 주요 페이지 · 컴포넌트 페이지가 오류 없이 열리는지, 구성 그림 번호가 다 붙는지, 미리보기가 그려지는지,
 // 그리고 페이지 틀 규칙(v2/PAGE_RULES.md)을 지키는지 — 제목 하나 · 분류 줄 · 항목 문서 섹션 순서와 번호 · 기준 문서 손번호 없음
+// · 블록 문서 머리(확인 줄 · 정보 줄) · SB 블록 소제목 이름과 차례
 import { componentKeys, readJson, V2, report } from './lib.mjs';
 
 const MAIN = ['overview', 'updates', 'tokens', 'color', 'typography', 'icons', 'components', 'blocks', 'ux-guide', 'glossary', 'ui-rules', 'figma-guide', 'workboard', 'token-guide', 'foundations', 'motion', 'ds-map'];
 /** 항목 문서 섹션 순서 (PAGE_RULES §3-B). 없는 섹션은 빠져도 되지만 순서는 이대로 */
 const ITEM_SECTIONS = ['Anatomy', 'Properties', 'Guidelines', '개발 정보', 'Usage'];
+
+/** 블록 문서(SB 블록 sbp- · DS라이브러리 블록 b-) 소제목(h3) 이름 · 차례 (PAGE_RULES §3-B). 없는 것은 빠져도 되지만 이 이름 · 차례대로 */
+const SB_H3 = {
+  Anatomy: ['구성표', '배치', '구성', '안에 넣는 SB 블록'],
+  Properties: ['상태별 화면', '동작', '인터랙션 정책', '필수값 설정', '속성 목록'],
+  Guidelines: ['사용 정책', 'UX 패턴 가이드', '사용 규칙'],
+  '개발 정보': ['Figma 정보', 'DS라이브러리 연결', 'DS에 없어 직접 그린 것', 'DS · UX 패턴과 다른 점'],
+  Usage: ['쓰는 SB 블록'],
+};
+
+/** 블록 문서 머리 · 본문 위반 목록: 확인 줄(Figma · UX 패턴 가이드) → 정보 줄(레이어 ID …), SB 블록 소제목 이름 · 차례, 다른 점 · 직접 그린 것은 04 개발 정보 안 */
+async function blockRules(p, sb) {
+  const s = await p.evaluate(() => {
+    const c = document.querySelector('.content');
+    const own = (h) => !h.closest('.sbp-preview, .sbp-try, .sb-stage, .sbm, dialog, .ed-panel, .dbox, .ai-sum, details, .sbp-drawer') && !/(^|\s)ds-/.test(h.className) && !h.classList.contains('sr');
+    const hs = [...c.querySelectorAll('h2, h3')].filter(own).map((h) => [h.tagName, h.textContent.trim()]);
+    const dev = [...c.querySelectorAll('h2')].find((h) => h.textContent.trim().startsWith('개발 정보'));
+    const inDev = (id) => { const el = document.getElementById(id); return !el || !!(dev && dev.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING); };
+    return {
+      checks: c.querySelector('.checks')?.textContent || '',
+      facts: [...c.querySelectorAll('.bk-facts .bk-fact > dt')].map((x) => x.textContent.trim()),
+      old: [...c.querySelectorAll('.sbp-diffbar, .sbp-layer, .sbp-nods')].length,
+      hs,
+      diff: !!document.getElementById('sb-diff'),
+      devOk: inDev('sb-diff') && inDev('sb-missing'),
+    };
+  });
+  const bad = [];
+  if (!/Figma/.test(s.checks) || !/UX 패턴 가이드/.test(s.checks)) bad.push(`머리 확인 줄에 Figma · UX 패턴 가이드가 없음: ${s.checks.trim() || '(확인 줄 없음)'}`);
+  if (s.facts[0] !== '레이어 ID') bad.push(`머리 정보 줄(bk-facts)이 없거나 레이어 ID로 시작하지 않음: ${s.facts.join(' · ') || '(없음)'}`);
+  if (s.old) bad.push('옛 머리 칸(sbp-diffbar · sbp-layer · sbp-nods)이 남음');
+  if (!s.devOk) bad.push('DS · UX 패턴과 다른 점 · DS에 없어 직접 그린 것이 04 개발 정보 밖에 있음');
+  if (sb) {
+    if (!s.diff) bad.push('04 개발 정보 › DS · UX 패턴과 다른 점(#sb-diff)이 없음');
+    let cur = null;
+    const seen = {};
+    for (const [tag, t] of s.hs) {
+      if (tag === 'H2') { cur = Object.keys(SB_H3).find((k) => t.startsWith(k)) || null; seen[cur] = []; continue; }
+      if (!cur) continue;
+      const i = SB_H3[cur].indexOf(t);
+      if (i < 0) bad.push(`${cur}에 정해지지 않은 소제목: ${t}`);
+      else if (seen[cur].length && i <= seen[cur].at(-1)) bad.push(`${cur} 소제목 차례가 ${SB_H3[cur].join(' → ')}와 다름: ${t}`);
+      else seen[cur].push(i);
+    }
+  }
+  return bad;
+}
 
 /** 지금 열린 페이지의 페이지 틀 위반 목록 */
 async function pageRules(p) {
@@ -61,7 +109,10 @@ export default async function pages(site, b) {
     cur = route;
     await p.goto(`${site}#${route}`);
     await p.waitForTimeout(700);
+    // SB 블록 본문은 스펙 · 디스크립션 · 키 · 마스터를 다 불러온 뒤 한꺼번에 그린다
+    if (route.startsWith('sbp-')) await p.waitForFunction(() => [...document.querySelectorAll('.content h2')].some((h) => h.textContent.trim().startsWith('개발 정보')), null, { timeout: 15000 }).catch(() => r.fail(`${route}: 본문(04 개발 정보)이 15초 안에 그려지지 않음`));
     for (const b of await pageRules(p)) r.fail(`${route}: ${b}`);
+    for (const b of await blockRules(p, route.startsWith('sbp-'))) r.fail(`${route}: ${b}`);
   }
   for (const k of componentKeys()) {
     cur = codeOf(k);
