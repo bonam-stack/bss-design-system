@@ -1,5 +1,5 @@
 // Foundations · 디자인 에셋: 컬러 · 타이포그래피 · 디자인 토큰. 모두 tokens/variables.json(Figma 변수에서 읽은 값)으로 그린다.
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import variables from '../../../tokens/variables.json';
 import { CopyBtn, Head, Table } from '../ui';
@@ -203,49 +203,55 @@ export function TypographyPage() {
 const COLL = ['Primitive', 'Semantic', 'Component'] as const;
 const USE_LABEL: Record<Use, string> = { direct: '컴포넌트가 바로 씀', via: '다른 토큰을 거쳐 씀', block: '블록 미리보기에서만 씀', none: '쓰는 곳 없음' };
 
-/** 쓰는 곳 칸: 한 줄 요약, 펼치면 컴포넌트와 이 토큰을 가리키는 토큰 전체 */
+/** 쓰는 곳 칸: 한 줄 요약, 펼치면 컴포넌트와 이 토큰을 가리키는 토큰 전체 (줄이 많아 펼친 칸만 속을 그린다) */
 function UseCell({ t, u }: { t: Token; u: Tracked }) {
+  const [open, setOpen] = useState(false);
   if (t.status === 'planned') return <span className="fd-flag plan">예정{t.stage ? ` · ${t.stage}차` : ''}</span>;
   const brief = (L: string[]) => `${L.slice(0, 2).join(' · ')}${L.length > 2 ? ` 외 ${L.length - 2}개` : ''}`;
   const sum = u.users.length ? brief(u.users) : u.via.length ? `거쳐서 ${brief(u.via)}` : u.use === 'block' ? '블록 미리보기에서만' : '';
   if (!sum && !u.refs.length) return <span className="fd-flag none">쓰는 곳 없음</span>;
   return (
-    <details className="fd-use">
+    <details className="fd-use" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>{sum || <span className="fd-flag none">쓰는 곳 없음</span>}</summary>
-      <dl>
-        {u.users.length ? (
-          <>
-            <dt>바로 쓰는 컴포넌트 {u.users.length}</dt>
-            <dd>
-              <CompLinks names={u.users} />
-            </dd>
-          </>
-        ) : null}
-        {u.via.length ? (
-          <>
-            <dt>거쳐서 쓰는 컴포넌트 {u.via.length}</dt>
-            <dd>
-              <CompLinks names={u.via} />
-            </dd>
-          </>
-        ) : null}
-        {u.refs.length ? (
-          <>
-            <dt>이 토큰을 가리키는 토큰 {u.refs.length}</dt>
-            <dd className="mono">{u.refs.map((r) => r.slice(2)).join(' · ')}</dd>
-          </>
-        ) : null}
-      </dl>
+      {open ? (
+        <dl>
+          {u.users.length ? (
+            <>
+              <dt>바로 쓰는 컴포넌트 {u.users.length}</dt>
+              <dd>
+                <CompLinks names={u.users} />
+              </dd>
+            </>
+          ) : null}
+          {u.via.length ? (
+            <>
+              <dt>거쳐서 쓰는 컴포넌트 {u.via.length}</dt>
+              <dd>
+                <CompLinks names={u.via} />
+              </dd>
+            </>
+          ) : null}
+          {u.refs.length ? (
+            <>
+              <dt>이 토큰을 가리키는 토큰 {u.refs.length}</dt>
+              <dd className="mono">{u.refs.map((r) => r.slice(2)).join(' · ')}</dd>
+            </>
+          ) : null}
+        </dl>
+      ) : null}
     </details>
   );
 }
 
 export function TokensPage() {
   const { can } = usePortal();
-  const DS = live();
-  const ALL = [...DS, ...MOTION_TOKENS];
-  const liveBy = new Map(ALL.map((t) => [t.name, t]));
-  const uses = track(ALL);
+  // 토큰 목록과 쓰임은 게시본이 바뀔 때만 다시 계산한다 (검색 칸에 글자를 칠 때마다 하지 않게)
+  const rev = P.revision();
+  const { DS, ALL, liveBy, uses } = useMemo(() => {
+    const DS = live();
+    const ALL = [...DS, ...MOTION_TOKENS];
+    return { DS, ALL, liveBy: new Map(ALL.map((t) => [t.name, t])), uses: track(ALL) };
+  }, [rev]);
   // 왼쪽 DS라이브러리 검색에서 넘어오면 그 검색어로, 층은 전체에서 찾는다
   const [handed] = useState(() => takeSearch('tokens'));
   const [coll, setColl] = useState<string>('');
@@ -257,13 +263,19 @@ export function TokensPage() {
   const comps = [...new Set(ALL.filter((t) => t.collection === 'Component').map((t) => t.figma.split('/')[0]))].sort();
   const inColl = (t: Token, c: string) => (c === 'motion' ? t.type === 'MOTION' : c === '' || t.collection === c);
   // 예정 토큰은 아직 쓰지 않는 것이 맞으므로 '쓰는 곳 없음'에 넣지 않는다
-  const useOf = (t: Token) => (t.status === 'planned' ? '' : uses.get(t.name)!.use);
+  // 컴포넌트를 고르면 쓰임도 그 컴포넌트 기준으로 본다 (Button을 고르면: Button이 바로 씀 · Button이 거쳐 씀)
+  const useOf = (t: Token): Use | '' => {
+    if (t.status === 'planned') return '';
+    const u = uses.get(t.name)!;
+    if (!by) return u.use;
+    return u.users.includes(by) ? 'direct' : u.via.includes(by) ? 'via' : '';
+  };
   const L = ALL.filter(
     (t) =>
       inColl(t, coll) &&
       (coll !== 'Component' || !comp || t.figma.split('/')[0] === comp) &&
       (!use || useOf(t) === use) &&
-      (!by || uses.get(t.name)!.users.includes(by)) &&
+      (!by || !!useOf(t)) &&
       (!query || query.split(/\s+/).every((w) => `${t.name} ${t.figma} ${t.value || ''} ${t.ref || ''} ${t.description || ''}${t.type === 'MOTION' ? ' 인터랙션 모션' : ''}`.toLowerCase().includes(w))),
   );
   const LIMIT = 500;

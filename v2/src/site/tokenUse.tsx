@@ -53,9 +53,18 @@ export function track(list: { name: string; ref?: string | null }[]): Map<string
   );
 }
 
+/** 컴포넌트 키 → 문서 코드. P.items()는 부를 때마다 카탈로그를 통째로 복제하므로, 게시본이 바뀔 때만 다시 만든다 */
+let codes = { rev: -1, by: new Map<string, string>() };
+function codeOf(name: string) {
+  if (codes.rev !== P.revision()) {
+    codes = { rev: P.revision(), by: new Map() };
+    for (const i of P.items()) if (i.key && !codes.by.has(i.key)) codes.by.set(i.key, i.code);
+  }
+  return codes.by.get(name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase());
+}
 /** 컴포넌트 이름 → 그 문서 링크 (문서가 없는 것은 글자만: DateField) */
 export function CompLink({ name }: { name: string }) {
-  const it = P.itemByKey(name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase());
-  return it ? <a href={`#${it.code}`}>{name}</a> : <>{name}</>;
+  const code = codeOf(name);
+  return code ? <a href={`#${code}`}>{name}</a> : <>{name}</>;
 }
 export const CompLinks = ({ names }: { names: string[] }) => <>{joinNodes(names.map((n) => <CompLink key={n} name={n} />), ' · ')}</>;

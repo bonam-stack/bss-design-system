@@ -8,18 +8,43 @@ import { tokenUsage, usageText } from '../lib/token-usage.mjs';
 const read = (p) => readFileSync(V2 + p, 'utf8');
 const strip = (s) => s.replace(/(^|[^:])\/\/.*$/gm, '$1').replace(/\/\*[\s\S]*?\*\//g, '');
 
+/** i부터 그 속성 값 끝까지 (괄호 밖의 쉼표 · 닫는 괄호 · 세미콜론 앞까지. 여러 줄이어도 됨) */
+function valueAt(src, i) {
+  let depth = 0;
+  let quote = '';
+  let j = i;
+  for (; j < src.length; j++) {
+    const c = src[j];
+    if (quote) { if (c === '\\') j++; else if (c === quote) quote = ''; continue; }
+    if (`'"\``.includes(c)) quote = c;
+    else if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) { if (!depth--) break; }
+    else if (!depth && (c === ',' || c === ';')) break;
+  }
+  return src.slice(i, j).trim();
+}
+/** 움직임을 끄는 값만 있는 식: undefined · 'none' · off ? 'none' : undefined */
+const OFF = `(?:undefined|null|'none'|"none")`;
+const isOff = (v) => new RegExp(`^(?:[^?]+\\?\\s*${OFF}\\s*:\\s*)*${OFF}$`).test(v);
+
 /** 컴포넌트 소스 한 개에서 규칙을 어긴 곳 (검사를 시험할 수 있게 따로 둔다) */
 export function motionFaults(src, list) {
   const bad = [];
   const role = new Map(roles(list).map((r) => [r.role, r]));
   // MOTION-01: 시간 · 곡선을 직접 적지 않는다. 기다리는 시간(setTimeout 등)은 숫자라 걸리지 않는다
-  for (const m of src.matchAll(/\b\d+(?:\.\d+)?m?s\b/g)) bad.push(`MOTION-01 시간을 직접 적음 ${m[0]} (motion('역할', …)로)`);
-  for (const m of src.matchAll(/cubic-bezier\(|\b(?:ease-in-out|ease-in|ease-out)\b|['"`\s]ease['"`\s,]|\bsteps\(\s*\d/g)) bad.push(`MOTION-01 곡선을 직접 적음 ${m[0].trim()} (motion('역할', …)로)`);
-  // MOTION-03: transition은 motion()으로만 (끄는 값 undefined · 'none'은 됨)
-  for (const m of src.matchAll(/\btransition\s*:\s*([^\n]+)/g)) if (!/\bmotion\(/.test(m[1]) && !/^(?:undefined|'none')\s*[,}]?/.test(m[1])) bad.push(`MOTION-03 transition을 motion() 없이 씀: ${m[1].slice(0, 60)}`);
+  for (const m of src.matchAll(/\b\d+(?:\.\d+)?m?s\b|\$\{[^{}]*\}ms\b/g)) bad.push(`MOTION-01 시간을 직접 적음 ${m[0]} (motion('역할', …)로)`);
+  for (const m of src.matchAll(/cubic-bezier\(|\b(?:ease-in-out|ease-in|ease-out)\b|['"`\s](?:ease|linear)['"`\s,]|\blinear\(|\bsteps\(\s*\d/g)) bad.push(`MOTION-01 곡선을 직접 적음 ${m[0].trim()} (motion('역할', …)로)`);
+  // MOTION-03: transition은 motion()으로만 (끄는 값 undefined · 'none'은 됨). 요소에 직접 걸거나 Web Animations로 만들지 않는다
+  for (const m of src.matchAll(/\btransition['"]?\s*:\s*/g)) {
+    const v = valueAt(src, m.index + m[0].length);
+    if (!/\bmotion\(/.test(v) && !isOff(v)) bad.push(`MOTION-03 transition을 motion() 없이 씀: ${v.replace(/\s+/g, ' ').slice(0, 60)}`);
+  }
+  for (const m of src.matchAll(/[{,]\s*transition\s*(?=[,}])/g)) bad.push(`MOTION-03 transition을 줄여 씀 (transition: motion('역할', …)로 적는다)`);
+  for (const m of src.matchAll(/\.style\.(?:transition|animation)\w*\s*=(?!=)|\bsetProperty\(\s*['"`](?:transition|animation)|\.animate\(/g)) bad.push(`MOTION-03 요소에 직접 움직임을 검 ${m[0].trim()} (style의 transition: motion('역할', …)로)`);
   for (const m of src.matchAll(/\b(?:transition(?:Duration|TimingFunction|Property|Delay)|animation\w*)\s*:/g)) bad.push(`MOTION-03 ${m[0].replace(':', '').trim()}을 따로 적음 (transition: motion('역할', …)로)`);
   // MOTION-02: 원값 · 역할 토큰을 tok()으로 바로 부르지 않는다
   for (const m of src.matchAll(/\btok\(\s*['"`](motion-[^'"`]*)/g)) bad.push(`MOTION-02 ${m[1]}을 바로 부름 (motion('역할', …)로)`);
+  for (const m of src.matchAll(/var\(\s*(--motion-[^)\s,]*)/g)) bad.push(`MOTION-02 ${m[1]}을 바로 씀 (motion('역할', …)로)`);
   for (const m of src.matchAll(/\bmotion\(\s*([^,)]+)/g)) {
     const name = m[1].trim().match(/^['"]([a-z-]+)['"]$/)?.[1];
     if (!name) bad.push(`motion()의 역할은 글자로 적는다: ${m[1].trim()}`);
@@ -74,6 +99,11 @@ export default async function interaction() {
   const files = ['components', 'parts'].flatMap((d) => readdirSync(`${V2}src/ds/${d}`).filter((f) => f.endsWith('.tsx')).map((f) => `${d}/${f}`)).concat('field.tsx');
   const src = Object.fromEntries(files.map((f) => [f, strip(read(`src/ds/${f}`))]));
   for (const [f, s] of Object.entries(src)) for (const b of motionFaults(s, list)) r.fail(`${f}: ${b}`);
+  // shared.tsx의 포커스 링 · 아이콘은 모든 컴포넌트가 쓴다. motion()을 정의한 줄만 빼고 같은 규칙으로 본다
+  const shared = strip(read('src/ds/shared.tsx'));
+  const def = /^export const motion = .*$/m;
+  if (!def.test(shared)) r.fail('shared.tsx: motion() 정의를 찾지 못함 (이 검사의 정규식을 고친다)');
+  for (const b of motionFaults(shared.replace(def, ''), list)) r.fail(`shared.tsx: ${b}`);
   for (const x of R.filter((y) => y.status === 'proposed')) if (!Object.values(src).some((s) => usesRole(s, x.role))) r.fail(`역할 ${x.role}: 적용 중인데 쓰는 컴포넌트가 없음 (planned로 되돌리거나 연결)`);
   const typed = (read('src/ds/shared.tsx').match(/export type MotionRole = ([^;]+);/)?.[1] || '').match(/[a-z-]+/g) || [];
   const live = R.filter((x) => x.status === 'proposed').map((x) => x.role);
