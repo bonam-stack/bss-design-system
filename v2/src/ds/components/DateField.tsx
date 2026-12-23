@@ -100,8 +100,16 @@ export const DateField = ds<HTMLInputElement, DateFieldProps>(function DateField
 
   const input = (key: keyof DateFieldValue, kind: 'date' | 'time', aria: string, grow: boolean) => {
     const text = v[key] || '';
+    const hint = kind === 'date' ? placeholder : timePlaceholder;
     return (
-      <span key={key} style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: grow ? '1 1 0' : '0 0 auto', minWidth: 0, width: grow ? undefined : `${kind === 'date' ? 10 : 8}ch` }}>
+      <span key={key} style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: grow ? '1 1 0' : '0 0 auto', minWidth: 0 }}>
+        {/* 채우지 않는 칸(시간이 붙은 날짜)은 Figma valueBox처럼 글자 폭만큼(HUG): 보이지 않는 자리 표시 글자로 폭을 잡고 입력칸은 그 위에 겹친다.
+            예전 10ch(96)는 '0000.00.00'(85)보다 넓어 시간 칸이 '00:00:00'보다 좁아져 잘렸다 (12-23) */}
+        {grow ? null : (
+          <span aria-hidden="true" style={{ visibility: 'hidden', whiteSpace: 'pre', fontVariantNumeric: 'tabular-nums' }}>
+            {text.length > hint.length ? text : hint}
+          </span>
+        )}
         <input
           ref={key === 'date' ? ref : undefined}
           name={name ? `${name}.${key}` : undefined}
@@ -116,11 +124,11 @@ export const DateField = ds<HTMLInputElement, DateFieldProps>(function DateField
           aria-describedby={showHelperText ? `${fid}-help` : undefined}
           onChange={(e) => set({ [key]: formatDigits(e.target.value, kind) })}
           {...it.focus}
-          style={{ ...bareInput, fontVariantNumeric: 'tabular-nums', cursor: off ? 'not-allowed' : undefined }}
+          style={{ ...bareInput, ...(grow ? {} : { position: 'absolute', inset: 0, height: '100%' }), fontVariantNumeric: 'tabular-nums', cursor: off ? 'not-allowed' : undefined }}
         />
         {!text ? (
           <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', color: c.placeholder, pointerEvents: 'none', whiteSpace: 'nowrap', overflow: 'hidden' }}>
-            {kind === 'date' ? placeholder : timePlaceholder}
+            {hint}
           </span>
         ) : null}
       </span>

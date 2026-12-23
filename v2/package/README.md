@@ -90,6 +90,7 @@ const [open, setOpen] = useState(false);
 - 토큰: DS 컴포넌트 토큰 명세 v2.0.1(2026-11-27)을 반영했습니다. `tokens.css`에 변수 21개가 늘었고 지운 변수는 없습니다. Context Menu 항목 모서리가 6px → 4px, 항목 포커스 링이 8px → 6px로 바뀌었습니다.
 - Radio: 사용 불가 상태의 설명 문구(description) 색이 Figma 연결 변수대로 더 연해졌습니다(#8B949E → #B3B9C0).
 - Button: 문서에 없는 조합(`size="fixed"`를 text가 아닌 type에, `appearance` strong · subtle을 square · round · icon에)은 각각 medium · base로 그립니다. 전에는 없는 토큰을 가리켜 높이 · 색이 비었습니다.
+- DateField(DatePicker 안 날짜 칸): 날짜+시간(`dateTime` · `dateTimeRange`)에서 시간 글자(00:00:00)가 잘리던 것을 고쳤습니다. 날짜 칸을 Figma처럼 글자 폭에 맞춰, 기본 폭(large 212)에서도 시간이 다 보입니다.
 
 ## 움직임 (0.6.0부터)
 
