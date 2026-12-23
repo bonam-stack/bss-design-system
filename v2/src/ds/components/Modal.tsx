@@ -119,11 +119,10 @@ export const escToClose = (onClose?: () => void) => (e: KeyboardEvent<HTMLElemen
   }
 };
 
-// DS 전달본에 아직 없는 Figma 변수(modal/header/* · modal/footer/color/border · modal/borderWidth)는 Figma가 가리키는 토큰을 쓴다
-//   modal/header/space/paddingY → space/20 · modal/borderWidth → borderWidth/thin
-//   modal/header/color/border/default → color/border/neutral/strong · modal/footer/color/border/default → color/border/neutral/faint
+// 헤더 · 푸터 선과 헤더 여백(modal-header-* · modal-footer-color-border-default · modal-border-width)은 Figma 변수 modal/* 이름 그대로 쓴다.
+//   명세 v2.0.1에 아직 없어 tokens.css 끝 'Figma 보충'에 있다
 /** 안쪽 선 (Figma INSIDE 선: 높이는 그대로) */
-const innerLine = (side: 'top' | 'bottom', color: string) => `inset 0 ${side === 'top' ? tok('border-width-thin') : `calc(-1 * ${tok('border-width-thin')})`} 0 ${tok(color)}`;
+const innerLine = (side: 'top' | 'bottom', color: string) => `inset 0 ${side === 'top' ? tok('modal-border-width') : `calc(-1 * ${tok('modal-border-width')})`} 0 ${tok(color)}`;
 
 /** 기본 헤더 액션: 확대 비율 Stepper(small, 100%) · 되돌리기 Button(icon, small) */
 function SampleHeaderActions() {
@@ -172,8 +171,8 @@ export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'sma
             display: 'flex',
             alignItems: 'center',
             gap: tok('overlay-header-space-gap'),
-            padding: `${tok('space-20')} ${tok('overlay-space-padding-x')}`,
-            boxShadow: innerLine('bottom', 'color-border-neutral-strong'),
+            padding: `${tok('modal-header-space-padding-y')} ${tok('overlay-space-padding-x')}`,
+            boxShadow: innerLine('bottom', 'modal-header-color-border-default'),
           }}
         >
           <div className="ds-modal__title-box" style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, gap: tok('overlay-header-space-gap') }}>
@@ -205,7 +204,7 @@ export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'sma
               alignItems: 'center',
               gap: tok('modal-footer-space-gap'),
               padding: `${tok('overlay-space-padding-y')} ${tok('overlay-space-padding-x')}`,
-              boxShadow: innerLine('top', 'color-border-neutral-faint'),
+              boxShadow: innerLine('top', 'modal-footer-color-border-default'),
             }}
           >
             <div style={{ display: 'flex', flex: 1, gap: tok('overlay-group-space-gap') }}>{leadingActions}</div>

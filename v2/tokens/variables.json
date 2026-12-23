@@ -15961,6 +15961,116 @@
    "ref": "--color-green-600",
    "description": "성공 기본 글자·아이콘(green 600)으로, 그리드 증가 표시 숫자(table-increase-color-fg-default)가 참조한다. 전달본 v2.0.4에는 없고, 명세 v2.0.1의 참조 칸과 Figma 변수에서 옮겼다.",
    "status": "patch"
+  },
+  "--modal-border-width": {
+   "figma": "modal/borderWidth",
+   "path": "modal/borderWidth",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "1px",
+   "ref": "--border-width-thin",
+   "description": "모달 헤더 · 푸터 구분선 두께. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--modal-footer-color-border-default": {
+   "figma": "modal/footer/color/border/default",
+   "path": "modal/footer/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#E8ECEF",
+   "ref": "--color-border-neutral-faint",
+   "description": "모달 푸터 위 구분선 색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--modal-header-color-border-default": {
+   "figma": "modal/header/color/border/default",
+   "path": "modal/header/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#C4C9CF",
+   "ref": "--color-border-neutral-strong",
+   "description": "모달 헤더 아래 구분선 색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--modal-header-space-padding-y": {
+   "figma": "modal/header/space/paddingY",
+   "path": "modal/header/space/paddingY",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "20px",
+   "ref": "--space-20",
+   "description": "모달 헤더 위아래 여백. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--radio-sub-label-color-fg-default": {
+   "figma": "radio/subLabel/color/fg/default",
+   "path": "radio/subLabel/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#8B949E",
+   "ref": "--color-fg-neutral-faint",
+   "description": "라디오 라벨 옆 설명 문구 색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--radio-sub-label-color-fg-disabled": {
+   "figma": "radio/subLabel/color/fg/disabled",
+   "path": "radio/subLabel/color/fg/disabled",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#B3B9C0",
+   "ref": "--color-fg-neutral-disabled",
+   "description": "라디오 설명 문구 색 (비활성). Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--radio-sub-label-color-fg-hover": {
+   "figma": "radio/subLabel/color/fg/hover",
+   "path": "radio/subLabel/color/fg/hover",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#8B949E",
+   "ref": "--color-fg-neutral-faint",
+   "description": "라디오 설명 문구 색 (마우스 올림). Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--radio-sub-label-color-fg-pressed": {
+   "figma": "radio/subLabel/color/fg/pressed",
+   "path": "radio/subLabel/color/fg/pressed",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#8B949E",
+   "ref": "--color-fg-neutral-faint",
+   "description": "라디오 설명 문구 색 (누름). Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--radio-sub-label-space-gap": {
+   "figma": "radio/subLabel/space/gap",
+   "path": "radio/subLabel/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "4px",
+   "ref": "--space-4",
+   "description": "라디오 라벨과 설명 문구 사이 간격. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--side-panel-header-border-width": {
+   "figma": "sidePanel/header/borderWidth",
+   "path": "sidePanel/header/borderWidth",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "1px",
+   "ref": "--border-width-thin",
+   "description": "사이드 패널 헤더 아래 구분선 두께. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--side-panel-header-color-border-default": {
+   "figma": "sidePanel/header/color/border/default",
+   "path": "sidePanel/header/color/border/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#C4C9CF",
+   "ref": "--color-border-neutral-strong",
+   "description": "사이드 패널 헤더 아래 구분선 색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
   }
  }
 }

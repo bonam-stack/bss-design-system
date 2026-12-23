@@ -1639,7 +1639,19 @@
   --table-total-decrease-color-fg-default: var(--color-red-200);
   --table-total-increase-color-fg-default: var(--color-green-200);
 
-  /* ── Figma 보충 (2026-12-07) ─────────────────────────────────────────────
-     명세 v2.0.1에도 없고 Figma 변수에만 있는 토큰이다(Snackbar는 12-04 Figma 갱신). 새 전달본을 받으면 비교해 보고 지운다. */
+  /* ── Figma 보충 (2026-12-07 · 12-23) ───────────────────────────────────────
+     명세 v2.0.1에도 없고 Figma 변수에만 있는 토큰이다. 컴포넌트가 Figma와 같은 변수 이름을 쓰도록 옮겼고 값은 Figma와 같다
+     (Snackbar는 12-04 Figma 갱신, Modal · Radio · SidePanel은 12-23 확인). 새 전달본을 받으면 비교해 보고 지운다. */
+  --modal-border-width: var(--border-width-thin);
+  --modal-footer-color-border-default: var(--color-border-neutral-faint);
+  --modal-header-color-border-default: var(--color-border-neutral-strong);
+  --modal-header-space-padding-y: var(--space-20);
+  --radio-sub-label-color-fg-default: var(--color-fg-neutral-faint);
+  --radio-sub-label-color-fg-disabled: var(--color-fg-neutral-disabled);
+  --radio-sub-label-color-fg-hover: var(--color-fg-neutral-faint);
+  --radio-sub-label-color-fg-pressed: var(--color-fg-neutral-faint);
+  --radio-sub-label-space-gap: var(--space-4);
+  --side-panel-header-border-width: var(--border-width-thin);
+  --side-panel-header-color-border-default: var(--color-border-neutral-strong);
   --snackbar-message-color-fg-default: var(--color-fg-neutral-on-inverse);
 }

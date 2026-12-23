@@ -68,8 +68,8 @@ export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel({ sh
           gap: tok('side-panel-header-space-gap'),
           padding: `${tok('side-panel-header-space-padding-top')} ${tok('side-panel-header-space-padding-x')} ${tok('side-panel-header-space-padding-bottom')}`,
           // 헤더 아래 구분선 (Figma sidePanel/header/color/border/default · borderWidth, 안쪽 선이라 높이는 그대로).
-          // DS 전달본에 side-panel-header-* 선 토큰이 아직 없어 Figma가 가리키는 토큰(color/border/neutral/strong · borderWidth/thin)을 쓴다
-          boxShadow: `inset 0 calc(-1 * ${tok('border-width-thin')}) 0 ${tok('color-border-neutral-strong')}`,
+          // side-panel-header-* 선 토큰은 tokens.css 끝 'Figma 보충'에 있다 (명세 v2.0.1에 아직 없음)
+          boxShadow: `inset 0 calc(-1 * ${tok('side-panel-header-border-width')}) 0 ${tok('side-panel-header-color-border-default')}`,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, gap: tok('side-panel-header-space-gap') }}>

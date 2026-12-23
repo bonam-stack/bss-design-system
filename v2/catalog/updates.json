@@ -484,9 +484,9 @@
     },
     {
       "code": "c-modal",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Modal: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "헤더 · 푸터 구분선과 헤더 여백을 Figma 변수 이름 그대로의 토큰(modal-header-* · modal-footer-color-border-default · modal-border-width)으로 연결 (값 같음)"
     },
     {
       "code": "c-viewer-modal",
@@ -695,8 +695,8 @@
     {
       "code": "c-side-panel",
       "flag": "updated",
-      "at": "2026-12-04",
-      "note": "Figma 갱신 반영: 바깥 모서리 둥글기 삭제 · 모서리 · 선 두께 토큰 연결"
+      "at": "2026-12-23",
+      "note": "헤더 아래 구분선을 Figma 변수 이름 그대로의 토큰(side-panel-header-border-width · color-border-default)으로 연결 (값 같음)"
     },
     {
       "code": "c-badge",
@@ -1033,6 +1033,12 @@
       "flag": "updated",
       "at": "2026-12-22",
       "note": "비어 있던 미리보기를 SB 블록의 상태 그림 · 직접 해보기 · 디스크립션으로 채움"
+    },
+    {
+      "code": "c-radio",
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "설명 문구 색 · 간격을 Figma 변수 이름 그대로의 토큰(radio-sub-label-*)으로 연결 (값 같음)"
     }
   ]
 }
