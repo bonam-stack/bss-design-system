@@ -30,12 +30,12 @@ const TOKENS: Token[] = Object.entries(V.tokens).map(([name, t]) => ({ name, ...
 /** 게시된 토큰 추가 · 수정까지 합친 목록 (DS 담당자가 디자인 토큰 문서에서 고친 것) */
 const live = (): Token[] => Object.entries(P.tokens()).map(([name, t]) => ({ ...(V.tokens[name] || {}), ...t, name }) as Token);
 const SRC = `${V.source.name}`;
-/** 인터랙션 토큰: DS 전달본에 없어 포털이 따로 관리한다. 토큰 목록에는 함께 보인다 (편집 칸에서는 고치지 않음) */
-const MOTION_TOKENS: Token[] = MOTION.map((t) => ({ name: t.name, figma: t.figma, collection: t.collection, type: 'MOTION', value: t.value, ref: t.ref, description: t.description, status: t.status, stage: t.stage }));
+/** 인터랙션 토큰: DS 전달본에 없어 포털이 따로 관리한다. 토큰 목록에는 넣지 않고 모션 페이지의 목록에 따로 보인다 (편집 칸에서는 고치지 않음) */
+export const MOTION_TOKENS: Token[] = MOTION.map((t) => ({ name: t.name, figma: t.figma, collection: t.collection, type: 'MOTION', value: t.value, ref: t.ref, description: t.description, status: t.status, stage: t.stage }));
 
 /** 값이 없는 토큰(알파 색 등)은 Figma에서 값을 다시 읽어야 한다 */
-const Swatch = ({ value, big }: { value?: string; big?: boolean }) => (
-  <i className={`fd-sw${big ? ' big' : ''}${value ? '' : ' none'}`} style={value ? ({ '--sw': value } as CSSProperties) : undefined} title={value || '값 없음 · Figma에서 다시 읽어야 함'} />
+const Swatch = ({ value, big, small }: { value?: string; big?: boolean; small?: boolean }) => (
+  <i className={`fd-sw${big ? ' big' : ''}${small ? ' sm' : ''}${value ? '' : ' none'}`} style={value ? ({ '--sw': value } as CSSProperties) : undefined} title={value || '값 없음 · Figma에서 다시 읽어야 함'} />
 );
 
 const PRIM_ORDER = ['gray', 'tGray', 'tBlue', 'blue', 'green', 'yellow', 'orange', 'red', 'white', 'grayAlpha', 'blackAlpha', 'whiteAlpha', 'transparent'];
@@ -243,14 +243,107 @@ function UseCell({ t, u }: { t: Token; u: Tracked }) {
   );
 }
 
+/** 긴 토큰 이름은 하이픈(-) 뒤에서만 줄을 바꾼다 (글자 중간에서 끊기지 않게) */
+const hyphenBreaks = (name: string) => name.split('-').map((part, i) => (i ? <span key={i}>-<wbr />{part}</span> : <span key={i}>{part}</span>));
+/** 이 토큰이 가리키는 토큰을 Primitive(원값)까지 차례로 */
+const chainOf = (t: Token, by: Map<string, Token>): Token[] => {
+  const out: Token[] = [];
+  for (let r = t.ref ? by.get(t.ref) : undefined; r && out.length < 6 && !out.includes(r); r = r.ref ? by.get(r.ref) : undefined) out.push(r);
+  return out;
+};
+/** 이 토큰을 끌어 쓰는가 (참조 사슬 어딘가에 target이 있음) */
+const pullsFrom = (t: Token, target: string, by: Map<string, Token>) => chainOf(t, by).some((r) => r.name === target);
+
+/** 참조 칸: Component → Semantic → Primitive 사슬. 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰을 본다 */
+function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?: (name: string) => void }) {
+  if (!t.ref) return <span className="fd-sub2">{t.collection === 'Primitive' ? '원값' : '—'}</span>;
+  const chain = chainOf(t, by);
+  if (!chain.length) return <span className="mono fd-sub2">{t.ref.slice(2)}</span>;
+  return (
+    <span className="fd-chain">
+      {chain.map((r, i) => {
+        const label = (
+          <>
+            {r.type === 'COLOR' ? <Swatch value={r.value} small /> : null}
+            <span className="mono">{hyphenBreaks(r.name.slice(2))}</span>
+          </>
+        );
+        return (
+          <span key={r.name} className="fd-chain-step">
+            {i ? <span className="fd-chain-arrow" aria-hidden="true">↳</span> : null}
+            {onPick ? (
+              <button type="button" className="fd-chain-link" onClick={() => onPick(r.name)} title={`${r.value ? `${r.value} · ` : ''}누르면 이 토큰과 이 토큰을 끌어 쓰는 토큰을 봅니다`}>
+                {label}
+              </button>
+            ) : (
+              <span className="fd-chain-link">{label}</span>
+            )}
+            <span className={`fd-layer is-${r.collection.toLowerCase()}`}>{r.collection}</span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** 토큰 표 (토큰 목록 · 모션 공통): 토큰 · 값 · 참조(Primitive까지) · 쓰는 곳 · 설명 */
+export function TokenTable({ list, by, uses, onPick }: { list: Token[]; by: Map<string, Token>; uses: Map<string, Tracked>; onPick?: (name: string) => void }) {
+  return (
+    <div className="fd-token-table">
+      <Table
+      cols={['토큰', '값', '참조 (Primitive까지)', '쓰는 곳', '설명']}
+      rows={list.map((t) => (
+        <tr key={t.name} id={`tok-${t.name.slice(2)}`}>
+          <td>
+            <CopyBtn value={t.name.slice(2)} />
+            <span className="fd-sub mono">{t.figma}</span>
+          </td>
+          <td className={t.type === 'MOTION' ? 'mono' : 'mono nowrap'}>
+            {t.type === 'COLOR' ? <Swatch value={t.value} /> : null} {t.value ?? '—'}
+          </td>
+          <td>
+            <RefChain t={t} by={by} onPick={onPick} />
+          </td>
+          <td>
+            <UseCell t={t} u={uses.get(t.name)!} />
+          </td>
+          <td className="fd-desc">
+            {t.description || ''}
+            {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
+            {t.type === 'MOTION' ? <span className="fd-flag">포털 관리 · 제안</span> : null}
+          </td>
+        </tr>
+      ))}
+      />
+    </div>
+  );
+}
+
+/** 모션 페이지의 인터랙션 토큰 목록: 참조를 누르면 그 줄로 간다 */
+export function MotionTokenTable() {
+  const by = useMemo(() => new Map(MOTION_TOKENS.map((t) => [t.name, t])), []);
+  const uses = useMemo(() => track(MOTION_TOKENS), []);
+  const [hl, setHl] = useState('');
+  const pick = (name: string) => {
+    document.getElementById(`tok-${name.slice(2)}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    setHl(name);
+  };
+  return (
+    <div className="fd-motion-list" data-hl={hl ? hl.slice(2) : undefined}>
+      {hl ? <style>{`#tok-${hl.slice(2)} > td { background: var(--color-bg-brand-faint-default); }`}</style> : null}
+      <TokenTable list={MOTION_TOKENS} by={by} uses={uses} onPick={pick} />
+    </div>
+  );
+}
+
 export function TokensPage() {
   const { can } = usePortal();
   // 토큰 목록과 쓰임은 게시본이 바뀔 때만 다시 계산한다 (검색 칸에 글자를 칠 때마다 하지 않게)
   const rev = P.revision();
-  const { DS, ALL, liveBy, uses } = useMemo(() => {
-    const DS = live();
-    const ALL = [...DS, ...MOTION_TOKENS];
-    return { DS, ALL, liveBy: new Map(ALL.map((t) => [t.name, t])), uses: track(ALL) };
+  // 인터랙션(모션) 토큰은 모션 페이지에 따로 있다
+  const { ALL, liveBy, uses } = useMemo(() => {
+    const ALL = live();
+    return { ALL, liveBy: new Map(ALL.map((t) => [t.name, t])), uses: track(ALL) };
   }, [rev]);
   // 왼쪽 DS라이브러리 검색에서 넘어오면 그 검색어로, 층은 전체에서 찾는다
   const [handed] = useState(() => takeSearch('tokens'));
@@ -261,7 +354,17 @@ export function TokensPage() {
   const [by, setBy] = useState('');
   const query = q.trim().toLowerCase();
   const comps = [...new Set(ALL.filter((t) => t.collection === 'Component').map((t) => t.figma.split('/')[0]))].sort();
-  const inColl = (t: Token, c: string) => (c === 'motion' ? t.type === 'MOTION' : c === '' || t.collection === c);
+  const inColl = (t: Token, c: string) => c === '' || t.collection === c;
+  // 검색어가 토큰 이름 그대로면(참조를 누른 때도) 그 토큰과, 그 토큰을 끌어 쓰는 토큰만 본다
+  const exact = query && liveBy.has(`--${query.replace(/^--/, '')}`) ? `--${query.replace(/^--/, '')}` : '';
+  const pick = (name: string) => {
+    setColl('');
+    setComp('');
+    setUse('');
+    setBy('');
+    setQ(name.slice(2));
+    document.querySelector('.fd-tokens-top')?.scrollIntoView({ block: 'start' });
+  };
   // 예정 토큰은 아직 쓰지 않는 것이 맞으므로 '쓰는 곳 없음'에 넣지 않는다
   // 컴포넌트를 고르면 쓰임도 그 컴포넌트 기준으로 본다 (Button을 고르면: Button이 바로 씀 · Button이 거쳐 씀)
   const useOf = (t: Token): Use | '' => {
@@ -276,8 +379,10 @@ export function TokensPage() {
       (coll !== 'Component' || !comp || t.figma.split('/')[0] === comp) &&
       (!use || useOf(t) === use) &&
       (!by || !!useOf(t)) &&
-      (!query || query.split(/\s+/).every((w) => `${t.name} ${t.figma} ${t.value || ''} ${t.ref || ''} ${t.description || ''}${t.type === 'MOTION' ? ' 인터랙션 모션' : ''}`.toLowerCase().includes(w))),
+      (exact ? t.name === exact || pullsFrom(t, exact, liveBy) : !query || query.split(/\s+/).every((w) => `${t.name} ${t.figma} ${t.value || ''} ${t.ref || ''} ${t.description || ''}`.toLowerCase().includes(w))),
   );
+  // 고른 토큰을 맨 위에
+  if (exact) L.sort((a, b) => Number(b.name === exact) - Number(a.name === exact));
   const LIMIT = 500;
   const count = (c: string) => ALL.filter((t) => inColl(t, c)).length;
   return (
@@ -285,15 +390,15 @@ export function TokensPage() {
       <Head
         eyebrow="Foundations · 디자인 토큰"
         title="디자인 토큰"
-        lead="색 · 글꼴 · 크기 · 여백 · 모서리 값은 모두 Figma 변수에서 읽은 디자인 토큰입니다. Primitive(원값) → Semantic(용도) → Component(컴포넌트별) 세 층이고, 아래 층을 참조합니다. 움직임의 시간 · 곡선은 포털이 관리하는 인터랙션 토큰입니다."
+        lead="색 · 글꼴 · 크기 · 여백 · 모서리 값은 모두 Figma 변수에서 읽은 디자인 토큰입니다. Primitive(원값) → Semantic(용도) → Component(컴포넌트별) 세 층이고, 위 층은 아래 층을 참조해 결국 Primitive 값을 끌어 씁니다."
         extra={
           <p className="gd-source">
-            출처 {SRC} {DS.length}개 · 인터랙션 토큰 {MOTION_TOKENS.length}개(포털 관리 · 제안, <a href="#motion">모션</a>) · 색은 <a href="#color">컬러</a>, 글자 스타일은 <a href="#typography">타이포그래피</a>에서 보기 좋게 볼 수 있습니다
+            출처 {SRC} {ALL.length}개 · 움직임의 시간 · 곡선(인터랙션 토큰 {MOTION_TOKENS.length}개, 포털 관리 · 제안)은 <a href="#motion">모션</a>에 따로 있습니다 · 색은 <a href="#color">컬러</a>, 글자 스타일은 <a href="#typography">타이포그래피</a>에서 보기 좋게 볼 수 있습니다
           </p>
         }
       />
       {can('token') ? <TokenEditor /> : null}
-      <div className="toolbar">
+      <div className="toolbar fd-tokens-top">
         <div className="seg" role="group" aria-label="토큰 층">
           <button aria-pressed={coll === ''} onClick={() => setColl('')}>
             전체
@@ -303,9 +408,6 @@ export function TokensPage() {
               {c} {count(c)}
             </button>
           ))}
-          <button aria-pressed={coll === 'motion'} onClick={() => setColl('motion')}>
-            인터랙션 {count('motion')}
-          </button>
         </div>
         {coll === 'Component' ? (
           <select className="in-sm" aria-label="컴포넌트" value={comp} onChange={(e) => setComp(e.target.value)}>
@@ -336,37 +438,23 @@ export function TokensPage() {
         <input type="search" className="search" placeholder="토큰 · Figma 이름 · 값 · 설명 검색 (예: button, radius, #3617CE, 비활성)" aria-label="토큰 검색" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <p className="note">
-        {L.length}개{L.length > LIMIT ? ` · 앞 ${LIMIT}개만 보입니다. 컴포넌트나 검색어로 좁혀 주세요` : ''}
+        {exact ? (
+          <>
+            고른 토큰 <b className="mono">{exact.slice(2)}</b> · 이 토큰을 끌어 쓰는 토큰 {L.length - 1}개{' '}
+            <button type="button" className="fd-chain-clear" onClick={() => setQ('')}>
+              전체 목록 보기
+            </button>
+          </>
+        ) : (
+          <>
+            {L.length}개{L.length > LIMIT ? ` · 앞 ${LIMIT}개만 보입니다. 컴포넌트나 검색어로 좁혀 주세요` : ''}
+          </>
+        )}
       </p>
       <p className="note">
-        '쓰는 곳'은 DS 컴포넌트 코드에서 자동으로 모으며, '거쳐서'는 이 토큰을 가리키는 다른 토큰으로 쓴다는 뜻입니다. 업무 화면에서 직접 쓰는 것은 알 수 없으니, '쓰는 곳 없음'이라고 해서 바로 지우지 말고 DS와 확인하세요.
+        '참조'는 이 토큰이 가리키는 토큰을 Primitive(원값)까지 차례로 보이며, 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰만 봅니다. '쓰는 곳'은 DS 컴포넌트 코드에서 자동으로 모으며, '거쳐서'는 이 토큰을 가리키는 다른 토큰으로 쓴다는 뜻입니다. 업무 화면에서 직접 쓰는 것은 알 수 없으니, '쓰는 곳 없음'이라고 해서 바로 지우지 말고 DS와 확인하세요.
       </p>
-      <Table
-        cols={['토큰', '값', '참조', '쓰는 곳', '설명']}
-        rows={L.slice(0, LIMIT).map((t) => {
-          const ref = t.ref ? liveBy.get(t.ref) : null;
-          return (
-            <tr key={t.name}>
-              <td>
-                <CopyBtn value={t.name.slice(2)} />
-                <span className="fd-sub mono">{t.figma}</span>
-              </td>
-              <td className={t.type === 'MOTION' ? 'mono' : 'mono nowrap'}>
-                {t.type === 'COLOR' ? <Swatch value={t.value} /> : null} {t.value ?? '—'}
-              </td>
-              <td className="mono fd-sub2">{t.ref ? `${t.ref.slice(2)}${ref?.ref ? ` → ${ref.ref.slice(2)}` : ''}` : '—'}</td>
-              <td>
-                <UseCell t={t} u={uses.get(t.name)!} />
-              </td>
-              <td className="fd-desc">
-                {t.description || ''}
-                {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
-                {t.type === 'MOTION' ? <span className="fd-flag">포털 관리 · 제안</span> : null}
-              </td>
-            </tr>
-          );
-        })}
-      />
+      <TokenTable list={L.slice(0, LIMIT)} by={liveBy} uses={uses} onPick={pick} />
     </>
   );
 }

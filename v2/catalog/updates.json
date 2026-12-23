@@ -6,13 +6,13 @@
       "code": "motion",
       "flag": "new",
       "at": "2026-12-23",
-      "note": "모션 문서: 인터랙션 토큰(시간 · 곡선 · 역할, 제안값)과 규칙 MOTION-01~12, 직접 해보기, 상태별 반응, 연결 현황"
+      "note": "모션 문서: 인터랙션 토큰(시간 · 곡선 · 역할, 제안값)과 규칙 MOTION-01~12, 직접 해보기, 상태별 반응, 연결 현황 · 인터랙션 토큰 20개 전체 목록(토큰 목록에서 옮김)"
     },
     {
       "code": "tokens",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "인터랙션 토큰 20개를 함께 보이고, 토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 명세에 새로 들어온 토큰 50개(stripe 25 · table 21 · divider 2 · switch 1 · select 1, 41개는 Figma 보충으로 이미 있던 것), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개 · Figma에만 있는 modal · radio · side-panel 변수 11개를 Figma 보충에 더함 (tokens.css 변수 21개 늘어남)"
+      "note": "토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 명세에 새로 들어온 토큰 50개(stripe 25 · table 21 · divider 2 · switch 1 · select 1, 41개는 Figma 보충으로 이미 있던 것), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개 · Figma에만 있는 modal · radio · side-panel 변수 11개를 Figma 보충에 더함 (tokens.css 변수 21개 늘어남) · 인터랙션(모션) 토큰은 목록에서 빼 모션 페이지로 옮김 · 참조 칸을 Primitive까지 이어진 사슬(견본 · 층)로 보이고, 이름을 누르면 그 토큰과 끌어 쓰는 토큰만 봄"
     },
     {
       "code": "token-guide",

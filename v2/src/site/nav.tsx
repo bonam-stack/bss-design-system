@@ -409,7 +409,9 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
         .sort((a, b) => a.rank - b.rank)
     : [];
   const iconHits = words.length ? icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`))) : [];
-  const tokenHits = words.length ? [...Object.entries(P.tokens()), ...MOTION.map((t) => [t.name, { ...t, description: `${t.description} 인터랙션 모션` }] as const)].filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
+  const tokenHits = words.length ? Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
+  // 인터랙션(모션) 토큰은 토큰 목록이 아니라 모션 페이지에 따로 있다
+  const motionHits = words.length ? MOTION.filter((t) => hit(norm(`${t.name} ${t.figma} ${t.description} 인터랙션 모션`))) : [];
   const first = docs[0]?.it[0];
   return (
     <div className={`nav-search${words.length ? ' q' : ''}`}>
@@ -440,6 +442,7 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
             문서 {docs.length}
             {iconHits.length ? ` · 아이콘 ${iconHits.length}` : ''}
             {tokenHits.length ? ` · 토큰 ${tokenHits.length}` : ''}
+            {motionHits.length ? ` · 모션 토큰 ${motionHits.length}` : ''}
           </p>
           {docs.slice(0, 40).map(({ it: [r, label, sub, tag] }) => (
             <a key={r} href={`#${r}`} className={r === route ? 'on' : ''}>
@@ -462,7 +465,13 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
               <span className="nav-res-p">{tokenHits.slice(0, 3).map(([n]) => n.replace(/^--/, '')).join(' · ')}{tokenHits.length > 3 ? ' …' : ''}</span>
             </a>
           ) : null}
-          {!docs.length && !iconHits.length && !tokenHits.length ? <p className="nav-res-none">찾는 것이 없습니다. 영문 이름 · 한글 이름 · 코드로 찾아 보세요.</p> : null}
+          {motionHits.length ? (
+            <a href="#motion">
+              <span className="nav-res-l">모션 토큰 {motionHits.length}개</span>
+              <span className="nav-res-p">{motionHits.slice(0, 3).map((t) => t.name.replace(/^--/, '')).join(' · ')}{motionHits.length > 3 ? ' …' : ''}</span>
+            </a>
+          ) : null}
+          {!docs.length && !iconHits.length && !tokenHits.length && !motionHits.length ? <p className="nav-res-none">찾는 것이 없습니다. 영문 이름 · 한글 이름 · 코드로 찾아 보세요.</p> : null}
         </div>
       ) : (
         children

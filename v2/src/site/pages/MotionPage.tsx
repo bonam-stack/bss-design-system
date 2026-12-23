@@ -7,6 +7,7 @@ import { roles } from '../interaction-core.js';
 import type { MotionRoleRow, MotionToken } from '../interaction-core.js';
 import { CompLink, CompLinks, MOTION, MOTION_INFO, usersOf } from '../tokenUse';
 import { CopyBtn, Head, St, Table, UxRef } from '../ui';
+import { MOTION_TOKENS, MotionTokenTable } from './FoundationPages';
 import { CodeBlock } from './ComponentPage';
 
 interface Rule { id: string; kind: string; text: string; source: string; check: string }
@@ -114,7 +115,7 @@ export function MotionPage() {
               <a href={MOTION_INFO.figma} target="_blank" rel="noopener">
                 DS Figma 모션 가이드 ↗
               </a>
-              의 원칙 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 목록은 <a href="#tokens">토큰 목록</a>의 인터랙션
+              의 원칙 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 {MOTION_TOKENS.length}개는 아래 '토큰 목록'에 있습니다 (DS 토큰은 <a href="#tokens">토큰 목록</a>)
             </p>
           </>
         }
@@ -239,6 +240,10 @@ export function MotionPage() {
         <Button type="square" size="small" label={run ? '처음으로' : '네 곡선 함께 움직이기'} onClick={() => setRun(!run)} />
         <span className="muted">{still ? "운영체제에서 '동작 줄이기'가 켜져 있어 움직이지 않습니다. 차이는 위 그래프로 봅니다." : '차이가 보이도록 1초로 늘려 움직입니다.'}</span>
       </div>
+
+      <h2 id="list">토큰 목록</h2>
+      <p className="note">인터랙션 토큰 {MOTION_TOKENS.length}개 전체입니다. 역할 토큰(Semantic)은 시간 · 곡선 원값(Primitive)을 참조합니다. 참조 이름을 누르면 그 토큰 줄로 갑니다.</p>
+      <MotionTokenTable />
 
       <h2 id="states">상태별 반응</h2>
       <p className="note">
