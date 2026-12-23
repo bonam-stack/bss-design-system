@@ -1,6 +1,6 @@
 // SB라이브러리 › 블록 › 기능 블록의 Storyboard 등록 UI 패턴 한 개 (#sbp-<패턴 id>).
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CodeLink, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
@@ -211,6 +211,8 @@ export function BlockPreview({ id }: { id: string }) {
   useEffect(() => setSel(0), [id]);
   const caseCtx = useMemo(() => ({ one, sel, setCaps }), [one, sel]);
   const handNums = useMemo(() => handDrawn(id), [id]);
+  const fitTry = useFitLayers();
+  const fitPreview = useFitLayers();
   return (
     <>
       <SbMissingBar id={id} onPick={() => (setView('states'), setNums(true))} />
@@ -224,7 +226,7 @@ export function BlockPreview({ id }: { id: string }) {
         </div>
       ) : null}
       {tryOn && Demo ? (
-        <div className="sbp-try">
+        <div ref={fitTry} className="sbp-try">
           <Demo />
         </div>
       ) : null}
@@ -251,7 +253,7 @@ export function BlockPreview({ id }: { id: string }) {
           )}
         </div>
       ) : null}
-      <div className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
+      <div ref={fitPreview} className={`sbp-preview${nums ? ' nums-on' : ''}`} hidden={tryOn}>
         <CaseCtx.Provider value={caseCtx}>{Preview ? <Preview /> : <p className="note">미리보기 준비 중</p>}</CaseCtx.Provider>
         <NumMarks show={nums && !tryOn} active={active} hand={handNums} />
       </div>
@@ -263,6 +265,40 @@ export function BlockPreview({ id }: { id: string }) {
     </>
   );
 }
+
+/**
+ * 틀 안에서 연 달력 · 목록 창(DS 컴포넌트가 필드 아래에 띄우는 창)이 틀 아래로 넘치면 틀 아래 여백을 그만큼 늘려 다 보이게 한다.
+ * 틀(.sbp-preview · .sbp-try)은 좁은 창에서 가로로 스크롤되도록 overflow-x: auto라, 세로로 넘친 창도 잘린다(12-23 '끊기는 거 없게 다 움직여서 볼 수 있도록').
+ * 창이 열리고 닫힐 때(요소가 생기고 없어짐)는 바로, 틀 크기가 바뀔 때는 다음 화면에서 다시 잰다.
+ */
+function fitLayers(el: HTMLElement) {
+  let raf = 0;
+  const fit = () => {
+    raf = 0;
+    el.style.paddingBottom = '';
+    const over = el.scrollHeight - el.clientHeight;
+    if (over > 1) el.style.paddingBottom = `${parseFloat(getComputedStyle(el).paddingBottom) + over}px`;
+  };
+  const mo = new MutationObserver(fit);
+  mo.observe(el, { childList: true, subtree: true });
+  const ro = new ResizeObserver(() => {
+    if (!raf) raf = requestAnimationFrame(fit);
+  });
+  ro.observe(el);
+  fit();
+  return () => {
+    mo.disconnect();
+    ro.disconnect();
+    cancelAnimationFrame(raf);
+  };
+}
+const useFitLayers = () => {
+  const off = useRef<() => void>();
+  return useCallback((el: HTMLElement | null) => {
+    off.current?.();
+    off.current = el ? fitLayers(el) : undefined;
+  }, []);
+};
 
 export function SbPatternPage({ p }: { p: SbPattern }) {
   const [secs, setSecs] = useState<SbSection[] | null>(null);
