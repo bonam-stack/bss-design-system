@@ -3,7 +3,7 @@
 // average · total은 GridNumber가 고정으로 들어가고 value · trend · emphasis만 바꾼다. 행 제목 칸은 GridRowHeader.
 // active: 행의 액션으로 사이드 패널 · 팝업 · 펼침이 열린 동안 그 행 바탕을 바꾼다 (new 초록 · edit 주황 · view 회색 · search 파랑 · delete 빨강). 사용 불가 · 오류가 앞선다.
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › ❖ Grid 활성 상태 테스트 › _GridCell (18448:1119) · 291 변형 (정식 GridCell 9264:10041에 active를 더한 시험판)
-// 토큰: table/gridCell/* · table/cell/* (전달본에 없는 평균 · 합계 토큰은 parts/GridItems의 별칭)
+// 토큰: table/gridCell/* · table/cell/* · 평균 · 합계 행 table/average/* · table/total/* · 증감 숫자 table/increase/* · table/decrease/* (DS 명세 v2.0.1)
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { bool, tok, useInteraction, ds } from '../shared';
 import { GridDivider, GridNumber, GridText, cellBackground } from '../parts/GridItems';

@@ -12,7 +12,7 @@
       "code": "tokens",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "인터랙션 토큰 20개를 함께 보이고, 토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 새 토큰 51개(stripe 25 · table 21 · divider 2 · switch 1 · select 1 · Semantic 1), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개"
+      "note": "인터랙션 토큰 20개를 함께 보이고, 토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 명세에 새로 들어온 토큰 50개(stripe 25 · table 21 · divider 2 · switch 1 · select 1, 41개는 Figma 보충으로 이미 있던 것), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개 · Figma에만 있는 modal · radio · side-panel 변수 11개를 Figma 보충에 더함 (tokens.css 변수 21개 늘어남)"
     },
     {
       "code": "token-guide",
@@ -438,7 +438,7 @@
       "code": "c-button",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "상태가 바뀔 때 바탕 · 글자 · 테두리 색이 부드럽게 바뀜(text 제외): 인터랙션 토큰 motion-duration-state · motion-easing-state 연결, 개발 정보에 인터랙션 토큰 표 추가"
+      "note": "상태가 바뀔 때 바탕 · 글자 · 테두리 색이 부드럽게 바뀜(text 제외): 인터랙션 토큰 motion-duration-state · motion-easing-state 연결, 개발 정보에 인터랙션 토큰 표 추가 · 토큰 명세 v2.0.1 기준 연결: 회색 글자 버튼(strong · subtle) 사용 불가 글자색을 button-text-base-color-fg-disabled로 (값 같음) · 문서에 없는 조합(size fixed를 다른 type에, strong · subtle을 square · round · icon에)이 없는 토큰을 만들지 않게 medium · base로 받음"
     },
     {
       "code": "c-helper-text",
@@ -1038,7 +1038,7 @@
       "code": "c-radio",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "설명 문구 색 · 간격을 Figma 변수 이름 그대로의 토큰(radio-sub-label-*)으로 연결 (값 같음)"
+      "note": "설명 문구 색 · 간격을 Figma 변수 이름 그대로의 토큰(radio-sub-label-*)으로 연결 · 사용 불가 상태의 설명 문구 색을 Figma 연결 변수대로 #B3B9C0(color/fg/neutral/disabled)으로 (전에는 #8B949E)"
     }
   ]
 }

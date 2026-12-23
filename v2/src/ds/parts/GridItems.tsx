@@ -67,8 +67,8 @@ export interface GridNumberProps extends ItemBase {
 export function GridNumber({ value = '0,000', appearance = 'default', size = 'medium', emphasis = 'default', trend = 'none', style, ...rest }: GridNumberProps) {
   const inv = appearance === 'inverse';
   const color =
-    trend === 'positive' ? tok(inv ? 'table-total-increase-color-fg-default' : 'table-increase-color-fg-default')
-    : trend === 'negative' ? tok(inv ? 'table-total-decrease-color-fg-default' : 'table-decrease-color-fg-default')
+    trend === 'positive' ? (inv ? tok('table-total-increase-color-fg-default') : tok('table-increase-color-fg-default'))
+    : trend === 'negative' ? (inv ? tok('table-total-decrease-color-fg-default') : tok('table-decrease-color-fg-default'))
     : inv ? tok('table-total-cell-color-fg-default') : tok('table-cell-color-fg-default');
   return (
     <div data-part="Number" {...rest} style={{ display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0, ...style }}>

@@ -78,13 +78,13 @@ export const Radio = ds<HTMLInputElement, RadioProps>(function Radio({ selection
       </span>
       {showLabel ? (
         // labelGroup: 라벨 + 설명 문구 (radio-sub-label-*: Figma 변수 radio/subLabel/*, tokens.css 끝 'Figma 보충'에 있음)
-        //   색은 상태와 상관없이 default를 쓴다 (Figma 그림은 disabled도 같은 회색 #8B949E)
+        //   색은 상태별 토큰: disabled = color/fg/neutral/disabled(#B3B9C0). Figma 레이어 데이터의 칠 #8B949E는 숨은 레이어에 남은 옛 값이고 연결된 변수가 기준이다
         <span className="ds-radio__label-group" style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-sub-label-space-gap') }}>
           <span className="ds-radio__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look) }}>
             {label}
           </span>
           {showDescription ? (
-            <span className="ds-radio__description" style={{ ...s.sub, whiteSpace: 'nowrap', color: tok('radio-sub-label-color-fg-default') }}>
+            <span className="ds-radio__description" style={{ ...s.sub, whiteSpace: 'nowrap', color: tokState('radio-sub-label-color-fg', look) }}>
               {description}
             </span>
           ) : null}

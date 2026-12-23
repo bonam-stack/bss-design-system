@@ -85,6 +85,12 @@ const [open, setOpen] = useState(false);
 - 글 속성의 기본값(`label="Label"`, `placeholder="Placeholder"` 등)은 Figma 컴포넌트의 예시 글입니다. 화면에서는 꼭 실제 글을 넘기세요.
 - 토큰 값은 DS 전달본(`v2/tokens/ds/tokens.css`)이 정합니다. 테마를 바꾸려면 같은 이름의 CSS 변수를 덮어쓰세요. 움직임의 시간 · 곡선(`--motion-*`)만 포털이 관리하는 제안값입니다(아래).
 
+## 0.6.1에서 바뀐 점
+
+- 토큰: DS 컴포넌트 토큰 명세 v2.0.1(2026-11-27)을 반영했습니다. `tokens.css`에 변수 21개가 늘었고 지운 변수는 없습니다. Context Menu 항목 모서리가 6px → 4px, 항목 포커스 링이 8px → 6px로 바뀌었습니다.
+- Radio: 사용 불가 상태의 설명 문구(description) 색이 Figma 연결 변수대로 더 연해졌습니다(#8B949E → #B3B9C0).
+- Button: 문서에 없는 조합(`size="fixed"`를 text가 아닌 type에, `appearance` strong · subtle을 square · round · icon에)은 각각 medium · base로 그립니다. 전에는 없는 토큰을 가리켜 높이 · 색이 비었습니다.
+
 ## 움직임 (0.6.0부터)
 
 - 상태가 바뀔 때 색이 부드럽게 바뀝니다. 지금은 Button(text 제외)에만 들어 있습니다. 시간과 곡선은 `tokens.css`의 `--motion-duration-state` · `--motion-easing-state`가 정합니다.

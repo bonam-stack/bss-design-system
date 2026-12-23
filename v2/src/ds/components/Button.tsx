@@ -41,7 +41,8 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
   const variants = appearance ?? legacy ?? 'base';
   const off = disabled || state === 'disabled';
   const look: Look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
-  const sz = (type === 'text' ? (size === 'large' ? 'large' : 'medium') : type !== 'square' && size === 'xlarge' ? 'large' : size) as Size;
+  // fixed는 text의 예전 이름(= medium). 다른 type에 넘겨도 medium으로 받는다 (button-*-fixed-* 토큰은 없음)
+  const sz = (type === 'text' ? (size === 'large' ? 'large' : 'medium') : size === 'fixed' ? 'medium' : type !== 'square' && size === 'xlarge' ? 'large' : size) as Size;
 
   let box: CSSProperties = {};
   let fg = '';
@@ -50,7 +51,8 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
 
   if (type === 'square' || type === 'round') {
     const pre = type === 'square' ? `button-action-${sz}` : `button-inline-${sz}`;
-    const v = type === 'round' && variants === 'primary' ? 'base' : variants;
+    // strong · subtle은 text 전용 appearance라 square · round에서는 기본(base)으로 받는다 (button-strong-* · button-subtle-* 토큰은 없음)
+    const v = (type === 'round' && variants === 'primary') || variants === 'strong' || variants === 'subtle' ? 'base' : variants;
     fg = tokState(`button-${v}-color-fg`, look);
     box = {
       height: tok(`${pre}-size-height`),
@@ -72,7 +74,7 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
     );
   } else if (type === 'icon' || type === 'iconPlain') {
     if (type === 'icon') {
-      const v = variants === 'primary' || variants === 'secondary' ? 'base' : variants;
+      const v = variants === 'primary' || variants === 'secondary' || variants === 'strong' || variants === 'subtle' ? 'base' : variants;
       fg = tokState(`button-${v}-color-fg`, look);
       box = {
         width: tok(`button-icon-only-${sz}-size`),
@@ -92,10 +94,11 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
     // text: strong · subtle · accent. 예전 base는 subtle. accent는 medium에만 있다
     const v = variants === 'accent' ? 'accent' : variants === 'strong' ? 'strong' : 'subtle';
     const large = sz === 'large';
-    // medium subtle · accent는 DS 토큰(button-text-base-* · button-text-*), strong · large subtle은 DS 전달본에 토큰이 아직 없어 Figma 색(회색 단계)을 쓴다
+    // DS 명세 v2.0.1은 글자 버튼을 appearance=accent · base(size=fixed)로만 적는다: accent = button-text-*, base = 코드의 subtle · medium = button-text-base-*
+    // strong · large subtle은 명세에도 토큰이 없어 Figma 색(회색 단계)을 쓴다. 사용 불가는 accent만 button-text-color-fg-disabled, 나머지는 button-text-base-color-fg-disabled
     const GRAY = { strong: { default: 'color-gray-900', hover: 'color-gray-800', pressed: 'color-gray-700' }, subtle: { default: 'color-gray-600', hover: 'color-gray-700', pressed: 'color-gray-800' } } as const;
-    if (look === 'disabled') fg = tok('button-text-color-fg-disabled');
-    else if (v === 'accent') fg = tokState('button-text-color-fg', look);
+    if (v === 'accent') fg = tokState('button-text-color-fg', look);
+    else if (look === 'disabled') fg = tok('button-text-base-color-fg-disabled');
     else if (v === 'subtle' && !large) fg = tokState('button-text-base-color-fg', look);
     else fg = tok(GRAY[v][look]);
     // 밑줄 · 아이콘은 Figma에서 strong · subtle 모두 button/text/base 색 (accent는 글자색)

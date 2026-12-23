@@ -3,7 +3,7 @@
 // depth는 tree · leaf에서 1 · 2 · 3, 단계마다 32씩 들여쓴다 (1은 들여쓰기 없음). disabled는 되도록 쓰지 않는다.
 // active: GridCell과 같은 행 활성 바탕 (checkbox · tree · leaf).
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Data Grid › ❖ Grid 활성 상태 테스트 › _GridRowHeader (18448:1528) · 339 변형 (정식 GridRowHeader 16522:10371에 active를 더한 시험판)
-// 토큰: table/gridCell/* · table/cell/* · table/gridRowHeader/* (전달본에 없는 토큰은 parts/GridItems의 별칭)
+// 토큰: table/gridCell/* · table/cell/* · table/gridRowHeader/* (펼침 단추 hover · pressed · 큰 칸 높이는 DS 명세 v2.0.1)
 import type { HTMLAttributes, ReactNode } from 'react';
 import { bool, tok, useInteraction, ds } from '../shared';
 import { Checkbox } from './Checkbox';
