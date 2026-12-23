@@ -427,13 +427,14 @@ export function BlockChecks({ code, guide, design = false, extra }: { code: stri
 }
 
 /** 머리 정보 줄 (12-23 사용자 '체크는 Figma · UX 패턴만, 아래는 다르게'): 칸마다 이름(위) · 값(아래).
- *  레이어 ID는 늘, 디스크립션 · DS · UX 다른 점 · DS에 없어 직접 그린 것은 그 자료를 줄 때만(desc · diff · preview = SB 블록 아이디). 값이 없으면 '없음' */
-export function BlockFacts({ code, desc, diff, preview }: { code: string; desc?: string | null; diff?: string; preview?: string | null }) {
+ *  레이어 ID는 늘, 디스크립션 · DS · UX 다른 점 · DS에 없어 직접 그린 것은 그 자료를 줄 때만(desc · diff · preview = SB 블록 아이디). 값이 없으면 '없음'.
+ *  always = 블록 문서: 자료가 하나도 없어도(임시 블록 tb- 등) 레이어 ID 칸('없음')으로 줄을 둔다. 아니면(레이아웃 등) 자료가 없을 때 줄을 빼고 */
+export function BlockFacts({ code, desc, diff, preview, always = false }: { code: string; desc?: string | null; diff?: string; preview?: string | null; always?: boolean }) {
   const rows = useDescRows(desc || '');
   const layers = layerIdsOf(code);
   const n = diff ? diffCount(diff) : null;
   const miss = preview ? sbMissing(preview) : [];
-  if (!layers.length && !desc && !diff && !preview) return null;
+  if (!always && !layers.length && !desc && !diff && !preview) return null;
   const none = (t: string, title?: string) => (
     <span className="bk-none" title={title}>
       {t}

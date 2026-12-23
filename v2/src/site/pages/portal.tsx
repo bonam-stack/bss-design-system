@@ -503,7 +503,7 @@ function ItemPage({ it }: { it: Item }) {
           <>
             {/* SB 블록 문서와 같은 머리: 확인 줄(Figma 원본 · UX 패턴 가이드 + 게시 상태) → 정보 줄(레이어 ID · 디스크립션 · DS에 없어 직접 그린 것) — 12-23 */}
             <BlockChecks code={it.code} design={it.design} guide={it.ux} extra={<StOf s={it.status} />} />
-            <BlockFacts code={it.code} desc={preview || dsDescId(it.code)} preview={preview} />
+            <BlockFacts code={it.code} desc={preview || dsDescId(it.code)} preview={preview} always={it.kind === 'block'} />
           </>
         }
       />
