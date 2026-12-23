@@ -1,6 +1,6 @@
 // 동작 검사 화면: 빌드한 @bss/ds 묶음(v2/package/dist)을 그대로 가져와 장면(scenario)마다 그린다.
 // behavior.mjs가 esbuild로 묶어 브라우저에 올리고, Playwright로 실제 클릭 · 키보드를 보내 결과를 본다.
-import { Component, useEffect, useRef, useState } from 'react';
+import { Component, StrictMode, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
@@ -149,15 +149,72 @@ function Anchored() {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored /> };
+/** 칸에 붙어 뜨는 목록 · 달력 2: 라벨 · 도움말이 있는 칸의 뒤집기 간격 · 막힌 날 · 스크롤 따라가기 · 화면 가운데(위아래 모두 모자람) */
+function Anchored2() {
+  return (
+    <div style={{ position: 'relative', height: 1700 }}>
+      <div id="sel-mid" style={{ position: 'absolute', left: 20, top: 420, width: 200 }}>
+        <DS.Select portal options={['A', 'B', 'C', 'D']} />
+      </div>
+      <div id="dp-min" style={{ position: 'absolute', left: 300, top: 420 }}>
+        <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" min="2026.10.20" />
+      </div>
+      <div id="sel-lab" style={{ position: 'fixed', left: 600, bottom: 8, width: 240 }}>
+        <DS.Select portal showLabel label="라벨" showHelperText helperText="도움말" options={['A', 'B', 'C', 'D', 'E']} />
+      </div>
+      <div id="sel-in" style={{ position: 'fixed', left: 900, bottom: 8, width: 240 }}>
+        <DS.Select showLabel label="라벨" showHelperText helperText="도움말" options={['A', 'B', 'C', 'D', 'E']} />
+      </div>
+      <div id="dp-band" style={{ position: 'fixed', left: 20, top: 'calc(50% - 20px)' }}>
+        <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" />
+      </div>
+    </div>
+  );
+}
+
+/** 모달 안의 목록 · 달력: 안쪽에서 처리한 Esc는 모달을 닫지 않고, 모달 끝의 portal 달력에서 Tab은 모달 안에 머문다 */
+function ModalPop() {
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && push(`esc:${e.defaultPrevented}`);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+  return (
+    <>
+      <button id="mp-before">앞</button>
+      <DS.Modal
+        id="mp"
+        open={open}
+        portal
+        title="창"
+        showAction={false}
+        onClose={() => (push('mp-close'), setOpen(false))}
+        content={
+          <div style={{ padding: 8 }}>
+            <DS.Select id="mp-sel" options={['A', 'B', 'C']} />
+            <DS.Select id="mp-sel-p" portal options={['A', 'B', 'C']} />
+            <div id="mp-dp"><DS.DatePicker portal mode="dateTime" showCalendar={false} today="2026.10.08" monthLabel="2026.10" /></div>
+          </div>
+        }
+      />
+      <button id="mp-after">뒤</button>
+    </>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, modalPop: () => <ModalPop /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,
-  mount(name: string) {
+  /** strict: 쓰는 쪽 개발 화면처럼 StrictMode로 (효과를 두 번 돌려도 끝없이 다시 그리지 않는지) */
+  mount(name: string, strict = false) {
     log.length = 0;
     root?.unmount();
+    window.scrollTo(0, 0);
     root = createRoot(document.getElementById('root')!);
-    root.render(<Guard name={name}>{SCENES[name]()}</Guard>);
+    const el = <Guard name={name}>{SCENES[name]()}</Guard>;
+    root.render(strict ? <StrictMode>{el}</StrictMode> : el);
   },
   refCount: refComponents.length,
 });

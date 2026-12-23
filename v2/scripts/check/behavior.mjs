@@ -249,6 +249,88 @@ export default async function behavior(_url, b) {
     await page.keyboard.press('Escape');
     expect((await log()).includes('esc:true'), `Select: 목록을 닫은 Esc에 preventDefault가 없음 (바깥 창의 Esc 처리가 함께 닫힘, ${(await log()).filter((x) => x.startsWith('esc')).join(' · ')})`);
 
+    // ---------- 칸에 붙어 뜨는 목록 · 달력 2: 뒤집기 간격 · 막힌 날 · 스크롤 따라가기 · 높이 줄이기 · StrictMode ----------
+    for (const strict of [true, false]) {
+      const tag = strict ? ' (StrictMode)' : '';
+      await page.evaluate(([n, st]) => window.mount(n, st), ['anchored2', strict]);
+      await page.waitForTimeout(50);
+      // 라벨 · 도움말이 있는 칸: 위로 뒤집은 목록은 라벨 위가 아니라 입력 상자 위 4px (select-list-space-offset)
+      for (const [id, what] of [['sel-lab', 'portal'], ['sel-in', '제자리']]) {
+        await page.click(`#${id} [aria-haspopup="listbox"]`);
+        await page.waitForSelector(`[role="listbox"]`);
+        const box = await rect(`#${id} [data-part="selectBox"]`);
+        const list = await rect('[data-part="list"]');
+        expect(box && list && Math.abs(box.top - 4 - list.bottom) <= 1, `Select ${what}${tag}: 아래 자리가 모자라 위로 뒤집은 목록이 입력 상자 위 4px에 있지 않음 (목록 아래 ${list && list.bottom} · 상자 위 ${box && box.top})`);
+        // Tab으로 다음 칸으로 가면 목록이 닫힌다
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
+        expect(!(await page.isVisible('[role="listbox"]')), `Select ${what}${tag}: Tab으로 칸을 떠나도 목록이 열린 채 남음`);
+      }
+      // 막힌 날(min): 키보드로 열면 첫 고를 수 있는 날로
+      await page.focus('#dp-min [data-part="calendarButton"]');
+      await page.keyboard.press('Enter');
+      await page.waitForSelector(CAL);
+      await page.waitForTimeout(50);
+      const day = await page.evaluate(() => { const a = document.activeElement; return a?.hasAttribute('data-date') ? `${a.getAttribute('data-date')}${a.hasAttribute('disabled') || a.getAttribute('aria-disabled') === 'true' ? ' 막힘' : ''}` : a?.getAttribute('data-part') || a?.tagName; });
+      expect(day === '2026.10.20', `DatePicker${tag}: min 앞의 날(오늘 10.08)이 막혔으면 키보드로 열 때 첫 고를 수 있는 날(10.20)로 가야 함 (${day})`);
+      await page.keyboard.press('Escape');
+      await calGone();
+      // 스크롤: 칸이 화면 위로 나가도 목록 · 달력은 칸에 붙어 함께 움직인다 (화면 끝에 붙어 남지 않게)
+      await page.click('#sel-mid [aria-haspopup="listbox"]');
+      await page.waitForSelector('[data-part="list"]');
+      await page.evaluate(() => window.scrollBy(0, 600));
+      await page.waitForTimeout(150);
+      const tb = await rect('#sel-mid [data-part="selectBox"]');
+      const lb = await rect('[data-part="list"]');
+      expect(tb && lb && tb.bottom < 0 && Math.abs(lb.top - tb.bottom - 4) <= 1, `Select portal${tag}: 스크롤로 칸이 화면 위로 나갔는데 목록이 칸에서 떨어져 화면에 남음 (칸 아래 ${tb && tb.bottom} · 목록 위 ${lb && lb.top})`);
+      await page.keyboard.press('Escape');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(100);
+      // 화면 가운데(위아래 모두 모자람): 달력이 필드를 덮지 않고 높이를 줄여 안에서 스크롤
+      await page.setViewportSize({ width: 1280, height: 700 });
+      await page.waitForTimeout(50);
+      await page.click('#dp-band [data-part="calendarButton"]');
+      await page.waitForSelector(CAL);
+      await page.waitForTimeout(100);
+      const fb = await rect('#dp-band [data-part="controlGroup"]');
+      const cb = await rect(CAL);
+      const sc = await page.evaluate((c) => { const e = document.querySelector(`${c} > [data-part="root"]`); return e ? e.scrollHeight - e.clientHeight : -1; }, CAL);
+      expect(fb && cb && (cb.bottom <= fb.top + 1 || cb.top >= fb.bottom - 1) && cb.top >= 0 && cb.bottom <= 700 && sc > 0, `DatePicker portal${tag}: 위아래 모두 모자랄 때 달력이 필드를 덮거나 화면 밖으로 나감 (달력 ${JSON.stringify(cb)} · 필드 ${JSON.stringify(fb)} · 안 스크롤 ${sc})`);
+      await page.keyboard.press('Escape');
+      await calGone();
+      await page.setViewportSize({ width: 1280, height: 900 });
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력을 열다 오류${tag}: ${e}`);
+    }
+
+    // ---------- 모달 안의 목록 · 달력: 처리된 Esc는 모달을 닫지 않음 · 모달 끝 portal 달력의 Tab은 모달 안에 ----------
+    await mount('modalPop');
+    for (const id of ['mp-sel', 'mp-sel-p']) {
+      await page.click(`#${id}`);
+      await page.waitForSelector('[role="listbox"]');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(300);
+      expect(!(await page.isVisible('[role="listbox"]')) && !!(await page.$('#mp')) && !(await log()).includes('mp-close'), `Modal: 안의 Select(${id === 'mp-sel' ? '제자리' : 'portal'}) 목록을 Esc로 닫았는데 모달까지 닫힘`);
+    }
+    await page.focus('#mp-dp [data-part="calendarButton"]');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector(CAL);
+    await page.click(`${CAL} [aria-haspopup="listbox"]`);
+    await page.waitForSelector(`${CAL} [role="listbox"]`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    expect(!(await page.isVisible(`${CAL} [role="listbox"]`)) && !!(await rect(CAL)) && !(await log()).includes('mp-close'), 'Modal 안 DatePicker: 시간 목록을 Esc로 닫으면 목록만 닫혀야 함 (달력 · 모달은 그대로)');
+    await page.keyboard.press('Escape');
+    expect((await calGone()) && !!(await page.$('#mp')) && (await part()) === 'calendarButton', `Modal 안 DatePicker: 달력을 Esc로 닫으면 모달은 그대로, 포커스는 달력 단추로 (${await part()})`);
+    // 모달 끝의 portal 달력: 달력 끝에서 Tab → 모달 안(처음)으로, 밖으로 새지 않는다
+    await page.keyboard.press('Enter');
+    await page.waitForSelector(CAL);
+    await page.waitForTimeout(50);
+    for (let i = 0; i < 60 && (await inside(CAL)); i++) await page.keyboard.press('Tab');
+    expect((await calGone()) && (await inside('#mp')), `Modal 끝의 DatePicker portal: 달력 끝에서 Tab → 모달 안으로 가야 함 (${await active()})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    expect((await log()).includes('mp-close'), 'Modal: 안쪽 팝업이 없을 때의 Esc로 모달이 닫히지 않음');
+
     // ---------- 인터랙션 토큰: 묶음의 styles.css만으로 전환이 걸리고, 동작 줄이기에서는 0초 ----------
     await mount('refs');
     const moves = () => page.evaluate(() => { const s = getComputedStyle(document.querySelector('[data-c="Button"] button')); return `${s.transitionProperty} / ${s.transitionDuration} / ${s.transitionTimingFunction}`; });
