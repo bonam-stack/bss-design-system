@@ -8,7 +8,10 @@
 //  5) 다크: 범위 밖 포털 화면에 밝은 면(흰 · 연회색 판)이 없다 — 스튜디오 포인트색(#F5F5F5) 자리 · 색 견본(ALLOW_LIGHT)만 허용.
 //  6) 다크: 범위 밖 포털 글자의 대비가 3:1 아래인 곳이 없다(그라데이션 글자 · 비활성은 뺌).
 //  7) 다크: 직접 해보기에서 연 목록이 라이트 층(.light-layer) 안에 라이트로 뜬다.
-import { report } from './lib.mjs';
+//  8) styles/dark.css 다크 블록(:root[data-theme="dark"])이 덮는 이름은 다크 전용(--dk-…) 말고 모두 미리보기 범위 CSS에 라이트 값으로 다시 선언된다 —
+//     theme.ts가 라이트 값을 못 읽은 이름(블록 밖 선택자 · 이름 틀림 · 읽지 못하는 꼴)은 미리보기 안에 다크 값이 샌다.
+import { readFileSync } from 'node:fs';
+import { report, V2 } from './lib.mjs';
 
 /** 쪽 → 다크에서도 라이트 값을 받아야 할 미리보기 안쪽 요소(하나라도 없으면 실패) */
 const ROUTES = {
@@ -135,6 +138,18 @@ export default async function dark(site, b) {
     // 5) · 6) 포털 화면
     if (D.surfaces.length) r.fail(`${at}: 다크인데 포털 화면에 밝은 면 ${D.surfaces.length}곳 — ${D.surfaces.slice(0, 3).join(' / ')} (색은 의미 토큰 · 포털 변수로, 견본이면 LIGHT_SCOPE에)`);
     if (D.weak.length) r.fail(`${at}: 다크에서 대비 3:1 아래 글자 ${D.weak.length}곳 — ${D.weak.slice(0, 3).join(' / ')}`);
+  }
+  // 8) 다크 블록 이름이 모두 미리보기 범위에서 다시 선언되는지
+  {
+    const css = readFileSync(V2 + 'src/site/styles/dark.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const block = [...css.matchAll(/:root\[data-theme=["']?dark["']?\]\s*\{([^{}]*)\}/g)].map((m) => m[1]).join(';');
+    const names = [...new Set([...`${block};`.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]))].filter((n) => !n.startsWith('--dk-'));
+    const { ctx, p } = await open(b, site, 'overview', 'dark');
+    const scope = await p.evaluate(() => document.getElementById('preview-light')?.textContent || '');
+    await ctx.close();
+    const miss = names.filter((n) => !new RegExp(`(^|[\\s;{])${n.replace(/[-]/g, '\\-')}\\s*:`).test(scope));
+    if (!names.length) r.fail('styles/dark.css에서 :root[data-theme="dark"] 블록을 찾지 못함');
+    else if (miss.length) r.fail(`다크가 덮는 이름 ${miss.length}개가 미리보기 범위에서 라이트로 다시 선언되지 않음(미리보기에 다크 값이 샘): ${miss.slice(0, 6).join(' · ')} — 라이트 값이 tokens.css · site.css · portal.css의 :root에 있는지, 다크 전용이면 --dk- 이름인지 본다`);
   }
   // 7) 직접 해보기 팝업은 라이트 층에
   {
