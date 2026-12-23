@@ -6,7 +6,7 @@ import type { Draft, Rule } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { docsFor, guideDoc, guideRef, guideRoute, shownDoc } from './guide';
 import { crumbOf } from './nav';
-import { Badge } from '../ds';
+import { Badge, Icon } from '../ds';
 import type { BadgeTone } from '../ds/components/Badge';
 
 export const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
@@ -108,6 +108,17 @@ const ST_TONE: Record<string, BadgeTone> = { ok: 'success', hold: 'warning', ng:
 export const St = ({ c, t }: { c: string; t: string }) => <Badge className={`st-b ${c}`} type="basic" tone={ST_TONE[c] || 'neutral'} label={t} />;
 export const StOf = ({ s }: { s: P.Status }) => <St c={s === 'pub' ? 'ok' : s === 'tmp' ? 'ai' : 'wait'} t={P.STATUS[s] || s} />;
 export const BumpTag = ({ b }: { b?: string }) => (b ? <span className={`bp ${b}`}>{b}</span> : null);
+
+/** Figma 원본을 새 창으로 여는 단추: DS Button base · small 모양에 끝에 바깥 링크(↗) 아이콘.
+ *  12-23 사용자 'figma 이부분 버튼으로 · 피그마로 찾아가는 링크 · 외부창으로 열리는 ↗' (머리 확인 줄의 '✓ Figma' 자리) */
+export function FigmaOpen({ url, label = 'Figma' }: { url: string; label?: string }) {
+  return (
+    <a className="fig-open" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} 원본 열기 (새 창)`} title="Figma 원본을 새 창으로 엽니다">
+      {label}
+      <Icon name="line/external-link" size="var(--button-action-small-icon-size)" />
+    </a>
+  );
+}
 
 export function Check({ on, label }: { on: boolean; label: string }) {
   return (

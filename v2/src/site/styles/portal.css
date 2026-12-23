@@ -67,6 +67,12 @@
 /* ---------- 본문 조각 ---------- */
 .checks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 28px; }
 .checks.sm { margin: 6px 0 0; gap: 4px 10px; }
+/* Figma 원본을 새 창으로 여는 단추 (머리 확인 줄 첫 자리): DS Button base · small 값 그대로 — 높이 28 · 좌우 12 · 모서리 6 · 테두리 gray-400 ·
+   label-14-500 · 아이콘 14 · 사이 4. 끝의 아이콘은 바깥 링크(↗) (12-23 사용자 'figma 이부분 버튼으로 · 외부창으로 열리는 ↗') */
+.fig-open { display: inline-flex; align-items: center; gap: var(--button-action-space-gap); height: var(--button-action-small-size-height); padding: 0 var(--button-action-small-space-padding-x); border-radius: var(--button-action-small-radius); background: var(--button-base-color-bg-default); box-shadow: inset 0 0 0 var(--button-action-border-width) var(--button-base-color-border-default); color: var(--button-base-color-fg-default); font: var(--font-label-14-500); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.fig-open:hover { background: var(--button-base-color-bg-hover); color: var(--button-base-color-fg-hover); }
+.fig-open:active { background: var(--button-base-color-bg-pressed); color: var(--button-base-color-fg-pressed); }
+.fig-open:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
 .ck { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; }
 .checks.sm .ck { font-size: 12px; font-weight: 400; }
 .ck svg { width: 18px; height: 18px; }
@@ -578,7 +584,9 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 
 /* 미리보기 확대 · 축소 */
 .sb-zoomable { position: relative; }
-.sb-zoomable.sb-scroll { overflow: auto; place-items: start; }
+/* 배율이 칸에 맞춘 값보다 크면 스크롤. 가운데 정렬은 그대로 두고(safe: 칸보다 커질 때만 왼쪽 위부터 — 넘친 왼쪽이 잘리지 않게),
+   12-23 사용자 '퍼센트 올리니깐 갑자기 위치가 변경': 예전에는 여기서 start로 바꿔 125%만 눌러도 왼쪽 위로 튀었다. safe를 모르는 브라우저는 start */
+.sb-zoomable.sb-scroll { overflow: auto; place-items: start; place-items: safe center; }
 .sb-zoom { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg-raised); border: 1px solid var(--border); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); font-size: 12px; }
 .sb-zoom button { min-width: 26px; height: 24px; padding: 0 7px; border: 0; border-radius: 7px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
 .sb-zoom button:hover:not(:disabled) { background: var(--bg-subtle); }
@@ -672,6 +680,12 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .cmp-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; }
 /* 너비가 '부모의 100%'인 컴포넌트(ProgressBar · Skeleton 등)가 미리보기에서 0으로 줄지 않게 무대에 기본 너비 */
 .sb-zoomable .sb-stage { min-width: 320px; }
+/* 무대(칸 폭에서 잘림)보다 넓은 컴포넌트는 가운데에서 양쪽으로 넘쳐 왼쪽이 칸 밖으로 잘렸다 → 넘칠 때만 왼쪽부터 (12-23) */
+.sb-zoomable .sb-stage { place-items: start; place-items: safe center; }
+.sb-zoomable .sb-fig { justify-items: start; justify-items: safe center; }
+/* 무대 틀(그림 틀 · Figma 원본과 나란히 틀)이 칸 폭에서 잘리지 않고 그림 폭 그대로 — 넘침이 칸 안 여백까지 포함한 스크롤이 되어
+   확대해도 그림 가운데가 칸 가운데에 온다. 고정 폭 컴포넌트만 해당(글이 줄바꿈되는 칸은 무대 · 컴포넌트가 폭을 정한다) */
+.sb-zoomable > .sb-fig, .sb-zoomable > .sb-zoomwrap, .sb-zoomable .sb-zoomwrap > .sb-fig { min-width: max-content; }
 /* 미리보기 무대 둘(React · Figma 원본)을 같은 배율로: 바깥 틀이 배율을 갖고 안에서 나란히 */
 .sb-zoomwrap { display: grid; grid-auto-flow: column; gap: 24px; align-items: center; justify-items: center; }
 @media (max-width: 700px) { .sb-zoomwrap { grid-auto-flow: row; } }
@@ -1749,7 +1763,8 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 
 /* ========== 컴포넌트 미리보기 = 스튜디오 SB 화면 캔버스 틀 (지침 P-18 들임 · 모서리 · 그림자, 2026-12-22) ==========
    색은 스튜디오와 반대(12-22 사용자 '컬러 캔버스랑 바꿔죠 · 캔버스는 하얀색'): 판(.sb)은 회색(gray-80 · 테두리 없음 · 모서리 20),
-   점 무늬 캔버스는 흰색. 캔버스만 판 끝에서 왼쪽 · 아래 4 들인다.
+   점 무늬 캔버스는 흰색 → 12-23 사용자 '흰색 이상해 회색으로 · 눈이 아파 · bg에 회색끼 좀 더': Anatomy 그림 칸과 같은 연한 회색(bg-neutral-faint = gray-50).
+   판(gray-80)보다는 밝아 캔버스가 그대로 구분된다. 캔버스만 판 끝에서 왼쪽 · 아래 4 들인다.
    오른쪽에 속성 칸이 붙으면 그쪽은 들이지 않고 위 · 아래 오른쪽 모서리 0(속성 칸과 맞닿음), 속성 칸이 없으면 오른쪽도 4 · 둥글게.
    칸: 흰 바탕 위 점 1 · 20 간격(border-neutral-muted — 흰 바탕이라 회색 칸의 strong보다 한 단계 옅게), 윗선 안쪽 그림자(아래 4 · 흐림 6 · 퍼짐 −4 · gray-alpha-8),
    모서리 위 8(radius-medium) · 아래 20(radius-xxlarge, 판 모서리와 같음). 탭 줄 · 속성 칸 · 확대 줄은 그대로.
@@ -1762,7 +1777,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .sb > .sb-body:first-child { padding-top: var(--space-4); }
   .studio-panel .sb-body:not(.sb-code):not(:has(> .sb-controls)) { padding-right: var(--space-4); }
   .studio-panel .sb .sb-canvas {
-    background-color: var(--color-bg-base);
+    background-color: var(--color-bg-neutral-faint);
     background-image: radial-gradient(var(--color-border-neutral-muted) var(--border-width-thin), transparent var(--border-width-thin));
     background-size: var(--space-20) var(--space-20);
     background-position: 0 0;
@@ -1795,7 +1810,8 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 @media (min-width: 861px) {
   .studio-panel .content .gd-dodont > .gd-do { border-color: transparent; background: color-mix(in srgb, var(--color-bg-success-faint) 50%, var(--color-bg-base)); }
   .studio-panel .content .gd-dodont > .gd-dont { border-color: transparent; background: color-mix(in srgb, var(--color-bg-danger-faint) 50%, var(--color-bg-base)); }
-  .studio-panel .content .gd-dodont code.rid { background: var(--color-bg-base); }
+  /* 판정 코드 칩은 흰색이었는데 옅은 색 카드 위에서 튀어 보여(12-23 사용자 '흰색 이상해 회색으로') 표 · 본문의 칩과 같은 회색(Tag basic) */
+  .studio-panel .content .gd-dodont code.rid { background: var(--tag-basic-color-bg-default); }
 }
 
 /* SB 블록 · DS · UX 패턴과 다른 점 (catalog/sb-ds-check.json). 확인용 표시 — 제목 아래 한 줄 + 개발 정보 › 목록 */

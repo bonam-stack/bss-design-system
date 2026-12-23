@@ -9,14 +9,16 @@ import { patterns } from '../data';
 import { docsFor } from '../guide';
 import { GuideEmbed } from './GuidePage';
 import type { Guide } from '../data';
-import { Check, CodeLink, DraftBox, EditBtn, RulesBlock, StOf, Table, fmt } from '../ui';
+import { Check, CodeLink, DraftBox, EditBtn, FigmaOpen, RulesBlock, StOf, Table, figmaUrl, fmt } from '../ui';
 
-/** 제목 아래: ✓ Figma ✓ 사용 가이드 · 상태 */
-export function CompChecks({ c, hasGuide }: { c: { key: string; figmaSyncedAt?: string }; hasGuide: boolean }) {
+/** 제목 아래: [Figma ↗](원본을 새 창으로) ✓ 사용 가이드 · 상태. Figma 노드 주소가 없으면 예전처럼 '✓ Figma' 표시만 */
+export function CompChecks({ c, hasGuide }: { c: { key: string; figmaSyncedAt?: string; figma?: { url?: string; fileKey?: string; nodeId?: string } }; hasGuide: boolean }) {
   const r = P.itemByKey(c.key);
+  const f = c.figma;
+  const url = f?.url || (f?.fileKey && f?.nodeId ? figmaUrl(f.fileKey, f.nodeId) : '');
   return (
     <div className="checks">
-      <Check on label="Figma" />
+      {url ? <FigmaOpen url={url} /> : <Check on label="Figma" />}
       <Check on={hasGuide} label="사용 가이드" />
       {r ? <StOf s={r.status} /> : null}
       {c.figmaSyncedAt ? <span className="muted">Figma 읽음 {fmt(c.figmaSyncedAt)}</span> : null}
