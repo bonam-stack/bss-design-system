@@ -62,7 +62,12 @@ const toField = (v: CalendarValue): DateFieldValue => ({ date: v.start, endDate:
 export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, monthLabel, today, min, max, width, portal, className, style }: DatePickerProps, ref) {
   const [open, setOpenInner] = useState(showCalendar);
   useEffect(() => setOpenInner(showCalendar), [showCalendar]);
+  /** 지금 열림. 같은 값이면 onOpenChange를 다시 부르지 않는다 (Tab으로 달력을 떠날 때 닫기와 포커스가 나가서 닫기가 겹쳐도 한 번만) */
+  const openNow = useRef(open);
+  openNow.current = open;
   const setOpen = (o: boolean) => {
+    if (openNow.current === o) return;
+    openNow.current = o;
     setOpenInner(o);
     onOpenChange?.(o);
   };
@@ -179,8 +184,9 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
           return;
         }
         if (e.defaultPrevented) return;
-        // portal 달력은 body 끝에 있어 Tab이 건너뛴다: 제자리에 그린 것처럼 단추 → 달력 첫 요소 → (마지막 요소에서) 닫고 필드 다음 요소로
-        if (e.key !== 'Tab' || !portal || !cal.current) return;
+        // portal 달력은 body 끝에 있어 Tab이 건너뛴다: 제자리에 그린 것처럼 단추 → 달력 첫 요소 → (마지막 요소에서) 닫고 필드 다음 요소로.
+        // 칸이 가려져 숨긴 달력(hidden)은 건너뛴다 — 기본 Tab으로 다음 요소에 가고 달력은 닫힌다
+        if (e.key !== 'Tab' || !portal || !cal.current || anchor?.hidden) return;
         const t = e.target as HTMLElement;
         const list = tabbables(cal.current);
         if (!e.shiftKey && t === button() && list.length) {
@@ -191,8 +197,8 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
           button()?.focus();
         } else if (!e.shiftKey && cal.current.contains(t) && (t === list[list.length - 1] || !list.length)) {
           e.preventDefault();
-          // 필드 다음 요소로. 포커스를 가두는 창(aria-modal) 안이면 그 안에서 찾고, 창의 끝이면 창의 처음으로
-          const scope = root.current?.closest<HTMLElement>('[aria-modal="true"]') ?? document.body;
+          // 필드 다음 요소로. 포커스를 가두는 창(Modal 등, data-ds-trap) 안이면 그 안에서 찾고, 창의 끝이면 창의 처음으로 (가두지 않는 창은 문서 순서대로)
+          const scope = root.current?.closest<HTMLElement>('[data-ds-trap]') ?? document.body;
           const all = focusables(scope).filter((x) => x.tabIndex >= 0 && !cal.current?.contains(x));
           let last = -1;
           all.forEach((x, i) => root.current?.contains(x) && (last = i));

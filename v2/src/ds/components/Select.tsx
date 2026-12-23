@@ -239,7 +239,7 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
             ...(portal && anchor
               ? { position: 'fixed', top: anchor.y, left: anchor.x, width: anchor.width, zIndex: LAYER_Z + 1, ...(anchor.hidden ? { visibility: 'hidden' } : null) }
               : anchor?.side === 'top'
-                ? { position: 'absolute', bottom: anchor.bottom - anchor.boxTop, left: 0, right: 0, zIndex: 10 }
+                ? { position: 'absolute', bottom: anchor.lift, left: 0, right: 0, zIndex: 10 }
                 : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
             display: 'flex',
             ...(anchor?.side === 'top' ? { marginBottom: tok('select-list-space-offset') } : { marginTop: tok('select-list-space-offset') }),

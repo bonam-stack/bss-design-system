@@ -158,8 +158,10 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
       move(fmt(addDays(d, step[e.key])), step[e.key] < 0 ? -1 : 1);
     } else if (e.key === 'PageUp' || e.key === 'PageDown') {
       e.preventDefault();
-      // 옮긴 달의 같은 날이 막혔으면 지금 날 쪽으로
-      move(fmt(new Date(d.getFullYear(), d.getMonth() + (e.key === 'PageUp' ? -1 : 1), d.getDate())), e.key === 'PageUp' ? 1 : -1);
+      // 옮긴 달의 같은 날로 (그 달에 없는 날이면 그 달 마지막 날: 10.31 → 9.30). 막혔으면 지금 날 쪽으로
+      const dm = e.key === 'PageUp' ? -1 : 1;
+      const end = new Date(d.getFullYear(), d.getMonth() + dm + 1, 0).getDate();
+      move(fmt(new Date(d.getFullYear(), d.getMonth() + dm, Math.min(d.getDate(), end))), e.key === 'PageUp' ? 1 : -1);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
       move(fmt(addDays(d, e.key === 'Home' ? -d.getDay() : 6 - d.getDay())), e.key === 'Home' ? 1 : -1);

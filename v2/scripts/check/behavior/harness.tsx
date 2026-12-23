@@ -1,7 +1,7 @@
 // 동작 검사 화면: 빌드한 @bss/ds 묶음(v2/package/dist)을 그대로 가져와 장면(scenario)마다 그린다.
 // behavior.mjs가 esbuild로 묶어 브라우저에 올리고, Playwright로 실제 클릭 · 키보드를 보내 결과를 본다.
 import { Component, StrictMode, useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
 import * as DS from '../../../package/dist/index.js';
@@ -203,7 +203,67 @@ function ModalPop() {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, modalPop: () => <ModalPop /> };
+/** 칸에 붙어 뜨는 목록 · 달력 3: 위로 뒤집힌 dateTime 달력의 시간 목록 · 자르는 상자 맨 위 제자리 목록 · CSS zoom · 가려져 숨긴 달력의 Tab · onOpenChange 한 번 · PageUp */
+function Anchored3() {
+  return (
+    <div style={{ position: 'relative', height: 1200 }}>
+      <button id="a3-before">앞</button>
+      <div id="tt" style={{ position: 'fixed', left: 20, top: 600 }}>
+        <DS.DatePicker portal mode="dateTime" showCalendar={false} today="2026.10.08" monthLabel="2026.10" />
+      </div>
+      <div id="clipsel" style={{ position: 'fixed', left: 520, top: 'calc(100% - 120px)', width: 240, height: 400, overflow: 'hidden' }}>
+        <DS.Select options={['A', 'B', 'C', 'D', 'E', 'F', 'G']} />
+      </div>
+      <div style={{ position: 'fixed', left: 820, bottom: 16 }}>
+        <div id="zoomsel" style={{ zoom: 2 } as CSSProperties}>
+          <DS.Select width={120} options={['A', 'B', 'C', 'D', 'E']} />
+        </div>
+      </div>
+      <div id="hidbox" style={{ position: 'absolute', left: 20, top: 40, width: 360, height: 120, overflow: 'auto' }}>
+        <div style={{ height: 480, paddingTop: 8 }}>
+          <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" onOpenChange={(o: boolean) => push(`oc:${o}`)} />
+        </div>
+      </div>
+      <button id="hid-after">뒤</button>
+      <div id="pg" style={{ position: 'absolute', left: 420, top: 40 }}>
+        <DS.Calendar monthLabel="2026.10" today="2026.10.31" showTime={false} />
+      </div>
+    </div>
+  );
+}
+
+/** 모달 끝 요소가 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 (가리키는 것이 모달 안이면 모달이 가둔다) */
+function ModalEnd({ last }: { last: 'sel' | 'acc' }) {
+  return (
+    <>
+      <button id="me-before">앞</button>
+      <DS.Modal
+        id="me"
+        open
+        portal
+        title="창"
+        showAction={false}
+        content={
+          <div style={{ padding: 8 }}>
+            <input id="me-first" />
+            {last === 'sel' ? (
+              <DS.Select id="me-sel" options={['A', 'B', 'C']} />
+            ) : (
+              <div id="me-acc">
+                <DS.Accordion title="펼침" listState="expanded">
+                  <div style={{ height: 40 }}>내용</div>
+                </DS.Accordion>
+              </div>
+            )}
+          </div>
+        }
+      />
+      <button id="me-after">뒤</button>
+    </>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

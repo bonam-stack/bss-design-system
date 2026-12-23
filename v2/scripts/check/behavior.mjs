@@ -313,6 +313,96 @@ export default async function behavior(_url, b) {
       for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력을 열다 오류${tag}: ${e}`);
     }
 
+    // ---------- 칸에 붙어 뜨는 목록 · 달력 3 ----------
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await mount('anchored3');
+    // 위로 뒤집힌 dateTime 달력: 시간 목록을 열고(달력 아래로 넘침) 굴리거나 창 크기가 바뀌어도 달력은 칸에 붙어 있다 (목록 넘침으로 높이를 부풀려 뛰지 않게)
+    await page.click('#tt [data-part="calendarButton"]');
+    await page.waitForSelector(CAL);
+    await page.waitForTimeout(100);
+    const ttBox = await rect('#tt [data-part="controlGroup"]');
+    const tt0 = await rect(CAL);
+    await page.click(`${CAL} [aria-haspopup="listbox"]`);
+    await page.waitForSelector(`${CAL} [role="listbox"]`);
+    await page.evaluate((c) => {
+      const ul = document.querySelector(`${c} [role="listbox"]`);
+      if (ul) ul.scrollTop = 120;
+      window.dispatchEvent(new Event('resize'));
+    }, CAL);
+    await page.waitForTimeout(150);
+    const tt1 = await rect(CAL);
+    expect(tt0 && tt1 && ttBox && tt0.bottom <= ttBox.top + 1 && Math.abs(tt1.bottom - tt0.bottom) <= 1, `DatePicker portal: 위로 뒤집힌 달력이 시간 목록을 열고 굴리면 칸에서 떨어짐 (달력 아래 ${tt0 && tt0.bottom} → ${tt1 && tt1.bottom} · 칸 위 ${ttBox && ttBox.top})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Escape');
+    await calGone();
+    // 넘침을 자르는 상자 맨 위의 제자리 Select: 상자 밖(위)으로 뒤집어 잘리지 않고 아래로 연다
+    await page.click('#clipsel [aria-haspopup="listbox"]');
+    await page.waitForSelector('#clipsel [role="listbox"]');
+    const cbx = await rect('#clipsel [data-part="selectBox"]');
+    const clst = await rect('#clipsel [data-part="list"]');
+    expect(cbx && clst && clst.top >= cbx.bottom - 1, `Select 제자리: 넘침을 자르는 상자 맨 위에서 연 목록이 상자 밖(위)으로 뒤집혀 잘림 (목록 위 ${clst && clst.top} · 칸 아래 ${cbx && cbx.bottom})`);
+    await page.keyboard.press('Escape');
+    // CSS zoom 2 안의 제자리 Select: 위로 뒤집은 목록이 칸 위 8px(4px × 2)
+    await page.click('#zoomsel [aria-haspopup="listbox"]');
+    await page.waitForSelector('#zoomsel [role="listbox"]');
+    const zb = await rect('#zoomsel [data-part="selectBox"]');
+    const zl = await rect('#zoomsel [data-part="list"]');
+    expect(zb && zl && Math.abs(zb.top - 8 - zl.bottom) <= 1.5, `Select 제자리(CSS zoom 2): 위로 뒤집은 목록이 칸 위 8px(4px × 2)에 있지 않음 (목록 아래 ${zl && zl.bottom} · 칸 위 ${zb && zb.top})`);
+    await page.keyboard.press('Escape');
+    // 스크롤 상자에 가려 숨긴 달력: 포커스는 달력 단추로, 거기서 Tab은 다음 요소로 가고 달력은 닫힌다 (Tab을 삼키지 않는다)
+    await page.focus('#hidbox [data-part="calendarButton"]');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector(CAL);
+    await page.waitForTimeout(50);
+    await page.evaluate(() => (document.getElementById('hidbox').scrollTop = 300));
+    await page.waitForTimeout(150);
+    const hp = await part();
+    expect(hp === 'calendarButton', `DatePicker portal: 칸이 스크롤 상자에 가려지면 달력 안 포커스는 달력 단추로 가야 함 (${hp})`);
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(100);
+    const hn = await part();
+    expect(hn !== 'calendarButton' && (await calGone()), `DatePicker portal: 숨긴 달력의 단추에서 Tab이 막힘 (${hn})`);
+    if (await page.$(CAL)) {
+      await page.keyboard.press('Escape');
+      await calGone();
+    }
+    // 달력 끝에서 Tab으로 떠나도 onOpenChange(false)는 한 번만
+    await page.evaluate(() => (document.getElementById('hidbox').scrollTop = 0));
+    await page.waitForTimeout(50);
+    const ocBefore = (await log()).filter((l) => l === 'oc:false').length;
+    await page.focus('#hidbox [data-part="calendarButton"]');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector(CAL);
+    await page.waitForTimeout(50);
+    for (let i = 0; i < 60 && (await inside(CAL)); i++) await page.keyboard.press('Tab');
+    await calGone();
+    const ocN = (await log()).filter((l) => l === 'oc:false').length - ocBefore;
+    expect(ocN === 1, `DatePicker: 달력 끝에서 Tab으로 떠날 때 onOpenChange(false)가 ${ocN}번 불림 (한 번이어야 함)`);
+    // 달력 PageUp · PageDown: 옮긴 달에 없는 날(31일)이면 그 달 마지막 날
+    await page.focus('#pg [data-date="2026.10.31"]');
+    await page.keyboard.press('PageUp');
+    await page.waitForTimeout(100);
+    const pu = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
+    await page.keyboard.press('PageDown');
+    await page.waitForTimeout(100);
+    const pd = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
+    expect(pu === '2026.09.30' && pd === '2026.10.30', `Calendar: 10.31에서 PageUp → 9.30, 다시 PageDown → 10.30이어야 함 (${pu} → ${pd})`);
+    for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 3에서 오류: ${e}`);
+
+    // ---------- 모달 끝이 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 ----------
+    for (const [scene, what] of [['modalEndSel', '열린 제자리 Select'], ['modalEndAcc', '펼친 Accordion 머리']]) {
+      await mount(scene);
+      await page.waitForSelector('#me');
+      if (scene === 'modalEndSel') {
+        await page.click('#me-sel');
+        await page.waitForSelector('[role="listbox"]');
+      } else await page.focus('#me-acc button[aria-expanded="true"]');
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(100);
+      expect(await inside('#me'), `Modal: 마지막 요소가 ${what}일 때 Tab이 모달 밖으로 나감 (${await active()})`);
+    }
+
     // ---------- 모달 안의 목록 · 달력: 처리된 Esc는 모달을 닫지 않음 · 모달 끝 portal 달력의 Tab은 모달 안에 ----------
     await mount('modalPop');
     for (const id of ['mp-sel', 'mp-sel-p']) {
