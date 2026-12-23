@@ -1,12 +1,12 @@
 // SB 블록 문서의 인터랙션 정책 · 필수값 설정 (03 Guidelines) · 컴포넌트 키 · block.json 받기 (04 개발 정보)
-// 데이터는 blockspec.ts (디스크립션 원문을 나눔 · catalog/sb-keys.json)
+// 데이터는 blockjson.ts (디스크립션 원문을 나눔 · catalog/sb-keys.json)
 import { useEffect, useState } from 'react';
 import { Badge, Button } from '../../ds';
 import { CodeLink, CopyBtn, download, toast } from '../ui';
 import { loadDescriptions } from './data';
 import type { SbDescRow } from './data';
-import { blockJson, interactionsOf, loadKeys, requiredOf } from './blockspec';
-import type { SbKeyComp, SbKeys, SbRequiredKind } from './blockspec';
+import { blockJson, interactionsOf, loadKeys, requiredOf } from './blockjson';
+import type { SbKeyComp, SbKeys, SbRequiredKind } from './blockjson';
 
 function useRows(id: string) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);

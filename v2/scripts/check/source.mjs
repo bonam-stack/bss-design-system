@@ -93,5 +93,19 @@ export default function source() {
       }
     }
   }
+  // 맥은 파일 이름의 대소문자를 가리지 않는다. 한 폴더에 확장자를 뺀 이름이 대소문자만 다른 파일 · 폴더가 있으면(BlockSpec.tsx · blockspec.ts)
+  // '../sbp/BlockSpec'이 맥에서만 blockspec.ts로 풀려 화면 전체가 하얗게 나온다(12-23). 리눅스 · CI에서는 드러나지 않으므로 이름으로 막는다.
+  const caseWalk = (d) => {
+    const seen = new Map();
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) caseWalk(d + '/' + f.name);
+      const stem = f.isDirectory() ? f.name : f.name.replace(/\..*$/, '');
+      const k = stem.toLowerCase();
+      if (seen.has(k) && seen.get(k) !== stem) r.fail(`${d.slice(V2.length)}: ${seen.get(k)} · ${stem} — 이름이 대소문자만 다름 (맥에서는 가져오기가 엉뚱한 파일로 풀려 화면이 하얗게 나옴, 이름을 바꿀 것)`);
+      else seen.set(k, stem);
+    }
+  };
+  caseWalk(V2 + 'src');
+  caseWalk(V2 + 'scripts');
   return r.done();
 }
