@@ -15,12 +15,17 @@ git checkout -- package-lock.json 2>/dev/null
 git pull --ff-only || echo "!! git pull 실패: 이 폴더에서 직접 고친 파일이 있으면 받기가 멈춥니다 (git status로 확인)"
 npm install --no-audit --no-fund
 
-# 어제 켜 둔 서버가 있으면 끄고 새로 켠다
-PIDS=$(lsof -ti tcp:$PORT)
+# 어제 켜 둔 서버가 있으면 끄고 새로 켠다. 켜는 동안에는 1분 받기(sync.sh)가 서버를 하나 더 켜지 않게 표시해 둔다.
+# 끌 때는 5173을 '여는' 서버만 고른다 (LISTEN 없이 고르면 5173에 붙어 있는 브라우저까지 꺼진다).
+# --force: 패키지 미리 묶음(node_modules/.vite)을 새로 만든다. 묶음이 꼬이면 화면이 하얗게 나온다(Outdated Optimize Dep).
+LOCK="$HOME/Library/Caches/bss-portal-v2.starting"
+mkdir -p "$(dirname "$LOCK")" && touch "$LOCK"
+PIDS=$(lsof -ti tcp:$PORT -sTCP:LISTEN)
 [ -n "$PIDS" ] && kill $PIDS && sleep 1
-nohup npm run dev:v2 -- --port $PORT --strictPort >> "$LOG" 2>&1 &
+nohup npm run dev:v2 -- --port $PORT --strictPort --force >> "$LOG" 2>&1 &
 
 # 서버가 뜰 때까지 기다렸다가 브라우저로 연다
 for i in $(seq 1 60); do curl -s -o /dev/null "$URL" && break; sleep 1; done
+rm -f "$LOCK"
 open "$URL"
 echo "=== 열었어요: $URL"
