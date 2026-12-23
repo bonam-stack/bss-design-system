@@ -1,9 +1,10 @@
 // 블록 사용 현황: 블록 페이지에는 숫자 요약과 최근 몇 개만, 전체는 검색 · 필터가 있는 창에서 본다.
 // 값은 SB Studio가 배포된 SB에서 역조인해 주는 데이터(catalog/usage.json). 쓰이는 곳이 수백 개여도 페이지가 길어지지 않게 한다.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import * as P from '../portal/store';
 import type { Usage } from '../portal/store';
 import { usage } from '../data';
+import { usePvWindow } from './DraftPreview';
 
 const ver = (v: string) => v.split('.').map(Number);
 /** 운영 버전보다 MAJOR · MINOR가 낮은 기반 버전 = 다시 확인할 후보 */
@@ -19,16 +20,7 @@ function UsageWindow({ list, onClose }: { list: Usage[]; onClose: () => void }) 
   const [dom, setDom] = useState('');
   const [v, setV] = useState('');
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    box.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
+  const backdrop = usePvWindow(box, onClose);
   const cur = P.version();
   const doms = [...new Set(list.map((u) => u.domain))];
   const vers = [...new Set(list.map((u) => u.deployed))].sort((a, b) => (ver(b) > ver(a) ? 1 : -1));
@@ -41,8 +33,8 @@ function UsageWindow({ list, onClose }: { list: Usage[]; onClose: () => void }) 
     return [...m].sort((a, b) => b[1].length - a[1].length);
   }, [L]);
   return (
-    <div className="pv-overlay" onClick={onClose}>
-      <div className="pv-win" role="dialog" aria-modal="true" aria-label="사용 현황 전체" tabIndex={-1} ref={box} onClick={(e) => e.stopPropagation()}>
+    <div className="pv-overlay" {...backdrop}>
+      <div className="pv-win" role="dialog" aria-modal="true" aria-label="사용 현황 전체" tabIndex={-1} ref={box}>
         <div className="pv-bar">
           <span className="pv-dots" aria-hidden="true">
             <i />

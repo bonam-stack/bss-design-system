@@ -762,6 +762,10 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
   const [sel, setSel] = useState<string | null>(null);
   const body = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLElement>(null);
+  // 포커스: 단추로 열면 창으로 옮기고, 닫을 때 포커스가 창 안(또는 어디에도 없음)이면 연 단추로 돌려준다 — 창이 숨으며 포커스를 잃지 않게
+  const fab = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const focusTo = useRef<'win' | 'back' | null>(null);
   const [win, setWin] = useState<Win | null>(winSaved);
   // 고른 적이 없으면 오른쪽에 붙여 연다: 떠 있는 창은 넓은 화면에서도 미리보기 오른쪽(표 끝 열 · 버튼)을 가린다. 붙이면 본문이 그 폭만큼 비켜 가려지는 곳이 없다
   const [dock, setDockState] = useState(() => (lsGet(MODE_KEY) ?? 'dock') === 'dock');
@@ -877,9 +881,32 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       /* 저장 못 해도 지금 화면에는 적용 */
     }
   };
+  /** 단추(떠 있는 '디스크립션' · 머리 줄 '열기')로 열기: 창으로 포커스 */
+  const openFromButton = () => {
+    const a = document.activeElement;
+    opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
+    focusTo.current = 'win';
+    setOpen(true);
+  };
+  /** 닫기(× · Esc): 포커스가 창 안이거나 어디에도 없으면 연 단추로(없어졌으면 떠 있는 '디스크립션' 단추로) */
+  const close = () => {
+    const a = document.activeElement;
+    if (!a || a === document.body || box.current?.contains(a)) focusTo.current = 'back';
+    setOpen(false);
+  };
+  useEffect(() => {
+    const to = focusTo.current;
+    focusTo.current = null;
+    if (to === 'win' && open) box.current?.focus();
+    else if (to === 'back' && !open) {
+      const o = opener.current;
+      (o?.isConnected && o.getClientRects().length ? o : fab.current)?.focus();
+    }
+  }, [open]);
   useEffect(() => {
     if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // 직접 해보기 목록 · 계정 팝업 등이 먼저 처리한 Esc(defaultPrevented)는 그것만 닫는다
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && !e.defaultPrevented && close();
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   });
@@ -897,7 +924,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
     };
     window.addEventListener('sbp-pick', on);
     // 머리 정보 줄의 디스크립션 '열기'
-    const open = () => setOpen(true);
+    const open = () => openFromButton();
     window.addEventListener('sbp-desc', open);
     return () => {
       window.removeEventListener('sbp-pick', on);
@@ -913,7 +940,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
     <>
       {/* 디스크립션 열기: 화면 오른쪽 아래에 떠 있는 버튼 (창이 열리면 숨김, 닫기는 창 머리의 X) */}
       {open ? null : (
-        <button type="button" className="sbp-desc-fab" aria-expanded={false} aria-controls="sbp-desc-drawer" onClick={() => setOpen(true)} title="디스크립션 열기">
+        <button ref={fab} type="button" className="sbp-desc-fab" aria-expanded={false} aria-controls="sbp-desc-drawer" onClick={openFromButton} title="디스크립션 열기">
           <Icon name="line/side-panel" size={16} />
           디스크립션
         </button>
@@ -921,6 +948,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       <aside
         id="sbp-desc-drawer"
         ref={box}
+        tabIndex={-1}
         className={`sbp-drawer${open ? ' open' : ''}${dock ? ' docked' : ''}${snap ? ' snap' : ''}`}
         aria-label="디스크립션"
         hidden={!open}
@@ -940,7 +968,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
               <path d="M6 2.5h4M6.8 2.5v3.7L4.8 8.6v1h6.4v-1L9.2 6.2V2.5M8 9.6v3.9" />
             </svg>
           </button>
-          <Button className="sbp-x" type="iconPlain" size="large" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={() => setOpen(false)} />
+          <Button className="sbp-x" type="iconPlain" size="large" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={close} />
         </div>
         <div className="sbp-drawer-body" ref={body}>
           {/* 기준 자료 상자(시안 Y-55 ①: 회색 면 · 제목. 건수(N행)는 쓸모없어 뺌 — 12-22 사용자) · 그 아래 오른쪽 끝 '번호 표시' 스위치(Y-55 ②: 글 → 스위치) */}

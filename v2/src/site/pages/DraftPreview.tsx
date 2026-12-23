@@ -1,6 +1,8 @@
 // 초안 미리보기 창: 배포 전에 바뀐 것을 새 창처럼 띄워 본다. 관리자 배포 · 내 변경에서 연다.
 // 코드 · 새 컴포넌트는 실제로 그려 보고, 토큰은 견본, 글 · 규칙은 바뀌기 전 → 후로 보여 준다.
 import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent, RefObject } from 'react';
+import { useFocusManager, useScrollLock } from '../../ds/parts/Layer';
 import * as P from '../portal/store';
 import type { Draft } from '../portal/store';
 import { compile, pascal, repoSource } from '../live';
@@ -131,23 +133,42 @@ function Body({ d }: { d: Draft }) {
   );
 }
 
+/**
+ * 미리보기 창(.pv-overlay · .pv-win) 공통: 창 안에 포커스를 가두고(Tab이 뒤 화면으로 빠지지 않게) 닫으면 연 단추로 돌려준다 · 뒤 화면 스크롤 막기 ·
+ * Esc로 닫기(창 안 목록 등이 먼저 처리한 Esc는 두고). 돌려주는 값은 뒤 배경에 건다: 배경에서 누르고 뗐을 때만 닫는다(창 안에서 끌다 밖에서 뗀 것은 그대로).
+ * GNB보다 위에 뜨는 것은 CSS(portal.css .pv-overlay: 창이 열린 동안 .studio-panel 층을 GNB 위로)
+ */
+export function usePvWindow(box: RefObject<HTMLDivElement>, onClose: () => void) {
+  useFocusManager(box, { active: true, trap: true, restore: true, focusOnOpen: true, initialFocus: box });
+  useScrollLock(true);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      e.preventDefault();
+      close.current();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+  const down = useRef<EventTarget | null>(null);
+  return {
+    onMouseDown: (e: MouseEvent) => {
+      down.current = e.target;
+    },
+    onClick: (e: MouseEvent) => {
+      if (e.target === e.currentTarget && down.current === e.currentTarget) close.current();
+    },
+  };
+}
+
 export function DraftPreview({ d, onClose }: { d: Draft; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-      prev?.focus();
-    };
-  }, [onClose]);
+  const backdrop = usePvWindow(box, onClose);
   return (
-    <div className="pv-overlay" onClick={onClose}>
-      <div className="pv-win" role="dialog" aria-modal="true" aria-label={`${d.id} 미리보기`} tabIndex={-1} ref={box} onClick={(e) => e.stopPropagation()}>
+    <div className="pv-overlay" {...backdrop}>
+      <div className="pv-win" role="dialog" aria-modal="true" aria-label={`${d.id} 미리보기`} tabIndex={-1} ref={box}>
         <div className="pv-bar">
           <span className="pv-dots" aria-hidden="true">
             <i />

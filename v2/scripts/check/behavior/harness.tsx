@@ -1,6 +1,6 @@
 // 동작 검사 화면: 빌드한 @bss/ds 묶음(v2/package/dist)을 그대로 가져와 장면(scenario)마다 그린다.
 // behavior.mjs가 esbuild로 묶어 브라우저에 올리고, Playwright로 실제 클릭 · 키보드를 보내 결과를 본다.
-import { Component, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
@@ -125,7 +125,31 @@ function Moves() {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups /> };
+/** 트리거에 붙어 뜨는 목록 · 달력(portal): 화면 아래쪽이면 위로 뒤집기 · 달력 포커스 · Esc · 처리한 Esc 표시(defaultPrevented) */
+function Anchored() {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && push(`esc:${e.defaultPrevented}`);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+  return (
+    <>
+      <input id="a-before" />
+      <div id="dp-top" style={{ position: 'fixed', left: 20, top: 8 }}>
+        <DS.DatePicker portal showCalendar={false} mode="dateTime" today="2026.10.08" monthLabel="2026.10" />
+      </div>
+      <div id="dp-low" style={{ position: 'fixed', left: 20, bottom: 8 }}>
+        <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" />
+      </div>
+      <div id="sel-low" style={{ position: 'fixed', left: 480, bottom: 8 }}>
+        <DS.Select portal options={['A', 'B', 'C', 'D', 'E']} />
+      </div>
+      <input id="a-after" />
+    </>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

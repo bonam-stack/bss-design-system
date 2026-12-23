@@ -151,7 +151,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(listBox, open && !(portal && outer), false);
-  const anchor = useAnchorRect(root, p.mounted && !!portal);
+  // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에)
+  const anchor = useAnchorRect(root, p.mounted && !!portal, listBox);
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
@@ -225,16 +226,16 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
         </button>
       </FieldFrame>
       {p.mounted && (!portal || anchor) ? (
-        // 목록은 필드(라벨 · 칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor)
+        // 목록은 필드(라벨 · 칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor). portal이면 아래 자리가 모자랄 때 위로 뒤집는다
         <Layer portal={portal}>
         <div
           ref={listBox}
           data-part="list"
           data-ds-layer={portal ? '' : undefined}
           style={{
-            ...(portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, width: anchor.width, zIndex: LAYER_Z + 1 } : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
+            ...(portal && anchor ? { position: 'fixed', top: anchor.y, left: anchor.x, width: anchor.width, zIndex: LAYER_Z + 1 } : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
             display: 'flex',
-            marginTop: tok('select-list-space-offset'),
+            ...(portal && anchor?.side === 'top' ? { marginBottom: tok('select-list-space-offset') } : { marginTop: tok('select-list-space-offset') }),
             padding: `${tok('select-list-space-padding-y')} ${tok('select-list-space-padding-x')}`,
             borderRadius: tok('select-list-radius'),
             background: tok('select-list-color-bg-default'),

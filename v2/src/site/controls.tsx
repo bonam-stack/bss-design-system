@@ -68,7 +68,10 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
     if (!open) return;
     search.current?.focus();
     const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false);
+      if (e instanceof KeyboardEvent ? e.key !== 'Escape' : box.current?.contains(e.target as Node)) return;
+      // 처리한 Esc는 표시해 둔다: 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
+      if (e instanceof KeyboardEvent) e.preventDefault();
+      setOpen(false);
     };
     document.addEventListener('mousedown', close);
     document.addEventListener('keydown', close);

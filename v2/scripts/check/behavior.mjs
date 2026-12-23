@@ -1,5 +1,6 @@
 // 동작 검사: 빌드한 @bss/ds 묶음(v2/package/dist)을 실제 브라우저에서 클릭 · 키보드로 움직여 본다.
-// ref 전달 · 글꼴(포털과 같은 Pretendard) · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록.
+// ref 전달 · 글꼴(포털과 같은 Pretendard) · 사용자 핸들러 합치기 · 클릭 · 입력 · 키보드 · 팝업(portal · 포커스 가두기 · Esc · 포커스 복귀 · 배경 클릭) · 팝업 안 Select 목록
+// · 트리거에 붙어 뜨는 목록 · 달력(아래 자리가 모자라면 위로, 달력 포커스 · Esc · 단추로 복귀, 처리한 Esc 표시).
 // 먼저 npm run build:ds (npm run build에 들어 있다)
 import { existsSync, readFileSync } from 'node:fs';
 import { V2, readJson, report } from './lib.mjs';
@@ -190,6 +191,63 @@ export default async function behavior(_url, b) {
     await page.click('#panel [aria-label="Close"], #panel .ds-side-panel__close');
     await page.waitForTimeout(50);
     expect((await log()).includes('panel-close') && !(await page.$('#panel')), 'SidePanel: 닫기 버튼으로 닫히지 않음');
+
+    // ---------- 트리거에 붙어 뜨는 목록 · 달력 (portal) ----------
+    await mount('anchored');
+    const rect = (sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight }; }, sel);
+    const part = () => page.evaluate(() => document.activeElement?.getAttribute('data-part') || (document.activeElement?.hasAttribute('data-date') ? 'date' : document.activeElement?.id || document.activeElement?.tagName));
+    const CAL = '[data-part="calendarLayer"]';
+    const calGone = () => page.waitForSelector(CAL, { state: 'detached', timeout: 3000 }).then(() => true, () => false);
+    // 화면 아래쪽 DatePicker: 마우스로 열면 위로 뒤집혀 화면 안 · 포커스가 달력 안 · Esc로 닫으면 달력 단추로
+    await page.click('#dp-low [data-part="calendarButton"]');
+    await page.waitForSelector(CAL);
+    const cl = await rect(CAL);
+    const fl = await rect('#dp-low');
+    expect(cl && cl.top >= 0 && cl.bottom <= cl.vh && cl.bottom <= fl.top + 1, `DatePicker portal: 화면 아래쪽에서 연 달력이 위로 뒤집혀 화면 안에 있지 않음 (달력 ${JSON.stringify(cl)} · 필드 위 ${fl && fl.top})`);
+    expect(await inside(CAL), `DatePicker: 달력 단추를 마우스로 눌러 열면 포커스가 달력 안이어야 함 (Esc가 먹게, 지금 ${await part()})`);
+    await page.keyboard.press('Escape');
+    expect(await calGone(), 'DatePicker: 마우스로 연 달력이 Esc로 닫히지 않음');
+    expect((await part()) === 'calendarButton', `DatePicker: Esc로 닫으면 포커스가 달력 단추로 돌아와야 함 (${await part()})`);
+    // 키보드로 열면 날짜 칸으로 · Shift+Tab은 단추로(열린 채) · 달력 끝 요소의 Tab은 닫고 필드 다음 요소로
+    await page.keyboard.press('Enter');
+    await page.waitForSelector(CAL);
+    await page.waitForTimeout(50);
+    expect((await part()) === 'date', `DatePicker: 키보드로 열면 포커스가 날짜 칸(고른 날 → 오늘 → 1일)이어야 함 (${await part()})`);
+    await page.focus('#dp-low [data-part="calendarButton"]');
+    await page.keyboard.press('Tab');
+    expect(await inside(CAL), `DatePicker portal: 열린 달력의 단추에서 Tab을 누르면 달력 안으로 가야 함 (body 끝에 있어 건너뜀, ${await part()})`);
+    await page.keyboard.press('Shift+Tab');
+    expect((await part()) === 'calendarButton' && !!(await rect(CAL)), `DatePicker portal: 달력 첫 요소에서 Shift+Tab → 달력 단추(달력은 열린 채)여야 함 (${await part()})`);
+    await page.keyboard.press('Tab');
+    for (let i = 0; i < 60 && (await rect(CAL)); i++) await page.keyboard.press('Tab');
+    expect(await calGone(), 'DatePicker portal: 달력 끝 요소에서 Tab을 누르면 닫혀야 함');
+    expect(!(await inside(CAL)) && (await part()) !== 'BODY', `DatePicker portal: 달력 끝에서 Tab → 필드 다음 요소로 가야 함 (${await part()})`);
+    // 포커스가 필드 · 달력 밖으로 나가면 닫힌다
+    await page.click('#dp-low [data-part="calendarButton"]');
+    await page.waitForSelector(CAL);
+    await page.focus('#a-before');
+    expect(await calGone(), 'DatePicker: 포커스가 다른 칸으로 가도 달력이 열린 채 남음');
+    // 화면 위쪽 DatePicker는 아래로 · 달력 안 시간 목록의 Esc는 목록만 닫는다
+    await page.click('#dp-top [data-part="calendarButton"]');
+    await page.waitForSelector(CAL);
+    const ct = await rect(CAL);
+    const ft = await rect('#dp-top');
+    expect(ct && ct.top >= ft.bottom - 1, `DatePicker portal: 화면 위쪽에서는 달력이 필드 아래에 떠야 함 (달력 위 ${ct && ct.top} · 필드 아래 ${ft && ft.bottom})`);
+    await page.click(`${CAL} [aria-haspopup="listbox"]`);
+    await page.waitForSelector(`${CAL} [role="listbox"]`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+    expect(!(await page.isVisible(`${CAL} [role="listbox"]`)) && !!(await rect(CAL)), 'DatePicker: 달력 안 시간 목록을 Esc로 닫으면 달력은 열린 채여야 함');
+    await page.keyboard.press('Escape');
+    expect(await calGone(), 'DatePicker: 시간 목록을 닫은 뒤 Esc로 달력이 닫히지 않음');
+    // 화면 아래쪽 Select(portal): 목록이 위로 뒤집혀 화면 안 · 목록을 닫은 Esc는 처리했다고 표시(바깥 Esc 처리가 함께 닫지 않게)
+    await page.click('#sel-low [aria-haspopup="listbox"]');
+    await page.waitForSelector('[data-part="list"]');
+    const ll = await rect('[data-part="list"]');
+    const sl = await rect('#sel-low');
+    expect(ll && ll.top >= 0 && ll.bottom <= ll.vh && ll.bottom <= sl.top + 1, `Select portal: 화면 아래쪽에서 연 목록이 위로 뒤집혀 화면 안에 있지 않음 (목록 ${JSON.stringify(ll)} · 칸 위 ${sl && sl.top})`);
+    await page.keyboard.press('Escape');
+    expect((await log()).includes('esc:true'), `Select: 목록을 닫은 Esc에 preventDefault가 없음 (바깥 창의 Esc 처리가 함께 닫힘, ${(await log()).filter((x) => x.startsWith('esc')).join(' · ')})`);
 
     // ---------- 인터랙션 토큰: 묶음의 styles.css만으로 전환이 걸리고, 동작 줄이기에서는 0초 ----------
     await mount('refs');

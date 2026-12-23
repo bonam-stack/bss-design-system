@@ -57,6 +57,9 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
     }
     const onKey = (e: KeyboardEvent) => {
       if (!trap || e.key !== 'Tab') return;
+      const cur = document.activeElement;
+      // 팝업 위에 뜬 다른 레이어(portal로 띄운 달력 등) 안의 Tab은 그 레이어가 처리한다
+      if (cur instanceof Element && !root.contains(cur) && cur.closest('[data-ds-layer]')) return;
       const list = focusables(root);
       if (!list.length) {
         e.preventDefault();
@@ -64,7 +67,6 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
       }
       const first = list[0];
       const end = list[list.length - 1];
-      const cur = document.activeElement;
       if (e.shiftKey && (cur === first || !root.contains(cur))) {
         e.preventDefault();
         end.focus();
@@ -189,28 +191,78 @@ export function useLayer<E extends HTMLElement>(
   return { mounted: presence.mounted, presence, fade: fadeLarge(presence), ref: merged, floating, frame };
 }
 
+/** 트리거에 붙어 뜨는 목록 · 달력의 자리 (화면 좌표) */
+export interface AnchorPlace {
+  /** 트리거의 위 · 아래 · 왼쪽 끝과 폭 */
+  top: number;
+  bottom: number;
+  left: number;
+  width: number;
+  /** 팝업을 둔 쪽: 아래 자리가 모자라고 위에 들어가거나 위가 더 넓으면 'top' (트리거와의 간격은 그쪽에 둔다) */
+  side: 'bottom' | 'top';
+  /** 팝업의 위 · 왼쪽 끝(position: fixed). 위아래 · 오른쪽 모두 모자라면 화면 안으로 밀어 넣은 값 */
+  y: number;
+  x: number;
+}
+
 /**
  * 트리거 아래에 뜨는 목록 · 달력을 화면 위 레이어로 띄울 때의 자리 (트리거의 화면 좌표, 스크롤 · 창 크기 변화를 따라간다).
- * active가 아니면 null. 모달처럼 넘침을 자르는 상자 안에서도 목록이 잘리지 않게 한다
+ * active가 아니면 null. 모달처럼 넘침을 자르는 상자 안에서도 목록이 잘리지 않게 한다.
+ * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고 위아래 모두 모자라면 화면 안으로 밀어 넣는다.
+ * 높이는 뒤집어도 같아야 한다: 트리거와의 간격은 margin · padding을 위 · 아래 중 한쪽에만 둔다
  */
-export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean) {
-  const [rect, setRect] = useState<{ top: number; bottom: number; left: number; width: number } | null>(null);
+export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, popup?: RefObject<HTMLElement>) {
+  const [rect, setRect] = useState<AnchorPlace | null>(null);
+  const update = useRef(() => {});
+  update.current = () => {
+    const r = anchor.current?.getBoundingClientRect();
+    if (!r) return;
+    const el = popup?.current;
+    let side: AnchorPlace['side'] = 'bottom';
+    let y = r.bottom;
+    let x = r.left;
+    if (el) {
+      const cs = getComputedStyle(el);
+      // offsetHeight · offsetWidth는 나타남 움직임(transform)에 흔들리지 않는다
+      const h = el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      const w = el.offsetWidth;
+      const vh = document.documentElement.clientHeight;
+      const vw = document.documentElement.clientWidth;
+      const below = vh - r.bottom;
+      const above = r.top;
+      if (h > below && (h <= above || above > below)) side = 'top';
+      y = Math.max(0, Math.min(side === 'bottom' ? r.bottom : r.top - h, vh - h));
+      x = Math.max(0, Math.min(r.left, vw - w));
+    }
+    setRect((o) => (o && o.top === r.top && o.bottom === r.bottom && o.left === r.left && o.width === r.width && o.side === side && o.y === y && o.x === x ? o : { top: r.top, bottom: r.bottom, left: r.left, width: r.width, side, y, x }));
+  };
   useIsoLayoutEffect(() => {
     if (!active) {
       setRect(null);
       return;
     }
-    const update = () => {
-      const r = anchor.current?.getBoundingClientRect();
-      if (r) setRect({ top: r.top, bottom: r.bottom, left: r.left, width: r.width });
-    };
-    update();
-    window.addEventListener('scroll', update, true);
-    window.addEventListener('resize', update);
+    const run = () => update.current();
+    run();
+    window.addEventListener('scroll', run, true);
+    window.addEventListener('resize', run);
     return () => {
-      window.removeEventListener('scroll', update, true);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', run, true);
+      window.removeEventListener('resize', run);
     };
   }, [active, anchor]);
+  // 팝업이 그려진 뒤(처음 자리를 정한 다음 그리기) 높이를 재서 자리를 정하고, 크기가 바뀌면(달력 달 바꿈 등) 다시 잰다 — 그리기 전이라 깜빡이지 않는다
+  const sizes = useRef<{ el: HTMLElement | null; ro: ResizeObserver | null }>({ el: null, ro: null });
+  useIsoLayoutEffect(() => {
+    const el = active ? popup?.current ?? null : null;
+    const s = sizes.current;
+    if (el !== s.el) {
+      s.ro?.disconnect();
+      s.el = el;
+      s.ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => update.current()) : null;
+      s.ro?.observe(el!);
+    }
+    if (el) update.current();
+  });
+  useEffect(() => () => sizes.current.ro?.disconnect(), []);
   return rect;
 }

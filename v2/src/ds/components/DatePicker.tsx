@@ -1,6 +1,9 @@
 // DatePicker: DateField 아래에 Calendar를 띄워 날짜 · 기간을 고른다. 달력 버튼으로 열고 닫으며, 적용하면 필드에 반영하고 닫는다.
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Date Field / Date Picker › DatePicker (5711:15939) · mode 4, showCalendar
 // 토큰: DS 컴포넌트 명세 datePicker (필드–달력 거리 date-picker-space-offset). 색 · 글자는 dateField · calendar 토큰을 쓴다
+// 키보드: 달력 단추로 열면 달력 안으로 포커스가 들어가고(키보드로 열면 고른 날짜 → 오늘 → 1일, 마우스로 열면 달력 자체),
+//   Esc · 적용 · 취소로 닫으면 달력 단추로 돌아온다. 포커스가 필드 · 달력 밖으로 나가면 닫는다.
+//   portal이면 Tab 순서를 제자리처럼 맞춘다(단추 → 달력 → 필드 다음 요소). 아래 자리가 모자라면 달력을 위로 뒤집는다
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Calendar } from './Calendar';
@@ -9,7 +12,7 @@ import { DateField } from './DateField';
 import type { DateFieldMode, DateFieldValue } from './DateField';
 import { tok, ds, useMergedRef } from '../shared';
 import type { Importance } from '../field';
-import { Layer, LAYER_Z, useAnchorRect } from '../parts/Layer';
+import { Layer, LAYER_Z, focusables, useAnchorRect } from '../parts/Layer';
 import { fadeSmall, useOuterLeaving, usePresence } from '../parts/Presence';
 
 export interface DatePickerProps {
@@ -49,6 +52,8 @@ const todayKey = () => {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 };
 const toCalendar = (v: DateFieldValue): CalendarValue => ({ start: v.date, end: v.endDate, startTime: v.time, endTime: v.endTime });
+/** Tab으로 갈 수 있는 요소 (달력 날짜는 고른 칸 하나만 Tab 순서에 있다) */
+const tabbables = (el: HTMLElement) => focusables(el).filter((x) => x.tabIndex >= 0);
 const toField = (v: CalendarValue): DateFieldValue => ({ date: v.start, endDate: v.end, time: v.startTime, endTime: v.endTime });
 
 export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicker({ mode = 'date', showCalendar = true, onOpenChange, value, defaultValue = {}, onChange, size = 'large', importance = 'none', invalid, disabled, readOnly, label = 'Label', showLabel = false, helperText = 'HelperText', showHelperText = false, monthLabel, today, min, max, width, portal, className, style }: DatePickerProps, ref) {
@@ -75,7 +80,31 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(cal, show && !(portal && outer), false);
-  const anchor = useAnchorRect(root, p.mounted && !!portal);
+  // 아래 자리가 모자라면 위로 뒤집는다 (필드와의 간격은 뒤집은 쪽에)
+  const anchor = useAnchorRect(root, p.mounted && !!portal, cal);
+  const calShown = p.mounted && (!portal || !!anchor);
+
+  // 달력 단추로 연 달력만 포커스를 옮기고 닫는다 (showCalendar로 펼쳐 둔 문서 예시는 그대로): 'key' 키보드 · 'pointer' 마우스
+  const byUser = useRef<'key' | 'pointer' | null>(null);
+  const pointer = useRef(false);
+  const button = () => root.current?.querySelector<HTMLElement>('[data-part="calendarButton"]') ?? null;
+  /** 닫는다. 포커스가 달력 안(또는 어디에도 없음)이면 달력 단추로 돌려준다 — 달력이 사라지며 포커스를 잃지 않게 (필드 칸에 있으면 그대로) */
+  const close = () => {
+    const a = document.activeElement;
+    const back = !a || a === document.body || !!cal.current?.contains(a);
+    setOpen(false);
+    if (back) button()?.focus();
+  };
+  useEffect(() => {
+    if (!show) byUser.current = null;
+  }, [show]);
+  // 열리면 달력 안으로: 키보드면 고른 날짜(→ 오늘 → 1일) 칸, 마우스면 달력 자체(날짜에 포커스 링을 띄우지 않는다)
+  useEffect(() => {
+    const c = cal.current;
+    if (!calShown || !byUser.current || !c || c.contains(document.activeElement)) return;
+    const day = byUser.current === 'key' ? c.querySelector<HTMLElement>('[data-date][tabindex="0"]') : null;
+    (day ?? c).focus();
+  }, [calShown]);
 
   // 바깥을 누르면 닫는다
   useEffect(() => {
@@ -88,14 +117,58 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
     return () => document.removeEventListener('pointerdown', close);
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 단추로 연 달력: 포커스가 필드 · 달력 밖으로 나가면 닫고, 포커스가 어디에도 없을 때의 Esc도 받는다
+  useEffect(() => {
+    if (!show || !byUser.current) return;
+    const leave = (e: FocusEvent) => {
+      const t = e.target as Node;
+      if (!root.current?.contains(t) && !cal.current?.contains(t)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || (document.activeElement && document.activeElement !== document.body)) return;
+      e.preventDefault();
+      close();
+    };
+    document.addEventListener('focusin', leave);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('focusin', leave);
+      document.removeEventListener('keydown', esc);
+    };
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <div
       ref={rootRef}
       className={className}
+      onPointerDownCapture={() => (pointer.current = true)}
+      onKeyDownCapture={() => (pointer.current = false)}
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && show) {
+        if (!show || e.defaultPrevented) return;
+        // Esc: 달력 안 시간 목록 등이 먼저 처리한 Esc(defaultPrevented)는 두고, 아니면 달력을 닫는다
+        if (e.key === 'Escape') {
+          e.preventDefault();
           e.stopPropagation();
+          close();
+          return;
+        }
+        // portal 달력은 body 끝에 있어 Tab이 건너뛴다: 제자리에 그린 것처럼 단추 → 달력 첫 요소 → (마지막 요소에서) 닫고 필드 다음 요소로
+        if (e.key !== 'Tab' || !portal || !cal.current) return;
+        const t = e.target as HTMLElement;
+        const list = tabbables(cal.current);
+        if (!e.shiftKey && t === button() && list.length) {
+          e.preventDefault();
+          list[0].focus();
+        } else if (e.shiftKey && cal.current.contains(t) && (t === list[0] || t === cal.current)) {
+          e.preventDefault();
+          button()?.focus();
+        } else if (!e.shiftKey && cal.current.contains(t) && (t === list[list.length - 1] || !list.length)) {
+          e.preventDefault();
+          const all = focusables(document.body).filter((x) => x.tabIndex >= 0 && !cal.current?.contains(x));
+          let last = -1;
+          all.forEach((x, i) => root.current?.contains(x) && (last = i));
           setOpen(false);
+          (all[last + 1] ?? button())?.focus();
         }
       }}
       style={{ position: 'relative', display: 'inline-flex', flexDirection: 'column', ...style }}
@@ -115,13 +188,18 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
         helperText={helperText}
         showHelperText={showHelperText}
         width={width}
-        onCalendarClick={() => setOpen(!open)}
+        onCalendarClick={() => {
+          if (show) return close();
+          byUser.current = pointer.current ? 'pointer' : 'key';
+          setOpen(true);
+        }}
       />
       {/* calendarAnchor: 높이 0, 달력은 필드 아래에 떠서 다른 내용을 밀지 않는다 */}
       <div data-part="calendarAnchor" style={{ position: 'relative', height: 0 }}>
-        {p.mounted && (!portal || anchor) ? (
+        {calShown ? (
           <Layer portal={portal}>
-          <div ref={cal} data-part="calendarLayer" data-ds-layer={portal ? '' : undefined} style={{ ...(portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, zIndex: LAYER_Z + 1, paddingTop: tok('date-picker-space-offset') } : { position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }), ...fadeSmall(p) }}>
+          {/* tabIndex -1: 마우스로 열었을 때 포커스를 받아 Esc가 먹게 (Tab 순서에는 없음, 안쪽 칸 · 단추가 제 포커스 링을 그린다) */}
+          <div ref={cal} tabIndex={-1} data-part="calendarLayer" data-ds-layer={portal ? '' : undefined} style={{ ...(portal && anchor ? { position: 'fixed', top: anchor.y, left: anchor.x, zIndex: LAYER_Z + 1, ...(anchor.side === 'top' ? { paddingBottom: tok('date-picker-space-offset') } : { paddingTop: tok('date-picker-space-offset') }) } : { position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }), outline: 'none', ...fadeSmall(p) }}>
           <Calendar
             key={`${mode}-${p.round}`}
             selectionMode={range ? 'range' : 'single'}
@@ -133,9 +211,9 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
             max={max}
             onApply={(cv) => {
               set({ ...v, ...toField(cv) });
-              setOpen(false);
+              close();
             }}
-            onCancel={() => setOpen(false)}
+            onCancel={close}
           />
           </div>
           </Layer>

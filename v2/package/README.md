@@ -99,6 +99,15 @@ const [open, setOpen] = useState(false);
 - **닫은 뒤 화면에서 빠지는 때가 늦어집니다.** Modal · Dialog · ViewerModal · SidePanel의 `open`을 false로 바꾸거나 Select 목록 · DatePicker 달력 · Accordion · Stripe를 닫으면, 사라지는 움직임(기본 300ms)이 끝난 뒤 DOM에서 빠집니다. 닫자마자 요소가 없는지 보는 테스트는 기다리게 하거나 동작 줄이기로 여세요.
 - 겹쳐 열린 팝업이 엇갈려 닫혀도 뒤 화면 스크롤 막기가 꼬이지 않습니다.
 
+## 0.7.1에서 바뀐 점
+
+- DatePicker · Select(`portal`): 화면 아래쪽에서 열어 아래 자리가 모자라면 달력 · 목록을 위로 뒤집어 띄웁니다. 위아래 모두 모자라면 화면 안으로 밀어 넣고(필드와 겹칠 수 있음), 화면 오른쪽 끝에서는 왼쪽으로 당깁니다.
+- DatePicker: 달력 단추로 열면 포커스가 달력 안으로 들어갑니다. 키보드로 열면 고른 날짜(→ 오늘 → 1일) 칸, 마우스로 열면 달력 자체입니다. Esc · 적용 · 취소로 닫으면 달력 단추로 돌아오고, 포커스가 필드 · 달력 밖으로 나가면 닫힙니다. `showCalendar`로 펼쳐 둔 달력은 전처럼 포커스를 옮기지 않습니다.
+- DatePicker(`portal`): Tab 순서가 제자리에 그린 것과 같습니다(달력 단추 → 달력 → 필드 다음 요소). 전에는 body 끝에 있는 달력을 건너뛰었습니다.
+- DatePicker: 달력 안 시간 목록을 Esc로 닫으면 목록만 닫힙니다(전에는 달력까지 닫힘).
+- Esc: Select 목록 · DatePicker 달력을 닫은 Esc에는 `preventDefault`가 걸립니다. 앱에서 창 전체에 Esc를 받는다면 `e.defaultPrevented`인 Esc는 건너뛰세요. 목록만 닫으려던 Esc에 창까지 닫히지 않습니다.
+- Modal · Dialog 등의 포커스 가두기: 그 위에 portal로 띄운 달력 안의 Tab은 달력이 처리합니다.
+
 ## 움직임
 
 | 무엇이 | 컴포넌트 | 토큰 (`--motion-duration-…` · `--motion-easing-…`) | 시간 |
