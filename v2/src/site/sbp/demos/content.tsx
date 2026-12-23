@@ -8,6 +8,7 @@ import { w } from '../previews/parts';
 import { AccordionGroup, ActivityList, ACTIVITIES, AddCard, AREA, AreaGraph, AreaLegend, BARS, BarGraph, BASE_COLS, Box, Bullets, CarouselBox, ChartCard, CheckCards, COLUMNS, ColumnPanel, CopyField, CopyItems, CopyTable, DataList, FigureCard, LineGraph, LINES, LinkCard, NavList, ORGS, PIE, PieGraph, ProgressCard, RadioCards, Spinner, ValueFind, WaitField, WaitTable } from '../previews/content';
 import type { WaitRow, WaitStatus } from '../previews/content';
 import { Try } from './kit';
+import { lightLayerHost } from '../../theme';
 
 /** 잠시 보였다 사라지는 토스트 */
 function useToast(): [ReactNode, (m: string) => void] {
@@ -57,7 +58,7 @@ function FindModal({ q0, multi, sel, onDone, onClose }: { q0: string; multi: boo
   const press = (c: string) => (multi ? setPick(pick.includes(c) ? pick.filter((x) => x !== c) : [...pick, c]) : onDone([c]));
   return (
     <Modal
-      portal
+      portal={lightLayerHost()}
       showBackdrop
       size="small"
       title="조직 찾기"

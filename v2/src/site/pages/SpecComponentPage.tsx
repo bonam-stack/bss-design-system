@@ -128,7 +128,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
                 <td className="nowrap">
                   <Editable path={`states.${propKey(r.props)}.name`} label={`States ${i + 1} 이름`} value={r.name} />
                 </td>
-                <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
+                <td className="spec-ex">{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
                   <Editable path={`states.${propKey(r.props)}.desc`} label={`States › ${r.name}`} value={r.desc} />
                 </td>
@@ -150,7 +150,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
                 <td className="nowrap">
                   <Editable path={`variants.${gr.title}.${propKey(r.props)}.name`} label={`Variants › ${gr.title} ${i + 1} 이름`} value={r.name} />
                 </td>
-                <td>{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
+                <td className="spec-ex">{C ? <Sample sc={{ ...sc, Component: C }} props={r.props} /> : null}</td>
                 <td>
                   <Editable path={`variants.${gr.title}.${propKey(r.props)}.desc`} label={`Variants › ${gr.title} › ${r.name}`} value={r.desc} />
                 </td>

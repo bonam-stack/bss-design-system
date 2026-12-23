@@ -10,7 +10,8 @@ import { patterns, icons } from './data';
 import { FlagChip } from './ui';
 import { MOTION } from './tokenUse';
 import { Icon } from '../ds/shared';
-import { Button, SearchField } from '../ds';
+import { Button, SearchField, Switch } from '../ds';
+import { useTheme } from './theme';
 import { sbBlockType, sbPatterns, sbRoute } from './sbp/data';
 import { docsIn, guideDoc, guideRoute } from './guide';
 import type { Place } from './guide';
@@ -739,6 +740,7 @@ const CAN_DO: Record<Role, string> = {
 export function RoleMenu() {
   const { role, setRole, isEditor } = usePortal();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useTheme();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -790,6 +792,11 @@ export function RoleMenu() {
               ))}
             </select>
           </label>
+          {/* 다크 모드: 스튜디오 계정 팝업과 같은 자리 · 같은 DS Switch(medium). 포털 화면만 어두워지고 미리보기는 원소스(theme.ts) */}
+          <div className="role-pop-row role-pop-dm">
+            <span id="role-dm-l">다크 모드</span>
+            <Switch size="medium" aria-labelledby="role-dm-l" selection={theme === 'dark' ? 'checked' : 'unchecked'} onSelectionChange={(s) => setTheme(s === 'checked' ? 'dark' : 'light')} />
+          </div>
         </div>
       ) : null}
     </div>

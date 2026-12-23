@@ -28,6 +28,7 @@ import { DsMapPage } from './pages/DsMapPage';
 import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
 import { familyOf } from './family';
+import { lightScopeCss } from './theme';
 
 // BSS 디자인 포털: 저장소 JSON + SB Studio 카탈로그가 기준, 게시된 변경은 브라우저 저장소에서
 P.init({
@@ -224,9 +225,12 @@ export function App() {
   const ctx: PortalCtx = { role, setRole, ui, setUi, toast, toc, textEdit: textEdit && (P.canEdit(role, 'text') || P.canEdit(role, 'guide')), setTextEdit: (on: boolean) => (setTextEdit(on), on || setUi((u) => ({ ...u, edit: null, editRule: null }))), pending, setPending };
   // 포털에서 게시한 토큰 값을 화면 전체 CSS 변수로 덮는다 (DS 전달본 tokens.css 위에)
   const tokenCss = P.tokenOverrideCss();
+  // 다크 모드에서 미리보기 · 견본이 다시 받을 DS 라이트 값 (게시한 토큰 값 포함, theme.ts)
+  const lightCss = lightScopeCss(P.tokenOverrides());
   return (
     <Ctx.Provider value={ctx}>
       {tokenCss ? <style id="pub-tokens">{tokenCss}</style> : null}
+      {lightCss ? <style id="preview-light">{lightCss}</style> : null}
       {/* BSS SB Studio 머리(GNB): 회색 바닥 위 흰 알약 둘 — 로고 · 1뎁스 메뉴 | 오른쪽 도구 (공통 UI 지침 시안 7) */}
       <header className="topbar">
         <div className="topbar-inner">
