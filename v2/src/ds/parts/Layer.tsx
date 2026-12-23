@@ -213,6 +213,8 @@ export interface AnchorPlace {
  */
 export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, popup?: RefObject<HTMLElement>) {
   const [rect, setRect] = useState<AnchorPlace | null>(null);
+  /** 마지막으로 넣은 자리 (같은 값이면 다시 넣지 않는다) */
+  const last = useRef<AnchorPlace | null>(null);
   const update = useRef(() => {});
   update.current = () => {
     const r = anchor.current?.getBoundingClientRect();
@@ -234,11 +236,18 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       y = Math.max(0, Math.min(side === 'bottom' ? r.bottom : r.top - h, vh - h));
       x = Math.max(0, Math.min(r.left, vw - w));
     }
-    setRect((o) => (o && o.top === r.top && o.bottom === r.bottom && o.left === r.left && o.width === r.width && o.side === side && o.y === y && o.x === x ? o : { top: r.top, bottom: r.bottom, left: r.left, width: r.width, side, y, x }));
+    const o = last.current;
+    if (o && o.top === r.top && o.bottom === r.bottom && o.left === r.left && o.width === r.width && o.side === side && o.y === y && o.x === x) return;
+    // 바뀐 때만, 값으로 넣는다 (갱신 함수로 넣으면 밀린 갱신을 건너뛴 다시 그리기에서 옛 값을 받아 끝없이 다시 그릴 수 있다)
+    last.current = { top: r.top, bottom: r.bottom, left: r.left, width: r.width, side, y, x };
+    setRect(last.current);
   };
   useIsoLayoutEffect(() => {
     if (!active) {
-      setRect(null);
+      if (last.current) {
+        last.current = null;
+        setRect(null);
+      }
       return;
     }
     const run = () => update.current();
@@ -250,19 +259,28 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       window.removeEventListener('resize', run);
     };
   }, [active, anchor]);
-  // 팝업이 그려진 뒤(처음 자리를 정한 다음 그리기) 높이를 재서 자리를 정하고, 크기가 바뀌면(달력 달 바꿈 등) 다시 잰다 — 그리기 전이라 깜빡이지 않는다
+  // 팝업이 붙으면(처음 자리를 정한 다음 그리기) 높이를 재서 자리를 정하고, 크기가 바뀌면(달력 달 바꿈 등) ResizeObserver로 다시 잰다 — 그리기 전이라 깜빡이지 않는다.
+  // 그리기마다 재지 않는다: 팝업 요소가 바뀔 때만 (그리기마다 자리를 넣으면 끝없이 다시 그릴 수 있다)
   const sizes = useRef<{ el: HTMLElement | null; ro: ResizeObserver | null }>({ el: null, ro: null });
   useIsoLayoutEffect(() => {
     const el = active ? popup?.current ?? null : null;
     const s = sizes.current;
-    if (el !== s.el) {
-      s.ro?.disconnect();
-      s.el = el;
-      s.ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => update.current()) : null;
-      s.ro?.observe(el!);
+    if (el === s.el) return;
+    s.ro?.disconnect();
+    s.el = el;
+    s.ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => update.current()) : null;
+    if (el) {
+      s.ro?.observe(el);
+      update.current();
     }
-    if (el) update.current();
   });
-  useEffect(() => () => sizes.current.ro?.disconnect(), []);
+  useEffect(
+    () => () => {
+      // 떼어질 때 (StrictMode가 다시 붙이면 위 효과가 새로 단다)
+      sizes.current.ro?.disconnect();
+      sizes.current = { el: null, ro: null };
+    },
+    [],
+  );
   return rect;
 }
