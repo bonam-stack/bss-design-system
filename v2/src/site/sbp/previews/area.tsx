@@ -5,7 +5,8 @@
 // 컴포넌트 상자 왼쪽 위에 바로 동작 요소가 오거나 촘촘한 세로 목록(내비게이션 항목)이면 Out(왼쪽 바깥으로 내민 번호 상자)으로 배지가 겹치거나 글자를 가리지 않게 한다.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Badge, Breadcrumb, Button, Callout, DatePicker, Divider, Icon, LookupField, Pagination, RemoveChip, SearchField, Select, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Breadcrumb, Button, Callout, Divider, Icon, LookupField, Pagination, RemoveChip, SearchField, Tabs, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import type { CalloutProps } from '../../../ds';
 import { Bar, Card, DataGrid, Grow, Mock, N, Row, Slot, Stack, Text } from '../kit';
 

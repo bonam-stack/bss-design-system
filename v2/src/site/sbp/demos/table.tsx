@@ -4,7 +4,8 @@
 // 대화상자 · 사이드 패널 · 토스트는 예시 틀(position: relative) 안에 띄운다 (포털 화면 전체를 덮지 않게).
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, Ref } from 'react';
-import { Badge, Button, Dialog, FilterChip, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, LookupField, Scrollbar, Select, SidePanel, TextField, Toast, Tooltip, tok } from '../../../ds';
+import { Badge, Button, Dialog, FilterChip, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, LookupField, Scrollbar, SidePanel, TextField, Toast, Tooltip, tok } from '../../../ds';
+import { Select } from '../pick';
 import type { CheckboxSelection, GridCellProps } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
 import { Card, DataItem, Row, Stack, Text } from '../kit';

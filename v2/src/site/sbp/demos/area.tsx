@@ -3,7 +3,8 @@
 // 미리보기 쪽 도우미는 내보내지 않아 필요한 것만 옮겨 왔다(번호 배지 N · Pin은 동작 예시에 쓰지 않는다).
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode, RefObject } from 'react';
-import { Accordion, Badge, Button, Callout, Checkbox, DatePicker, Dialog, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Select, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Button, Callout, Checkbox, Dialog, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import type { CalloutProps, CheckboxSelection } from '../../../ds';
 import type { DateFieldValue } from '../../../ds/components/DateField';
 import { Bar, Card, Grow, Row, Stack, Text } from '../kit';

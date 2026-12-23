@@ -2,30 +2,8 @@
 // 상태 그림(previews/overlay.tsx)과 같은 배치 · 데이터를 쓰되, 스펙의 동작(검증 · 조건부 노출 · 반복 그룹 · 옮겨 담기 · 실시간 요약 · 앵커 스크롤 · 탭 전환 · 단계 선택)을 화면 안 상태로 흉내 낸다.
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import {
-  Accordion,
-  Button,
-  Callout,
-  Checkbox,
-  DatePicker,
-  Dialog,
-  GridCell,
-  GridHeader,
-  GridRowHeader,
-  GridText,
-  Icon,
-  RadioGroup,
-  SearchField,
-  Select,
-  SidePanel,
-  Skeleton,
-  TableCell,
-  TableCellText,
-  TableHeader,
-  Tabs,
-  TextField,
-  tok,
-} from '../../../ds';
+import { Accordion, Button, Callout, Checkbox, Dialog, GridCell, GridHeader, GridRowHeader, GridText, Icon, RadioGroup, SearchField, SidePanel, Skeleton, TableCell, TableCellText, TableHeader, Tabs, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import type { CheckboxSelection, DateFieldValue } from '../../../ds';
 import { Bar, Card, DataItem, Grow, Row, Slot, Stack, Text } from '../kit';
 import { Try } from './kit';

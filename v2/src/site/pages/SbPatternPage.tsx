@@ -13,6 +13,7 @@ import { BlockJsonBar, SbKeysView, SbPolicy } from '../sbp/BlockSpec';
 import { guideDoc, guideRoute } from '../guide';
 import { DEMOS } from '../sbp/demos';
 import { CaseCtx } from '../sbp/kit';
+import { TryLayer } from '../sbp/pick';
 import { SpecNeat, specCount } from '../sbp/SpecNeat';
 import type { G } from '../sbp/SpecNeat';
 import { Icon } from '../../ds/shared';
@@ -227,7 +228,9 @@ export function BlockPreview({ id }: { id: string }) {
       ) : null}
       {tryOn && Demo ? (
         <div ref={fitTry} className="sbp-try">
-          <Demo />
+          <TryLayer.Provider value>
+            <Demo />
+          </TryLayer.Provider>
         </div>
       ) : null}
       {!tryOn && caps.length > 1 ? (

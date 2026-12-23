@@ -2,7 +2,8 @@
 // 상태 그림(previews/table.tsx의 statusbar_*)과 같은 모양으로 표 + 스테이터스 바를 그리고, 스펙의 동작(쪽 이동 · 목록 개수 · 이어 불러오기 · 펼침)을 화면 안 상태로 흉내 낸다.
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FC, ReactNode, UIEvent } from 'react';
-import { Badge, Button, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Pagination, PaginationPage, Scrollbar, Select, Skeleton, Switch, tok } from '../../../ds';
+import { Badge, Button, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Pagination, PaginationPage, Scrollbar, Skeleton, Switch, tok } from '../../../ds';
+import { Select } from '../pick';
 import type { GridCellProps } from '../../../ds';
 import { Card, Row, Text, useTableEdge } from '../kit';
 import { Try } from './kit';

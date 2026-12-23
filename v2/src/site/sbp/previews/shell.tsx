@@ -3,7 +3,8 @@
 // 번호 규칙은 area.tsx 머리말과 같다(1 블록 전체 → 1-n 부품 → 1-n-m 동작 요소). 같은 부품을 직접 해보기(demos/shell.tsx)도 가져다 쓴다(번호는 끄고 동작 함수만 넘긴다).
 import { Fragment } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Badge, Breadcrumb, Button, Callout, DatePicker, Divider, FilterChip, GridCell, Icon, Pagination, RadioGroup, RemoveChip, Select, Skeleton, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Breadcrumb, Button, Callout, Divider, FilterChip, GridCell, Icon, Pagination, RadioGroup, RemoveChip, Skeleton, Tabs, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import { textStyle } from '../../../ds/shared';
 import type { TabItem } from '../../../ds/components/Tabs';
 import { Bar, Card, DataGrid, Row, Slot, Stack, Text } from '../kit';

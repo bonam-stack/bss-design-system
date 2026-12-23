@@ -3,33 +3,8 @@
 // DS 컴포넌트 안쪽 요소(닫기 · 버튼 · 배지 등 슬롯이 아닌 자리)는 Pin으로 그 자리를 재어 번호를 붙인다.
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import {
-  Accordion,
-  Alert,
-  Badge,
-  Button,
-  Callout,
-  DatePicker,
-  Dialog,
-  GridCell,
-  GridHeader,
-  GridRowHeader,
-  GridText,
-  Icon,
-  Modal,
-  RadioGroup,
-  SearchField,
-  Select,
-  SidePanel,
-  Snackbar,
-  TableCell,
-  TableCellText,
-  TableHeader,
-  Tabs,
-  TextField,
-  Toast,
-  tok,
-} from '../../../ds';
+import { Accordion, Alert, Badge, Button, Callout, Dialog, GridCell, GridHeader, GridRowHeader, GridText, Icon, Modal, RadioGroup, SearchField, SidePanel, Snackbar, TableCell, TableCellText, TableHeader, Tabs, TextField, Toast, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import type { CheckboxSelection } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
 import { ContentPlaceholder, OverlayClose, overlayTitle } from '../../../ds/components/Modal';

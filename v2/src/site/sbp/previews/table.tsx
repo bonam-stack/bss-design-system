@@ -5,28 +5,8 @@
 // 3단 번호(1-n-1 …)는 부품 안에서 동작이 있는 하위 요소(체크박스 · 행 액션 버튼 · 입력란 · 페이지 이동 버튼 · 링크)에만 붙이고, 동작 없는 글자 · 구분선은 상위 번호 본문에 둔다.
 import { Fragment, isValidElement, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import {
-  Badge,
-  Button,
-  Divider,
-  GridCell,
-  GridHeader,
-  GridNumber,
-  GridRowHeader,
-  GridText,
-  LookupField,
-  Pagination,
-  PaginationPage,
-  Scrollbar,
-  Select,
-  Skeleton,
-  TableCell,
-  TableCellText,
-  TableHeader,
-  TextField,
-  Tooltip,
-  tok,
-} from '../../../ds';
+import { Badge, Button, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, LookupField, Pagination, PaginationPage, Scrollbar, Skeleton, TableCell, TableCellText, TableHeader, TextField, Tooltip, tok } from '../../../ds';
+import { Select } from '../pick';
 import type { CheckboxSelection, GridCellProps } from '../../../ds';
 import type { BadgeTone } from '../../../ds/components/Badge';
 import { Card, Mock, N, Row, Slot, Stack, Text, useCases, useTableEdge } from '../kit';

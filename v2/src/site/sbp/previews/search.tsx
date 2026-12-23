@@ -1,7 +1,8 @@
 // 등록 UI 패턴 미리보기 · 검색 · 조회조건 (DS 컴포넌트 + sbp/kit 틀)
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Button, Callout, DatePicker, FilterChip, RemoveChip, SearchField, Select, TextField, tok } from '../../../ds';
+import { Accordion, Button, Callout, FilterChip, RemoveChip, SearchField, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import { Card, Mock, N, Row, Stack, Text, VLine, useCases } from '../kit';
 
 /** '조회조건' 타이틀 (컴포넌트 미정의 · 한 줄 글자). 입력 칸 높이(medium)의 세로 가운데에 놓아,

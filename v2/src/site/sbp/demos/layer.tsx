@@ -3,7 +3,8 @@
 // 기능정의서 FN-402(BR-402-01 · 03): 스펙에 열기 · 닫기 · 표시 · 제출 규칙이 있는 8개 — 12-22 사용자 요청(문서 담당 세션 전달)
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
-import { Alert, Button, Checkbox, Dialog, GridCell, GridHeader, GridText, Select, SidePanel, Snackbar, TextField, Toast, tok } from '../../../ds';
+import { Alert, Button, Checkbox, Dialog, GridCell, GridHeader, GridText, SidePanel, Snackbar, TextField, Toast, tok } from '../../../ds';
+import { Select } from '../pick';
 import type { FC } from 'react';
 import { Icon } from '../../../ds/shared';
 import { Card, Row, Stack, Text } from '../kit';

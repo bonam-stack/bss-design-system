@@ -4,7 +4,8 @@
 // 블록 하나 = 컴포넌트 하나(…Pop · …Bar). 상태 그림은 값만 넣어 그리고, 직접 해보기(demos/popup.tsx)는 같은 컴포넌트에 동작을 넣는다.
 import { Fragment } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Badge, Button, Callout, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, Modal, Pagination, PasswordField, ProgressBar, RadioGroup, SearchField, Select, SidePanel, Stepper, Tabs, Tag, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Badge, Button, Callout, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, Modal, Pagination, PasswordField, ProgressBar, RadioGroup, SearchField, SidePanel, Stepper, Tabs, Tag, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Select } from '../pick';
 import type { ModalSize } from '../../../ds/components/Modal';
 import { Card, DataGrid, Grow, N, Row, Slot, Stack, Stage, Text } from '../kit';
 import { Pin, States, line, mk, off, tabs, w } from './parts';

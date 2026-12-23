@@ -3,7 +3,8 @@
 // 조회조건(search_*): [조회]로 아래 '컨텐트'에 결과를 그린다. 상세검색(search_sub_*): 아래 표의 로우를 좁힌다.
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, KeyboardEvent, ReactNode } from 'react';
-import { Accordion, Button, Checkbox, DatePicker, FilterChip, RemoveChip, SearchField, Select, SidePanel, TextField, tok } from '../../../ds';
+import { Accordion, Button, Checkbox, FilterChip, RemoveChip, SearchField, SidePanel, TextField, tok } from '../../../ds';
+import { DatePicker, Select } from '../pick';
 import type { DateFieldValue, SelectOption } from '../../../ds';
 import { Card, DataGrid, Row, Slot, Stack, Text, VLine } from '../kit';
 import type { Col } from '../kit';
