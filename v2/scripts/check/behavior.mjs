@@ -286,16 +286,27 @@ export default async function behavior(_url, b) {
       await page.keyboard.press('Escape');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(100);
-      // 화면 가운데(위아래 모두 모자람): 달력이 필드를 덮지 않고 높이를 줄여 안에서 스크롤
+      // 화면 가운데(위아래 모두 모자람): 달력은 원래 크기 그대로 화면 안에 (잘리거나 안에서 스크롤되지 않는다, 필드와는 겹칠 수 있다)
+      const calScroll = () => page.evaluate((c) => { const e = document.querySelector(`${c} > [data-part="root"]`); return e ? e.scrollHeight - e.clientHeight : -1; }, CAL);
       await page.setViewportSize({ width: 1280, height: 700 });
       await page.waitForTimeout(50);
       await page.click('#dp-band [data-part="calendarButton"]');
       await page.waitForSelector(CAL);
       await page.waitForTimeout(100);
-      const fb = await rect('#dp-band [data-part="controlGroup"]');
       const cb = await rect(CAL);
-      const sc = await page.evaluate((c) => { const e = document.querySelector(`${c} > [data-part="root"]`); return e ? e.scrollHeight - e.clientHeight : -1; }, CAL);
-      expect(fb && cb && (cb.bottom <= fb.top + 1 || cb.top >= fb.bottom - 1) && cb.top >= 0 && cb.bottom <= 700 && sc > 0, `DatePicker portal${tag}: 위아래 모두 모자랄 때 달력이 필드를 덮거나 화면 밖으로 나감 (달력 ${JSON.stringify(cb)} · 필드 ${JSON.stringify(fb)} · 안 스크롤 ${sc})`);
+      const sc = await calScroll();
+      expect(cb && cb.top >= 0 && cb.bottom <= 700 && sc === 0, `DatePicker portal${tag}: 위아래 모두 모자랄 때 달력이 원래 크기 그대로 화면 안에 있어야 함 (잘리거나 안에서 스크롤되면 안 됨, 달력 ${JSON.stringify(cb)} · 안 스크롤 ${sc})`);
+      await page.keyboard.press('Escape');
+      await calGone();
+      // 창 높이가 달력보다 낮을 때만 달력 높이를 줄여 안에서 스크롤 (마지막 수단)
+      await page.setViewportSize({ width: 1280, height: 320 });
+      await page.waitForTimeout(50);
+      await page.click('#dp-band [data-part="calendarButton"]');
+      await page.waitForSelector(CAL);
+      await page.waitForTimeout(100);
+      const cs = await rect(CAL);
+      const ss = await calScroll();
+      expect(cs && cs.top >= 0 && cs.bottom <= 320 && ss > 0, `DatePicker portal${tag}: 창이 달력보다 낮으면 달력을 창 높이로 줄여 안에서 스크롤해야 함 (달력 ${JSON.stringify(cs)} · 안 스크롤 ${ss})`);
       await page.keyboard.press('Escape');
       await calGone();
       await page.setViewportSize({ width: 1280, height: 900 });

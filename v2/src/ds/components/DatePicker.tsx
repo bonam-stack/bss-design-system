@@ -4,7 +4,8 @@
 // 키보드: 달력 단추로 열면 달력 안으로 포커스가 들어가고(키보드로 열면 고른 날짜 → 오늘 → 1일, 마우스로 열면 달력 자체),
 //   Esc · 적용 · 취소로 닫으면 달력 단추로 돌아온다. 포커스가 필드 · 달력 밖으로 나가면 닫는다.
 //   portal이면 Tab 순서를 제자리처럼 맞춘다(단추 → 달력 → 필드 다음 요소, 포커스를 가두는 창 안이면 그 안에서).
-//   아래 자리가 모자라면 달력을 입력 상자 위로 뒤집고, 위아래 모두 모자라면 넓은 쪽에 두고 달력 높이를 줄여 안에서 스크롤한다.
+//   아래 자리가 모자라면 달력을 입력 상자 위로 뒤집고, 위아래 모두 모자라면 넓은 쪽을 기준으로 원래 크기 그대로 화면 안으로 밀어 넣는다(필드와 겹칠 수 있음).
+//   창 높이가 달력보다 낮을 때만 달력 높이를 줄여 안에서 스크롤한다(마지막 수단).
 //   showCalendar로 처음부터 펼쳐 둔 달력(문서 예시)은 한 번 닫히기 전까지 바깥을 눌러도 닫지 않는다
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
@@ -82,7 +83,7 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(cal, show && !(portal && outer), false);
-  // 아래 자리가 모자라면 입력 상자 위로 뒤집는다 (필드와의 간격은 뒤집은 쪽에). 위아래 모두 모자라면 달력(Calendar) 높이를 줄인다
+  // 아래 자리가 모자라면 입력 상자 위로 뒤집는다 (필드와의 간격은 뒤집은 쪽에). 위아래 모두 모자라면 원래 크기로 화면 안으로 민다 — 창이 달력보다 낮을 때만 달력(Calendar) 높이를 줄인다
   const anchor = useAnchorRect(root, p.mounted && !!portal, cal, {
     box: () => root.current?.querySelector<HTMLElement>('[data-part="controlGroup"]') ?? null,
     fit: () => (cal.current?.firstElementChild as HTMLElement | null) ?? null,

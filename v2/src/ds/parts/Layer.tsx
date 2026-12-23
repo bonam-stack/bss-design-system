@@ -217,10 +217,11 @@ export interface AnchorPlace {
   boxTop: number;
   /** 팝업을 둔 쪽: 아래에 들어가면 'bottom', 아니면 위에 들어가거나 위가 더 넓을 때 'top' (트리거와의 간격은 그쪽에 둔다) */
   side: 'bottom' | 'top';
-  /** 팝업의 위 · 왼쪽 끝(position: fixed). 화면 밖으로 넘치면 화면 안으로 밀되 트리거에서 떨어지지 않는 값 (트리거가 화면 밖으로 나가면 함께 나간다) */
+  /** 팝업의 위 · 왼쪽 끝(position: fixed). 화면 밖으로 넘치면 화면 안으로 밀되 트리거에서 떨어지지 않는 값 (트리거가 화면 밖으로 나가면 함께 나간다).
+   *  위아래 모두 모자라면 원래 크기 그대로 화면 안으로 민 값 (필드와 겹칠 수 있다) */
   y: number;
   x: number;
-  /** 위아래 모두 모자랄 때 fit 상자에 줄 최대 높이 (그 안에서 스크롤). 들어가면 null */
+  /** 팝업이 화면 높이보다 클 때만 fit 상자에 줄 최대 높이 (그 안에서 스크롤, 마지막 수단). 아니면 null */
   maxHeight: number | null;
   /** 트리거(칸)가 스크롤 상자 안에서 완전히 가려짐: 팝업을 숨긴다 (다시 보이면 함께 보인다). 팝업 안에 포커스가 있었으면 쓰는 쪽이 트리거로 옮긴다 */
   hidden: boolean;
@@ -229,7 +230,7 @@ export interface AnchorPlace {
 export interface AnchorOptions {
   /** 위로 뒤집을 때 간격을 잴 칸 (라벨 · 도움말을 뺀 입력 상자 — select-list-space-offset · date-picker-space-offset 명세). 없으면 anchor 전체 */
   box?: () => HTMLElement | null;
-  /** 팝업 안에서 높이를 줄일 스크롤 상자. 주면 위아래 모두 모자랄 때 넓은 쪽에 맞춘 maxHeight를 돌려준다 (없으면 화면 안으로 밀어 넣는다) */
+  /** 팝업 안에서 높이를 줄일 스크롤 상자. 팝업이 화면 높이보다 클 때만 maxHeight를 돌려준다 (마지막 수단 — 위아래 모두 모자란 정도면 원래 크기로 화면 안으로 밀어 넣는다) */
   fit?: () => HTMLElement | null;
 }
 
@@ -247,7 +248,7 @@ function clipAncestors(el: HTMLElement) {
 /**
  * 트리거 아래에 뜨는 목록 · 달력의 자리 (트리거의 화면 좌표, 스크롤 · 창 크기 변화를 따라간다). active가 아니면 null.
  * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고(간격은 opts.box 칸 위에서),
- * 위아래 모두 모자라면 넓은 쪽에 두고 opts.fit 상자의 높이를 줄이게 한다(fit이 없으면 화면 안으로 밀어 넣는다).
+ * 위아래 모두 모자라면 넓은 쪽을 기준으로 원래 크기 그대로 화면 안으로 밀어 넣는다(필드와 겹칠 수 있다). 화면보다 큰 팝업만 opts.fit 상자의 높이를 줄이게 한다.
  * 팝업은 트리거에서 떨어지지 않는다: 스크롤로 트리거가 화면 밖으로 나가면 함께 나가고, 넘침을 자르는 상자에 가려지면 hidden.
  * 높이는 뒤집어도 같아야 한다: 트리거와의 간격은 margin · padding을 위 · 아래 중 한쪽에만 둔다
  */
@@ -297,11 +298,12 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       if (h <= below) side = 'bottom';
       else if (h <= above) side = 'top';
       else {
-        // 위아래 모두 모자라다: 넓은 쪽에 두고, fit 상자가 있으면 그 자리에 맞춰 줄인다 (필드를 덮지 않는다)
+        // 위아래 모두 모자라다: 넓은 쪽을 기준으로 원래 크기 그대로 화면 안으로 밀어 넣는다 (필드와 겹칠 수 있다 — 달력이 잘리거나 안에서 스크롤되지 않게).
+        // 화면 높이보다 큰 팝업만 fit 상자를 줄여 안에서 스크롤한다 (마지막 수단)
         side = above > below ? 'top' : 'bottom';
-        if (f) {
-          room = Math.max(0, side === 'top' ? above : below);
-          maxHeight = Math.max(0, room - (el.offsetHeight + gap - f.offsetHeight));
+        if (f && h > vh) {
+          room = vh;
+          maxHeight = Math.max(0, vh - (el.offsetHeight + gap - f.offsetHeight));
         }
       }
       const hh = Math.min(h, room);
