@@ -1,0 +1,186 @@
+/* 다크 모드 (BSS SB Studio와 같은 방식 · src/site/theme.ts): html[data-theme="dark"]일 때만 쓰는 값. 라이트 화면은 이 파일과 상관없다.
+   - 1. DS 토큰 다크 값 = 스튜디오 최종 POC tokens.css 6구역(다크 테마) 값 그대로. DS에는 다크 값이 없어 스튜디오 시안이 정한 값이다.
+        DS 전달본(v2/tokens/ds/tokens.css)은 고치지 않고 여기서 덮는다. 쉘 그림자 색만 스튜디오 원색(--color-black) 대신 #000.
+   - 2. 포털 변수(site.css · portal.css의 :root) 다크 값 = 스튜디오 셸 값: 바깥 바닥 #1A1A1A(--s4-page) · 판 #2C2C2C · 안쪽 면 #1E1E1E ·
+        글자 #F5F5F5 · 포인트(시안 7 검정)는 #F5F5F5에 위 글자 #2C2C2C(9-2).
+   - 3. 저절로 안 바뀌는 포털 화면 손질(라이트 값과 같은 DS 토큰이 없는 것).
+   - 미리보기 · 견본(theme.ts LIGHT_SCOPE)은 1 · 2를 받지 않는다: 그 자리에서 DS 라이트 값을 다시 받아 원소스 그대로 보인다(스튜디오 .screen과 같음).
+     그래서 1 · 2의 이름은 theme.ts가 읽어 미리보기에 라이트 값으로 다시 준다 — 이 블록의 선택자는 :root[data-theme="dark"] 그대로 둔다. */
+
+/* ── 1. DS 토큰 (스튜디오 6구역) */
+:root[data-theme="dark"] {
+  --color-gray-alpha-5: #FFFFFF0D;
+  --color-gray-alpha-8: #FFFFFF14;
+  --color-gray-alpha-30: #FFFFFF4D;
+  --color-gray-alpha-40: #FFFFFF66;
+  --color-gray-alpha-50: #FFFFFF80;
+  --color-white-alpha-80: #2C2C2CCC;
+  --color-bg-neutral-muted: #1E1E1E;
+  --color-bg-neutral-strong: #3D3D3D;
+  --color-bg-neutral-strongest-default: #4F4F4F;
+  --color-bg-neutral-strongest-disabled: #3D3D3D;
+  --color-bg-neutral-disabled: #383838;
+  --color-bg-brand-faint-default: #34305E;
+  --color-bg-brand-faint-hover: #3C376C;
+  --color-bg-brand-faint-pressed: #454079;
+  --color-bg-brand-muted: #3C376C;
+  --color-bg-brand-strong: #3C376C;
+  --color-bg-brand-strongest-default: #5848F5;
+  --color-bg-brand-strongest-hover: #6A5CFF;
+  --color-bg-brand-strongest-pressed: #4A3BDB;
+  --color-bg-brand-disabled: #4A4590;
+  --color-bg-danger-faint: #472A2B;
+  --color-bg-danger-muted: #512E2F;
+  --color-bg-danger-strong: #5B3234;
+  --color-bg-danger-strongest: #E5484D;
+  --color-bg-attention-faint: #433A22;
+  --color-bg-attention-strong: #574A22;
+  --color-bg-attention-strongest: var(--color-yellow-500);
+  --color-bg-warning-faint: #47331F;
+  --color-bg-warning-strong: #5A3E20;
+  --color-bg-warning-strongest: var(--color-orange-500);
+  --color-bg-success-strong: #24483A;
+  --color-bg-success-strongest: var(--color-green-500);
+  --color-bg-info-strong: #253C5C;
+  --color-bg-info-strongest: var(--color-blue-600);
+  --color-bg-base: #2C2C2C;
+  --color-bg-backdrop: var(--color-black-alpha-60);
+  --color-bg-on-strongest: var(--color-white);
+  --color-fg-neutral-faint: #8C8C8C;
+  --color-fg-neutral-muted-default: #B3B3B3;
+  --color-fg-neutral-muted-hover: #CCCCCC;
+  --color-fg-neutral-muted-pressed: #E0E0E0;
+  --color-fg-neutral-faintest: #3D3D3D;
+  --color-fg-neutral-strongest: #F5F5F5;
+  --color-fg-neutral-disabled: #6B6B6B;
+  --color-fg-brand-strong-default: #A29CFF;
+  --color-fg-brand-strong-hover: #B8B3FF;
+  --color-fg-brand-strong-pressed: #8D86FF;
+  --color-fg-brand-faintest: #4A4590;
+  --color-fg-brand-disabled: #5F59B0;
+  --color-fg-danger-strong: #FF7B7E;
+  --color-fg-danger-strongest: #FF8B8D;
+  --color-fg-danger-disabled: #994749;
+  --color-fg-attention-strongest: var(--color-yellow-400);
+  --color-fg-warning-strongest: var(--color-orange-400);
+  --color-fg-success-strongest: #4FD69C;
+  --color-fg-info-strong: var(--color-blue-400);
+  --color-fg-info-strongest: var(--color-blue-300);
+  --color-fg-info-disabled: #3E5B88;
+  --color-fg-on-strongest: var(--color-white);
+  --color-border-neutral-faint: #444444;
+  --color-border-neutral-muted: #4D4D4D;
+  --color-border-neutral-strong: #5C5C5C;
+  --color-border-neutral-strongest: #E0E0E0;
+  --color-border-neutral-disabled: #3D3D3D;
+  --color-border-neutral-focus: #D9D9D9;
+  --color-border-brand-strong-default: #7D72FF;
+  --color-border-brand-strong-hover: #958CFF;
+  --color-border-brand-strong-pressed: #6A5EFF;
+  --color-border-brand-disabled: #4A4590;
+  --color-border-danger-faint: #663537;
+  --color-border-danger-strong: #FF6B6E;
+  --color-border-attention-muted: #7A6421;
+  --color-border-warning-muted: #8A5523;
+  --color-border-focus-ring: var(--color-blue-500);
+  --color-shadow-small: color-mix(in srgb, #000 25.1%, transparent);
+  --color-shadow-medium: color-mix(in srgb, #000 30.2%, transparent);
+  --color-shadow-large: color-mix(in srgb, #000 34.9%, transparent);
+  --color-shadow-xlarge: color-mix(in srgb, #000 40%, transparent);
+  --viewer-modal-viewport-color-bg-default: #1E1E1E;
+  --color-bg-neutral-faint: #383838;
+  --color-bg-neutral-stronger-default: #6B6B6B;
+  --color-bg-neutral-stronger-hover: #7A7A7A;
+  --color-bg-neutral-stronger-pressed: #8C8C8C;
+  --color-bg-neutral-stronger-disabled: #3D3D3D;
+  --color-bg-neutral-on-inverse: #6B6B6B;
+  --color-bg-danger-stronger: #D94145;
+  --color-bg-success-faint: #22402F;
+  --color-bg-success-stronger: #17A363;
+  --color-bg-info-faint: #233650;
+  --color-bg-translucent: #2C2C2CCC;
+  --color-bg-inverse: #4F4F4FE6;
+  --color-fg-neutral-strong-default: #D9D9D9;
+  --color-fg-neutral-strong-hover: #E6E6E6;
+  --color-fg-neutral-strong-pressed: #F5F5F5;
+  --color-fg-neutral-on-inverse: #D9D9D9;
+  --color-fg-brand-muted: #8A83FF;
+  --color-fg-brand-strongest-default: #B8B3FF;
+  --color-fg-brand-strongest-hover: #CBC7FF;
+  --color-fg-brand-strongest-pressed: #A29CFF;
+  --color-fg-danger-muted: #F06A6D;
+  --color-fg-danger-on-inverse: #FF8B8D;
+  --color-fg-attention-muted: var(--color-yellow-600);
+  --color-fg-warning-muted: var(--color-orange-500);
+  --color-fg-success-muted: var(--color-green-400);
+  --color-fg-success-on-inverse: var(--color-green-300);
+  --color-fg-info-muted: var(--color-blue-500);
+  --color-fg-info-on-inverse: var(--color-blue-300);
+  --color-fg-on-inverse: var(--color-white);
+  --color-border-neutral-stronger: #6B6B6B;
+  --color-shadow-xsmall: var(--color-black-alpha-20);
+
+  /* ── 2. 포털 변수 (스튜디오 셸 값) */
+  color-scheme: dark;
+  --bg: var(--color-bg-base);
+  --bg-raised: var(--color-bg-base);
+  --bg-subtle: var(--color-bg-neutral-muted);
+  --border: var(--color-border-neutral-muted);
+  --fg: var(--color-fg-neutral-strongest);
+  --fg-muted: var(--color-fg-neutral-muted-default);
+  --accent: var(--color-fg-neutral-strongest);
+  --accent-soft: var(--color-bg-neutral-faint);
+  --on-accent: var(--color-bg-base);
+  --ed: var(--color-fg-neutral-strongest);
+  --ed-soft: var(--color-bg-neutral-faint);
+  --ok-bg: var(--color-bg-success-strong);
+  --ok-fg: var(--color-fg-success-strongest);
+  --warn-bg: var(--color-bg-warning-strong);
+  --warn-fg: var(--color-fg-warning-strongest);
+  --hold-bg: var(--color-bg-warning-strong);
+  --hold-fg: var(--color-fg-warning-strongest);
+  --bad-bg: var(--color-bg-danger-faint);
+  --bad-fg: var(--color-fg-danger-strongest);
+  --surface-weak: var(--color-bg-neutral-muted);
+  --surface-card: var(--color-bg-neutral-muted);
+  --chip-line: var(--color-border-neutral-strong);
+  --topbar: rgba(44, 44, 44, 0.92);
+  --scrim: var(--color-bg-backdrop);
+  --toast-bg: var(--color-bg-neutral-strongest-default);
+  --shell-floor: #1A1A1A;
+  --shell-bg: #1A1A1A;
+  --shell-pill: var(--color-bg-base);
+  --shell-ink: var(--color-fg-neutral-strongest);
+  --shell-on-ink: var(--color-bg-base);
+  --shell-muted: var(--color-fg-neutral-muted-default);
+  --shell-line: var(--color-border-neutral-muted);
+  --shell-sel: var(--color-bg-neutral-faint);
+  --shell-btn-line: var(--color-border-neutral-stronger);
+}
+
+/* ── 3. 포털 화면 손질 */
+/* 고른 1뎁스 메뉴 알약 = 포인트(스튜디오 9-2: #F5F5F5 · 위 글자 bg-base) */
+:root[data-theme="dark"] .gnb-b.on { background: var(--accent); color: var(--on-accent); }
+/* 번호 배지: 본문 목록(구성 · 부분 설명)은 포인트색 배지(스튜디오 .pt-sn). 그림 안 배지는 미리보기라 그대로 */
+:root[data-theme="dark"] .pt-parts .pt-num-badge { background: var(--accent); color: var(--on-accent); }
+/* 팝업 그림자: 어두운 바닥에서도 보이게 DS 그림자(스튜디오 팝오버) */
+:root[data-theme="dark"] :is(.role-pop, .ctl2-icon-pop) { box-shadow: var(--shadow-small); }
+/* 텍스트 편집 막대(반전 면 #4F4F4F) 안 보조 단추: 한 단계 밝은 회색 */
+:root[data-theme="dark"] .te-bar .btn2:not(.primary) { background: #5C5C5C; border-color: #6B6B6B; }
+/* 고친 칸 · 안내 꼬리표: 라이트 값과 같은 DS 토큰이 없어 같은 뜻의 토큰 다크 값으로 */
+:root[data-theme="dark"] .ed-field.changed { background: var(--color-bg-attention-faint); }
+:root[data-theme="dark"] .fd-flag { color: var(--color-fg-attention-strongest); }
+:root[data-theme="dark"] .us-old { background: var(--color-bg-attention-strong); color: var(--color-fg-attention-strongest); }
+:root[data-theme="dark"] .isz-box { outline-color: var(--color-border-neutral-strong); }
+/* 좁은 화면(860 이하)용 꼬리표: 넓은 화면은 뒤의 DS 토큰 규칙이 이미 다크를 따른다 — 그 규칙을 이기지 않게 :where로 낮춤 */
+:where(:root[data-theme="dark"]) .gx-chip { background: var(--color-bg-info-strong); color: var(--color-fg-info-strongest); }
+:where(:root[data-theme="dark"]) .line-kind { background: var(--color-bg-neutral-strong); }
+:where(:root[data-theme="dark"]) .line-kind.k-elem { color: var(--color-fg-attention-strongest); }
+:where(:root[data-theme="dark"]) .line-kind.k-slot { color: var(--color-fg-success-strongest); }
+:where(:root[data-theme="dark"]) .us-sample { background: var(--color-bg-warning-strong); color: var(--color-fg-warning-strongest); }
+:where(:root[data-theme="dark"]) .us-stats .warn { border-color: var(--color-border-warning-muted); background: var(--color-bg-warning-faint); }
+/* 매핑표 미리보기 칸은 미리보기 범위의 뿌리라 포커스 고리 토큰도 라이트로 풀린다 — 고리는 어두운 바닥에 그려지므로 다크 값(#E0E0E0) */
+:root[data-theme="dark"] .studio-panel .content .sbm .sbm-thumb:focus-visible { outline-color: #E0E0E0; }
+
+/* ── 4. 미리보기 칸 중 스스로 칠하지 않는 것: 다크에서만 흰 바탕(범위 안이라 bg-base가 라이트 #FFFFFF로 풀림) */
+:root[data-theme="dark"] :is(.gd-ex, .spec-ex, .slot-ex:not(.on-dark)) { background: var(--color-bg-base); }
