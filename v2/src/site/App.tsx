@@ -193,7 +193,7 @@ export function App() {
     const el = content.current;
     if (!el) return;
     const build = () => {
-      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview, .sbm, .gx-ex') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
+      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview, .sbm, .gx-ex, .mo-live') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
       // 늦게 그려진 제목도 이미 쓴 번호와 겹치지 않게 빈 번호를 준다
       const used = new Set(hs.map((h) => h.id).filter(Boolean));
       let n = 0;

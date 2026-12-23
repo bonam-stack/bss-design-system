@@ -29,6 +29,7 @@ export const LIGHT_SCOPE: readonly string[] = [
   '.gx-ex-screen', // UX 패턴 가이드 실제 예시 화면
   '.mo-try', // 모션 적용 전 · 후 비교
   '.mo-stage', // 모션 역할 견본 무대 (팝오버 · 딤 · 패널 그림)
+  '.mo-live', // 모션을 눌러 보는 실제 컴포넌트 칸
   '.icon-grid', // 아이콘 타일
   '.slot-ex', // 아이콘 크기 · 슬롯 견본 칸
   '.sizes', // 아이콘 상세 크기 견본
