@@ -109,7 +109,7 @@ export const St = ({ c, t }: { c: string; t: string }) => <Badge className={`st-
 export const StOf = ({ s }: { s: P.Status }) => <St c={s === 'pub' ? 'ok' : s === 'tmp' ? 'ai' : 'wait'} t={P.STATUS[s] || s} />;
 export const BumpTag = ({ b }: { b?: string }) => (b ? <span className={`bp ${b}`}>{b}</span> : null);
 
-/** Figma 원본 링크 (머리 확인 줄의 첫 자리): 옆 확인 표시와 같은 '✓ Figma'에 끝에 회색 화살표(↗ = 새 창으로 열림). 단추 모양이 아니다.
+/** Figma 원본 링크 (머리 확인 줄의 첫 자리): 옆 확인 표시와 같은 '✓ Figma'에 끝에 검정 화살표(↗ = 새 창으로 열림). 단추 모양이 아니다.
  *  12-23 사용자 'figma 이부분 · 피그마로 찾아가는 링크 · 외부창으로 열리는 ↗' → 예시 '✓ React →' 그림과 '피그마 링크는 이런 느낌이길 원했어' */
 export function FigmaOpen({ url, label = 'Figma' }: { url: string; label?: string }) {
   return (

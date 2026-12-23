@@ -62,7 +62,7 @@ export function sections(role: Role): Section[] {
         // 토큰: Primitive → Semantic → Component. 값 종류별 문서(컬러 · 여백 …)는 토큰 아래
         ...(
           [
-            ['tokens', '토큰 목록'],
+            ['tokens', '디자인 토큰'],
             ['foundations', '디자인 에셋 개요'],
             ['color', '컬러'],
             ['spacing', '여백'],

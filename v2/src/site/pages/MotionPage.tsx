@@ -115,7 +115,7 @@ export function MotionPage() {
               <a href={MOTION_INFO.figma} target="_blank" rel="noopener">
                 DS Figma 모션 가이드 ↗
               </a>
-              의 원칙 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 {MOTION_TOKENS.length}개는 아래 '토큰 목록'에 있습니다 (DS 토큰은 <a href="#tokens">토큰 목록</a>)
+              의 원칙 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 {MOTION_TOKENS.length}개는 아래 '토큰 목록'에 있습니다 (DS 토큰은 <a href="#tokens">디자인 토큰</a>)
             </p>
           </>
         }
