@@ -600,7 +600,8 @@ function MultiToggleDemo() {
     />
   );
   return (
-    <div ref={ref}>
+    // 칸 · 토글 · 단추가 줄 폭보다 작게 눌리지 않게 한다: 좁으면 '펼치기'가 기간 칸(달력 단추)을 덮지 않고 직접 해보기 틀 안에서 가로로 스크롤된다
+    <div ref={ref} style={{ minWidth: 'min-content' }}>
       <Room min={13}>
         <Panel>
           {open ? (

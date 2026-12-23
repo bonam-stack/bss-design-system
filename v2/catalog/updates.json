@@ -1099,6 +1099,12 @@
       "flag": "updated",
       "at": "2026-12-24",
       "note": "키보드 이동(화살표 · PageUp/PageDown · Home/End)과 처음 포커스 칸이 막힌 날(min · max · isDateDisabled)을 건너뜀 (전에는 막힌 날에 포커스가 가 Tab으로 날짜 칸에 못 들어가기도 함)"
+    },
+    {
+      "code": "sbp-search_multi_toggle",
+      "flag": "updated",
+      "at": "2026-12-24",
+      "note": "직접 해보기: 화면이 좁아도 '펼치기'가 기간 칸의 달력 단추를 덮지 않게 칸 · 토글 · 단추를 눌리지 않게 하고, 모자라면 틀 안에서 가로로 스크롤 (전에는 폭 820 근처에서 겹침)"
     }
   ]
 }
