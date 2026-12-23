@@ -1,9 +1,11 @@
 // Snackbar: 작업 결과를 잠시 알린다. 제목 · 처리 현황(건수) 또는 설명 문구 · 후속 액션(버튼 1개 + 닫기).
 // Figma: BSS DS Library v2.0.1 ❖ Snackbar (type status · basic, title · statusContent 슬롯 · message · showAction · showClose,
 //   내부 _Item/Snackbar/Status: tone info · success · danger, label · count · showSeparator)
+import { useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Button } from './Button';
-import { textStyle, tok, ds } from '../shared';
+import { textStyle, tok, ds, useMergedRef } from '../shared';
+import { fadeSmall, isOpen, useHeld, usePresence } from '../parts/Presence';
 
 export interface SnackbarStatus {
   tone: 'info' | 'success' | 'danger';
@@ -12,6 +14,8 @@ export interface SnackbarStatus {
 }
 
 export interface SnackbarProps {
+  /** 여닫는 값. false로 바꾸면 사라지는 움직임이 끝난 뒤 화면에서 빠진다. 넘기지 않으면 움직임 없이 놓인 자리에 그대로 보인다 */
+  open?: boolean;
   /** status: 제목 + 처리 현황(건수) · basic: 제목 + 설명 문구 */
   type?: 'status' | 'basic';
   title?: string;
@@ -51,12 +55,17 @@ export function SnackbarStatusItem({ tone, label, count, showSeparator = false }
   );
 }
 
-export const Snackbar = ds<HTMLDivElement, SnackbarProps>(function Snackbar({ type = 'status', title = 'Title', message = '설명 문구', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, className, style }: SnackbarProps, ref) {
+export const Snackbar = ds<HTMLDivElement, SnackbarProps>(function Snackbar(props: SnackbarProps, ref) {
+  const { type = 'status', title = 'Title', message = '설명 문구', statuses = SAMPLE, children, showAction = true, showClose = true, actionLabel = 'Button', onAction, onClose, open, className, style } = useHeld(props);
+  const node = useRef<HTMLDivElement>(null);
+  const merged = useMergedRef(node, ref);
+  const p = usePresence(node, isOpen(open), open !== undefined);
+  if (!p.mounted) return null;
   const fg = tok('snackbar-action-group-color-fg-default');
   const status = children ?? statuses.map((s, i) => <SnackbarStatusItem key={i} {...s} showSeparator={i > 0} />);
   const hasStatus = type === 'status' && (children !== undefined || statuses.length > 0);
   return (
-    <div ref={ref}
+    <div ref={merged}
       role="status"
       data-part="snackbar"
       className={className}
@@ -70,6 +79,7 @@ export const Snackbar = ds<HTMLDivElement, SnackbarProps>(function Snackbar({ ty
         background: tok('snackbar-color-bg-default'),
         backdropFilter: `blur(${tok('snackbar-effect-blur')})`,
         WebkitBackdropFilter: `blur(${tok('snackbar-effect-blur')})`,
+        ...fadeSmall(p),
         ...style,
       }}
     >

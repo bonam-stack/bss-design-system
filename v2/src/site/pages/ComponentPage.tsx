@@ -17,6 +17,7 @@ import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta, SlotMeta, SlotValue } from '../live';
 import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human, Table } from '../ui';
+import { MotionDemo } from '../motionDemos';
 import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
 import { Badge } from '../../ds';
@@ -1563,6 +1564,7 @@ function MotionTokens({ name }: { name: string }) {
       <p className="note">
         코드에서 쓰는 움직임의 시간 · 곡선입니다. Figma 변수가 아니라 포털이 관리하는 제안값입니다. 규칙은 <a href="#motion">모션</a>에서 봅니다.
       </p>
+      <MotionDemo name={name} />
       <Table
         cols={['CSS 변수', '값', '쓰는 때']}
         rows={L.map((t) => (

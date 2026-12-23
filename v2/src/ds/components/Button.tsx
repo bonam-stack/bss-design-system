@@ -103,17 +103,19 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
     else fg = tok(GRAY[v][look]);
     // 밑줄 · 아이콘은 Figma에서 strong · subtle 모두 button/text/base 색 (accent는 글자색)
     const line = v === 'accent' ? fg : tokState('button-text-base-color-fg', look);
+    // 아이콘은 색이 따로 정해져 있어 글자와 같은 시간으로 함께 바꾼다
+    const iconMotion = { transition: motion('state', 'color') };
     const lh = large ? tok('font-label-16-500-line-height') : tok('font-label-14-400-line-height');
     const iconSize = large ? tok('size-icon-large') : tok('button-text-icon-size');
     box = { gap: tok('button-text-space-gap'), minHeight: lh, background: tok('button-text-color-bg-default'), color: fg };
     content = (
       <>
-        {showLeadingIcon ? <span className="ds-button__iconslot" style={{ display: 'inline-flex' }}><Icon name={leadingIcon} size={iconSize} color={line} /></span> : null}
+        {showLeadingIcon ? <span className="ds-button__iconslot" style={{ display: 'inline-flex' }}><Icon name={leadingIcon} size={iconSize} color={line} style={iconMotion} /></span> : null}
         <span style={{ position: 'relative', display: 'flex', alignItems: 'center', minHeight: lh }}>
           <span className="ds-button__label" style={{ ...(large ? font('label', 16, 500) : font('label', 14, 400)), whiteSpace: 'nowrap' }}>{label}</span>
-          {showUnderline ? <span className="ds-button__underline" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: tok('border-width-1'), background: line }} /> : null}
+          {showUnderline ? <span className="ds-button__underline" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: tok('border-width-1'), background: line, transition: motion('state', 'background-color') }} /> : null}
         </span>
-        {showTrailingIcon ? <span className="ds-button__trailing" style={{ display: 'inline-flex' }}><Icon name={trailingIcon} size={iconSize} color={line} /></span> : null}
+        {showTrailingIcon ? <span className="ds-button__trailing" style={{ display: 'inline-flex' }}><Icon name={trailingIcon} size={iconSize} color={line} style={iconMotion} /></span> : null}
       </>
     );
   }
@@ -140,8 +142,8 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
         font: 'inherit',
         cursor: off ? 'not-allowed' : 'pointer',
         WebkitTapHighlightColor: 'transparent',
-        // 상태가 바뀔 때 바탕 · 글자 · 테두리(안쪽 그림자)가 함께 바뀐다. text는 글자와 아이콘 색이 따로 정해져 어긋나 보이므로 바로 바꾼다
-        transition: type === 'text' ? undefined : motion('state', 'background-color', 'color', 'box-shadow'),
+        // 상태가 바뀔 때 바탕 · 글자 · 테두리(안쪽 그림자)가 함께 바뀐다
+        transition: motion('state', 'background-color', 'color', 'box-shadow'),
         ...box,
         ...style,
       }}

@@ -88,7 +88,44 @@ function Popups() {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { refs: () => <Refs />, events: () => <Events />, popups: () => <Popups /> };
+/** 모달 안에서 띄우는 확인 창: 확인을 누르면 바깥 모달까지 닫는다 (열림 값은 안쪽이 들고 있다) */
+function Ask({ done }: { done: () => void }) {
+  const [ask, setAsk] = useState(false);
+  return (
+    <>
+      <button id="open-ask" onClick={() => setAsk(true)}>확인</button>
+      <DS.Dialog id="ask" open={ask} portal title="저장할까요?" onPrimary={() => (push('ask-ok'), done())} onClose={() => setAsk(false)} />
+    </>
+  );
+}
+
+/** 움직임: 열림 · 닫힘이 전환으로 걸리는지, 닫히는 동안의 내용 · 포커스 · 스크롤, 다시 열었을 때 (behavior.mjs가 transitionend를 모아 본다) */
+function Moves() {
+  const [row, setRow] = useState<string | null>(null);
+  const [next, setNext] = useState(false);
+  const [toast, setToast] = useState('');
+  const [fold, setFold] = useState(false);
+  return (
+    <>
+      <button id="open-row" onClick={() => setRow('가')}>열기</button>
+      <button id="toast-on" onClick={() => setToast('저장했습니다.')}>알림</button>
+      <button id="toast-off" onClick={() => setToast('')}>알림 닫기</button>
+      <DS.Modal id="row" open={row !== null} portal title={row ?? ''} onClose={() => setRow(null)} content={<><input id="row-in" onBlur={() => push('row-blur')} /><Ask done={() => setRow(null)} /></>} trailingActions={<><button id="to-next" onClick={() => (setRow(null), setNext(true))}>다음</button><button id="to-both" onClick={() => setNext(true)}>겹쳐 열기</button></>} />
+      <DS.Dialog id="next" open={next} portal title="다음" onClose={() => setNext(false)} onPrimary={() => (setNext(false), setRow(null))} />
+      {/* 값이 아직 없는 열림(null)은 닫힌 것 */}
+      <DS.Modal id="none" open={null as unknown as boolean} portal title="없음" />
+      <DS.Toast open={!!toast} message={toast} />
+      <DS.Toast message="놓인 알림" className="static-toast" />
+      <DS.Select id="m-list" options={['A', 'B']} />
+      <DS.Accordion title="펼침" listState={fold ? 'expanded' : 'collapsed'} onListStateChange={(s: string) => setFold(s === 'expanded')}>
+        {fold ? <div id="fold-in" style={{ height: 40 }}>내용</div> : null}
+      </DS.Accordion>
+      <DS.Switch id="m-sw" />
+    </>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

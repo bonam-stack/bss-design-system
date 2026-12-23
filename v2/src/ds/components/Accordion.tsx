@@ -2,9 +2,10 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Accordion / Collapse › Accordion (8544:2786) · type 3 × size × listState 2, content 슬롯 · showDivider(아래 구분선, 기본 켬 · text에는 없음)
 //        머리 _Item/Accordion/Header (9843:1138) · state 4, showFocus · showBadge · title
 // 토큰: DS 컴포넌트 명세 accordion-basic · accordion-compact · accordion-text (공통 accordion-color-* · accordion-header-color-*)
-import { useId, useState } from 'react';
+import { useId, useState, useRef } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { Inside, useFold } from '../parts/Presence';
 import { Badge } from './Badge';
 import { ContentPlaceholder } from './Modal';
 
@@ -45,6 +46,12 @@ export const Accordion = ds<HTMLDivElement, AccordionProps>(function Accordion({
   const open = value === 'expanded';
   const it = useInteraction();
   const id = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const fold = useFold(panel, open);
+  // 접히는 동안은 마지막으로 보이던 내용을 그대로 둔다 (쓰는 쪽이 접으면서 내용을 비워도 빈 자리가 접히지 않게)
+  const held = useRef(children);
+  if (open) held.current = children;
+  const shown = open ? children : held.current;
   const off = disabled || state === 'disabled';
   const look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
   const sz = type === 'basic' ? (size === 'medium' ? 'medium' : 'large') : 'fixed';
@@ -114,6 +121,7 @@ export const Accordion = ds<HTMLDivElement, AccordionProps>(function Accordion({
           color: fg,
           cursor: off ? 'not-allowed' : 'pointer',
           WebkitTapHighlightColor: 'transparent',
+          transition: motion('state', 'background-color', 'color'),
           ...(type === 'text' ? { padding: 0 } : {}),
           ...header,
         }}
@@ -122,12 +130,17 @@ export const Accordion = ds<HTMLDivElement, AccordionProps>(function Accordion({
           <span data-part="title" style={{ ...titleStyle, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
           {showBadge ? <span data-part="badge" style={{ display: 'flex' }}><Badge type="basic" tone="highlight" label={badgeLabel} /></span> : null}
         </span>
-        <span data-part="icon" style={{ display: 'flex' }}><Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={tok(`${pre}-icon-size`)} color={fg} /></span>
+        <span data-part="icon" style={{ display: 'flex' }}><Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={tok(`${pre}-icon-size`)} color={fg} style={{ transition: motion('state', 'color') }} /></span>
         {showFocus || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
       </button>
-      {open && content ? (
-        <div id={`${id}-content`} data-part="content" role="region" style={{ boxSizing: 'border-box', width: '100%', ...(content ?? {}) }}>
-          {children ?? <ContentPlaceholder style={{ padding: tok('space-12') }} />}
+      {fold.mounted && content ? (
+        // 펼침 · 접힘은 높이가 움직인다 (Figma 모션 가이드: 인라인 섹션 펼침)
+        <div ref={panel} data-part="panel" style={fold.outer}>
+          <div style={fold.inner}>
+            <div id={`${id}-content`} data-part="content" role="region" style={{ boxSizing: 'border-box', width: '100%', ...content }}>
+              <Inside p={fold}>{shown ?? <ContentPlaceholder style={{ padding: tok('space-12') }} />}</Inside>
+            </div>
+          </div>
         </div>
       ) : null}
     </div>

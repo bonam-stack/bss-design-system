@@ -6,7 +6,7 @@
 //        round이면 Button type=round base(button-inline-*, 문구 actionLabel)
 import { useId } from 'react';
 import type { CSSProperties, InputHTMLAttributes } from 'react';
-import { FocusRing, bool, textStyle, tok, useInteraction, ds } from '../shared';
+import { FocusRing, bool, motion, textStyle, tok, useInteraction, ds } from '../shared';
 import { bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 import { Button } from './Button';
@@ -117,6 +117,7 @@ export const LookupField = ds<HTMLInputElement, LookupFieldProps>(function Looku
                 background: c.background,
                 boxShadow: `inset 0 0 0 ${tok('lookup-field-border-width')} ${c.border}`,
                 outline: c.ring,
+                transition: motion('state', 'background-color'),
                 ...TEXT[size],
                 color: c.text,
               }}

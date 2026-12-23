@@ -3,7 +3,7 @@
 // 토큰: DS 컴포넌트 명세 chip (chip-filter-*). large 선택은 채움형(chip-filter-filled-selected-*), medium · small 선택은 기본형(chip-filter-selected-*)
 import { useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
-import { FocusRing, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export type FilterChipSelection = 'unselected' | 'selected';
 
@@ -79,12 +79,13 @@ export const FilterChip = ds<HTMLButtonElement, FilterChipProps>(function Filter
         whiteSpace: 'nowrap',
         cursor: off ? 'not-allowed' : 'pointer',
         WebkitTapHighlightColor: 'transparent',
+        transition: motion('state', 'background-color', 'color', 'box-shadow'),
         ...style,
       }}
     >
       <span data-part="label">{label}</span>
       {showCount && size === 'medium' ? (
-        <span data-part="count" style={{ color: countColor(on, off) }}>
+        <span data-part="count" style={{ color: countColor(on, off), transition: motion('state', 'color') }}>
           {count}
         </span>
       ) : null}

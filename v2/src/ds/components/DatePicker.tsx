@@ -10,6 +10,7 @@ import type { DateFieldMode, DateFieldValue } from './DateField';
 import { tok, ds, useMergedRef } from '../shared';
 import type { Importance } from '../field';
 import { Layer, LAYER_Z, useAnchorRect } from '../parts/Layer';
+import { fadeSmall, useOuterLeaving, usePresence } from '../parts/Presence';
 
 export interface DatePickerProps {
   /** date 날짜 · dateTime 날짜+시간 · dateRange 기간 · dateTimeRange 기간+시간 (달력은 range · showTime을 이에 맞춘다) */
@@ -71,7 +72,10 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
   const locked = disabled || readOnly;
   const show = open && !locked;
   // portal이면 필드의 화면 좌표 바로 아래에 띄운다
-  const anchor = useAnchorRect(root, show && !!portal);
+  // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
+  const outer = useOuterLeaving();
+  const p = usePresence(cal, show && !(portal && outer), false);
+  const anchor = useAnchorRect(root, p.mounted && !!portal);
 
   // 바깥을 누르면 닫는다
   useEffect(() => {
@@ -115,11 +119,11 @@ export const DatePicker = ds<HTMLDivElement, DatePickerProps>(function DatePicke
       />
       {/* calendarAnchor: 높이 0, 달력은 필드 아래에 떠서 다른 내용을 밀지 않는다 */}
       <div data-part="calendarAnchor" style={{ position: 'relative', height: 0 }}>
-        {show && (!portal || anchor) ? (
+        {p.mounted && (!portal || anchor) ? (
           <Layer portal={portal}>
-          <div ref={cal} data-part="calendarLayer" data-ds-layer={portal ? '' : undefined} style={portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, zIndex: LAYER_Z + 1, paddingTop: tok('date-picker-space-offset') } : { position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }}>
+          <div ref={cal} data-part="calendarLayer" data-ds-layer={portal ? '' : undefined} style={{ ...(portal && anchor ? { position: 'fixed', top: anchor.bottom, left: anchor.left, zIndex: LAYER_Z + 1, paddingTop: tok('date-picker-space-offset') } : { position: 'absolute', top: tok('date-picker-space-offset'), left: 0, zIndex: 10 }), ...fadeSmall(p) }}>
           <Calendar
-            key={`${mode}`}
+            key={`${mode}-${p.round}`}
             selectionMode={range ? 'range' : 'single'}
             showTime={withTime}
             monthLabel={monthLabel ?? (v.date || today || todayKey()).slice(0, 7)}

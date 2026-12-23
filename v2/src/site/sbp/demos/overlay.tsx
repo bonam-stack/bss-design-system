@@ -6,7 +6,7 @@ import { Accordion, Button, Callout, Checkbox, Dialog, GridCell, GridHeader, Gri
 import { DatePicker, Select } from '../pick';
 import type { CheckboxSelection, DateFieldValue } from '../../../ds';
 import { Bar, Card, DataItem, Grow, Row, Slot, Stack, Text } from '../kit';
-import { Try } from './kit';
+import { afterOpen, Try } from './kit';
 
 // ---------- 공통 도우미 (previews/overlay.tsx에서 옮겨 온 것 + 동작용) ----------
 
@@ -113,11 +113,12 @@ function useAnchor(keys: string[]) {
   const go = (key: string) => {
     setActive(key);
     lock.current = Date.now() + 800;
-    // 접힌 그룹을 펼친 뒤의 자리로 가도록 다음 그림 때 잰다
-    requestAnimationFrame(() => {
+    // 접힌 그룹이 다 펼쳐진 뒤의 자리로 가도록 그때 잰다
+    afterOpen(body.current, () => {
       const el = body.current;
       const s = el?.querySelector<HTMLElement>(`[data-anchor="${key}"]`);
       if (!el || !s) return;
+      lock.current = Date.now() + 800;
       el.scrollTo({ top: s.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop, behavior: 'smooth' });
     });
   };
@@ -333,7 +334,7 @@ function GroupForm() {
   };
   const jump = (k: string, g: string) => {
     toggle(g, true);
-    requestAnimationFrame(() => scrollToField(anchor.body.current, k));
+    afterOpen(anchor.body.current, () => scrollToField(anchor.body.current, k));
   };
   const addLine = () => {
     const id = nextId.current++;

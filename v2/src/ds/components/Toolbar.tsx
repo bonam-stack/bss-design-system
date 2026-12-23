@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react';
 import { Button } from './Button';
 import { Divider } from './Divider';
 import { Steps } from './Steps';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface ToolbarProps {
   title?: string;
@@ -51,6 +51,7 @@ function ZoomSelect({ value, options, onChange }: { value: string; options: stri
           borderRadius: tok('select-radius'),
           background: tokState('field-color-bg', look),
           boxShadow: `inset 0 0 0 ${tok('select-border-width')} ${tokState('field-color-border', look)}`,
+          transition: motion('state', 'background-color'),
         }}
       >
         <span style={{ ...textStyle('label-15-400'), flex: '1 1 0', minWidth: 0, color: tok('field-color-fg-default'), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</span>
@@ -97,6 +98,7 @@ function ToggleButton({ pressed, onChange, label, icon }: { pressed: boolean; on
         boxShadow: `inset 0 0 0 ${tok('toggle-button-border-width')} ${tokState(`${pre}-border`, look)}`,
         color: tokState(`${pre}-fg`, look),
         cursor: 'pointer',
+        transition: motion('state', 'background-color', 'color', 'box-shadow'),
       }}
     >
       <Icon name={icon} size={tok('toggle-button-icon-size')} />

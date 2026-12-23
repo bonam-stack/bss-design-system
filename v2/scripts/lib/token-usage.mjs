@@ -206,6 +206,10 @@ export async function tokenUsage() {
     },
     state: (useState, name, init) => {
       const [v, set] = useState(init);
+      // 열림 · 닫힘(parts/Presence): 닫힌 것은 사라지는 중인 모습으로 그려 exit-* 토큰까지 모은다
+      if (name === 'stay') return [{ ...v, gone: false, round: 1 }, set];
+      // 선택이 막 바뀐 순간(RemoveChip의 ×)의 앞 색
+      if (name === 'was') return [mode.hover ? !v : v, set];
       if (/^(hover|pressed)$/.test(name)) return [!!mode[name], set];
       if (/^(focused|focusVisible|keyNav)$/.test(name)) return [!!mode.focus, set];
       if (name === 'active' && mode.focus) return [0, set];

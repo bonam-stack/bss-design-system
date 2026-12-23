@@ -2,7 +2,7 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Scrollbar › Scrollbar (5815:140) · direction 2 × size 2 × state 3
 // 토큰: DS 컴포넌트 명세 scrollbar (길 두께는 막대 두께의 2배: large 12 · medium 8)
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { tok, tokState, useInteraction, ds } from '../shared';
+import { motion, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface ScrollbarProps extends HTMLAttributes<HTMLDivElement> {
   direction?: 'horizontal' | 'vertical';
@@ -61,6 +61,7 @@ export const Scrollbar = ds<HTMLDivElement, ScrollbarProps>(function Scrollbar({
             ...(h ? { left: `${offset}%`, top: 0, bottom: 0, width: `${ratio}%` } : { top: `${offset}%`, left: 0, right: 0, height: `${ratio}%` }),
             borderRadius: tok('scrollbar-thumb-radius'),
             background: tokState('scrollbar-thumb-color-bg', look),
+            transition: motion('state', 'background-color'),
           }}
         />
       </div>

@@ -4,7 +4,7 @@
 // 지우기 버튼은 Figma clearButton = Button type=iconPlain (size small 칸은 small, 나머지 medium)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, tok, useInteraction, ds } from '../shared';
+import { Icon, bool, font, motion, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -97,6 +97,7 @@ export const TextField = ds<HTMLInputElement, TextFieldProps>(function TextField
           background: showModifiedFill ? tok('color-orange-50') : c.background,
           boxShadow: `inset 0 0 0 ${tok('text-field-border-width')} ${showModifiedFill ? tok('color-orange-300') : c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...s.text,
           color: c.text,
         }}

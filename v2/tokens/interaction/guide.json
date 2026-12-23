@@ -17,14 +17,15 @@
   "states": [
     { "state": "마우스 올림 (hover)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "표 · 목록 · 달력은 바로 바뀝니다 (MOTION-10)" },
     { "state": "누름 (pressed)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "크기를 줄이지 않습니다" },
-    { "state": "선택 · 해제 (selected · checked)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "스위치 손잡이처럼 움직이거나 체크 표시처럼 나타나는 작은 부품은 move" },
+    { "state": "선택 · 해제 (selected · checked)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "체크 표시 · 라디오 점은 바로 나타납니다" },
     { "state": "사용 불가 (disabled)", "change": "바탕 · 글자 · 테두리 색", "role": "state", "note": "" },
     { "state": "키보드 포커스 (focus)", "change": "포커스 링", "role": null, "note": "바로 나타나고 바로 사라집니다 (MOTION-09)" },
     { "state": "오류 (error)", "change": "테두리 · 도움말", "role": null, "note": "바로 나타납니다. 흔들지 않습니다 (MOTION-09 · 11)" },
-    { "state": "펼침 · 접힘", "change": "꺾쇠 방향", "role": "move", "note": "펼쳐지는 내용의 높이는 움직이지 않습니다" },
+    { "state": "스위치 켜짐 · 꺼짐", "change": "손잡이 자리", "role": "move", "note": "트랙 색은 state로 함께 바뀝니다" },
+    { "state": "펼침 · 접힘", "change": "내용 높이", "role": "enter-small", "out": "exit-small", "note": "꺾쇠 방향은 바로 바뀝니다" },
     { "state": "목록 · 달력 · 팝오버 · 툴팁 열림 / 닫힘", "change": "투명도", "role": "enter-small", "out": "exit-small", "note": "" },
     { "state": "토스트 · 스낵바 · 스트라이프 나타남 / 사라짐", "change": "투명도", "role": "enter-small", "out": "exit-small", "note": "떠 있는 시간은 아래 '알림이 보이는 시간'을 따릅니다" },
-    { "state": "모달 · 다이얼로그 · 사이드 패널 열림 / 닫힘", "change": "투명도 · 짧은 이동 · 딤", "role": "enter-large", "out": "exit-large", "note": "" }
+    { "state": "모달 · 다이얼로그 · 얼럿 · 사이드 패널 열림 / 닫힘", "change": "투명도 · 딤", "role": "enter-large", "out": "exit-large", "note": "자리는 움직이지 않습니다. 닫는 즉시 뒤 화면을 누를 수 있습니다" }
   ],
   "notices": [
     { "name": "토스트", "show": "4초 뒤 저절로 사라짐", "hold": "마우스를 올리면 멈춤", "doc": "resp-toast" },
@@ -34,17 +35,18 @@
     { "name": "스트라이프 · 고정형", "show": "저절로 사라지지 않음 (×로 닫기)", "hold": "—", "doc": "resp-toast" }
   ],
   "plan": [
-    { "stage": 1, "title": "버튼", "role": ["state"], "components": ["Button"], "note": "한 컴포넌트로 값과 규칙을 먼저 확인합니다. text 버튼은 글자와 아이콘 색이 따로 정해져 있어 바로 바뀝니다." },
-    { "stage": 2, "title": "나머지 상태 변화", "role": ["state"], "components": ["Checkbox", "Radio", "Switch", "Tabs", "FilterChip", "RemoveChip", "Pagination", "Breadcrumb", "Accordion", "Toolbar", "Select", "TextField", "SearchField", "PasswordField", "LookupField", "DateField", "Stepper", "TextArea", "Scrollbar"], "note": "입력 칸은 마우스 올림 바탕만 연결합니다. 포커스 · 오류 테두리는 바로 바뀝니다." },
-    { "stage": 3, "title": "움직임 · 열림 · 닫힘", "role": ["move", "enter-small", "exit-small", "enter-large", "exit-large"], "components": ["Switch", "Checkbox", "Accordion", "Select", "DatePicker", "Popover", "Tooltip", "Modal", "Dialog", "ViewerModal", "SidePanel", "Toast", "Snackbar", "Stripe"], "note": "닫힐 때 움직이려면 화면에서 사라지는 시점을 늦춰야 합니다. Modal · Dialog · ViewerModal · SidePanel · Select · DatePicker는 함께 쓰는 팝업 부품(parts/Layer)에서 한 번에 처리하고, Popover · Tooltip · Toast · Snackbar · Stripe는 따로 넣습니다." },
-    { "stage": 0, "title": "움직임을 넣지 않는 것", "role": [], "components": ["Calendar", "TableCell", "TableHeader", "GridCell", "GridHeader", "GridRowHeader", "HelperText", "Label", "Divider", "Badge", "Tag", "Callout", "Alert", "RadioGroup", "Steps", "ProgressBar", "Skeleton"], "note": "빠르게 훑는 곳이거나(MOTION-10) 마우스 · 키보드로 상태가 바뀌지 않는 컴포넌트입니다. ProgressBar · Skeleton의 로딩 움직임은 아직 정하지 않았습니다 (아래 DS와 정할 값)." }
+    { "stage": 1, "title": "버튼", "role": ["state"], "components": ["Button"], "note": "text 버튼은 글자 · 아이콘 · 밑줄 색이 같은 시간으로 함께 바뀝니다." },
+    { "stage": 2, "title": "나머지 상태 변화", "role": ["state"], "components": ["Checkbox", "Radio", "Switch", "Tabs", "FilterChip", "RemoveChip", "Pagination", "Breadcrumb", "Accordion", "Toolbar", "Select", "TextField", "SearchField", "PasswordField", "LookupField", "DateField", "Stepper", "TextArea", "Scrollbar"], "note": "입력 칸은 마우스 올림 바탕만 움직입니다. 포커스 · 오류 테두리는 바로 바뀝니다 (MOTION-09)." },
+    { "stage": 3, "title": "움직임 · 열림 · 닫힘", "role": ["move", "enter-small", "exit-small", "enter-large", "exit-large"], "components": ["Switch", "Accordion", "Select", "DatePicker", "Popover", "Tooltip", "Toast", "Snackbar", "Stripe", "Modal", "Dialog", "ViewerModal", "SidePanel", "Alert"], "note": "Select · DatePicker · Accordion · Switch는 그대로 쓰면 움직입니다. 나머지는 open 속성으로 여닫습니다. 조건을 걸어 넣고 빼면 알림 · 팝오버 · 툴팁 · 얼럿은 나타날 때도 움직이지 않고, 모달 · 사이드 패널은 닫히는 움직임만 없습니다." },
+    { "stage": 0, "title": "움직임을 넣지 않는 것", "role": [], "components": ["Calendar", "TableCell", "TableHeader", "GridCell", "GridHeader", "GridRowHeader", "HelperText", "Label", "Divider", "Badge", "Tag", "Callout", "RadioGroup", "Steps", "ProgressBar", "Skeleton"], "note": "빠르게 훑는 곳이거나(MOTION-10) 마우스 · 키보드로 상태가 바뀌지 않는 컴포넌트입니다. ProgressBar · Skeleton의 로딩 움직임은 아직 정하지 않았습니다 (아래 DS와 정할 값)." }
   ],
   "ask": [
-    { "q": "상태 변화 시간", "now": "100ms", "ds": "Figma: 300ms가 마이크로 인터랙션의 기준 값 (TBD), 버튼 · 토글은 0~300ms (TBD)", "why": "버튼은 자주 누르는 부품이라 범위 안에서 짧은 쪽을 제안합니다. 역할이 가리키는 값을 바꾸고 CSS를 다시 만들면 연결된 모든 컴포넌트에 반영됩니다." },
-    { "q": "작은 층(목록 · 팝오버 · 툴팁 · 알림)이 나타나는 시간", "now": "150ms · 닫힘 100ms", "ds": "Figma: Popup · Dimmed · Fade 300~800ms (TBD)", "why": "Figma 범위보다 짧습니다. 하루에 여러 번 여닫는 목록이라 짧은 쪽을 제안하며 확인이 필요합니다." },
-    { "q": "큰 층(모달 · 사이드 패널)이 나타나는 시간", "now": "300ms · 닫힘 200ms", "ds": "Figma: Popup · Dimmed · Fade 300~800ms (TBD)", "why": "가장 짧은 값으로 제안합니다. 닫힘은 범위 밖(200ms)이라 확인이 필요합니다." },
+    { "q": "상태 변화 시간", "now": "100ms", "ds": "Figma: 버튼 · 토글 등 작은 마이크로 인터랙션은 0~300ms (TBD), 300ms가 기준 값 (TBD)", "why": "버튼은 자주 누르는 부품이라 범위 안에서 짧은 쪽으로 두었습니다. 역할이 가리키는 값을 바꾸고 CSS를 다시 만들면 연결된 모든 컴포넌트에 반영됩니다." },
+    { "q": "스위치 손잡이가 움직이는 시간", "now": "150ms", "ds": "Figma: 토글 · 짧은 거리 이동은 0~300ms (TBD)", "why": "범위의 가운데 값입니다. 색 변화(100ms)보다 조금 길어야 움직인 것이 보입니다." },
+    { "q": "층이 나타나고 사라지는 시간", "now": "300ms (작은 층 · 큰 층 같음)", "ds": "Figma: Popup · Dimmed · Fade 300~800ms (TBD)", "why": "Figma 범위에서 가장 짧은 값입니다. 목록 · 달력처럼 하루에 여러 번 여닫는 것에 300ms가 길게 느껴지는지 써 보고 정해야 합니다." },
+    { "q": "층이 움직이는 방향", "now": "없음 (투명도만 바뀜)", "ds": "Figma: 시간 · 곡선만 있고 방향 · 거리는 없음. 큰 이동은 금지", "why": "Figma에 없는 움직임을 새로 만들지 않았습니다. 사이드 패널이 옆에서 들어오게 하려면 방향과 거리를 DS가 정해야 합니다." },
+    { "q": "꺾쇠 회전 · 체크 표시", "now": "없음 (바로 바뀜)", "ds": "Figma: 언급 없음", "why": "Figma는 위쪽 · 아래쪽 꺾쇠를 서로 다른 아이콘으로 바꿔 넣습니다. 돌리는 움직임은 Figma에 없어 넣지 않았습니다." },
     { "q": "로딩처럼 반복되는 움직임", "now": "정하지 않음 (지금 컴포넌트에도 없음)", "ds": "Figma: 반복 · 로딩 800~1500ms (TBD), 진행률은 Linear, 로딩 상태는 100ms 이내에 노출 (TBD)", "why": "스피너 · 스켈레톤 · 진행 막대는 상태 변화와 성격이 달라 역할을 따로 두어야 합니다. 스켈레톤 움직임의 기준은 UX 패턴 가이드에 있습니다.", "doc": "ui-comp-feedback" },
-    { "q": "펼쳐지는 내용의 움직임", "now": "없음 (꺾쇠만 움직임)", "ds": "Figma: 인라인 섹션 펼침에 easeOutQuad", "why": "높이가 움직이면 아래 내용이 함께 밀려 업무 화면에서 읽던 자리를 놓치기 쉽습니다." },
     { "q": "곡선의 숫자", "now": "이름마다 널리 쓰는 표준 값", "ds": "Figma: easeOutQuad(= motion-easing-out-quad) · easeInQuart 등 이름만 있고 숫자는 없음", "why": "이름이 같아도 도구마다 숫자가 조금 다릅니다. DS가 숫자를 정하면 그대로 바꿉니다." },
     { "q": "토큰 이름과 관리 위치", "now": "포털이 motion-* 이름으로 관리", "ds": "DS 전달본에 모션 토큰 없음", "why": "전달본에 모션 토큰이 생기면 포털 것을 지우고 그 이름으로 옮깁니다." },
     { "q": "동작 줄이기에서 색 변화도 끌지", "now": "모두 끔 (0ms)", "ds": "Figma: 필요 시 모션 감소 옵션을 지원", "why": "색만 바뀌는 짧은 변화는 남기는 방법도 있습니다. 지금은 단순하게 모두 끕니다." }

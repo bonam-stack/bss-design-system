@@ -197,10 +197,93 @@ export default async function behavior(_url, b) {
     const still = await moves();
     expect(/^background-color, color, box-shadow \/ 0s(, 0s)* \//.test(still), `Button: 동작 줄이기에서 전환 시간이 0이어야 함 (지금 ${still})`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const role = roles(flatten(readJson(V2 + 'tokens/interaction/interaction.tokens.json'))).find((x) => x.role === 'state');
+    const R = Object.fromEntries(roles(flatten(readJson(V2 + 'tokens/interaction/interaction.tokens.json'))).map((x) => [x.role, x]));
+    const role = R.state;
     const want = `background-color, color, box-shadow / ${role.duration.ms / 1000}s`;
     const now = await moves();
     expect(now.startsWith(want) && now.includes(role.easing.value), `Button: 전환이 state 역할 값과 다름 (지금 ${now} · 원본 ${want} / ${role.easing.value})`);
+
+    // ---------- 열림 · 닫힘 · 펼침 · 이동: 실제로 전환이 끝까지 돌고, 끝난 뒤 화면에서 빠진다 ----------
+    await mount('moves');
+    await page.evaluate(() => {
+      window.ends = [];
+      document.addEventListener('transitionend', (e) => window.ends.push(`${e.target.id || e.target.dataset.part} ${e.propertyName} ${Math.round(e.elapsedTime * 1000)} ${getComputedStyle(e.target).transitionTimingFunction}`), true);
+    });
+    const ended = async (who, prop, x, what) => {
+      const w = `${who} ${prop} ${x.duration.ms} ${x.easing.value}`;
+      await page.waitForFunction((k) => window.ends.includes(k), w, { timeout: 3000 }).catch(async () => r.fail(`${what}: ${x.role} 역할의 전환이 끝까지 돌지 않음 (기다린 것 ${w} · 돈 것 ${(await page.evaluate(() => window.ends)).join(' | ') || '없음'})`));
+      await page.evaluate(() => (window.ends = []));
+    };
+    const gone = (sel, what) => page.waitForSelector(sel, { state: 'detached', timeout: 3000 }).catch(() => r.fail(`${what}: 사라지는 움직임이 끝난 뒤에도 화면에 남아 있음`));
+    expect(await page.evaluate(() => { const t = document.querySelector('.static-toast'); return getComputedStyle(t).opacity === '1' && !t.style.transition && !window.ends.length; }), 'Toast: open을 넘기지 않으면 움직임을 걸지 않아야 함 (쓰는 쪽 className의 움직임을 덮음)');
+    expect(!(await page.$('#none')), 'Modal: open이 null인데 열림');
+    await page.click('#open-row');
+    await ended('row', 'opacity', R['enter-large'], 'Modal 열림');
+    await page.fill('#row-in', '앞 내용');
+    await page.keyboard.press('Escape');
+    // 닫는 즉시: 포커스는 돌아가 있고, 상자는 아직 남아 앞 제목을 보이며, 누를 수 없다
+    const mid = await page.evaluate(() => { const m = document.getElementById('row'); return m && { title: m.querySelector('h2')?.textContent, inert: m.inert, focus: document.activeElement?.id, dim: getComputedStyle(m.parentElement).pointerEvents }; });
+    expect(mid && mid.title === '가' && mid.inert && mid.focus === 'open-row' && mid.dim === 'none', `Modal 닫히는 중: 앞 제목을 보이고 · inert · 포커스 복귀 · 뒤 화면을 누를 수 있어야 함 (${JSON.stringify(mid)})`);
+    expect(!(await log()).includes('row-blur'), 'Modal: Esc로 닫을 때 안쪽 입력 칸의 onBlur가 불림');
+    // 사라지는 중에 다시 열면 내용은 새로 시작한다
+    await page.click('#open-row');
+    expect((await page.inputValue('#row-in')) === '' && !(await page.$eval('#row', (el) => el.inert)), 'Modal: 사라지는 중에 다시 열면 앞에 입력한 내용이 남아 있거나 누를 수 없음');
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('row')).opacity === '1');
+    await page.evaluate(() => (window.ends = []));
+    // 모달 안에서 띄운 창은 모달과 함께 사라지고, 그동안 다시 눌리지 않는다
+    await page.click('#open-ask');
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('ask')).opacity === '1');
+    await page.evaluate(() => (window.ends = []));
+    const ok = await (await page.$('#ask .ds-dialog__primaryAction')).boundingBox();
+    await page.mouse.dblclick(ok.x + ok.width / 2, ok.y + ok.height / 2);
+    await ended('ask', 'opacity', R['exit-large'], '모달 안 Dialog 닫힘');
+    await gone('#ask', '모달 안 Dialog');
+    await gone('#row', 'Modal');
+    const asked = (await log()).filter((x) => x === 'ask-ok').length;
+    expect(asked === 1, `모달 안 Dialog: 두 번 눌렀을 때 확인이 ${asked}번 처리됨 (1번이어야 함)`);
+    await page.click('#open-row');
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('row')).opacity === '1');
+    await page.evaluate(() => (window.ends = []));
+    // 하나가 사라지는 동안 다른 창을 열어도 스크롤 막기가 꼬이지 않는다
+    await page.click('#to-next');
+    await ended('row', 'opacity', R['exit-large'], 'Modal 닫힘');
+    await gone('#row', 'Modal');
+    expect(await page.evaluate(() => document.body.style.overflow === 'hidden'), 'Dialog: 앞 모달이 사라지며 뒤 화면 스크롤이 풀림');
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('next')).opacity === '1');
+    await page.keyboard.press('Escape');
+    await gone('#next', 'Dialog');
+    expect(await page.evaluate(() => document.body.style.overflow === ''), 'Dialog: 모두 닫힌 뒤에도 화면 스크롤이 막혀 있음');
+    await page.evaluate(() => (window.ends = []));
+    await page.click('#toast-on');
+    await ended('toast', 'opacity', R['enter-small'], 'Toast 열림');
+    await page.click('#toast-off');
+    expect((await page.textContent('[data-part="toast"]:not(.static-toast)')) === '저장했습니다.', 'Toast 닫히는 중: 글이 먼저 비워짐');
+    await ended('toast', 'opacity', R['exit-small'], 'Toast 닫힘');
+    await gone('[data-part="toast"]:not(.static-toast)', 'Toast');
+    await page.click('#m-list');
+    await ended('list', 'opacity', R['enter-small'], 'Select 목록 열림');
+    await page.keyboard.press('Escape');
+    await ended('list', 'opacity', R['exit-small'], 'Select 목록 닫힘');
+    await gone('[role="listbox"]', 'Select 목록');
+    await page.click('[data-part="header"]');
+    await ended('panel', 'grid-template-rows', R['enter-small'], 'Accordion 펼침');
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => { const c = document.querySelector('[data-part="content"]'); return [c.parentElement, c.parentElement.parentElement].every((e) => getComputedStyle(e).overflow === 'visible') && c.getBoundingClientRect().height > 40; }), 'Accordion: 다 펼친 뒤에도 내용을 자르고 있음 (안쪽 목록 · 포커스 링이 잘림)');
+    await page.click('[data-part="header"]');
+    expect(!!(await page.$('#fold-in')), 'Accordion 접히는 중: 내용이 먼저 비워짐');
+    await ended('panel', 'grid-template-rows', R['exit-small'], 'Accordion 접힘');
+    await gone('[data-part="content"]', 'Accordion');
+    await page.click('#m-sw', { force: true });
+    await ended('thumb', 'transform', R.move, 'Switch 손잡이');
+    // 동작 줄이기: 겹친 두 창을 한 번에 닫아도 처음 누른 버튼으로 포커스가 돌아간다
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.click('#open-row');
+    await page.click('#to-both');
+    await page.click('#next .ds-dialog__primaryAction');
+    await gone('#next', '겹친 Dialog');
+    await gone('#row', '겹친 Modal');
+    const back = await page.evaluate(() => document.activeElement?.id);
+    expect(back === 'open-row', `겹친 창을 한 번에 닫음: 포커스가 처음 누른 버튼으로 돌아가지 않음 (${back || 'body'})`);
   } catch (e) {
     r.fail(`검사 중 오류: ${e.message.split('\n')[0]} ${(e.message.match(/waiting for (.*)/) || ['', ''])[1]}`);
   } finally {

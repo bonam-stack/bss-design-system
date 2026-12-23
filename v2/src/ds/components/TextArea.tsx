@@ -3,7 +3,7 @@
 // 크기 조절 손잡이는 Figma resizeHandle = Button type=iconPlain medium (읽기 전용 · 비활성은 state=disabled)
 import { useId, useState } from 'react';
 import type { TextareaHTMLAttributes } from 'react';
-import { bool, font, tok, useInteraction, ds } from '../shared';
+import { bool, font, motion, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { Scrollbar, scrollbarOverlay } from './Scrollbar';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
@@ -82,6 +82,7 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
           background: c.background,
           boxShadow: `inset 0 0 0 ${tok('text-area-border-width')} ${c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...font('body', 14, 400),
           color: c.text,
         }}

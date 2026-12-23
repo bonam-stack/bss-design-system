@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ Checkbox (size 2 × selection 3 × state 4, showLabel · label · showFocus)
 import { useEffect, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, Icon, font, tok, tokState, useInteraction, visuallyHidden, ds, useMergedRef } from '../shared';
+import { FocusRing, Icon, font, motion, tok, tokState, useInteraction, visuallyHidden, ds, useMergedRef } from '../shared';
 
 export type CheckboxSelection = 'unchecked' | 'checked' | 'indeterminate';
 
@@ -79,12 +79,13 @@ export const Checkbox = ds<HTMLInputElement, CheckboxProps>(function Checkbox({ 
           boxShadow: `inset 0 0 0 ${tok('checkbox-border-width')} ${
             on ? tokState(`checkbox-checked-color-border`, look) : tok('selection-control-color-border-default')
           }`,
+          transition: motion('state', 'background-color', 'box-shadow'),
         }}
       >
         {on ? <Icon name={value === 'checked' ? 'line/check-box' : 'line/indeterminate'} size={s.icon} color={tok('checkbox-checked-indicator-color-fg-default')} /> : null}
       </span>
       {showLabel ? (
-        <span className="ds-checkbox__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look) }}>
+        <span className="ds-checkbox__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look), transition: motion('state', 'color') }}>
           {label}
         </span>
       ) : null}

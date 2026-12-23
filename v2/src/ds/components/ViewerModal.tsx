@@ -11,6 +11,7 @@ import { ContentPlaceholder, OverlayBackdrop, OverlayClose, VIEWER_SAMPLE_HEIGHT
 import { textStyle, tok, ds } from '../shared';
 import { useLayer } from '../parts/Layer';
 import type { LayerProps } from '../parts/Layer';
+import { Inside, useHeld } from '../parts/Presence';
 
 export interface ViewerModalToolbarProps {
   /** actions: 확대 · 축소 등 보기 동작 버튼 / page: 쪽 이동 · 쪽 표시 */
@@ -95,11 +96,12 @@ export interface ViewerModalProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   showBackdrop?: boolean;
 }
 
-export const ViewerModal = ds<HTMLDivElement, ViewerModalProps>(function ViewerModal({ showClose = true, showAction = true, showLeadingToolbar = true, showTrailingToolbar = true, showScrollbar = true, title = 'Title', currentPage = '1', totalPages = '1', content, leadingActions, trailingActions, leadingToolbar, trailingToolbar, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest }: ViewerModalProps, ref) {
+export const ViewerModal = ds<HTMLDivElement, ViewerModalProps>(function ViewerModal(props: ViewerModalProps, ref) {
+  const { showClose = true, showAction = true, showLeadingToolbar = true, showTrailingToolbar = true, showScrollbar = true, title = 'Title', currentPage = '1', totalPages = '1', content, leadingActions, trailingActions, leadingToolbar, trailingToolbar, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest } = useHeld(props);
   const layer = useLayer(ref, { open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop }, { modal: true, onClose, showBackdrop });
   const titleId = useId();
   const float = (side: 'left' | 'right'): CSSProperties => ({ position: 'absolute', top: tok('space-16'), [side]: tok('space-16') });
-  if (!layer.open) return null;
+  if (!layer.mounted) return null;
   return layer.frame(
       <div
         role="dialog"
@@ -111,8 +113,9 @@ export const ViewerModal = ds<HTMLDivElement, ViewerModalProps>(function ViewerM
           escToClose(onClose)(e);
           onKeyDown?.(e);
         }}
-        style={{ ...overlayBox, width: tok('viewer-modal-size-width'), boxShadow: tok('viewer-modal-shadow'), ...style }}
+        style={{ ...overlayBox, width: tok('viewer-modal-size-width'), boxShadow: tok('viewer-modal-shadow'), ...layer.fade, ...style }}
       >
+        <Inside p={layer.presence}>
         <div className="ds-viewer-modal__contents" style={{ display: 'flex', flexDirection: 'column', gap: tok('viewer-modal-content-space-gap') }}>
           <div className="ds-viewer-modal__header" style={{ display: 'flex', alignItems: 'center', gap: tok('overlay-header-space-gap') }}>
             <h2 id={titleId} className="ds-viewer-modal__title" style={overlayTitle}>
@@ -145,8 +148,9 @@ export const ViewerModal = ds<HTMLDivElement, ViewerModalProps>(function ViewerM
             </div>
           </div>
         ) : null}
+        </Inside>
       </div>,
-    (c) => <OverlayBackdrop on={!!showBackdrop}>{c}</OverlayBackdrop>,
+    (c, p) => <OverlayBackdrop on={!!showBackdrop} presence={p}>{c}</OverlayBackdrop>,
   );
 });
 

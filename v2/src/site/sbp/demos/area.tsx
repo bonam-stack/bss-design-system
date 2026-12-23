@@ -8,7 +8,7 @@ import { DatePicker, Select } from '../pick';
 import type { CalloutProps, CheckboxSelection } from '../../../ds';
 import type { DateFieldValue } from '../../../ds/components/DateField';
 import { Bar, Card, Grow, Row, Stack, Text } from '../kit';
-import { Try } from './kit';
+import { afterOpen, Try } from './kit';
 
 // ---------- 공통 도우미 (previews/area.tsx에서 옮김) ----------
 
@@ -999,17 +999,13 @@ function GroupCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
   const goGroup = (g: number) => {
     openGroup(g);
     setActive(String(g));
-    requestAnimationFrame(() => scrollInside(box(), groupEls.current[g], offset()));
+    afterOpen(groupEls.current[g], () => scrollInside(box(), groupEls.current[g], offset()));
   };
   const goField = (key: string, g: number) => {
     openGroup(g);
     setActive(String(g));
-    window.setTimeout(() => {
-      const el = document.getElementById(`${uid}-${key}`);
-      el?.focus();
-      const grp = groupEls.current[g];
-      if (grp) scrollInside(box(), grp, offset());
-    }, 0);
+    window.setTimeout(() => document.getElementById(`${uid}-${key}`)?.focus({ preventScroll: true }), 0);
+    afterOpen(groupEls.current[g], () => scrollInside(box(), groupEls.current[g], offset()));
   };
   // 스크롤하면 그룹 바로가기 선택이 지금 보이는 그룹으로 바뀐다
   useEffect(() => {

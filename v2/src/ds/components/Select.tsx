@@ -4,11 +4,12 @@
 // 토큰: DS 컴포넌트 명세 select (칸 select-*, 색 field-*, 목록 select-list-*, 옵션 select-option-* · select-selected-option-*, 꺾쇠 button-icon-only-plain-*)
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, KeyboardEvent } from 'react';
-import { FocusRing, Icon, bool, textStyle, tok, tokState, useInteraction, ds, useIsoLayoutEffect } from '../shared';
+import { FocusRing, Icon, bool, motion, textStyle, tok, tokState, useInteraction, ds, useIsoLayoutEffect } from '../shared';
 import { FieldFrame, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 import { Scrollbar } from '../parts/Scrollbar';
 import { Layer, LAYER_Z, useAnchorRect } from '../parts/Layer';
+import { fadeSmall, useOuterLeaving, usePresence } from '../parts/Presence';
 
 /** Figma state: open은 목록을 펼친 모양(코드 상태는 focus), selected는 값을 고른 모양(코드 상태는 default) */
 export type SelectState = 'default' | 'hover' | 'open' | 'selected' | 'readOnly' | 'disabled';
@@ -147,7 +148,10 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   };
   useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state]);
   // portal이면 필드의 화면 좌표 바로 아래에 띄운다
-  const anchor = useAnchorRect(root, open && !!portal);
+  // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
+  const outer = useOuterLeaving();
+  const p = usePresence(listBox, open && !(portal && outer), false);
+  const anchor = useAnchorRect(root, p.mounted && !!portal);
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
@@ -207,6 +211,7 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
             background: c.background,
             boxShadow: `inset 0 0 0 ${tok('select-border-width')} ${c.border}`,
             outline: c.ring,
+            transition: motion('state', 'background-color'),
             ...TEXT[size],
             color: v || look === 'disabled' ? c.text : c.placeholder,
             textAlign: 'left',
@@ -219,7 +224,7 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
           </span>
         </button>
       </FieldFrame>
-      {open && (!portal || anchor) ? (
+      {p.mounted && (!portal || anchor) ? (
         // 목록은 필드(라벨 · 칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor)
         <Layer portal={portal}>
         <div
@@ -236,6 +241,7 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
             boxShadow: tok('select-list-shadow'),
             overflow: 'hidden',
             boxSizing: 'border-box',
+            ...fadeSmall(p),
           }}
         >
           <ul

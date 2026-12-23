@@ -1,10 +1,11 @@
 // 스타일 › 모션: 인터랙션 토큰(시간 · 곡선 · 역할)과 규칙. 값은 tokens/interaction/interaction.tokens.json, 글은 guide.json, 쓰는 컴포넌트는 토큰 추적(catalog/token-usage.json)에서 온다.
 import { useEffect, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import guideJson from '../../../tokens/interaction/guide.json';
 import { Badge, Button, Switch } from '../../ds';
 import { roles } from '../interaction-core.js';
 import type { MotionRoleRow, MotionToken } from '../interaction-core.js';
+import { MOTION_DEMO_NAMES, MotionDemo } from '../motionDemos';
 import { CompLink, CompLinks, MOTION, MOTION_INFO, usersOf } from '../tokenUse';
 import { CopyBtn, Head, St, Table, UxRef } from '../ui';
 import { MOTION_TOKENS, MotionTokenTable } from './FoundationPages';
@@ -41,7 +42,16 @@ function useStill() {
   }, []);
   return still;
 }
-const SLOW = 10;
+const SLOW = 5;
+/** 느리게 보기: 이 화면에 있는 동안만 역할 토큰의 시간을 늘린다 (화면 위로 뜨는 모달 · 목록까지 느려지게 문서 전체에) */
+function useSlow(on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    const { style } = document.documentElement;
+    for (const r of ROLES) style.setProperty(r.duration.name, `${(r.duration.ms || 0) * SLOW}ms`);
+    return () => ROLES.forEach((r) => style.removeProperty(r.duration.name));
+  }, [on]);
+}
 const move = (r: MotionRoleRow, props: string[], slow: boolean, still: boolean) => props.map((p) => `${p} ${still ? 0 : (r.duration.ms || 0) * (slow ? SLOW : 1)}ms ${r.easing?.value}`).join(', ');
 
 const StatusTag = ({ t }: { t: { status: string; stage?: number } }) => (t.status === 'proposed' ? <St c="ok" t="적용 중" /> : <St c="wait" t={t.stage ? `예정 · ${t.stage}차` : '예정'} />);
@@ -92,6 +102,7 @@ export function MotionPage() {
   const still = useStill();
   const [slow, setSlow] = useState(false);
   const [run, setRun] = useState(false);
+  useSlow(slow && !still);
   const [state, mv, es, xs, el, xl] = ['state', 'move', 'enter-small', 'exit-small', 'enter-large', 'exit-large'].map(role);
   const longest = Math.max(...prim('duration').map((t) => t.ms || 0));
   const on = ROLES.filter((r) => r.status === 'proposed');
@@ -101,7 +112,7 @@ export function MotionPage() {
       <Head
         eyebrow="Foundations · 디자인 에셋"
         title="모션"
-        lead="컴포넌트가 움직이는 시간과 곡선을 인터랙션 토큰으로 정합니다. 화면이나 컴포넌트마다 값을 따로 정하지 않고 역할(상태 변화 · 이동 · 등장 · 퇴장)로 고르면, 같은 일은 어디서나 같은 속도로 움직입니다."
+        lead="컴포넌트가 움직이는 시간과 곡선을 인터랙션 토큰으로 정합니다. 화면이나 컴포넌트마다 값을 따로 정하지 않고 역할(상태 변화 · 이동 · 등장 · 퇴장)로 고르면, 같은 일은 어디서나 같은 속도로 움직입니다. 색 · 모양은 Figma 그대로이고 움직임만 더합니다."
         extra={
           <>
             <div className="checks">
@@ -115,15 +126,15 @@ export function MotionPage() {
               <a href={MOTION_INFO.figma} target="_blank" rel="noopener">
                 DS Figma 모션 가이드 ↗
               </a>
-              의 원칙 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 {MOTION_TOKENS.length}개는 아래 '토큰 목록'에 있습니다 (DS 토큰은 <a href="#tokens">디자인 토큰</a>)
+              의 원칙 · 시간 범위 + 포털 제안값. DS 전달본에는 아직 모션 토큰이 없어 포털이 따로 관리합니다 · 전체 {MOTION_TOKENS.length}개는 아래 '토큰 목록'에 있습니다 (DS 토큰은 <a href="#tokens">디자인 토큰</a>)
             </p>
           </>
         }
       />
 
       <h2 id="try">직접 해보기</h2>
-      <p className="note">두 줄의 버튼에 마우스를 올리고 눌러 보세요. 위는 색이 바로 바뀌고, 아래는 <code>state</code> 역할만큼 부드럽게 바뀝니다. 차이가 작으면 느리게 보기를 켜세요.</p>
-      <div className="mo-try" style={slow && !still ? ({ '--motion-duration-state': `${(state.duration.ms || 0) * SLOW}ms` } as CSSProperties) : undefined}>
+      <p className="note">두 줄의 버튼에 마우스를 올리고 눌러 보세요. 위는 색이 바로 바뀌고, 아래는 <code>state</code> 역할만큼 부드럽게 바뀝니다. 바뀌는 색은 같습니다. 차이가 작으면 느리게 보기를 켜세요.</p>
+      <div className="mo-try">
         <div className="mo-try-row">
           <span className="mo-try-l">적용 전</span>
           <Button appearance="primary" size="large" label="저장" style={{ transition: 'none' }} />
@@ -143,20 +154,37 @@ export function MotionPage() {
         </div>
       </div>
 
+      <p className="note">
+        아래는 그림이 아니라 실제 컴포넌트입니다. 열고 닫을 때 투명도(아코디언은 높이, 스위치는 손잡이 자리)만 움직입니다. 느리게 보기는 여기에도 적용됩니다.
+      </p>
+      <div className="mo-lives">
+        {MOTION_DEMO_NAMES.map((n) => (
+          <figure key={n} className="mo-demo">
+            <MotionDemo name={n} />
+            <figcaption>
+              <b>
+                <CompLink name={n} />
+              </b>
+              <span className="mono">{ROLES.filter((r) => r.role !== 'state' && usersOf(r.duration.name).includes(n)).map((r) => r.role).join(' · ')}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
       <h2 id="roles">역할 토큰</h2>
-      <p className="note">컴포넌트에는 이 이름만 씁니다. 역할마다 시간과 곡선이 한 짝입니다. '예정'은 이름과 값만 정해 둔 것이라 아직 CSS에 없습니다.</p>
+      <p className="note">컴포넌트에는 이 이름만 씁니다. 역할마다 시간과 곡선이 한 짝입니다.</p>
       <div className="mo-demos">
         <RoleDemo title="state" use="상태에 따라 색이 바뀔 때" slow={slow} still={still}>
           {(v) => <i className="mo-box" style={{ background: v ? 'var(--color-bg-brand-strongest-default)' : 'var(--color-gray-200)', transition: move(state, ['background-color'], slow, still) }} />}
         </RoleDemo>
-        <RoleDemo title="move" use="작은 부품이 움직이거나 나타날 때" slow={slow} still={still}>
+        <RoleDemo title="move" use="작은 부품이 짧은 거리를 움직일 때" slow={slow} still={still}>
           {(v) => (
             <i className="mo-track">
               <i style={{ transform: v ? 'translateX(var(--space-20))' : 'none', transition: move(mv, ['transform'], slow, still) }} />
             </i>
           )}
         </RoleDemo>
-        <RoleDemo title="enter-small · exit-small" use="목록 · 툴팁 · 토스트처럼 작은 층" slow={slow} still={still}>
+        <RoleDemo title="enter-small · exit-small" use="목록 · 툴팁 · 알림처럼 작은 층, 섹션 펼침" slow={slow} still={still}>
           {(v) => (
             <>
               <i className="mo-trigger" />
@@ -168,7 +196,7 @@ export function MotionPage() {
           {(v) => (
             <>
               <i className="mo-dim" style={{ opacity: v ? 1 : 0, transition: move(v ? el : xl, ['opacity'], slow, still) }} />
-              <i className="mo-panel" style={{ opacity: v ? 1 : 0, transform: v ? 'none' : 'translateY(var(--space-8))', transition: move(v ? el : xl, ['opacity', 'transform'], slow, still) }} />
+              <i className="mo-panel" style={{ opacity: v ? 1 : 0, transition: move(v ? el : xl, ['opacity'], slow, still) }} />
             </>
           )}
         </RoleDemo>
@@ -200,7 +228,7 @@ export function MotionPage() {
       />
 
       <h2 id="duration">시간</h2>
-      <p className="note">움직임은 크기에 따라 나눕니다. 색 변화 · 작은 부품 · 작은 층은 150ms 이하, 화면을 덮는 큰 층은 200~300ms입니다. 로딩처럼 반복되는 움직임은 아직 정하지 않았습니다.</p>
+      <p className="note">Figma 가이드의 범위 안에서 고릅니다. 버튼 · 토글처럼 작은 부품은 0~300ms, Popup · Dimmed · Fade는 300~800ms입니다. 업무 화면은 빨라야 하므로 층이 나타나는 시간은 범위에서 가장 짧은 300ms로 두었습니다. 로딩처럼 반복되는 움직임은 아직 정하지 않았습니다.</p>
       <Table
         cols={['길이', '토큰 (원값)', '값', '쓰는 때', '가리키는 역할']}
         rows={prim('duration').map((t) => (
@@ -285,6 +313,18 @@ export function MotionPage() {
     transition: motion('state', 'background-color', 'color', 'box-shadow'),
   }}
 />`}
+      />
+      <p className="note">
+        팝오버 · 툴팁 · 알림 · 얼럿 · 모달은 <code>open</code>으로 여닫습니다. <code>open=false</code>가 되면 사라지는 움직임이 끝난 뒤 화면에서 빠지고, 그동안은 누르거나 포커스할 수 없습니다. 조건을 걸어 넣고 빼면 팝오버 · 툴팁 · 알림 · 얼럿은 나타날 때도 움직이지 않고, 모달 · 사이드 패널은 닫히는 움직임만 없습니다.
+      </p>
+      <CodeBlock
+        label="업무 화면에서 여닫기"
+        text={`// 나타날 때도 사라질 때도 움직입니다
+<Toast open={saved} status="success" message="저장했습니다." />
+<Modal open={open} portal title="수정" onClose={() => setOpen(false)} content={<Form />} />
+
+// 움직임 없이 바로 나타나고 바로 사라집니다
+{saved ? <Toast message="저장했습니다." /> : null}`}
       />
       <p className="note">업무 화면에서 직접 만든 요소에는 CSS 변수로 씁니다. 값은 @bss/ds의 tokens.css에 함께 들어 있습니다.</p>
       <CodeBlock

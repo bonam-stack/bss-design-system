@@ -3,7 +3,7 @@
 // 라벨은 컴포넌트에 들어 있지 않다: 옆에 글을 두거나 aria-label을 준다.
 import { useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
+import { FocusRing, motion, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
 
 export type SwitchSelection = 'unchecked' | 'checked';
 
@@ -36,8 +36,6 @@ export const Switch = ds<HTMLInputElement, SwitchProps>(function Switch({ select
         position: 'relative',
         display: 'inline-flex',
         alignItems: 'center',
-        // 켜면 손잡이가 오른쪽 끝으로
-        justifyContent: on ? 'flex-end' : 'flex-start',
         flexShrink: 0,
         boxSizing: 'border-box',
         width: tok(`switch-${size}-size-width`),
@@ -45,6 +43,7 @@ export const Switch = ds<HTMLInputElement, SwitchProps>(function Switch({ select
         padding: `${tok('switch-space-padding-y')} ${tok('switch-space-padding-x')}`,
         borderRadius: tok('switch-radius'),
         background: tokState(on ? 'switch-checked-color-bg' : 'switch-color-bg', look),
+        transition: motion('state', 'background-color'),
         cursor: off ? 'not-allowed' : 'pointer',
         userSelect: 'none',
         ...style,
@@ -77,6 +76,9 @@ export const Switch = ds<HTMLInputElement, SwitchProps>(function Switch({ select
           borderRadius: tok('switch-thumb-radius'),
           background: tok('switch-thumb-color-bg-default'),
           boxShadow: tok('switch-thumb-shadow'),
+          // 켜면 손잡이가 오른쪽 끝으로 (트랙 너비 - 양쪽 여백 - 손잡이)
+          transform: on ? `translateX(calc(${tok(`switch-${size}-size-width`)} - 2 * ${tok('switch-space-padding-x')} - ${tok(`switch-${size}-thumb-size`)}))` : undefined,
+          transition: motion('move', 'transform'),
         }}
       />
       {showFocus || it.focusVisible ? <FocusRing radius={tok(`switch-${size}-focus-ring-radius`)} /> : null}

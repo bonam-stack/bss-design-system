@@ -12,6 +12,8 @@ import { Stepper } from './Stepper';
 import { textStyle, tok, ds } from '../shared';
 import { useLayer } from '../parts/Layer';
 import type { LayerProps } from '../parts/Layer';
+import { fadeDim, Inside, useHeld } from '../parts/Presence';
+import type { Presence } from '../parts/Presence';
 
 export type ModalSize = 'small' | 'medium' | 'large';
 
@@ -76,11 +78,11 @@ export function ContentPlaceholder({ label = 'Contents Area', minHeight, style }
   );
 }
 
-/** 모달 · 다이얼로그 뒤 배경(Dim): overlay-backdrop-color-bg-default. on이 아니면 그대로 돌려준다 */
-export function OverlayBackdrop({ on, children }: { on: boolean; children: ReactNode }) {
+/** 모달 · 다이얼로그 뒤 배경(Dim): overlay-backdrop-color-bg-default. on이 아니면 그대로 돌려준다. presence를 넘기면 상자와 함께 나타나고 사라진다 */
+export function OverlayBackdrop({ on, presence, children }: { on: boolean; presence?: Presence; children: ReactNode }) {
   if (!on) return <>{children}</>;
   return (
-    <div data-part="dim" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', width: '100%', padding: tok('space-24'), background: tok('overlay-backdrop-color-bg-default') }}>
+    <div data-part="dim" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', width: '100%', padding: tok('space-24'), ...(presence ? fadeDim(presence, tok('overlay-backdrop-color-bg-default')) : { background: tok('overlay-backdrop-color-bg-default') }) }}>
       {children}
     </div>
   );
@@ -134,12 +136,13 @@ function SampleHeaderActions() {
   );
 }
 
-export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'small', showClose = true, showAction = true, title = 'Title', showBadge = false, badgeLabel = 'Badge', showGuide = false, guide = 'Ctrl + 마우스 휠로 표 확대/축소', showHeaderActions = true, headerActions, showContentPadding = false, content, leadingActions, trailingActions, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest }: ModalProps, ref) {
+export const Modal = ds<HTMLDivElement, ModalProps>(function Modal(props: ModalProps, ref) {
+  const { size = 'small', showClose = true, showAction = true, title = 'Title', showBadge = false, badgeLabel = 'Badge', showGuide = false, guide = 'Ctrl + 마우스 휠로 표 확대/축소', showHeaderActions = true, headerActions, showContentPadding = false, content, leadingActions, trailingActions, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest } = useHeld(props);
   const titleId = useId();
   const layer = useLayer(ref, { open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop }, { modal: true, onClose, showBackdrop });
   // headerActions · guide는 Figma size=large에만 있다
   const large = size === 'large';
-  if (!layer.open) return null;
+  if (!layer.mounted) return null;
   return layer.frame(
       <div
         role="dialog"
@@ -162,9 +165,11 @@ export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'sma
           borderRadius: tok('overlay-radius'),
           background: tok('overlay-color-bg-default'),
           boxShadow: tok('modal-shadow'),
+          ...layer.fade,
           ...style,
         }}
       >
+        <Inside p={layer.presence}>
         <div
           className="ds-modal__header"
           style={{
@@ -218,8 +223,9 @@ export const Modal = ds<HTMLDivElement, ModalProps>(function Modal({ size = 'sma
             </div>
           </div>
         ) : null}
+        </Inside>
       </div>,
-    (c) => <OverlayBackdrop on={!!showBackdrop}>{c}</OverlayBackdrop>,
+    (c, p) => <OverlayBackdrop on={!!showBackdrop} presence={p}>{c}</OverlayBackdrop>,
   );
 });
 

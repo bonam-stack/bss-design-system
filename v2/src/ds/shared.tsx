@@ -78,7 +78,7 @@ const NAMES = new Set(Object.keys((variables as { tokens: Record<string, unknown
 export const tokState = (base: string, state: string) => tok(NAMES.has(`--${base}-${state}`) ? `${base}-${state}` : `${base}-default`);
 
 /** 연결해 쓰는 인터랙션 역할 (tokens/interaction/interaction.tokens.json의 status: proposed) */
-export type MotionRole = 'state';
+export type MotionRole = 'state' | 'move' | 'enter-small' | 'exit-small' | 'enter-large' | 'exit-large';
 /**
  * 움직임: 역할의 시간 · 곡선 토큰을 짝으로 묶어 transition 값을 만든다. 시간(ms) · 곡선을 컴포넌트에 적지 않는다.
  * 예) transition: motion('state', 'background-color', 'color'). 동작 줄이기 설정에서는 토큰 쪽에서 시간이 0이 된다.

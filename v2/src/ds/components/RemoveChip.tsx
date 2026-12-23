@@ -2,9 +2,9 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Chip › RemoveChip (5768:1693) · appearance 2 × selection 2 × state 4, showLeadingIcon · showCount · showFocus · label
 //        부품 _Item/RemoveChip/Count (5768:1642) · _Item/RemoveChip/Remove (5768:1655)
 // 토큰: DS 컴포넌트 명세 chip (chip-remove-*). 선택 안 된 칩의 ×는 Button type=iconPlain medium(Figma Button 인스턴스), 선택된 칩의 ×는 _Item/RemoveChip/Remove(chip-remove-*-selected-clear-button-*, 포커스 링 focus-ring-radius)
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, useIsoLayoutEffect, ds } from '../shared';
 import { Button } from './Button';
 
 export type RemoveChipSelection = 'unselected' | 'selected';
@@ -73,6 +73,16 @@ export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveCh
     clearFg = tokState('chip-remove-outlined-selected-clear-button-color-fg', look);
   }
 
+  // ×는 선택 여부에 따라 다른 부품으로 바뀐다. 새로 놓인 ×가 앞의 색에서 시작해 칩 바탕 · 글자와 함께 바뀌게 한다
+  const clear = useRef<HTMLSpanElement>(null);
+  const [was, setWas] = useState(on);
+  useIsoLayoutEffect(() => {
+    if (was === on) return;
+    clear.current?.firstElementChild?.getBoundingClientRect();
+    setWas(on);
+  }, [was, on]);
+  const before = was === on || off ? undefined : tok(on ? 'button-icon-only-plain-color-fg-default' : `chip-remove-${appearance}-selected-clear-button-color-fg-default`);
+
   return (
     <span ref={ref}
       data-part="root"
@@ -94,6 +104,7 @@ export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveCh
         ...textStyle('font-label-14-500'),
         whiteSpace: 'nowrap',
         cursor: off ? 'not-allowed' : 'pointer',
+        transition: motion('state', 'background-color', 'color', 'box-shadow'),
         ...style,
       }}
     >
@@ -115,11 +126,11 @@ export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveCh
           </span>
         ) : null}
         <span data-part="label">{label}</span>
-        {showCount ? <span data-part="_Item/RemoveChip/Count" style={{ ...textStyle('font-label-14-600'), fontVariantNumeric: 'tabular-nums', color: countFg }}>{count}</span> : null}
+        {showCount ? <span data-part="_Item/RemoveChip/Count" style={{ ...textStyle('font-label-14-600'), fontVariantNumeric: 'tabular-nums', color: countFg, transition: motion('state', 'color') }}>{count}</span> : null}
       </button>
-      <span data-part="_Item/RemoveChip/Remove" style={{ display: 'flex' }}>
+      <span ref={clear} data-part="_Item/RemoveChip/Remove" style={{ display: 'flex' }}>
         {!on ? (
-        <Button type="iconPlain" size="medium" icon="line/close" label={removeLabel ?? `${label} 지우기`} disabled={off} onClick={onRemove} state={look === 'pressed' ? 'pressed' : undefined} />
+        <Button type="iconPlain" size="medium" icon="line/close" label={removeLabel ?? `${label} 지우기`} disabled={off} onClick={onRemove} state={look === 'pressed' ? 'pressed' : undefined} style={before ? { color: before } : undefined} />
       ) : (
         <button
           type="button"
@@ -128,7 +139,7 @@ export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveCh
           {...rm.pointer}
           {...rm.focus}
           onClick={onRemove}
-          style={{ ...bare, position: 'relative', color: clearFg, background: tok('chip-remove-clear-button-color-bg-default'), cursor: 'inherit' }}
+          style={{ ...bare, position: 'relative', color: before ?? clearFg, background: tok('chip-remove-clear-button-color-bg-default'), cursor: 'inherit', transition: motion('state', 'color') }}
         >
           <Icon name="line/close" size={tok('chip-remove-icon-size')} />
           {rm.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}

@@ -13,6 +13,7 @@ import { Scrollbar, scrollbarOverlay } from '../parts/Scrollbar';
 import { textStyle, tok, ds } from '../shared';
 import { useLayer } from '../parts/Layer';
 import type { LayerProps } from '../parts/Layer';
+import { Inside, useHeld } from '../parts/Presence';
 
 export interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'content'>, Omit<LayerProps, 'trapFocus' | 'closeOnBackdrop'> {
   showScrollbar?: boolean;
@@ -27,10 +28,11 @@ export interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   onClose?: () => void;
 }
 
-export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel({ showScrollbar = false, showBadge = false, title = 'Title', badgeLabel = 'Badge', content, actions, onClose, open, portal, initialFocus, restoreFocus, className, style, onKeyDown, ...rest }: SidePanelProps, ref) {
+export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel(props: SidePanelProps, ref) {
+  const { showScrollbar = false, showBadge = false, title = 'Title', badgeLabel = 'Badge', content, actions, onClose, open, portal, initialFocus, restoreFocus, className, style, onKeyDown, ...rest } = useHeld(props);
   const titleId = useId();
   const layer = useLayer(ref, { open, portal, initialFocus, restoreFocus }, { modal: false, onClose, showBackdrop: false, align: 'end' });
-  if (!layer.open) return null;
+  if (!layer.mounted) return null;
   return layer.frame(
     <aside
       role="dialog"
@@ -56,9 +58,11 @@ export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel({ sh
         boxShadow: tok('side-panel-shadow'),
         // 화면 고정 층은 마우스를 통과시키므로 패널만 받는다
         pointerEvents: layer.floating ? 'auto' : undefined,
+        ...layer.fade,
         ...style,
       }}
     >
+      <Inside p={layer.presence}>
       <div
         className="ds-side-panel__header"
         style={{
@@ -103,6 +107,7 @@ export const SidePanel = ds<HTMLElement, SidePanelProps>(function SidePanel({ sh
           </>
         )}
       </div>
+      </Inside>
     </aside>,
     (c) => c,
   );

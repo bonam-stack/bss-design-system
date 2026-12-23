@@ -3,13 +3,14 @@
 //        내용 부품 Item/Popover/Text (9827:902) · type plain · bullet, text → PopoverText
 // 토큰: DS 컴포넌트 명세 popover (popover-*, 닫기 button-iconOnly plain small, 액션 button-text accent, 글자 label/14/600 · label/14/400)
 // 패널만 제자리에 그린다(portal · fixed 없음). 너비 240은 대표 너비(정책 값 아님)라 style.width로 바꿔 쓴다.
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Button } from './Button';
 import { ContentPlaceholder, escToClose } from './Modal';
 import { OverlayArrow } from './Tooltip';
 import type { OverlayPlacement } from './Tooltip';
-import { textStyle, tok, ds } from '../shared';
+import { textStyle, tok, ds, useMergedRef } from '../shared';
+import { fadeSmall, Inside, isOpen, useHeld, usePresence } from '../parts/Presence';
 
 export interface PopoverTextProps {
   /** plain 문단 · bullet 목록 */
@@ -34,6 +35,8 @@ export function PopoverText({ type = 'plain', text = 'Text', className, style }:
 }
 
 export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'content'> {
+  /** 여닫는 값. false로 바꾸면 사라지는 움직임이 끝난 뒤 화면에서 빠진다. 넘기지 않으면 움직임 없이 놓인 자리에 그대로 보인다 */
+  open?: boolean;
   /** 트리거 기준 패널 위치 (화살표는 트리거를 가리킨다) */
   placement?: OverlayPlacement;
   showClose?: boolean;
@@ -48,20 +51,26 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'titl
   onClose?: () => void;
 }
 
-export const Popover = ds<HTMLDivElement, PopoverProps>(function Popover({ placement = 'top', showClose = true, showContent = true, showFooter = true, showArrow = true, title = 'Title', content, footer, onClose, className, style, onKeyDown, ...rest }: PopoverProps, ref) {
+export const Popover = ds<HTMLDivElement, PopoverProps>(function Popover(props: PopoverProps, ref) {
+  const { placement = 'top', showClose = true, showContent = true, showFooter = true, showArrow = true, title = 'Title', content, footer, onClose, open, className, style, onKeyDown, ...rest } = useHeld(props);
   const titleId = useId();
+  const node = useRef<HTMLDivElement>(null);
+  const merged = useMergedRef(node, ref);
+  const p = usePresence(node, isOpen(open), open !== undefined);
+  if (!p.mounted) return null;
   return (
     <div
       role="dialog"
       aria-labelledby={titleId}
-      ref={ref} {...rest}
+      ref={merged} {...rest}
       className={`ds-popover__root${className ? ` ${className}` : ''}`}
       onKeyDown={(e) => {
         escToClose(onClose)(e);
         onKeyDown?.(e);
       }}
-      style={{ position: 'relative', display: 'inline-flex', flexDirection: 'column', width: `calc(${tok('size-360')} * 2 / 3)`, maxWidth: '100%', ...style }}
+      style={{ position: 'relative', display: 'inline-flex', flexDirection: 'column', width: `calc(${tok('size-360')} * 2 / 3)`, maxWidth: '100%', ...fadeSmall(p), ...style }}
     >
+      <Inside p={p}>
       <div
         className="ds-popover__contents"
         style={{
@@ -96,6 +105,7 @@ export const Popover = ds<HTMLDivElement, PopoverProps>(function Popover({ place
           </div>
         ) : null}
       </div>
+      </Inside>
       {showArrow ? <OverlayArrow className="ds-popover__arrow" placement={placement} align="center" color={tok('popover-color-bg-default')} width={tok('popover-arrow-size-width')} height={tok('popover-arrow-size-height')} /> : null}
     </div>
   );

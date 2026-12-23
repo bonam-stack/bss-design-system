@@ -3,7 +3,7 @@
 // 토큰: DS 컴포넌트 명세 stepper (칸 stepper-*, 색 field-*, −/+ 버튼은 Button type=iconPlain), 숫자는 font-label-[크기]-400 + tabular-nums
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, textStyle, tok, useInteraction, ds } from '../shared';
+import { bool, motion, textStyle, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -113,6 +113,7 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
           background: c.background,
           boxShadow: `inset 0 0 0 ${tok('stepper-border-width')} ${c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...TEXT[size],
           fontVariantNumeric: 'tabular-nums',
           color: c.text,

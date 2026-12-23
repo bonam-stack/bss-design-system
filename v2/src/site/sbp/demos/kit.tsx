@@ -26,3 +26,14 @@ export function Try({ hint, children }: { hint: ReactNode; children: ReactNode }
     </div>
   );
 }
+
+/**
+ * 그룹(Accordion)을 펼친 뒤 그 자리로 스크롤할 때 쓴다. root 안에서 펼쳐지는 움직임이 다 끝난 다음 fn을 부른다.
+ * 펼쳐지는 동안에는 본문 높이가 모자라 스크롤이 덜 간다. 이미 펼쳐져 있거나 동작 줄이기면 바로 부른다
+ */
+export function afterOpen(root: HTMLElement | null, fn: () => void) {
+  requestAnimationFrame(() => {
+    const folds = (root?.getAnimations({ subtree: true }) ?? []).filter((a) => (a as CSSTransition).transitionProperty === 'grid-template-rows');
+    Promise.allSettled(folds.map((a) => a.finished)).then(fn);
+  });
+}

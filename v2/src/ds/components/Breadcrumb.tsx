@@ -4,7 +4,7 @@
 // 토큰: DS 컴포넌트 명세 breadcrumb (링크 breadcrumb-link-label-color-fg-<상태>, 현재 위치 breadcrumb-current-label-*, 구분 기호 breadcrumb-separator-*)
 //   구분 기호는 링크 밖 장식(aria-hidden)이고, 누르는 영역 · hover · pressed · 포커스는 라벨 링크만이다
 import type { CSSProperties, MouseEvent } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 type Look = 'default' | 'hover' | 'pressed';
 
@@ -49,6 +49,7 @@ function Link({ item, state, ring, onClick }: { item: BreadcrumbItem; state?: Lo
         whiteSpace: 'nowrap',
         outline: 'none',
         cursor: 'pointer',
+        transition: motion('state', 'color'),
       }}
     >
       {item.label}

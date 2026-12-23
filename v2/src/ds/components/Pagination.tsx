@@ -3,7 +3,7 @@
 //   내부 _Item/Pagination/Control: direction first · previous · next · last × state, _Item/Pagination/Page: type number · ellipsis × selection × state)
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 
 export interface PaginationProps {
   /** 처음 · 마지막 쪽 버튼 */
@@ -56,6 +56,7 @@ function Control({ direction, disabled, onClick }: { direction: keyof typeof ICO
         background: tokState('pagination-color-bg', l),
         color: tokState('pagination-color-fg', l),
         cursor: disabled ? 'not-allowed' : 'pointer',
+        transition: motion('state', 'background-color', 'color'),
       }}
     >
       <Icon name={ICON[direction]} size={tok('pagination-icon-size')} />
@@ -93,6 +94,7 @@ export function PaginationPage({ page, selected, onSelect }: { page: number; sel
         background: selected ? tokState('pagination-current-color-bg', l) : tokState('pagination-color-bg', l),
         color: selected ? tok('pagination-current-color-fg-default') : tokState('pagination-color-fg', l),
         cursor: 'pointer',
+        transition: motion('state', 'background-color', 'color'),
       }}
     >
       <span style={{ ...textStyle('label-13-500'), whiteSpace: 'nowrap', textAlign: 'center' }}>{page}</span>

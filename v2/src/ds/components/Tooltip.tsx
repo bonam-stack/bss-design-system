@@ -2,8 +2,10 @@
 // Figma: BSS_DS_Library_Component_v2.0 ❖ Tooltip / Popover › Tooltip (7324:3417) · state 2 (default · error) × placement 4 × align 3 (left · right는 center만, 변형 16개), showArrow, text
 // 토큰: DS 컴포넌트 명세 tooltip (tooltip-color-bg/fg-<state>, tooltip-radius, tooltip-space-padding-x/y, tooltip-arrow-size-width/height, 글자 label/12/500)
 // 말풍선만 제자리에 그린다(portal · fixed 없음). 트리거 옆에 놓는 위치는 쓰는 쪽이 정한다. placement는 트리거 기준 말풍선 위치, 화살표는 트리거를 가리킨다.
+import { useRef } from 'react';
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { textStyle, tok, ds } from '../shared';
+import { textStyle, tok, ds, useMergedRef } from '../shared';
+import { fadeSmall, isOpen, useHeld, usePresence } from '../parts/Presence';
 
 export type OverlayPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type OverlayAlign = 'start' | 'center' | 'end';
@@ -25,6 +27,8 @@ export function OverlayArrow({ placement, align = 'center', color, width, height
 }
 
 export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
+  /** 여닫는 값. false로 바꾸면 사라지는 움직임이 끝난 뒤 화면에서 빠진다. 넘기지 않으면 움직임 없이 놓인 자리에 그대로 보인다 */
+  open?: boolean;
   /** 유형 (사용 중에 바뀌지 않고 표시할 때 고른다): default 보조 정보 · error 입력 오류 등 문제 상황 */
   state?: 'default' | 'error';
   /** 트리거 기준 말풍선 위치 */
@@ -35,11 +39,16 @@ export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   text?: string;
 }
 
-export const Tooltip = ds<HTMLDivElement, TooltipProps>(function Tooltip({ state = 'default', placement = 'top', align = 'start', showArrow = true, text = 'Tooltip text', className, style, ...rest }: TooltipProps, ref) {
+export const Tooltip = ds<HTMLDivElement, TooltipProps>(function Tooltip(props: TooltipProps, ref) {
+  const { state = 'default', placement = 'top', align = 'start', showArrow = true, text = 'Tooltip text', open, className, style, ...rest } = useHeld(props);
+  const node = useRef<HTMLDivElement>(null);
+  const merged = useMergedRef(node, ref);
+  const p = usePresence(node, isOpen(open), open !== undefined);
+  if (!p.mounted) return null;
   const al: OverlayAlign = placement === 'left' || placement === 'right' ? 'center' : align;
   const bg = tok(`tooltip-color-bg-${state}`);
   return (
-    <div role="tooltip" ref={ref} {...rest} className={`ds-tooltip__root${className ? ` ${className}` : ''}`} style={{ position: 'relative', display: 'inline-flex', maxWidth: '100%', ...style }}>
+    <div role="tooltip" ref={merged} {...rest} className={`ds-tooltip__root${className ? ` ${className}` : ''}`} style={{ position: 'relative', display: 'inline-flex', maxWidth: '100%', ...fadeSmall(p), ...style }}>
       <span
         className="ds-tooltip__body"
         style={{

@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0 ❖ PasswordField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, Icon, bool, font, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, bool, font, motion, tok, tokState, useInteraction, ds } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -79,6 +79,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
           background: c.background,
           boxShadow: `inset 0 0 0 ${tok('password-field-border-width')} ${c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...s.text,
           color: c.text,
         }}
@@ -117,7 +118,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
           onClick={() => setShown((x) => !x)}
           {...tg.pointer}
           {...tg.focus}
-          style={{ position: 'relative', display: 'flex', flexShrink: 0, outline: 'none', margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default') }}
+          style={{ position: 'relative', display: 'flex', flexShrink: 0, outline: 'none', margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default'), transition: motion('state', 'color') }}
         >
           <Icon name={shown ? 'line/visibility-off' : 'line/visibility'} size={tok(size === 'small' ? 'size-icon-small' : 'size-icon-medium')} />
           {/* 키보드 포커스 링 (Figma _Item/PasswordField/VisibilityToggle › _FocusRing, focusRing/radius) */}

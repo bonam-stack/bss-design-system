@@ -2,7 +2,7 @@
   "$description": "인터랙션 토큰(움직임의 시간 · 곡선). DS 전달본(v2/tokens/ds)에 없어 포털이 따로 관리하는 제안값이다. 이 파일이 원본이며, 고친 뒤 v2 폴더에서 node scripts/build_interaction_tokens.mjs를 돌리면 interaction.css가 만들어진다. 형식은 DTCG 2025.10(duration · cubicBezier). status: proposed = 컴포넌트에 연결해 쓰는 중(CSS로 나감) · planned = 이름과 값만 정해 둔 예정(CSS에 없음, 코드에서 쓰면 검사 실패).",
   "$extensions": {
     "com.bss": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "DS Figma 가이드 Foundations/Motion + 포털 제안",
       "figma": "https://www.figma.com/design/9aVw18Cj7CzvHE1ljGaM9m/?node-id=3097-121349"
     }
@@ -12,16 +12,15 @@
       "duration": {
         "$type": "duration",
         "100": { "$value": { "value": 100, "unit": "ms" }, "$description": "바로 반응하는 느낌의 가장 짧은 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
-        "150": { "$value": { "value": 150, "unit": "ms" }, "$description": "짧은 거리를 움직이거나 작은 층이 나타나는 시간", "$extensions": { "com.bss": { "status": "planned" } } },
-        "200": { "$value": { "value": 200, "unit": "ms" }, "$description": "큰 층이 사라지는 시간", "$extensions": { "com.bss": { "status": "planned" } } },
-        "300": { "$value": { "value": 300, "unit": "ms" }, "$description": "큰 층이 나타나는 시간. 지금 정한 것 중 가장 길다", "$extensions": { "com.bss": { "status": "planned" } } }
+        "150": { "$value": { "value": 150, "unit": "ms" }, "$description": "작은 부품이 짧은 거리를 움직이는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "300": { "$value": { "value": 300, "unit": "ms" }, "$description": "층이 나타나고 사라지거나 접힌 내용이 펼쳐지는 시간. Figma 가이드의 기준 값이자 Popup · Dimmed · Fade 범위(300~800ms)에서 가장 짧은 값", "$extensions": { "com.bss": { "status": "proposed" } } }
       },
       "easing": {
         "$type": "cubicBezier",
-        "outQuad": { "$value": [0.5, 1, 0.89, 1], "$description": "빠르게 시작해 부드럽게 멈춘다. 상태 변화 · 작은 층 등장", "$extensions": { "com.bss": { "status": "proposed" } } },
-        "inQuad": { "$value": [0.11, 0, 0.5, 0], "$description": "천천히 시작해 빠르게 끝난다. 작은 층 퇴장", "$extensions": { "com.bss": { "status": "planned" } } },
-        "outQuart": { "$value": [0.25, 1, 0.5, 1], "$description": "out-quad보다 더 빠르게 시작해 끝에서 더 천천히 멈춘다. 큰 층 등장", "$extensions": { "com.bss": { "status": "planned" } } },
-        "inQuart": { "$value": [0.5, 0, 0.75, 0], "$description": "in-quad보다 더 천천히 시작해 더 빠르게 끝난다. 큰 층 퇴장", "$extensions": { "com.bss": { "status": "planned" } } }
+        "outQuad": { "$value": [0.5, 1, 0.89, 1], "$description": "빠르게 시작해 부드럽게 멈춘다. 상태 변화 · 작은 층 등장 · 섹션 펼침", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "inQuad": { "$value": [0.11, 0, 0.5, 0], "$description": "천천히 시작해 빠르게 끝난다. 작은 층 퇴장 · 섹션 접힘", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "outQuart": { "$value": [0.25, 1, 0.5, 1], "$description": "out-quad보다 더 빠르게 시작해 끝에서 더 천천히 멈춘다. 큰 층 등장", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "inQuart": { "$value": [0.5, 0, 0.75, 0], "$description": "in-quad보다 더 천천히 시작해 더 빠르게 끝난다. 큰 층 퇴장", "$extensions": { "com.bss": { "status": "proposed" } } }
       }
     }
   },
@@ -30,20 +29,20 @@
       "duration": {
         "$type": "duration",
         "state": { "$value": "{primitive.motion.duration.100}", "$description": "hover · pressed · 선택 · 비활성으로 색이 바뀌는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
-        "move": { "$value": "{primitive.motion.duration.150}", "$description": "스위치 손잡이 · 꺾쇠가 움직이거나 체크 표시가 나타나는 시간", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "enterSmall": { "$value": "{primitive.motion.duration.150}", "$description": "목록 · 달력 · 팝오버 · 툴팁 · 토스트처럼 작은 층이 나타나는 시간", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "exitSmall": { "$value": "{primitive.motion.duration.100}", "$description": "목록 · 달력 · 팝오버 · 툴팁 · 토스트처럼 작은 층이 사라지는 시간", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "enterLarge": { "$value": "{primitive.motion.duration.300}", "$description": "모달 · 다이얼로그 · 사이드 패널과 뒤 배경(딤)이 나타나는 시간", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "exitLarge": { "$value": "{primitive.motion.duration.200}", "$description": "모달 · 다이얼로그 · 사이드 패널과 뒤 배경(딤)이 사라지는 시간", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } }
+        "move": { "$value": "{primitive.motion.duration.150}", "$description": "스위치 손잡이가 움직이는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "enterSmall": { "$value": "{primitive.motion.duration.300}", "$description": "목록 · 달력 · 팝오버 · 툴팁 · 알림처럼 작은 층이 나타나거나 접힌 내용이 펼쳐지는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "exitSmall": { "$value": "{primitive.motion.duration.300}", "$description": "목록 · 달력 · 팝오버 · 툴팁 · 알림처럼 작은 층이 사라지거나 펼친 내용이 접히는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "enterLarge": { "$value": "{primitive.motion.duration.300}", "$description": "모달 · 다이얼로그 · 얼럿 · 사이드 패널과 뒤 배경(딤)이 나타나는 시간", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "exitLarge": { "$value": "{primitive.motion.duration.300}", "$description": "모달 · 다이얼로그 · 얼럿 · 사이드 패널과 뒤 배경(딤)이 사라지는 시간", "$extensions": { "com.bss": { "status": "proposed" } } }
       },
       "easing": {
         "$type": "cubicBezier",
         "state": { "$value": "{primitive.motion.easing.outQuad}", "$description": "motion-duration-state와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } },
-        "move": { "$value": "{primitive.motion.easing.outQuad}", "$description": "motion-duration-move와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "enterSmall": { "$value": "{primitive.motion.easing.outQuad}", "$description": "motion-duration-enter-small과 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "exitSmall": { "$value": "{primitive.motion.easing.inQuad}", "$description": "motion-duration-exit-small과 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "enterLarge": { "$value": "{primitive.motion.easing.outQuart}", "$description": "motion-duration-enter-large와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } },
-        "exitLarge": { "$value": "{primitive.motion.easing.inQuart}", "$description": "motion-duration-exit-large와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "planned", "stage": 3 } } }
+        "move": { "$value": "{primitive.motion.easing.outQuad}", "$description": "motion-duration-move와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "enterSmall": { "$value": "{primitive.motion.easing.outQuad}", "$description": "motion-duration-enter-small과 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "exitSmall": { "$value": "{primitive.motion.easing.inQuad}", "$description": "motion-duration-exit-small과 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "enterLarge": { "$value": "{primitive.motion.easing.outQuart}", "$description": "motion-duration-enter-large와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } },
+        "exitLarge": { "$value": "{primitive.motion.easing.inQuart}", "$description": "motion-duration-exit-large와 짝으로 쓰는 곡선", "$extensions": { "com.bss": { "status": "proposed" } } }
       }
     }
   }

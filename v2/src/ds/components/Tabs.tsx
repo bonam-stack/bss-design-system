@@ -5,7 +5,7 @@
 //   개수 배지는 Badge 컴포넌트 type=count small subtle (선택 highlight · 선택 안 됨 neutral)
 import { useState } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
-import { FocusRing, Icon, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { Badge } from './Badge';
 
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
@@ -73,6 +73,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
   const color = selected ? tokState('tab-selected-label-color-fg', look) : tokState('tab-label-color-fg', look);
   const line = tokState('tab-selected-indicator-color-border', look);
 
+  // 표시선은 고르지 않은 탭에도 투명하게 둔다: 고를 때 두께가 자라지 않고 색만 바뀐다
   let box: CSSProperties;
   let text: CSSProperties;
   if (type === 'underline') {
@@ -80,7 +81,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
       height: tok(`tab-underline-${size}-size-height`),
       padding: `0 ${tok('tab-underline-space-padding-x')}`,
       gap: tok('tab-underline-space-gap'),
-      boxShadow: selected ? `inset 0 calc(-1 * ${tok('tab-underline-indicator-border-width')}) 0 ${line}` : undefined,
+      boxShadow: `inset 0 calc(-1 * ${tok('tab-underline-indicator-border-width')}) 0 ${selected ? line : 'transparent'}`,
     };
     text = textStyle(size === 'large' ? 'font-label-18-700' : 'font-label-14-600');
   } else if (type === 'contained') {
@@ -102,7 +103,7 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
     box = {
       height: tok('tab-anchor-size-height'),
       padding: 0,
-      boxShadow: selected ? `inset 0 calc(-1 * ${tok('tab-anchor-indicator-border-width')}) 0 ${line}` : undefined,
+      boxShadow: `inset 0 calc(-1 * ${tok('tab-anchor-indicator-border-width')}) 0 ${selected ? line : 'transparent'}`,
     };
     text = textStyle('font-label-15-600');
   }
@@ -133,12 +134,13 @@ function Tab({ type, size, item, index, last, selected, state, showFocus, showCo
         color,
         cursor: off ? 'not-allowed' : 'pointer',
         outline: 'none',
+        transition: motion('state', 'color', 'border-color', 'box-shadow'),
         ...box,
       }}
     >
       {type === 'underline' && item.leadingIcon ? <Icon name={item.leadingIcon} size={size === 'large' ? tok('size-icon-large') : tok('size-icon-medium')} /> : null}
       <span data-part="label" style={{ ...text, whiteSpace: 'nowrap' }}>{item.label}</span>
-      {type === 'underline' && showCount && item.count !== undefined ? <Badge data-part="countBadge" type="count" size="small" emphasis="subtle" tone={selected ? 'highlight' : 'neutral'} state={off ? 'disabled' : 'default'} count={String(item.count)} style={{ fontVariantNumeric: 'tabular-nums' }} /> : null}
+      {type === 'underline' && showCount && item.count !== undefined ? <Badge data-part="countBadge" type="count" size="small" emphasis="subtle" tone={selected ? 'highlight' : 'neutral'} state={off ? 'disabled' : 'default'} count={String(item.count)} style={{ fontVariantNumeric: 'tabular-nums', transition: motion('state', 'background-color', 'color') }} /> : null}
       {(showFocus && selected) || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
     </button>
   );

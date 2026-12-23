@@ -4,7 +4,7 @@
 // 토큰: DS 컴포넌트 명세 searchField (칸 search-field-*, 색 field-*, 검색 · 지우기 버튼은 Button type=iconPlain)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, textStyle, tok, useInteraction, ds } from '../shared';
+import { bool, motion, textStyle, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -94,6 +94,7 @@ export const SearchField = ds<HTMLInputElement, SearchFieldProps>(function Searc
           background: c.background,
           boxShadow: `inset 0 0 0 ${tok('search-field-border-width')} ${c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...TEXT[size],
           color: c.text,
         }}

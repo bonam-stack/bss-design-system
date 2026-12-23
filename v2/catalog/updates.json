@@ -6,7 +6,7 @@
       "code": "motion",
       "flag": "new",
       "at": "2026-12-23",
-      "note": "모션 문서: 인터랙션 토큰(시간 · 곡선 · 역할, 제안값)과 규칙 MOTION-01~12, 직접 해보기, 상태별 반응, 연결 현황 · 인터랙션 토큰 20개 전체 목록(토큰 목록에서 옮김)"
+      "note": "모션 문서: 인터랙션 토큰(시간 · 곡선 · 역할, 제안값)과 규칙 MOTION-01~12, 직접 해보기, 상태별 반응, 연결 현황 · 인터랙션 토큰 19개 전체 목록(토큰 목록에서 옮김) · 여섯 역할을 모두 실제 컴포넌트에 연결(색 변화 20개 · 열림 · 펼침 · 이동 14개), 눌러 보는 실제 컴포넌트 14개 추가 · 층이 나타나고 사라지는 시간을 Figma 가이드 범위(300~800ms)에 맞춰 300ms로 고침(전 제안 100~200ms), 섹션 펼침 추가"
     },
     {
       "code": "tokens",
@@ -18,7 +18,7 @@
       "code": "token-guide",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "전달본 안내 뒤에 포털이 관리하는 인터랙션 토큰 · 토큰이 쓰이는 곳 찾기를 추가"
+      "note": "전달본 안내 뒤에 포털이 관리하는 인터랙션 토큰 · 토큰이 쓰이는 곳 찾기를 추가 · 여닫는 컴포넌트의 움직임 쓰는 법(open · parts/Presence)"
     },
     {
       "code": "sbp-communicator",
@@ -438,7 +438,7 @@
       "code": "c-button",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "상태가 바뀔 때 바탕 · 글자 · 테두리 색이 부드럽게 바뀜(text 제외): 인터랙션 토큰 motion-duration-state · motion-easing-state 연결, 개발 정보에 인터랙션 토큰 표 추가 · 토큰 명세 v2.0.1 기준 연결: 회색 글자 버튼(strong · subtle) 사용 불가 글자색을 button-text-base-color-fg-disabled로 (값 같음) · 문서에 없는 조합(size fixed를 다른 type에, strong · subtle을 square · round · icon에)이 없는 토큰을 만들지 않게 medium · base로 받음"
+      "note": "상태가 바뀔 때 바탕 · 글자 · 테두리 색이 부드럽게 바뀜: 인터랙션 토큰 motion-duration-state · motion-easing-state 연결, 개발 정보에 인터랙션 토큰 표 추가 · 토큰 명세 v2.0.1 기준 연결: 회색 글자 버튼(strong · subtle) 사용 불가 글자색을 button-text-base-color-fg-disabled로 (값 같음) · 문서에 없는 조합(size fixed를 다른 type에, strong · subtle을 square · round · icon에)이 없는 토큰을 만들지 않게 medium · base로 받음 · text 버튼도 상태 색이 부드럽게 바뀜: 글자 · 아이콘 · 밑줄이 같은 시간으로(인터랙션 토큰 state)"
     },
     {
       "code": "c-helper-text",
@@ -455,8 +455,8 @@
     {
       "code": "c-checkbox",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "구성 그림 포커스 링 번호 · UX 패턴 가이드 v2.6(20261218) 반영: 관련 문서 이름(폼 유효성 체크 · 빅 폼)"
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-radio",
@@ -472,51 +472,51 @@
     },
     {
       "code": "c-alert",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Alert: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "열림 · 닫힘에 움직임(상자 투명도 · 딤, 인터랙션 토큰 enter-large · exit-large 300ms) · open 속성 추가: open으로 여닫아야 움직임(넘기지 않으면 전과 같음)"
     },
     {
       "code": "c-dialog",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Dialog: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "열림 · 닫힘에 움직임(상자 투명도 · 딤, 인터랙션 토큰 enter-large · exit-large 300ms)"
     },
     {
       "code": "c-modal",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "헤더 · 푸터 구분선과 헤더 여백을 Figma 변수 이름 그대로의 토큰(modal-header-* · modal-footer-color-border-default · modal-border-width)으로 연결 (값 같음)"
+      "note": "헤더 · 푸터 구분선과 헤더 여백을 Figma 변수 이름 그대로의 토큰(modal-header-* · modal-footer-color-border-default · modal-border-width)으로 연결 (값 같음) · 열림 · 닫힘에 움직임(상자 투명도 · 딤, 인터랙션 토큰 enter-large · exit-large 300ms)"
     },
     {
       "code": "c-viewer-modal",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "ViewerModal: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "열림 · 닫힘에 움직임(상자 투명도 · 딤, 인터랙션 토큰 enter-large · exit-large 300ms)"
     },
     {
       "code": "c-breadcrumb",
-      "flag": "new",
-      "at": "2026-12-22",
-      "note": "Breadcrumb: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤 · 미리보기 조절 칸: content 슬롯 아래 _Item/Breadcrumb/Item 하위 속성(항목 수 · 항목 이름 · state · Focus Ring) · 미리보기 링크를 눌러도 페이지가 이동하지 않음"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-tabs",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Tabs: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-pagination",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드) · UX 패턴 가이드 v2.6(20261218) 반영: 페이지네이션 사용 가이드(기본형 · 축약형 · 무한 스크롤 선택 기준, 집계 행 · 그룹이 있는 표에는 쓰지 않음)"
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-toolbar",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-callout",
@@ -526,15 +526,15 @@
     },
     {
       "code": "c-toast",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "BSS DS Library v2.0.1에서 새로 추가 (Figma 추출 · React · 가이드)"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · open 속성 추가: open으로 여닫아야 움직임(넘기지 않으면 전과 같음)"
     },
     {
       "code": "c-search-field",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Text Fields › SearchField 레이어 데이터로 다시 추가 · showHelperText 기본 끔 · showRequired"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-label",
@@ -558,31 +558,31 @@
       "code": "c-stripe",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "토큰 명세 v2.0.1: stripe 토큰 25개가 DS 명세에 들어옴 · 그림자를 stripe-shadow 토큰으로 연결 (값 같음)"
+      "note": "토큰 명세 v2.0.1: stripe 토큰 25개가 DS 명세에 들어옴 · 그림자를 stripe-shadow 토큰으로 연결 (값 같음) · 나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · open 속성 추가: open으로 여닫으면 나타날 때도 움직임, 넘기지 않아도 × · duration으로 닫힐 때는 움직임"
     },
     {
       "code": "c-scrollbar",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Scrollbar 레이어 데이터로 추가 (TextArea 안 스크롤바)"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-text-field",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "Figma 다시 추출: 라벨 필수 별표 아이콘(OutlinedAsterisk) · 모서리 · 테두리 토큰 연결 정리 · UX 패턴 가이드 v2.6(20261218) 반영: 구분 기호 입력은 형식 입력을 따름 · 빈 필수 항목은 제출 때 지적하지 않음(필수가 비면 CTA 잠금)"
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-password-field",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "Figma 다시 추출: 라벨 필수 별표 아이콘 · 보기 버튼 포커스 링 · 모서리 · 테두리 토큰 연결 정리 · UX 패턴 가이드 v2.6(20261218) 반영: 구분 기호 입력은 형식 입력을 따름 · 빈 필수 항목은 제출 때 지적하지 않음(필수가 비면 CTA 잠금)"
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-text-area",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "Figma 다시 추출: 라벨 필수 별표 아이콘 · 크기 조절 손잡이 포커스 링 · 모서리 · 테두리 토큰 연결 정리 · UX 패턴 가이드 v2.6(20261218) 반영: 구분 기호 입력은 형식 입력을 따름 · 빈 필수 항목은 제출 때 지적하지 않음(필수가 비면 CTA 잠금)"
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-table-header",
@@ -604,15 +604,15 @@
     },
     {
       "code": "c-filter-chip",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "FilterChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-remove-chip",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "RemoveChip: Figma 레이어 전체로 다시 추가 · React 코드를 Figma와 픽셀 비교로 맞춤"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-tag",
@@ -622,27 +622,27 @@
     },
     {
       "code": "c-accordion",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Accordion / Collapse 레이어 데이터로 다시 추가"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "펼침 · 접힘에 움직임(내용 높이, 인터랙션 토큰 enter-small · exit-small 300ms) · 머리 색이 부드럽게 바뀜(state 100ms)"
     },
     {
       "code": "c-tooltip",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Tooltip / Popover › Tooltip 레이어 데이터로 다시 추가"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · open 속성 추가: open으로 여닫아야 움직임(넘기지 않으면 전과 같음)"
     },
     {
       "code": "c-popover",
-      "flag": "new",
-      "at": "2026-12-01",
-      "note": "Figma ❖ Tooltip / Popover › Popover 레이어 데이터로 다시 추가"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · open 속성 추가: open으로 여닫아야 움직임(넘기지 않으면 전과 같음)"
     },
     {
       "code": "c-select",
-      "flag": "new",
-      "at": "2026-12-02",
-      "note": "Figma ❖ Select / Dropdown › Select 레이어 데이터로 다시 추가"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "목록의 나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · 마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-grid-cell",
@@ -664,9 +664,9 @@
     },
     {
       "code": "c-stepper",
-      "flag": "new",
-      "at": "2026-12-04",
-      "note": "Figma ❖ Stepper 레이어 데이터로 다시 추가"
+      "flag": "updated",
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-calendar",
@@ -684,19 +684,19 @@
       "code": "c-switch",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "토큰 명세 v2.0.1: 손잡이 그림자를 switch-thumb-shadow 토큰으로 연결 (값 같음, shadow-xsmall)"
+      "note": "토큰 명세 v2.0.1: 손잡이 그림자를 switch-thumb-shadow 토큰으로 연결 (값 같음, shadow-xsmall) · 손잡이가 미끄러지듯 움직임(인터랙션 토큰 move 150ms) · 트랙 색이 부드럽게 바뀜(state 100ms), 색 · 자리는 그대로"
     },
     {
       "code": "c-lookup-field",
       "flag": "updated",
-      "at": "2026-12-04",
-      "note": "Figma ❖ Lookup Field 11/27 업데이트 반영 (도움말 폭 · 필수 표시 · 문구 조회 버튼 앞 · 뒤 아이콘 자리), REST 추출로 모서리 · 선 두께 토큰 연결까지"
+      "at": "2026-12-23",
+      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     },
     {
       "code": "c-side-panel",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "헤더 아래 구분선을 Figma 변수 이름 그대로의 토큰(side-panel-header-border-width · color-border-default)으로 연결 (값 같음)"
+      "note": "헤더 아래 구분선을 Figma 변수 이름 그대로의 토큰(side-panel-header-border-width · color-border-default)으로 연결 (값 같음) · 열림 · 닫힘에 움직임(상자 투명도, 인터랙션 토큰 enter-large · exit-large 300ms)"
     },
     {
       "code": "c-badge",
@@ -707,8 +707,8 @@
     {
       "code": "c-snackbar",
       "flag": "updated",
-      "at": "2026-12-04",
-      "note": "Figma 갱신 반영: type 변형(status · basic) · basic 설명 문구(message)"
+      "at": "2026-12-23",
+      "note": "나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · open 속성 추가: open으로 여닫아야 움직임(넘기지 않으면 전과 같음)"
     },
     {
       "code": "sbp-layout_form_big",
@@ -1044,13 +1044,13 @@
       "code": "c-radio",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "설명 문구 색 · 간격을 Figma 변수 이름 그대로의 토큰(radio-sub-label-*)으로 연결 · 사용 불가 상태의 설명 문구 색을 Figma 연결 변수대로 #B3B9C0(color/fg/neutral/disabled)으로 (전에는 #8B949E)"
+      "note": "설명 문구 색 · 간격을 Figma 변수 이름 그대로의 토큰(radio-sub-label-*)으로 연결 · 사용 불가 상태의 설명 문구 색을 Figma 연결 변수대로 #B3B9C0(color/fg/neutral/disabled)으로 (전에는 #8B949E) · 마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
     },
     {
       "code": "c-date-picker",
       "flag": "updated",
       "at": "2026-12-23",
-      "note": "날짜+시간(dateTime · dateTimeRange) 칸에서 시간 글자(00:00:00)가 잘리던 것 고침: 날짜 칸을 Figma처럼 글자 폭(85)에 맞춰 시간 칸이 69가 되게 (전에는 날짜 칸 10ch=96이라 시간 칸 59)"
+      "note": "날짜+시간(dateTime · dateTimeRange) 칸에서 시간 글자(00:00:00)가 잘리던 것 고침: 날짜 칸을 Figma처럼 글자 폭(85)에 맞춰 시간 칸이 69가 되게 (전에는 날짜 칸 10ch=96이라 시간 칸 59) · 달력의 나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · 마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
     }
   ]
 }

@@ -5,7 +5,7 @@
 import { useId, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Button } from './Button';
-import { bool, textStyle, tok, tokState, useInteraction, ds } from '../shared';
+import { bool, motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
@@ -178,6 +178,7 @@ export const DateField = ds<HTMLInputElement, DateFieldProps>(function DateField
           background: c.background,
           boxShadow: `inset 0 0 0 ${tok('date-field-border-width')} ${c.border}`,
           outline: c.ring,
+          transition: motion('state', 'background-color'),
           ...TEXT[size],
           color: c.text,
         }}

@@ -9,6 +9,7 @@ import { OverlayBackdrop, OverlayClose, escToClose, overlayBox, overlayTitle } f
 import { textStyle, tok, ds } from '../shared';
 import { useLayer } from '../parts/Layer';
 import type { LayerProps } from '../parts/Layer';
+import { Inside, useHeld } from '../parts/Presence';
 
 export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, LayerProps {
   /** 제목 · 닫기가 놓이는 위 영역. 끄면 제목 · 닫기를 모두 숨긴다 */
@@ -34,12 +35,13 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   showBackdrop?: boolean;
 }
 
-export const Dialog = ds<HTMLDivElement, DialogProps>(function Dialog({ showHeader = true, showTitle = true, showClose = true, showAction = true, showSecondaryAction = true, title = 'Title', message = 'Sample Text', primaryLabel = 'Button', secondaryLabel = 'Button', primaryVariants = 'primary', onPrimary, onSecondary, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest }: DialogProps, ref) {
+export const Dialog = ds<HTMLDivElement, DialogProps>(function Dialog(props: DialogProps, ref) {
+  const { showHeader = true, showTitle = true, showClose = true, showAction = true, showSecondaryAction = true, title = 'Title', message = 'Sample Text', primaryLabel = 'Button', secondaryLabel = 'Button', primaryVariants = 'primary', onPrimary, onSecondary, onClose, showBackdrop, open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop, className, style, onKeyDown, ...rest } = useHeld(props);
   const layer = useLayer(ref, { open, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop }, { modal: true, onClose, showBackdrop });
   const titleId = useId();
   const msgId = useId();
   const hasTitle = showHeader && showTitle;
-  if (!layer.open) return null;
+  if (!layer.mounted) return null;
   return layer.frame(
       <div
         role="dialog"
@@ -52,8 +54,9 @@ export const Dialog = ds<HTMLDivElement, DialogProps>(function Dialog({ showHead
           escToClose(onClose)(e);
           onKeyDown?.(e);
         }}
-        style={{ ...overlayBox, width: tok('dialog-size-width'), boxShadow: tok('dialog-shadow'), ...style }}
+        style={{ ...overlayBox, width: tok('dialog-size-width'), boxShadow: tok('dialog-shadow'), ...layer.fade, ...style }}
       >
+        <Inside p={layer.presence}>
         <div className="ds-dialog__contents" style={{ display: 'flex', flexDirection: 'column', gap: tok('dialog-content-space-gap') }}>
           {showHeader && (showTitle || showClose) ? (
             <div className="ds-dialog__header" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end', gap: tok('dialog-header-space-gap') }}>
@@ -75,8 +78,9 @@ export const Dialog = ds<HTMLDivElement, DialogProps>(function Dialog({ showHead
             <Button className="ds-dialog__primaryAction" appearance={primaryVariants} size="xlarge" label={primaryLabel} onClick={onPrimary} style={{ flex: 1 }} />
           </div>
         ) : null}
+        </Inside>
       </div>,
-    (c) => <OverlayBackdrop on={!!showBackdrop}>{c}</OverlayBackdrop>,
+    (c, p) => <OverlayBackdrop on={!!showBackdrop} presence={p}>{c}</OverlayBackdrop>,
   );
 });
 

@@ -92,11 +92,34 @@ const [open, setOpen] = useState(false);
 - Button: 문서에 없는 조합(`size="fixed"`를 text가 아닌 type에, `appearance` strong · subtle을 square · round · icon에)은 각각 medium · base로 그립니다. 전에는 없는 토큰을 가리켜 높이 · 색이 비었습니다.
 - DateField(DatePicker 안 날짜 칸): 날짜+시간(`dateTime` · `dateTimeRange`)에서 시간 글자(00:00:00)가 잘리던 것을 고쳤습니다. 날짜 칸을 Figma처럼 글자 폭에 맞춰, 기본 폭(large 212)에서도 시간이 다 보입니다.
 
-## 움직임 (0.6.0부터)
+## 0.7.0에서 바뀐 점
 
-- 상태가 바뀔 때 색이 부드럽게 바뀝니다. 지금은 Button(text 제외)에만 들어 있습니다. 시간과 곡선은 `tokens.css`의 `--motion-duration-state` · `--motion-easing-state`가 정합니다.
+- 움직임을 모든 해당 컴포넌트에 넣었습니다. 색 · 크기 · 모양은 그대로입니다. 자세한 내용은 아래 '움직임'에 있습니다.
+- Alert · Popover · Tooltip · Toast · Snackbar · Stripe에 `open`이 생겼습니다. 넘기지 않으면 전처럼 움직임 없이 놓인 자리에 보입니다. Stripe만은 `open` 없이 × · `duration`으로 스스로 닫힐 때도 사라지는 움직임이 있습니다.
+- **닫은 뒤 화면에서 빠지는 때가 늦어집니다.** Modal · Dialog · ViewerModal · SidePanel의 `open`을 false로 바꾸거나 Select 목록 · DatePicker 달력 · Accordion · Stripe를 닫으면, 사라지는 움직임(기본 300ms)이 끝난 뒤 DOM에서 빠집니다. 닫자마자 요소가 없는지 보는 테스트는 기다리게 하거나 동작 줄이기로 여세요.
+- 겹쳐 열린 팝업이 엇갈려 닫혀도 뒤 화면 스크롤 막기가 꼬이지 않습니다.
+
+## 움직임
+
+| 무엇이 | 컴포넌트 | 토큰 (`--motion-duration-…` · `--motion-easing-…`) | 시간 |
+|---|---|---|---|
+| 마우스 올림 · 누름 · 선택 · 사용 불가 색 | Button · Checkbox · Radio · Switch · Tabs · 칩 · Pagination · Breadcrumb · Accordion · Toolbar · Scrollbar, 입력 칸 바탕 | `state` | 100ms |
+| 스위치 손잡이 | Switch | `move` | 150ms |
+| 작은 층의 나타남 · 사라짐(투명도), 섹션 펼침 · 접힘(높이) | Select 목록 · DatePicker 달력 · Popover · Tooltip · Toast · Snackbar · Stripe · Accordion | `enter-small` · `exit-small` | 300ms |
+| 큰 층과 뒤 배경의 나타남 · 사라짐(투명도) | Modal · Dialog · ViewerModal · SidePanel · Alert | `enter-large` · `exit-large` | 300ms |
+
+- **`open`으로 여닫아야 움직입니다.** Alert · Popover · Tooltip · Toast · Snackbar · Stripe는 `open`을 넘기지 않으면 나타날 때도 움직이지 않습니다. 화면 위로 띄운(`portal`) Modal · Dialog · ViewerModal · SidePanel은 조건을 걸어 넣고 빼면(`{open ? <Modal portal /> : null}`) 닫히는 움직임만 없습니다.
+
+```tsx
+<Toast open={saved} status="success" message="저장했습니다." />
+```
+
+- 닫히는 동안에는 마지막으로 보이던 글과 내용이 그대로 남습니다. 닫으면서 `title` · `message`를 비워도 됩니다.
+- 닫히는 동안에는 누르거나 포커스할 수 없고(`inert`), 모달은 닫는 즉시 포커스를 돌려줍니다. 사라지는 중에 다시 열면 안쪽 내용은 새로 시작합니다. 모달 안에서 띄운 다이얼로그 · 목록 · 달력은 모달과 함께 사라집니다.
+- 코드로 Accordion을 펼치고 그 자리로 스크롤한다면, 다 펼쳐진 뒤(`transitionend`)에 스크롤하세요. 펼쳐지는 동안에는 높이가 모자라 덜 내려갑니다.
+- 키보드 포커스 링, 입력 칸의 포커스 · 오류 테두리, 표 · 목록 · 달력 칸의 마우스 올림은 바로 바뀝니다.
 - 사용자가 운영체제에서 '동작 줄이기'를 켜면 시간이 0이 됩니다. 앱에서 따로 처리하지 않아도 됩니다.
-- 앱에서 시간을 바꾸려면 동작 줄이기 구역도 함께 적으세요. 빼면 동작 줄이기를 켠 사용자에게도 움직입니다.
+- 앱에서 시간을 바꾸려면 동작 줄이기 구역도 함께 적으세요. 빼면 동작 줄이기를 켠 사용자에게도 움직입니다. 닫힌 뒤 빠지는 때는 바꾼 시간을 따라갑니다.
 
 ```css
 :root { --motion-duration-state: 150ms; }
@@ -105,5 +128,5 @@ const [open, setOpen] = useState(false);
 }
 ```
 
-- 화면을 자동으로 검사(스크린샷 · 색 비교)한다면 브라우저를 `prefers-reduced-motion: reduce`로 여세요. 색이 바뀌는 도중에 찍히지 않습니다.
+- 화면을 자동으로 검사(스크린샷 · 색 비교)한다면 브라우저를 `prefers-reduced-motion: reduce`로 여세요. 움직이는 도중에 찍히지 않습니다.
 - 규칙과 전체 토큰은 디자인 포털의 모션 문서(`<사이트>/v2/#motion`)에 있습니다.

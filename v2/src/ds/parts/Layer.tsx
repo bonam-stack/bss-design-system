@@ -1,13 +1,16 @@
 // 팝업 공통 층: 화면 위 레이어로 띄우기(portal) · 포커스 가두기 · 닫을 때 포커스 돌려주기 · 뒤 화면 스크롤 막기.
 // Modal · Dialog · ViewerModal · SidePanel이 쓴다. portal을 켜지 않으면 지금처럼 제자리에 그린다(포털 미리보기 · 예시).
+// 열림 · 닫힘 움직임은 parts/Presence가 한다. 포커스는 닫는 즉시 돌려주고, 상자는 사라지는 시간만큼 더 남았다가 없어진다.
 import { useEffect, useRef, useState } from 'react';
 import type { ForwardedRef, MouseEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { tok, useIsoLayoutEffect, useMergedRef } from '../shared';
+import { fadeDim, fadeLarge, isOpen, useOuterLeaving, usePresence } from './Presence';
+import type { Presence } from './Presence';
 
 /** 팝업 컴포넌트가 함께 받는 속성 */
 export interface LayerProps {
-  /** false면 그리지 않는다 (기본 true: 쓰는 쪽이 열림 상태를 들고 있다가 넘긴다) */
+  /** false면 그리지 않는다 (기본 true: 쓰는 쪽이 열림 상태를 들고 있다가 넘긴다). false로 바꾸면 사라지는 움직임이 끝난 뒤 화면에서 빠진다 */
   open?: boolean;
   /** 화면 위 레이어로 띄운다. true면 document.body에, 요소를 넘기면 그 안에 그린다 (기본 false = 제자리) */
   portal?: boolean | Element;
@@ -89,15 +92,21 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
   }, [active, trap, restore]);
 }
 
+/** 스크롤을 막은 레이어 수와 막기 전 값: 하나가 사라지는 동안 다른 것이 열려도 마지막 것이 사라질 때 한 번만 되돌린다 */
+let locks = 0;
+let unlocked = '';
+
 /** 레이어가 열린 동안 뒤 화면(body) 스크롤을 막는다 */
 export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return;
-    const body = document.body;
-    const prev = body.style.overflow;
-    body.style.overflow = 'hidden';
+    const { style } = document.body;
+    if (!locks++) {
+      unlocked = style.overflow;
+      style.overflow = 'hidden';
+    }
     return () => {
-      body.style.overflow = prev;
+      if (!--locks) style.overflow = unlocked;
     };
   }, [active]);
 }
@@ -112,7 +121,7 @@ export function Layer({ portal, children }: { portal?: boolean | Element; childr
  * 화면 전체를 덮는 고정 층 (portal일 때). dim이면 뒤 배경색을 깔고, 배경을 누르면 onBackdrop.
  * align: center(모달 · 다이얼로그) · end(오른쪽에 붙는 사이드 패널)
  */
-export function FixedLayer({ dim, align = 'center', onBackdrop, children }: { dim: boolean; align?: 'center' | 'end'; onBackdrop?: () => void; children: ReactNode }) {
+export function FixedLayer({ dim, presence, align = 'center', onBackdrop, children }: { dim: boolean; presence: Presence; align?: 'center' | 'end'; onBackdrop?: () => void; children: ReactNode }) {
   const down = useRef<EventTarget | null>(null);
   return (
     <div
@@ -135,9 +144,9 @@ export function FixedLayer({ dim, align = 'center', onBackdrop, children }: { di
         boxSizing: 'border-box',
         padding: align === 'end' ? 0 : tok('space-24'),
         overflow: 'auto',
-        background: dim ? tok('overlay-backdrop-color-bg-default') : 'transparent',
+        ...fadeDim(presence, dim ? tok('overlay-backdrop-color-bg-default') : 'transparent'),
         // 사이드 패널은 뒤 화면을 계속 조작할 수 있게 층 자체는 마우스를 통과시킨다
-        pointerEvents: align === 'end' && !dim ? 'none' : undefined,
+        ...(align === 'end' && !dim ? { pointerEvents: 'none' } : null),
       }}
     >
       {children}
@@ -146,32 +155,38 @@ export function FixedLayer({ dim, align = 'center', onBackdrop, children }: { di
 }
 
 /**
- * 팝업 컴포넌트가 한 번에 쓰는 묶음. 돌려주는 ref를 팝업 상자에 걸고, frame으로 감싼다.
+ * 팝업 컴포넌트가 한 번에 쓰는 묶음. 돌려주는 ref · fade를 팝업 상자에 걸고, 안쪽 내용은 Inside로, 전체는 frame으로 감싼다.
  * modal: aria-modal 팝업(Modal · Dialog · ViewerModal)이면 true — 포커스 가두기 · 스크롤 막기 · 배경 누르면 닫기
  */
 export function useLayer<E extends HTMLElement>(
   ref: ForwardedRef<E>,
-  { open = true, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop = true }: LayerProps,
+  { open: given, portal, trapFocus, initialFocus, restoreFocus, closeOnBackdrop = true }: LayerProps,
   { modal, onClose, showBackdrop, align = 'center' }: { modal: boolean; onClose?: () => void; showBackdrop?: boolean; align?: 'center' | 'end' },
 ) {
   const node = useRef<E>(null);
   const merged = useMergedRef<E>(node, ref);
   const floating = !!portal;
+  // 이 창을 띄운 바깥 창이 사라지면 함께 닫는다
+  const outer = useOuterLeaving();
+  const open = isOpen(given) && !(floating && outer);
+  // 화면 위로 띄웠거나 open으로 여닫는 것만 처음에도 움직인다 (제자리에 펼쳐 둔 문서 미리보기는 그대로)
+  const presence = usePresence(node, open, floating || given !== undefined);
   const trap = modal && (trapFocus ?? floating);
   useFocusManager(node, { active: open, trap, restore: restoreFocus ?? floating, focusOnOpen: trap || floating || !!initialFocus, initialFocus });
-  useScrollLock(open && floating && modal);
+  // 스크롤은 다 사라진 뒤에 푼다: 먼저 풀면 스크롤바가 생기며 상자가 옆으로 밀린다
+  useScrollLock(presence.mounted && floating && modal);
   /** portal이면 화면 고정 층(뒤 배경 기본 켬)에, 아니면 inline(제자리 그리기)대로 */
-  const frame = (children: ReactNode, inline: (c: ReactNode) => ReactNode) =>
+  const frame = (children: ReactNode, inline: (c: ReactNode, p: Presence) => ReactNode) =>
     floating ? (
       <Layer portal={portal}>
-        <FixedLayer dim={showBackdrop ?? modal} align={align} onBackdrop={modal && closeOnBackdrop ? onClose : undefined}>
+        <FixedLayer dim={showBackdrop ?? modal} presence={presence} align={align} onBackdrop={modal && closeOnBackdrop ? onClose : undefined}>
           {children}
         </FixedLayer>
       </Layer>
     ) : (
-      inline(children)
+      inline(children, presence)
     );
-  return { open, ref: merged, floating, frame };
+  return { mounted: presence.mounted, presence, fade: fadeLarge(presence), ref: merged, floating, frame };
 }
 
 /**

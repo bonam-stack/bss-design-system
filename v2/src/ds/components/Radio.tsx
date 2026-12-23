@@ -2,7 +2,7 @@
 // Figma: BSS DS Library v2.0.1 ❖ Radio (size 2 × selection 2 × state 4, label · showLabel · description · showDescription · showFocus)
 import { createContext, useContext, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { FocusRing, font, textStyle, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
+import { FocusRing, font, motion, textStyle, tok, tokState, useInteraction, visuallyHidden, ds } from '../shared';
 
 export type RadioSelection = 'unchecked' | 'checked';
 
@@ -72,19 +72,20 @@ export const Radio = ds<HTMLInputElement, RadioProps>(function Radio({ selection
           borderRadius: tok('radio-radius'),
           background: checked ? tok('radio-checked-color-bg-default') : tokState(`selection-control-color-bg`, look),
           boxShadow: `inset 0 0 0 ${tok('radio-border-width')} ${checked ? tokState(`radio-checked-color-border`, look) : tok('selection-control-color-border-default')}`,
+          transition: motion('state', 'background-color', 'box-shadow'),
         }}
       >
-        {checked ? <span style={{ width: s.dot, height: s.dot, borderRadius: tok('radio-radius'), background: tokState(`radio-checked-dot-color-bg`, look) }} /> : null}
+        {checked ? <span style={{ width: s.dot, height: s.dot, borderRadius: tok('radio-radius'), background: tokState(`radio-checked-dot-color-bg`, look), transition: motion('state', 'background-color') }} /> : null}
       </span>
       {showLabel ? (
         // labelGroup: 라벨 + 설명 문구 (radio-sub-label-*: Figma 변수 radio/subLabel/*, tokens.css 끝 'Figma 보충'에 있음)
         //   색은 상태별 토큰: disabled = color/fg/neutral/disabled(#B3B9C0). Figma 레이어 데이터의 칠 #8B949E는 숨은 레이어에 남은 옛 값이고 연결된 변수가 기준이다
         <span className="ds-radio__label-group" style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-sub-label-space-gap') }}>
-          <span className="ds-radio__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look) }}>
+          <span className="ds-radio__label" style={{ ...s.text, whiteSpace: 'nowrap', color: tokState(`selection-control-label-color-fg`, look), transition: motion('state', 'color') }}>
             {label}
           </span>
           {showDescription ? (
-            <span className="ds-radio__description" style={{ ...s.sub, whiteSpace: 'nowrap', color: tokState('radio-sub-label-color-fg', look) }}>
+            <span className="ds-radio__description" style={{ ...s.sub, whiteSpace: 'nowrap', color: tokState('radio-sub-label-color-fg', look), transition: motion('state', 'color') }}>
               {description}
             </span>
           ) : null}
