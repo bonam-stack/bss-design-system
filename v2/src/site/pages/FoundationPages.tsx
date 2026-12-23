@@ -72,7 +72,7 @@ export function ColorPage() {
               rows={roles.flatMap((r) =>
                 L.filter((t) => t.figma.split('/')[2] === r).map((t) => (
                   <tr key={t.name}>
-                    <td className="fd-swc">
+                    <td className={p === 'shadow' ? 'fd-swc fd-lt' : 'fd-swc'}>
                       <Swatch value={p === 'shadow' ? undefined : t.value} />
                       {p === 'shadow' ? <i className="fd-shadow" style={{ boxShadow: t.value ? `0 2px 8px ${t.value}` : undefined }} /> : null}
                     </td>
@@ -496,7 +496,7 @@ function ScaleTable({ kind, list, semantic }: { kind: Kind; list: Token[]; seman
       cols={semantic ? ['', '이름', '값', '원값', '쓰는 토큰'] : ['', '토큰', '값', '쓰는 토큰']}
       rows={list.map((t) => (
         <tr key={t.name}>
-          <td className="fd-vis">
+          <td className={kind === 'shadow' ? 'fd-vis fd-lt' : 'fd-vis'}>
             <Visual kind={kind} v={t.value} />
           </td>
           <td>
@@ -577,7 +577,7 @@ export function ScalePage({ id }: { id: keyof typeof SCALES }) {
                 {prim
                   .filter((t) => t.figma.split('/')[1] === g)
                   .map((t) => (
-                    <span key={t.name} className="fd-chip" title={t.description}>
+                    <span key={t.name} className="fd-chip fd-lt" title={t.description}>
                       <i className="fd-shadow-demo" style={{ boxShadow: g === 'blur' ? `0 2px ${t.value} rgba(0,0,0,.18)` : g === 'offsetY' ? `0 ${t.value} 6px rgba(0,0,0,.18)` : undefined }} />
                       <CopyBtn value={t.name.slice(2)} /> <b className="mono">{t.value}</b>
                     </span>

@@ -106,9 +106,10 @@ v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다.
 | SB 블록 | `sb-ds-check.json`의 인용이 원문(SB 스펙 · 디스크립션 · DS 컴포넌트 · 블록 · UX 가이드)에 그대로 있는지(원문이 바뀌면 실패 → 그 블록을 다시 점검) · 레이어 ID가 Figma 규칙 모양(`#b-ps-` · `#b-ms-` · `#TB-ps-`)인지 · 겹치지 않는지 · 마스터 파일이 설정과 같은지 · `sb-keys.json`이 지금 원문으로 만든 것과 같은지 | `node v2/scripts/check/run.mjs --fast` |
 | DS에 없어 직접 그린 것 | `sb-ds-missing.json`의 블록 · 번호 · near가 실제로 있는지 · 빠진 칸 | `node v2/scripts/check/run.mjs --fast` |
 | 인터랙션 토큰 · 토큰 추적 | `tokens/interaction`의 원본 ↔ CSS가 같은지 · 이름 · 짝 · 동작 줄이기 · 컴포넌트가 `MOTION-` 규칙(검사가 확인하는 것)을 지키는지 · 모든 컴포넌트가 연결 현황에 있는지 · `catalog/token-usage.json`이 지금 코드와 같은지 | `node v2/scripts/check/run.mjs --fast` |
+| 다크 모드 | 대표 쪽을 라이트 · 다크로 열어: 라이트에는 다크 규칙이 안 걸림 · 다크에서 포털 판이 어두움 · 미리보기 범위 안 색이 라이트와 같음 · 쪽마다 미리보기 안쪽 요소가 라이트 값을 받음 · 포털 화면에 밝은 면(허용 자리 밖)이 없음 · 글자 대비 3:1 이상 · 직접 해보기 목록이 라이트 층에 뜸 (§7) | `npm run check:v2` (배포 때 GitHub Actions가 돌림) |
 | 화면 검사 | 제목 하나 · 분류 줄 · 항목 문서 섹션 순서와 번호 · 정해지지 않은 섹션 없음 · 기준 문서 손번호 없음 (주요 페이지 · 컴포넌트 · 블록 · SB 블록 전부) · 블록 문서 머리(확인 줄 Figma · UX 패턴 가이드 → 정보 줄 레이어 ID …) · SB 블록 소제목 이름과 차례 · 다른 점 · 직접 그린 것이 04 개발 정보 안 | `npm run check:v2` (배포 때 GitHub Actions가 돌림) |
 
-검사 코드: `v2/scripts/check/source.mjs` · `schema.mjs` · `interaction.mjs` · `pages.mjs` · `sbcheck.mjs` · `sbnods.mjs`.
+검사 코드: `v2/scripts/check/source.mjs` · `schema.mjs` · `interaction.mjs` · `pages.mjs` · `dark.mjs` · `sbcheck.mjs` · `sbnods.mjs`.
 
 ## 7. 다크 모드 (포털 화면만)
 
@@ -116,3 +117,5 @@ v2 디자인 포털에 페이지를 만들거나 고칠 때 지키는 틀이다.
 - 포털 화면 CSS는 색을 DS 의미 토큰(`--color-bg-…` · `--color-fg-…` · `--color-border-…`)이나 포털 변수(`--fg` · `--bg` · `--border` · `--shell-…`)로 쓴다. 원시 색(`--color-gray-600` …) · 헥스 · `#fff`를 쓰면 다크에서 밝은 채로 남는다.
 - 컴포넌트 · 블록 미리보기와 견본은 다크가 없다(원소스 그대로). 새 미리보기 영역을 만들면 그 뿌리 클래스를 `v2/src/site/theme.ts`의 `LIGHT_SCOPE`에 넣는다(그 안은 DS 라이트 값을 다시 받는다). 미리보기 안에서 띄우는 팝업(목록 · 달력 · 모달)은 `portal={lightLayerHost()}`로 띄운다.
 - 미리보기 칸이 스스로 바탕을 칠하지 않으면(표 칸 등) dark.css 4번에 흰 바탕을 더한다.
+- 범위 안 요소를 겨냥한 다크 규칙의 `var()`는 라이트 값으로 풀린다. 범위 뿌리 둘레처럼 어두운 바닥에 그려지는 고리 · 선은 리터럴이나 dark.css의 다크 전용 변수(`--dk-…`)로 쓴다(예: 아이콘 타일 포커스 고리, 표 안 미리보기 칸 밑줄).
+- 다크 검사(§6)가 대표 쪽을 라이트 · 다크로 열어 본다. 새 미리보기 영역을 만들면 `v2/scripts/check/dark.mjs`의 ROUTES에 그 안쪽 요소를 더한다.

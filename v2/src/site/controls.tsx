@@ -52,6 +52,12 @@ export function CtlText({ sub, name, value, onChange }: { sub?: number; name: st
   );
 }
 
+/** 아이콘 하나. 색 아이콘은 색이 고정이라 다크 목록 바닥에 묻혀서, 감싸개(.ctl2-ic-lt · 미리보기 범위)로 다크에서만 흰 받침을 깐다 */
+function Glyph({ name, colored }: { name: string; colored: boolean }) {
+  const g = <Icon name={name} size={16} />;
+  return colored ? <span className="ctl2-ic-lt">{g}</span> : g;
+}
+
 /** 아이콘 고르기: 누르면 아이콘 목록(검색 · 모양 미리보기)이 열린다 */
 export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: string; value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -80,7 +86,7 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
     <CtlRow name={name} sub={sub}>
       <div className="ctl2-icon" ref={box}>
         <button type="button" className="ctl2-icon-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`${name}: ${cur?.label || value}`} onClick={() => setOpen((o) => !o)}>
-          <Icon name={value} size={16} />
+          <Glyph name={value} colored={cur?.style === 'colored'} />
           <span>{cur?.label || value}</span>
         </button>
         {open ? (
@@ -99,7 +105,7 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
                     setOpen(false);
                   }}
                 >
-                  <Icon name={i.name} size={16} />
+                  <Glyph name={i.name} colored={i.style === 'colored'} />
                   <span>{i.label}</span>
                   <em>{i.style}</em>
                 </button>

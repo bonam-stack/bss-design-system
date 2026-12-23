@@ -8,6 +8,7 @@ import extract from './extract.mjs';
 import sbcheck from './sbcheck.mjs';
 import sbnods from './sbnods.mjs';
 import pages from './pages.mjs';
+import dark from './dark.mjs';
 import figmaCompare from './figma-compare.mjs';
 import codegen from './codegen.mjs';
 import behavior from './behavior.mjs';
@@ -25,6 +26,7 @@ if (!fast) {
   const b = await browser();
   try {
     fails += await pages(site.url, b);
+    fails += await dark(site.url, b);
     fails += await figmaCompare(site.url, b);
     fails += await codegen(site.url, b);
     fails += await behavior(site.url, b);

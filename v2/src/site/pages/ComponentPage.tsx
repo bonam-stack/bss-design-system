@@ -913,8 +913,23 @@ function Fit({ className, room, slotRef, children }: { className: string; room?:
     const el = inner.current;
     if (!el) return;
     el.style.zoom = '';
+    el.style.marginRight = el.style.marginBottom = '';
     const base = parseFloat(getComputedStyle(el).zoom) || 1;
-    const w = el.getBoundingClientRect().width / base;
+    const r = el.getBoundingClientRect();
+    // 표 예시 칸: 떠 있는 층(열린 목록 · 달력)이 칸 밖으로 넘치면 옆 칸을 덮고 표 아래에서 잘린다 — 그만큼 자리를 잡아 칸 안에 다 보이게.
+    // 여백은 줄이는 배율(zoom)이 걸리는 안쪽 요소에 주므로 배율과 함께 줄어든다. 포커스 고리처럼 조금 나오는 것(8 이하)은 그대로
+    let over = { x: 0, y: 0 };
+    if (room !== undefined) {
+      for (const d of el.querySelectorAll<HTMLElement>('*')) {
+        if (!/^(absolute|fixed)$/.test(getComputedStyle(d).position)) continue;
+        const q = d.getBoundingClientRect();
+        if (q.width && q.height) over = { x: Math.max(over.x, q.right - r.right), y: Math.max(over.y, q.bottom - r.bottom) };
+      }
+      over = { x: over.x > 8 ? over.x / base : 0, y: over.y > 8 ? over.y / base : 0 };
+      if (over.x) el.style.marginRight = `${over.x}px`;
+      if (over.y) el.style.marginBottom = `${over.y}px`;
+    }
+    const w = r.width / base + over.x;
     const box = el.parentElement?.closest('.gd-canvas, td') as HTMLElement | null;
     let avail = room;
     if (avail === undefined && box) {

@@ -675,6 +675,8 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2-icon-list button[aria-selected='true'] { background: var(--accent-soft, var(--surface-card)); color: var(--accent); font-weight: 600; }
 .ctl2-icon-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ctl2-icon-list em { font-style: normal; font-size: 11px; color: var(--fg-muted); }
+/* 색 아이콘 감싸개(다크에서 흰 받침, dark.css): 라이트에서는 자리 · 모양이 아이콘 그대로 */
+:is(.ctl2-icon-list, .ctl2-icon-btn) .ctl2-ic-lt { display: inline-flex; flex: none; overflow: visible; }
 .cmp-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; }
 /* 너비가 '부모의 100%'인 컴포넌트(ProgressBar · Skeleton 등)가 미리보기에서 0으로 줄지 않게 무대에 기본 너비 */
 .sb-zoomable .sb-stage { min-width: 320px; }
@@ -1926,12 +1928,12 @@ button.fd-chain-link:hover .mono, button.fd-chain-link:focus-visible .mono { col
 .mo-curve { width: 136px; height: 96px; }
 .mo-curve path { fill: none; stroke-linecap: round; }
 .mo-curve .ax { stroke: var(--color-border-neutral-strong); stroke-width: 1; }
-.mo-curve .ln { stroke: var(--color-bg-brand-strongest-default); stroke-width: 2; }
+.mo-curve .ln { stroke: var(--color-border-brand-strong-default); stroke-width: 2; }
 .mo-lane { position: relative; width: calc(100% - var(--size-12)); height: var(--size-12); }
 .mo-lane::before { content: ''; position: absolute; left: 0; right: calc(-1 * var(--size-12)); top: 5px; height: 2px; border-radius: 1px; background: var(--color-bg-neutral-faint); }
-.mo-lane i { position: absolute; top: 0; width: var(--size-12); height: var(--size-12); border-radius: var(--radius-full); background: var(--color-bg-brand-strongest-default); }
+.mo-lane i { position: absolute; top: 0; width: var(--size-12); height: var(--size-12); border-radius: var(--radius-full); background: var(--color-border-brand-strong-default); }
 .content table.t td.mo-bar-c { width: 200px; vertical-align: middle; }
-.mo-bar { height: var(--size-8); border-radius: 0 var(--radius-xsmall) var(--radius-xsmall) 0; background: var(--color-bg-brand-strongest-default); }
+.mo-bar { height: var(--size-8); border-radius: 0 var(--radius-xsmall) var(--radius-xsmall) 0; background: var(--color-border-brand-strong-default); }
 .mo-comps > span { display: inline-block; margin-right: var(--space-10); }
 .content .mo-comps > span:not(.on), .content .mo-comps > span:not(.on) a { color: var(--color-fg-neutral-muted-default); }
 .content .mo-comps > span.on, .content .mo-comps > span.on a { font-weight: 700; }

@@ -8,6 +8,8 @@
     /* 다크 모드: 스튜디오와 같은 저장값(sbstudio-theme)을 그리기 전에 적용해 깜박이지 않게 (src/site/theme.ts) */
     try { if (localStorage.getItem('sbstudio-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   </script>
+  <!-- 다크 첫 화면 바탕: 개발 서버(5173)는 CSS를 JS가 늦게 넣어 그 사이 흰 화면이 번쩍이므로 바닥색만 먼저(값 = dark.css --shell-floor) -->
+  <style>:where(html[data-theme='dark']) { color-scheme: dark; background: #1a1a1a; }</style>
 </head>
 <body>
   <div id="root"></div>

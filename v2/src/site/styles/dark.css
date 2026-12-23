@@ -156,9 +156,11 @@
   --shell-line: var(--color-border-neutral-muted);
   --shell-sel: var(--color-bg-neutral-faint);
   --shell-btn-line: var(--color-border-neutral-stronger);
+  /* 다크 전용 값(--dk-…): 라이트 값이 없어 미리보기 범위가 다시 선언하지 않는다 — 범위 뿌리에 그리는 다크 선 · 고리에 쓴다 */
+  --dk-line: var(--color-border-neutral-muted);
 }
 
-/* ── 3. 포털 화면 손질 */
+/* ── 3. 포털 화면 손질 (범위 안 요소를 겨냥하면 var()가 라이트 값으로 풀린다 — 그때는 리터럴이나 --dk- 변수를 쓴다) */
 /* 고른 1뎁스 메뉴 알약 = 포인트(스튜디오 9-2: #F5F5F5 · 위 글자 bg-base) */
 :root[data-theme="dark"] .gnb-b.on { background: var(--accent); color: var(--on-accent); }
 /* 번호 배지: 본문 목록(구성 · 부분 설명)은 포인트색 배지(스튜디오 .pt-sn). 그림 안 배지는 미리보기라 그대로 */
@@ -171,7 +173,11 @@
 :root[data-theme="dark"] .ed-field.changed { background: var(--color-bg-attention-faint); }
 :root[data-theme="dark"] .fd-flag { color: var(--color-fg-attention-strongest); }
 :root[data-theme="dark"] .us-old { background: var(--color-bg-attention-strong); color: var(--color-fg-attention-strongest); }
-:root[data-theme="dark"] .isz-box { outline-color: var(--color-border-neutral-strong); }
+/* 포털 입력 칸 placeholder: 브라우저 기본 회색(#757575)은 다크 판에서 3:1 — 스튜디오 원시 입력 칸 · 왼쪽 목록 DS 검색과 같은 필드 placeholder 토큰 */
+:root[data-theme="dark"] :is(.search, .ef input, .ef textarea, .row input, .in-sm, .ed-field)::placeholder { color: var(--field-placeholder-color-fg-default); }
+/* 올림(hover)과 고름이 같은 면 (스튜디오: 왼쪽 목록은 둘 다 bg-neutral-muted, 스튜디오 전환 메뉴는 둘 다 bg-neutral-strong) — 흰 5% 올림은 다크에서 판보다 밝아 고름과 방향이 반대 */
+:root[data-theme="dark"] .sidebar :is(a, .nav-acc):hover { background: var(--color-bg-neutral-muted); }
+:root[data-theme="dark"] :is(.gnb-sw .cur, .gnb-dd-in > a:hover, .gnb-dd-in > a:focus-visible) { background: var(--color-bg-neutral-strong); }
 /* 좁은 화면(860 이하)용 꼬리표: 넓은 화면은 뒤의 DS 토큰 규칙이 이미 다크를 따른다 — 그 규칙을 이기지 않게 :where로 낮춤 */
 :where(:root[data-theme="dark"]) .gx-chip { background: var(--color-bg-info-strong); color: var(--color-fg-info-strongest); }
 :where(:root[data-theme="dark"]) .line-kind { background: var(--color-bg-neutral-strong); }
@@ -181,6 +187,12 @@
 :where(:root[data-theme="dark"]) .us-stats .warn { border-color: var(--color-border-warning-muted); background: var(--color-bg-warning-faint); }
 /* 매핑표 미리보기 칸은 미리보기 범위의 뿌리라 포커스 고리 토큰도 라이트로 풀린다 — 고리는 어두운 바닥에 그려지므로 다크 값(#E0E0E0) */
 :root[data-theme="dark"] .studio-panel .content .sbm .sbm-thumb:focus-visible { outline-color: #E0E0E0; }
+/* 아이콘 타일도 범위 안이라 고리(--accent)가 라이트 검정으로 풀리는데, 고리는 타일 사이 어두운 틈에 그려진다 — 같은 다크 값 */
+:root[data-theme="dark"] .icon-grid .tile:focus-visible { outline-color: #E0E0E0; }
+/* 표 안 미리보기 칸(td가 범위 뿌리)의 밑줄은 라이트로 풀려 그 칸만 밝다 — 줄의 다른 칸과 같은 다크 선 */
+:root[data-theme="dark"] :is(td.gd-ex, td.spec-ex, td.slot-ex, td.fd-lt) { border-bottom-color: var(--dk-line); }
 
 /* ── 4. 미리보기 칸 중 스스로 칠하지 않는 것: 다크에서만 흰 바탕(범위 안이라 bg-base가 라이트 #FFFFFF로 풀림) */
-:root[data-theme="dark"] :is(.gd-ex, .spec-ex, .slot-ex:not(.on-dark)) { background: var(--color-bg-base); }
+:root[data-theme="dark"] :is(.gd-ex, .spec-ex, .slot-ex:not(.on-dark), .fd-lt) { background: var(--color-bg-base); }
+/* 아이콘 고르기의 색 아이콘: 흰 받침(받침은 그림자로 그려 자리를 차지하지 않음 — 라이트와 배치 같음) */
+:root[data-theme="dark"] .ctl2-ic-lt { border-radius: 3px; background: var(--color-bg-base); box-shadow: 0 0 0 2px var(--color-bg-base); }
