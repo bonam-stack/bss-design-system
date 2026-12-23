@@ -69,6 +69,12 @@ export function MasterInfo({ code }: { code: string }) {
   );
 }
 const figmaUrl = (node: string) => `https://www.figma.com/design/${masterSource.fileKey}/?node-id=${node.replace(':', '-')}`;
+/** 머리 확인 줄의 'Figma ↗' 링크: 마스터 컴포넌트(없으면 첫 견본 프레임) 노드 주소. 마스터가 없으면 null */
+export function masterUrl(code: string): string | null {
+  const m = mastersOf(code).find((x) => x.node || x.frames?.length);
+  const node = m?.node || m?.frames?.[0]?.[1];
+  return node ? figmaUrl(node) : null;
+}
 function InfoOne({ m }: { m: MasterRef }) {
   const d = useMaster(m.id);
   const nodes: [string, string][] = m.node ? [['마스터 컴포넌트', m.node]] : m.frames || [];

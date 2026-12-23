@@ -11,12 +11,12 @@ import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
 import { BlockPreview, SbDescription, SbUsedBy } from './SbPatternPage';
 import { dsDescId, dsPreviewId, sbUsing } from '../sbp/data';
-import { LayerIds, MasterInfo, mastersOf } from '../sbp/master';
+import { LayerIds, MasterInfo, masterUrl, mastersOf } from '../sbp/master';
 import { SbSpec } from './SbSpec';
 import { commonDocs, compGroups } from '../nav';
 import { GuideEmbed } from './GuidePage';
 import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPages';
-import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
+import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, FigmaOpen, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
@@ -502,7 +502,7 @@ function ItemPage({ it }: { it: Item }) {
         extra={
           <>
           <div className="checks">
-            <Check on={it.design} label="Figma" />
+            {masterUrl(it.code) ? <FigmaOpen url={masterUrl(it.code)!} /> : <Check on={it.design} label="Figma" />}
             <Check on={it.ux} label="UX 가이드" />
             <Check on={it.status === 'pub'} label={P.STATUS[it.status]} />
           </div>

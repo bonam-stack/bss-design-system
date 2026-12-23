@@ -67,20 +67,22 @@
 /* ---------- 본문 조각 ---------- */
 .checks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 28px; }
 .checks.sm { margin: 6px 0 0; gap: 4px 10px; }
-/* Figma 원본을 새 창으로 여는 단추 (머리 확인 줄 첫 자리): DS Button base · small 값 그대로 — 높이 28 · 좌우 12 · 모서리 6 · 테두리 gray-400 ·
-   label-14-500 · 아이콘 14 · 사이 4. 끝의 아이콘은 바깥 링크(↗) (12-23 사용자 'figma 이부분 버튼으로 · 외부창으로 열리는 ↗') */
-.fig-open { display: inline-flex; align-items: center; gap: var(--button-action-space-gap); height: var(--button-action-small-size-height); padding: 0 var(--button-action-small-space-padding-x); border-radius: var(--button-action-small-radius); background: var(--button-base-color-bg-default); box-shadow: inset 0 0 0 var(--button-action-border-width) var(--button-base-color-border-default); color: var(--button-base-color-fg-default); font: var(--font-label-14-500); text-decoration: none; white-space: nowrap; cursor: pointer; }
-.fig-open:hover { background: var(--button-base-color-bg-hover); color: var(--button-base-color-fg-hover); }
-.fig-open:active { background: var(--button-base-color-bg-pressed); color: var(--button-base-color-fg-pressed); }
-.fig-open:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
 .ck { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; }
 .checks.sm .ck { font-size: 12px; font-weight: 400; }
-.ck svg { width: 18px; height: 18px; }
-.checks.sm .ck svg { width: 13px; height: 13px; }
-.ck.on svg circle { fill: var(--ok-fg); }
-.ck.on svg path { stroke: var(--bg); }
+/* 체크 그림은 바로 아래 svg만 (Figma 링크 끝 화살표 아이콘 svg에는 번지지 않게) */
+.ck > svg { width: 18px; height: 18px; }
+.checks.sm .ck > svg { width: 13px; height: 13px; }
+.ck.on > svg circle { fill: var(--ok-fg); }
+.ck.on > svg path { stroke: var(--bg); }
 .ck.off { color: var(--fg-muted); }
-.ck.off svg circle { stroke: var(--border); }
+.ck.off > svg circle { stroke: var(--border); }
+/* Figma 원본 링크: 옆 확인 표시와 같은 '✓ Figma'에 끝에 회색 화살표(↗ 새 창). 단추 모양이 아니다 — 12-23 사용자 예시 '✓ React →'.
+   올리면 이름에 밑줄 · 화살표가 진해진다 */
+a.ck-go { color: inherit; text-decoration: none; border-radius: var(--radius-4); cursor: pointer; }
+a.ck-go > span { color: var(--color-fg-neutral-faint); }
+a.ck-go:hover { text-decoration: underline; text-underline-offset: 2px; }
+a.ck-go:hover > span { color: var(--color-fg-neutral-strongest); }
+a.ck-go:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
 a.code, code.code { font-family: var(--mono); font-size: 12px; padding: 2px 7px; border-radius: 6px; background: var(--surface-card); color: var(--fg); text-decoration: none; white-space: nowrap; }
 a.code:hover { background: var(--accent-soft); color: var(--accent); }
 code.code.muted { color: var(--fg-muted); }

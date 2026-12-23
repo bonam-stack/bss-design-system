@@ -109,30 +109,35 @@ export const St = ({ c, t }: { c: string; t: string }) => <Badge className={`st-
 export const StOf = ({ s }: { s: P.Status }) => <St c={s === 'pub' ? 'ok' : s === 'tmp' ? 'ai' : 'wait'} t={P.STATUS[s] || s} />;
 export const BumpTag = ({ b }: { b?: string }) => (b ? <span className={`bp ${b}`}>{b}</span> : null);
 
-/** Figma 원본을 새 창으로 여는 단추: DS Button base · small 모양에 끝에 바깥 링크(↗) 아이콘.
- *  12-23 사용자 'figma 이부분 버튼으로 · 피그마로 찾아가는 링크 · 외부창으로 열리는 ↗' (머리 확인 줄의 '✓ Figma' 자리) */
+/** Figma 원본 링크 (머리 확인 줄의 첫 자리): 옆 확인 표시와 같은 '✓ Figma'에 끝에 회색 화살표(↗ = 새 창으로 열림). 단추 모양이 아니다.
+ *  12-23 사용자 'figma 이부분 · 피그마로 찾아가는 링크 · 외부창으로 열리는 ↗' → 예시 '✓ React →' 그림과 '피그마 링크는 이런 느낌이길 원했어' */
 export function FigmaOpen({ url, label = 'Figma' }: { url: string; label?: string }) {
   return (
-    <a className="fig-open" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} 원본 열기 (새 창)`} title="Figma 원본을 새 창으로 엽니다">
+    <a className="ck on ck-go" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} 원본 열기 (새 창)`} title="Figma 원본을 새 창으로 엽니다">
+      <CheckMark on />
       {label}
-      <Icon name="line/external-link" size="var(--button-action-small-icon-size)" />
+      <Icon name="line/arrow-up-right" size="var(--size-icon-medium)" />
     </a>
+  );
+}
+
+function CheckMark({ on }: { on: boolean }) {
+  return on ? (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="8" />
+      <path d="M4.5 8.2l2.2 2.2 4.8-4.8" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="7.2" fill="none" strokeWidth="1.6" />
+    </svg>
   );
 }
 
 export function Check({ on, label }: { on: boolean; label: string }) {
   return (
     <span className={`ck ${on ? 'on' : 'off'}`}>
-      {on ? (
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="8" />
-          <path d="M4.5 8.2l2.2 2.2 4.8-4.8" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="7.2" fill="none" strokeWidth="1.6" />
-        </svg>
-      )}
+      <CheckMark on={on} />
       {label}
     </span>
   );
