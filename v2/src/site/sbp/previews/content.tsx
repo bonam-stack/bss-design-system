@@ -219,7 +219,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
               onChange={(e) => (setQ(e.target.value), setOpen(true), setMiss(false))}
               onFocus={() => onSel && setOpen(true)}
               onBlur={leave}
-              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : e.key === 'Escape' ? setOpen(false) : undefined)}
+              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : e.key === 'Escape' ? (e.preventDefault(), setOpen(false)) : undefined)}
               style={{ ...textStyle('label-16-400'), flex: '1 1 0', minWidth: tok('size-64'), margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: tok('color-fg-neutral-strong-default') }}
             />
           )}

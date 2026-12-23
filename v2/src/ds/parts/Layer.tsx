@@ -27,7 +27,7 @@ export interface LayerProps {
 /** 팝업 층 순서 (토큰 없음: 치수 · 색이 아닌 쌓임 순서) */
 export const LAYER_Z = 1000;
 
-const FOCUSABLE = 'a[href],area[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),iframe,[contenteditable="true"],[tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href],area[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),iframe,[contenteditable="true"],details > summary:first-of-type,[tabindex]:not([tabindex="-1"])';
 
 /** 요소 안에서 Tab으로 갈 수 있는 요소들 (보이는 것만) */
 export function focusables(root: HTMLElement): HTMLElement[] {
@@ -55,11 +55,20 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
         root.focus();
       }
     }
+    /** 마지막 Tab이 Shift+Tab이었는지 (밖으로 나간 포커스를 되돌릴 방향) */
+    let backward = false;
     const onKey = (e: KeyboardEvent) => {
       if (!trap || e.key !== 'Tab') return;
+      backward = e.shiftKey;
       const cur = document.activeElement;
       // 팝업 위에 뜬 다른 레이어(portal로 띄운 달력 등) 안의 Tab은 그 레이어가 처리한다
       if (cur instanceof Element && !root.contains(cur) && cur.closest('[data-ds-layer]')) return;
+      // 열린 레이어 중 포커스할 것이 있는 것(portal 달력)을 가리키는 단추의 Tab도 그 컴포넌트가 처리한다 (단추 → 달력 안)
+      if (cur instanceof HTMLElement && cur.getAttribute('aria-expanded') === 'true') {
+        const id = cur.getAttribute('aria-controls');
+        const layer = id ? document.getElementById(id)?.closest<HTMLElement>('[data-ds-layer]') : null;
+        if (layer && !root.contains(layer) && focusables(layer).some((x) => x.tabIndex >= 0)) return;
+      }
       const list = focusables(root);
       if (!list.length) {
         e.preventDefault();
@@ -67,10 +76,11 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
       }
       const first = list[0];
       const end = list[list.length - 1];
-      if (e.shiftKey && (cur === first || !root.contains(cur))) {
+      // 열린 직후(포커스 = 팝업 자체)에도 방향대로: Shift+Tab → 끝, Tab → 처음
+      if (e.shiftKey && (cur === first || cur === root || !root.contains(cur))) {
         e.preventDefault();
         end.focus();
-      } else if (!e.shiftKey && (cur === end || !root.contains(cur))) {
+      } else if (!e.shiftKey && (cur === end || cur === root || !root.contains(cur))) {
         e.preventDefault();
         first.focus();
       }
@@ -78,8 +88,13 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
     const onFocusIn = (e: FocusEvent) => {
       if (!trap) return;
       const t = e.target as Node | null;
-      // 팝업 위에 뜬 다른 레이어(목록 · 달력 등, portal로 body에 붙은 것)는 막지 않는다
-      if (t && !root.contains(t) && !(t instanceof Element && t.closest('[data-ds-layer]'))) (focusables(root)[0] ?? root).focus();
+      const back = backward;
+      backward = false;
+      // 팝업 위에 뜬 다른 레이어(목록 · 달력 등, portal로 body에 붙은 것)는 막지 않는다. 밖으로 나간 포커스는 Tab 방향대로 처음 · 끝으로
+      if (t && !root.contains(t) && !(t instanceof Element && t.closest('[data-ds-layer]'))) {
+        const list = focusables(root);
+        (list[back ? list.length - 1 : 0] ?? root).focus();
+      }
     };
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('focusin', onFocusIn);
@@ -193,63 +208,123 @@ export function useLayer<E extends HTMLElement>(
 
 /** 트리거에 붙어 뜨는 목록 · 달력의 자리 (화면 좌표) */
 export interface AnchorPlace {
-  /** 트리거의 위 · 아래 · 왼쪽 끝과 폭 */
+  /** 트리거(필드 전체)의 위 · 아래 · 왼쪽 끝과 폭 */
   top: number;
   bottom: number;
   left: number;
   width: number;
-  /** 팝업을 둔 쪽: 아래 자리가 모자라고 위에 들어가거나 위가 더 넓으면 'top' (트리거와의 간격은 그쪽에 둔다) */
+  /** 위로 뒤집을 때 간격을 재는 칸(입력 상자)의 위 끝. box를 넘기지 않으면 top */
+  boxTop: number;
+  /** 팝업을 둔 쪽: 아래에 들어가면 'bottom', 아니면 위에 들어가거나 위가 더 넓을 때 'top' (트리거와의 간격은 그쪽에 둔다) */
   side: 'bottom' | 'top';
-  /** 팝업의 위 · 왼쪽 끝(position: fixed). 위아래 · 오른쪽 모두 모자라면 화면 안으로 밀어 넣은 값 */
+  /** 팝업의 위 · 왼쪽 끝(position: fixed). 화면 밖으로 넘치면 화면 안으로 밀되 트리거에서 떨어지지 않는 값 (트리거가 화면 밖으로 나가면 함께 나간다) */
   y: number;
   x: number;
+  /** 위아래 모두 모자랄 때 fit 상자에 줄 최대 높이 (그 안에서 스크롤). 들어가면 null */
+  maxHeight: number | null;
+  /** 트리거(칸)가 스크롤 상자 안에서 완전히 가려짐: 팝업을 숨긴다 (다시 보이면 함께 보인다). 팝업 안에 포커스가 있었으면 쓰는 쪽이 트리거로 옮긴다 */
+  hidden: boolean;
+}
+
+export interface AnchorOptions {
+  /** 위로 뒤집을 때 간격을 잴 칸 (라벨 · 도움말을 뺀 입력 상자 — select-list-space-offset · date-picker-space-offset 명세). 없으면 anchor 전체 */
+  box?: () => HTMLElement | null;
+  /** 팝업 안에서 높이를 줄일 스크롤 상자. 주면 위아래 모두 모자랄 때 넓은 쪽에 맞춘 maxHeight를 돌려준다 (없으면 화면 안으로 밀어 넣는다) */
+  fit?: () => HTMLElement | null;
+}
+
+/** 트리거를 스크롤로 가릴 수 있는 조상들(넘침을 자르는 상자). 화면에 고정된 상자까지만 (그 위쪽 스크롤은 고정된 상자 안을 가리지 않는다) */
+function clipAncestors(el: HTMLElement) {
+  const out: HTMLElement[] = [];
+  for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (/(auto|scroll|hidden|clip)/.test(`${cs.overflowX} ${cs.overflowY}`)) out.push(p);
+    if (cs.position === 'fixed') break;
+  }
+  return out;
 }
 
 /**
- * 트리거 아래에 뜨는 목록 · 달력을 화면 위 레이어로 띄울 때의 자리 (트리거의 화면 좌표, 스크롤 · 창 크기 변화를 따라간다).
- * active가 아니면 null. 모달처럼 넘침을 자르는 상자 안에서도 목록이 잘리지 않게 한다.
- * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고 위아래 모두 모자라면 화면 안으로 밀어 넣는다.
+ * 트리거 아래에 뜨는 목록 · 달력의 자리 (트리거의 화면 좌표, 스크롤 · 창 크기 변화를 따라간다). active가 아니면 null.
+ * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고(간격은 opts.box 칸 위에서),
+ * 위아래 모두 모자라면 넓은 쪽에 두고 opts.fit 상자의 높이를 줄이게 한다(fit이 없으면 화면 안으로 밀어 넣는다).
+ * 팝업은 트리거에서 떨어지지 않는다: 스크롤로 트리거가 화면 밖으로 나가면 함께 나가고, 넘침을 자르는 상자에 가려지면 hidden.
  * 높이는 뒤집어도 같아야 한다: 트리거와의 간격은 margin · padding을 위 · 아래 중 한쪽에만 둔다
  */
-export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, popup?: RefObject<HTMLElement>) {
+export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, popup?: RefObject<HTMLElement>, opts?: AnchorOptions) {
   const [rect, setRect] = useState<AnchorPlace | null>(null);
   /** 마지막으로 넣은 자리 (같은 값이면 다시 넣지 않는다) */
   const last = useRef<AnchorPlace | null>(null);
+  /** 트리거를 가릴 수 있는 조상 (열릴 때 한 번 찾는다) */
+  const clips = useRef<HTMLElement[]>([]);
   const update = useRef(() => {});
   update.current = () => {
-    const r = anchor.current?.getBoundingClientRect();
-    if (!r) return;
-    const el = popup?.current;
+    const a = anchor.current;
+    if (!a) return;
+    const r = a.getBoundingClientRect();
+    const bx = opts?.box?.() ?? null;
+    const b = bx ? bx.getBoundingClientRect() : r;
+    const vh = document.documentElement.clientHeight;
+    const vw = document.documentElement.clientWidth;
+    // 칸이 넘침을 자르는 조상(스크롤 상자)에 완전히 가려졌는지. 화면(문서 스크롤)은 보지 않는다 — 팝업이 칸에 붙어 함께 화면 밖으로 나간다
+    let ct = -Infinity;
+    let cb = Infinity;
+    let cl = -Infinity;
+    let cr = Infinity;
+    for (const c of clips.current) {
+      const q = c.getBoundingClientRect();
+      ct = Math.max(ct, q.top);
+      cb = Math.min(cb, q.bottom);
+      cl = Math.max(cl, q.left);
+      cr = Math.min(cr, q.right);
+    }
+    const hidden = b.bottom <= ct || b.top >= cb || b.right <= cl || b.left >= cr;
     let side: AnchorPlace['side'] = 'bottom';
     let y = r.bottom;
     let x = r.left;
+    let maxHeight: number | null = null;
+    const el = popup?.current;
     if (el) {
       const cs = getComputedStyle(el);
-      // offsetHeight · offsetWidth는 나타남 움직임(transform)에 흔들리지 않는다
-      const h = el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      const gap = (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      const f = opts?.fit?.() ?? null;
+      // 팝업 본래 높이 (offsetHeight는 나타남 움직임의 transform에 흔들리지 않는다). 줄여 둔 fit 상자는 가려진 만큼을 더한다 — 줄인 높이로 재면 다음 재기에서 '들어간다'로 바뀌어 흔들린다
+      const h = el.offsetHeight + gap + (f ? Math.max(0, f.scrollHeight - f.clientHeight) : 0);
       const w = el.offsetWidth;
-      const vh = document.documentElement.clientHeight;
-      const vw = document.documentElement.clientWidth;
       const below = vh - r.bottom;
-      const above = r.top;
-      if (h > below && (h <= above || above > below)) side = 'top';
-      y = Math.max(0, Math.min(side === 'bottom' ? r.bottom : r.top - h, vh - h));
-      x = Math.max(0, Math.min(r.left, vw - w));
+      const above = b.top;
+      let room = h;
+      if (h <= below) side = 'bottom';
+      else if (h <= above) side = 'top';
+      else {
+        // 위아래 모두 모자라다: 넓은 쪽에 두고, fit 상자가 있으면 그 자리에 맞춰 줄인다 (필드를 덮지 않는다)
+        side = above > below ? 'top' : 'bottom';
+        if (f) {
+          room = Math.max(0, side === 'top' ? above : below);
+          maxHeight = Math.max(0, room - (el.offsetHeight + gap - f.offsetHeight));
+        }
+      }
+      const hh = Math.min(h, room);
+      // 붙일 자리 → 화면 안으로 → 트리거와 떨어지지 않게(트리거 위 끝 - 높이 ~ 트리거 아래 끝)
+      y = Math.min(Math.max(Math.max(0, Math.min(side === 'bottom' ? r.bottom : b.top - hh, vh - hh)), b.top - hh), r.bottom);
+      x = Math.min(Math.max(Math.max(0, Math.min(r.left, vw - w)), r.left - w), r.right);
     }
     const o = last.current;
-    if (o && o.top === r.top && o.bottom === r.bottom && o.left === r.left && o.width === r.width && o.side === side && o.y === y && o.x === x) return;
+    if (o && o.top === r.top && o.bottom === r.bottom && o.left === r.left && o.width === r.width && o.boxTop === b.top && o.side === side && o.y === y && o.x === x && o.maxHeight === maxHeight && o.hidden === hidden) return;
     // 바뀐 때만, 값으로 넣는다 (갱신 함수로 넣으면 밀린 갱신을 건너뛴 다시 그리기에서 옛 값을 받아 끝없이 다시 그릴 수 있다)
-    last.current = { top: r.top, bottom: r.bottom, left: r.left, width: r.width, side, y, x };
+    last.current = { top: r.top, bottom: r.bottom, left: r.left, width: r.width, boxTop: b.top, side, y, x, maxHeight, hidden };
     setRect(last.current);
   };
   useIsoLayoutEffect(() => {
     if (!active) {
+      clips.current = [];
       if (last.current) {
         last.current = null;
         setRect(null);
       }
       return;
     }
+    clips.current = anchor.current ? clipAncestors(anchor.current) : [];
     const run = () => update.current();
     run();
     window.addEventListener('scroll', run, true);

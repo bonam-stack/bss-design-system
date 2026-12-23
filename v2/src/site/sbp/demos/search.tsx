@@ -189,7 +189,11 @@ function AutoField({ value, onChange, items, placeholder, importance = 'none', e
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
             if (matches.length) setHi((i) => (i + (e.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length);
-          } else if (e.key === 'Escape') setOpen(false);
+          } else if (e.key === 'Escape') {
+            // 처리한 Esc는 표시해 둔다: 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
+            e.preventDefault();
+            setOpen(false);
+          }
         }}
         invalid={!!error}
         showHelperText={!!error}

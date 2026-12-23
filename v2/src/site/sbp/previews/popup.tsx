@@ -879,7 +879,7 @@ export function KeyboardPop({ n = off, q = '', tab = '0', onQ, onTab, onPick, on
   const pool = tab === '0' ? TASKS : TASKS.filter((t) => t[1].startsWith(tab === '1' ? '회선' : '청구'));
   const hits = q ? pool.filter((t) => t[0].includes(q)) : pool.slice(0, 4);
   return (
-    <div role="dialog" aria-label="업무 추가" onKeyDown={(e) => e.key === 'Escape' && onClose?.()} style={{ display: 'grid', gridTemplateColumns: '250fr 390fr', width: '100%', maxWidth: w(16), height: w(9.5), boxSizing: 'border-box', border: line, borderRadius: tok('overlay-radius'), overflow: 'hidden', background: tok('overlay-color-bg-default'), boxShadow: tok('modal-shadow') }}>
+    <div role="dialog" aria-label="업무 추가" onKeyDown={(e) => e.key === 'Escape' && onClose && (e.preventDefault(), onClose())} style={{ display: 'grid', gridTemplateColumns: '250fr 390fr', width: '100%', maxWidth: w(16), height: w(9.5), boxSizing: 'border-box', border: line, borderRadius: tok('overlay-radius'), overflow: 'hidden', background: tok('overlay-color-bg-default'), boxShadow: tok('modal-shadow') }}>
       <Stack gap={16} style={{ padding: `${tok('space-20')} ${tok('space-16')}`, background: tok('color-bg-neutral-faint'), borderRight: line }}>
         {n(
           '1-1',

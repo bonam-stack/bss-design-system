@@ -750,6 +750,18 @@ const clampDock = (w: number) => {
 /** 떠 있는 창을 이만큼 화면 오른쪽 끝에 가까이 놓으면 오른쪽에 붙는다 */
 const SNAP = 24;
 
+/** 요소가 지금 화면에서 보이는지 (가운데 점이 화면 안이고 다른 것에 가려지지 않음) */
+function shownNow(el: HTMLElement) {
+  if (!el.isConnected) return false;
+  const r = el.getBoundingClientRect();
+  if (!r.width && !r.height) return false;
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return false;
+  const hit = document.elementFromPoint(x, y);
+  return !!hit && (hit === el || el.contains(hit));
+}
+
 /**
  * 디스크립션 1차 초안 (Num. / Description): 미리보기 아래 단추로 여는 떠 있는 창.
  * 오른쪽에 붙이면 본문을 그 폭만큼 밀어 나란히 보인다(왼쪽 끝을 끌어 폭 조절, 화면이 좁으면 밀지 않고 겹쳐 붙는다).
@@ -885,6 +897,8 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
   const openFromButton = () => {
     const a = document.activeElement;
     opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
+    // 이미 열려 있으면 바로 창으로 (열림 상태가 그대로라 아래 효과가 돌지 않는다)
+    if (open) return box.current?.focus();
     focusTo.current = 'win';
     setOpen(true);
   };
@@ -899,8 +913,9 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
     focusTo.current = null;
     if (to === 'win' && open) box.current?.focus();
     else if (to === 'back' && !open) {
+      // 연 단추가 지금 화면에 보일 때만 그리로, 아니면 늘 보이는 떠 있는 '디스크립션' 단추로 — 읽던 자리가 튀지 않게 스크롤하지 않는다
       const o = opener.current;
-      (o?.isConnected && o.getClientRects().length ? o : fab.current)?.focus();
+      (o && shownNow(o) ? o : fab.current)?.focus({ preventScroll: true });
     }
   }, [open]);
   useEffect(() => {
@@ -914,6 +929,8 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
   useEffect(() => {
     const on = (e: Event) => {
       const n = (e as CustomEvent<string>).detail;
+      // 번호 배지로 연 창을 닫으면 떠 있는 '디스크립션' 단추로 (전에 '열기'로 연 단추로 가지 않게)
+      if (!open) opener.current = null;
       setOpen(true);
       setSel(n);
       setActive(n);

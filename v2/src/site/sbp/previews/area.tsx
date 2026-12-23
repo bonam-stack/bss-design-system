@@ -71,7 +71,11 @@ function RelatedMenu({ defaultOpen = false, n = off, k = '' }: { defaultOpen?: b
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault(); // 처리한 Esc 표시 (디스크립션 창이 함께 닫히지 않게)
+      setOpen(false);
+    };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {

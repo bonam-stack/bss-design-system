@@ -114,8 +114,10 @@ export function OverlayClose({ className, onClose }: { className: string; onClos
   );
 }
 
+/** 창(Modal · Dialog · ViewerModal · SidePanel · Popover)의 Esc 닫기. 안쪽 목록 · 달력이 먼저 처리한 Esc(defaultPrevented)는 그것만 닫히게 둔다 */
 export const escToClose = (onClose?: () => void) => (e: KeyboardEvent<HTMLElement>) => {
-  if (e.key === 'Escape' && onClose) {
+  if (e.key === 'Escape' && onClose && !e.defaultPrevented) {
+    e.preventDefault();
     e.stopPropagation();
     onClose();
   }

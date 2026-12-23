@@ -389,6 +389,8 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      // 모달 창(초안 미리보기 · 사용 현황 · 화면 위로 띄운 DS 모달)이 떠 있으면 뒤 화면의 검색칸을 열지 않는다 (문서 안에 제자리로 그린 모달 예시는 빼고)
+      if (document.querySelector('.pv-overlay, [data-ds-layer] [aria-modal="true"]')) return;
       e.preventDefault();
       onOpen();
     };

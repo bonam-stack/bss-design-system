@@ -1,5 +1,5 @@
 // 미리보기 조절 칸 (Figma 속성 패널처럼): 이름 왼쪽 · 값 오른쪽. 변형 = 드롭다운, 켜기/끄기 = 토글, 글 = 입력칸, 아이콘 = 아이콘 목록에서 고르기.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon } from '../ds/shared';
 import { Select } from '../ds/components/Select';
@@ -63,22 +63,45 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const box = useRef<HTMLDivElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  const [up, setUp] = useState(false);
   useEffect(() => {
     if (!open) return;
     search.current?.focus();
     const close = (e: MouseEvent | KeyboardEvent) => {
       if (e instanceof KeyboardEvent ? e.key !== 'Escape' : box.current?.contains(e.target as Node)) return;
-      // 처리한 Esc는 표시해 둔다: 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
+      // 처리한 Esc는 표시해 둔다: 초안 미리보기 창 · 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
       if (e instanceof KeyboardEvent) e.preventDefault();
       setOpen(false);
     };
     document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', close);
+    // capture: 같은 document에 먼저 걸린 창의 Esc 처리(초안 미리보기 창)보다 먼저 받는다
+    document.addEventListener('keydown', close, true);
     return () => {
       document.removeEventListener('mousedown', close);
-      document.removeEventListener('keydown', close);
+      document.removeEventListener('keydown', close, true);
     };
+  }, [open]);
+  // 아래 자리(넘침을 자르는 상자 · 화면 아래 끝)가 모자라고 위가 더 넓으면 목록을 단추 위로 연다
+  useLayoutEffect(() => {
+    const el = pop.current;
+    const b = box.current;
+    if (!open || !el || !b) return setUp(false);
+    let top = 0;
+    let bottom = document.documentElement.clientHeight;
+    for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (/(auto|scroll|hidden|clip)/.test(`${cs.overflowX} ${cs.overflowY}`)) {
+        const q = p.getBoundingClientRect();
+        top = Math.max(top, q.top);
+        bottom = Math.min(bottom, q.bottom);
+      }
+      if (cs.position === 'fixed') break;
+    }
+    const r = b.getBoundingClientRect();
+    const h = el.offsetHeight + 4;
+    setUp(h > bottom - r.bottom && r.top - top > bottom - r.bottom);
   }, [open]);
   const L = useMemo(() => {
     const k = q.trim().toLowerCase();
@@ -93,7 +116,7 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
           <span>{cur?.label || value}</span>
         </button>
         {open ? (
-          <div className="ctl2-icon-pop">
+          <div ref={pop} className={`ctl2-icon-pop${up ? ' up' : ''}`}>
             <input ref={search} className="ctl2-text" placeholder="아이콘 찾기" value={q} onChange={(e) => setQ(e.target.value)} aria-label="아이콘 찾기" />
             <div className="ctl2-icon-list" role="listbox" aria-label={`${name} 아이콘`}>
               {L.map((i) => (

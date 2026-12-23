@@ -128,6 +128,9 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
     } else if (e.key === 'Escape' && open) {
       e.preventDefault();
       setOpen(false);
+    } else if (e.key === 'Tab' && openInner) {
+      // 포커스가 다음 칸으로 가면 목록을 닫는다 (값은 바꾸지 않는다)
+      setOpen(false);
     }
   };
 
@@ -151,8 +154,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(listBox, open && !(portal && outer), false);
-  // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에)
-  const anchor = useAnchorRect(root, p.mounted && !!portal, listBox);
+  // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에, 위로는 라벨이 아니라 칸 위 4px). 제자리 목록도 사용자가 연 것은 뒤집는다 (문서 예시 state=open은 그대로)
+  const anchor = useAnchorRect(root, p.mounted && (!!portal || state !== 'open'), listBox, { box: () => root.current?.querySelector<HTMLElement>('[data-part="selectBox"]') ?? null });
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
@@ -226,16 +229,20 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
         </button>
       </FieldFrame>
       {p.mounted && (!portal || anchor) ? (
-        // 목록은 필드(라벨 · 칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor). portal이면 아래 자리가 모자랄 때 위로 뒤집는다
+        // 목록은 필드(칸 · 도움말) 아래 4px에 뜬다 (Figma listAnchor). 아래 자리가 모자라면 칸 위 4px로 뒤집는다 (select-list-space-offset)
         <Layer portal={portal}>
         <div
           ref={listBox}
           data-part="list"
           data-ds-layer={portal ? '' : undefined}
           style={{
-            ...(portal && anchor ? { position: 'fixed', top: anchor.y, left: anchor.x, width: anchor.width, zIndex: LAYER_Z + 1 } : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
+            ...(portal && anchor
+              ? { position: 'fixed', top: anchor.y, left: anchor.x, width: anchor.width, zIndex: LAYER_Z + 1, ...(anchor.hidden ? { visibility: 'hidden' } : null) }
+              : anchor?.side === 'top'
+                ? { position: 'absolute', bottom: anchor.bottom - anchor.boxTop, left: 0, right: 0, zIndex: 10 }
+                : { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10 }),
             display: 'flex',
-            ...(portal && anchor?.side === 'top' ? { marginBottom: tok('select-list-space-offset') } : { marginTop: tok('select-list-space-offset') }),
+            ...(anchor?.side === 'top' ? { marginBottom: tok('select-list-space-offset') } : { marginTop: tok('select-list-space-offset') }),
             padding: `${tok('select-list-space-padding-y')} ${tok('select-list-space-padding-x')}`,
             borderRadius: tok('select-list-radius'),
             background: tok('select-list-color-bg-default'),

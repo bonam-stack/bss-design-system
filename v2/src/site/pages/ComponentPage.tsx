@@ -391,6 +391,19 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
 }
 
 export function CodeBlock({ label, text }: { label: string; text: string }) {
+  // 넘쳐서 스크롤되면 Tab으로 갈 수 있게 (키보드로 스크롤 · 포커스를 가두는 창이 이 상자를 알게)
+  const pre = useRef<HTMLPreElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useLayoutEffect(() => {
+    const el = pre.current;
+    if (!el) return;
+    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    check();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
   return (
     <>
       <div className="code-head">
@@ -399,7 +412,7 @@ export function CodeBlock({ label, text }: { label: string; text: string }) {
           복사
         </button>
       </div>
-      <pre>{text}</pre>
+      <pre ref={pre} tabIndex={scrolls ? 0 : undefined} aria-label={scrolls ? `${label} 코드` : undefined}>{text}</pre>
     </>
   );
 }

@@ -530,6 +530,8 @@ ol.flow li > :not(:first-child), ol.flow li > strong + span { grid-column: 2; }
 .pv-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 3vh 3vw; background: rgba(17, 19, 24, 0.55); }
 /* 창은 .studio-panel(fixed · 쌓임 맥락) 안에 그려져 z-index가 그 안에 갇힌다: 열린 동안 판 층을 GNB(.topbar 20) 위로 올려 창 · 어두운 막이 GNB까지 덮게 (DS 팝업 층 1000보다는 아래) */
 body:has(.pv-overlay) .studio-panel { z-index: 30; }
+/* 초안 미리보기 창이 떠 있는 동안 화면 아래 떠 있는 막대(편집 막대 · 맨 위로)는 숨긴다 (창 위로 올라와 가리지 않게) */
+body:has(.pv-overlay) .te-bar, body:has(.pv-overlay) .to-top { visibility: hidden; }
 .pv-win { display: flex; flex-direction: column; width: min(1280px, 94vw); height: min(900px, 92vh); border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35); overflow: hidden; outline: none; }
 .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-weak, #F4F5F7); font-size: 14px; }
 .pv-dots { display: inline-flex; gap: 6px; }
@@ -671,6 +673,7 @@ h1 .nv-flag { vertical-align: middle; margin-left: 10px; height: 22px; font-size
 .ctl2-icon-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ctl2-icon-btn::after { content: ''; position: absolute; right: 11px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--fg-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .ctl2-icon-pop { position: absolute; z-index: 40; right: 0; top: calc(100% + 4px); width: 260px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-raised, var(--bg)); box-shadow: 0 8px 28px rgb(0 0 0 / 0.16); }
+.ctl2-icon-pop.up { top: auto; bottom: calc(100% + 4px); }
 .ctl2-icon-list { display: grid; max-height: 280px; margin-top: 6px; overflow-y: auto; }
 .ctl2-icon-list button { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--fg); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
 .ctl2-icon-list button:hover, .ctl2-icon-list button:focus-visible { background: var(--surface-card); outline: none; }
@@ -835,6 +838,8 @@ button.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .chip.on { b
 /* 디스크립션: 본문 위에 떠 있는 창 (본문 폭은 그대로). 처음 자리 = 오른쪽 위, 끌어 옮기면 left · top · width · height를 직접 준다 */
 .sbp-drawer { position: fixed; z-index: 40; right: 16px; top: calc(var(--topbar-h) + 12px + env(safe-area-inset-top, 0px)); bottom: 16px; width: min(var(--sbp-drawer-w), calc(100vw - 32px)); display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--shell-line); border-radius: 12px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08); overflow: hidden; animation: sbp-drawer-in .18s ease-out; }
 .sbp-drawer[hidden] { display: none; }
+/* 창 자체에 포커스가 가도(열기 · 번호 배지로 열 때) 테두리는 그리지 않는다 — 안의 단추부터 포커스 링을 보인다 */
+.sbp-drawer:focus { outline: none; }
 .sbp-drawer.folded { bottom: auto; height: auto; }
 @keyframes sbp-drawer-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sbp-drawer { animation: none; } }

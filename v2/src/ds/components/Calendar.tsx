@@ -127,9 +127,11 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
   const startDay = addDays(first, -first.getDay());
   const days = Array.from({ length: 42 }, (_, i) => addDays(startDay, i));
   const disabledDay = (k: string) => (min ? k < min : false) || (max ? k > max : false) || !!isDateDisabled?.(k);
-  // 키보드 이동 기준 칸: 고른 날짜 → 오늘 → 1일 (보고 있는 달 안에서)
+  // 키보드 이동 기준 칸: 고른 날짜 → 오늘 → 1일 (보고 있는 달 안에서, 막힌 날은 건너뛰고 그달의 첫 고를 수 있는 날로 — Tab으로 날짜 칸에 갈 수 있게)
   const inView = (k?: string) => !!k && k.slice(0, 7) === `${year}.${pad(month + 1)}`;
-  const rover = inView(focusKey) ? focusKey : inView(v.start) ? v.start! : inView(todayKey) ? todayKey : fmt(first);
+  const usable = (k?: string): k is string => inView(k) && !disabledDay(k!);
+  const firstOpen = () => days.map(fmt).find((k) => usable(k)) ?? fmt(first);
+  const rover = usable(focusKey) ? focusKey : usable(v.start) ? v.start : usable(todayKey) ? todayKey : usable(fmt(first)) ? fmt(first) : firstOpen();
 
   const pick = (k: string) => {
     setShortcut(-1);
@@ -138,8 +140,12 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
     return k < v.start ? set({ ...v, start: k, end: v.start }) : set({ ...v, end: k });
   };
 
-  const move = (k: string) => {
-    const d = parse(k)!;
+  /** 키보드로 칸 옮기기. 막힌 날이면 dir 쪽으로 1년 안에서 다음 고를 수 있는 날로 건너뛴다 (없으면 그대로) */
+  const move = (to: string, dir: 1 | -1) => {
+    let d = parse(to)!;
+    for (let i = 0; i < 366 && disabledDay(fmt(d)); i++) d = addDays(d, dir);
+    if (disabledDay(fmt(d))) return;
+    const k = fmt(d);
     if (d.getMonth() !== month || d.getFullYear() !== year) setView(new Date(d.getFullYear(), d.getMonth(), 1));
     setFocusKey(k);
     requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>(`[data-date="${k}"]`)?.focus());
@@ -149,13 +155,14 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
     const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
     if (e.key in step) {
       e.preventDefault();
-      move(fmt(addDays(d, step[e.key])));
+      move(fmt(addDays(d, step[e.key])), step[e.key] < 0 ? -1 : 1);
     } else if (e.key === 'PageUp' || e.key === 'PageDown') {
       e.preventDefault();
-      move(fmt(new Date(d.getFullYear(), d.getMonth() + (e.key === 'PageUp' ? -1 : 1), d.getDate())));
+      // 옮긴 달의 같은 날이 막혔으면 지금 날 쪽으로
+      move(fmt(new Date(d.getFullYear(), d.getMonth() + (e.key === 'PageUp' ? -1 : 1), d.getDate())), e.key === 'PageUp' ? 1 : -1);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      move(fmt(addDays(d, e.key === 'Home' ? -d.getDay() : 6 - d.getDay())));
+      move(fmt(addDays(d, e.key === 'Home' ? -d.getDay() : 6 - d.getDay())), e.key === 'Home' ? 1 : -1);
     }
   };
 

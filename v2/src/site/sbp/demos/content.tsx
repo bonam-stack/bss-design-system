@@ -43,7 +43,7 @@ function ColumnDemo() {
         <Button type="iconPlain" size="medium" icon="line/customize" label="컬럼 표시 설정" aria-expanded={open} onClick={() => setOpen(!open)} />
       </span>
       {open ? (
-        <div style={{ position: 'absolute', top: tok('size-44'), right: 0, zIndex: 5 }} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+        <div style={{ position: 'absolute', top: tok('size-44'), right: 0, zIndex: 5 }} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), setOpen(false))}>
           <ColumnPanel applied={cols} onCancel={() => setOpen(false)} onApply={(c) => (setCols(COLUMNS.filter((x) => c.includes(x))), setOpen(false))} />
         </div>
       ) : null}
