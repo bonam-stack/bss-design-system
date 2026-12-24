@@ -63,17 +63,29 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const box = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const [up, setUp] = useState(false);
+  /** 닫고 포커스를 아이콘 단추로 돌려준다 (Esc · 고르기: 사라지는 목록과 함께 포커스가 body로 — 초안 미리보기 창 밖으로 — 빠지지 않게) */
+  const shut = () => {
+    const a = document.activeElement;
+    const back = !a || a === document.body || !!box.current?.contains(a);
+    setOpen(false);
+    if (back) btn.current?.focus({ preventScroll: true });
+  };
   useEffect(() => {
     if (!open) return;
-    search.current?.focus();
     const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key !== 'Escape' : box.current?.contains(e.target as Node)) return;
-      // 처리한 Esc는 표시해 둔다: 초안 미리보기 창 · 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
-      if (e instanceof KeyboardEvent) e.preventDefault();
-      setOpen(false);
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return;
+        // 처리한 Esc는 표시해 둔다: 초안 미리보기 창 · 디스크립션 창 등 바깥 Esc 처리가 함께 닫지 않게
+        e.preventDefault();
+        shut();
+        return;
+      }
+      // 바깥을 누르면 닫기만 한다 (누른 곳의 포커스를 빼앗지 않는다)
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', close);
     // capture: 같은 document에 먼저 걸린 창의 Esc 처리(초안 미리보기 창)보다 먼저 받는다
@@ -83,7 +95,8 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
       document.removeEventListener('keydown', close, true);
     };
   }, [open]);
-  // 아래 자리(넘침을 자르는 상자 · 화면 아래 끝)가 모자라고 위가 더 넓으면 목록을 단추 위로 연다
+  // 아래 자리(넘침을 자르는 상자 · 화면 아래 끝)가 모자라고 위에 들어가면 목록을 단추 위로 연다. 위에도 안 들어가면 아래 그대로 (위로 열면 맨 위 검색 칸이 상자에 잘린다).
+  // 자리를 정한 다음에 검색 칸에 포커스한다 — 아래에 둔 채 포커스하면 스크롤 상자가 먼저 움직인 뒤 뒤집힌다
   useLayoutEffect(() => {
     const el = pop.current;
     const b = box.current;
@@ -101,7 +114,10 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
     }
     const r = b.getBoundingClientRect();
     const h = el.offsetHeight + 4;
-    setUp(h > bottom - r.bottom && r.top - top > bottom - r.bottom);
+    const next = h > bottom - r.bottom && h <= r.top - top;
+    el.classList.toggle('up', next);
+    setUp(next);
+    search.current?.focus();
   }, [open]);
   const L = useMemo(() => {
     const k = q.trim().toLowerCase();
@@ -111,7 +127,7 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
   return (
     <CtlRow name={name} sub={sub}>
       <div className="ctl2-icon" ref={box}>
-        <button type="button" className="ctl2-icon-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`${name}: ${cur?.label || value}`} onClick={() => setOpen((o) => !o)}>
+        <button ref={btn} type="button" className="ctl2-icon-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`${name}: ${cur?.label || value}`} onClick={() => setOpen((o) => !o)}>
           <Glyph name={value} colored={cur?.style === 'colored'} />
           <span>{cur?.label || value}</span>
         </button>
@@ -128,7 +144,7 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
                   title={`${i.label} · ${i.name}`}
                   onClick={() => {
                     onChange(i.name);
-                    setOpen(false);
+                    shut();
                   }}
                 >
                   <Glyph name={i.name} colored={i.style === 'colored'} />

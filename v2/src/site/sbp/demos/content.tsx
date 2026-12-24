@@ -31,8 +31,18 @@ const CUST: Record<string, string>[] = [
 function ColumnDemo() {
   const [cols, setCols] = useState(BASE_COLS);
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  /** 패널을 닫는다. 포커스가 패널 안(또는 어디에도 없음)이면 '컬럼 표시 설정' 단추로 돌려준다 */
+  const shut = () => {
+    const a = document.activeElement;
+    const back = !a || a === document.body || !!panel.current?.contains(a);
+    setOpen(false);
+    if (back) trigger.current?.focus({ preventScroll: true });
+  };
   return (
-    <div style={{ position: 'relative', minHeight: w(12) }}>
+    // Esc: 패널이 열린 동안은 단추에 포커스가 있어도 패널만 닫는다 (처리했다고 표시해 디스크립션 창이 함께 닫히지 않게)
+    <div style={{ position: 'relative', minHeight: w(12) }} onKeyDown={(e) => open && e.key === 'Escape' && !e.defaultPrevented && (e.preventDefault(), shut())}>
       {/* 컬럼이 많아지면 표 안에서 가로로 스크롤한다 */}
       <div style={{ overflowX: 'auto' }}>
         <div style={{ minWidth: `calc(${w(3.5)} * ${cols.length})` }}>
@@ -40,11 +50,11 @@ function ColumnDemo() {
         </div>
       </div>
       <span style={{ position: 'absolute', top: 0, right: 0, width: tok('size-44'), height: tok('size-40'), display: 'flex', alignItems: 'center', justifyContent: 'center', background: tok('table-grid-header-color-bg-default') }}>
-        <Button type="iconPlain" size="medium" icon="line/customize" label="컬럼 표시 설정" aria-expanded={open} onClick={() => setOpen(!open)} />
+        <Button ref={trigger} type="iconPlain" size="medium" icon="line/customize" label="컬럼 표시 설정" aria-expanded={open} onClick={() => setOpen(!open)} />
       </span>
       {open ? (
-        <div style={{ position: 'absolute', top: tok('size-44'), right: 0, zIndex: 5 }} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), setOpen(false))}>
-          <ColumnPanel applied={cols} onCancel={() => setOpen(false)} onApply={(c) => (setCols(COLUMNS.filter((x) => c.includes(x))), setOpen(false))} />
+        <div ref={panel} style={{ position: 'absolute', top: tok('size-44'), right: 0, zIndex: 5 }}>
+          <ColumnPanel applied={cols} onCancel={shut} onApply={(c) => (setCols(COLUMNS.filter((x) => c.includes(x))), shut())} />
         </div>
       ) : null}
     </div>

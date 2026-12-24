@@ -543,7 +543,6 @@ function MultiToggleDemo() {
     const opt = [f.kind !== '전체' ? f.kind : '', f.channel, f.q.trim() ? `'${f.q.trim()}'` : ''].filter(Boolean).join(' · ');
     setRes((r) => ({ label: `${f.branch} ${f.store} · ${f.date.date} - ${f.date.endDate}${opt ? ` · ${opt}` : ''}`, rows, seq: (r?.seq ?? 0) + 1 }));
   };
-  const anyErr = !!(err.branch || err.store || err.date);
   const reqSel = (k: 'branch' | 'store', v: string, ph: string, options: (string | SelectOption)[]) => (
     <Select
       size="medium"
@@ -563,8 +562,10 @@ function MultiToggleDemo() {
     />
   );
   const stores = STORES[f.branch] ?? [];
-  const required = (
-    <Row gap={10} align="flex-start" style={{ minWidth: 0 }}>
+  // 필수 칸과 '펼치기'(접힘이면 그 뒤에 단추까지)는 한 줄에 이어 붙여, 폭이 모자라면 칸 단위로 다음 줄로 넘긴다
+  // (칸이 눌려 '펼치기'가 기간 칸을 덮거나, 가로로 넘쳐 단추가 틀 밖으로 숨지 않게). 단추는 마지막 줄 오른쪽 끝
+  const fields = (tail?: ReactNode) => (
+    <Row gap={10} wrap align="flex-start" style={{ minWidth: 0, ...(tail ? { flex: '1 1 0' } : null) }}>
       {reqSel('branch', f.branch, '지사 선택', Object.keys(STORES).slice(0, 2))}
       {reqSel('store', f.store, '매장 선택', stores)}
       <DatePicker
@@ -582,12 +583,12 @@ function MultiToggleDemo() {
         helperText={err.date}
         {...D}
       />
+      {/* 칸 사이 10 · 칸과 '펼치기' 사이 16 */}
+      <div style={{ display: 'flex', alignItems: 'center', height: ctrlH, flexShrink: 0, marginLeft: tok('space-6') }}>
+        <Accordion type="text" size="fixed" title={open ? '접기' : '펼치기'} listState={open ? 'expanded' : 'collapsed'} onListStateChange={(s) => setOpen(s === 'expanded')} />
+      </div>
+      {tail}
     </Row>
-  );
-  const toggle = (
-    <div style={{ display: 'flex', alignItems: 'center', height: ctrlH, flexShrink: 0 }}>
-      <Accordion type="text" size="fixed" title={open ? '접기' : '펼치기'} listState={open ? 'expanded' : 'collapsed'} onListStateChange={(s) => setOpen(s === 'expanded')} />
-    </div>
   );
   const actions = (style: CSSProperties) => (
     <Actions
@@ -600,20 +601,16 @@ function MultiToggleDemo() {
     />
   );
   return (
-    // 칸 · 토글 · 단추가 줄 폭보다 작게 눌리지 않게 한다: 좁으면 '펼치기'가 기간 칸(달력 단추)을 덮지 않고 직접 해보기 틀 안에서 가로로 스크롤된다
-    <div ref={ref} style={{ minWidth: 'min-content' }}>
+    <div ref={ref}>
       <Room min={13}>
         <Panel>
           {open ? (
             <Row gap={16} align="flex-start">
               <Title />
               <Stack gap={12} style={{ flex: '1 1 0', minWidth: 0 }}>
-                <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
-                  {required}
-                  {toggle}
-                </Row>
+                {fields()}
                 <Row gap={16} wrap justify="space-between">
-                  <Row gap={10} style={{ minWidth: 0 }}>
+                  <Row gap={10} wrap style={{ minWidth: 0 }}>
                     <Select size="medium" options={['전체', '오프라인', '온라인']} value={f.kind} onChange={(x) => set({ kind: x })} showScrollbar={false} />
                     <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} value={f.channel} onChange={(x) => set({ channel: x })} showScrollbar={false} />
                     <SearchField size="medium" placeholder="통합검색어 입력" value={f.q} onChange={(x) => set({ q: x })} onSearch={run} width={w(5)} />
@@ -623,13 +620,10 @@ function MultiToggleDemo() {
               </Stack>
             </Row>
           ) : (
-            <Row gap={16} wrap align={anyErr ? 'flex-start' : 'center'} justify="space-between">
-              <Row gap={16} align={anyErr ? 'flex-start' : 'center'} style={{ minWidth: 0 }}>
-                <Title />
-                {required}
-                {toggle}
-              </Row>
-              {actions({ alignSelf: 'flex-start' })}
+            // 타이틀은 왼쪽에 두고, 칸 · '펼치기' · 단추를 이어 붙인다 (단추는 마지막 줄 오른쪽 끝)
+            <Row gap={16} align="flex-start">
+              <Title />
+              {fields(actions({ alignSelf: 'flex-start' }))}
             </Row>
           )}
         </Panel>

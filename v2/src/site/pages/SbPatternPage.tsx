@@ -940,12 +940,12 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
       });
     };
     window.addEventListener('sbp-pick', on);
-    // 머리 정보 줄의 디스크립션 '열기'
-    const open = () => openFromButton();
-    window.addEventListener('sbp-desc', open);
+    // 머리 정보 줄의 디스크립션 '열기' (이름을 open으로 두면 위 on 안의 서랍 상태 open을 가린다)
+    const onDesc = () => openFromButton();
+    window.addEventListener('sbp-desc', onDesc);
     return () => {
       window.removeEventListener('sbp-pick', on);
-      window.removeEventListener('sbp-desc', open);
+      window.removeEventListener('sbp-desc', onDesc);
     };
   });
   useEffect(() => setSel(null), [id]);
