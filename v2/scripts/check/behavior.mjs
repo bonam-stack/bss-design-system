@@ -681,7 +681,12 @@ export default async function behavior(_url, b) {
     await mount('moves');
     await page.evaluate(() => {
       window.ends = [];
-      document.addEventListener('transitionend', (e) => window.ends.push(`${e.target.id || e.target.dataset.part} ${e.propertyName} ${Math.round(e.elapsedTime * 1000)} ${getComputedStyle(e.target).transitionTimingFunction}`), true);
+      // 여러 속성이 함께 움직이면(모달 상자: 투명도 · 크기) 끝난 속성의 곡선만 적는다 (cubic-bezier 안의 쉼표는 나누지 않는다)
+      const each = (v) => v.split(/,\s*(?![^(]*\))/);
+      document.addEventListener('transitionend', (e) => {
+        const s = getComputedStyle(e.target), props = each(s.transitionProperty), fns = each(s.transitionTimingFunction);
+        window.ends.push(`${e.target.id || e.target.dataset.part} ${e.propertyName} ${Math.round(e.elapsedTime * 1000)} ${fns[Math.max(0, props.indexOf(e.propertyName)) % fns.length]}`);
+      }, true);
     });
     const ended = async (who, prop, x, what) => {
       const w = `${who} ${prop} ${x.duration.ms} ${x.easing.value}`;
@@ -693,6 +698,10 @@ export default async function behavior(_url, b) {
     expect(!(await page.$('#none')), 'Modal: open이 null인데 열림');
     await page.click('#open-row');
     await ended('row', 'opacity', R['enter-large'], 'Modal 열림');
+    // 상자는 투명도와 함께 제자리에서 커지며 나타나고(크기는 끝나면 그대로), 딤은 dim 역할로 고르게 어두워진다 (빠르게 어두워지면 깜빡여 보임)
+    const pop = await page.evaluate(() => { const m = document.getElementById('row'), a = getComputedStyle(m), d = getComputedStyle(m.parentElement); return `${a.transitionProperty} · ${a.transform} | ${d.transitionProperty} / ${d.transitionDuration} / ${d.transitionTimingFunction}`; });
+    const wantPop = `opacity, transform · none | background-color / ${R.dim.duration.ms / 1000}s / ${R.dim.easing.value}`;
+    expect(pop === wantPop, `Modal: 상자는 투명도 · 크기(enter-large), 딤은 dim 역할로 움직여야 함 (지금 ${pop} · 원본 ${wantPop})`);
     await page.fill('#row-in', '앞 내용');
     await page.keyboard.press('Escape');
     // 닫는 즉시: 포커스는 돌아가 있고, 상자는 아직 남아 앞 제목을 보이며, 누를 수 없다
@@ -740,13 +749,22 @@ export default async function behavior(_url, b) {
     await ended('list', 'opacity', R['exit-small'], 'Select 목록 닫힘');
     await gone('[role="listbox"]', 'Select 목록');
     await page.click('[data-part="header"]');
-    await ended('panel', 'grid-template-rows', R['enter-small'], 'Accordion 펼침');
+    await ended('panel', 'grid-template-rows', R.expand, 'Accordion 펼침');
     await page.waitForTimeout(150);
     expect(await page.evaluate(() => { const c = document.querySelector('[data-part="content"]'); return [c.parentElement, c.parentElement.parentElement].every((e) => getComputedStyle(e).overflow === 'visible') && c.getBoundingClientRect().height > 40; }), 'Accordion: 다 펼친 뒤에도 내용을 자르고 있음 (안쪽 목록 · 포커스 링이 잘림)');
     await page.click('[data-part="header"]');
     expect(!!(await page.$('#fold-in')), 'Accordion 접히는 중: 내용이 먼저 비워짐');
-    await ended('panel', 'grid-template-rows', R['exit-small'], 'Accordion 접힘');
+    await ended('panel', 'grid-template-rows', R.expand, 'Accordion 접힘');
     await gone('[data-part="content"]', 'Accordion');
+    // 사이드 패널: 붙은 쪽(오른쪽) 바깥에서 밀려 들어오고 같은 쪽으로 나간다. 들어오는 동안 가로 스크롤이 생기지 않는다
+    await page.click('#side-on');
+    const sx = await page.evaluate(async () => { const a = document.getElementById('side'), l = a.parentElement; await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); return `${getComputedStyle(a).transitionProperty} · ${getComputedStyle(l).overflowX} · ${l.scrollLeft}`; });
+    await ended('side', 'transform', R['enter-large'], 'SidePanel 열림');
+    expect(sx === 'transform · hidden · 0', `SidePanel: 오른쪽 바깥에서 밀려 들어와야 하고 그동안 가로로 스크롤되지 않아야 함 (전환 · 가로 넘침 · 가로 스크롤: ${sx})`);
+    expect(await page.evaluate(() => { const a = document.getElementById('side').getBoundingClientRect(); return Math.abs(a.right - window.innerWidth) <= 1 && getComputedStyle(document.getElementById('side')).opacity === '1'; }), 'SidePanel: 다 들어온 뒤 화면 오른쪽 끝에 붙어 있어야 함 (투명도는 그대로)');
+    await page.keyboard.press('Escape');
+    await ended('side', 'transform', R['exit-large'], 'SidePanel 닫힘');
+    await gone('#side', 'SidePanel');
     await page.click('#m-sw', { force: true });
     await ended('thumb', 'transform', R.move, 'Switch 손잡이');
     // 동작 줄이기: 겹친 두 창을 한 번에 닫아도 처음 누른 버튼으로 포커스가 돌아간다

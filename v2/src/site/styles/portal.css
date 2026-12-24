@@ -1908,11 +1908,7 @@ button.fd-chain-link:hover .mono, button.fd-chain-link:focus-visible .mono { col
 .fd-chain-clear { margin-left: var(--space-4); padding: 0; border: 0; background: none; color: var(--color-fg-brand-strong-default); font: inherit; text-decoration: underline; cursor: pointer; }
 .studio-panel .content > p.gd-source.td-portal { margin-top: var(--space-40); padding-top: var(--space-16); border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); }
 /* 스타일 › 모션 (MotionPage.tsx) */
-.content .mo-try { padding: var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); }
-.mo-try-row { display: flex; align-items: center; gap: var(--space-8); }
-.mo-try-row + .mo-try-row { margin-top: var(--space-16); }
-.mo-try-l { width: var(--size-64); font: var(--font-label-13-500); color: var(--color-fg-neutral-muted-default); }
-.mo-try-opt { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-20); padding-top: var(--space-16); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); font: var(--font-label-14-400); }
+.mo-try-opt { display: flex; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-16); font: var(--font-label-14-400); }
 .content .mo-demos, .content .mo-curves { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-12); margin: 0 0 var(--space-16); }
 .content .mo-demo, .content .mo-curve-c { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); margin: 0; padding: var(--space-16); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); }
 .mo-demo figcaption, .mo-curve-c figcaption { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); font: var(--font-body-13-400); color: var(--color-fg-neutral-strong-default); }
@@ -1932,6 +1928,11 @@ button.fd-chain-link:hover .mono, button.fd-chain-link:focus-visible .mono { col
 .mo-pop { position: absolute; top: 38px; width: 80px; height: var(--size-44); border-radius: var(--radius-xsmall); background: var(--color-bg-base); box-shadow: var(--shadow-small); }
 .mo-dim { position: absolute; inset: 0; background: var(--color-bg-backdrop); }
 .mo-panel { position: relative; width: 104px; height: var(--size-56); border-radius: var(--radius-small); background: var(--color-bg-base); box-shadow: var(--shadow-medium); }
+.mo-stage .mo-side { position: absolute; top: 0; right: 0; bottom: 0; width: 40%; border-left: var(--border-width-thin) solid var(--color-border-neutral-muted); background: var(--color-bg-base); box-shadow: var(--shadow-medium); }
+.mo-stage .mo-fold { display: flex; flex-direction: column; width: 120px; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-small); background: var(--color-bg-base); overflow: hidden; }
+.mo-stage .mo-fold-h { display: flex; align-items: center; justify-content: flex-end; height: var(--size-24); padding: 0 var(--space-8); }
+.mo-stage .mo-chev { width: 0; height: 0; border-left: var(--space-4) solid transparent; border-right: var(--space-4) solid transparent; border-top: var(--space-4) solid var(--color-fg-neutral-strong-default); }
+.mo-stage .mo-fold-c { margin: 0 var(--space-8); border-radius: var(--radius-xsmall); background: var(--color-bg-neutral-faint); }
 .mo-curve { width: 136px; height: 96px; }
 .mo-curve path { fill: none; stroke-linecap: round; }
 .mo-curve .ax { stroke: var(--color-border-neutral-strong); stroke-width: 1; }

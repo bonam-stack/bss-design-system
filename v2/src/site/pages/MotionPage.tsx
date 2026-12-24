@@ -103,7 +103,7 @@ export function MotionPage() {
   const [slow, setSlow] = useState(false);
   const [run, setRun] = useState(false);
   useSlow(slow && !still);
-  const [state, mv, es, xs, el, xl] = ['state', 'move', 'enter-small', 'exit-small', 'enter-large', 'exit-large'].map(role);
+  const [state, mv, ex, es, xs, el, xl, dm] = ['state', 'move', 'expand', 'enter-small', 'exit-small', 'enter-large', 'exit-large', 'dim'].map(role);
   const longest = Math.max(...prim('duration').map((t) => t.ms || 0));
   const on = ROLES.filter((r) => r.status === 'proposed');
   const must = RULES.filter((r) => r.kind === '필수');
@@ -112,7 +112,7 @@ export function MotionPage() {
       <Head
         eyebrow="Foundations · 디자인 에셋"
         title="모션"
-        lead="컴포넌트가 움직이는 시간과 곡선을 인터랙션 토큰으로 정합니다. 화면이나 컴포넌트마다 값을 따로 정하지 않고 역할(상태 변화 · 이동 · 등장 · 퇴장)로 고르면, 같은 일은 어디서나 같은 속도로 움직입니다. 색 · 모양은 Figma 그대로이고 움직임만 더합니다."
+        lead="컴포넌트가 움직이는 시간과 곡선을 인터랙션 토큰으로 정합니다. 화면이나 컴포넌트마다 값을 따로 정하지 않고 역할(상태 변화 · 이동 · 펼침 · 등장 · 퇴장 · 딤)로 고르면, 같은 일은 어디서나 같은 속도로 움직입니다. 색 · 모양은 Figma 그대로이고 움직임만 더합니다."
         extra={
           <>
             <div className="checks">
@@ -133,30 +133,14 @@ export function MotionPage() {
       />
 
       <h2 id="try">직접 해보기</h2>
-      <p className="note">두 줄의 버튼에 마우스를 올리고 눌러 보세요. 위는 색이 바로 바뀌고, 아래는 <code>state</code> 역할만큼 부드럽게 바뀝니다. 바뀌는 색은 같습니다. 차이가 작으면 느리게 보기를 켜세요.</p>
-      <div className="mo-try">
-        <div className="mo-try-row">
-          <span className="mo-try-l">적용 전</span>
-          <Button appearance="primary" size="large" label="저장" style={{ transition: 'none' }} />
-          <Button appearance="base" size="large" label="취소" style={{ transition: 'none' }} />
-          <Button appearance="danger" size="large" label="삭제" style={{ transition: 'none' }} />
-        </div>
-        <div className="mo-try-row">
-          <span className="mo-try-l">적용 후</span>
-          <Button appearance="primary" size="large" label="저장" />
-          <Button appearance="base" size="large" label="취소" />
-          <Button appearance="danger" size="large" label="삭제" />
-        </div>
-        <div className="mo-try-opt">
-          <Switch size="small" aria-label={`느리게 보기 (${SLOW}배)`} selection={slow ? 'checked' : 'unchecked'} disabled={still} onSelectionChange={(v) => setSlow(v === 'checked')} />
-          <span>느리게 보기 ({SLOW}배)</span>
-          {still ? <span className="muted">운영체제에서 '동작 줄이기'가 켜져 있어 모든 움직임이 0ms입니다.</span> : <span className="muted">운영체제에서 '동작 줄이기'를 켜면 모든 움직임이 0ms가 됩니다.</span>}
-        </div>
-      </div>
-
       <p className="note">
-        아래는 그림이 아니라 실제 컴포넌트입니다. 열고 닫을 때 투명도(아코디언은 높이, 스위치는 손잡이 자리)만 움직입니다. 느리게 보기는 여기에도 적용됩니다.
+        아래는 그림이 아니라 실제 컴포넌트입니다. 열고 닫거나 눌러 보세요. 작은 층은 투명도, 모달 · 다이얼로그 · 얼럿은 투명도와 크기, 사이드 패널은 자리, 아코디언은 높이 · 내용 투명도 · 꺾쇠, 스위치는 손잡이 자리가 움직입니다. 버튼처럼 색만 바뀌는 상태 변화는 아래 '역할 토큰'의 <code>state</code>에서 볼 수 있습니다. 차이가 작으면 느리게 보기를 켜세요.
       </p>
+      <div className="mo-try-opt">
+        <Switch size="small" aria-label={`느리게 보기 (${SLOW}배)`} selection={slow ? 'checked' : 'unchecked'} disabled={still} onSelectionChange={(v) => setSlow(v === 'checked')} />
+        <span>느리게 보기 ({SLOW}배)</span>
+        {still ? <span className="muted">운영체제에서 '동작 줄이기'가 켜져 있어 모든 움직임이 0ms입니다.</span> : <span className="muted">운영체제에서 '동작 줄이기'를 켜면 모든 움직임이 0ms가 됩니다.</span>}
+      </div>
       <div className="mo-lives">
         {MOTION_DEMO_NAMES.map((n) => (
           <figure key={n} className="mo-demo">
@@ -184,7 +168,17 @@ export function MotionPage() {
             </i>
           )}
         </RoleDemo>
-        <RoleDemo title="enter-small · exit-small" use="목록 · 툴팁 · 알림처럼 작은 층, 섹션 펼침" slow={slow} still={still}>
+        <RoleDemo title="expand" use="아코디언처럼 섹션이 펼쳐지고 접힐 때 (높이 · 내용 · 꺾쇠가 함께)" slow={slow} still={still}>
+          {(v) => (
+            <i className="mo-fold">
+              <i className="mo-fold-h">
+                <i className="mo-chev" style={{ transform: v ? 'rotate(180deg)' : 'none', transition: move(ex, ['transform'], slow, still) }} />
+              </i>
+              <i className="mo-fold-c" style={{ height: v ? 'var(--size-36)' : 0, opacity: v ? 1 : 0, transition: move(ex, ['height', 'opacity'], slow, still) }} />
+            </i>
+          )}
+        </RoleDemo>
+        <RoleDemo title="enter-small · exit-small" use="목록 · 툴팁 · 알림처럼 작은 층" slow={slow} still={still}>
           {(v) => (
             <>
               <i className="mo-trigger" />
@@ -192,13 +186,16 @@ export function MotionPage() {
             </>
           )}
         </RoleDemo>
-        <RoleDemo title="enter-large · exit-large" use="모달 · 사이드 패널처럼 큰 층" slow={slow} still={still}>
+        <RoleDemo title="enter-large · exit-large · dim" use="모달 · 다이얼로그 · 얼럿: 제자리에서 조금 커지며 나타나고, 뒤 배경(딤)은 dim으로 고르게 어두워짐" slow={slow} still={still}>
           {(v) => (
             <>
-              <i className="mo-dim" style={{ opacity: v ? 1 : 0, transition: move(v ? el : xl, ['opacity'], slow, still) }} />
-              <i className="mo-panel" style={{ opacity: v ? 1 : 0, transition: move(v ? el : xl, ['opacity'], slow, still) }} />
+              <i className="mo-dim" style={{ opacity: v ? 1 : 0, transition: move(dm, ['opacity'], slow, still) }} />
+              <i className="mo-panel" style={{ opacity: v ? 1 : 0, transform: v ? 'none' : 'scale(0.96)', transition: move(v ? el : xl, ['opacity', 'transform'], slow, still) }} />
             </>
           )}
+        </RoleDemo>
+        <RoleDemo title="enter-large · exit-large" use="사이드 패널: 붙은 쪽(오른쪽) 바깥에서 밀려 들어오고 같은 쪽으로 나감" slow={slow} still={still}>
+          {(v) => <i className="mo-side" style={{ transform: v ? 'none' : 'translateX(100%)', transition: move(v ? el : xl, ['transform'], slow, still) }} />}
         </RoleDemo>
       </div>
       <Table
@@ -228,7 +225,7 @@ export function MotionPage() {
       />
 
       <h2 id="duration">시간</h2>
-      <p className="note">Figma 가이드의 범위 안에서 고릅니다. 버튼 · 토글처럼 작은 부품은 0~300ms, Popup · Dimmed · Fade는 300~800ms입니다. 업무 화면은 빨라야 하므로 층이 나타나는 시간은 범위에서 가장 짧은 300ms로 두었습니다. 로딩처럼 반복되는 움직임은 아직 정하지 않았습니다.</p>
+      <p className="note">Figma 가이드의 범위 안에서 고릅니다. 버튼 · 토글처럼 작은 부품은 0~300ms, Popup · Dimmed · Fade는 300~800ms입니다. 업무 화면은 빨라야 하므로 층이 나타나는 시간은 범위에서 가장 짧은 300ms로 두었고, 큰 층이 사라지는 시간과 뒤 배경(딤)은 그보다 짧은 200ms입니다(MOTION-08). 로딩처럼 반복되는 움직임은 아직 정하지 않았습니다.</p>
       <Table
         cols={['길이', '토큰 (원값)', '값', '쓰는 때', '가리키는 역할']}
         rows={prim('duration').map((t) => (
@@ -247,7 +244,7 @@ export function MotionPage() {
       />
 
       <h2 id="easing">곡선</h2>
-      <p className="note">나타날 때는 빠르게 시작해 부드럽게 멈추고(out), 사라질 때는 천천히 시작해 빠르게 끝냅니다(in). 큰 층은 더 강한 곡선(quart)을 씁니다. 그래프는 가로가 시간, 세로가 진행입니다. Figma 가이드의 easeOutQuad가 <code>motion-easing-out-quad</code>입니다.</p>
+      <p className="note">나타날 때는 빠르게 시작해 부드럽게 멈추고(out), 사라질 때는 천천히 시작해 빠르게 끝냅니다(in). 큰 층이 나타날 때는 더 강한 곡선(out-quart)을 씁니다. 펼침 · 접힘은 양쪽에 같은 곡선(out-quad)을 써서 끝에서 갑자기 멈추지 않고, 뒤 배경(딤)은 고른 빠르기(linear)로 바뀌어 깜빡이지 않습니다. 그래프는 가로가 시간, 세로가 진행입니다. Figma 가이드의 easeOutQuad가 <code>motion-easing-out-quad</code>입니다.</p>
       <div className="mo-curves">
         {prim('cubicBezier').map((t) => (
           <figure key={t.name} className="mo-curve-c">

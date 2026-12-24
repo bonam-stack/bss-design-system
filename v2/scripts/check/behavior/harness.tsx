@@ -105,9 +105,11 @@ function Moves() {
   const [next, setNext] = useState(false);
   const [toast, setToast] = useState('');
   const [fold, setFold] = useState(false);
+  const [side, setSide] = useState(false);
   return (
     <>
       <button id="open-row" onClick={() => setRow('가')}>열기</button>
+      <button id="side-on" onClick={() => setSide(true)}>패널</button>
       <button id="toast-on" onClick={() => setToast('저장했습니다.')}>알림</button>
       <button id="toast-off" onClick={() => setToast('')}>알림 닫기</button>
       <DS.Modal id="row" open={row !== null} portal title={row ?? ''} onClose={() => setRow(null)} content={<><input id="row-in" onBlur={() => push('row-blur')} /><Ask done={() => setRow(null)} /></>} trailingActions={<><button id="to-next" onClick={() => (setRow(null), setNext(true))}>다음</button><button id="to-both" onClick={() => setNext(true)}>겹쳐 열기</button></>} />
@@ -121,6 +123,7 @@ function Moves() {
         {fold ? <div id="fold-in" style={{ height: 40 }}>내용</div> : null}
       </DS.Accordion>
       <DS.Switch id="m-sw" />
+      <DS.SidePanel id="side" open={side} portal title="패널" onClose={() => setSide(false)} />
     </>
   );
 }

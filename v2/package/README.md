@@ -109,6 +109,7 @@ const [open, setOpen] = useState(false);
 - DatePicker(`portal`): Tab 순서가 제자리에 그린 것과 같습니다(달력 단추 → 달력 → 필드 다음 요소). 포커스를 가두는 창(Modal 등) 안이면 그 안에서 다음 요소로 가고, 창의 끝이면 창의 처음으로 갑니다(`trapFocus={false}`인 창은 문서 순서대로). 전에는 body 끝에 있는 달력을 건너뛰었습니다. Tab으로 달력을 떠나며 닫힐 때도 `onOpenChange(false)`는 한 번만 불립니다.
 - DatePicker: 달력 안 시간 목록을 Esc로 닫으면 목록만 닫힙니다(달력 · 바깥 창은 그대로). Calendar의 키보드 이동(화살표 · PageUp/PageDown · Home/End)은 막힌 날을 건너뛰고, PageUp/PageDown으로 간 달에 같은 날이 없으면 그 달 마지막 날로 갑니다(10.31 → 9.30). 간 날이 막혔으면 그 달 안에서 고를 수 있는 날로 갑니다(옆 달로 넘어가지 않게, 주말이 막혔을 때 3.31 → 2.27).
 - Select: Tab으로 다음 칸으로 가면 목록이 닫힙니다(값은 그대로).
+- 움직임(인터랙션 토큰 0.3.0, 아래 '움직임' 표): Accordion은 펼칠 때와 접을 때 같은 곡선(`expand`)으로 높이와 내용 투명도가 함께 움직이고, 꺾쇠가 같은 시간으로 돕니다(아래쪽 꺾쇠 하나를 돌려 위쪽 모양을 만듭니다. 전에는 꺾쇠가 바로 바뀌고 접힐 때 끝에서 갑자기 멈췄습니다). Modal · Dialog · ViewerModal · Alert은 제자리에서 96% 크기에서 커지며 나타나고, 뒤 배경(딤)은 새 `dim` 역할(200ms, 고른 빠르기)로 어두워져 깜빡이지 않습니다. SidePanel은 오른쪽 바깥에서 밀려 들어오고 같은 쪽으로 나갑니다. 큰 층이 사라지는 시간은 300ms에서 200ms로 줄었습니다. 토큰 `--motion-duration-expand` · `--motion-easing-expand` · `--motion-duration-dim` · `--motion-easing-dim` · `--motion-duration-200` · `--motion-easing-linear`가 생기고 `--motion-easing-in-quart`는 없어졌습니다. 상자에 `style.transform`을 넘기면 커지는 · 밀려 들어오는 움직임은 빠집니다. 제자리(`portal` 없음)에 그린 SidePanel을 `open`으로 여닫으면 놓인 상자 안에서 오른쪽으로 밀려 나가므로, 그 상자에 `overflow: hidden`을 거세요(가로 스크롤이 잠깐 생기지 않게).
 - Esc: Select 목록 · DatePicker 달력 · 시간 목록을 닫은 Esc에는 `preventDefault`가 걸려 있습니다. Modal · Dialog · ViewerModal · SidePanel · Popover는 이렇게 처리된 Esc로 닫히지 않습니다(전에는 모달 안 Select 목록을 Esc로 닫으면 모달까지 닫힘). 앱에서 창 전체에 Esc를 받는다면 `e.defaultPrevented`인 Esc는 건너뛰세요.
 - Modal · Dialog · ViewerModal 포커스 가두기: 그 위에 portal로 띄운 달력 안의 Tab은 달력이 처리하고, 열린 달력의 단추에서 Tab은 달력 안으로 갑니다. 창 안의 열린 제자리 목록 · 펼친 Accordion이 마지막 요소여도 Tab은 창 안에서 돕니다. 펼침 단추(`<summary>`)도 순서에 들어가고, 열린 직후 Shift+Tab은 마지막 요소로, 밖으로 나간 포커스는 Tab 방향대로 처음 · 끝으로 돌아옵니다. 숨긴(`visibility: hidden`) 요소는 Tab 순서에서 빠집니다.
 
@@ -118,8 +119,11 @@ const [open, setOpen] = useState(false);
 |---|---|---|---|
 | 마우스 올림 · 누름 · 선택 · 사용 불가 색 | Button · Checkbox · Radio · Switch · Tabs · 칩 · Pagination · Breadcrumb · Accordion · Toolbar · Scrollbar, 입력 칸 바탕 | `state` | 100ms |
 | 스위치 손잡이 | Switch | `move` | 150ms |
-| 작은 층의 나타남 · 사라짐(투명도), 섹션 펼침 · 접힘(높이) | Select 목록 · DatePicker 달력 · Popover · Tooltip · Toast · Snackbar · Stripe · Accordion | `enter-small` · `exit-small` | 300ms |
-| 큰 층과 뒤 배경의 나타남 · 사라짐(투명도) | Modal · Dialog · ViewerModal · SidePanel · Alert | `enter-large` · `exit-large` | 300ms |
+| 섹션 펼침 · 접힘(높이 · 내용 투명도 · 꺾쇠 회전, 펼칠 때와 접을 때 같은 곡선) | Accordion | `expand` | 300ms |
+| 작은 층의 나타남 · 사라짐(투명도) | Select 목록 · DatePicker 달력 · Popover · Tooltip · Toast · Snackbar · Stripe | `enter-small` · `exit-small` | 300ms |
+| 큰 층의 나타남 · 사라짐(투명도, 제자리에서 96%에서 커지고 작아짐) | Modal · Dialog · ViewerModal · Alert | `enter-large` · `exit-large` | 300ms · 200ms |
+| 사이드 패널이 오른쪽 바깥에서 밀려 들어오고 같은 쪽으로 나감(투명도는 그대로) | SidePanel | `enter-large` · `exit-large` | 300ms · 200ms |
+| 뒤 배경(딤)이 고르게 어두워지고 밝아짐 | Modal · Dialog · ViewerModal · Alert의 딤 | `dim` | 200ms |
 
 - **`open`으로 여닫아야 움직입니다.** Alert · Popover · Tooltip · Toast · Snackbar · Stripe는 `open`을 넘기지 않으면 나타날 때도 움직이지 않습니다. 화면 위로 띄운(`portal`) Modal · Dialog · ViewerModal · SidePanel은 조건을 걸어 넣고 빼면(`{open ? <Modal portal /> : null}`) 닫히는 움직임만 없습니다.
 

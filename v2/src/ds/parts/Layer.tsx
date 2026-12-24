@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ForwardedRef, MouseEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { tok, useIsoLayoutEffect, useMergedRef } from '../shared';
-import { fadeDim, fadeLarge, isOpen, useOuterLeaving, usePresence } from './Presence';
+import { fadeDim, isOpen, popLarge, slideLarge, useOuterLeaving, usePresence } from './Presence';
 import type { Presence } from './Presence';
 
 /** 팝업 컴포넌트가 함께 받는 속성 */
@@ -40,7 +40,7 @@ export function focusables(root: HTMLElement): HTMLElement[] {
  * - trap이면 Tab · Shift+Tab이 팝업 안에서 돌고, 바깥으로 나간 포커스를 다시 데려온다
  * - restore면 닫힐 때(active가 꺼지거나 사라질 때) 열기 전 포커스로 돌려준다
  */
-export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, restore, focusOnOpen, initialFocus }: { active: boolean; trap: boolean; restore: boolean; focusOnOpen: boolean; initialFocus?: RefObject<HTMLElement> }) {
+export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, restore, focusOnOpen, initialFocus, preventScroll }: { active: boolean; trap: boolean; restore: boolean; focusOnOpen: boolean; initialFocus?: RefObject<HTMLElement>; preventScroll?: boolean }) {
   const last = useRef<Element | null>(null);
   useEffect(() => {
     if (!active) return;
@@ -51,10 +51,10 @@ export function useFocusManager(ref: RefObject<HTMLElement>, { active, trap, res
     if (trap) root.setAttribute('data-ds-trap', '');
     if (focusOnOpen && !root.contains(document.activeElement)) {
       const first = initialFocus?.current ?? focusables(root)[0];
-      if (first) first.focus();
+      if (first) first.focus({ preventScroll });
       else {
         if (!root.hasAttribute('tabindex')) root.setAttribute('tabindex', '-1');
-        root.focus();
+        root.focus({ preventScroll });
       }
     }
     /** 마지막 Tab이 Shift+Tab이었는지 (밖으로 나간 포커스를 되돌릴 방향) */
@@ -165,7 +165,9 @@ export function FixedLayer({ dim, presence, align = 'center', onBackdrop, childr
         justifyContent: align === 'end' ? 'flex-end' : 'center',
         boxSizing: 'border-box',
         padding: align === 'end' ? 0 : tok('space-24'),
-        overflow: 'auto',
+        // 사이드 패널이 옆에서 밀려 들어오는 동안 가로로 넘친 자리가 스크롤되지 않게 (세로는 짧은 창에서 굴려 볼 수 있게 그대로)
+        overflowX: align === 'end' ? 'hidden' : 'auto',
+        overflowY: 'auto',
         ...fadeDim(presence, dim ? tok('overlay-backdrop-color-bg-default') : 'transparent'),
         // 사이드 패널은 뒤 화면을 계속 조작할 수 있게 층 자체는 마우스를 통과시킨다
         ...(align === 'end' && !dim ? { pointerEvents: 'none' } : null),
@@ -194,7 +196,8 @@ export function useLayer<E extends HTMLElement>(
   // 화면 위로 띄웠거나 open으로 여닫는 것만 처음에도 움직인다 (제자리에 펼쳐 둔 문서 미리보기는 그대로)
   const presence = usePresence(node, open, floating || given !== undefined);
   const trap = modal && (trapFocus ?? floating);
-  useFocusManager(node, { active: open, trap, restore: restoreFocus ?? floating, focusOnOpen: trap || floating || !!initialFocus, initialFocus });
+  // 사이드 패널은 화면 밖(옆)에서 밀려 들어오는 중에 포커스가 들어가므로 브라우저가 그쪽으로 굴리지 않게 한다
+  useFocusManager(node, { active: open, trap, restore: restoreFocus ?? floating, focusOnOpen: trap || floating || !!initialFocus, initialFocus, preventScroll: align === 'end' });
   // 스크롤은 다 사라진 뒤에 푼다: 먼저 풀면 스크롤바가 생기며 상자가 옆으로 밀린다
   useScrollLock(presence.mounted && floating && modal);
   /** portal이면 화면 고정 층(뒤 배경 기본 켬)에, 아니면 inline(제자리 그리기)대로 */
@@ -208,7 +211,8 @@ export function useLayer<E extends HTMLElement>(
     ) : (
       inline(children, presence)
     );
-  return { mounted: presence.mounted, presence, fade: fadeLarge(presence), ref: merged, floating, frame };
+  // 상자에 거는 움직임: 사이드 패널(end)은 붙은 쪽에서 밀려 들어오고, 모달 · 다이얼로그 · 뷰어는 제자리에서 커지며 나타난다
+  return { mounted: presence.mounted, presence, fade: align === 'end' ? slideLarge(presence) : popLarge(presence), ref: merged, floating, frame };
 }
 
 /** 트리거에 붙어 뜨는 목록 · 달력의 자리 (화면 좌표) */

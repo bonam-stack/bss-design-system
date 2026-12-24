@@ -130,11 +130,12 @@ export const Accordion = ds<HTMLDivElement, AccordionProps>(function Accordion({
           <span data-part="title" style={{ ...titleStyle, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
           {showBadge ? <span data-part="badge" style={{ display: 'flex' }}><Badge type="basic" tone="highlight" label={badgeLabel} /></span> : null}
         </span>
-        <span data-part="icon" style={{ display: 'flex' }}><Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={tok(`${pre}-icon-size`)} color={fg} style={{ transition: motion('state', 'color') }} /></span>
+        {/* 꺾쇠는 아래쪽 하나를 펼침과 같은 시간 · 곡선(expand)으로 돌린다. 펼치면 위쪽을 보며 Figma chevron-up과 같은 모양이 된다 (바로 바뀌면 펼쳐지는 내용과 따로 놀아 보인다) */}
+        <span data-part="icon" style={{ display: 'flex' }}><Icon name="line/chevron-down" size={tok(`${pre}-icon-size`)} color={fg} style={{ transform: open ? 'rotate(180deg)' : undefined, transition: `${motion('state', 'color')}, ${motion('expand', 'transform')}` }} /></span>
         {showFocus || it.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
       </button>
       {fold.mounted && content ? (
-        // 펼침 · 접힘은 높이가 움직인다 (Figma 모션 가이드: 인라인 섹션 펼침)
+        // 펼침 · 접힘은 높이와 내용 투명도가 같은 곡선(expand)으로 움직인다 (Figma 모션 가이드: 인라인 섹션 펼침)
         <div ref={panel} data-part="panel" style={fold.outer}>
           <div style={fold.inner}>
             <div id={`${id}-content`} data-part="content" role="region" style={{ boxSizing: 'border-box', width: '100%', ...content }}>

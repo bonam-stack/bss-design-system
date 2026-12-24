@@ -23,7 +23,7 @@ const ROUTES = {
   'c-select': ['.gd-ex .gd-fit [data-part="list"]'], // 표 예시 '열림' 목록이 칸 안에 라이트로
   'compare-button': ['.cmp-row > *'],
   icons: ['.icon-grid .tile', '.slot-ex .isz-box'],
-  motion: ['.mo-try .mo-try-row', '.mo-stage .mo-box', '.mo-live > *'],
+  motion: ['.mo-stage .mo-box', '.mo-stage .mo-side', '.mo-live > *'],
   color: ['.fd-lt .fd-shadow'],
   shadow: ['.fd-lt .fd-box.sh', '.fd-lt .fd-shadow-demo'],
   'sbp-search_multi_toggle': ['.sbp-preview .sbp-mock'],

@@ -31,7 +31,7 @@ const DEMOS: Record<string, () => ReactNode> = {
   Switch: () => <Switch size="large" aria-label="움직여 보기" />,
   Accordion: () => (
     <Accordion type="basic" size="medium" width="100%" title="기본 정보">
-      <p className="mo-text">접힌 내용이 높이만큼 펼쳐집니다. 다 펼쳐지면 높이를 고정하지 않습니다.</p>
+      <p className="mo-text">접힌 내용이 높이만큼 펼쳐지며 서서히 보이고, 꺾쇠가 같은 시간으로 돕니다. 다 펼쳐지면 높이를 고정하지 않습니다.</p>
     </Accordion>
   ),
   Select: () => <Select portal={lightLayerHost()} size="medium" width="100%" aria-label="요금제" placeholder="요금제 선택" options={['5G 프리미엄', '5G 스탠다드', 'LTE 플러스']} />,

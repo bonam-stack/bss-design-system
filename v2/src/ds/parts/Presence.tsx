@@ -1,5 +1,9 @@
 // 열림 · 닫힘 움직임: 뜨는 층(모달 · 목록 · 툴팁 · 알림)의 나타남 · 사라짐과 접힌 내용의 펼침 · 접힘.
-// 시간 · 곡선은 인터랙션 토큰의 역할(enter-* · exit-*)로만 정한다. 모양 · 위치는 바꾸지 않고 투명도(펼침은 높이)만 움직인다 (Figma 모션 가이드의 Fade · 섹션 펼침).
+// 시간 · 곡선은 인터랙션 토큰의 역할로만 정한다 (Figma 모션 가이드의 Fade · 섹션 펼침 + 포털 제안).
+// - 작은 층(목록 · 툴팁 · 알림): 투명도만
+// - 큰 층(모달 · 다이얼로그 · 얼럿): 제자리에서 조금 커지며 나타나고 작아지며 사라진다. 뒤 배경(딤)은 dim 역할로 고르게 어두워진다 (빠르게 어두워지면 깜빡이는 것처럼 보인다)
+// - 화면 가장자리에 붙는 층(사이드 패널): 붙은 쪽 바깥에서 밀려 들어오고 같은 쪽으로 나간다
+// - 펼침 · 접힘: 높이와 내용 투명도가 같은 곡선(expand)으로 함께 움직인다
 // 처음부터 열린 채로 놓인 것(문서 미리보기 · Figma 비교)은 움직이지 않는다.
 import { createContext, Fragment, useContext, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode, RefObject } from 'react';
@@ -105,13 +109,19 @@ export function usePresence(ref: RefObject<HTMLElement>, open: boolean, appear: 
 /** 작은 층: 목록 · 달력 · 팝오버 · 툴팁 · 토스트 · 스낵바 · 스트라이프 */
 export const fadeSmall = (p: Presence): CSSProperties => (p.moves ? { opacity: p.on ? undefined : 0, transition: p.leaving ? motion('exit-small', 'opacity') : motion('enter-small', 'opacity') } : {});
 
-/** 큰 층: 모달 · 다이얼로그 · 얼럿 · 사이드 패널 */
-export const fadeLarge = (p: Presence): CSSProperties => (p.moves ? { opacity: p.on ? undefined : 0, transition: p.leaving ? motion('exit-large', 'opacity') : motion('enter-large', 'opacity') } : {});
+/** 큰 층이 나타나기 전 · 사라진 뒤의 크기: 제자리(가운데)에서 이만큼 작은 크기에서 커지며 나타난다 (모양 비율 · 위치는 그대로, 포털 제안 · DS 확인 전) */
+const POP_FROM = 'scale(0.96)';
 
-/** 큰 층의 뒤 배경(딤): 상자와 같은 시간으로 색만 나타난다. 사라지는 동안은 뒤 화면을 바로 누를 수 있다 */
+/** 큰 층: 모달 · 다이얼로그 · 얼럿 · 뷰어 모달. 투명도와 함께 제자리에서 조금 커지며 나타나고, 작아지며 사라진다 */
+export const popLarge = (p: Presence): CSSProperties => (p.moves ? { opacity: p.on ? undefined : 0, transform: p.on ? undefined : POP_FROM, transition: p.leaving ? motion('exit-large', 'opacity', 'transform') : motion('enter-large', 'opacity', 'transform') } : {});
+
+/** 화면 오른쪽 가장자리에 붙는 큰 층(사이드 패널): 오른쪽 바깥에서 밀려 들어오고 같은 쪽으로 나간다. 투명도는 그대로 */
+export const slideLarge = (p: Presence): CSSProperties => (p.moves ? { transform: p.on ? undefined : 'translateX(100%)', transition: p.leaving ? motion('exit-large', 'transform') : motion('enter-large', 'transform') } : {});
+
+/** 큰 층의 뒤 배경(딤): 색만 dim 역할로 고르게 나타나고 사라진다 (상자가 사라지는 시간과 같아 함께 끝난다). 사라지는 동안은 뒤 화면을 바로 누를 수 있다 */
 export const fadeDim = (p: Presence, color: string): CSSProperties => ({
   background: p.on ? color : 'transparent',
-  transition: p.leaving ? motion('exit-large', 'background-color') : motion('enter-large', 'background-color'),
+  transition: motion('dim', 'background-color'),
   pointerEvents: p.leaving ? 'none' : undefined,
 });
 
@@ -127,6 +137,7 @@ export function useHeld<P extends { open?: boolean }>(props: P): P {
 
 /**
  * 접힌 내용의 펼침 · 접힘. 바깥 요소에 ref · outer, 그 안 요소에 inner를 건다.
+ * 펼칠 때와 접을 때 같은 곡선(expand)으로 높이가 움직이고, 내용은 함께 흐려졌다 또렷해진다 (자르는 선이 글줄을 지나며 끊겨 보이지 않게).
  * 움직이는 동안만 높이를 자르고, 다 펼쳐지면 아무것도 걸지 않는다 (안쪽 목록 · 포커스 링이 잘리지 않게)
  */
 export function useFold(ref: RefObject<HTMLElement>, open: boolean) {
@@ -137,12 +148,14 @@ export function useFold(ref: RefObject<HTMLElement>, open: boolean) {
     return afterMove(ref.current, () => setStill(true));
   }, [p.on]);
   const moving = !p.on || !still;
+  // 자르는 것은 바깥 상자에서 한다: 1보다 작은 fr 행은 상자 높이의 그 비율만 차지해(상자 높이 × fr), 안쪽에서 자르면 내용이 상자보다 늦게 드러나고 그 아래가 빈칸으로 벌어진다
   const outer: CSSProperties = {
     display: moving ? 'grid' : undefined,
     gridTemplateColumns: 'minmax(0, 1fr)',
     gridTemplateRows: p.on ? '1fr' : '0fr',
-    transition: p.leaving ? motion('exit-small', 'grid-template-rows') : motion('enter-small', 'grid-template-rows'),
+    overflow: moving ? 'hidden' : undefined,
+    transition: motion('expand', 'grid-template-rows'),
   };
-  const inner: CSSProperties | undefined = moving ? { minHeight: 0, overflow: 'hidden' } : undefined;
+  const inner: CSSProperties | undefined = moving ? { minHeight: 0, opacity: p.on ? undefined : 0, transition: motion('expand', 'opacity') } : undefined;
   return { ...p, outer, inner };
 }

@@ -7,7 +7,7 @@ import type { HTMLAttributes } from 'react';
 import { Button } from './Button';
 import { OverlayBackdrop, overlayBox, overlayTitle } from './Modal';
 import { textStyle, tok, ds, useMergedRef } from '../shared';
-import { fadeLarge, isOpen, useHeld, usePresence } from '../parts/Presence';
+import { isOpen, popLarge, useHeld, usePresence } from '../parts/Presence';
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** 여닫는 값. false로 바꾸면 사라지는 움직임이 끝난 뒤 화면에서 빠진다. 넘기지 않으면 움직임 없이 놓인 자리에 그대로 보인다 */
@@ -40,7 +40,7 @@ export const Alert = ds<HTMLDivElement, AlertProps>(function Alert(props: AlertP
         aria-describedby={msgId}
         ref={merged} {...rest}
         className={`ds-alert__root${className ? ` ${className}` : ''}`}
-        style={{ ...overlayBox, width: tok('alert-size-width'), boxShadow: tok('alert-shadow'), ...fadeLarge(p), ...style }}
+        style={{ ...overlayBox, width: tok('alert-size-width'), boxShadow: tok('alert-shadow'), ...popLarge(p), ...style }}
       >
         <div className="ds-alert__contents" style={{ display: 'flex', flexDirection: 'column', gap: tok('alert-content-space-gap') }}>
           {showTitle ? (

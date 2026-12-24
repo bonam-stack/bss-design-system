@@ -25,12 +25,12 @@ Component 층은 두지 않습니다. 컴포넌트마다 속도가 달라지지 
 
 ### 상태
 
-- **적용 중**: CSS에 있고 컴포넌트가 쓰고 있습니다. 지금은 여섯 역할이 모두 적용 중입니다.
+- **적용 중**: CSS에 있고 컴포넌트가 쓰고 있습니다. 지금은 여덟 역할(state · move · expand · enter-small · exit-small · enter-large · exit-large · dim)이 모두 적용 중입니다.
 - **예정**: 이름과 값만 정해 둔 것입니다. CSS에 없으므로 쓰면 움직이지 않고, 컴포넌트 코드에서 쓰면 검사가 실패합니다. 새 역할을 더할 때 씁니다.
 
 ### 쓰는 법
 
-컴포넌트 코드에서는 `motion('state', 'background-color', 'color')`로 씁니다. 나타나고 사라지는 층은 `v2/src/ds/parts/Presence.tsx`의 `usePresence` · `fadeSmall` · `fadeLarge`를 쓰고, 접히는 내용은 `useFold`를 씁니다. 시간과 곡선을 다시 적지 않아도 되고, 닫힌 뒤 화면에서 빠지는 때도 이 부품이 맞춥니다.
+컴포넌트 코드에서는 `motion('state', 'background-color', 'color')`로 씁니다. 나타나고 사라지는 층은 `v2/src/ds/parts/Presence.tsx`의 `usePresence`와 `fadeSmall`(작은 층) · `popLarge`(모달 · 다이얼로그 · 얼럿: 제자리에서 커지며) · `slideLarge`(사이드 패널: 붙은 쪽에서 밀려 들어오며) · `fadeDim`(뒤 배경)을 쓰고, 접히는 내용은 `useFold`(expand)를 씁니다. 시간과 곡선을 다시 적지 않아도 되고, 닫힌 뒤 화면에서 빠지는 때도 이 부품이 맞춥니다.
 
 업무 화면에서는 팝오버 · 툴팁 · 알림 · 얼럿 · 모달을 `open`으로 여닫습니다. 조건을 걸어 넣고 빼면(`{open ? <Toast /> : null}`) 팝오버 · 툴팁 · 알림 · 얼럿은 나타날 때도 사라질 때도 움직이지 않고, 화면 위로 띄운 모달 · 사이드 패널은 닫히는 움직임만 없습니다.
 

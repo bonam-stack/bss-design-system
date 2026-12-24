@@ -1,38 +1,45 @@
-/* BSS 인터랙션 토큰 v0.2.0 — 제안 · DS 확인 전.
+/* BSS 인터랙션 토큰 v0.3.0 — 제안 · DS 확인 전.
    DS 전달본(tokens/ds/tokens.css)에 없는 움직임 토큰을 포털이 따로 관리한다.
    interaction.tokens.json에서 만든 파일이라 직접 고치지 않는다 (v2 폴더에서 node scripts/build_interaction_tokens.mjs). */
 :root {
   /* primitive: 컴포넌트에서 직접 쓰지 않는다 */
   --motion-duration-100: 100ms;
   --motion-duration-150: 150ms;
+  --motion-duration-200: 200ms;
   --motion-duration-300: 300ms;
   --motion-easing-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
   --motion-easing-in-quad: cubic-bezier(0.11, 0, 0.5, 0);
   --motion-easing-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --motion-easing-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+  --motion-easing-linear: cubic-bezier(0, 0, 1, 1);
 
   /* semantic: 역할. 시간과 곡선을 같은 역할끼리 짝으로 쓴다 */
   --motion-duration-state: var(--motion-duration-100);
   --motion-duration-move: var(--motion-duration-150);
+  --motion-duration-expand: var(--motion-duration-300);
   --motion-duration-enter-small: var(--motion-duration-300);
   --motion-duration-exit-small: var(--motion-duration-300);
   --motion-duration-enter-large: var(--motion-duration-300);
-  --motion-duration-exit-large: var(--motion-duration-300);
+  --motion-duration-exit-large: var(--motion-duration-200);
+  --motion-duration-dim: var(--motion-duration-200);
   --motion-easing-state: var(--motion-easing-out-quad);
   --motion-easing-move: var(--motion-easing-out-quad);
+  --motion-easing-expand: var(--motion-easing-out-quad);
   --motion-easing-enter-small: var(--motion-easing-out-quad);
   --motion-easing-exit-small: var(--motion-easing-in-quad);
   --motion-easing-enter-large: var(--motion-easing-out-quart);
-  --motion-easing-exit-large: var(--motion-easing-in-quart);
+  --motion-easing-exit-large: var(--motion-easing-in-quad);
+  --motion-easing-dim: var(--motion-easing-linear);
 }
 /* 동작 줄이기: 모든 역할의 시간을 0으로 (한 곳에서만 처리) */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-state: 0ms;
     --motion-duration-move: 0ms;
+    --motion-duration-expand: 0ms;
     --motion-duration-enter-small: 0ms;
     --motion-duration-exit-small: 0ms;
     --motion-duration-enter-large: 0ms;
     --motion-duration-exit-large: 0ms;
+    --motion-duration-dim: 0ms;
   }
 }
