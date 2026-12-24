@@ -4,22 +4,22 @@
       {
         "num": "1",
         "title": "도움말 텍스트 · HelperText",
-        "body": "<상태/조건>\n- 입력 필드 아래에 안내 문구 또는 오류 메시지(Inline Message)를 보여 주는 도움말이다.\n- 구성 요소 (좌 → 우): 아이콘 [@1-1] / 메시지 [@1-2] / 글자 수 [@1-3]\n- state 선택지: 'default'(기본값, 안내) / 'error'(오류) → 'error'는 메시지 · 아이콘을 오류 색(helperText/color/fg/error)으로, 글자 수를 helperText/count/color/fg/error로 바꾼다.\n- 입력 필드 안에서는 필드가 invalid이고 default · hover · focus · entered일 때만 'error'로 노출하고, readOnly · disabled 필드에서는 invalid여도 'default'를 유지한다. (UX-HELPER-TEXT-03 · UX-HELPER-TEXT-04)\n- 오류가 없는 상태는 유효성 검사 전후에 같게 유지하고 통과 여부를 따로 표시하지 않으며, 정상 표시는 서버에 확인해야 아는 항목에만 두고 값이 바뀌면 걷는다(state에는 성공 색이 없음). (UX-HELPER-TEXT-05 · UX-HELPER-TEXT-16 · RESP-FORM-VALIDATION-13)\n- 폭 → 입력 필드 안에서는 입력 상자 폭으로 늘어나고, 긴 문구는 줄을 바꿔 노출한다. 단독으로 쓰면 기본 폭이 Figma 예시 폭이므로 쓰는 화면이 style로 폭을 정한다.\n<적용 범위>\n- 허용 형식 · 단위 · 예시 · 제약 사항을 안내하거나, 무엇을 얼마나 넣을 수 있는지 미리 알릴 때 → 적용한다. (UX-HELPER-TEXT-11)\n- 형식 · 자릿수 · 서버 확인(중복 등)처럼 값을 받아야 알 수 있는 오류를 해당 필드 바로 아래에 알릴 때 → 적용한다. (UX-HELPER-TEXT-06 · RESP-FORM-VALIDATION-01)\n- 필수 항목이 비어 실행할 수 없는 경우 → 빈 필수 항목에 인라인 메시지를 달지 않고 실행 버튼을 잠근다. (UX-HELPER-TEXT-28 · RESP-FORM-VALIDATION-16)\n- 저장 완료처럼 검증과 무관한 결과 → 토스트, 진행 차단 · 데이터 손실처럼 중대한 상황 → 확인 · 경고 다이얼로그를 쓰며, 검증 오류를 사라지는 토스트로만 알리지 않는다. (UX-HELPER-TEXT-29 · RESP-FORM-VALIDATION-17)\n<데이터>\n- 문구 → message로 넘기며(기본 글 'HelperText'는 Figma 예시 글), 입력 필드 안에서는 각 필드의 helperText로 넘긴다.\n- (TBD) 필드별 안내 문구와 오류 메시지 (담당자 확정)\n<인터랙션>\n- (조건) : 입력값이 형식에 맞지 않음\n- (이벤트) : 필드 포커스 이탈\n- (액션) : 오류 문구 노출\n- (대상/값) : 필드가 invalid가 되면 state 'error'로 노출하고 role \"alert\"로 화면 낭독기에 알림 (UX-HELPER-TEXT-08 · RESP-FORM-VALIDATION-04)\n  - (예외: 값을 규칙에 맞게 고치면 → 입력 즉시 'default'로 되돌림) (UX-HELPER-TEXT-14)\n<기타>\n- 접근성: 입력 필드의 aria-describedby가 도움말 id를 가리켜 → 화면 낭독기가 어느 필드의 안내 · 오류인지 함께 읽는다. (UX-HELPER-TEXT-17)\n- 입력하는 중에는 오류를 표시하지 않는다. (UX-HELPER-TEXT-27 · RESP-FORM-VALIDATION-15)"
+        "body": "<상태/조건>\n- 입력 필드 바로 아래에서 입력 안내나 오류 메시지를 보여 준다.\n- 안내 · 오류 두 가지로 보이며, 오류이면 → 오류 색으로 바꾸고 화면 낭독기에 바로 알린다. (UX-HELPER-TEXT-03)\n- 필드 안에서는 필드가 오류일 때만 오류로 보이고, 읽기 전용 · 비활성 필드는 오류여도 안내 모양을 유지한다. (UX-HELPER-TEXT-04)\n- 오류가 없을 때는 통과 여부를 따로 표시하지 않으며, 성공 모양은 없다. (UX-HELPER-TEXT-05)\n<적용 범위>\n- 무엇을 얼마나 넣을 수 있는지 미리 알리거나, 값이 규칙에 맞지 않을 때 그 필드 아래에 알릴 때 → 적용한다. (UX-HELPER-TEXT-11 · UX-HELPER-TEXT-20)\n- 빈 필수 항목에는 달지 않고 실행 버튼을 잠근다. (UX-HELPER-TEXT-28)\n- 검증 오류를 사라지는 토스트로만 알리지 않는다. (UX-HELPER-TEXT-29)\n<데이터>\n- 문구는 쓰는 화면이 넘기며, 필드 안에서는 각 필드의 도움말 문구를 보인다.\n<기타>\n- 필드 안에서는 필드의 설명으로 이어져 → 화면 낭독기가 어느 필드의 안내 · 오류인지 함께 읽는다. (UX-HELPER-TEXT-17)"
       },
       {
         "num": "1-1",
         "title": "아이콘 · Icon (Optional)",
-        "body": "<상태/조건>\n- showLeadingIcon(기본 켬)을 켜면 → state와 관계없이 메시지 앞에 아이콘(line/asterisk)을 노출하고, 색은 메시지 색을 따른다.\n- 가이드 Content 변형 → 안내 문구는 아이콘 없이(showLeadingIcon 끔), 오류 메시지는 아이콘과 함께 쓴다. 입력 필드 안의 도움말은 이 속성을 넘기지 않아 안내 문구에도 아이콘이 보인다.\n- 크기 → helperText/icon/size이며, 메시지 첫 줄에 맞춰 위쪽 여백(helperText/icon/space/padding-top)을 둔다.\n- 색과 테두리만으로는 오류가 전달되지 않으므로 → 오류 메시지는 아이콘과 문장을 함께 쓴다. (UX-HELPER-TEXT-25 · RESP-FORM-VALIDATION-21)\n- 장식 아이콘이라 화면 낭독기에는 읽히지 않는다(aria-hidden)."
+        "body": "<상태/조건>\n- 메시지 앞에 아이콘을 두고, 오류이면 → 메시지와 함께 오류 색으로 바뀐다.\n- 오류는 아이콘과 문장으로 함께 알린다. (UX-HELPER-TEXT-18)\n- 단독으로 쓸 때는 끌 수 있지만, 필드 안의 도움말은 끄지 않아 → 안내 문구에도 보인다.\n- 장식이라 화면 낭독기에는 읽히지 않는다."
       },
       {
         "num": "1-2",
         "title": "메시지 · Message",
-        "body": "<상태/조건>\n- message 문구를 caption-12-400 글자 스타일로 노출하고, 폭을 넘으면 줄을 바꾼다(말줄임 없음).\n- 안내 → 허용 형식 · 단위 · 예시 · 제약 사항을 쓴다. (UX-HELPER-TEXT-01)\n- 오류 → 원인과 해결 방법을 한 문장에 담는다. (예: \"example@sk.com 형식으로 입력해 주세요\", \"형식이 올바르지 않습니다\"는 쓰지 않음) (UX-HELPER-TEXT-02 · UX-HELPER-TEXT-15 · RESP-FORM-VALIDATION-02)\n- 색 → state 'default'는 helperText/color/fg/default, 'error'는 helperText/color/fg/error를 쓴다."
+        "body": "<상태/조건>\n- 안내는 허용 형식 · 단위 · 예시 · 제약을 쓴다. (UX-HELPER-TEXT-01)\n- 오류는 원인과 해결을 한 문장에 담는다(예: “example@sk.com 형식으로 입력해 주세요”). (UX-HELPER-TEXT-15)\n- 폭을 넘으면 줄을 바꿔 모두 보이고 말줄임하지 않는다."
       },
       {
         "num": "1-3",
         "title": "글자 수 · Count (Optional)",
-        "body": "<상태/조건>\n- showCount(기본 끔)를 켜면 → 메시지 오른쪽에 'count / max'(지금 글자 수 / 최대 글자 수)를 한 줄로 노출하고, max가 없으면 '-'로 노출한다.\n- state 'error'이거나 글자 수가 최대 글자 수를 넘으면 → 오류 색(helperText/count/color/fg/error)으로 바꾼다.\n- Text Area에서 쓰며, TextArea는 도움말이 보이면 입력 글자 수와 maxLength로 자동으로 채운다."
+        "body": "<상태/조건>\n- 켜면 → 메시지 오른쪽에 지금 글자 수와 최대 글자 수를 보이고, 최대가 없으면 “-”로 보인다.\n- 오류이거나 최대 글자 수를 넘으면 → 오류 색으로 바꾼다.\n- Text Area는 도움말을 켜면 입력한 글자 수로 자동으로 채운다."
       }
     ]
   }

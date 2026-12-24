@@ -4,22 +4,22 @@
       {
         "num": "1",
         "title": "필터 칩 · FilterChip",
-        "body": "<상태/조건>\n- 필터 조건을 짧은 텍스트로 표시하고, 눌러서 조건을 선택, 해제하는 칩이다.\n- 구성 요소 (좌 → 우): 컨테이너 [@1-1] 안에 라벨 [@1-2](size medium에서 showCount를 켜면 뒤에 숫자), 키보드 포커스 때 바깥에 포커스 링 [@1-3]\n- 크기(size) 선택지: 'large'(선택하면 브랜드 색 채움, 테두리 없음) / 'medium'(선택하면 연한 브랜드 바탕과 테두리, 숫자 표시 가능) / 'small'(선택하면 연한 브랜드 바탕과 테두리)\n- 값(selection) 선택지: 'unselected'(미선택) / 'selected'(선택)\n- 기본값: size large, selection unselected, showCount · showFocus 끔, label 'Label', count '00'(Figma 예시 글이므로 실제 값으로 바꾼다)\n- 패싯 칩 · 단일 선택 → 전체를 뜻하는 옵션을 첫 자리에 두고 기본 선택하며, 선택을 비운 상태 없이 항상 하나가 선택되어 있게 한다.\n  - (컴포넌트는 칩마다 따로 선택, 해제하므로, 하나만 선택되게 하는 처리는 쓰는 화면이 selection으로 정한다)\n- 패싯 칩 · 다중 선택 → 아무것도 선택하지 않은 상태를 전체로 보고, 다시 누르면 해제한다.\n- 누르는 즉시 목록에 적용하고, 별도의 [조회]를 두지 않는다. (UI-COMP-INPUT-09)\n- (TBD) 상태를 가리키는 옵션의 활성색: 가이드는 그 상태 색을 쓰게 하나 컴포넌트에 상태 색 선택 변형이 없어 적용 방법 확정 필요 (담당자 확정)\n<적용 범위>\n- 요금제 유형처럼 값을 확정하지 않고 보고 있는 목록을 걸러 보는 조건(패싯 칩) → 적용한다. (UI-COMP-INPUT-02)\n- 조회, 초기화, 다운로드처럼 작업을 실행할 때 → 적용하지 않는다. (Button 적용) (UX-FILTER-CHIP-07)\n- 선택한 값을 표시하고 지울 수 있게 할 때 → 적용하지 않는다. (Remove Chip 적용)\n- 필터 적용 상태 칩을 둔 액션 영역 좌측 → 적용하지 않는다. (즉시 적용 조건과 필터 적용 상태 칩 중 하나만 둠) (SEARCH-DETAIL-11)\n<인터랙션>\n- (이벤트) : 칩 선택(클릭, 또는 포커스된 칩에서 Enter · Space 키 입력)\n- (액션) : UI 상태 변경(선택, 해제)\n- (대상/값) : 'unselected'와 'selected' 사이 전환 후 onSelectionChange, onClick 호출, 쓰는 화면이 목록에 즉시 반영\n<기타>\n- 실제 button 요소에 aria-pressed(선택 여부)를 주어 토글 버튼으로 전달하고, disabled이면 누름과 키보드 포커스를 받지 않는다.\n- 칩 묶음 → 쓰는 화면이 의미를 밝히는 라벨을 단다. (예: \"확인 상태\") (AI 판단)\n- 상태 색 전환 → 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+        "body": "<상태/조건>\n- 보고 있는 목록을 걸러 보는 조건을 눌러 선택 · 해제하는 칩이며, 누르는 즉시 적용하고 별도 조회 버튼을 두지 않는다. (UI-COMP-INPUT-09)\n- 하나만 고르는 칩 묶음 → 전체를 뜻하는 칩을 첫 자리에 두고 기본 선택하며, 항상 하나가 선택되어 있게 한다.\n  - 컴포넌트는 칩마다 따로 켜고 끄므로, 하나만 선택되게 하는 처리는 화면이 한다.\n- 여럿을 고르는 칩 묶음 → 아무것도 고르지 않은 상태를 전체로 보고, 다시 누르면 해제한다.\n- 비활성이어도 → 선택 여부는 구분해 보인다. (UX-FILTER-CHIP-01)\n<적용 범위>\n- 요금제 유형처럼 목록을 걸러 보는 조건에 적용한다. (UX-FILTER-CHIP-06)\n- 조회 · 초기화 · 다운로드처럼 작업을 실행하면 → 적용하지 않고 Button을 쓴다. (UX-FILTER-CHIP-07)\n<인터랙션>\n- (이벤트) : 칩 클릭, 또는 포커스된 상태에서 Enter · Space\n- (액션) : 값 변경(선택 · 해제)\n- (대상/값) : 그 칩의 조건, 화면이 목록에 바로 반영"
       },
       {
         "num": "1-1",
         "title": "컨테이너 · Container",
-        "body": "<상태/조건>\n- 칩의 형태와 바탕을 정하는 영역으로, 모든 size에서 완전히 둥근 모서리(chip-filter-radius)를 쓰고 높이와 좌우 여백은 chip-filter-{size}-size-height, chip-filter-{size}-space-padding-x를 따른다.\n- 바탕 → 값이 색 계열(미선택 중립, 선택 브랜드)을, 포인터 상태가 hover, pressed 단계를 정하며, disabled에서도 선택 여부를 구분해 표시한다. (state 속성은 문서 예시용 고정 값)\n- size large 선택 → 브랜드 색으로 채우고(chip-filter-filled-selected-color-bg) 테두리를 그리지 않는다.\n- 테두리 → 미선택은 모든 size에서 같은 색(chip-filter-color-border-default), medium과 small 선택은 브랜드 테두리(chip-filter-selected-color-border)로 그리며, hover, pressed에서는 바뀌지 않는다."
+        "body": "<상태/조건>\n- 선택이면 → 강조 색 바탕으로, 미선택이면 기본 바탕으로 표시한다.\n- 상태를 가리키는 조건이어도 → 선택 색은 늘 같은 강조 색이다."
       },
       {
         "num": "1-2",
         "title": "라벨 · Label",
-        "body": "<상태/조건>\n- 필터 조건이나 선택값을 나타내는 텍스트로, 한 줄로 노출하고 줄바꿈하지 않는다.\n- 글자 → size large와 medium은 label-14-500, small은 label-12-500 글자 스타일을 쓰고, 색은 값을 따르며 disabled이면 값과 관계없이 연한 색으로 바뀐다.\n- size medium에서 showCount를 켜면 → 라벨 뒤에 space-4 간격을 두고 숫자(count)를 노출하며, 다른 size에서는 그리지 않는다.\n- 숫자 색 → 선택이면 브랜드 계열, 미선택이면 기본 글자색이며, disabled이면 흐리게 바뀐다.\n<데이터>\n- 숫자 → 세 자리까지 표시하고 넘으면 '+'로 줄이며, 컴포넌트는 받은 글자를 그대로 그리므로 쓰는 화면이 줄여서 넘긴다. (UI-COMP-FEEDBACK-08)"
+        "body": "<상태/조건>\n- 필터 조건을 한 줄로 보인다.\n- 건수를 함께 보이는 칩이면 → 라벨 뒤에 숫자를 보인다.\n<데이터>\n- 숫자는 화면이 세 자리까지 쓰고 넘으면 줄여 넘긴다. (UI-COMP-FEEDBACK-08)"
       },
       {
         "num": "1-3",
         "title": "포커스 링 · Focus Ring (Optional)",
-        "body": "<상태/조건>\n- 키보드로 포커스를 옮기면(:focus-visible) → 칩 바깥에 자동으로 노출한다.\n- showFocus를 켜면 → 포커스와 관계없이 disabled를 포함한 모든 상태 위에 겹쳐 노출한다.\n- 규격 → Focus Ring 문서를 따르며, 칩 밖으로 focus-ring-space-offset만큼 떨어진 focus-ring-border-width, focus-ring-color-border 선이고 모서리는 chip-filter-focus-ring-radius다. 모션 없이 바로 나타난다.\n<인터랙션>\n- (이벤트) : Tab · Shift+Tab 키로 칩에 포커스 이동\n- (액션) : UI 상태 변경(포커스 링 노출)\n- (대상/값) : 칩 바깥 포커스 링, 포커스가 빠지면 미노출"
+        "body": "<상태/조건>\n- 키보드로 포커스가 오면 → 칩 바깥에 노출한다.\n- 모든 상태 위에 겹쳐 표시한다. (UX-FILTER-CHIP-04)"
       }
     ]
   }

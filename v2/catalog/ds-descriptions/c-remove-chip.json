@@ -4,37 +4,37 @@
       {
         "num": "1",
         "title": "삭제 칩 · RemoveChip",
-        "body": "<상태/조건>\n- 선택한 값을 짧은 텍스트로 표시하고, 오른쪽 지우기 버튼으로 지울 수 있는 칩이다.\n- 구성 요소 (좌 → 우): 컨테이너 [@1-1] 안에 앞 아이콘 [@1-3] / 라벨 [@1-2] / 개수 [@1-4] / 지우기 버튼 [@1-5], 키보드 포커스 때 바깥에 포커스 링 [@1-6]\n- 표현(appearance) 선택지: 'filled'(테두리 없이 바탕색, 선택하면 브랜드 색 채움) / 'outlined'(바탕 없이 테두리, 선택하면 테두리와 라벨이 브랜드 색)\n- 값(selection) 선택지: 'unselected'(미선택) / 'selected'(선택), 크기 변형은 없다.\n- 기본값: appearance filled, selection unselected, showLeadingIcon · showCount 켬, showFocus 끔, leadingIcon 'filled/won', label 'Text', count '00'(Figma 예시 글이므로 실제 값으로 바꾼다)\n- selection을 넘기면 → 본체를 눌러도 쓰는 화면이 selection을 바꾸기 전까지 모양이 유지되고, onSelectionChange로 새 값만 전달한다.\n- 필터 적용 상태 칩 → appearance outlined, selection selected로 둔다. (AI 판단)\n- (TBD) 칩 본체 선택, 해제의 쓰임: 가이드에 선택 상태를 언제 쓰는지 기준이 없어 확정 필요 (담당자 확정)\n<적용 범위>\n- 선택한 값을 표시하고, 담긴 조건을 하나씩 지울 수 있게 할 때 → 적용한다. (UI-COMP-FEEDBACK-03)\n- 상세조회로 적용한 조건을 칩으로 보여 주고 ×로 하나씩 해제하는 필터 적용 상태 칩 → 적용한다. (SEARCH-DETAIL-05)\n- 조회, 초기화, 다운로드처럼 작업을 실행할 때 → 적용하지 않는다. (Button 적용) (UX-REMOVE-CHIP-09)\n- 필터 조건을 눌러서 선택하거나 해제할 때 → 적용하지 않는다. (Filter Chip 적용)\n<인터랙션>\n- (이벤트) : 칩 본체 선택(앞 아이콘, 라벨, 개수 클릭, 또는 포커스된 본체에서 Enter · Space 키 입력)\n- (액션) : UI 상태 변경(선택, 해제)\n- (대상/값) : 'unselected'와 'selected' 사이 전환, onSelectionChange로 새 값 전달\n<기타>\n- 칩 본체는 aria-pressed(선택 여부)를 가진 실제 button 요소이고 지우기 버튼 [@1-5]는 별도 button 요소라, Tab 순서에 본체, 지우기 버튼 차례로 들어간다.\n- 상태 색 전환 → 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+        "body": "<상태/조건>\n- 선택한 값이나 적용한 조건을 짧게 보여 주고, 오른쪽 지우기 버튼 [@1-5]으로 하나씩 지우게 하는 칩이다.\n- 칩 본체를 누르면 → 선택 · 해제가 바뀌고, 선택된 칩은 모양으로 구분된다.\n- 사용할 수 없으면 → 본체와 지우기 버튼 모두 누를 수 없고, 선택 여부는 구분해 보인다. (UX-REMOVE-CHIP-01)\n- 지워도 스스로 사라지지 않는다 → 쓰는 화면이 값을 지우고 칩을 뺀다.\n- (TBD) 본체 선택 · 해제를 쓰는 경우: 가이드에 기준이 없다.\n<적용 범위>\n- 선택한 값을 보여 주고 담긴 조건을 하나씩 지울 때 → 적용한다. (UI-COMP-FEEDBACK-03)\n- 상세조회로 적용한 조건을 보여 주고 하나씩 해제할 때 → 적용한다. (SEARCH-DETAIL-05)\n- 조회 · 초기화 · 다운로드처럼 작업을 실행할 때 → 적용하지 않고 Button을 쓴다. (UX-REMOVE-CHIP-09)\n<인터랙션>\n- (이벤트) : 칩 본체 클릭, 또는 포커스된 상태에서 Enter · Space\n- (액션) : 선택 · 해제 전환\n- (대상/값) : 새 선택 값을 쓰는 화면에 전달\n<기타>\n- Tab은 칩 본체, 지우기 버튼 순서로 간다."
       },
       {
         "num": "1-1",
         "title": "컨테이너 · Container",
-        "body": "<상태/조건>\n- 칩의 형태와 바탕을 정하는 영역으로, 높이 chip-remove-size-height 한 가지에 완전히 둥근 모서리(chip-remove-radius), 좌우 여백 chip-remove-space-padding-x, 요소 사이 chip-remove-space-gap을 쓴다.\n- 바탕 → 값이 색 계열(미선택 중립, 선택 브랜드)을, 포인터 상태가 hover, pressed 단계를 정하며, disabled에서도 선택 여부를 구분해 표시한다. (state 속성은 문서 예시용 고정 값)\n- appearance outlined → 테두리를 그리고 테두리 색은 값을 따르며(미선택 chip-remove-outlined-color-border-default, 선택 chip-remove-outlined-selected-color-border), hover, pressed에서는 바뀌지 않는다. filled는 테두리를 그리지 않는다.\n- 포인터를 지우기 버튼을 포함한 칩 위 어디에 올리거나 누르든 → 칩 바탕과 글자가 hover, pressed 모양으로 바뀐다."
+        "body": "<상태/조건>\n- 칩의 형태와 바탕을 정하는 영역으로, 선택 여부와 마우스 올림 · 누름 · 사용할 수 없음에 따라 모양이 바뀐다."
       },
       {
         "num": "1-2",
         "title": "라벨 · Label",
-        "body": "<상태/조건>\n- 선택값이나 필터 조건을 나타내는 텍스트로, label-14-500 글자 스타일로 한 줄 노출하고 줄바꿈하지 않는다.\n- 색 → 미선택은 chip-remove-color-fg, filled 선택은 chip-remove-filled-selected-color-fg, outlined 선택은 chip-remove-outlined-selected-color-fg를 따르고, disabled이면 연한 색으로 바뀐다(filled 선택은 글자색을 유지하고 바탕이 연해진다).\n<데이터>\n- 필터 적용 상태 칩 → 한 필드에서 고른 여러 값은 묶어 한 칩으로 노출한다.\n- 필터 적용 상태 칩 문구 → '{항목명}: {값}' 형식으로 쓴다. (예: '상태: 운영중') (AI 판단)\n- 라벨 문구 → 지우기 버튼의 보조기기용 이름('{label} 지우기')에도 쓰인다."
+        "body": "<상태/조건>\n- 한 줄로 노출하고 줄바꿈하지 않는다.\n<데이터>\n- 한 필드에서 고른 여러 값 → 묶어 한 칩으로 보인다.\n- 라벨은 지우기 버튼의 보조기기용 이름에도 쓰인다."
       },
       {
         "num": "1-3",
         "title": "앞 아이콘 · Leading Icon (Optional)",
-        "body": "<상태/조건>\n- showLeadingIcon을 켜면(기본 켬) → 라벨 앞에 아이콘(leadingIcon, 기본 'filled/won')을 chip-remove-icon-size 크기로 노출한다.\n- 색 → 라벨과 같은 색을 따른다."
+        "body": "<상태/조건>\n- 켜면(기본) → 라벨 앞에 아이콘을 둔다."
       },
       {
         "num": "1-4",
         "title": "개수 · Count (Optional)",
-        "body": "<상태/조건>\n- showCount를 켜면(기본 켬) → 라벨 뒤에 개수(count)를 label-14-600 글자 스타일과 고정폭 숫자로 노출한다.\n- 색 → 라벨과 구분되는 브랜드 계열 색으로 표시하고 disabled이면 라벨과 같은 색으로 바뀌며, 칩 hover, pressed에서는 바뀌지 않는다.\n<데이터>\n- 개수 → 필요한 경우에만 켜고, 세 자리를 넘으면 쓰는 화면이 줄여서 넘긴다(컴포넌트는 받은 글자를 그대로 그림). (UI-COMP-FEEDBACK-08)"
+        "body": "<상태/조건>\n- 켜면(기본) → 라벨 뒤에 개수를 라벨과 구분되게 노출한다.\n<데이터>\n- 필요한 경우에만 켜고, 세 자리를 넘으면 쓰는 화면이 줄여서 넘긴다. (UI-COMP-FEEDBACK-08)"
       },
       {
         "num": "1-5",
         "title": "지우기 버튼 · Remove Button",
-        "body": "<상태/조건>\n- 칩 오른쪽 끝에 두는 ×(line/close) 버튼으로, 미선택 칩에서는 Button(type iconPlain, size medium), 선택된 칩에서는 칩 색에 맞춘 ×(chip-remove-{appearance}-selected-clear-button-color-fg)로 그린다.\n- 보조기기용 이름 → removeLabel을 쓰고, 없으면 '{label} 지우기'를 aria-label로 쓴다.\n- 필터 적용 상태 칩 → removeLabel에 해제할 조건 이름을 넣는다. (예: \"등록일 조건 해제\") (AI 판단)\n- 칩 본체와 따로 Tab 순서에 들어가며, 키보드 포커스 때 × 자체의 포커스 링을 노출한다.\n- disabled → 칩 본체와 함께 사용 불가가 된다.\n<인터랙션>\n- (이벤트) : 지우기 버튼 선택(클릭, 또는 포커스된 상태에서 Enter · Space 키 입력)\n- (액션) : onRemove 호출\n- (대상/값) : 칩은 스스로 사라지지 않으며, 쓰는 화면이 해당 값을 지우고 칩을 뺌"
+        "body": "<상태/조건>\n- 칩 오른쪽 끝에 아이콘이 있는 지우기 버튼을 늘 둔다.\n- 칩 본체와 따로 포커스를 받는다.\n<인터랙션>\n- (이벤트) : 지우기 버튼 클릭, 또는 포커스된 상태에서 Enter · Space\n- (액션) : 연결된 기능 실행\n- (대상/값) : 쓰는 화면이 해당 값을 지우고 칩을 뺌"
       },
       {
         "num": "1-6",
         "title": "포커스 링 · Focus Ring (Optional)",
-        "body": "<상태/조건>\n- 키보드로 칩 본체에 포커스를 옮기면(:focus-visible) → 칩 바깥에 자동으로 노출하며, 지우기 버튼에 포커스가 있을 때는 × 자체의 링 [@1-5]를 쓴다.\n- showFocus를 켜면 → 포커스와 관계없이 disabled를 포함한 모든 상태 위에 겹쳐 노출한다.\n- 규격 → Focus Ring 문서를 따르며, 칩 밖으로 focus-ring-space-offset만큼 떨어진 focus-ring-border-width, focus-ring-color-border 선이고 모서리는 chip-remove-focus-ring-radius다. 모션 없이 바로 나타난다.\n<인터랙션>\n- (이벤트) : Tab · Shift+Tab 키로 칩 본체에 포커스 이동\n- (액션) : UI 상태 변경(포커스 링 노출)\n- (대상/값) : 칩 바깥 포커스 링, 포커스가 빠지면 미노출"
+        "body": "<상태/조건>\n- 키보드로 칩 본체에 포커스를 옮기면 → 칩 바깥에 노출한다. 지우기 버튼에는 버튼 자체의 링을 쓴다.\n- 늘 보이게 켜면 → 사용할 수 없음을 포함한 모든 상태 위에 겹쳐 노출한다. (UX-REMOVE-CHIP-06)"
       }
     ]
   }

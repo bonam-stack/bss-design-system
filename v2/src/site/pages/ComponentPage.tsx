@@ -22,7 +22,8 @@ import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
 import { Badge } from '../../ds';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
-import { DescFact, SbDescription } from './SbPatternPage';
+import { DescFact, SbDescription, useDescRows } from './SbPatternPage';
+import { PolicyDiffs, PolicyFact, PolicyMark, policyDiff, policyLegend, policyRowNote } from './PolicyDiff';
 import { dsDescId } from '../sbp/data';
 import { ZoomCanvas } from '../ZoomCanvas';
 import { familyOf } from '../family';
@@ -201,6 +202,9 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const itemCode = P.itemByKey(key)?.code;
   // 디스크립션 (catalog/ds-descriptions, SB 블록 디스크립션과 같은 형식 · 같은 창)
   const descId = itemCode ? dsDescId(itemCode) : null;
+  // 정책과 다른 점 목록의 번호 단추에 보일 부품 이름 (디스크립션 행 제목)
+  const descRows = useDescRows(descId || '');
+  const descTitles = useMemo(() => Object.fromEntries((descRows || []).map((r) => [r.num, r.title])), [descRows]);
   const onSel = (v: string) => a.selectProp && update({ ...sel, [a.selectProp.name]: v });
 
   const saveDraft = () =>
@@ -222,9 +226,10 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       </div>
       <Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />
       <CompChecks c={c} hasGuide={!!sc.guide} />
-      {descId ? (
+      {descId || policyDiff(key) ? (
         <dl className="bk-facts">
-          <DescFact id={descId} />
+          {descId ? <DescFact id={descId} /> : null}
+          <PolicyFact k={key} />
         </dl>
       ) : null}
       <TocInline />
@@ -312,7 +317,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       )}
       {textEdit && can('code') ? <DraftBox d={openDraft} /> : null}
       {/* 디스크립션 창: SB라이브러리 블록과 같은 창 (붙임 · 띄움, 번호 · 제목 · 본문) */}
-      {descId ? <SbDescription id={descId} /> : null}
+      {descId ? <SbDescription id={descId} notes={policyRowNote(key)} legend={policyLegend(key)} /> : null}
       {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
       <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <div id="guideBody">
@@ -395,6 +400,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       {/* 04 개발 정보 → 05 Usage (BSS DS 포털 사이트맵 6-1) */}
       <h2 className="sec-n">개발 정보</h2>
       <DevDetails c={base} name={sc.name} />
+      <PolicyDiffs k={key} titles={descTitles} />
       <CompUsage k={key} />
     </LiveCtx.Provider>
     </TextScope.Provider>
@@ -868,8 +874,11 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           </thead>
           <tbody>
             {pl.rules.map((r, i) => (
-              <tr key={i}>
-                <td className="mono nowrap">{r.id || ''}</td>
+              <tr key={i} id={r.id ? `pol-${r.id}` : undefined}>
+                <td className="mono nowrap">
+                  {r.id || ''}
+                  <PolicyMark k={key} code={r.id} />
+                </td>
                 <td className="pt-type">
                   {r.id ? <Editable {...G} path={`policy.${r.id}.name`} label={`${r.id} 항목`} value={r.name} onSave={setRule(r.id, (t) => `\u0000: ${split(t)[1]}`)} /> : r.name}
                 </td>
@@ -888,13 +897,13 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           {(pl.do || []).length ? (
             <section className="gd-do">
               <h4><Badge type="basic" tone="success" label="Do" /> 이렇게 합니다</h4>
-              <ul>{pl.do!.map((t, i) => <li key={i}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Do`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
+              <ul>{pl.do!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Do`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}
           {(pl.dont || []).length ? (
             <section className="gd-dont">
               <h4><Badge type="basic" tone="danger" label="Don't" /> 이건 피합니다</h4>
-              <ul>{pl.dont!.map((t, i) => <li key={i}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Don't`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
+              <ul>{pl.dont!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Don't`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}
         </div>

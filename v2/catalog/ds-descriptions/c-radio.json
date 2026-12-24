@@ -4,27 +4,27 @@
       {
         "num": "1",
         "title": "라디오 · Radio",
-        "body": "<상태/조건>\n- 같은 그룹의 여러 항목 중 하나만 선택하는 항목 하나이며, 여러 Radio를 묶어 나열할 때는 RadioGroup을 쓴다.\n- 구성 요소 (좌 → 우): 선택 표시 [@1-1] / 라벨 [@1-2] / 설명 문구 [@1-2-1], 키보드 포커스 때 선택 표시 바깥에 포커스 링 [@1-3]\n- 값(selection) 선택지: 'unchecked'(미선택) / 'checked'(선택)\n- 크기(size) → large는 헤더의 조회 영역처럼 강조가 필요한 곳, medium은 일반 폼 입력의 기본 크기로 대부분의 입력에 적용한다.\n- 기본값: selection unchecked, size large(RadioGroup 안에서 size를 주지 않으면 그룹 size), showLabel 켬, showDescription · showFocus 끔, label 'Label', description 'Description'(Figma 예시 글이므로 실제 문구로 바꾼다)\n- RadioGroup 안(그룹 값, 같은 name) → 하나만 선택되며, 새 항목을 고르면 기존 선택은 해제되고 선택한 항목을 다시 눌러도 해제되지 않는다.\n  - (RadioGroup 없이 따로 쓰면 컴포넌트가 다른 항목의 선택을 해제하지 않으므로, 쓰는 화면이 selection으로 하나만 'checked'로 넘긴다)\n- 의미 있는 기준이나 사용 빈도 순으로 정렬하고, 조건에 맞지 않아 고를 수 없는 항목은 disabled로 둔다.\n- (TBD) 필수 항목 표기: 가이드는 선택 표시의 배경을 칠해 표시하나 컴포넌트에 필수 표기 변형이 아직 없어 표기 방법 확정 필요 (담당자 확정)\n<적용 범위>\n- 두 개 이상의 항목 중 하나만 고를 때, 선택지를 모두 펼쳐 한눈에 비교하게 할 때, 선택지가 적어 모두 펼쳐 둘 공간이 있을 때 → 적용한다. (UI-COMP-INPUT-01)\n- 여러 항목을 함께 골라야 할 때 → 적용하지 않는다. (Checkbox 적용)\n- 하나의 설정을 켜거나 끌 때 → 적용하지 않는다. (Switch 적용)\n- 선택지가 많아 화면 공간이 부족할 때 → 적용하지 않는다. (Select 적용) (UI-COMP-INPUT-06)\n- 값을 확정하지 않고 보고 있는 목록의 범위를 바꿀 때 → 적용하지 않는다. (패싯 칩 · 단일 선택 적용) (UI-COMP-INPUT-02)\n<인터랙션>\n- (조건) : 선택되지 않은 항목\n- (이벤트) : 라디오 선택(선택 표시나 라벨 클릭, 또는 포커스된 상태에서 Space 키 입력)\n- (액션) : UI 상태 변경(선택)\n- (대상/값) : 누른 항목을 'checked'로 바꾸고 onSelectionChange로 전달, RadioGroup 안이면 그룹 값을 바꿔 onValueChange로 전달하고 기존 선택 해제\n<기타>\n- 실제 radio 입력 요소를 화면에서 숨기고 선택 표시를 그리므로 폼, 키보드, 보조기기 동작을 그대로 쓰며, RadioGroup 안(같은 name)에서는 화살표 키로 선택을 옮긴다.\n- 상태 색 전환 → 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+        "body": "<상태/조건>\n- 같은 그룹의 여러 항목 중 하나만 고르게 하는 선택 항목이며, 여러 개는 RadioGroup으로 묶는다. (UX-RADIO-08)\n- RadioGroup 안에서는 → 새 항목을 고르면 기존 선택이 풀리고, 고른 항목을 다시 눌러도 풀리지 않는다. (UX-RADIO-06)\n  - RadioGroup 없이 따로 쓰면 다른 항목의 선택을 풀지 않으므로, 화면이 하나만 선택으로 넘긴다.\n- 조건에 맞지 않아 고를 수 없는 항목은 → 비활성으로 둔다. (UX-RADIO-13)\n<적용 범위>\n- 선택지가 적어 모두 펼쳐 두고 하나만 고를 때 적용한다.\n- 여럿을 고르면 Checkbox, 선택지가 많으면 Select, 켜고 끄는 설정이면 Switch를 쓴다. (UX-RADIO-17 · UX-RADIO-18)\n<인터랙션>\n- (조건) : 선택되지 않은 항목\n- (이벤트) : [@1-1] 또는 [@1-2] 클릭, 또는 포커스된 상태에서 Space\n- (액션) : 값 변경\n- (대상/값) : 누른 항목 선택(그룹 안이면 기존 선택 해제)\n<기타>\n- 키보드 → 그룹 안에서는 방향키로 선택을 옮긴다."
       },
       {
         "num": "1-1",
         "title": "선택 표시 · State Indicator",
-        "body": "<상태/조건>\n- 선택과 비활성 여부를 전달하는 원으로, 'checked'일 때만 가운데에 선택 점을 노출한다.\n- 바탕 → 'unchecked'는 포인터 상태와 사용 가능 여부에 따라 바뀌고(selection-control-color-bg), 'checked'는 상태와 관계없이 기본 바탕(radio-checked-color-bg-default)을 유지한다. (state 속성은 문서 예시용 고정 값)\n- 테두리 → 'checked'는 포인터 상태에 따라 바뀌고 disabled이면 비활성 색이며(radio-checked-color-border), 'unchecked'는 상태와 관계없이 기본 테두리(selection-control-color-border-default)를 유지한다.\n- 선택 점 → 테두리와 같은 상태를 따른다. (radio-checked-dot-color-bg)\n- 크기 → size별 radio-{size}-size 원과 radio-{size}-dot-size 점을 쓴다."
+        "body": "<상태/조건>\n- 선택이면 → 가운데에 선택 점을 보인다. (UX-RADIO-03)\n- 비활성이면 → 흐리게 표시하고 누를 수 없다.\n- 필수 항목을 따로 표시하는 모양은 없다."
       },
       {
         "num": "1-2",
         "title": "라벨 · Label (Optional)",
-        "body": "<상태/조건>\n- showLabel을 켜면(기본 켬) → 선택 표시 오른쪽에 radio-space-gap 간격을 두고 한 줄로 노출하며 줄바꿈하지 않는다.\n- 글자 → size large는 label-16-500, medium은 label-14-400 글자 스타일을 쓰고, 색은 값과 관계없이 disabled일 때만 비활성 색으로 바뀐다. (selection-control-label-color-fg)\n- showLabel을 끄면 → 라벨과 설명 문구 [@1-2-1]을 함께 숨기고, label을 aria-label로 넘겨 보조기기용 이름으로 쓴다(쓰는 쪽이 aria-label을 넘기면 그것을 쓴다). 라벨을 보이면 보이는 라벨이 이름이다.\n<인터랙션>\n- (이벤트) : 라벨 선택(클릭)\n- (액션) : UI 상태 변경(선택)\n- (대상/값) : [@1-1]을 누른 것과 같은 항목 선택"
+        "body": "<상태/조건>\n- 선택 표시 오른쪽에 선택의 의미를 한 줄로 보인다(기본은 보임).\n- 비활성일 때만 흐려진다. (UX-RADIO-04)\n- 라벨을 숨기면 → 설명 문구도 함께 숨고, 화면 읽기용 이름으로만 쓴다.\n<인터랙션>\n- (이벤트) : [@1-2] 클릭\n- (액션) : 값 변경\n- (대상/값) : [@1-1]을 누른 것과 같다"
       },
       {
         "num": "1-2-1",
         "title": "설명 문구 · Description",
-        "body": "<상태/조건>\n- showDescription을 켜면 → 라벨 오른쪽에 radio-sub-label-space-gap 간격을 두고 한 줄로 노출하며, showLabel을 끄면 함께 숨는다.\n- 글자 → size large는 label-14-600, medium은 label-13-500 글자 스타일을 쓰고, 색은 radio-sub-label-color-fg이며 disabled이면 비활성 색으로 바뀐다."
+        "body": "<상태/조건>\n- 켜면 → 라벨 오른쪽에 보조 설명을 한 줄로 보인다(기본은 숨김).\n- 라벨을 숨기면 → 함께 숨는다."
       },
       {
         "num": "1-3",
         "title": "포커스 링 · Focus Ring (Optional)",
-        "body": "<상태/조건>\n- 키보드로 포커스를 옮기면(:focus-visible) → 선택 표시 바깥에 자동으로 노출하며, 라벨은 링 안에 넣지 않는다.\n- showFocus를 켜면 → 포커스와 관계없이 disabled를 포함한 모든 상태 위에 겹쳐 노출한다.\n- 규격 → Focus Ring 문서를 따르며, 선택 표시 밖으로 focus-ring-space-offset만큼 떨어진 focus-ring-border-width, focus-ring-color-border 선이고 모서리는 radio-{size}-focus-ring-radius다. 모션 없이 바로 나타난다.\n<인터랙션>\n- (이벤트) : Tab · Shift+Tab 키 또는 화살표 키로 라디오에 포커스 이동\n- (액션) : UI 상태 변경(포커스 링 노출)\n- (대상/값) : 선택 표시 바깥 포커스 링, 포커스가 빠지면 미노출"
+        "body": "<상태/조건>\n- 키보드로 포커스가 오면 → 선택 표시 바깥에 노출한다(라벨은 감싸지 않는다).\n- 모든 상태 위에 겹쳐 표시한다. (UX-RADIO-05)"
       }
     ]
   }

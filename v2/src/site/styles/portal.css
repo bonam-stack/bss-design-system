@@ -1837,6 +1837,19 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .sbd-src { margin-left: var(--space-8); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
 .sbd-src::before { content: '— '; }
 .sbd-hint { display: block; margin-top: var(--space-4); color: var(--color-fg-neutral-muted-default); }
+/* 컴포넌트 › 정책과 다른 점 (12-24): 디스크립션 번호 단추 · 디스크립션 창 행 메모 · 기준 표 코드 옆 표시 (pages/PolicyDiff.tsx) */
+.sbd-refs code.pd-code { padding: var(--space-2) var(--space-6); border-radius: var(--radius-4); background: var(--color-bg-neutral-faint); font-family: var(--mono, ui-monospace, monospace); font-size: var(--font-size-13); word-break: break-word; }
+.pd-nums { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.pd-num { display: inline-flex; align-items: center; gap: var(--space-6); min-height: var(--size-28); padding: 0 var(--space-10) 0 var(--space-8); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-full); background: var(--color-bg-base); font: var(--font-label-13-400); color: var(--color-fg-neutral-strong-default); cursor: pointer; }
+.pd-num b { font: var(--font-label-13-500); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); }
+.pd-num:hover { background: var(--color-gray-alpha-5); }
+.pd-notes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-8); }
+.pd-note { display: inline-flex; align-items: center; gap: var(--space-6); padding: 0; border: 0; background: none; font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); text-align: left; cursor: pointer; }
+.pd-note:hover > span { text-decoration: underline; }
+.pd-mark { margin-left: var(--space-6); padding: 0; border: 0; background: none; line-height: 0; vertical-align: middle; cursor: pointer; }
+.pd-num:focus-visible, .pd-note:focus-visible, .pd-mark:focus-visible, .content .sbd-item:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
+.content .sbd-item:focus:not(:focus-visible) { outline: none; }
+.content .sbd-item[id^='pd-'] { scroll-margin-top: var(--space-24); }
 /* SB 블록 인터랙션 정책 · 필수값 설정 · 컴포넌트 키 표 (sbp/BlockSpec.tsx) */
 table.data.sbp-pol { min-width: var(--size-720); font: var(--font-body-14-400); }
 table.data.sbp-pol td.sbp-keys-k { white-space: nowrap; font: var(--font-label-13-400); }

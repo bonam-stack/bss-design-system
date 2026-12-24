@@ -1,0 +1,3373 @@
+{
+  "$description": "DS 컴포넌트(코드 v2/src/ds · Figma 스펙 component.json)가 그 정책(guide.json policy UX-<KEY>-NN · UX 패턴 가이드 문서와 권장 · 금지 판정 코드)과 다른 곳. 확인용 표시만 하고 코드는 고치지 않는다 (12-24 사용자 '정책이랑 다른건 표시해죠'). nums = 그 다른 점이 있는 디스크립션 번호(catalog/ds-descriptions/c-<key>.json). level: conflict = 지금 컴포넌트로는 정책대로 만들 수 없음 · check = 해석이 갈리거나 기본값이 정책과 다름(정해야 함). impl = 지금 동작(fact · code: v2/src/ds 아래 파일 · comp: component.json+guide.json), policy = 정책 원문(policy: 컴포넌트 정책 코드 · rule: UX 패턴 가이드 권장 · 금지 판정 코드 · ux: 가이드 문서). 인용(quote)은 원문 그대로이며 scripts/check/dspolicy.mjs가 확인한다 — 원문이 바뀌어 인용이 사라지면 그 컴포넌트를 다시 점검한다. items가 비면 점검 결과 다른 점이 없음.",
+  "components": {
+    "alert": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "열 때 · 닫을 때 포커스 처리가 없음",
+          "nums": [
+            "1",
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "Modal · Dialog와 달리 레이어 도구를 쓰지 않아, 열릴 때 확인 버튼으로 포커스 이동 · Tab 가두기 · 닫은 뒤 트리거로 복귀가 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Alert.tsx",
+              "quote": "포털 미리보기 안에 보이도록 화면에 고정(fixed · portal)하지 않고 제자리에 그린다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "위험·의사결정은 취소, 인지는 실행에 둡니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "Tab이 팝업 밖으로 나가지 않습니다. 딤과 반드시 같이 구현합니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "열었던 트리거로 포커스를 되돌립니다"
+            }
+          ],
+          "why": "정책은 알림창이 열리면 확인 버튼에 포커스를 두고 Tab을 안에 가두며 닫으면 트리거로 돌리라는데, 지금 컴포넌트는 이 포커스 처리를 하지 않는다.",
+          "hint": "Modal · Dialog처럼 레이어 도구(포커스 이동 · 가두기 · 복귀)를 붙인다."
+        },
+        {
+          "level": "check",
+          "topic": "화면 위 레이어로 띄우는 기능이 없음",
+          "nums": [
+            "1",
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "딤은 켜면 상자 둘레에 함께 그리지만, 화면 가운데에 띄우고 뒤 화면 스크롤을 막는 것은 쓰는 화면이 만든다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Alert.tsx",
+              "quote": "포털 미리보기 안에 보이도록 화면에 고정(fixed · portal)하지 않고 제자리에 그린다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-ALERT-01",
+              "quote": "Alert은 화면(Viewport) 기준 가로 세로 중앙에 정렬됩니다."
+            },
+            {
+              "kind": "rule",
+              "code": "RESP-DIALOG-08",
+              "quote": "딤을 화면 전체에 걸고 다이얼로그를 화면 중앙에 둡니다."
+            }
+          ],
+          "why": "정책은 화면 전체 딤과 화면 가운데 정렬인데, 지금 컴포넌트는 Modal · Dialog와 달리 화면 위 레이어로 띄우는 값이 없어 쓰는 화면이 만들어야 한다.",
+          "hint": "Modal · Dialog처럼 화면 위 레이어로 띄우는 값을 더한다."
+        },
+        {
+          "level": "check",
+          "topic": "닫는 방법: 정책 문서끼리 갈림",
+          "nums": [
+            "1",
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "확인 버튼을 눌렀을 때만 알리고, Esc · 딤 클릭은 받지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Alert.tsx",
+              "quote": "확인 버튼을 누를 때 (Alert은 이 버튼으로만 닫는다)"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-ALERT-02",
+              "quote": "확인 버튼을 통해서만 닫힙니다."
+            },
+            {
+              "kind": "ux",
+              "code": "msg-system",
+              "quote": "확인을 눌러야 닫힙니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "전 유형에서 닫습니다. 취소와 같습니다."
+            }
+          ],
+          "why": "정책은 확인 버튼으로만 닫힘(컴포넌트 정책 · 피드백 체계)과 Esc로도 닫힘(확인 · 경고 다이얼로그 가이드, SB 알림창 블록 디스크립션)으로 갈리는데, 지금 컴포넌트는 확인 버튼으로만 닫는다.",
+          "hint": "Esc · 딤 클릭으로 닫을지 정하고 문서들을 맞춘다."
+        },
+        {
+          "level": "check",
+          "topic": "높이 최대 400 상한이 없음",
+          "nums": [
+            "1-1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "높이 상한이 없어 메시지가 길면 알림창이 그만큼 늘어난다(스타일로 덮어써야 막을 수 있다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/Alert.tsx",
+              "quote": "...overlayBox, width: tok('alert-size-width'), boxShadow: tok('alert-shadow')"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-ALERT-06",
+              "quote": "높이는 내용에 따라 늘어나며 최대 400입니다."
+            }
+          ],
+          "why": "정책은 알림창 높이를 최대 400으로 두라는데, 지금 컴포넌트는 높이 상한이 없다.",
+          "hint": "최대 높이와 넘칠 때 메시지 스크롤을 컴포넌트에 둘지 정한다."
+        }
+      ]
+    },
+    "breadcrumb": {
+      "checked": "2026-12-24",
+      "items": []
+    },
+    "button": {
+      "checked": "2026-12-24",
+      "items": []
+    },
+    "callout": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "색이 다섯 키를 넘음 (확인 필요 · 강조)",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "다섯 키 밖의 확인 필요(attention) · 강조(highlight) 색을 더 가진다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Callout.tsx",
+              "quote": "tone?: 'neutral' | 'info' | 'success' | 'attention' | 'warning' | 'danger' | 'highlight';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-01",
+              "quote": "색은 다섯 키 안에서 고릅니다."
+            },
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-09",
+              "quote": "주황 · 강조 색 · 범례 색처럼 키가 아닌 이름으로 색을 지정하지 않습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "search-detail",
+              "quote": "안내(info) · 주의(warning) · 정상(success) · 오류(danger) · 메모(neutral) 등 성격에 따라 색과 라벨을 구분합니다."
+            }
+          ],
+          "why": "정책은 콜아웃 색을 다섯 키(중립 · 정보 · 성공 · 주의 · 오류) 안에서 고르라는데, 지금 컴포넌트는 확인 필요 · 강조 두 색을 더 가진다.",
+          "hint": "두 색을 남길지(어느 키에 대응할지) 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "AI 콜아웃(AI 배지)을 만들 수 없음",
+          "nums": [
+            "1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "제목은 글자만 받아 제목 옆에 배지를 넣을 자리가 없고, AI 콜아웃 변형도 없다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "mod-general-overview",
+              "quote": "AI가 조언(advise) 등을 전할 때는 info 색에 'AI' 배지를 더한 브랜드 콜아웃으로 일반 안내와 구분합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "node-comp-fixed",
+              "quote": "AI가 판단을 돕는 안내·추천을 보여 주는 고정 알림입니다."
+            }
+          ],
+          "why": "정책은 AI 안내를 정보 색에 AI 배지를 더한 콜아웃으로 일반 안내와 구분하라는데, 지금 컴포넌트는 배지를 넣을 자리가 없어 AI 콜아웃을 만들 수 없다.",
+          "hint": "AI 콜아웃을 따로 둘지, 콜아웃에 배지 자리를 더할지 정한다."
+        }
+      ]
+    },
+    "checkbox": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "필수 표기(선택 표시 바탕) 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 여부를 받는 속성이 없어, 미선택 선택 표시의 바탕은 필수 항목이어도 늘 기본 바탕이다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Checkbox.tsx",
+              "quote": ": tokState(`selection-control-color-bg`, look),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-CHECKBOX-12",
+              "quote": "값을 반드시 받아야 하는 항목은 선택 아이콘의 배경을 칠해 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "선택 아이콘을 쓰는 Radio · Checkbox는 아이콘의 배경을 칠합니다."
+            }
+          ],
+          "why": "정책은 필수 항목의 선택 표시 바탕을 칠해 알리라고 하는데, 지금 컴포넌트에는 필수 표기 변형이 없어 그렇게 할 수 없다.",
+          "hint": "필수 바탕 색(입력 필드의 필수 바탕과 같은 계열인지)과 속성 이름을 정해야 한다."
+        }
+      ]
+    },
+    "dialog": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "열릴 때 첫 포커스를 취소에 둘 수 없음",
+          "nums": [
+            "1",
+            "1-6",
+            "1-7"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "취소(보조) 버튼은 컴포넌트가 만들어 첫 포커스로 지정할 수 없고, 닫기 버튼이 있으면 닫기 버튼이 첫 포커스를 받는다(닫기를 끄면 취소가 받는다)."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "const first = initialFocus?.current ?? focusables(root)[0];"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "RESP-DIALOG-05",
+              "quote": "기본 포커스를 취소에 둡니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "위험·의사결정은 취소, 인지는 실행에 둡니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "Dialog의 우측 상단에 둡니다."
+            }
+          ],
+          "why": "정책은 다이얼로그에 닫기(X)를 두면서 열릴 때 첫 포커스는 취소에 두라는데, 지금 컴포넌트는 닫기 버튼이 있으면 첫 포커스가 닫기 버튼으로 가고 취소를 첫 포커스로 고를 방법이 없다.",
+          "hint": "첫 포커스를 보조 버튼에 두는 값을 더한다."
+        },
+        {
+          "level": "check",
+          "topic": "높이 최대 400 상한이 없음",
+          "nums": [
+            "1-1",
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "높이 상한이 없어 메시지가 길면 다이얼로그가 그만큼 늘어난다(스타일로 덮어써야 막을 수 있다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/Dialog.tsx",
+              "quote": "...overlayBox, width: tok('dialog-size-width'), boxShadow: tok('dialog-shadow')"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-DIALOG-07",
+              "quote": "높이는 내용에 따라 늘어나며 최대 400입니다."
+            }
+          ],
+          "why": "정책은 다이얼로그 높이를 최대 400으로 두라는데, 지금 컴포넌트는 높이 상한이 없다.",
+          "hint": "최대 높이와 넘칠 때 메시지 스크롤을 컴포넌트에 둘지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "딤을 눌러 닫을지: UX 가이드와 SB 블록이 갈림",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄운 상태에서 딤을 누르면 기본으로 닫기 요청을 보내고, 막는 값으로 끌 수 있다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "closeOnBackdrop = true"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-dialog",
+              "quote": "닫습니다. 닫는 쪽이 아무 일도 일어나지 않는 안전한 기본값입니다"
+            }
+          ],
+          "why": "정책은 UX 가이드(딤을 누르면 닫음)와 SB 다이얼로그 블록 디스크립션(닫지 않음)으로 갈리는데, 지금 컴포넌트는 UX 가이드대로 기본으로 닫는다.",
+          "hint": "어느 쪽을 기본으로 할지 정하고 SB 블록이나 컴포넌트 기본을 맞춘다."
+        },
+        {
+          "level": "check",
+          "topic": "기본이 놓인 자리 그리기 (화면 가운데 · 딤은 띄울 때만)",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄우기를 켜지 않으면(기본) 놓인 자리에 그려 화면 가운데에 오지 않고, 딤도 켤 때만 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Dialog.tsx",
+              "quote": "기본은 포털 미리보기 안에 보이도록 제자리에 그린다"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-DIALOG-01",
+              "quote": "Dialog는 화면(Viewport) 기준 가로 세로 중앙에 정렬됩니다."
+            },
+            {
+              "kind": "rule",
+              "code": "RESP-DIALOG-08",
+              "quote": "딤을 화면 전체에 걸고 다이얼로그를 화면 중앙에 둡니다."
+            }
+          ],
+          "why": "정책은 화면 전체 딤과 화면 가운데 정렬인데, 지금 컴포넌트는 기본이 놓인 자리 그리기라 화면 위 레이어로 띄우기를 켜야 정책대로 된다.",
+          "hint": "실제 화면에서는 띄우기를 켜서 쓴다고 정하거나, 기본값을 바꿀지 정한다."
+        }
+      ]
+    },
+    "divider": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "Badge 있는 구분선 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "선만 그리며, 선 가운데에 Badge(AND · OR 등)를 얹거나 Badge만 두는 형태가 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Divider.tsx",
+              "quote": "// Divider: 영역을 나누는 선."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "UI-COMP-DIVIDER-02",
+              "quote": "묶음끼리 이어지는 방식은 Badge 가 있는 구분선으로 알립니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-divider",
+              "quote": "구분선 가운데에 Badge 를 얹어, 묶음끼리 어떻게 이어지는지 알립니다."
+            }
+          ],
+          "why": "정책은 조건 묶음 사이의 AND · OR처럼 이어지는 방식을 Badge가 있는 구분선(바꿀 수 있으면 화살표 드롭다운)으로 알리는데, 지금 컴포넌트에는 Badge 자리가 없다.",
+          "hint": "Divider에 Badge 자리(단일 · 드롭다운)를 더할지, 화면이 조립하는 방법을 정할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "기본 길이가 자리를 채우지 않음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "길이를 넘기지 않으면 놓인 자리와 관계없이 Figma 예시 길이(가로 280 · 세로 300)로 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Divider.tsx",
+              "quote": "width: h ? length ?? 280 : 0,"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-DIVIDER-05",
+              "quote": "길이는 놓이는 자리에 맞춰 늘어나며, Horizontal은 너비(Flexible Width), Vertical은 높이(Flexible Height)를 채웁니다."
+            }
+          ],
+          "why": "정책은 구분선 길이가 놓이는 자리에 맞춰 늘어나는데, 지금 컴포넌트는 길이를 따로 주지 않으면 예시 길이에 머문다.",
+          "hint": "기본 길이를 부모 채움으로 바꿀지, 쓰는 화면이 늘 길이를 주게 할지 정한다."
+        }
+      ]
+    },
+    "helper-text": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "성공 문구 상태 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "상태는 안내 · 오류 두 가지뿐이라, 서버에 확인한 결과(중복 확인 등)를 성공 색 문구로 보일 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "state?: 'default' | 'error';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-HELPER-TEXT-16",
+              "quote": "중복 확인처럼 서버에 확인해야 아는 항목만 성공 색 문구를 두고, 값이 바뀌면 걷습니다."
+            },
+            {
+              "kind": "rule",
+              "code": "RESP-FORM-VALIDATION-13",
+              "quote": "서버에 확인해야 아는 항목에만 정상 표시를 두고, 값이 바뀌면 걷습니다."
+            }
+          ],
+          "why": "정책은 서버에 확인해야 아는 항목에는 성공 색 문구를 두라고 하는데, 지금 컴포넌트에는 성공 상태가 없어 그 문구를 만들 수 없다.",
+          "hint": "성공 상태(색 · 아이콘)를 더할지, 확인 결과를 다른 컴포넌트로 보일지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "안내 문구에도 아이콘이 기본으로 붙음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "아이콘은 기본으로 켜져 안내 · 오류 모두에 붙고, 입력 필드 안의 도움말은 이 값을 넘기지 않아 끌 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "showLeadingIcon = true"
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "<HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-HELPER-TEXT-03",
+              "quote": "Error이면 오류 색(color/fg/danger/strong)과 아이콘으로 오류 메시지를 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "오류 색 테두리 + 오류 링 + 아이콘 + 인라인 메시지"
+            }
+          ],
+          "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고 가이드의 안내 문구 변형도 아이콘을 끈 모양인데, 지금 컴포넌트는 아이콘을 기본으로 켜 두어 입력 필드의 안내 문구에도 아이콘이 붙는다.",
+          "hint": "안내 문구의 기본을 아이콘 없음으로 할지, 입력 필드에서 끌 수 있게 할지 정한다."
+        }
+      ]
+    },
+    "modal": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "헤더 배지 색이 한 가지로 고정",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "배지 색을 고르는 값이 없어 조회 · 신규 · 수정을 색으로 나눌 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Modal.tsx",
+              "quote": "type=\"basic\" tone=\"highlight\" label={badgeLabel}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "POPUP-08",
+              "quote": "헤더 배지는 사이드 패널과 같은 상태 팔레트로 표시합니다."
+            },
+            {
+              "kind": "rule",
+              "code": "VIEW-FULL-POPUP-06",
+              "quote": "헤더 배지는 사이드 패널과 같은 상태 팔레트로 표시합니다."
+            }
+          ],
+          "why": "정책은 헤더 배지를 사이드 패널과 같은 상태 팔레트(하는 일별 색)로 나누라는데, 지금 컴포넌트는 배지 색이 강조색 하나로 고정이다.",
+          "hint": "배지 색(톤)을 받는 값을 더한다."
+        },
+        {
+          "level": "check",
+          "topic": "높이 상한이 없어 본문이 아닌 창 바깥이 스크롤됨",
+          "nums": [
+            "1-1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "창 높이에 상한이 없고 본문 영역이 스스로 스크롤하지 않아, 내용이 화면보다 길면 딤 층 전체가 스크롤되어 머리 · 버튼 영역도 함께 밀려난다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "세로는 짧은 창에서 굴려 볼 수 있게 그대로"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "popup",
+              "quote": "넘치면 스크롤하며, 스크롤은 팝업 안에 하나만 둡니다."
+            }
+          ],
+          "why": "정책은 팝업 내용이 넘치면 팝업 안에서 스크롤하라는데, 지금 컴포넌트는 창 높이 상한도 본문 스크롤도 없어 내용이 화면보다 길면 창 바깥(딤 층)이 스크롤된다.",
+          "hint": "창 최대 높이와 본문 스크롤을 컴포넌트가 맡을지, 넣는 블록이 높이를 정해 스크롤할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "너비: 세 단계 고정과 화면 너비 50% 권장이 갈림",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "너비는 세 단계 중 하나로 정해지고, 스타일로 덮어써야 다른 너비를 쓸 수 있다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Modal.tsx",
+              "quote": "width: tok(`modal-${size}-size-width`),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-MODAL-03",
+              "quote": "크기는 너비로 구분하며(small 720 · medium 960 · large 1280)"
+            },
+            {
+              "kind": "rule",
+              "code": "POPUP-06",
+              "quote": "화면 너비의 50%를 권장합니다."
+            }
+          ],
+          "why": "정책은 컴포넌트 정책(너비 세 단계)과 상세 팝업 가이드(화면 너비 50% 권장)로 갈리는데, 지금 컴포넌트는 세 단계 고정 너비만 따른다.",
+          "hint": "어느 기준을 따를지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "기본이 놓인 자리 그리기 (화면 가운데 · 딤은 띄울 때만)",
+          "nums": [
+            "1",
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄우기를 켜지 않으면(기본) 놓인 자리에 그려 화면 가운데에 오지 않고, 딤도 켤 때만 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "(기본 false = 제자리)"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-MODAL-01",
+              "quote": "Modal은 화면(Viewport) 기준 가로 세로 중앙에 정렬됩니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-MODAL-02",
+              "quote": "Modal이 열리면 배경 콘텐츠 위에 반투명 영역을 표시해 기존 화면을 조작할 수 없게 합니다."
+            }
+          ],
+          "why": "정책은 화면 기준 가운데 정렬과 딤인데, 지금 컴포넌트는 기본이 놓인 자리 그리기라 화면 위 레이어로 띄우기를 켜야 정책대로 된다.",
+          "hint": "실제 화면에서는 띄우기를 켜서 쓴다고 정하거나, 기본값을 바꿀지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "딤을 눌러 닫을지 기준이 갈림",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄운 상태에서 딤을 누르면 기본으로 닫기 요청을 보내고, 막는 값으로 끌 수 있다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "closeOnBackdrop = true"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-MODAL-02",
+              "quote": "상황에 따라 Dim 영역을 클릭해 닫을 수 있으며, 중요한 작업의 경우에는 닫힘을 제한할 수 있습니다."
+            },
+            {
+              "kind": "rule",
+              "code": "GRID-FULLVIEW-04",
+              "quote": "닫기를 X · Esc · 배경 클릭 세 가지로 모두 제공합니다."
+            }
+          ],
+          "why": "정책은 딤 클릭 닫기를 상황에 따라(컴포넌트 정책) · 늘 제공(테이블 전체보기 가이드)으로 다르게 말하고 SB 고정 팝업 블록 디스크립션은 닫지 않는다고 적는데, 지금 컴포넌트는 기본으로 닫는다.",
+          "hint": "막는 값은 있으므로 화면 종류별 기본을 정하고 SB 블록 디스크립션과 맞춘다."
+        }
+      ]
+    },
+    "pagination": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "번호 열 개씩 묶음 없음",
+          "nums": [
+            "1-2",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "쪽 번호를 직접 넣지 않으면 처음 · 끝 쪽과 지금 쪽 주변 번호만 보이고 가운데를 줄임 표시(…)로 줄인다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Pagination.tsx",
+              "quote": "쪽이 많으면 처음 · 끝을 남기고 가운데를 …으로 줄인다"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-pagination",
+              "quote": "번호는 열 개씩 끊어 보이는 것이 기본입니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-pagination",
+              "quote": "1~10 · 11~20처럼 열 개 단위로 보여 주고, 그 안에서 번호를 눌러 이동합니다."
+            }
+          ],
+          "why": "정책은 번호를 1~10 · 11~20처럼 열 개씩 묶어 보이고 ›로 묶음 끝을 넘으면 다음 묶음으로 바꾸는데, 지금 컴포넌트는 기본으로 줄임 표시(…) 방식으로 그린다. 쪽 번호를 직접 넣으면 묶음 방식으로 만들 수는 있다.",
+          "hint": "기본 방식을 묶음으로 바꿀지, 줄임 표시 방식을 정책에 더할지, 쓰는 화면이 번호를 직접 넣게 할지 정한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "처음 · 마지막 버튼을 묶음과 관계없이 늘 둠",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "처음 · 마지막 버튼을 켜면 늘 둘 다 보이고, 첫 쪽 · 끝 쪽에서는 비활성으로 남는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Pagination.tsx",
+              "quote": "{showBoundaryControls ? <Control direction=\"first\" disabled={current === 1} onClick={() => go(1)} /> : null}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-pagination",
+              "quote": "맨 처음 · 맨 마지막 버튼은 묶음이 더 있을 때만 둡니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-pagination",
+              "quote": "앞 묶음이 있으면 `«`, 뒤 묶음이 있으면 `»` 를 둡니다."
+            }
+          ],
+          "why": "정책은 앞 묶음이 있을 때만 «, 뒤 묶음이 있을 때만 »를 두는데, 지금 컴포넌트는 켜고 끄기만 있어 둘을 함께 늘 보이고 끝에서는 비활성으로 둔다.",
+          "hint": "묶음 방식과 함께 «만 · »만 보이게 할지, 비활성으로 남기는 지금 방식을 정책으로 인정할지 정한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "좁은 자리용 축약형 없음",
+          "nums": [
+            "1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "지금 쪽 / 전체 쪽만 보이는 축약형이 없고, 자동으로 그리는 번호 칸 수도 정해져 있다(줄이려면 번호를 직접 넣어야 한다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/Pagination.tsx",
+              "quote": "if (total <= 11) return Array.from({ length: total }, (_, i) => i + 1);"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "UI-COMP-PAGINATION-03",
+              "quote": "좁은 자리에서는 묶음의 개수를 줄이거나 축약형을 씁니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-pagination",
+              "quote": "번호를 늘어놓을 폭이 없을 때, 지금 페이지와 전체 페이지 수만 보여 줍니다."
+            }
+          ],
+          "why": "정책은 좁은 자리에서 묶음 개수를 줄이고, 그래도 들어가지 않으면 ‹ 3 / 20 › 축약형을 쓰는데(모바일 앱은 축약형이 기본), 지금 컴포넌트에는 축약형이 없다.",
+          "hint": "축약형(지금 쪽 / 전체 쪽)을 더할지 정한다."
+        }
+      ]
+    },
+    "password-field": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "안내 문구에도 아이콘이 붙음",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필드는 도움말의 앞 아이콘을 끄지 않아, 오류가 아닌 안내 문구에도 아이콘이 붙고 쓰는 화면이 끌 방법도 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "showLeadingIcon = true"
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "<HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-PASSWORD-FIELD-21",
+              "quote": "Error이면 오류 색(color/fg/danger/strong)과 아이콘으로 오류 메시지를 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "오류 색 테두리 + 오류 링 + 아이콘 + 인라인 메시지"
+            }
+          ],
+          "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
+          "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Label.tsx",
+              "quote": "<span style={visuallyHidden}>(필수)</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-PASSWORD-FIELD-30",
+              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
+            }
+          ],
+          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
+          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "읽기 전용 · 비활성에서도 화면 낭독기에는 오류로 알림",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "읽기 전용 · 비활성이면 오류 테두리 · 문구 색은 숨기지만, 입력 요소의 오류 상태는 그대로 남아 화면 낭독기가 잘못된 값으로 읽는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/PasswordField.tsx",
+              "quote": "aria-invalid={bad || undefined}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-PASSWORD-FIELD-24",
+              "quote": "Disabled·ReadOnly에서는 오류를 표시하지 않습니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-PASSWORD-FIELD-56",
+              "quote": "읽기 전용·비활성 필드에는 오류를 표시하지 않습니다."
+            }
+          ],
+          "why": "정책은 읽기 전용 · 비활성에서 오류를 표시하지 않는다고 하는데, 지금 컴포넌트는 보이는 표시만 숨기고 화면 낭독기에는 오류 상태를 그대로 알린다.",
+          "hint": "읽기 전용 · 비활성이면 입력 요소의 오류 상태도 함께 뺄지 정한다."
+        }
+      ]
+    },
+    "radio": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "필수 표기(선택 표시 바탕) 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 여부를 받는 속성이 없어, 미선택 선택 표시의 바탕은 필수 항목이어도 늘 기본 바탕이다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Radio.tsx",
+              "quote": ": tokState(`selection-control-color-bg`, look),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-RADIO-12",
+              "quote": "값을 반드시 받아야 하는 항목은 선택 아이콘의 배경을 칠해 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "선택 아이콘을 쓰는 Radio · Checkbox는 아이콘의 배경을 칠합니다."
+            }
+          ],
+          "why": "정책은 필수 항목의 선택 표시 바탕을 칠해 알리라고 하는데, 지금 컴포넌트에는 필수 표기 변형이 없어 그렇게 할 수 없다.",
+          "hint": "필수 바탕 색과 속성 이름을 Checkbox와 함께 정해야 한다."
+        }
+      ]
+    },
+    "radio-group": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "세로 나열 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "라디오 줄은 늘 가로로 놓이고, 세로로 나열하는 설정이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/RadioGroup.tsx",
+              "quote": "// RadioGroup: Radio를 가로로 놓고 하나만 고르게 묶는다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-RADIO-GROUP-02",
+              "quote": "기본은 가로 나열이며, Form 구성에 따라 세로로 나열할 수도 있습니다."
+            }
+          ],
+          "why": "정책은 폼 구성에 따라 세로로도 나열할 수 있다고 하는데, 지금 컴포넌트는 가로 나열만 할 수 있다.",
+          "hint": "세로 나열 설정(과 세로일 때 항목 간격)을 넣을지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "필수 표기(선택 표시 바탕) 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "그룹에도 Radio에도 필수 여부를 받는 속성이 없어, 필수 그룹이어도 선택 표시 바탕이 기본 바탕이다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Radio.tsx",
+              "quote": ": tokState(`selection-control-color-bg`, look),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-RADIO-GROUP-06",
+              "quote": "값을 반드시 받아야 하는 항목은 선택 아이콘의 배경을 칠해 표시합니다."
+            }
+          ],
+          "why": "정책은 필수 항목의 선택 표시 바탕을 칠해 알리라고 하는데, 지금 컴포넌트에는 필수 표기 변형이 없다.",
+          "hint": "Radio · Checkbox와 같은 방식으로 정해 그룹에서 한 번에 켤 수 있게 할지 정해야 한다."
+        }
+      ]
+    },
+    "side-panel": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "헤더 배지 색이 한 가지로 고정",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "배지 색을 고르는 값이 없어 조회 · 검색 · 신규 · 수정 · 삭제를 색으로 나눌 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/SidePanel.tsx",
+              "quote": "type=\"basic\" tone=\"highlight\" label={badgeLabel}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "OPTION-PANEL-06",
+              "quote": "헤더 배지로 패널이 하는 일을 알리고, 색은 상태 팔레트에서 그 일에 맞춰 고릅니다."
+            }
+          ],
+          "why": "정책은 패널이 하는 일에 맞춰 배지 색을 상태 팔레트에서 고르라는데, 지금 컴포넌트는 배지 색이 강조색 하나로 고정이다.",
+          "hint": "배지 색(톤)을 받는 값을 더한다."
+        },
+        {
+          "level": "check",
+          "topic": "띄우면 GNB까지 덮는 맨 위 층에 열림",
+          "nums": [
+            "1",
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄우면 팝업과 같은 맨 위 고정 층에 화면 높이 그대로 열려 GNB까지 덮는다. 띄우지 않으면(기본) 놓인 자리에 그리므로 GNB 아래에 두는 것은 쓰는 화면이 정한다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "화면 전체를 덮는 고정 층 (portal일 때)"
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "export const LAYER_Z = 1000;"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-layer",
+              "quote": "본문 영역 안에서만 서로를 덮습니다. 상세 페이지 · 사이드 패널 · 노드 블록이 여기에 속합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "layout-layer",
+              "quote": "사이드 패널이 GNB 아래·커뮤니케이터 왼쪽에서 열리는 것처럼"
+            }
+          ],
+          "why": "정책은 사이드 패널을 본문 영역 안의 층(GNB 아래)에 두라는데, 지금 컴포넌트는 화면 위 레이어로 띄우면 팝업과 같은 맨 위 층에 화면 전체 높이로 열려 GNB까지 덮는다.",
+          "hint": "띄울 때 GNB 아래 자리에 붙이는 방법을 정하거나, 화면 안 자리에 놓아 쓰도록 안내한다."
+        }
+      ]
+    },
+    "snackbar": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "액션 없이 닫기만 둘 수 없음",
+          "nums": [
+            "1",
+            "1-5"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "닫기가 액션 영역 안에 있어, 액션 영역을 끄면 닫기도 함께 사라진다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Snackbar.tsx",
+              "quote": "후속 액션 영역 (버튼 + 닫기)"
+            },
+            {
+              "kind": "code",
+              "code": "components/Snackbar.tsx",
+              "quote": "액션 영역의 닫기"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "직접 닫는 수단입니다. 스낵바에는 모두 둡니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "Normal은 8초 후 저절로(× 로 미리 닫을 수 있습니다)"
+            }
+          ],
+          "why": "정책(UX 가이드)은 알림만 하는 스낵바에도 미리 닫는 닫기(×)를 두라는데, 지금 컴포넌트는 닫기가 액션 영역 안에 있어 액션 버튼 없이 닫기만 둘 수 없다. SB 스낵바 블록 디스크립션도 지금 컴포넌트처럼 알림만 스낵바에서 닫기를 숨긴다고 적는다.",
+          "hint": "닫기를 액션 영역과 따로 켜고 끄게 하고, SB 블록 디스크립션도 맞춘다."
+        },
+        {
+          "level": "check",
+          "topic": "보이는 시간 · 마우스 올림 멈춤 · 하나만 노출이 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "컴포넌트에 타이머가 없어 8초 뒤 닫기, 마우스를 올린 동안 멈춤, 새 알림으로 대체는 쓰는 화면이 만든다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "Normal은 8초 · Action은 정하지 않습니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "시간을 멈추고 유지합니다. 벗어나면 다시 셉니다"
+            },
+            {
+              "kind": "rule",
+              "code": "RESP-TOAST-17",
+              "quote": "여러 개를 겹쳐 쌓지 않습니다."
+            }
+          ],
+          "why": "정책은 알림만 스낵바를 8초 뒤 닫고 마우스를 올리면 시간을 멈추며 하나만 띄우라는데, 지금 컴포넌트는 모양만 그려 이를 화면마다 만들어야 한다.",
+          "hint": "토스트 · 스낵바를 띄우고 시간을 관리하는 공용 도구(큐)를 둘지 정한다."
+        }
+      ]
+    },
+    "steps": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "노드 상태 다섯 중 셋만 표시",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "단계 상태는 완료 · 지금 · 남은 단계 셋뿐이다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Steps.tsx",
+              "quote": "export type StepStatus = 'completed' | 'current' | 'upcoming';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "같은 색 체계를 HUD 스텝 닷과 노드 테두리가 공유합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "범례. 대기 · 진행중 · 편집중 · 완료 · 불가 5색."
+            },
+            {
+              "kind": "ux",
+              "code": "fd-color-policy",
+              "quote": "차단 메시지 · 스테퍼 Error"
+            }
+          ],
+          "why": "정책은 HUD 스텝 닷이 노드 상태 색 체계(대기 · 진행중 · 편집중 · 완료 · 불가)를 함께 쓰고 컬러 정책에도 스테퍼 Error가 있는데, 지금 컴포넌트는 완료 · 지금 · 남은 단계 셋뿐이라 편집중 · 불가(오류)를 보일 수 없다.",
+          "hint": "편집중 · 불가 상태를 단계 원에 더할지, 스텝 닷은 세 상태만 보이는 것으로 정책을 좁힐지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "단계가 넘칠 때 넘겨 보기 없음",
+          "nums": [
+            "1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "단계를 줄이지 않고 모두 한 줄로 늘어놓아, 단계가 많으면 그만큼 길어지고 넘겨 보는 기능이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Steps.tsx",
+              "quote": "style={{ display: 'inline-flex', alignItems: 'center', margin: 0, padding: 0, listStyle: 'none', ...style }}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "단계가 많아 스테퍼에 다 보이지 않으면 스테퍼 영역 안에서 넘겨 보게 하고"
+            },
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "지금 단계는 늘 보이게 하고, 단계가 바뀌면 지금 단계가 보이는 위치로 자동으로 옮깁니다."
+            }
+          ],
+          "why": "정책은 단계가 넘치면 스테퍼 영역 안에서 넘겨 보게 하고 지금 단계로 자동으로 옮기며 가려진 쪽을 표시하는데, 지금 컴포넌트에는 그 기능이 없다. 이 일을 Steps가 맡을지 HUD(Toolbar)가 맡을지는 정해지지 않았다(Toolbar에 conflict로 적음).",
+          "hint": "넘겨 보기(가로 스크롤 또는 좌우 이동 버튼)를 컴포넌트에 둘지, HUD(Toolbar)가 맡을지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "단계 이름 · 방향 · 이동 속성 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "가로 한 줄로 원과 선만 그리며, 단계 이름 · 세로 방향 · 눌러서 단계로 가는 동작이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Steps.tsx",
+              "quote": "단계마다 원(완료 체크 · 현재 번호 · 다음 번호)과 다음 단계로 잇는 선을 둔다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "glossary",
+              "quote": "라벨 노출 · 상태 표시 · 방향 · 이동 속성을 조합하며"
+            }
+          ],
+          "why": "용어사전은 스테퍼를 라벨 노출 · 상태 표시 · 방향 · 이동 속성을 조합하는 컴포넌트로 정의하는데, 지금 컴포넌트는 상태 표시만 있다.",
+          "hint": "Steps가 용어사전의 스테퍼와 같은 것인지, 라벨 · 방향 · 이동을 더할지 정한다."
+        }
+      ]
+    },
+    "tabs": {
+      "checked": "2026-12-24",
+      "items": []
+    },
+    "text-area": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "지우기 버튼 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "Text Area에는 값을 한 번에 지우는 버튼이 없고, 켤 속성도 없다."
+            },
+            {
+              "kind": "comp",
+              "code": "text-area",
+              "quote": "Text Area는 Clear Button이 없습니다(Clear Button은 Text Field·Search Field에만 있습니다)."
+            },
+            {
+              "kind": "comp",
+              "code": "text-area",
+              "quote": "컴포넌트에 삭제 아이콘이 아직 없습니다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-AREA-32",
+              "quote": "입력값이 있는 경우 삭제 아이콘을 제공합니다."
+            }
+          ],
+          "why": "정책(일반 입력 가이드의 Text Field · Text Area 기준)은 값이 있으면 삭제 아이콘을 제공하라고 하는데, Text Area 가이드 노트와 지금 컴포넌트는 지우기 버튼을 두지 않는다.",
+          "hint": "Text Area에도 지우기 버튼을 둘지, 정책에서 Text Area를 뺄지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "안내 문구에도 아이콘이 붙음",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필드는 도움말의 앞 아이콘을 끄지 않아, 오류가 아닌 안내 문구에도 아이콘이 붙고 쓰는 화면이 끌 방법도 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "showLeadingIcon = true"
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "<HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-AREA-18",
+              "quote": "Error이면 오류 색(color/fg/danger/strong)과 아이콘으로 오류 메시지를 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "오류 색 테두리 + 오류 링 + 아이콘 + 인라인 메시지"
+            }
+          ],
+          "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
+          "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Label.tsx",
+              "quote": "<span style={visuallyHidden}>(필수)</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-AREA-27",
+              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
+            }
+          ],
+          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
+          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "읽기 전용 · 비활성에서도 화면 낭독기에는 오류로 알림",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "읽기 전용 · 비활성이면 오류 테두리 · 문구 색은 숨기지만, 입력 요소의 오류 상태는 그대로 남아 화면 낭독기가 잘못된 값으로 읽는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/TextArea.tsx",
+              "quote": "aria-invalid={bad || undefined}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-AREA-21",
+              "quote": "Disabled·ReadOnly에서는 오류를 표시하지 않습니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-AREA-51",
+              "quote": "읽기 전용·비활성 필드에는 오류를 표시하지 않습니다."
+            }
+          ],
+          "why": "정책은 읽기 전용 · 비활성에서 오류를 표시하지 않는다고 하는데, 지금 컴포넌트는 보이는 표시만 숨기고 화면 낭독기에는 오류 상태를 그대로 알린다.",
+          "hint": "읽기 전용 · 비활성이면 입력 요소의 오류 상태도 함께 뺄지 정한다."
+        }
+      ]
+    },
+    "text-field": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "서버 확인 결과의 성공 문구 없음",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "도움말은 안내 · 오류 두 모양만 있어, 중복 확인처럼 서버에 확인한 결과를 성공 색 문구로 보일 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "state={helperError ? 'error' : 'default'}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "RESP-FORM-VALIDATION-13",
+              "quote": "서버에 확인해야 아는 항목에만 정상 표시를 두고, 값이 바뀌면 걷습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "성공 색 문구를 필드 아래에 둡니다"
+            }
+          ],
+          "why": "정책은 서버에 확인해야 아는 항목(중복 확인 등)은 결과를 성공 색 문구로 필드 아래에 두라고 하는데, 지금 컴포넌트의 도움말은 안내 · 오류 두 가지뿐이라 성공 표시를 할 수 없다.",
+          "hint": "도움말에 성공 상태를 더할지, 확인 결과를 다른 방식으로 보일지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "값이 있는 오류 칸에 오류 아이콘 없음",
+          "nums": [
+            "1-2-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "오류 아이콘은 입력 중이 아니고 지우기 버튼이 없을 때(대개 값이 빈 칸)만 보여, 값을 넣고 벗어난 칸에는 오류 테두리와 링만 남는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/TextField.tsx",
+              "quote": "const errorIcon = showErrorIcon && bad && (look === 'default' || look === 'hover') && !clear;"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-61",
+              "quote": "색과 테두리만으로 오류를 알리지 않습니다."
+            }
+          ],
+          "why": "정책은 색과 테두리만으로 오류를 알리지 말라고 하는데, 도움말 자리가 없는 그리드 인라인 편집에서 값이 틀린 칸은 아이콘 없이 테두리 색과 링만 보인다.",
+          "hint": "입력 완료 상태에서도 오류 아이콘을 보일지(지우기 버튼과 자리를 어떻게 나눌지 포함) 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "수정 바탕이 오류 테두리를 가림",
+          "nums": [
+            "1-2-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "수정 바탕을 켜면 오류여도 테두리를 수정 테두리로 그리고, 오류는 바깥 링으로만 보인다."
+            },
+            {
+              "kind": "code",
+              "code": "components/TextField.tsx",
+              "quote": "showModifiedFill ? tok('color-orange-300') : c.border"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-19",
+              "quote": "Error가 있으면 오류 테두리(color/border/danger/strong)가 다른 상태보다 우선합니다."
+            }
+          ],
+          "why": "정책은 오류 테두리가 다른 상태보다 우선한다고 하는데, 지금 컴포넌트는 수정 바탕을 켜면 오류 테두리 대신 수정 테두리를 그린다.",
+          "hint": "수정 바탕과 오류가 겹칠 때 어느 테두리를 우선할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "안내 문구에도 아이콘이 붙음",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필드는 도움말의 앞 아이콘을 끄지 않아, 오류가 아닌 안내 문구에도 아이콘이 붙고 쓰는 화면이 끌 방법도 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "showLeadingIcon = true"
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "<HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-21",
+              "quote": "Error이면 오류 색(color/fg/danger/strong)과 아이콘으로 오류 메시지를 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "오류 색 테두리 + 오류 링 + 아이콘 + 인라인 메시지"
+            }
+          ],
+          "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
+          "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Label.tsx",
+              "quote": "<span style={visuallyHidden}>(필수)</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-30",
+              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
+            }
+          ],
+          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
+          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "읽기 전용 · 비활성의 지우기 버튼",
+          "nums": [
+            "1-5"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "읽기 전용 · 비활성에서는 지우기 버튼을 보이지 않는다(Figma 변형도 같음)."
+            },
+            {
+              "kind": "code",
+              "code": "components/TextField.tsx",
+              "quote": "const clear = showClear && !!v && (look === 'focus' || look === 'entered' || look === 'hover');"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-02",
+              "quote": "ReadOnly·Disabled에서는 Clear Button을 비활성 색으로 표시합니다."
+            }
+          ],
+          "why": "정책의 앞 문장은 읽기 전용 · 비활성에서 지우기 버튼을 비활성 색으로 보이라고 하고 뒤 문장은 Focus · Filled에서만 보이라고 하는데, 지금 컴포넌트는 뒤 문장을 따라 숨긴다.",
+          "hint": "읽기 전용 · 비활성에서 숨길지, 비활성으로 보일지 정책 문구를 하나로 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "읽기 전용 · 비활성에서도 화면 낭독기에는 오류로 알림",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "읽기 전용 · 비활성이면 오류 테두리 · 문구 색은 숨기지만, 입력 요소의 오류 상태는 그대로 남아 화면 낭독기가 잘못된 값으로 읽는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/TextField.tsx",
+              "quote": "aria-invalid={bad || undefined}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-24",
+              "quote": "Disabled·ReadOnly에서는 오류를 표시하지 않습니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-TEXT-FIELD-59",
+              "quote": "읽기 전용·비활성 필드에는 오류를 표시하지 않습니다."
+            }
+          ],
+          "why": "정책은 읽기 전용 · 비활성에서 오류를 표시하지 않는다고 하는데, 지금 컴포넌트는 보이는 표시만 숨기고 화면 낭독기에는 오류 상태를 그대로 알린다.",
+          "hint": "읽기 전용 · 비활성이면 입력 요소의 오류 상태도 함께 뺄지 정한다."
+        }
+      ]
+    },
+    "toast": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "보이는 시간 · 마우스 올림 멈춤 · 하나만 노출이 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "컴포넌트에 타이머가 없어 4초 뒤 사라짐, 마우스를 올린 동안 멈춤, 새 알림으로 대체는 쓰는 화면이 만든다."
+            },
+            {
+              "kind": "comp",
+              "code": "toast",
+              "quote": "보이는 시간과 위치(화면 아래 가운데 등)는 쓰는 화면이 정합니다. 컴포넌트는 모양만 그립니다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "4초 후 저절로"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "시간을 멈추고 유지합니다. 벗어나면 다시 셉니다"
+            },
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "하나만 띄웁니다. 새 알림이 직전 것을 대체합니다"
+            },
+            {
+              "kind": "rule",
+              "code": "RESP-TOAST-17",
+              "quote": "여러 개를 겹쳐 쌓지 않습니다."
+            }
+          ],
+          "why": "정책은 4초 뒤 사라지고 마우스를 올리면 시간을 멈추며 새 알림이 직전 것을 대체하라는데, 지금 컴포넌트는 모양만 그려 시간 · 멈춤 · 대체를 화면마다 만들어야 한다.",
+          "hint": "토스트를 띄우고 시간을 관리하는 공용 도구(큐)를 둘지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "폭: UX 가이드와 SB 블록이 갈림",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "폭이 문구 길이만큼 늘어나고 줄을 바꾸지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Toast.tsx",
+              "quote": "color: tok('toast-color-fg-default'), whiteSpace: 'nowrap'"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "문구 길이에 따라 늘어나지 않습니다"
+            }
+          ],
+          "why": "정책은 UX 가이드(폭이 문구 길이에 따라 늘어나지 않음)와 SB 토스트 블록 디스크립션(가로 폭은 문구 길이에 따라 다름)으로 갈리는데, 지금 컴포넌트는 SB 블록대로 문구만큼 늘어난다.",
+          "hint": "어느 쪽을 따를지 정하고 SB 블록이나 컴포넌트를 맞춘다."
+        }
+      ]
+    },
+    "toolbar": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "줌 −/+ · 맞춤 버튼 없음",
+          "nums": [
+            "1-5"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "배율은 목록에서 고르는 칸 하나로만 바꾸며, 한 단계씩 확대 · 축소하는 −/+ 버튼과 맞춤 버튼이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Toolbar.tsx",
+              "quote": "const ZOOMS = ['50%', '75%', '100%', '110%', '125%', '150%', '200%'];"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "HUD. 모드 토글(전체보기 ↔ 진행) · 스텝 닷 · 진행 카운트 · 줌(−/+/맞춤/손 도구)."
+            },
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "−/+ 버튼으로 단계적 확대·축소"
+            }
+          ],
+          "why": "정책은 HUD 줌을 −/+ 버튼(단계적 확대 · 축소)과 맞춤(기본 배율 복귀 + 지금 노드 재포커스), 손 도구로 두는데, 지금 컴포넌트는 손 도구 말고는 배율 목록만 있다.",
+          "hint": "−/+ · 맞춤 버튼을 더할지, 배율 목록을 정책에 인정할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "모드 토글이 오른쪽의 일반 버튼",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "전체보기 · 진행 전환 자리에 지금 모드를 보이지 않는 일반 버튼(기본 글 전체뷰)을 보기 도구 쪽(오른쪽)에 둔다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Toolbar.tsx",
+              "quote": "<Button type=\"square\" appearance=\"base\" size=\"medium\" label={viewLabel} onClick={onViewClick} data-part=\"viewButton\" />"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "왼쪽부터 모드 토글 · 스테퍼 · 진행 카운트 · 줌 컨트롤이 한 줄에 놓입니다."
+            }
+          ],
+          "why": "정책은 HUD 맨 왼쪽에 전체보기 ↔ 진행 모드 토글을 두는데, 지금 컴포넌트는 오른쪽에 켜짐 상태가 없는 버튼을 두어 지금 모드가 보이지 않는다.",
+          "hint": "모드 토글(지금 모드 표시)을 왼쪽에 둘지, 지금 버튼 방식을 정책에 맞출지 정한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "단계가 많으면 HUD 폭이 늘어남",
+          "nums": [
+            "1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "단계를 모두 한 줄로 늘어놓아 단계가 많을수록 막대가 길어지고 뒤쪽 보기 도구도 밀린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Toolbar.tsx",
+              "quote": "<Steps total={Number(totalSteps) || 1} current={Number(currentStep) || 1} />"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "layout-node",
+              "quote": "단계 수에 따라 HUD의 크기와 주변 요소의 위치를 바꾸지 않습니다."
+            }
+          ],
+          "why": "정책은 단계가 많아도 HUD 크기와 주변 요소 위치를 바꾸지 않고 스테퍼 영역 안에서 넘겨 보게 하는데, 지금 컴포넌트는 단계 수만큼 막대가 늘어난다.",
+          "hint": "스테퍼 영역 폭을 정하고 넘겨 보기를 둘지 정한다 (Steps의 넘겨 보기와 함께)."
+        }
+      ]
+    },
+    "viewer-modal": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "기본이 놓인 자리 그리기 (화면 가운데 · 딤은 띄울 때만)",
+          "nums": [
+            "1",
+            "1-9"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "띄우기를 켜지 않으면(기본) 놓인 자리에 그려 화면 가운데에 오지 않고, 딤도 켤 때만 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "parts/Layer.tsx",
+              "quote": "(기본 false = 제자리)"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-VIEWER-MODAL-01",
+              "quote": "Modal은 화면(Viewport) 기준 가로 세로 중앙에 정렬됩니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-VIEWER-MODAL-02",
+              "quote": "Modal이 열리면 배경 콘텐츠 위에 반투명 영역을 표시해 기존 화면을 조작할 수 없게 합니다."
+            }
+          ],
+          "why": "정책은 화면 기준 가운데 정렬과 딤인데, 지금 컴포넌트는 기본이 놓인 자리 그리기라 화면 위 레이어로 띄우기를 켜야 정책대로 된다.",
+          "hint": "실제 화면에서는 띄우기를 켜서 쓴다고 정하거나, 기본값을 바꿀지 정한다."
+        }
+      ]
+    },
+    "label": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "필수 별표와 필수 바탕을 함께 씀",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 표시로 별표를 붙이며, 입력 필드 안에서는 필수 항목이면 별표가 자동으로 붙는다(Select만 기본 숨김)."
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "showRequired={p.showRequired ?? p.importance === 'required'}"
+            },
+            {
+              "kind": "code",
+              "code": "components/Select.tsx",
+              "quote": "/** 라벨 필수 별표 (Figma Select는 required 변형에서도 Label › showRequired를 꺼 두었다) */"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-LABEL-16",
+              "quote": "필수 항목은 컨트롤 배경(required 스타일)으로 표시하고, ReadOnly·Disabled 필드는 제외합니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-LABEL-17",
+              "quote": "일반 폼은 컨트롤 배경 + 폼 오른쪽 위 범례로 바탕색이 필수라는 뜻을 알립니다."
+            }
+          ],
+          "why": "정책은 필수를 컨트롤 배경(과 범례)으로 표시한다고만 하는데, 지금 컴포넌트는 별표도 함께 붙이고 필드마다 기본이 달라(Select만 숨김) 어느 쪽이 기준인지 갈린다.",
+          "hint": "별표를 필수 표시로 함께 쓸지, 바탕만 쓸지 정하고 필드들의 기본을 하나로 맞춰야 한다."
+        }
+      ]
+    },
+    "search-field": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "자동완성 후보 목록 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "입력하는 동안 후보를 보여 주는 목록이 없고, 값이 바뀔 때와 검색을 실행할 때만 쓰는 화면에 알린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/SearchField.tsx",
+              "quote": "onSearch?: (value: string) => void;"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "Search Field에 입력하는 동안 후보를 아래에 표시하여 고르게 합니다."
+            },
+            {
+              "kind": "rule",
+              "code": "UI-COMP-INPUT-05",
+              "quote": "자동완성에서는 검색 이력에 따라 추천 검색어와 최근 검색어를 갈라 표시합니다."
+            }
+          ],
+          "why": "정책은 Search Field에 입력하는 동안 추천 · 최근 검색어 후보를 아래에 보여 고르게 하는 자동완성을 두는데, 지금 컴포넌트에는 후보 목록이 없어 쓰는 화면이 따로 만들어야 한다.",
+          "hint": "자동완성을 Search Field 안에 넣을지, 별도 컴포넌트로 둘지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "안내 문구에도 아이콘이 붙음",
+          "nums": [
+            "1-7"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필드는 도움말의 앞 아이콘을 끄지 않아, 오류가 아닌 안내 문구에도 아이콘이 붙고 쓰는 화면이 끌 방법도 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/HelperText.tsx",
+              "quote": "showLeadingIcon = true"
+            },
+            {
+              "kind": "code",
+              "code": "field.tsx",
+              "quote": "<HelperText id={`${p.id}-help`} state={helperError ? 'error' : 'default'} message={p.helperText}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-SEARCH-FIELD-18",
+              "quote": "Error이면 오류 색과 아이콘으로 오류 메시지를 표시합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-form-validation",
+              "quote": "오류 색 테두리 + 오류 링 + 아이콘 + 인라인 메시지"
+            }
+          ],
+          "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
+          "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Label.tsx",
+              "quote": "<span style={visuallyHidden}>(필수)</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-SEARCH-FIELD-08",
+              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로 개발에서 aria-required=\"true\"를 함께 적용합니다."
+            }
+          ],
+          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
+          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "읽기 전용 · 비활성에서도 화면 낭독기에는 오류로 알림",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "읽기 전용 · 비활성이면 오류 테두리 · 문구 색은 숨기지만, 입력 요소의 오류 상태는 그대로 남아 화면 낭독기가 잘못된 값으로 읽는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/SearchField.tsx",
+              "quote": "aria-invalid={bad || undefined}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-SEARCH-FIELD-16",
+              "quote": "Disabled·ReadOnly 상태에서는 오류를 표시하지 않습니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-SEARCH-FIELD-34",
+              "quote": "읽기 전용·비활성 필드에는 오류를 표시하지 않습니다."
+            }
+          ],
+          "why": "정책은 읽기 전용 · 비활성에서 오류를 표시하지 않는다고 하는데, 지금 컴포넌트는 보이는 표시만 숨기고 화면 낭독기에는 오류 상태를 그대로 알린다.",
+          "hint": "읽기 전용 · 비활성이면 입력 요소의 오류 상태도 함께 뺄지 정한다."
+        }
+      ]
+    },
+    "progress-bar": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "Label · 수치 · 상태 문구 자리 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "막대만 그리며, 작업 이름 · 진행률 수치 · 상태 문구는 컴포넌트에 없어 쓰는 화면이 따로 둔다."
+            },
+            {
+              "kind": "code",
+              "code": "components/ProgressBar.tsx",
+              "quote": "// ProgressBar: 작업 진행률을 가로 막대로 보여 준다. 트랙 위에 진행률만큼 채움 막대(indicator)가 찬다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-PROGRESS-BAR-01",
+              "quote": "막대 위 왼쪽에 한 줄로 두며, 작업 이름을 씁니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-PROGRESS-BAR-03",
+              "quote": "완료·오류·멈춤 상태에서는 수치 대신 “완료”, “실패”, “멈춤”으로 씁니다."
+            }
+          ],
+          "why": "정책은 Label(작업 이름) · Progress(수치) · Status Text(완료 · 실패 · 멈춤)를 막대의 부품으로 정하는데, 지금 컴포넌트에는 이 자리가 없어 화면마다 따로 조립해야 한다.",
+          "hint": "세 부품을 컴포넌트에 더할지, 화면 조립으로 두고 정책에서 부품을 뺄지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "비활성 상태 대신 멈춤",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "상태는 진행 중 · 완료 · 오류 · 멈춤 넷이며, 비활성 상태는 따로 없고 멈춤이 비활성 색을 쓴다."
+            },
+            {
+              "kind": "code",
+              "code": "components/ProgressBar.tsx",
+              "quote": "export type ProgressBarStatus = 'default' | 'error' | 'completed' | 'stopped';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "진행 중 · 완료 · 오류 · 비활성 네 가지를 구분합니다."
+            }
+          ],
+          "why": "UX 가이드는 진행 중 · 완료 · 오류 · 비활성 네 상태를 구분하는데, 컴포넌트는 비활성 대신 사용자가 멈춘 상태(stopped)를 둔다.",
+          "hint": "가이드의 비활성을 멈춤으로 볼지, 비활성을 따로 둘지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "기본 길이가 영역을 채우지 않음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "길이를 넘기지 않으면 놓인 영역과 관계없이 Figma 기준 길이(160)로 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/ProgressBar.tsx",
+              "quote": "width = `calc(${tok('size-40')} * 4)`"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-PROGRESS-BAR-04",
+              "quote": "너비: 놓이는 영역을 채웁니다(Width 160 기준, Flexible)."
+            }
+          ],
+          "why": "정책은 진행 막대가 놓이는 영역을 채우는데, 지금 컴포넌트는 길이를 따로 주지 않으면 기준 길이에 머문다.",
+          "hint": "기본 길이를 영역 채움으로 바꿀지, 쓰는 화면이 늘 길이를 주게 할지 정한다."
+        }
+      ]
+    },
+    "skeleton": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "하이라이트 모션 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "한 가지 바탕색으로 자리만 채우며, 하이라이트가 지나가는 움직임이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Skeleton.tsx",
+              "quote": "background: tok('skeleton-color-bg-default'),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "하이라이트가 한 방향으로 일정한 속도로 지나가게 하여 로딩 중임을 알립니다."
+            }
+          ],
+          "why": "정책은 스켈레톤 안에 하이라이트가 한 방향으로 지나가게 해 로딩 중임을 알리고 짧은 로딩에서는 생략하는데, 지금 컴포넌트에는 움직임이 없다.",
+          "hint": "하이라이트 모션을 더할지와 짧은 로딩에서 생략할 기준을 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "Text · Graph 모양 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "모양은 사각 · 원 · 알약 셋뿐이고, 글 줄은 사각으로 대신한다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Skeleton.tsx",
+              "quote": "export type SkeletonShape = 'rectangle' | 'circle' | 'capsule';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "원형 요소는 Circle, 이미지는 Rectangle, 텍스트는 Text, 라벨과 태그는 Capsule, 그래프는 Graph 를 사용합니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-SKELETON-01",
+              "quote": "Rectangle, Circle, Capsule과 Divider를 조합해 실제 콘텐츠의 UI를 표현합니다."
+            }
+          ],
+          "why": "UX 가이드는 텍스트용 Text와 그래프용 Graph 모양까지 다섯 가지를 쓰는데, 컴포넌트 정책과 코드는 Rectangle · Circle · Capsule 셋만 둔다.",
+          "hint": "Text · Graph 모양을 더할지, 사각으로 대신하는 것으로 가이드를 맞출지 정한다."
+        }
+      ]
+    },
+    "stripe": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "삭제형이 기본으로 사라지지 않음",
+          "nums": [
+            "1",
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "닫기 버튼을 꺼도 사라지는 시간을 따로 넘기지 않으면 저절로 사라지지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Stripe.tsx",
+              "quote": "DS 기준 4000. 비우면 사라지지 않는다"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-STRIPE-03",
+              "quote": "끄면 삭제형(4초 후 사라짐)입니다."
+            }
+          ],
+          "why": "정책은 닫기 버튼이 없는 삭제형이 4초 뒤 사라지는데, 지금 컴포넌트는 시간을 넘기지 않으면 계속 남는다(문서 미리보기용 기본값).",
+          "hint": "삭제형의 기본 시간을 4초로 둘지, 쓰는 화면이 늘 시간을 넘기게 할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "사전 경고 색: attention · warning 엇갈림",
+          "nums": [
+            "1",
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "상태가 넷(안내 · 사전 경고 · 확인 필요 · 오류/차단)이며, 사전 경고는 확인 필요(warning)와 다른 attention으로 따로 둔다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Stripe.tsx",
+              "quote": "attention 사전 경고 · warning 확인 필요"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "오류 · 차단(danger) → 사전 경고 · 확인 필요(warning) → 안내 · 진행(info) 순입니다."
+            },
+            {
+              "kind": "ux",
+              "code": "resp-toast",
+              "quote": "점검 예정 → 사전 경고 warning"
+            },
+            {
+              "kind": "policy",
+              "code": "UX-STRIPE-02",
+              "quote": "danger → warning → attention → info 순으로 먼저 표시합니다."
+            }
+          ],
+          "why": "토스트 · 스낵바 가이드는 사전 경고와 확인 필요를 함께 warning으로 보고 세 단계로 순서를 정하는데, 컴포넌트 정책과 코드는 사전 경고를 attention으로 따로 두어 네 단계다.",
+          "hint": "사전 경고(점검 예고 등)를 attention과 warning 중 어느 쪽으로 띄울지 정하고 두 정책을 맞춘다."
+        }
+      ]
+    },
+    "scrollbar": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "기본 길이가 영역을 채우지 않음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "길이를 넘기지 않으면 영역 길이와 관계없이 Figma 기준 길이(200)로 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Scrollbar.tsx",
+              "quote": "const DEFAULT_LENGTH = `calc(${tok('size-40')} * 5)`;"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-SCROLLBAR-03",
+              "quote": "Track은 영역 길이를 채우고(100%)"
+            }
+          ],
+          "why": "정책은 길(Track)이 영역 길이를 채우는데, 지금 컴포넌트는 길이를 따로 주지 않으면 기준 길이에 머문다.",
+          "hint": "기본 길이를 영역 채움으로 바꿀지, 쓰는 화면이 늘 길이를 주게 할지 정한다."
+        }
+      ]
+    },
+    "table-header": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "정보 버튼이 마우스 올림으로 설명을 열지 않음",
+          "nums": [
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "정보 버튼은 누름만 알리며, 마우스를 올려도 아무 일이 없고 툴팁도 컴포넌트가 그리지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/TableHeader.tsx",
+              "quote": "{showInfo ? <Button data-part=\"infoButton\" type=\"iconPlain\" size=\"small\" icon=\"line/info\" label=\"설명\" onClick={onInfo} /> : null}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-table",
+              "quote": "제목이나 값만으로 뜻이 전달되지 않을 때 아이콘을 붙이고, 아이콘에 마우스를 올리면 설명을 띄웁니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-TABLE-HEADER-04",
+              "quote": "필요할 때만 확인하면 되는 상세 설명을 Tooltip으로 제공합니다."
+            }
+          ],
+          "why": "정책은 헤더의 정보 아이콘에 마우스를 올리면 툴팁으로 설명을 띄우는데, 지금 컴포넌트는 눌렀을 때 알리기만 하고 마우스 올림 · 포커스로 여는 연결도, 툴팁도 없다.",
+          "hint": "정보 버튼에 툴팁(마우스 올림 · 포커스로 열기)을 넣을지, 누름으로 여는 지금 방식을 정책에 더할지 정한다."
+        }
+      ]
+    },
+    "table-cell": {
+      "checked": "2026-12-24",
+      "items": []
+    },
+    "grid-header": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "정렬 방향 표시 없음",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "정렬 버튼은 방향이 없는 아이콘 하나로 늘 같고, 오름차순 · 내림차순 중 지금 방향을 보일 방법이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/GridHeader.tsx",
+              "quote": "{showSort ? <Button data-part=\"sortButton\" type=\"iconPlain\" size=\"small\" icon=\"line/sort\" label=\"정렬\" onClick={onSort} /> : null}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "UI-COMP-TABLE-01",
+              "quote": "정렬된 열에 방향 표시를 남겨 지금 기준을 알립니다."
+            }
+          ],
+          "why": "정책은 정렬된 열에 방향 표시를 남겨 지금 기준을 알리는데, 지금 컴포넌트에는 정렬 방향 상태가 없어 머리 칸에서 방향을 보일 수 없다.",
+          "hint": "정렬 방향(없음 · 오름차순 · 내림차순)을 받아 아이콘을 바꿀지 정한다 (Figma 정렬 버튼의 방향 값과 맞춤)."
+        },
+        {
+          "level": "check",
+          "topic": "열 제목 누름 정렬 · 흐린 미리 보기 없음",
+          "nums": [
+            "1-1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "제목 글자를 눌러서는 정렬하지 않고 따로 둔 정렬 버튼만 정렬을 알리며, 마우스를 올렸을 때 흐린 방향 표시도 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/GridHeader.tsx",
+              "quote": "<span data-part=\"label\" style={{ ...textStyle('font-label-14-600'), color: tok('table-header-color-fg-default'), whiteSpace: 'nowrap' }}>{label}</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-table",
+              "quote": "열 제목을 눌러 정렬합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-table",
+              "quote": "정렬할 수 있는 열은 마우스를 올렸을 때 흐린 방향 표시가 미리 나타납니다."
+            }
+          ],
+          "why": "정책은 열 제목을 눌러 정렬하고 마우스를 올리면 흐린 방향 표시로 정렬되는 열임을 미리 알리는데, 지금 컴포넌트는 늘 보이는 정렬 버튼을 눌러야만 정렬한다.",
+          "hint": "제목 누름 정렬과 미리 보기 표시를 더할지, 늘 보이는 정렬 버튼 방식을 정책에 맞출지 정한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "정보 버튼이 마우스 올림으로 설명을 열지 않음",
+          "nums": [
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "정보 버튼은 누름만 알리며, 마우스를 올려도 아무 일이 없고 툴팁도 컴포넌트가 그리지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/GridHeader.tsx",
+              "quote": "{showInfo ? <Button data-part=\"infoButton\" type=\"iconPlain\" size=\"small\" icon=\"line/info\" label=\"설명\" onClick={onInfo} /> : null}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-table",
+              "quote": "제목이나 값만으로 뜻이 전달되지 않을 때 아이콘을 붙이고, 아이콘에 마우스를 올리면 설명을 띄웁니다."
+            }
+          ],
+          "why": "정책은 열 제목 옆 아이콘에 마우스를 올리면 설명을 띄우는데, 지금 컴포넌트는 눌렀을 때 알리기만 하고 마우스 올림 · 포커스로 여는 연결도, 툴팁도 없다.",
+          "hint": "TableHeader의 정보 버튼과 함께, 툴팁을 마우스 올림 · 포커스로 열지 정한다."
+        }
+      ]
+    },
+    "grid-cell": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "올림 표시가 칸 하나에만 생김",
+          "nums": [
+            "1",
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "포인터를 올린 칸 하나만 바탕이 바뀌고, 같은 행의 다른 칸은 그대로다."
+            },
+            {
+              "kind": "code",
+              "code": "components/GridCell.tsx",
+              "quote": "const look: GridState = !basic ? 'default' : state !== 'default' ? state : it.hover ? 'hover' : 'default';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "GRID-BASIC-BEHAVIOR-04",
+              "quote": "행 hover로 현재 보는 행을 표시하고"
+            },
+            {
+              "kind": "ux",
+              "code": "grid-basic-behavior",
+              "quote": "고정열·스크롤열로 나뉜 경우 양쪽의 같은 행을 함께 하이라이트합니다."
+            }
+          ],
+          "why": "정책은 포인터를 올리면 행 전체(고정 열 · 스크롤 열 양쪽)를 함께 표시하는데, 지금 컴포넌트는 스스로는 올린 칸만 바꾸므로 행 표시는 쓰는 화면이 모든 칸에 상태를 넘겨야 한다.",
+          "hint": "행 올림을 행 묶음이 맡을지, 칸마다 스스로 바꾸는 지금 동작을 둘지 정한다."
+        }
+      ]
+    },
+    "grid-row-header": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "올림 표시가 칸 하나에만 생김",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "포인터를 올린 행 머리 칸 하나만 바탕이 바뀌고, 같은 행의 값 칸은 그대로다."
+            },
+            {
+              "kind": "code",
+              "code": "components/GridRowHeader.tsx",
+              "quote": "const look: GridState = summary ? 'default' : state !== 'default' ? state : it.hover ? 'hover' : 'default';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "rule",
+              "code": "GRID-BASIC-BEHAVIOR-04",
+              "quote": "행 hover로 현재 보는 행을 표시하고"
+            },
+            {
+              "kind": "ux",
+              "code": "grid-basic-behavior",
+              "quote": "고정열·스크롤열로 나뉜 경우 양쪽의 같은 행을 함께 하이라이트합니다."
+            }
+          ],
+          "why": "정책은 포인터를 올리면 행 전체(고정 열 · 스크롤 열 양쪽)를 함께 표시하는데, 지금 컴포넌트는 스스로는 올린 칸만 바꾸므로 행 표시는 쓰는 화면이 모든 칸에 상태를 넘겨야 한다.",
+          "hint": "GridCell과 함께, 행 올림을 행 묶음이 맡을지 칸마다 스스로 바꾸는 지금 동작을 둘지 정한다."
+        }
+      ]
+    },
+    "filter-chip": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "단일 선택에서 선택을 비울 수 있음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "칩은 누를 때마다 선택 · 해제를 오가므로, 고른 칩을 다시 누르면 선택이 비고 하나만 선택되게 묶는 기능도 없다(화면이 값을 제어해야 지킬 수 있다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/FilterChip.tsx",
+              "quote": "const next: FilterChipSelection = on ? 'unselected' : 'selected';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "선택을 비운 상태를 두지 않고 항상 하나가 선택되어 있게 합니다."
+            }
+          ],
+          "why": "정책은 단일 선택 패싯 칩이 항상 하나가 선택되어 있게 하라고 하는데, 지금 컴포넌트는 기본으로 다시 누르면 해제되어 화면이 따로 막아야 한다.",
+          "hint": "단일 선택용 칩 묶음(그룹)을 둘지, 화면 처리 규칙으로 둘지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "상태 색 선택 없음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "선택한 칩은 늘 브랜드 계열 색으로만 그리고, 상태 색(예: 경고 · 완료)을 고를 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/FilterChip.tsx",
+              "quote": "const pre = filled ? 'chip-filter-filled-selected' : on ? 'chip-filter-selected' : 'chip-filter';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "옵션이 상태를 가리키는 경우 활성색에 그 상태 색을 사용합니다."
+            }
+          ],
+          "why": "정책은 상태를 가리키는 옵션이면 활성색에 그 상태 색을 쓰라고 하는데, 지금 컴포넌트는 선택 색이 하나뿐이다.",
+          "hint": "상태 색 변형(어떤 상태 색을 둘지)을 넣을지 정해야 한다."
+        }
+      ]
+    },
+    "remove-chip": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "개수가 기본으로 켜져 있음",
+          "nums": [
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "개수를 기본으로 보이며, 받은 글자를 그대로 그린다(세 자리 넘는 수를 줄이는 것은 쓰는 화면이 한다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/RemoveChip.tsx",
+              "quote": "showCount = true"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "삭제 아이콘을 제공하여 담긴 조건을 하나씩 해제합니다. 수치는 필요한 경우에만 함께 표시합니다."
+            }
+          ],
+          "why": "정책은 삭제 칩의 개수를 필요한 경우에만 함께 보이라는데, 지금 컴포넌트는 개수가 기본으로 켜져 있다.",
+          "hint": "개수 기본값을 끌지 정한다."
+        }
+      ]
+    },
+    "lookup-field": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "자동완성 입력 없음",
+          "nums": [
+            "1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "값 칸은 읽기 전용이라 글자를 입력할 수 없고, 누르거나 Enter · Space를 누르면 찾기 팝업 열기만 부른다(입력한 검색어를 넘기지 않음)."
+            },
+            {
+              "kind": "code",
+              "code": "components/LookupField.tsx",
+              "quote": "값은 직접 입력하지 않고, 오른쪽 검색 버튼 · 칸 클릭 · Enter로 검색 창을 연다(onSearch)."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-LOOKUP-FIELD-01",
+              "quote": "자동완성과 ‘찾기’ 버튼을 함께 두는 기본형을 씁니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-LOOKUP-FIELD-07",
+              "quote": "위 · 아래 방향키로 후보를 옮기고 Enter로 고릅니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-LOOKUP-FIELD-12",
+              "quote": "팝업 안에서는 ‘찾기’ 버튼 없는 자동완성형만 쓰고"
+            }
+          ],
+          "why": "정책은 코드 · 명칭을 입력해 자동완성 후보에서 고르는 것을 기본형으로 하고 팝업 안에서는 자동완성형만 쓰라고 하는데, 지금 컴포넌트는 입력이 안 되는 값 칸과 찾기 버튼만 있어 자동완성형을 만들 수 없다.",
+          "hint": "자동완성(입력 · 후보 목록 · 방향키 · Esc · 더 찾기)을 이 컴포넌트에 넣을지, 별도 컴포넌트로 둘지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "다중 선택(칩) 없음",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "값은 글 하나로만 받아 한 줄로 보이며, 여러 값을 칩으로 보이거나 칩마다 지우는 기능이 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/LookupField.tsx",
+              "quote": "/** 고른 값 (검색 창에서 받은 값을 넣는다) */"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-LOOKUP-FIELD-15",
+              "quote": "고른 값을 칩으로 표시하고 칩마다 삭제 아이콘을 둡니다."
+            }
+          ],
+          "why": "정책은 다중 선택일 때 고른 값을 칩으로 보이고 칩마다 지울 수 있게 하라고 하는데, 지금 컴포넌트는 값 하나만 글로 보인다.",
+          "hint": "다중 선택형(칩 · +N 요약 · 고른 수 표시)을 이 컴포넌트에서 지원할지 정해야 한다."
+        }
+      ]
+    },
+    "badge": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "색이 다섯 키를 넘고 기본이 강조색",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "다섯 키 밖의 확인 필요(attention) · 강조(highlight)까지 7색을 두고, 기본은 강조다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Badge.tsx",
+              "quote": "export type BadgeTone = 'highlight' | 'info' | 'success' | 'danger' | 'warning' | 'attention' | 'neutral';"
+            },
+            {
+              "kind": "code",
+              "code": "components/Badge.tsx",
+              "quote": "tone = 'highlight'"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-BADGE-01",
+              "quote": "Tone은 Highlight·Info·Success·Danger·Warning·Attention·Neutral"
+            },
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-01",
+              "quote": "색은 다섯 키 안에서 고릅니다."
+            },
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-09",
+              "quote": "주황 · 강조 색 · 범례 색처럼 키가 아닌 이름으로 색을 지정하지 않습니다."
+            }
+          ],
+          "why": "정책은 컴포넌트 정책(7색)과 색 정책(다섯 키 안에서 고르고 강조 색 같은 이름은 쓰지 않음)으로 갈리는데, 지금 컴포넌트는 7색을 두고 기본이 강조다.",
+          "hint": "확인 필요 · 강조 색을 남길지와 기본 색을 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "강한 대비 바탕의 상태(Status) 배지가 없음",
+          "nums": [
+            "1",
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "글자 배지는 옅은 바탕뿐이고, 채운 바탕은 숫자 · 알림 배지에만 있다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Badge.tsx",
+              "quote": "background: tok(`badge-basic-${tone}-color-bg-default`),"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "강한 대비의 배경색으로 중요하게 인지해야 할 요소에 사용합니다."
+            }
+          ],
+          "why": "정책(피드백 가이드)은 중요하게 알아야 할 요소에 강한 대비 바탕의 Status 배지를 쓰라는데, 지금 컴포넌트에는 채운 바탕의 글자 배지가 없다.",
+          "hint": "Status 배지를 더할지, 가이드에서 뺄지 정한다."
+        }
+      ]
+    },
+    "tag": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "분류 표시에 상태 색 · 강조 색을 씀 (기본도 강조색)",
+          "nums": [
+            "1",
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "분류 태그 색으로 정보 · 성공 · 위험 · 강조 · 중립을 고르게 하고, 기본은 강조(highlight)다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Tag.tsx",
+              "quote": "export type TagTone = 'highlight' | 'info' | 'success' | 'danger' | 'neutral';"
+            },
+            {
+              "kind": "code",
+              "code": "components/Tag.tsx",
+              "quote": "tone = 'highlight'"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TAG-05",
+              "quote": "구분값마다 하나의 Tone을 정해 일관되게 사용합니다."
+            },
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-07",
+              "quote": "분류에 상태 키를 쓰지 않습니다."
+            },
+            {
+              "kind": "rule",
+              "code": "FD-COLOR-POLICY-09",
+              "quote": "주황 · 강조 색 · 범례 색처럼 키가 아닌 이름으로 색을 지정하지 않습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "fd-color-policy",
+              "quote": "상품 · 마케팅처럼 종류를 나누는 표시에 색을 입히면 상태로 읽힙니다."
+            }
+          ],
+          "why": "정책은 컴포넌트 정책(구분값마다 색을 정해 씀)과 색 정책(분류에 상태 키 · 강조 색을 쓰지 않음, 분류 태그는 중립)으로 갈리는데, 지금 컴포넌트는 분류 태그에 상태 색과 강조 색을 쓰고 기본이 강조다.",
+          "hint": "분류 태그 색 기준(중립만 쓸지)과 기본 색을 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "피드백 가이드의 주의(Caution) 태그 색이 없음",
+          "nums": [
+            "1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "주의(warning) 색이 없어 피드백 가이드의 Caution 태그를 만들 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Tag.tsx",
+              "quote": "export type TagTone = 'highlight' | 'info' | 'success' | 'danger' | 'neutral';"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "사용자의 확인이 필요하거나 주의가 요구되는 정보를 표시합니다."
+            }
+          ],
+          "why": "정책(피드백 가이드)은 확인 · 주의가 필요한 정보를 표시하는 Caution 태그를 두는데, 지금 컴포넌트에는 주의 색이 없다.",
+          "hint": "색 정책(분류에 상태 키 금지)과 함께 보고 Caution 태그를 둘지 정한다."
+        }
+      ]
+    },
+    "accordion": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "헤더에 스위치 · 체크박스 자리 없음",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "헤더 전체가 하나의 버튼이라 그 안에는 제목 · 배지 · 펼침 표시만 있고, 스위치 · 체크박스 같은 조작 요소를 둘 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Accordion.tsx",
+              "quote": "머리는 실제 <button aria-expanded>다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-container",
+              "quote": "토글 스위치 · 체크박스 같은 조작 요소를 둘 수 있습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-container",
+              "quote": "헤더 안의 스위치 · 체크박스 같은 조작 요소는 그 요소만 동작합니다."
+            }
+          ],
+          "why": "정책은 헤더를 기능 · 텍스트 · 정보 순서로 두고 기능 자리에 스위치 · 체크박스를 둘 수 있게 하는데, 지금 컴포넌트는 헤더가 버튼 하나라 조작 요소 자리가 없다.",
+          "hint": "헤더 앞에 기능 자리(버튼 밖 조작 요소)를 더할지 정한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "배지 상태 색을 고를 수 없음",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "배지는 강조 색 한 가지로 고정되어, 완료 · 확인 필요 · 필수 같은 상태별 색을 고를 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Accordion.tsx",
+              "quote": "<Badge type=\"basic\" tone=\"highlight\" label={badgeLabel} />"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-container",
+              "quote": "묶음의 상태를 배지로 표시할 수 있습니다. (예. ‘완료’ · ‘확인 필요’ · ‘필수’) 상태 색은"
+            }
+          ],
+          "why": "정책은 헤더 배지로 묶음의 상태를 보이고 상태 색은 컬러 정책에서 고르게 하는데, 지금 컴포넌트는 배지 색이 하나로 고정되어 있다.",
+          "hint": "배지 색(상태 색)을 고르는 설정을 더할지 정한다."
+        },
+        {
+          "level": "check",
+          "topic": "기본 폭이 영역을 채우지 않음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "폭을 넘기지 않으면 놓이는 영역과 관계없이 Figma 예시 폭으로 그린다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Accordion.tsx",
+              "quote": "width ?? `calc(${tok('size-40')} * 10)`"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-ACCORDION-05",
+              "quote": "너비: 놓이는 영역을 채웁니다(Flexible Width)."
+            }
+          ],
+          "why": "정책은 아코디언이 놓이는 영역을 채우는데, 지금 컴포넌트는 폭을 따로 주지 않으면 예시 폭에 머문다.",
+          "hint": "기본 폭을 영역 채움으로 바꿀지, 쓰는 화면이 늘 폭을 주게 할지 정한다."
+        }
+      ]
+    },
+    "tooltip": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "트리거 연결 · 보이기 · 숨기기 · 위치 잡기 없음",
+          "nums": [
+            "1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "말풍선만 놓인 자리에 그리고, 위치 · 정렬 값은 화살표 자리만 바꾼다. 마우스 올림 · 포커스에 따라 보이고 숨기기와 트리거 옆 위치 잡기는 쓰는 화면이 만든다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Tooltip.tsx",
+              "quote": "말풍선만 제자리에 그린다(portal · fixed 없음). 트리거 옆에 놓는 위치는 쓰는 쪽이 정한다."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-TOOLTIP-01",
+              "quote": "마우스 커서를 올리거나 포커스하면 Trigger 주변에 표시합니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-TOOLTIP-02",
+              "quote": "placement 4종과 align 3종을 조합해 표시 위치를 정합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "대상에 마우스를 올리면 표시하고, 벗어나면 사라집니다."
+            }
+          ],
+          "why": "정책은 트리거에 마우스를 올리거나 포커스하면 고른 위치에 보이고 벗어나면 사라진다는데, 지금 컴포넌트는 말풍선만 그려 보이기 · 숨기기와 트리거 옆 위치 잡기를 화면마다 만들어야 한다.",
+          "hint": "트리거와 묶어 보이기 · 숨기기 · 위치를 맡는 감싸기 컴포넌트를 둘지 정한다."
+        }
+      ]
+    },
+    "popover": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "트리거 연결 · 바깥 클릭 닫기 · 위치 잡기 없음",
+          "nums": [
+            "1",
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "패널만 놓인 자리에 그리고, 위치 값은 화살표 방향만 바꾼다. 트리거를 누르면 열기 · 바깥을 누르면 닫기 · 트리거 옆에 놓기는 쓰는 화면이 만든다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Popover.tsx",
+              "quote": "패널만 제자리에 그린다(portal · fixed 없음)."
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-POPOVER-01",
+              "quote": "Trigger를 클릭하면 열립니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-POPOVER-07",
+              "quote": "placement 4종(top·bottom·right·left)으로 표시 위치를 정합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-feedback",
+              "quote": "대상을 클릭하면 표시하고, 다시 누르거나 바깥을 누르면 닫힙니다."
+            }
+          ],
+          "why": "정책은 트리거를 누르면 고른 방향에 열리고 다시 누르거나 바깥을 누르면 닫힌다는데, 지금 컴포넌트는 패널만 그려 트리거 연결 · 바깥 클릭 닫기 · 트리거 옆 위치 잡기를 화면마다 만들어야 한다.",
+          "hint": "트리거와 묶어 여닫기 · 위치를 맡는 감싸기 컴포넌트를 둘지 정한다."
+        }
+      ]
+    },
+    "select": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "긴 옵션 문구 줄바꿈 · 툴팁 없음",
+          "nums": [
+            "1-7"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "옵션 글이 목록 너비를 넘으면 한 줄로 말줄임(…)하고, 줄을 바꾸거나 툴팁으로 전체 글을 보이지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Select.tsx",
+              "quote": "<span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{o.label ?? o.value}</span>"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "줄을 바꿔 전체 텍스트를 표시하는 것을 원칙으로 합니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "마우스를 올렸을 때 툴팁으로 전체 텍스트를 표시합니다."
+            }
+          ],
+          "why": "정책은 넘치는 옵션 글을 줄바꿈으로 모두 보이고, 말줄임이면 툴팁을 두라고 하는데 지금 컴포넌트는 한 줄 말줄임만 하고 툴팁이 없다.",
+          "hint": "옵션 줄바꿈(옵션 높이 가변)과 말줄임 + 툴팁 중 무엇을 기본으로 할지 정해야 한다."
+        }
+      ]
+    },
+    "stepper": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "check",
+          "topic": "끝값에서 증감 버튼 비활성",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "값이 최솟값이면 줄이기 버튼, 최댓값이면 늘리기 버튼을 비활성으로 바꾼다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Stepper.tsx",
+              "quote": "off={locked || base <= min}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-STEPPER-02",
+              "quote": "ReadOnly·Disabled이면 비활성 색으로 표시합니다. 그 밖의 상태에서는 기본 색을 유지합니다."
+            }
+          ],
+          "why": "정책은 읽기 전용 · 비활성일 때만 버튼을 비활성 색으로 하고 그 밖에는 기본 색을 유지하라고 하는데, 지금 컴포넌트는 끝값에 닿은 쪽 버튼도 비활성으로 바꾼다.",
+          "hint": "끝값에서 버튼을 막는 동작을 정책에 더할지, 정책대로 기본 색을 둘지 정해야 한다."
+        },
+        {
+          "level": "check",
+          "topic": "라벨 없는 영역의 항목명 자리 없음",
+          "nums": [
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "값이 늘 있어 안내 문구(Placeholder)가 없으므로, 라벨을 끄면 필드 안에 항목명을 보일 자리가 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Stepper.tsx",
+              "quote": "hasValue: true"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "policy",
+              "code": "UX-STEPPER-17",
+              "quote": "보이는 이름이 없으므로 Placeholder에 항목명을 입력합니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-STEPPER-23",
+              "quote": "필드 안 Placeholder로 항목명을 알리고"
+            }
+          ],
+          "why": "정책은 라벨이 없는 영역에서 Placeholder에 항목명을 넣으라고 하는데, 지금 컴포넌트는 Placeholder가 없어 그렇게 할 수 없다.",
+          "hint": "Stepper에 이 정책을 적용할지(라벨 필수로 둘지, 항목명을 보일 다른 방법을 둘지) 정해야 한다."
+        }
+      ]
+    },
+    "calendar": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "연 · 월 이동이 이전 · 다음 달 버튼뿐",
+          "nums": [
+            "1-3",
+            "1-4"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "연월은 글로만 보이고 이전 달 · 다음 달 버튼으로만 옮기며, 연을 직접 입력하거나 월을 드롭다운으로 고를 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "label=\"이전 달\" onClick={() => setView(new Date(year, month - 1, 1))}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "연은 직접 입력과 화살표로, 월은 드롭다운으로 옮깁니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "먼 날짜를 받는 경우 이전·다음 달 버튼만 두지 않습니다."
+            }
+          ],
+          "why": "정책은 연은 직접 입력 · 화살표, 월은 드롭다운으로 옮기게 하라고 하는데 지금 달력은 이전 · 다음 달 버튼만 있어 먼 날짜를 고르기 어렵다.",
+          "hint": "연월 자리에 연 입력 · 월 드롭다운을 넣을지 정해야 한다."
+        },
+        {
+          "level": "check",
+          "topic": "다른 달 날짜 노출 (정책끼리 다름)",
+          "nums": [
+            "1-6"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "늘 6주를 그려 앞 · 뒤 달 날짜를 흐린 글자로 보이고, 그 날짜도 고를 수 있다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "fg = !current ? tok('calendar-adjacent-date-color-fg-default')"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "보여 주지 않고 첫 주의 앞 칸을 비워 둡니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-CALENDAR-10",
+              "quote": "이번 달 날짜와 구분되도록 흐린 글자로 표시합니다."
+            }
+          ],
+          "why": "UX 패턴 가이드(일반 입력)는 다른 달 날짜를 보여 주지 말라고 하고 Calendar 정책은 흐린 글자로 보이라고 해 서로 다르며, 지금 컴포넌트는 Calendar 정책을 따른다.",
+          "hint": "어느 쪽을 기준으로 할지 정하고 다른 쪽 문서를 맞춰야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "시간 구성(시 · 분만, 단위 간격) 고를 수 없음",
+          "nums": [
+            "1-7"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "시간은 늘 시 · 분 · 초 세 칸을 1 단위 목록으로 고르며, 시 · 분만 받거나 10 단위 간격을 둘 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "const SIXTY = Array.from({ length: 60 }, (_, i) => pad(i));"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "받는 범위는 시 · 분 · 초를 모두 받거나, 시 · 분만 받거나, 시만 받을 수 있습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "간격을 두면 목록에 그 간격의 값만 보입니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "받지 않는 단위는 감추지 않고 비활성으로 둡니다."
+            }
+          ],
+          "why": "정책은 받는 시간 범위와 단위 간격을 기획에서 고르게 하라고 하는데, 지금 컴포넌트는 시 · 분 · 초 1 단위로 고정이다.",
+          "hint": "시간 범위 · 단위 간격 설정을 넣을지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "빠른 기간 선택이 날짜 범위를 무시함",
+          "nums": [
+            "1-2"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "빠른 기간 선택은 고를 수 있는 날짜 범위 · 막은 날짜를 보지 않고 기간을 그대로 채운다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "set({ ...v, start: fmt(a), end: fmt(b) });"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "form-format-input",
+              "quote": "받을 수 있는 날짜에 범위가 있으면 달력에서 범위 밖 날짜를 고를 수 없게 둡니다."
+            }
+          ],
+          "why": "정책은 범위 밖 날짜를 달력에서 고를 수 없게 하라고 하는데, 지금 컴포넌트는 날짜 칸만 막고 빠른 기간 선택으로는 범위 밖 기간이 들어간다.",
+          "hint": "범위에 걸리는 빠른 선택 항목을 막을지, 범위 안으로 잘라 채울지 정해야 한다."
+        }
+      ]
+    },
+    "date-picker": {
+      "checked": "2026-12-24",
+      "items": [
+        {
+          "level": "conflict",
+          "topic": "연 · 월 이동이 이전 · 다음 달 버튼뿐",
+          "nums": [
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "달력 머리에는 이전 달 · 다음 달 버튼만 있고, 연을 직접 입력하거나 월을 드롭다운으로 고를 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "label=\"이전 달\" onClick={() => setView(new Date(year, month - 1, 1))}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "연은 직접 입력과 화살표로, 월은 드롭다운으로 옮깁니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "먼 날짜를 받는 경우 이전·다음 달 버튼만 두지 않습니다."
+            }
+          ],
+          "why": "정책은 연은 직접 입력 · 화살표, 월은 드롭다운으로 옮기게 하라고 하는데 지금 달력은 이전 · 다음 달 버튼으로만 옮겨 먼 날짜를 고르기 어렵다.",
+          "hint": "달력 머리에 연 입력 · 월 드롭다운을 넣을지 정해야 한다."
+        },
+        {
+          "level": "check",
+          "topic": "다른 달 날짜 노출 (정책끼리 다름)",
+          "nums": [
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "달력은 늘 6주를 그려 앞뒤 달의 날짜를 흐린 색으로 함께 보이고, 그 날짜도 누를 수 있다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "fg = !current ? tok('calendar-adjacent-date-color-fg-default')"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "보여 주지 않고 첫 주의 앞 칸을 비워 둡니다."
+            },
+            {
+              "kind": "policy",
+              "code": "UX-CALENDAR-10",
+              "quote": "이번 달 날짜와 구분되도록 흐린 글자로 표시합니다."
+            }
+          ],
+          "why": "UX 패턴 가이드(일반 입력)는 다른 달 날짜를 보여 주지 말라고 하고 Calendar 정책은 흐린 글자로 보이라고 해 서로 다르며, 지금 달력은 Calendar 정책을 따른다.",
+          "hint": "어느 쪽을 기준으로 할지 정하고 다른 쪽 문서를 맞춰야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "시간 구성(시 · 분만, 단위 간격) 고를 수 없음",
+          "nums": [
+            "1",
+            "1-1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "시간은 늘 시 · 분 · 초를 1 단위로 받고, 입력 칸도 시분초 형식으로만 받는다. 시 · 분만 받거나 10 단위 간격을 둘 수 없다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "const SIXTY = Array.from({ length: 60 }, (_, i) => pad(i));"
+            },
+            {
+              "kind": "code",
+              "code": "components/DateField.tsx",
+              "quote": "maxLength={kind === 'date' ? 10 : 8}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "받는 범위는 시 · 분 · 초를 모두 받거나, 시 · 분만 받거나, 시만 받을 수 있습니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "받지 않는 단위는 감추지 않고 비활성으로 둡니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "그렇지 않으면 YYYY.MM.DD HH:mm로 표기합니다."
+            }
+          ],
+          "why": "정책은 받는 시간 범위(시 · 분 · 초)와 단위 간격을 기획에서 고르고 표기도 그에 맞추라고 하는데, 지금 컴포넌트는 시 · 분 · 초 1 단위 고정이다.",
+          "hint": "시간 범위 · 단위 간격 설정을 넣을지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "벗어날 때 빠진 0을 채우지 않음",
+          "nums": [
+            "1-1"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "숫자만 골라 자릿수대로 구분 기호를 넣을 뿐, 필드를 벗어날 때 빠진 0을 채우지 않는다(예: 2026-11-4를 넣으면 2026.11.4로 남는다)."
+            },
+            {
+              "kind": "code",
+              "code": "components/DateField.tsx",
+              "quote": "/** 숫자만 받아 2026.10.15 · 09:00:00 모양으로 */"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "form-format-input",
+              "quote": "다른 구분 기호 · 빠진 0"
+            },
+            {
+              "kind": "ux",
+              "code": "form-format-input",
+              "quote": "필드를 벗어날 때 표기 형식으로 맞춥니다."
+            },
+            {
+              "kind": "ux",
+              "code": "ui-comp-input",
+              "quote": "직접 입력한 값을 표기 형식으로 맞추고 오류로 알리는 동작은 형식 입력을 따릅니다."
+            }
+          ],
+          "why": "정책(형식 입력)은 다른 구분 기호나 빠진 0을 필드를 벗어날 때 표기 형식으로 맞추라고 하는데, 지금 컴포넌트는 숫자만 골라 구분 기호를 넣을 뿐 벗어날 때 빠진 0을 채우는 동작이 없다.",
+          "hint": "필드를 벗어날 때 날짜 · 시간을 표기 형식으로 맞추는 동작을 컴포넌트에 넣을지 정해야 한다."
+        },
+        {
+          "level": "conflict",
+          "topic": "빠른 기간 선택이 날짜 범위를 무시함",
+          "nums": [
+            "1",
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "날짜 범위를 정해도 달력의 빠른 기간 선택은 범위를 보지 않고 기간을 그대로 채운다."
+            },
+            {
+              "kind": "code",
+              "code": "components/Calendar.tsx",
+              "quote": "set({ ...v, start: fmt(a), end: fmt(b) });"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "form-format-input",
+              "quote": "받을 수 있는 날짜에 범위가 있으면 달력에서 범위 밖 날짜를 고를 수 없게 둡니다."
+            }
+          ],
+          "why": "정책은 범위 밖 날짜를 달력에서 고를 수 없게 하라고 하는데, 지금 달력은 날짜 칸만 막고 빠른 기간 선택으로는 범위 밖 기간이 들어간다.",
+          "hint": "범위에 걸리는 빠른 선택 항목을 막을지, 범위 안으로 잘라 채울지 정해야 한다."
+        },
+        {
+          "level": "check",
+          "topic": "잘못된 값일 때 여는 달",
+          "nums": [
+            "1-3"
+          ],
+          "impl": [
+            {
+              "kind": "fact",
+              "text": "값이 형식에 안 맞거나 없는 날짜여도 달력은 값 앞부분의 연월을 먼저 열고, 날짜 범위를 정해도 범위 안에서 오늘과 가까운 달을 찾지 않는다."
+            },
+            {
+              "kind": "code",
+              "code": "components/DatePicker.tsx",
+              "quote": "monthLabel={monthLabel ?? (v.date || today || todayKey()).slice(0, 7)}"
+            }
+          ],
+          "policy": [
+            {
+              "kind": "ux",
+              "code": "form-format-input",
+              "quote": "오늘이 있는 달을 엽니다. 범위가 있으면 범위 안에서 오늘과 가장 가까운 달을 열고"
+            }
+          ],
+          "why": "정책은 잘못된 값이 있으면 오늘이 있는 달(범위가 있으면 범위 안에서 오늘과 가장 가까운 달)을 열라고 하는데, 지금 컴포넌트는 값의 앞부분으로 여는 달을 정한다.",
+          "hint": "오류일 때 여는 달을 컴포넌트가 정할지, 화면이 처음 보일 연월을 따로 넘기게 할지 정해야 한다."
+        }
+      ]
+    },
+    "switch": {
+      "checked": "2026-12-24",
+      "items": []
+    }
+  }
+}

@@ -4,17 +4,17 @@
       {
         "num": "1",
         "title": "스위치 · Switch",
-        "body": "<상태/조건>\n- 설정 하나를 켜고(on) 끄는(off) 컴포넌트로, 누르는 즉시 설정이 바뀌는 곳에 쓴다.\n- 구성 요소 (좌 → 우): 트랙 [@1-1] 안의 손잡이 [@1-2]가 끄면 왼쪽, 켜면 오른쪽에 붙는다.\n- 값(selection) 선택지: 'unchecked'(꺼짐) / 'checked'(켜짐)\n- 크기(size) → 놓이는 자리의 밀도에 맞춰 large, medium, small 중 고르고, small은 표, 목록 안처럼 좁은 자리에 적용한다.\n- 기본값: selection unchecked, size large, showFocus 끔\n- 라벨 → 컴포넌트에 들어 있지 않으므로 옆에 설정 이름을 두거나 aria-label을 주고, 켰을 때 적용되는 기능을 적는다.\n- disabled → 사용 불가 색으로 그리고 누름과 키보드 포커스를 받지 않는다.\n- (TBD) 설정 반영: 켜고 끄는 즉시 저장(API 호출)할지, 실패하면 이전 값으로 되돌리고 알릴지 확정 필요 (담당자 확정)\n<적용 범위>\n- 누르는 즉시 기능의 활성, 비활성이 바뀌는 설정 하나 → 적용한다.\n- 저장 버튼을 눌러야 반영되는 폼 항목 → 적용하지 않는다. (Checkbox · Radio 적용)\n- 여러 옵션 중 하나를 고르는 선택 → 적용하지 않는다. (Radio 적용) (UI-COMP-INPUT-08)\n<인터랙션>\n- (이벤트) : 스위치 선택(클릭, 또는 포커스된 상태에서 Space 키 입력)\n- (액션) : UI 상태 변경(켬, 끔)\n- (대상/값) : 'unchecked'와 'checked' 사이 전환, 손잡이 [@1-2] 이동, onSelectionChange로 새 값 전달\n<기타>\n- 실제 checkbox 입력 요소에 role 'switch'와 aria-checked를 주고 화면에서 숨기므로 키보드, 보조기기 동작을 그대로 쓰며, aria-label을 주지 않으면 '설정'으로 읽힌다.\n- 바탕 색 전환 → 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+        "body": "<상태/조건>\n- 설정 하나를 켜고 끄며, 값을 고르는 것이 아니라 누르는 즉시 기능 상태가 바뀌는 곳에 쓴다.\n- 라벨이 들어 있지 않으므로 → 옆에 켰을 때 적용되는 기능을 적고, 화면 읽기용 이름을 함께 넘긴다.\n- 비활성이면 → 흐리게 표시하고 누를 수 없다.\n- (TBD) 켜고 끄는 즉시 저장할지, 실패하면 이전 값으로 되돌리고 알릴지 (담당자 확정)\n<적용 범위>\n- 기능을 켜고 끄는 설정 하나에 적용한다.\n- 여러 옵션 중 하나를 고르면 → 적용하지 않고 Radio를 쓴다. (UI-COMP-INPUT-08)\n<인터랙션>\n- (이벤트) : 스위치 클릭, 또는 포커스된 상태에서 Space\n- (액션) : 값 변경(켬 · 끔)\n- (대상/값) : 켬 ↔ 끔, [@1-2]가 옮겨 간다"
       },
       {
         "num": "1-1",
         "title": "트랙 · Track",
-        "body": "<상태/조건>\n- 스위치 바탕으로, 켜면 브랜드 색(switch-checked-color-bg), 끄면 회색(switch-color-bg)이다.\n- 바탕 → 포인터를 올리면 hover, 누르는 동안 pressed, disabled이면 사용 불가 색으로 바뀐다. (state 속성은 문서 예시용 고정 값)\n- 크기 → switch-{size}-size-width, switch-{size}-size-height에 모서리 switch-radius, 안쪽 여백 switch-space-padding-x, switch-space-padding-y를 쓴다.\n- 키보드로 포커스를 옮기면(:focus-visible) → 트랙 바깥에 포커스 링(switch-{size}-focus-ring-radius)을 바로 노출하고, showFocus를 켜면 disabled를 포함한 모든 상태 위에 늘 노출한다."
+        "body": "<상태/조건>\n- 켬 · 끔에 따라 바탕 색을 바꿔 상태를 보인다.\n- 키보드로 포커스가 오면 → 트랙 바깥에 포커스 링을 보인다."
       },
       {
         "num": "1-2",
         "title": "손잡이 · Thumb",
-        "body": "<상태/조건>\n- 켬, 끔 위치를 나타내는 손잡이로, 끄면 왼쪽, 켜면 트랙 오른쪽 끝에 붙는다.\n- 색(switch-thumb-color-bg-default)과 그림자(switch-thumb-shadow, 효과 스타일 shadow/xsmall)는 모든 상태에서 같고, 크기는 switch-{size}-thumb-size다.\n- 위치 이동 → 모션 토큰 move를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 옮겨진다."
+        "body": "<상태/조건>\n- 끄면 왼쪽, 켜면 오른쪽 끝에 붙어 켬 · 끔 위치를 보인다."
       }
     ]
   }

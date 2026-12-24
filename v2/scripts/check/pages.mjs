@@ -191,6 +191,40 @@ export default async function pages(site, b) {
     await p.click('.sbp-pin');
     await p.waitForTimeout(200);
   }
+  // 정책과 다른 점 (catalog/ds-policy-check.json): 머리 정보 줄 칸 · 04 개발 정보 안 목록 · 번호 단추 → 디스크립션 창 그 행의 '정책과 다름' → 목록 그 항목
+  {
+    const pd = readJson(V2 + 'catalog/ds-policy-check.json').components;
+    const k = Object.keys(pd).find((x) => pd[x].items.length);
+    if (k) {
+      cur = codeOf(k);
+      await p.goto(`${site}#${cur}`);
+      await p.waitForTimeout(900);
+      const s = await p.evaluate(() => {
+        const dev = [...document.querySelectorAll('.content h2')].find((h) => h.textContent.trim().startsWith('개발 정보'));
+        const el = document.getElementById('policy-diff');
+        return {
+          fact: [...document.querySelectorAll('.bk-facts .bk-fact > dt')].some((x) => x.textContent.trim() === '정책과 다른 점'),
+          inDev: !!(el && dev && dev.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+          items: document.querySelectorAll('#policy-diff ~ .sbd-list > .sbd-item').length,
+        };
+      });
+      if (!s.fact) r.fail(`${cur}: 머리 정보 줄에 '정책과 다른 점' 칸이 없음`);
+      if (!s.inDev) r.fail(`${cur}: 정책과 다른 점(#policy-diff)이 없거나 04 개발 정보 밖에 있음`);
+      if (s.items !== pd[k].items.length) r.fail(`${cur}: 정책과 다른 점 항목 ${s.items}개 (데이터 ${pd[k].items.length}개)`);
+      const n = pd[k].items[0].nums[0];
+      await p.locator('.sbd-item .pd-num').first().click();
+      await p.waitForSelector('.sbp-drawer.open');
+      await p.waitForTimeout(400);
+      const row = await p.evaluate((n) => { const tr = document.querySelector(`.sbp-drawer tr[data-num="${n}"]`); return { on: !!tr?.classList.contains('on'), note: !!tr?.querySelector('.pd-note') }; }, n);
+      if (!row.on || !row.note) r.fail(`${cur}: 번호 단추(${n})를 눌러도 디스크립션 창의 그 행이 골라지지 않거나 '정책과 다름' 표시가 없음 ${JSON.stringify(row)}`);
+      else {
+        await p.locator(`.sbp-drawer tr[data-num="${n}"] .pd-note`).first().click();
+        await p.waitForTimeout(400);
+        const at = await p.evaluate(() => document.activeElement?.id || '');
+        if (!/^pd-\d+$/.test(at)) r.fail(`${cur}: 디스크립션 창의 '정책과 다름'을 눌러도 목록의 그 항목으로 가지 않음 (포커스 ${at || '없음'})`);
+      }
+    }
+  }
   await p.close();
   return r.done();
 }

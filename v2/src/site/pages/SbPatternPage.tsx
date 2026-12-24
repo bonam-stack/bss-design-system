@@ -680,7 +680,7 @@ function NumMarks({ show, active, hand }: { show: boolean; active: string | null
 }
 
 /** 디스크립션 1차 초안 행 (없으면 null, 불러오는 중이면 undefined) */
-function useDescRows(id: string) {
+export function useDescRows(id: string) {
   const [rows, setRows] = useState<SbDescRow[] | null | undefined>(undefined);
   useEffect(() => {
     let on = true;
@@ -774,7 +774,7 @@ function shownNow(el: HTMLElement) {
  * 떠 있는 창을 화면 오른쪽 끝으로 끌어 놓아도 붙고, 붙은 창의 머리 줄을 끌어 내면 다시 뜬다. 본문 폭을 줄이지 않고 위에 뜬다.
  * 머리 줄을 끌어 옮기고, 아래 두 모서리를 끌어 크기를 바꾸며, 접으면 머리 줄만 남는다. 머리 줄을 두 번 누르면 처음 자리로. 위치 · 크기는 브라우저에 기억
  */
-export function SbDescription({ id, nums = false, setNums, setActive = () => {} }: { id: string; nums?: boolean; setNums?: (v: boolean) => void; setActive?: (n: string | null) => void }) {
+export function SbDescription({ id, nums = false, setNums, setActive = () => {}, notes, legend }: { id: string; nums?: boolean; setNums?: (v: boolean) => void; setActive?: (n: string | null) => void; /** 행 제목 아래 덧붙일 것 (컴포넌트: 정책과 다른 점) */ notes?: (num: string) => ReactNode; /** 위 안내 상자에 덧붙일 설명 */ legend?: ReactNode }) {
   const rows = useDescRows(id);
   const [open, setOpenState] = useState(drawerDefault);
   const [sel, setSel] = useState<string | null>(null);
@@ -1001,6 +1001,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
             </p>
             <p className="sbp-d-src-n">
               <Badge type="basic" tone="highlight" label="AI 판단" /> 스펙 근거 없이 AI가 정한 줄 · <Badge type="basic" tone="warning" label="추후 결정" /> (TBD) 줄이 있는 항목 · 그림의 번호나 [@번호]를 누르면 그 항목으로
+              {legend}
             </p>
           </div>
           {setNums ? (
@@ -1029,6 +1030,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {} 
                         {/\(TBD\)/.test(r.body) ? <Badge className="sbp-d-tbdb" type="basic" tone="warning" label="추후 결정" /> : null}
                         {sbMissing(id).filter((x) => x.nums.includes(r.num)).map((x) => <Badge key={x.name} className="sbp-d-tbdb" type="basic" tone="attention" label={MISS_LEVEL[x.level].label} title={`${x.name} · ${x.note}`} />)}
                       </b>
+                      {notes?.(r.num)}
                       {r.body.split('\n').map((l, i) => (
                         <DescLine key={i} l={l} />
                       ))}
