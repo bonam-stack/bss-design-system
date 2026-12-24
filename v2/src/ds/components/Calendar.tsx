@@ -150,6 +150,12 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
     setFocusKey(k);
     requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>(`[data-date="${k}"]`)?.focus());
   };
+  /** PageUp · PageDown으로 옮긴 달 안에서 고를 수 있는 날로: 지금 날 쪽(dir)으로 그 달 끝까지, 없으면 반대쪽으로. 그 달이 모두 막혔으면 move처럼 넘어간다 */
+  const moveMonth = (to: string, dir: 1 | -1) => {
+    const t = parse(to)!;
+    for (const s of [dir, -dir]) for (let d = t; d.getMonth() === t.getMonth(); d = addDays(d, s)) if (!disabledDay(fmt(d))) return move(fmt(d), dir);
+    move(to, dir);
+  };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, k: string) => {
     const d = parse(k)!;
     const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -158,10 +164,10 @@ export const Calendar = ds<HTMLDivElement, CalendarProps>(function Calendar({ se
       move(fmt(addDays(d, step[e.key])), step[e.key] < 0 ? -1 : 1);
     } else if (e.key === 'PageUp' || e.key === 'PageDown') {
       e.preventDefault();
-      // 옮긴 달의 같은 날로 (그 달에 없는 날이면 그 달 마지막 날: 10.31 → 9.30). 막혔으면 지금 날 쪽으로
+      // 옮긴 달의 같은 날로 (그 달에 없는 날이면 그 달 마지막 날: 10.31 → 9.30). 막혔으면 그 달 안에서 지금 날 쪽으로, 없으면 반대쪽으로 (옆 달로 넘어가지 않게)
       const dm = e.key === 'PageUp' ? -1 : 1;
       const end = new Date(d.getFullYear(), d.getMonth() + dm + 1, 0).getDate();
-      move(fmt(new Date(d.getFullYear(), d.getMonth() + dm, Math.min(d.getDate(), end))), e.key === 'PageUp' ? 1 : -1);
+      moveMonth(fmt(new Date(d.getFullYear(), d.getMonth() + dm, Math.min(d.getDate(), end))), e.key === 'PageUp' ? 1 : -1);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
       move(fmt(addDays(d, e.key === 'Home' ? -d.getDay() : 6 - d.getDay())), e.key === 'Home' ? 1 : -1);

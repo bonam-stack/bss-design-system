@@ -143,20 +143,35 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
 
   const syncBar = () => {
     const el = scroller.current;
-    if (!el || !showScrollbar) return setBar(null);
+    if (!el || !scrolls) return setBar(null);
     const over = el.scrollHeight - el.clientHeight;
     // 넘치지 않으면 스크롤바를 숨긴다. 문서 예시(state=open)는 Figma 예시 막대(길이 60, 크기와 상관없이 같음)로 그린다
     if (over <= 1) return setBar(state === 'open' ? { ratio: (FIGMA_THUMB / Math.max(1, el.clientHeight - 2 * SCROLLBAR_PAD)) * 100, pos: 0 } : null);
     setBar({ ratio: (el.clientHeight / el.scrollHeight) * 100, pos: (el.scrollTop / over) * 100 });
   };
-  useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state]);
   // portal이면 필드의 화면 좌표 바로 아래에 띄운다
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(listBox, open && !(portal && outer), false);
   // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에, 위로는 라벨이 아니라 칸 위 4px). 제자리 목록도 사용자가 연 것은 뒤집는다 (문서 예시 state=open은 그대로).
-  // portal 목록이 위아래 모두 모자라면 사용자가 연 때 화면을 굴려 자리를 만든다
-  const anchor = useAnchorRect(root, p.mounted && (!!portal || state !== 'open'), listBox, { box: () => root.current?.querySelector<HTMLElement>('[data-part="selectBox"]') ?? null, room: () => state !== 'open' });
+  // portal 목록이 위아래 모두 모자라면 사용자가 연 때 화면을 굴려 자리를 만든다. 굴려서 볼 수 없는 자리(화면에 고정된 띠 안 제자리 · 화면보다 긴 목록)는 목록 높이를 줄여 안에서 스크롤
+  const anchor = useAnchorRect(root, p.mounted && (!!portal || state !== 'open'), listBox, { box: () => root.current?.querySelector<HTMLElement>('[data-part="selectBox"]') ?? null, fit: () => scroller.current, room: () => state !== 'open' });
+  /** 줄인 목록 높이 (자리에 맞춰 줄였을 때만) */
+  const fitH = anchor?.maxHeight ?? null;
+  /** 목록 안 스크롤: 스크롤바를 켰거나 자리에 맞춰 줄였을 때 */
+  const scrolls = showScrollbar || fitH !== null;
+  useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state, fitH]);
+  // 키보드로 옮긴 옵션이 목록 스크롤 밖이면 목록 안만 굴려 보이게 한다 (문서 · 바깥 상자는 움직이지 않는다)
+  useIsoLayoutEffect(() => {
+    const ul = scroller.current;
+    const li = ul && keyNav && active >= 0 ? (ul.children[active] as HTMLElement | undefined) : undefined;
+    if (!ul || !li) return;
+    const u = ul.getBoundingClientRect();
+    const q = li.getBoundingClientRect();
+    const k = (ul as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom || 1;
+    if (q.top < u.top) ul.scrollTop -= (u.top - q.top) / k;
+    else if (q.bottom > u.bottom) ul.scrollTop += (q.bottom - u.bottom) / k;
+  }, [active, keyNav, open, !!anchor, fitH]);
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
@@ -268,8 +283,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
               margin: 0,
               padding: 0,
               listStyle: 'none',
-              maxHeight: showScrollbar ? maxHeight : undefined,
-              overflowY: showScrollbar ? 'auto' : 'visible',
+              maxHeight: fitH !== null ? fitH : showScrollbar ? maxHeight : undefined,
+              overflowY: scrolls ? 'auto' : 'visible',
               scrollbarWidth: 'none',
             }}
           >

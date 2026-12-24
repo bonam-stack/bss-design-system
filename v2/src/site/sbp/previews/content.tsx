@@ -158,7 +158,9 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
   }, [picked, seen]);
   const names = sel.map((c) => ORGS.find((o) => o.code === c)!).filter(Boolean);
   const set = (x: string[]) => onSel?.(x);
+  // onSel이 없는 상태 그림은 읽기 전용: 고르기 · 찾기 · 더 보기 · Esc · 입력으로 그림이 바뀌지 않게 한다
   const pick = (o: Org) => {
+    if (!onSel) return;
     setMiss(false);
     if (multi) {
       set(sel.includes(o.code) ? sel.filter((c) => c !== o.code) : [...sel, o.code]);
@@ -182,7 +184,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
     if (q.trim() && first) pick(first);
   };
   const find = () => {
-    setOpen(false);
+    if (onSel) setOpen(false);
     onFind?.(q);
   };
   const few = !wide && !open && names.length > 2;
@@ -207,7 +209,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
         >
           <Icon name="line/search" size={tok('size-icon-medium')} color={tok('color-fg-neutral-strong-default')} />
           {chips}
-          {few ? chipN('1-3-2', <Button type="text" appearance="accent" size="medium" label={`+${names.length - 2}`} showTrailingIcon trailingIcon="line/chevron-down" aria-label={`${names.length - 2}곳 더 보기`} onClick={() => setWide(true)} />) : null}
+          {few ? chipN('1-3-2', <Button type="text" appearance="accent" size="medium" label={`+${names.length - 2}`} showTrailingIcon trailingIcon="line/chevron-down" aria-label={`${names.length - 2}곳 더 보기`} onClick={() => onSel && setWide(true)} />) : null}
           {few ? null : (
             <input
               aria-label={`${label} 찾기`}
@@ -219,7 +221,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
               onChange={(e) => (setQ(e.target.value), setOpen(true), setMiss(false))}
               onFocus={() => onSel && setOpen(true)}
               onBlur={leave}
-              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : e.key === 'Escape' && open ? (e.preventDefault(), setOpen(false)) : undefined)}
+              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : e.key === 'Escape' && open && onSel ? (e.preventDefault(), setOpen(false)) : undefined)}
               style={{ ...textStyle('label-16-400'), flex: '1 1 0', minWidth: tok('size-64'), margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: tok('color-fg-neutral-strong-default') }}
             />
           )}
@@ -239,9 +241,16 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
       invalid={miss}
       showHelperText={miss}
       helperText="목록에서 선택해 주세요"
-      onChange={(x) => (setQ(x), setOpen(!!x), setMiss(false), sel.length && set([]))}
+      onChange={(x) => onSel && (setQ(x), setOpen(!!x), setMiss(false), sel.length && set([]))}
       onSearch={enter}
       onBlur={leave}
+      // 후보 목록이 열려 있을 때 Esc는 목록만 닫는다 (처리한 Esc는 표시 — 디스크립션 창이 함께 닫히지 않게). 목록이 닫혀 있으면 바깥으로
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open && q && onSel) {
+          e.preventDefault();
+          setOpen(false);
+        }
+      }}
     />
   );
   return (

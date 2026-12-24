@@ -223,13 +223,13 @@ export interface AnchorPlace {
   /** 제자리 팝업을 위로 뒤집을 때 트리거 아래 끝에서 칸 위 끝까지 거리. 팝업의 CSS 길이(확대 · 축소 배율을 뺀 값)라 bottom에 그대로 쓴다 */
   lift: number;
   /** 팝업을 둔 쪽: 아래에 들어가면 'bottom', 아니면 위에 들어가거나(portal은 위가 더 넓을 때도) 'top' (트리거와의 간격은 그쪽에 둔다).
-   *  제자리 팝업은 넘침을 자르는 상자 안에서 재고, 위아래 모두 모자라면 'bottom' (문서 · 스크롤 상자가 늘어나 굴려서 볼 수 있게) */
+   *  제자리 팝업은 넘침을 자르는 상자 안에서 재고, 위아래 모두 모자라면 'bottom' (문서 · 스크롤 상자가 늘어나 굴려서 볼 수 있게 — 굴릴 수 없는 고정된 띠 · hidden 상자 안이면 넓은 쪽) */
   side: 'bottom' | 'top';
   /** 팝업의 위 · 왼쪽 끝(position: fixed). 화면 밖으로 넘치면 화면 안으로 밀되 트리거에서 떨어지지 않는 값 (트리거가 화면 밖으로 나가면 함께 나간다).
    *  위아래 모두 모자라면(열 때 opts.room이면 먼저 화면을 굴려 자리를 만든다) 원래 크기 그대로 화면 안으로 민 값 (더 굴릴 수 없을 때만 필드와 겹칠 수 있다) */
   y: number;
   x: number;
-  /** 팝업이 화면 높이보다 클 때만 fit 상자에 줄 최대 높이 (그 안에서 스크롤, 마지막 수단). 아니면 null */
+  /** 팝업이 화면 높이보다 클 때만 fit 상자에 줄 최대 높이 (그 안에서 스크롤, 마지막 수단). 굴려서 볼 수 없는 제자리 팝업은 고른 쪽 자리보다 클 때. 아니면 null */
   maxHeight: number | null;
   /** 트리거(칸)가 스크롤 상자 안에서 완전히 가려짐: 팝업을 숨긴다 (다시 보이면 함께 보인다). 팝업 안에 포커스가 있었으면 쓰는 쪽이 트리거로 옮긴다 */
   hidden: boolean;
@@ -254,6 +254,23 @@ function clipAncestors(el: HTMLElement) {
     if (cs.position === 'fixed') break;
   }
   return out;
+}
+
+/**
+ * 제자리 팝업이 트리거 아래로 넘칠 때 굴려서 볼 수 있는지. 가장 가까운 넘침 상자가 auto · scroll이면(그 상자의 스크롤이 늘어난다),
+ * 넘침 상자 · 화면에 고정된 상자 없이 문서까지 가면(스크롤을 막지 않았을 때 — 문서가 늘어난다) true.
+ * overflow hidden · clip 상자에 잘리거나 화면에 고정된 띠(position: fixed) 안이면 false — 아래로 두면 상자 · 화면 밖으로 나가 닿을 수 없다
+ */
+function growable(el: HTMLElement) {
+  const html = document.documentElement;
+  for (let p = el.parentElement; p && p !== document.body && p !== html; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (/(auto|scroll)/.test(cs.overflowY)) return true;
+    if (/(hidden|clip)/.test(cs.overflowY) || cs.position === 'fixed') return false;
+  }
+  const hs = getComputedStyle(html).overflowY;
+  const view = hs === 'visible' ? getComputedStyle(document.body).overflowY : hs;
+  return !/(hidden|clip)/.test(view);
 }
 
 /**
@@ -341,7 +358,8 @@ function makeRoom(a: HTMLElement, box: HTMLElement | null, clips: HTMLElement[],
  * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고(간격은 opts.box 칸 위에서),
  * 위아래 모두 모자라면, 열 때 opts.room이면 화면(굴릴 수 있는 상자 · 문서)을 필요한 만큼만 굴려 자리를 만들고(makeRoom), 그래도 모자라면 넓은 쪽을 기준으로
  * 원래 크기 그대로 화면 안으로 밀어 넣는다(필드와 겹칠 수 있다). 화면보다 큰 팝업만 opts.fit 상자의 높이를 줄이게 한다.
- * 제자리 팝업(트리거 안에 그림)은 화면과 넘침을 자르는 상자가 겹친 안에서 자리를 재고, 위아래 모두 모자라면 아래로 둔다. CSS zoom 배율도 계산에 넣는다.
+ * 제자리 팝업(트리거 안에 그림)은 화면과 넘침을 자르는 상자가 겹친 안에서 자리를 재고, 위아래 모두 모자라면 아래로 둔다 (굴려서 볼 수 없는 화면에 고정된 띠 ·
+ * overflow hidden 상자 안이면 넓은 쪽에 두고 opts.fit 상자를 그쪽 자리에 맞게 줄인다). CSS zoom 배율도 계산에 넣는다.
  * 팝업은 트리거에서 떨어지지 않는다: 스크롤로 트리거가 화면 밖으로 나가면 함께 나가고, 넘침을 자르는 상자에 가려지면 hidden.
  * 높이는 뒤집어도 같아야 한다: 트리거와의 간격은 margin · padding을 위 · 아래 중 한쪽에만 둔다
  */
@@ -351,6 +369,8 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
   const last = useRef<AnchorPlace | null>(null);
   /** 트리거를 가릴 수 있는 조상 (열릴 때 한 번 찾는다) */
   const clips = useRef<HTMLElement[]>([]);
+  /** 제자리 팝업을 아래로 넘겨도 굴려서 볼 수 있는지 (열릴 때 한 번 잰다 — growable) */
+  const grow = useRef(true);
   /** 이번 열림에서 팝업을 처음 쟀는지 (화면을 굴려 자리를 만드는 것은 그때 한 번만 — 연 뒤의 스크롤 · 창 크기 · 달 바꿈으로는 굴리지 않는다) */
   const measured = useRef(false);
   const update = useRef(() => {});
@@ -404,14 +424,16 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       let room = h;
       if (h <= below) side = 'bottom';
       else if (h <= above) side = 'top';
-      else if (inline) side = 'bottom'; // 제자리: 아래로 (문서 · 스크롤 상자가 늘어나 굴려서 볼 수 있다. 위로 넘기면 문서 위 끝 · 상자 밖이라 닿지 못한다)
+      else if (inline && grow.current) side = 'bottom'; // 제자리: 아래로 (문서 · 스크롤 상자가 늘어나 굴려서 볼 수 있다. 위로 넘기면 문서 위 끝 · 상자 밖이라 닿지 못한다)
       else {
         // 위아래 모두 모자라다: 넓은 쪽을 기준으로 원래 크기 그대로 화면 안으로 밀어 넣는다 (필드와 겹칠 수 있다 — 달력이 잘리거나 안에서 스크롤되지 않게).
-        // 화면 높이보다 큰 팝업만 fit 상자를 줄여 안에서 스크롤한다 (마지막 수단)
+        // 화면 높이보다 큰 팝업만 fit 상자를 줄여 안에서 스크롤한다 (마지막 수단).
+        // 굴려서 볼 수 없는 제자리 팝업(화면에 고정된 띠 · overflow hidden 상자 안)은 넓은 쪽에 두고, 그쪽 자리보다 크면 fit 상자를 줄인다 (아래로 두면 상자 · 화면 밖으로 나가 닿을 수 없다)
         side = above > below ? 'top' : 'bottom';
-        if (f && h > vh) {
-          room = vh;
-          maxHeight = Math.max(0, vh / k - (own - f.offsetHeight));
+        const fitIn = inline ? Math.max(0, above, below) : vh;
+        if (f && h > fitIn) {
+          room = fitIn;
+          maxHeight = Math.max(0, fitIn / k - (own - f.offsetHeight));
         }
       }
       lift = (r.bottom - b.top) / k;
@@ -437,6 +459,7 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       return;
     }
     clips.current = anchor.current ? clipAncestors(anchor.current) : [];
+    grow.current = anchor.current ? growable(anchor.current) : true;
     const run = () => update.current();
     // 팝업 안의 스크롤(옵션 · 시간 목록)은 트리거 자리를 바꾸지 않는다
     const onScroll = (e: Event) => {

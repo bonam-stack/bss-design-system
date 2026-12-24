@@ -126,7 +126,16 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
   const cur = ICONS.find((i) => i.name === value);
   return (
     <CtlRow name={name} sub={sub}>
-      <div className="ctl2-icon" ref={box}>
+      <div
+        className="ctl2-icon"
+        ref={box}
+        // 포커스가 상자(단추 · 목록) 밖으로 나가면 닫는다 (Tab · Shift+Tab — 위로 뒤집힌 목록이 다음 칸을 가린 채 남지 않게).
+        // 어디로 가는지 모르면(목록이 사라지며 빠짐 · Safari 단추 누르기) 그대로 둔다 — 고르기 · 바깥 누르기가 닫는다
+        onBlur={(e) => {
+          const to = e.relatedTarget as Node | null;
+          if (open && to && !e.currentTarget.contains(to)) setOpen(false);
+        }}
+      >
         <button ref={btn} type="button" className="ctl2-icon-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`${name}: ${cur?.label || value}`} onClick={() => setOpen((o) => !o)}>
           <Glyph name={value} colored={cur?.style === 'colored'} />
           <span>{cur?.label || value}</span>

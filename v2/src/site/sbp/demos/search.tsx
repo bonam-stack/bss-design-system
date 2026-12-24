@@ -23,7 +23,7 @@ const ctrlH = tok('text-field-medium-size-height');
 /** 폭: size-40 × n */
 const w = (n: number) => `calc(${tok('size-40')} * ${n})`;
 /** 조회조건 패널: 바탕 neutral 80 계열 · 큰 모서리 */
-const Panel = ({ children }: { children: ReactNode }) => <Card style={{ background: tok('color-bg-neutral-muted'), borderRadius: tok('radius-large') }}>{children}</Card>;
+const Panel = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => <Card style={{ background: tok('color-bg-neutral-muted'), borderRadius: tok('radius-large'), ...style }}>{children}</Card>;
 /** 상세검색 한 줄 안쪽 여백 (py-3 · px-6) */
 const subPad = `${tok('space-12')} ${tok('space-24')}`;
 
@@ -563,9 +563,10 @@ function MultiToggleDemo() {
   );
   const stores = STORES[f.branch] ?? [];
   // 필수 칸과 '펼치기'(접힘이면 그 뒤에 단추까지)는 한 줄에 이어 붙여, 폭이 모자라면 칸 단위로 다음 줄로 넘긴다
-  // (칸이 눌려 '펼치기'가 기간 칸을 덮거나, 가로로 넘쳐 단추가 틀 밖으로 숨지 않게). 단추는 마지막 줄 오른쪽 끝
+  // (칸이 눌려 '펼치기'가 기간 칸을 덮거나, 가로로 넘쳐 단추가 틀 밖으로 숨지 않게). 단추는 마지막 줄 오른쪽 끝.
+  // 칸 줄은 가장 넓은 칸(기간)보다 좁아지지 않는다: 타이틀 옆에 그만큼 자리가 없으면 타이틀 아래로 내려가고, 틀이 그보다 좁으면 패널이 그 폭을 지킨 채 틀 안에서 가로로 스크롤
   const fields = (tail?: ReactNode) => (
-    <Row gap={10} wrap align="flex-start" style={{ minWidth: 0, ...(tail ? { flex: '1 1 0' } : null) }}>
+    <Row gap={10} wrap align="flex-start" style={{ minWidth: 'min-content', ...(tail ? { flex: '1 1 0' } : null) }}>
       {reqSel('branch', f.branch, '지사 선택', Object.keys(STORES).slice(0, 2))}
       {reqSel('store', f.store, '매장 선택', stores)}
       <DatePicker
@@ -603,11 +604,11 @@ function MultiToggleDemo() {
   return (
     <div ref={ref}>
       <Room min={13}>
-        <Panel>
+        <Panel style={{ minWidth: 'min-content' }}>
           {open ? (
-            <Row gap={16} align="flex-start">
+            <Row gap={16} wrap align="flex-start">
               <Title />
-              <Stack gap={12} style={{ flex: '1 1 0', minWidth: 0 }}>
+              <Stack gap={12} style={{ flex: '1 1 0', minWidth: 'min-content' }}>
                 {fields()}
                 <Row gap={16} wrap justify="space-between">
                   <Row gap={10} wrap style={{ minWidth: 0 }}>
@@ -620,8 +621,8 @@ function MultiToggleDemo() {
               </Stack>
             </Row>
           ) : (
-            // 타이틀은 왼쪽에 두고, 칸 · '펼치기' · 단추를 이어 붙인다 (단추는 마지막 줄 오른쪽 끝)
-            <Row gap={16} align="flex-start">
+            // 타이틀은 왼쪽에 두고, 칸 · '펼치기' · 단추를 이어 붙인다 (단추는 마지막 줄 오른쪽 끝). 좁으면 타이틀 아래로
+            <Row gap={16} wrap align="flex-start">
               <Title />
               {fields(actions({ alignSelf: 'flex-start' }))}
             </Row>

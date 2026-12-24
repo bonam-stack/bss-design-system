@@ -544,6 +544,85 @@ export default async function behavior(_url, b) {
     }
     await page.setViewportSize({ width: 1280, height: 900 });
 
+    // ---------- 칸에 붙어 뜨는 목록 · 달력 5: 굴려서 볼 수 없는 제자리 목록은 넓은 쪽에 줄여서 · 키보드로 옮긴 옵션 따라 목록 굴리기 · 막힌 날 PageUp/PageDown ----------
+    for (const strict of [false, true]) {
+      const tag = strict ? ' (StrictMode)' : '';
+      /** 목록 · 칸 · 목록 안 스크롤 크기 · 키보드로 옮긴 옵션 자리 */
+      const lg = (id, clip) => page.evaluate(([id, clip]) => {
+        const btn = document.querySelector(`#${id} [aria-haspopup="listbox"]`);
+        const box = document.querySelector(`#${id} [data-part="selectBox"]`)?.getBoundingClientRect();
+        const l = document.querySelector(`#${id} [data-part="list"]`)?.getBoundingClientRect();
+        const ul = document.querySelector(`#${id} [role="listbox"]`);
+        const c = clip ? document.getElementById(clip).getBoundingClientRect() : null;
+        const a = btn?.getAttribute('aria-activedescendant') ? document.getElementById(btn.getAttribute('aria-activedescendant')) : null;
+        const ar = a?.getBoundingClientRect();
+        const u = ul?.getBoundingClientRect();
+        if (!box || !l || !ul || !u) return null;
+        return { bt: box.top, bb: box.bottom, lt: l.top, lb: l.bottom, sh: ul.scrollHeight, ch: ul.clientHeight, ct: c?.top, cb: c?.bottom, act: a ? { t: ar.top, b: ar.bottom, text: a.textContent, inList: ar.top >= u.top - 1 && ar.bottom <= u.bottom + 1 } : null };
+      }, [id, clip]);
+      const openSel = async (id) => {
+        await page.click(`#${id} [aria-haspopup="listbox"]`);
+        await page.waitForSelector(`#${id} [role="listbox"]`);
+        await page.waitForTimeout(150);
+      };
+      /** 키보드로 마지막 옵션까지 옮긴다 (열린 목록에서 ArrowDown 12번: 처음 → 옵션 12) */
+      const toLast = async () => {
+        for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown');
+        await page.waitForTimeout(120);
+      };
+      const shut = async () => {
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(250);
+      };
+      // 화면 아래에 고정된 띠 안의 제자리 Select (창 높이 320): 아래로 두면 화면 밖이라 닿을 수 없다 → 넓은 쪽(위)에 두고 높이를 줄여 다 보이게
+      await page.setViewportSize({ width: 1280, height: 320 });
+      await page.evaluate(([n, st]) => window.mount(n, st), ['fixedBand', strict]);
+      await page.waitForTimeout(80);
+      for (const id of ['fb-sel', 'fb-sel2']) {
+        await openSel(id);
+        const g = await lg(id);
+        expect(g && g.lt >= -0.5 && g.lb <= g.bt + 0.5 && g.sh > g.ch + 1, `Select 제자리(화면에 고정된 띠 · 창 높이 320${tag}, ${id}): 위아래 모두 모자라면 넓은 쪽(위)에 두고 높이를 줄여 화면 안에 다 보여야 함 (목록 ${g && Math.round(g.lt)}~${g && Math.round(g.lb)} · 칸 위 ${g && Math.round(g.bt)} · 목록 안 ${g && g.sh}/${g && g.ch})`);
+        await toLast();
+        const k = await lg(id);
+        expect(k?.act && k.act.inList && /12/.test(k.act.text), `Select(${id}${tag}): 키보드로 옮긴 마지막 옵션이 줄인 목록 안에 보이지 않음 (${JSON.stringify(k?.act)})`);
+        await shut();
+      }
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.evaluate(([n, st]) => window.mount(n, st), ['anchored5', strict]);
+      await page.waitForTimeout(80);
+      // overflow hidden 상자 가운데의 제자리 Select: 아래로 두면 상자에 잘려 닿을 수 없다 → 상자 안 넓은 쪽에 줄여서
+      await openSel('hb-sel');
+      const hb = await lg('hb-sel', 'hb');
+      expect(hb && hb.lt >= hb.ct - 0.5 && hb.lb <= hb.cb + 0.5 && hb.sh > hb.ch + 1, `Select 제자리(overflow hidden 상자${tag}): 위아래 모두 모자라면 상자 안 넓은 쪽에 줄여서 보여야 함 (목록 ${hb && Math.round(hb.lt)}~${hb && Math.round(hb.lb)} · 상자 ${hb && Math.round(hb.ct)}~${hb && Math.round(hb.cb)})`);
+      await shut();
+      // 굴림 상자(overflow auto) 안이면 전처럼 아래로 원래 높이 (상자 스크롤이 늘어나 굴려서 볼 수 있다)
+      await openSel('sb-sel');
+      const sb = await lg('sb-sel', 'sb');
+      expect(sb && sb.lt >= sb.bb - 1 && sb.lb > sb.cb && sb.ch > 200, `Select 제자리(굴림 상자${tag}): 위아래 모두 모자라면 전처럼 아래로 원래 높이여야 함 (목록 ${sb && Math.round(sb.lt)}~${sb && Math.round(sb.lb)} · 칸 아래 ${sb && Math.round(sb.bb)} · 목록 안 높이 ${sb && sb.ch})`);
+      await shut();
+      // 문서의 Select(옵션 12개 · 7개까지 보임): 키보드로 옮긴 옵션이 목록 스크롤 밖으로 숨지 않는다
+      await page.focus('#kb-sel [aria-haspopup="listbox"]');
+      await page.keyboard.press('ArrowDown');
+      await page.waitForSelector('#kb-sel [role="listbox"]');
+      for (let i = 0; i < 11; i++) await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(120);
+      const kb = await lg('kb-sel');
+      expect(kb?.act && kb.act.inList && /12/.test(kb.act.text), `Select${tag}: 키보드로 옵션 12까지 옮기면 그 옵션이 목록 안에 보여야 함 (${JSON.stringify(kb?.act)})`);
+      await shut();
+      // 주말이 막힌 달력: PageUp · PageDown은 옮긴 달 안에서 고를 수 있는 날로 (옆 달로 넘어가지 않게)
+      await page.focus('#pgw [data-date="2026.03.31"]');
+      await page.keyboard.press('PageUp');
+      await page.waitForTimeout(100);
+      const wu = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
+      await page.focus('#pgw2 [data-date="2026.07.01"]');
+      await page.keyboard.press('PageDown');
+      await page.waitForTimeout(100);
+      const wd = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
+      expect(wu === '2026.02.27' && wd === '2026.08.03', `Calendar(주말 막힘${tag}): PageUp 3.31 → 2.27 · PageDown 7.01 → 8.03이어야 함 (옆 달로 넘어가지 않게) (${wu} · ${wd})`);
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 5에서 오류${tag}: ${e}`);
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+
     // ---------- 모달 끝이 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 ----------
     for (const [scene, what] of [['modalEndSel', '열린 제자리 Select'], ['modalEndAcc', '펼친 Accordion 머리']]) {
       await mount(scene);

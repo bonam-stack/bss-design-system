@@ -318,7 +318,55 @@ function Anchored4() {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
+/** 굴려서 볼 수 없는 제자리 목록(overflow hidden 상자) · 굴림 상자 안(전처럼 아래로) · 키보드로 옮긴 옵션 따라 목록 굴리기 · 주말이 막힌 달력의 PageUp · PageDown */
+const OPTS12 = Array.from({ length: 12 }, (_, i) => `옵션 ${i + 1}`);
+const weekend = (k: string) => {
+  const [y, m, d] = k.split('.').map(Number);
+  const w = new Date(y, m - 1, d).getDay();
+  return w === 0 || w === 6;
+};
+function Anchored5() {
+  return (
+    <div style={{ position: 'relative', height: 1400 }}>
+      <div id="hb" style={{ position: 'absolute', left: 20, top: 40, width: 260, height: 300, overflow: 'hidden' }}>
+        <div id="hb-sel" style={{ position: 'absolute', left: 10, top: 120 }}>
+          <DS.Select showScrollbar={false} options={OPTS12} />
+        </div>
+      </div>
+      <div id="sb" style={{ position: 'absolute', left: 320, top: 40, width: 260, height: 300, overflow: 'auto' }}>
+        <div style={{ position: 'relative', height: 600 }}>
+          <div id="sb-sel" style={{ position: 'absolute', left: 10, top: 120 }}>
+            <DS.Select options={OPTS12} />
+          </div>
+        </div>
+      </div>
+      <div id="kb-sel" style={{ position: 'absolute', left: 620, top: 40 }}>
+        <DS.Select options={OPTS12} />
+      </div>
+      <div id="pgw" style={{ position: 'absolute', left: 900, top: 40 }}>
+        <DS.Calendar monthLabel="2026.03" today="2026.03.31" showTime={false} isDateDisabled={weekend} />
+      </div>
+      <div id="pgw2" style={{ position: 'absolute', left: 900, top: 480 }}>
+        <DS.Calendar monthLabel="2026.07" today="2026.07.01" showTime={false} isDateDisabled={weekend} />
+      </div>
+    </div>
+  );
+}
+/** 화면 아래에 고정된 띠 안의 제자리 Select (띠는 넘침 상자가 없어 아래로 넘치면 화면 밖 — 굴려서 볼 수 없다) */
+function FixedBand() {
+  return (
+    <div id="fb" style={{ position: 'fixed', left: 0, right: 0, bottom: 8, padding: 8, display: 'flex', gap: 40 }}>
+      <div id="fb-sel">
+        <DS.Select options={OPTS12} />
+      </div>
+      <div id="fb-sel2">
+        <DS.Select showScrollbar={false} options={OPTS12} />
+      </div>
+    </div>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, anchored5: () => <Anchored5 />, fixedBand: () => <FixedBand />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,
