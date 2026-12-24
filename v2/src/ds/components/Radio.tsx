@@ -50,7 +50,8 @@ export const Radio = ds<HTMLInputElement, RadioProps>(function Radio({ selection
         value={value}
         checked={checked}
         disabled={off}
-        aria-label={showLabel ? undefined : label}
+        // 라벨을 숨기면 label 글이 이름. 쓰는 쪽이 aria-label을 넘기면 그것
+        aria-label={input['aria-label'] ?? (showLabel ? undefined : label)}
         onChange={(e) => {
           if (group?.select && value !== undefined) group.select(String(value));
           if (selection === undefined) setInner('checked');

@@ -2,9 +2,9 @@
 // Figma: BSS DS Library v2.0.1 ❖ TextField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showFocus · showModifiedMark · showModifiedFill · showErrorIcon)
 // 수정 표시(2026-12 갱신): showModifiedMark 왼쪽 위 빨간 모서리 표시 · showModifiedFill 주황 바탕 · 테두리. showErrorIcon: 오류일 때 default · hover 칸 오른쪽 info 아이콘
 // 지우기 버튼은 Figma clearButton = Button type=iconPlain (size small 칸은 small, 나머지 medium)
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { Icon, bool, font, motion, tok, useInteraction, ds } from '../shared';
+import { Icon, bool, font, motion, tok, useInteraction, ds, useMergedRef } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -55,6 +55,9 @@ export const TextField = ds<HTMLInputElement, TextFieldProps>(function TextField
     onChange?.(x);
   };
   const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
+  // 지우기 단추를 키보드로 누르면 단추가 사라지므로 입력 칸으로 포커스를 돌려줄 때 쓴다 (바깥 ref와 같은 input)
+  const box = useRef<HTMLInputElement>(null);
+  const refs = useMergedRef(box, ref);
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -104,7 +107,7 @@ export const TextField = ds<HTMLInputElement, TextFieldProps>(function TextField
       >
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
           <input
-            ref={ref} {...input}
+            ref={refs} {...input}
             id={fid}
             value={v}
             disabled={disabled || state === 'disabled'}
@@ -123,7 +126,7 @@ export const TextField = ds<HTMLInputElement, TextFieldProps>(function TextField
           ) : null}
         </span>
         {errorIcon ? <Icon data-part="errorIcon" name="line/info" size={size === 'large' ? tok('size-icon-large') : tok('size-icon-medium')} color={tok('color-fg-danger-strong')} /> : null}
-        {clear ? <Button data-part="clearButton" type="iconPlain" size={size === 'small' ? 'small' : 'medium'} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={() => set('')} /> : null}
+        {clear ? <Button data-part="clearButton" type="iconPlain" size={size === 'small' ? 'small' : 'medium'} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={(e) => { const kb = e.currentTarget === document.activeElement; set(''); if (kb) box.current?.focus(); }} /> : null}
         {/* modifiedMark: 10 × 10, 왼쪽 위 모서리를 칸 모서리처럼 둥글린 삼각형 (Figma 색 red 500) */}
         {showModifiedMark ? <span data-part="modifiedMark" aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, width: tok('size-10'), height: tok('size-10'), borderTopLeftRadius: tok('text-field-radius'), background: tok('color-red-500'), clipPath: 'polygon(0 0, 100% 0, 0 100%)', pointerEvents: 'none' }} /> : null}
       </div>

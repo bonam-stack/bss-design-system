@@ -53,7 +53,8 @@ export const Checkbox = ds<HTMLInputElement, CheckboxProps>(function Checkbox({ 
         type="checkbox"
         checked={value === 'checked'}
         disabled={off}
-        aria-label={showLabel ? undefined : label}
+        // 라벨을 숨기면 label 글이 이름. 쓰는 쪽이 aria-label을 넘기면 그것 (GridHeader '전체 선택' · GridRowHeader '행 선택')
+        aria-label={input['aria-label'] ?? (showLabel ? undefined : label)}
         onChange={(e) => {
           const next: CheckboxSelection = value === 'unchecked' ? 'checked' : 'unchecked';
           if (selection === undefined) setInner(next);

@@ -411,8 +411,40 @@ function ZoomBox() {
     </div>
   );
 }
+/** 숨긴 라벨 대신 넘긴 이름(aria-label)이 이김 · 키보드로 누른 지우기 단추는 포커스를 입력 칸으로 · Stepper 입력 중 −/+ · 방향키가 흐려질 때 되돌아가지 않음 */
+function Fixes4() {
+  return (
+    <div style={{ padding: 24, display: 'grid', gap: 24, justifyItems: 'start' }}>
+      <div id="f4-gh">
+        <DS.GridHeader content="checkbox" />
+      </div>
+      <div id="f4-grh">
+        <DS.GridRowHeader type="checkbox" />
+      </div>
+      <div id="f4-cb">
+        <DS.Checkbox showLabel={false} aria-label="약관 동의" />
+      </div>
+      <div id="f4-rd">
+        <DS.Radio showLabel={false} aria-label="개인" />
+      </div>
+      <div id="f4-tf">
+        <DS.TextField defaultValue="abc" />
+      </div>
+      <div id="f4-sf">
+        <DS.SearchField defaultValue="abc" />
+      </div>
+      <div id="f4-st">
+        <DS.Stepper defaultValue={3} suffix="개" />
+      </div>
+      <div id="f4-st2">
+        <DS.Stepper defaultValue={3} />
+      </div>
+      <button id="f4-after">뒤</button>
+    </div>
+  );
+}
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, anchored5: () => <Anchored5 />, anchored6: () => <Anchored6 />, zoomBox: () => <ZoomBox />, fixedBand: () => <FixedBand />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, anchored5: () => <Anchored5 />, anchored6: () => <Anchored6 />, zoomBox: () => <ZoomBox />, fixes4: () => <Fixes4 />, fixedBand: () => <FixedBand />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

@@ -718,6 +718,47 @@ export default async function behavior(_url, b) {
     }
     await page.setViewportSize({ width: 1280, height: 900 });
 
+    // ---------- 숨긴 라벨 대신 넘긴 이름 · 키보드로 누른 지우기 단추 · Stepper 입력 중 증감 ----------
+    {
+      await mount('fixes4');
+      await page.waitForSelector('#f4-after');
+      // 라벨을 숨긴 Checkbox · Radio: 쓰는 쪽이 넘긴 aria-label이 기본 글(label 'Label')에 덮이지 않는다 (그리드 '전체 선택' · '행 선택')
+      const names = await page.evaluate(() => Object.fromEntries(['f4-gh', 'f4-grh', 'f4-cb', 'f4-rd'].map((id) => [id, document.querySelector(`#${id} input`)?.getAttribute('aria-label')])));
+      expect(names['f4-gh'] === '전체 선택' && names['f4-grh'] === '행 선택' && names['f4-cb'] === '약관 동의' && names['f4-rd'] === '개인', `Checkbox · Radio: 라벨을 숨겨도 넘긴 aria-label이 이름이어야 함 (GridHeader '전체 선택' · GridRowHeader '행 선택' · Checkbox '약관 동의' · Radio '개인'): ${JSON.stringify(names)}`);
+      // 키보드로 지우기 단추를 누르면 값이 비고 포커스는 입력 칸으로 (단추가 사라져 문서로 빠지지 않게)
+      for (const [id, what] of [['f4-tf', 'TextField'], ['f4-sf', 'SearchField']]) {
+        await page.focus(`#${id} [data-part="clearButton"]`);
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(80);
+        const st = await page.evaluate((id) => { const i = document.querySelector(`#${id} input`); return { v: i.value, on: document.activeElement === i, act: document.activeElement?.tagName }; }, id);
+        expect(st.v === '' && st.on, `${what}: 키보드로 지우기 단추를 누르면 값이 비고 포커스가 입력 칸으로 가야 함 (값 '${st.v}' · 포커스 ${st.act})`);
+      }
+      // Stepper: 입력 칸에 포커스가 있는 동안 −/+ 를 누르면 보이는 글자도 바뀌고, 흐려진 뒤 되돌아가지 않는다 (단위 글자 suffix · 직접 입력 · 방향키)
+      const sv = (id) => page.evaluate((id) => document.querySelector(`#${id} input`).value, id);
+      await page.click('#f4-st input');
+      await page.click('#f4-st [aria-label="늘리기"]');
+      await page.waitForTimeout(50);
+      const s1 = await sv('f4-st');
+      await page.click('#f4-after');
+      await page.waitForTimeout(50);
+      const s2 = await sv('f4-st');
+      expect(s1 === '4' && s2 === '4개', `Stepper(suffix): 포커스 중 + 를 누르면 글자가 4로 바뀌고 흐려진 뒤에도 4개여야 함 (누른 뒤 '${s1}' · 흐려진 뒤 '${s2}')`);
+      await page.click('#f4-st2 input');
+      await page.fill('#f4-st2 input', '7');
+      await page.click('#f4-st2 [aria-label="늘리기"]');
+      await page.waitForTimeout(50);
+      const t1 = await sv('f4-st2');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(50);
+      const t2 = await sv('f4-st2');
+      await page.click('#f4-after');
+      await page.waitForTimeout(50);
+      const t3 = await sv('f4-st2');
+      expect(t1 === '8' && t2 === '6' && t3 === '6', `Stepper: 7을 입력하고 + → 8, 방향키 아래 두 번 → 6, 흐려진 뒤에도 6이어야 함 (${t1} · ${t2} · ${t3})`);
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`이름 · 지우기 · Stepper에서 오류: ${e}`);
+    }
+
     // ---------- 모달 끝이 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 ----------
     for (const [scene, what] of [['modalEndSel', '열린 제자리 Select'], ['modalEndAcc', '펼친 Accordion 머리']]) {
       await mount(scene);

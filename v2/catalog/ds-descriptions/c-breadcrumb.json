@@ -9,7 +9,7 @@
       {
         "num": "1-1",
         "title": "홈 · Home",
-        "body": "<상태/조건>\n- 경로의 첫 항목으로, 누르면 홈 화면으로 이동하는 링크다.\n- 글자 → font-label-14-400으로 밑줄 없이 노출하며, 색은 breadcrumb-link-label-color-fg-*를 조작 상태(Default · Hover · Pressed)에 따라 쓴다.\n<인터랙션>\n- (이벤트) : [@1-1] 선택\n- (액션) : 화면 이동\n- (대상/값) : 항목의 href로 이동한다, onNavigate(item, index, event)를 넘기면 함께 부르며 기본 이동은 막지 않는다\n  - (앱 안에서 직접 옮길 때는 onNavigate에서 event.preventDefault()를 부른다) (AI 판단)"
+        "body": "<상태/조건>\n- 경로의 첫 항목으로, 누르면 홈 화면으로 이동하는 링크다.\n- 글자 → font-label-14-400으로 밑줄 없이 노출하며, 색은 breadcrumb-link-label-color-fg-*를 조작 상태(Default · Hover · Pressed)에 따라 쓴다.\n<인터랙션>\n- (이벤트) : [@1-1] 선택\n- (액션) : 화면 이동\n- (대상/값) : 항목의 href로 이동한다, onNavigate(item, index, event)를 넘기면 함께 부르며 기본 이동은 막지 않는다\n  - 앱 안에서 직접 옮길 때 → onNavigate에서 event.preventDefault()를 부른다. (AI 판단)"
       },
       {
         "num": "1-2",

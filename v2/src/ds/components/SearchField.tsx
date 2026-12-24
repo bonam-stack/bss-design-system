@@ -2,9 +2,9 @@
 // Figma: BSS_DS_Library_Component_v2.0.1 ❖ Text Fields › SearchField (5168:15712) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showClear · showSearchButton · showTrailingButton · showFocus
 // showTrailingButton(2026-12 갱신): 칸 오른쪽 Button square primary(칸과 같은 size, 글자 검색), 칸–버튼 간격 space/8, 필드가 disabled면 버튼도 disabled
 // 토큰: DS 컴포넌트 명세 searchField (칸 search-field-*, 색 field-*, 검색 · 지우기 버튼은 Button type=iconPlain)
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { bool, motion, textStyle, tok, useInteraction, ds } from '../shared';
+import { bool, motion, textStyle, tok, useInteraction, ds, useMergedRef } from '../shared';
 import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
@@ -52,6 +52,9 @@ export const SearchField = ds<HTMLInputElement, SearchFieldProps>(function Searc
     onChange?.(x);
   };
   const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
+  // 지우기 단추를 키보드로 누르면 단추가 사라지므로 입력 칸으로 포커스를 돌려줄 때 쓴다 (바깥 ref와 같은 input)
+  const box = useRef<HTMLInputElement>(null);
+  const refs = useMergedRef(box, ref);
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
@@ -102,7 +105,7 @@ export const SearchField = ds<HTMLInputElement, SearchFieldProps>(function Searc
         {showSearchButton ? <Button data-part="searchButton" type="iconPlain" size={btnSize} icon="line/search" label="검색" disabled={locked} onMouseDown={(e) => e.preventDefault()} onClick={() => onSearch?.(v)} /> : null}
         <span style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
           <input
-            ref={ref} {...input}
+            ref={refs} {...input}
             id={fid}
             type="text"
             role="searchbox"
@@ -127,7 +130,7 @@ export const SearchField = ds<HTMLInputElement, SearchFieldProps>(function Searc
             </span>
           ) : null}
         </span>
-        {clear ? <Button data-part="clearButton" type="iconPlain" size={btnSize} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={() => set('')} /> : null}
+        {clear ? <Button data-part="clearButton" type="iconPlain" size={btnSize} icon="filled/close-circle" label="지우기" onMouseDown={(e) => e.preventDefault()} onClick={(e) => { const kb = e.currentTarget === document.activeElement; set(''); if (kb) box.current?.focus(); }} /> : null}
       </div>
     </FieldFrame>
   );

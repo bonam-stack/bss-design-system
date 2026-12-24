@@ -1,6 +1,7 @@
 // 컴포넌트 디스크립션 점검 (v2/catalog/ds-descriptions/c-<key>.json · SB 블록 디스크립션과 같은 형식)
 // 모든 컴포넌트에 하나씩 · 파일 이름 = 안의 키 = 카탈로그 코드, 번호는 1(컴포넌트) → guide.json anatomy.parts 순서대로 1-n(빠짐없이),
 // 제목의 영문 이름은 Figma 부품 이름 그대로, [@n] 참조는 있는 번호, 섹션 태그는 정해진 것만 정해진 순서로, 숫자 값(px · ms · 헥스 색)은 적지 않는다.
+// 컴포넌트 정책 코드(UX-<KEY>-NN, 포털이 guide.json policy의 rules → do → dont 순서로 매김)는 그 컴포넌트에 있는 번호여야 한다.
 import { existsSync, readdirSync } from 'node:fs';
 import { V2, componentKeys, readJson, report } from './lib.mjs';
 
@@ -11,6 +12,12 @@ export default function dsdesc() {
   const dir = V2 + 'catalog/ds-descriptions/';
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
   const keys = componentKeys();
+  /** 컴포넌트별 정책 코드 수 (store.ts guide(): rules → do → dont) */
+  const policyCount = (k) => {
+    if (!existsSync(V2 + `components/${k}/guide.json`)) return -1;
+    const pl = readJson(V2 + `components/${k}/guide.json`).policy || {};
+    return (pl.rules || []).length + (pl.do || []).length + (pl.dont || []).length;
+  };
   for (const k of keys) if (!files.includes(`c-${k}.json`)) r.fail(`c-${k}: 디스크립션 파일이 없음 (catalog/ds-descriptions/c-${k}.json)`);
   for (const f of files) {
     const id = f.slice(0, -'.json'.length);
@@ -45,6 +52,12 @@ export default function dsdesc() {
         continue;
       }
       for (const m of x.body.matchAll(/\[@([\d-]+)\]/g)) if (!has.has(m[1])) r.fail(`${at}: 없는 번호를 가리킴 [@${m[1]}]`);
+      for (const m of x.body.matchAll(/\bUX-([A-Z]+(?:-[A-Z]+)*)-(\d+)\b/g)) {
+        const k = m[1].toLowerCase();
+        const n = policyCount(k);
+        if (n < 0) r.fail(`${at}: 없는 컴포넌트의 정책 코드 ${m[0]}`);
+        else if (+m[2] < 1 || +m[2] > n) r.fail(`${at}: 정책 코드 ${m[0]}가 없음 (${k} 정책은 UX-${m[1]}-01~${String(n).padStart(2, '0')})`);
+      }
       if (/\b\d+(\.\d+)?(px|ms)\b|#[0-9a-fA-F]{6}\b/.test(x.body)) r.fail(`${at}: 숫자 값(px · ms · 헥스 색)을 적지 않는다 (속성 값 이름 · 토큰 이름으로)`);
       const tags = x.body
         .split('\n')
