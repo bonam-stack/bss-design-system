@@ -226,7 +226,7 @@ export interface AnchorPlace {
    *  제자리 팝업은 넘침을 자르는 상자 안에서 재고, 위아래 모두 모자라면 'bottom' (문서 · 스크롤 상자가 늘어나 굴려서 볼 수 있게) */
   side: 'bottom' | 'top';
   /** 팝업의 위 · 왼쪽 끝(position: fixed). 화면 밖으로 넘치면 화면 안으로 밀되 트리거에서 떨어지지 않는 값 (트리거가 화면 밖으로 나가면 함께 나간다).
-   *  위아래 모두 모자라면 원래 크기 그대로 화면 안으로 민 값 (필드와 겹칠 수 있다) */
+   *  위아래 모두 모자라면(열 때 opts.room이면 먼저 화면을 굴려 자리를 만든다) 원래 크기 그대로 화면 안으로 민 값 (더 굴릴 수 없을 때만 필드와 겹칠 수 있다) */
   y: number;
   x: number;
   /** 팝업이 화면 높이보다 클 때만 fit 상자에 줄 최대 높이 (그 안에서 스크롤, 마지막 수단). 아니면 null */
@@ -238,8 +238,11 @@ export interface AnchorPlace {
 export interface AnchorOptions {
   /** 위로 뒤집을 때 간격을 잴 칸 (라벨 · 도움말을 뺀 입력 상자 — select-list-space-offset · date-picker-space-offset 명세). 없으면 anchor 전체 */
   box?: () => HTMLElement | null;
-  /** 팝업 안에서 높이를 줄일 스크롤 상자. 팝업이 화면 높이보다 클 때만 maxHeight를 돌려준다 (마지막 수단 — 위아래 모두 모자란 정도면 원래 크기로 화면 안으로 밀어 넣는다) */
+  /** 팝업 안에서 높이를 줄일 스크롤 상자. 팝업이 화면 높이보다 클 때만 maxHeight를 돌려준다 (마지막 수단 — 위아래 모두 모자란 정도면 굴려 자리를 만들거나 원래 크기로 화면 안으로 밀어 넣는다) */
   fit?: () => HTMLElement | null;
+  /** portal 팝업을 열 때 위아래 모두 모자라면 화면(굴릴 수 있는 상자 · 문서)을 굴려 자리를 만들지. 열고 처음 잴 때 한 번만 묻는다 — 사용자가 연 때만 true를 돌려준다
+   *  (처음부터 펼쳐 둔 문서 예시 · 화면을 열자마자 뜬 팝업이 화면을 움직이지 않게). 없으면 굴리지 않는다 */
+  room?: () => boolean;
 }
 
 /** 트리거를 스크롤로 가릴 수 있는 조상들(넘침을 자르는 상자). 화면에 고정된 상자까지만 (그 위쪽 스크롤은 고정된 상자 안을 가리지 않는다) */
@@ -254,9 +257,90 @@ function clipAncestors(el: HTMLElement) {
 }
 
 /**
+ * 트리거를 움직일 수 있는 굴림 상자들 (안쪽부터): overflow-y가 auto · scroll이고 실제로 넘치는 상자, 화면에 고정된 상자를 만나지 않으면 끝에 문서(창).
+ * overflow hidden · clip 상자는 굴리지 않는다 (스크립트로는 굴러가지만 사용자가 되돌릴 수 없다). 스크롤을 막은 문서(모달이 열린 동안 overflow hidden)도 빼고,
+ * 트리거가 그 상자에 붙는 sticky 안에 있으면 그 상자도 뺀다 (굴려도 트리거가 움직이지 않을 수 있다)
+ */
+function scrollers(el: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  const html = document.documentElement;
+  /** 지난 스크롤 상자 뒤로 sticky를 지났는지 (sticky는 가장 가까운 스크롤 상자에 붙는다) */
+  let sticky = false;
+  for (let p: HTMLElement | null = el; p && p !== html; p = p.parentElement) {
+    // body의 넘침은 문서(창)로 넘어간다 (html이 visible일 때)
+    if (p === document.body && getComputedStyle(html).overflowY === 'visible') break;
+    const cs = getComputedStyle(p);
+    if (cs.position === 'sticky') sticky = true;
+    if (p !== el && /(auto|scroll|hidden)/.test(cs.overflowY)) {
+      if (!sticky && cs.overflowY !== 'hidden' && p.scrollHeight > p.clientHeight) out.push(p);
+      sticky = false;
+    }
+    if (cs.position === 'fixed') return out;
+  }
+  const doc = document.scrollingElement as HTMLElement | null;
+  const hs = getComputedStyle(html).overflowY;
+  const view = hs === 'visible' ? getComputedStyle(document.body).overflowY : hs;
+  if (doc && !sticky && !/(hidden|clip)/.test(view) && doc.scrollHeight > doc.clientHeight) out.push(doc);
+  return out;
+}
+
+/**
+ * portal 팝업이 칸 위 · 아래 어디에도 다 들어가지 않을 때(칸이 화면 가운데쯤), 굴릴 수 있는 상자 · 문서를 필요한 만큼만 굴려 자리를 만든다 (팝업이 칸을 덮지 않게).
+ * 아래(칸 전체 아래 끝부터)와 위(입력 상자 위 끝부터) 중 끝까지 들어가는 쪽, 둘 다면 덜 굴리는 쪽으로 (같으면 아래). 안쪽 상자부터 굴리고,
+ * 입력 상자(box)는 굴린 뒤에도 각 상자 · 화면 안에 남긴다. 끝까지 굴려도 모자라면 덜 모자란 쪽으로 굴린 만큼만 두고, 나머지는 원래처럼 화면 안으로 민다.
+ * h: 팝업 높이(간격 포함, 화면 px) · clips: 트리거를 자르는 조상. 굴렸으면 true
+ */
+function makeRoom(a: HTMLElement, box: HTMLElement | null, clips: HTMLElement[], h: number, vh: number): boolean {
+  const list = scrollers(a);
+  if (!list.length) return false;
+  const r = a.getBoundingClientRect();
+  const b = (box ?? a).getBoundingClientRect();
+  /** 굴림 상자 s를 굴려도 움직이지 않는 자르는 상자(s와 그 바깥) · 화면이 칸을 보이게 둘 수 있는 위 · 아래 끝 */
+  const edge = (s: HTMLElement) => {
+    let top = 0;
+    let bottom = vh;
+    for (const c of clips) {
+      if (c !== s && !c.contains(s)) continue;
+      const q = c.getBoundingClientRect();
+      top = Math.max(top, q.top + c.clientTop);
+      bottom = Math.min(bottom, q.top + c.clientTop + c.clientHeight);
+    }
+    return { top, bottom };
+  };
+  /** dir 1: 내용을 위로 굴려 칸 아래에 자리, -1: 아래로 굴려 칸 위에 자리. 상자마다 굴릴 양(상자 자신의 CSS px) · 남은 부족분 · 굴린 합(화면 px) */
+  const plan = (dir: 1 | -1) => {
+    let need = dir > 0 ? r.bottom + h - vh : h - b.top;
+    let moved = 0;
+    const steps: [HTMLElement, number][] = [];
+    for (const s of list) {
+      if (need <= 0) break;
+      // 상자의 CSS zoom 배율: scrollTop 1은 화면에서 k px
+      const k = (s as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom || 1;
+      const e = edge(s);
+      const range = (dir > 0 ? s.scrollHeight - s.clientHeight - s.scrollTop : s.scrollTop) * k;
+      // 입력 상자가 이 상자 · 바깥 상자 · 화면 밖으로 나가지 않을 만큼만
+      const keep = dir > 0 ? b.top - moved - e.top : e.bottom - (b.bottom + moved);
+      const take = Math.max(0, Math.min(need, range, keep));
+      if (take > 0) steps.push([s, (dir * take) / k]);
+      need -= take;
+      moved += take;
+    }
+    return { steps, left: Math.max(0, need), moved };
+  };
+  const down = plan(1);
+  const up = plan(-1);
+  const pick = !down.left && !up.left ? (down.moved <= up.moved ? down : up) : !down.left ? down : !up.left ? up : down.left <= up.left ? down : up;
+  if (!pick.steps.length) return false;
+  // 바로 (부드럽게 굴리면 그동안 팝업이 칸을 덮었다가 옮겨 간다)
+  for (const [s, d] of pick.steps) s.scrollTo({ top: s.scrollTop + d, behavior: 'instant' });
+  return true;
+}
+
+/**
  * 트리거 아래에 뜨는 목록 · 달력의 자리 (트리거의 화면 좌표, 스크롤 · 창 크기 변화를 따라간다). active가 아니면 null.
  * popup(팝업 상자)을 넘기면 그 높이(바깥 여백 포함)를 재서, 아래 자리가 모자라면 위로 뒤집고(간격은 opts.box 칸 위에서),
- * 위아래 모두 모자라면 넓은 쪽을 기준으로 원래 크기 그대로 화면 안으로 밀어 넣는다(필드와 겹칠 수 있다). 화면보다 큰 팝업만 opts.fit 상자의 높이를 줄이게 한다.
+ * 위아래 모두 모자라면, 열 때 opts.room이면 화면(굴릴 수 있는 상자 · 문서)을 필요한 만큼만 굴려 자리를 만들고(makeRoom), 그래도 모자라면 넓은 쪽을 기준으로
+ * 원래 크기 그대로 화면 안으로 밀어 넣는다(필드와 겹칠 수 있다). 화면보다 큰 팝업만 opts.fit 상자의 높이를 줄이게 한다.
  * 제자리 팝업(트리거 안에 그림)은 화면과 넘침을 자르는 상자가 겹친 안에서 자리를 재고, 위아래 모두 모자라면 아래로 둔다. CSS zoom 배율도 계산에 넣는다.
  * 팝업은 트리거에서 떨어지지 않는다: 스크롤로 트리거가 화면 밖으로 나가면 함께 나가고, 넘침을 자르는 상자에 가려지면 hidden.
  * 높이는 뒤집어도 같아야 한다: 트리거와의 간격은 margin · padding을 위 · 아래 중 한쪽에만 둔다
@@ -267,6 +351,8 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
   const last = useRef<AnchorPlace | null>(null);
   /** 트리거를 가릴 수 있는 조상 (열릴 때 한 번 찾는다) */
   const clips = useRef<HTMLElement[]>([]);
+  /** 이번 열림에서 팝업을 처음 쟀는지 (화면을 굴려 자리를 만드는 것은 그때 한 번만 — 연 뒤의 스크롤 · 창 크기 · 달 바꿈으로는 굴리지 않는다) */
+  const measured = useRef(false);
   const update = useRef(() => {});
   update.current = () => {
     const a = anchor.current;
@@ -310,6 +396,11 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       // 들어갈 자리: portal은 화면, 제자리는 화면과 넘침을 자르는 상자가 겹친 안 (상자 밖으로 뒤집으면 잘려서 보이지 않는다)
       const below = (inline ? Math.min(vh, cb) : vh) - r.bottom;
       const above = b.top - (inline ? Math.max(0, ct) : 0);
+      // portal 팝업을 열고 처음 잴 때, 위아래 모두 모자라면 화면을 굴려 자리를 만들고 다시 잰다 (화면보다 큰 팝업은 굴려도 들어가지 않아 아래에서 줄인다)
+      if (!inline && !measured.current) {
+        measured.current = true;
+        if (h > below && h > above && h <= vh && !hidden && opts?.room?.() && makeRoom(a, bx, clips.current, h, vh)) return update.current();
+      }
       let room = h;
       if (h <= below) side = 'bottom';
       else if (h <= above) side = 'top';
@@ -338,6 +429,7 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
   useIsoLayoutEffect(() => {
     if (!active) {
       clips.current = [];
+      measured.current = false;
       if (last.current) {
         last.current = null;
         setRect(null);

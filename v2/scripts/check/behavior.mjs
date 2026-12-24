@@ -286,7 +286,7 @@ export default async function behavior(_url, b) {
       await page.keyboard.press('Escape');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(100);
-      // 화면 가운데(위아래 모두 모자람): 달력은 원래 크기 그대로 화면 안에 (잘리거나 안에서 스크롤되지 않는다, 필드와는 겹칠 수 있다)
+      // 화면에 고정된 가운데 칸(위아래 모두 모자라고 굴릴 수도 없음): 달력은 원래 크기 그대로 화면 안에 (잘리거나 안에서 스크롤되지 않는다, 필드와는 겹칠 수 있다)
       const calScroll = () => page.evaluate((c) => { const e = document.querySelector(`${c} > [data-part="root"]`); return e ? e.scrollHeight - e.clientHeight : -1; }, CAL);
       await page.setViewportSize({ width: 1280, height: 700 });
       await page.waitForTimeout(50);
@@ -295,7 +295,7 @@ export default async function behavior(_url, b) {
       await page.waitForTimeout(100);
       const cb = await rect(CAL);
       const sc = await calScroll();
-      expect(cb && cb.top >= 0 && cb.bottom <= 700 && sc === 0, `DatePicker portal${tag}: 위아래 모두 모자랄 때 달력이 원래 크기 그대로 화면 안에 있어야 함 (잘리거나 안에서 스크롤되면 안 됨, 달력 ${JSON.stringify(cb)} · 안 스크롤 ${sc})`);
+      expect(cb && cb.top >= 0 && cb.bottom <= 700 && sc === 0, `DatePicker portal${tag}: 위아래 모두 모자라고 굴릴 수 없을 때 달력이 원래 크기 그대로 화면 안에 있어야 함 (잘리거나 안에서 스크롤되면 안 됨, 달력 ${JSON.stringify(cb)} · 안 스크롤 ${sc})`);
       await page.keyboard.press('Escape');
       await calGone();
       // 창 높이가 달력보다 낮을 때만 달력 높이를 줄여 안에서 스크롤 (마지막 수단)
@@ -389,6 +389,160 @@ export default async function behavior(_url, b) {
     const pd = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
     expect(pu === '2026.09.30' && pd === '2026.10.30', `Calendar: 10.31에서 PageUp → 9.30, 다시 PageDown → 10.30이어야 함 (${pu} → ${pd})`);
     for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 3에서 오류: ${e}`);
+
+    // ---------- 칸에 붙어 뜨는 목록 · 달력 4: 위아래 모두 모자라면(창 높이 700, 칸이 가운데쯤) 열 때 화면을 굴려 자리를 만든다 ----------
+    for (const strict of [false, true]) {
+      const tag = strict ? ' (StrictMode)' : '';
+      await page.setViewportSize({ width: 1280, height: 700 });
+      await page.evaluate(([n, st]) => window.mount(n, st), ['anchored4', strict]);
+      await page.waitForTimeout(80);
+      const LIST = '[data-part="list"]';
+      /** 칸(전체 아래 끝 · 입력 상자) · 문서와 안쪽 상자의 스크롤 · 창 높이 */
+      const geo = (id) => page.evaluate((id) => {
+        const w = document.getElementById(id);
+        const r = w.firstElementChild.getBoundingClientRect();
+        const b = (w.querySelector('[data-part="controlGroup"]') || w.querySelector('[data-part="selectBox"]')).getBoundingClientRect();
+        return { rb: r.bottom, bt: b.top, bb: b.bottom, sy: scrollY, box: document.getElementById('rm-box').scrollTop, hid: document.getElementById('rm-hid').scrollTop, vh: document.documentElement.clientHeight };
+      }, id);
+      /** 팝업의 화면 위 · 아래와 자리 잡기에 쓰는 높이(바깥 여백 포함) */
+      const pop = (sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const cs = getComputedStyle(e); const q = e.getBoundingClientRect(); return { top: q.top, bottom: q.bottom, h: e.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom) }; }, sel);
+      /** 칸을 화면 y 위치에 두고(문서 · 안쪽 상자 스크롤) 연다. how: click · key */
+      const openAt = async (id, sel, place, how = 'click') => {
+        await page.evaluate(place, id);
+        await page.waitForTimeout(80);
+        const g0 = await geo(id);
+        const btn = `#${id} [data-part="calendarButton"], #${id} [aria-haspopup="listbox"]`;
+        if (how === 'key') {
+          await page.focus(btn);
+          await page.keyboard.press(sel === CAL ? 'Enter' : 'ArrowDown');
+        } else await page.click(btn);
+        await page.waitForSelector(sel);
+        await page.waitForTimeout(150);
+        return { g0, g1: await geo(id), p: await pop(sel) };
+      };
+      /** 팝업이 칸(입력 상자 · 칸 아래 끝)과 겹치지 않고 화면 안 · 입력 상자도 화면 안 */
+      const clear = ({ g1, p }) => p && (p.top >= g1.rb - 1 || p.bottom <= g1.bt + 1) && p.top >= -1 && p.bottom <= g1.vh + 1 && g1.bt >= -1 && g1.bb <= g1.vh + 1;
+      const close = async (sel) => {
+        await page.keyboard.press('Escape');
+        await page.waitForSelector(sel, { state: 'detached', timeout: 3000 }).catch(() => {});
+      };
+      // 문서 가운데: 덜 굴리는 쪽으로 (아래 자리 = 칸 아래 끝 + 높이 - 창 높이, 위 자리 = 높이 - 상자 위 끝)
+      for (const [id, sel, what] of [['rm-a', CAL, 'DatePicker'], ['rm-sel', LIST, 'Select']]) {
+        const o = await openAt(id, sel, (id) => { const w = document.getElementById(id); window.scrollTo(0, window.scrollY + w.getBoundingClientRect().top - 330); }, 'click');
+        const needB = o.g0.rb + o.p.h - o.g0.vh;
+        const needA = o.p.h - o.g0.bt;
+        const want = needB <= needA ? needB : -needA;
+        const d = o.g1.sy - o.g0.sy;
+        expect(needB > 0 && needA > 0 && clear(o) && Math.abs(d - want) <= 2, `${what} portal${tag}: 가운데 칸에서 열면 화면을 덜 굴리는 쪽으로 ${Math.round(want)}px 굴려 칸을 덮지 않아야 함 (굴린 양 ${Math.round(d)} · 팝업 ${o.p && Math.round(o.p.top)}~${o.p && Math.round(o.p.bottom)} · 칸 ${Math.round(o.g1.bt)}~${Math.round(o.g1.rb)})`);
+        // 연 뒤 창 크기가 바뀌어도 다시 굴리지 않는다
+        await page.setViewportSize({ width: 1280, height: 690 });
+        await page.waitForTimeout(120);
+        const sy2 = await page.evaluate(() => scrollY);
+        expect(Math.abs(sy2 - o.g1.sy) <= 1, `${what} portal${tag}: 연 뒤 창 크기가 바뀌었는데 화면을 또 굴림 (${Math.round(o.g1.sy)} → ${Math.round(sy2)})`);
+        await page.setViewportSize({ width: 1280, height: 700 });
+        await close(sel);
+        await page.waitForTimeout(80);
+      }
+      // 같은 자리에서 다시 열면(이미 들어감) 굴리지 않는다
+      {
+        await page.click('#rm-a [data-part="calendarButton"]');
+        await page.waitForSelector(CAL);
+        await page.waitForTimeout(150);
+        const sy0 = await page.evaluate(() => scrollY);
+        await close(CAL);
+        await page.waitForTimeout(50);
+        const sy1 = await page.evaluate(() => scrollY);
+        await page.click('#rm-a [data-part="calendarButton"]');
+        await page.waitForSelector(CAL);
+        await page.waitForTimeout(150);
+        const sy2 = await page.evaluate(() => scrollY);
+        expect(Math.abs(sy2 - sy1) <= 1 && Math.abs(sy1 - sy0) <= 1, `DatePicker portal${tag}: 자리가 있는데 다시 열 때 화면을 굴림 (${Math.round(sy1)} → ${Math.round(sy2)})`);
+        await close(CAL);
+      }
+      // 문서 위 끝 근처(위로는 다 굴릴 수 없음): 키보드로 열어도 아래 자리로
+      {
+        const o = await openAt('rm-top', CAL, () => window.scrollTo(0, 20), 'key');
+        const needB = o.g0.rb + o.p.h - o.g0.vh;
+        const d = o.g1.sy - o.g0.sy;
+        // 전제: 위아래 모두 모자라고, 위 자리는 문서 위 끝까지 굴려도 모자람
+        expect(needB > 0 && o.p.h > o.g0.bt && o.p.h - o.g0.bt > o.g0.sy && clear(o) && o.p.top >= o.g1.rb - 1 && Math.abs(d - needB) <= 2, `DatePicker portal${tag}: 문서 위 끝 근처에서는 아래로 ${Math.round(needB)}px 굴려 칸 아래에 띄워야 함 (굴린 양 ${Math.round(d)} · 달력 위 ${o.p && Math.round(o.p.top)} · 칸 아래 ${Math.round(o.g1.rb)})`);
+        await close(CAL);
+      }
+      // 문서 아래 끝(아래로는 굴릴 수 없음): 위로 굴려 칸 위에
+      {
+        const o = await openAt('rm-end', CAL, () => window.scrollTo(0, document.documentElement.scrollHeight), 'click');
+        const needA = o.p.h - o.g0.bt;
+        const d = o.g1.sy - o.g0.sy;
+        expect(needA > 0 && o.g0.rb + o.p.h > o.g0.vh && clear(o) && o.p.bottom <= o.g1.bt + 1 && Math.abs(d + needA) <= 2, `DatePicker portal${tag}: 문서 아래 끝에서는 위로 ${Math.round(needA)}px 굴려 칸 위에 띄워야 함 (굴린 양 ${Math.round(d)} · 달력 아래 ${o.p && Math.round(o.p.bottom)} · 칸 위 ${Math.round(o.g1.bt)})`);
+        await close(CAL);
+      }
+      // 안쪽 굴림 상자: 그 상자부터 굴린다 (문서는 그대로) · 칸은 상자 안에 남는다
+      {
+        const o = await openAt('rm-in', CAL, () => {
+          const bx = document.getElementById('rm-box');
+          window.scrollTo(0, window.scrollY + bx.getBoundingClientRect().top - 100);
+          bx.scrollTop = 470;
+        }, 'click');
+        const needB = o.g0.rb + o.p.h - o.g0.vh;
+        const needA = o.p.h - o.g0.bt;
+        const want = needB > 0 && needA > 0 ? (needB <= needA ? needB : -needA) : NaN;
+        const db = o.g1.box - o.g0.box;
+        const inBox = await page.evaluate(() => { const q = document.getElementById('rm-box').getBoundingClientRect(); const b = document.querySelector('#rm-in [data-part="controlGroup"]').getBoundingClientRect(); return b.top >= q.top - 1 && b.bottom <= q.bottom + 1; });
+        expect(clear(o) && Math.abs(o.g1.sy - o.g0.sy) <= 1 && Math.abs(db - want) <= 2 && inBox, `DatePicker portal${tag}: 안쪽 굴림 상자 안의 칸은 그 상자를 ${Math.round(want)}px 굴려 자리를 만들어야 함 (상자 ${Math.round(db)} · 문서 ${Math.round(o.g1.sy - o.g0.sy)} · 칸이 상자 안 ${inBox})`);
+        await close(CAL);
+      }
+      // overflow hidden 상자는 굴리지 않는다 (사용자가 되돌릴 수 없다) — 문서를 굴린다
+      {
+        const o = await openAt('rm-hin', CAL, () => {
+          const hb = document.getElementById('rm-hid');
+          hb.scrollTop = 200;
+          const f = document.querySelector('#rm-hin [data-part="controlGroup"]');
+          window.scrollTo(0, window.scrollY + f.getBoundingClientRect().top - 330);
+        }, 'click');
+        expect(o.g1.hid === 200 && clear(o) && Math.abs(o.g1.sy - o.g0.sy) > 1, `DatePicker portal${tag}: overflow hidden 상자 안의 칸은 그 상자가 아니라 문서를 굴려야 함 (hidden 상자 ${o.g0.hid} → ${o.g1.hid} · 문서 ${Math.round(o.g1.sy - o.g0.sy)})`);
+        await close(CAL);
+      }
+      // 굴려도 움직이지 않는 칸(sticky로 붙음): 굴리지 않고 원래처럼 화면 안으로 민다
+      {
+        const o = await openAt('rm-sticky', CAL, () => window.scrollTo(0, 800), 'click');
+        expect(Math.abs(o.g1.sy - o.g0.sy) <= 1 && o.p.top >= -1 && o.p.bottom <= o.g1.vh + 1, `DatePicker portal${tag}: sticky로 붙은 칸은 굴려도 움직이지 않으니 화면을 굴리지 않아야 함 (문서 ${Math.round(o.g0.sy)} → ${Math.round(o.g1.sy)})`);
+        await close(CAL);
+      }
+      // 처음부터 펼친 달력(사용자가 열지 않음)은 화면을 움직이지 않는다
+      {
+        await page.evaluate(() => window.scrollTo(0, 1308 - 330));
+        await page.waitForTimeout(80);
+        const sy0 = await page.evaluate(() => scrollY);
+        await page.evaluate(() => document.getElementById('rm-prog-btn').click());
+        await page.waitForSelector(CAL);
+        await page.waitForTimeout(150);
+        const sy1 = await page.evaluate(() => scrollY);
+        expect(Math.abs(sy1 - sy0) <= 1, `DatePicker portal${tag}: 처음부터 펼쳐 둔 달력이 화면을 굴림 (${Math.round(sy0)} → ${Math.round(sy1)})`);
+        // 펼쳐 둔 달력은 바깥을 눌러도 닫히지 않는다: 달력 단추로 닫는다
+        await page.click('#rm-prog [data-part="calendarButton"]');
+        await page.waitForSelector(CAL, { state: 'detached', timeout: 3000 }).catch(() => {});
+      }
+      // 모달(뒤 화면 스크롤을 막음) 안의 칸: 뒤 문서를 굴리지 않는다
+      {
+        await page.evaluate(() => window.scrollTo(0, 1200));
+        await page.waitForTimeout(50);
+        await page.evaluate(() => document.getElementById('rm-modal-btn').click());
+        await page.waitForSelector('#rm-modal');
+        await page.waitForTimeout(350);
+        const sy0 = await page.evaluate(() => scrollY);
+        await page.click('#rm-mdp [data-part="calendarButton"]');
+        await page.waitForSelector(CAL);
+        await page.waitForTimeout(150);
+        const sy1 = await page.evaluate(() => scrollY);
+        const mp = await pop(CAL);
+        expect(Math.abs(sy1 - sy0) <= 1 && mp && mp.top >= -1 && mp.bottom <= 701, `DatePicker portal${tag}: 모달 안 달력을 열며 스크롤을 막은 뒤 문서를 굴림 (${Math.round(sy0)} → ${Math.round(sy1)})`);
+        await close(CAL);
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(350);
+      }
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 4에서 오류${tag}: ${e}`);
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
 
     // ---------- 모달 끝이 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 ----------
     for (const [scene, what] of [['modalEndSel', '열린 제자리 Select'], ['modalEndAcc', '펼친 Accordion 머리']]) {

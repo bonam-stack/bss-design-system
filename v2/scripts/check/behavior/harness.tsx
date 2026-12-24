@@ -263,7 +263,62 @@ function ModalEnd({ last }: { last: 'sel' | 'acc' }) {
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
+/**
+ * 위아래 모두 모자랄 때(창 높이 700, 칸이 가운데쯤) 열면 화면을 굴려 자리를 만든다: 문서 가운데 · 문서 위 끝 근처 · 문서 아래 끝 · 안쪽 굴림 상자 ·
+ * overflow hidden 상자(굴리지 않음) · sticky로 붙은 칸(굴려도 안 움직임) · 처음부터 펼친 달력(사용자가 열지 않음) · 모달(뒤 화면 스크롤 막힘) · portal Select
+ */
+function Anchored4() {
+  const [prog, setProg] = useState(false);
+  const [modal, setModal] = useState(false);
+  const dp = <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" />;
+  return (
+    <div style={{ position: 'relative', height: 2600 }}>
+      <div id="rm-sticky" style={{ position: 'sticky', top: 330, marginLeft: 1040, width: 220, zIndex: 1 }}>
+        {dp}
+      </div>
+      <div id="rm-top" style={{ position: 'absolute', left: 20, top: 340 }}>
+        {dp}
+      </div>
+      <div id="rm-a" style={{ position: 'absolute', left: 20, top: 1000 }}>
+        {dp}
+      </div>
+      <div id="rm-sel" style={{ position: 'absolute', left: 340, top: 1000, width: 200 }}>
+        <DS.Select portal showScrollbar={false} options={Array.from({ length: 12 }, (_, i) => `옵션 ${i + 1}`)} />
+      </div>
+      <button id="rm-prog-btn" style={{ position: 'absolute', left: 340, top: 1200 }} onClick={() => setProg(true)}>
+        처음부터 펼친 달력
+      </button>
+      {prog ? (
+        <div id="rm-prog" style={{ position: 'absolute', left: 340, top: 1300 }}>
+          <DS.DatePicker portal today="2026.10.08" monthLabel="2026.10" />
+        </div>
+      ) : null}
+      <button id="rm-modal-btn" style={{ position: 'absolute', left: 340, top: 1700 }} onClick={() => setModal(true)}>
+        모달
+      </button>
+      {modal ? <DS.Modal id="rm-modal" open portal title="창" showAction={false} onClose={() => setModal(false)} content={<div id="rm-mdp" style={{ padding: 8 }}>{dp}</div>} /> : null}
+      <div id="rm-box" style={{ position: 'absolute', left: 660, top: 1500, width: 300, height: 560, overflow: 'auto' }}>
+        <div style={{ position: 'relative', height: 1600 }}>
+          <div id="rm-in" style={{ position: 'absolute', left: 10, top: 700 }}>
+            {dp}
+          </div>
+        </div>
+      </div>
+      <div id="rm-hid" style={{ position: 'absolute', left: 660, top: 600, width: 300, height: 400, overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height: 1200 }}>
+          <div id="rm-hin" style={{ position: 'absolute', left: 10, top: 400 }}>
+            {dp}
+          </div>
+        </div>
+      </div>
+      <div id="rm-end" style={{ position: 'absolute', left: 20, bottom: 340 }}>
+        {dp}
+      </div>
+    </div>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

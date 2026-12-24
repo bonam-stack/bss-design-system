@@ -154,8 +154,9 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   // 필드를 담은 창이 사라지면 화면 위로 띄운 것도 함께 닫는다
   const outer = useOuterLeaving();
   const p = usePresence(listBox, open && !(portal && outer), false);
-  // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에, 위로는 라벨이 아니라 칸 위 4px). 제자리 목록도 사용자가 연 것은 뒤집는다 (문서 예시 state=open은 그대로)
-  const anchor = useAnchorRect(root, p.mounted && (!!portal || state !== 'open'), listBox, { box: () => root.current?.querySelector<HTMLElement>('[data-part="selectBox"]') ?? null });
+  // 아래 자리가 모자라면 위로 뒤집는다 (간격은 뒤집은 쪽에, 위로는 라벨이 아니라 칸 위 4px). 제자리 목록도 사용자가 연 것은 뒤집는다 (문서 예시 state=open은 그대로).
+  // portal 목록이 위아래 모두 모자라면 사용자가 연 때 화면을 굴려 자리를 만든다
+  const anchor = useAnchorRect(root, p.mounted && (!!portal || state !== 'open'), listBox, { box: () => root.current?.querySelector<HTMLElement>('[data-part="selectBox"]') ?? null, room: () => state !== 'open' });
 
   return (
     <div ref={root} style={{ display: 'inline-flex', position: 'relative', ...(typeof width === 'string' && width.endsWith('%') ? { width, minWidth: 0 } : null) }}>
