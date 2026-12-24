@@ -125,7 +125,8 @@ export const Button = ds<HTMLButtonElement, ButtonProps>(function Button({ type 
       ref={ref} {...rest}
       type={htmlType}
       disabled={off}
-      aria-label={type === 'icon' || type === 'iconPlain' ? label : rest['aria-label']}
+      // 아이콘형은 글이 안 보이므로 이름이 필요: 넘긴 aria-label, 없으면 label (전에는 넘긴 aria-label이 label 기본 글 'Button'에 덮였다)
+      aria-label={type === 'icon' || type === 'iconPlain' ? (rest['aria-label'] ?? label) : rest['aria-label']}
       className={['ds-button__root', className].filter(Boolean).join(' ')}
       {...it.pointer}
       {...it.focus}

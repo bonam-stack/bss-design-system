@@ -756,6 +756,37 @@ export default async function behavior(_url, b) {
       await page.waitForTimeout(50);
       const t3 = await sv('f4-st2');
       expect(t1 === '8' && t2 === '6' && t3 === '6', `Stepper: 7을 입력하고 + → 8, 방향키 아래 두 번 → 6, 흐려진 뒤에도 6이어야 함 (${t1} · ${t2} · ${t3})`);
+      // 경계 값: 값이 min(0)인데 5를 쳐 두면 − 단추가 열려 4, 값이 max(10)인데 3을 쳐 두면 + 단추로 4 (단추 막힘도 입력 중인 수 기준 · 막혀 있으면 눌러도 그대로)
+      await page.click('#f4-st3 input');
+      await page.fill('#f4-st3 input', '5');
+      const dn = await page.evaluate(() => document.querySelector('#f4-st3 [aria-label="줄이기"]').disabled);
+      await page.click('#f4-st3 [aria-label="줄이기"]', { force: true });
+      await page.waitForTimeout(50);
+      const u1 = await sv('f4-st3');
+      await page.click('#f4-st4 input');
+      await page.fill('#f4-st4 input', '3');
+      const up = await page.evaluate(() => document.querySelector('#f4-st4 [aria-label="늘리기"]').disabled);
+      await page.click('#f4-st4 [aria-label="늘리기"]', { force: true });
+      await page.waitForTimeout(50);
+      const u2 = await sv('f4-st4');
+      await page.click('#f4-after');
+      expect(!dn && !up && u1 === '4' && u2 === '4', `Stepper: 값이 min인데 5를 쳐 두면 − 단추로 4, 값이 max인데 3을 쳐 두면 + 단추로 4여야 함 (− ${dn ? '막힘' : '열림'} · ${u1} / + ${up ? '막힘' : '열림'} · ${u2})`);
+      // 지우기 단추를 마우스로 누르면 전처럼 포커스를 옮기지 않는다: 포커스가 없으면 그대로 없고, 입력 중이면 입력 칸에 남는다
+      for (const [id, what] of [['f4-tf2', 'TextField'], ['f4-sf2', 'SearchField']]) {
+        const st = (id) => page.evaluate((id) => { const i = document.querySelector(`#${id} input`); return { v: i.value, on: document.activeElement === i }; }, id);
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.click(`#${id} [data-part="clearButton"]`);
+        await page.waitForTimeout(80);
+        const a = await st(id);
+        await page.fill(`#${id} input`, 'xyz');
+        await page.click(`#${id} [data-part="clearButton"]`);
+        await page.waitForTimeout(80);
+        const b = await st(id);
+        expect(a.v === '' && !a.on && b.v === '' && b.on, `${what}: 마우스로 지우기 — 포커스가 없으면 입력 칸으로 옮기지 않고, 입력 중이면 입력 칸에 남아야 함 (없을 때 값 '${a.v}' · 포커스 ${a.on ? '입력 칸' : '밖'} / 입력 중 값 '${b.v}' · 포커스 ${b.on ? '입력 칸' : '밖'})`);
+      }
+      // 아이콘형 Button은 넘긴 aria-label이 이름(label 기본 글 'Button'에 덮이지 않음), label만 주면 그 글 · 라벨을 보인 Checkbox는 보이는 라벨이 이름(넘긴 aria-label을 쓰지 않음)
+      const nm = await page.evaluate(() => ({ a: document.querySelector('#f4-btn button')?.getAttribute('aria-label'), b: document.querySelector('#f4-btn2 button')?.getAttribute('aria-label'), c: document.querySelector('#f4-cb2 input')?.getAttribute('aria-label') }));
+      expect(nm.a === '범례 접기' && nm.b === '닫기' && nm.c === null, `이름: 아이콘 Button aria-label '범례 접기' · label '닫기', 라벨을 보인 Checkbox는 aria-label 없음(보이는 라벨이 이름)이어야 함: ${JSON.stringify(nm)}`);
       for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`이름 · 지우기 · Stepper에서 오류: ${e}`);
     }
 

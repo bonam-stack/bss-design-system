@@ -163,6 +163,34 @@ export default async function pages(site, b) {
       if (!pad || !msg) r.fail(`${cur}: 아이콘 목록 안의 여백 · '맞는 아이콘이 없습니다'를 누르면 목록이 닫힘 (여백 ${pad ? '열림' : '닫힘'} · 글 ${msg ? '열림' : '닫힘'})`);
     }
   }
+  // 디스크립션 창과 맨 위로 단추: 오른쪽에 붙인 창이면 단추는 창 왼쪽(겹치지 않음), 떠 있는 창이면 창이 단추 위 (단추가 창 글자를 가리지 않게)
+  {
+    cur = 'c-button';
+    await p.goto(`${site}#${cur}`);
+    await p.waitForTimeout(900);
+    await p.click('.bk-fact button:has-text("열기")');
+    await p.waitForSelector('.sbp-drawer.open');
+    await p.evaluate(() => { const l = document.querySelector('.layout'); (l && /auto|scroll/.test(getComputedStyle(l).overflowY) ? l : window).scrollBy(0, 3000); });
+    await p.waitForTimeout(500);
+    const probe = () => p.evaluate(() => {
+      const t = document.querySelector('.to-top'), d = document.querySelector('.sbp-drawer.open');
+      if (!t || !d) return null;
+      const a = t.getBoundingClientRect(), c = d.getBoundingClientRect();
+      const hit = !(a.right <= c.left || a.left >= c.right || a.bottom <= c.top || a.top >= c.bottom);
+      const at = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2);
+      return { show: t.classList.contains('show'), docked: d.classList.contains('docked'), hit, top: at && (t.contains(at) ? 'to-top' : d.contains(at) ? 'drawer' : 'other') };
+    });
+    const dk = await probe();
+    if (!dk || !dk.show || !dk.docked) r.fail(`${cur}: 디스크립션 창(오른쪽에 붙음)을 열고 내렸는데 창 · 맨 위로 단추가 준비되지 않음 ${JSON.stringify(dk)}`);
+    else if (dk.hit || dk.top !== 'to-top') r.fail(`${cur}: 오른쪽에 붙인 디스크립션 창과 맨 위로 단추가 겹침 (단추는 창 왼쪽에 보여야 함) ${JSON.stringify(dk)}`);
+    await p.click('.sbp-pin');
+    await p.waitForTimeout(300);
+    const fl = await probe();
+    if (!fl || fl.docked) r.fail(`${cur}: 디스크립션 창을 떠 있는 창으로 바꾸지 못함 ${JSON.stringify(fl)}`);
+    else if (fl.hit && fl.top !== 'drawer') r.fail(`${cur}: 떠 있는 디스크립션 창 위에 맨 위로 단추가 올라와 창 글자를 가림 ${JSON.stringify(fl)}`);
+    await p.click('.sbp-pin');
+    await p.waitForTimeout(200);
+  }
   await p.close();
   return r.done();
 }

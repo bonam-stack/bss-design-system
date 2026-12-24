@@ -286,8 +286,9 @@ export function App() {
           ) : null}
         </aside>
       </div>
-      </div>
+      {/* 맨 위로는 판 안에 둔다: 판(.studio-panel)은 고정 배치라 쌓임 맥락을 만들고, 그 안의 디스크립션 창과 같은 맥락이어야 창이 단추 위에 올라온다 */}
       <TopButton />
+      </div>
       <TextEditBar />
       <div className={`toast${toastMsg ? ' show' : ''}`} role="status">
         {toastMsg?.text}

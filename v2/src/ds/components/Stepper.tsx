@@ -75,10 +75,11 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
   const locked = off || ro;
-  /** −/+ · 방향키: 입력 중인 글자가 올바른 수면 그 값에서, 아니면 지금 값에서 step만큼. 입력 중이던 글자도 새 값으로 바꾼다 — 그대로 두면 흐려질 때 옛 글자로 다시 확정되어 증감이 되돌아간다 */
+  /** 증감 기준: 입력 칸의 확정 전 글자가 올바른 수면 그 값, 아니면 지금 값. −/+ · 방향키 증감과 −/+ 단추 막힘이 같은 기준을 쓴다 (값이 min인데 5를 쳐 두면 −로 4가 된다) */
+  const base = draft !== null && draft.trim() !== '' && Number.isFinite(Number(draft)) ? Number(draft) : n;
+  /** −/+ · 방향키: base에서 step만큼. 입력 중이던 글자도 새 값으로 바꾼다 — 그대로 두면 흐려질 때 옛 글자로 다시 확정되어 증감이 되돌아간다 */
   const bump = (dir: 1 | -1) => {
-    const typed = draft !== null && draft.trim() !== '' && Number.isFinite(Number(draft)) ? Number(draft) : n;
-    const next = clamp(typed + dir * step);
+    const next = clamp(base + dir * step);
     set(next);
     if (draft !== null) setDraft(String(next));
   };
@@ -126,7 +127,7 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
           color: c.text,
         }}
       >
-        <StepButton icon="line/minus" label="줄이기" size={size} off={locked || n <= min} onClick={() => bump(-1)} />
+        <StepButton icon="line/minus" label="줄이기" size={size} off={locked || base <= min} onClick={() => bump(-1)} />
         <span style={{ flex: width === undefined ? '0 0 auto' : '1 1 0', minWidth: 0, display: 'flex', justifyContent: 'center', padding: `0 ${tok(`stepper-${size}-input-space-padding-x`)}` }}>
           <input
             ref={ref} {...input}
@@ -166,7 +167,7 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
             style={{ ...bareInput, width: width === undefined ? `${Math.max(1, text.length) + (suffix ? 0.5 : 0)}ch` : '100%', textAlign: 'center', cursor: off ? 'not-allowed' : undefined }}
           />
         </span>
-        <StepButton icon="line/plus" label="늘리기" size={size} off={locked || n >= max} onClick={() => bump(1)} />
+        <StepButton icon="line/plus" label="늘리기" size={size} off={locked || base >= max} onClick={() => bump(1)} />
       </div>
     </FieldFrame>
   );

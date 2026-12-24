@@ -439,6 +439,27 @@ function Fixes4() {
       <div id="f4-st2">
         <DS.Stepper defaultValue={3} />
       </div>
+      <div id="f4-st3">
+        <DS.Stepper min={0} defaultValue={0} />
+      </div>
+      <div id="f4-st4">
+        <DS.Stepper max={10} defaultValue={10} />
+      </div>
+      <div id="f4-tf2">
+        <DS.TextField defaultValue="abc" />
+      </div>
+      <div id="f4-sf2">
+        <DS.SearchField defaultValue="abc" />
+      </div>
+      <div id="f4-btn">
+        <DS.Button type="iconPlain" icon="line/zoom-in" aria-label="범례 접기" />
+      </div>
+      <div id="f4-btn2">
+        <DS.Button type="icon" icon="line/close" label="닫기" />
+      </div>
+      <div id="f4-cb2">
+        <DS.Checkbox label="이용약관 동의" aria-label="약관" />
+      </div>
       <button id="f4-after">뒤</button>
     </div>
   );
