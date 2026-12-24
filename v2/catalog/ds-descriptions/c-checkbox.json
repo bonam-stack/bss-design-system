@@ -1,0 +1,26 @@
+{
+  "c-checkbox": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "체크박스 · Checkbox",
+        "body": "<상태/조건>\n- 여러 항목 중 하나 이상을 선택하거나 해제하는 컴포넌트다.\n- 구성 요소 (좌 → 우): 선택 표시 [@1-1] / 라벨 [@1-2], 키보드 포커스 때 선택 표시 바깥에 포커스 링 [@1-3]\n- 값(selection) 선택지: 'unchecked'(미선택) / 'checked'(선택) / 'indeterminate'(하위 항목이 일부만 선택된 상위 항목)\n- 크기(size) → large는 헤더의 조회 영역처럼 강조가 필요한 곳, medium은 일반 폼 입력의 기본 크기로 대부분의 입력에 적용한다.\n- 기본값: selection unchecked, size large, showLabel 켬, showFocus 끔, label 'Label'(Figma 예시 글이므로 실제 문구로 바꾼다)\n- 상위, 하위 항목 → 하위가 일부만 선택되면 상위를 'indeterminate', 모두 선택되면 'checked', 모두 해제되면 'unchecked'로 표시하고, 하위는 상위 아래에 들여 쓴다.\n  - (컴포넌트는 하위 값으로 상위 값을 계산하지 않으므로, 쓰는 화면이 계산해 selection으로 넘긴다)\n- 여러 Checkbox → 가로 또는 세로로 나열하고 의미 있는 기준이나 사용 빈도 순으로 정렬하며, 조건에 맞지 않아 고를 수 없는 항목은 disabled로 둔다.\n- (TBD) 필수 항목 표기: 가이드는 선택 표시의 배경을 칠해 표시하나 컴포넌트에 필수 표기 변형이 아직 없어 표기 방법 확정 필요 (담당자 확정)\n<적용 범위>\n- 여러 항목 중 하나 이상을 함께 고를 때, 하위 항목 전체를 한 번에 선택, 해제하는 상위 항목이 필요할 때, 모든 옵션을 노출한 상태에서 조합한 결과를 쓸 때 → 적용한다. (UI-COMP-INPUT-01)\n- 여러 항목 중 하나만 골라야 할 때 → 적용하지 않는다. (Radio 적용) (UI-COMP-INPUT-07)\n- 누르는 즉시 기능이 켜지고 꺼져야 할 때 → 적용하지 않는다. (Switch 적용)\n- 옵션이 많거나 노출 공간이 부족할 때 → 적용하지 않는다. (Multi Select 적용) (UI-COMP-INPUT-06)\n- 값을 확정하지 않고 보고 있는 목록의 범위를 좁힐 때 → 적용하지 않는다. (패싯 칩 · 다중 선택 적용) (UI-COMP-INPUT-02)\n<인터랙션>\n- (이벤트) : 체크박스 선택(선택 표시나 라벨 클릭, 또는 포커스된 상태에서 Space 키 입력)\n- (액션) : UI 상태 변경(선택, 해제)\n- (대상/값) : 'unchecked'는 'checked'로, 'checked'와 'indeterminate'는 'unchecked'로 바꾸고 onSelectionChange로 새 값 전달\n- (TBD) 'indeterminate' 상위 항목을 누르면 컴포넌트는 'unchecked'로 바꾸므로, 이때 하위 항목을 모두 해제할지 모두 선택할지 확정 필요 (담당자 확정)\n<기타>\n- 실제 checkbox 입력 요소를 화면에서 숨기고 선택 표시를 그리므로 폼, 키보드, 보조기기 동작을 그대로 쓰며, 'indeterminate'는 입력 요소의 indeterminate 상태로 함께 전달한다.\n- 상태 색 전환 → 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+      },
+      {
+        "num": "1-1",
+        "title": "선택 표시 · State Indicator",
+        "body": "<상태/조건>\n- 선택값과 상태를 나타내는 상자로, 'checked'는 체크 아이콘, 'indeterminate'는 가로선 아이콘을 넣고 아이콘 색은 모든 상태에서 같다. (checkbox-checked-indicator-color-fg-default)\n- 바탕 → 값으로 색 계열(미선택 selection-control-color-bg, 선택과 일부 선택 checkbox-checked-color-bg)을, 포인터 상태로 hover, pressed 단계를 정하며 disabled이면 포인터 상태와 관계없이 disabled 색을 쓴다. (state 속성은 문서 예시용 고정 값)\n- 테두리 → 'unchecked'는 모든 상태에서 같은 색(selection-control-color-border-default), 'checked'와 'indeterminate'는 바탕과 같은 색 계열(checkbox-checked-color-border)을 따른다.\n- 크기 → size large는 checkbox-large-size 상자에 size-icon-medium 아이콘, medium은 checkbox-medium-size 상자에 size-icon-xsmall 아이콘을 쓰고, 모서리는 checkbox-radius다."
+      },
+      {
+        "num": "1-2",
+        "title": "라벨 · Label (Optional)",
+        "body": "<상태/조건>\n- showLabel을 켜면(기본 켬) → 선택 표시 오른쪽에 checkbox-space-gap 간격을 두고 한 줄로 노출하며 줄바꿈하지 않는다.\n- 글자 → size large는 label-16-500, medium은 label-14-400 글자 스타일을 쓰고, 색은 값과 포인터 상태에 영향받지 않고 disabled일 때만 흐리게 바뀐다. (selection-control-label-color-fg)\n- showLabel을 끄면 → 라벨을 숨기고 label을 aria-label로 넘겨 보조기기용 이름으로 쓴다.\n<인터랙션>\n- (이벤트) : 라벨 선택(클릭)\n- (액션) : UI 상태 변경(선택, 해제)\n- (대상/값) : [@1-1]을 누른 것과 같은 값 전환"
+      },
+      {
+        "num": "1-3",
+        "title": "포커스 링 · Focus Ring (Optional)",
+        "body": "<상태/조건>\n- 키보드로 포커스를 옮기면(:focus-visible) → 선택 표시 바깥에 자동으로 노출하며, 라벨은 링 안에 넣지 않는다.\n- showFocus를 켜면 → 포커스와 관계없이 disabled를 포함한 모든 상태 위에 겹쳐 노출한다.\n- 규격 → Focus Ring 문서를 따르며, 선택 표시 밖으로 focus-ring-space-offset만큼 떨어진 focus-ring-border-width, focus-ring-color-border 선이고 모서리는 checkbox-{size}-focus-ring-radius다. 모션 없이 바로 나타난다.\n<인터랙션>\n- (이벤트) : Tab · Shift+Tab 키로 체크박스에 포커스 이동\n- (액션) : UI 상태 변경(포커스 링 노출)\n- (대상/값) : 선택 표시 바깥 포커스 링, 포커스가 빠지면 미노출"
+      }
+    ]
+  }
+}

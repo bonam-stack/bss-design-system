@@ -1,0 +1,46 @@
+{
+  "c-dialog": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "다이얼로그 · Dialog",
+        "body": "<상태/조건>\n- 저장 · 삭제처럼 사용자의 명시적인 선택이나 결정을 받은 뒤 다음 단계로 진행하게 하는 대화상자다.\n- 구성 요소 (상 → 하): 컨테이너 [@1-1] 안에 헤더 [@1-2](제목 [@1-3] / 닫기 버튼 [@1-7]) / 메시지 [@1-4] / 버튼 영역(보조 버튼 [@1-6] / 주 버튼 [@1-5])\n- 구성 변형 → 헤더: Default(제목 + 닫기, 기본) / Close Only(showTitle 끔) / No Header(showHeader 끔), 버튼: Two Buttons(기본) / Primary Only(showSecondaryAction 끔)\n- 유형 선택지: '위험 Dialog'(되돌릴 수 없는 동작: 삭제, 해지, 마감, 발송) / '확인 Dialog'(실행 여부 결정)\n- portal을 켜면 → 화면 위 레이어로 띄워 화면 가운데에 두고, 뒤 화면 전체를 딤 처리하고 뒤 화면 스크롤을 막는다. 끄면(기본) 놓인 자리에 그린다(딤은 showBackdrop).\n- 딤 영역을 선택해도 → 다이얼로그를 닫지 않는다.\n  - 컴포넌트 기본값(closeOnBackdrop 켬)은 딤 선택 시 닫으므로 → closeOnBackdrop={false}로 쓴다. (AI 판단)\n- [@1-7] · Esc는 onClose를, 버튼은 onPrimary · onSecondary를 부르고, 쓰는 화면이 open을 false로 바꾸면 → 사라지는 움직임이 끝난 뒤 화면에서 뺀다.\n<적용 범위>\n- 저장 · 변경처럼 결정을 받은 뒤 진행하거나, 삭제 · 해지처럼 되돌릴 수 없는 작업을 실행하기 전 → 적용한다.\n- 되돌릴 수 없음, 영향 범위가 보이지 않음, 부작용이 따라옴, 흐름이 끊김 중 하나라도 해당하는 동작 → 적용한다.\n- 되돌릴 수 있고 부작용 없는 저장 → 적용하지 않는다. (RESP-DIALOG-17)\n- 결정 없이 정보를 알리고 확인만 받는 안내 → 적용하지 않고 Alert을 쓴다.\n- 정보 입력, 수정처럼 별도 작업이 필요한 경우 → 적용하지 않고 Modal을 쓴다.\n- 작업 결과를 흐름을 막지 않고 짧게 알리는 경우(단순 성공 알림 포함) → 적용하지 않고 Toast를 쓴다. (RESP-DIALOG-15)\n<인터랙션>\n- (이벤트) : Esc 키 입력\n- (액션) : UI 상태 변경(다이얼로그 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 동작을 실행하지 않음, 다이얼로그를 호출한 트리거(portal일 때), 여러 겹이면 맨 위 한 겹만 닫힘\n<기타>\n- role=\"dialog\", aria-modal=\"true\"이며, aria-labelledby는 제목 [@1-3](제목이 보일 때만), aria-describedby는 메시지 [@1-4]를 가리킨다.\n- portal일 때 → 첫 포커스는 initialFocus, 없으면 첫 번째 포커스 가능 요소([@1-7]이 보이면 [@1-7])이고, Tab · Shift+Tab은 다이얼로그 안에서만 돌며, 닫히면 열기 전 포커스로 돌려준다.\n- 운영체제의 '동작 줄이기'가 켜져 있으면 → 나타남 · 사라짐 움직임(enter-large · exit-large) 시간을 0으로 한다."
+      },
+      {
+        "num": "1-1",
+        "title": "컨테이너 · Container",
+        "body": "<상태/조건>\n- 배경과 구분되는 박스로, 너비는 dialog-size-width 토큰으로 고정하고 높이는 내용에 따라 늘어난다.\n- 바탕 overlay-color-bg-default, 모서리 overlay-radius, 그림자 dialog-shadow 토큰을 쓴다."
+      },
+      {
+        "num": "1-2",
+        "title": "헤더 · Header (Optional)",
+        "body": "<상태/조건>\n- 구성 요소 (좌 → 우): 제목 [@1-3] / 닫기 버튼 [@1-7]\n- showHeader(기본 켬)를 켜면 → 다이얼로그 위쪽에 노출하고, 끄면 → 제목과 닫기 버튼 없이 메시지와 버튼만 노출한다(No Header).\n- showTitle · showClose를 모두 끄면 → 헤더를 그리지 않는다."
+      },
+      {
+        "num": "1-3",
+        "title": "제목 · Title (Optional)",
+        "body": "<상태/조건>\n- showTitle(기본 켬)을 켜면 → 헤더 왼쪽에 노출하고(title, 기본 'Title', h2, heading-20-700), 끄면 → 닫기 버튼만 둔다(Close Only).\n<데이터>\n- 무엇을 결정하는지 알 수 있게 하려는 행위를 짧게 표기하고(예: '항목 삭제', '변경 사항 저장'), 모호한 질문형('정말 하시겠어요?')은 사용하지 않는다. (RESP-DIALOG-01, RESP-DIALOG-14)"
+      },
+      {
+        "num": "1-4",
+        "title": "메시지 · Message",
+        "body": "<상태/조건>\n- 제목 아래에 항상 노출한다(message, 기본 'Sample Text', body-16-400). 줄바꿈 문자를 넣으면 → 그대로 줄을 바꿔 노출한다.\n<데이터>\n- 실행하면 무엇이 어떻게 되는지, 되돌릴 수 있는지, 영향 건수를 표기한다(예: '선택한 12건이 삭제되며 복구할 수 없습니다.'). (RESP-DIALOG-02)\n- 결정에 필요한 내용만 간략하게 쓴다(예: '변경한 내용을 저장하시겠습니까?')."
+      },
+      {
+        "num": "1-5",
+        "title": "주 버튼 · Primary Button",
+        "body": "<상태/조건>\n- 버튼 영역 오른쪽에 노출한다(primaryLabel, size xlarge, 보조 버튼 [@1-6]과 같은 너비). (RESP-DIALOG-04)\n- 위험 Dialog → primaryVariants danger로, 확인 Dialog → primaryVariants primary(기본)로 노출한다. (RESP-DIALOG-05)\n- 라벨 → 행위 동사로 표기하고(예: '삭제', '이동'), '확인', '취소'는 사용하지 않는다. (RESP-DIALOG-03, RESP-DIALOG-25)\n- (TBD) 유형: 위험 Dialog로 할지, 확인 Dialog로 할지 여부 (담당자 확정)\n<인터랙션>\n- (이벤트) : [@1-5] 선택\n- (액션) : UI 상태 변경(다이얼로그 닫힘), API 호출(TBD)\n- (대상/값) : onPrimary 호출 → 쓰는 화면이 다이얼로그를 닫고 대상 동작 실행, 결과는 닫은 뒤 성공은 Toast, 실패 또는 일부 실패는 Alert으로 알림"
+      },
+      {
+        "num": "1-6",
+        "title": "보조 버튼 · Secondary Button (Optional)",
+        "body": "<상태/조건>\n- showSecondaryAction(기본 켬)을 켜면 → 버튼 영역 왼쪽에 노출하고(secondaryLabel, appearance base, size xlarge), 끄면 → 주 버튼 하나만 둔다(Primary Only).\n- 라벨 → 결정을 미루거나 되돌리는 동작으로 쓴다(예: '취소').\n<인터랙션>\n- (이벤트) : 화면 진입(다이얼로그 열림)\n- (액션) : 포커스 이동\n- (대상/값) : [@1-6] (RESP-DIALOG-05)\n\n- (이벤트) : [@1-6] 선택\n- (액션) : UI 상태 변경(다이얼로그 닫힘), 포커스 이동\n- (대상/값) : onSecondary 호출, 동작을 실행하지 않음, 다이얼로그를 호출한 트리거"
+      },
+      {
+        "num": "1-7",
+        "title": "닫기 버튼 · Close Button (Optional)",
+        "body": "<상태/조건>\n- showClose(기본 켬)를 켜면 → 헤더 오른쪽 상단에 노출한다(Button type iconPlain, size large, aria-label \"Close\").\n- 별도의 결정 없이 창을 닫을 때 쓴다.\n<인터랙션>\n- (이벤트) : [@1-7] 선택\n- (액션) : UI 상태 변경(다이얼로그 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 동작을 실행하지 않음, 다이얼로그를 호출한 트리거"
+      }
+    ]
+  }
+}

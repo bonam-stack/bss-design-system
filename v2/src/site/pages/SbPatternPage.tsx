@@ -429,8 +429,34 @@ export function BlockChecks({ code, guide, design = false, extra }: { code: stri
 /** 머리 정보 줄 (12-23 사용자 '체크는 Figma · UX 패턴만, 아래는 다르게'): 칸마다 이름(위) · 값(아래).
  *  레이어 ID는 늘, 디스크립션 · DS · UX 다른 점 · DS에 없어 직접 그린 것은 그 자료를 줄 때만(desc · diff · preview = SB 블록 아이디). 값이 없으면 '없음'.
  *  always = 블록 문서: 자료가 하나도 없어도(임시 블록 tb- 등) 레이어 ID 칸('없음')으로 줄을 둔다. 아니면(레이아웃 등) 자료가 없을 때 줄을 빼고 */
+/** 정보 줄의 '디스크립션' 칸: AI 판단 · 추후 결정 줄 수와 창 열기 (블록 · 컴포넌트 문서 같이 씀) */
+export function DescFact({ id }: { id: string }) {
+  const rows = useDescRows(id);
+  const none = (t: string) => <span className="bk-none">{t}</span>;
+  const ai = rows ? rows.filter((r) => /\(AI 판단/.test(`${r.title}\n${r.body}`)).length : 0;
+  const tbd = rows ? rows.filter((r) => /\(TBD\)/.test(r.body)).length : 0;
+  return (
+    <div className="bk-fact">
+      <dt>디스크립션</dt>
+      <dd>
+        {rows === undefined ? (
+          none('불러오는 중')
+        ) : rows === null ? (
+          none('없음')
+        ) : (
+          <>
+            {ai ? <Badge type="basic" tone="highlight" label={`AI 판단 ${ai}`} title="스펙 근거 없이 AI가 정한 줄이 있는 항목 수 · 확인 후 확정하거나 고쳐 주세요" /> : null}
+            {tbd ? <Badge type="basic" tone="warning" label={`추후 결정 ${tbd}`} title="(TBD) 줄이 있는 항목 수" /> : null}
+            {ai || tbd ? null : none('확인할 줄 없음')}
+            <Button className="bk-go" type="text" appearance="accent" size="medium" label="열기" onClick={() => window.dispatchEvent(new Event('sbp-desc'))} />
+          </>
+        )}
+      </dd>
+    </div>
+  );
+}
+
 export function BlockFacts({ code, desc, diff, preview, always = false }: { code: string; desc?: string | null; diff?: string; preview?: string | null; always?: boolean }) {
-  const rows = useDescRows(desc || '');
   const layers = layerIdsOf(code);
   const n = diff ? diffCount(diff) : null;
   const miss = preview ? sbMissing(preview) : [];
@@ -440,33 +466,13 @@ export function BlockFacts({ code, desc, diff, preview, always = false }: { code
       {t}
     </span>
   );
-  const ai = rows ? rows.filter((r) => /\(AI 판단/.test(`${r.title}\n${r.body}`)).length : 0;
-  const tbd = rows ? rows.filter((r) => /\(TBD\)/.test(r.body)).length : 0;
   return (
     <dl className="bk-facts">
       <div className="bk-fact">
         <dt>레이어 ID</dt>
         <dd>{layers.length ? layers.map((x) => <CopyBtn key={x} value={x} />) : none('없음', 'Figma Block List에 ID가 없음 (새로 짓지 않음)')}</dd>
       </div>
-      {desc ? (
-        <div className="bk-fact">
-          <dt>디스크립션</dt>
-          <dd>
-            {rows === undefined ? (
-              none('불러오는 중')
-            ) : rows === null ? (
-              none('없음')
-            ) : (
-              <>
-                {ai ? <Badge type="basic" tone="highlight" label={`AI 판단 ${ai}`} title="스펙 근거 없이 AI가 정한 줄이 있는 항목 수 · 확인 후 확정하거나 고쳐 주세요" /> : null}
-                {tbd ? <Badge type="basic" tone="warning" label={`추후 결정 ${tbd}`} title="(TBD) 줄이 있는 항목 수" /> : null}
-                {ai || tbd ? null : none('확인할 줄 없음')}
-                <Button className="bk-go" type="text" appearance="accent" size="medium" label="열기" onClick={() => window.dispatchEvent(new Event('sbp-desc'))} />
-              </>
-            )}
-          </dd>
-        </div>
-      ) : null}
+      {desc ? <DescFact id={desc} /> : null}
       {diff ? (
         <div className="bk-fact" title={n ? `기획 스펙이 DS라이브러리 · UX 패턴 가이드와 다른 곳 · 확인용 표시 · 점검 ${n.d.checked}` : undefined}>
           <dt>DS · UX 다른 점</dt>

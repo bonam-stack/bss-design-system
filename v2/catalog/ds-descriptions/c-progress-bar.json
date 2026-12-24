@@ -1,0 +1,21 @@
+{
+  "c-progress-bar": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "진행 막대 · ProgressBar",
+        "body": "<상태/조건>\n- 작업의 진행률을 가로 막대로 표시하는 컴포넌트이며, 막대만 그린다.\n- 구성 요소 (좌 → 우): 트랙 [@1-1] 안에 왼쪽부터 진행률만큼 인디케이터 [@1-2]가 찬다.\n- Label, 진행률 수치, 상태 문구 → 컴포넌트에 없으므로 쓰는 화면이 막대 둘레에 함께 배치한다.\n- value: 0~100의 진행률이며 (Figma 변형 '0'(기본값) / '25' / '50' / '75' / '100'), 범위를 벗어나면 0 또는 100으로 맞춘다.\n- status 선택지: 'default'(기본값, 진행 중) / 'completed'(완료) / 'error'(오류) / 'stopped'(사용자가 멈춤)\n- 진행률이 100이 되면 → 쓰는 화면이 status를 'completed'로 바꾼다 (컴포넌트는 자동으로 바꾸지 않음).\n- 진행 중 오류 → 'error'로 표시하고, 'stopped'로 표시하지 않는다.\n- 진행률은 실제 상태에 맞게 갱신하고, 뒤로 되돌리지 않는다.\n- 가로 폭 → 놓이는 영역을 채우며, 컴포넌트 기본값은 Figma 기준 길이이므로 width를 '100%'로 준다.\n- Label → 막대 위 왼쪽에 작업 이름을 한 줄로 쓰고 (예: \"파일 업로드\"), 상위 타이틀이 대신하면 생략한다.\n- 진행률 수치 → 남은 양을 알아야 할 때 두고, 'completed', 'error', 'stopped'에서는 수치 대신 \"완료\", \"실패\", \"멈춤\"으로 쓴다.\n- 'error' → 색만으로 알리지 않고, 원인과 다음 행동을 화면에 함께 안내한다.\n- (TBD) UX 가이드의 '비활성(대기)' 상태: 'stopped'로 표시할지, 별도 상태가 필요한지 확정 필요 (담당자 확정)\n<적용 범위>\n- 파일 업로드, 데이터 처리처럼 완료까지 시간이 걸리고 진행률을 수치로 알 수 있는 작업 → 적용한다.\n- 콘텐츠를 불러오는 동안 화면 구조를 먼저 표시할 때 → 적용하지 않고 Skeleton을 사용한다.\n- 처리 중임만 알리면 되는 자리 → 적용하지 않는다. (UI-COMP-FEEDBACK-09)\n- (TBD) 버튼, 입력 필드처럼 작은 영역의 처리 중 표시 방법: DS에 Spinner 컴포넌트 미제공 (담당자 확정)\n<기타>\n- role 'progressbar'로 진행률(aria-valuenow)이 읽히며, 'error'는 aria-invalid로 알린다.\n- label로 보조기기 이름을 주며 (기본 'Progress'), 화면에 Label이 없어도 지정한다.\n- 막대가 차오르는 움직임은 없으며, value가 바뀌면 바로 그 길이로 그린다."
+      },
+      {
+        "num": "1-1",
+        "title": "트랙 · Track",
+        "body": "<상태/조건>\n- 인디케이터가 채워지는 바탕 막대로 항상 노출하며, 색은 progress-bar-track-color-bg-default다.\n- 높이 progress-bar-size-height, 모서리 progress-bar-radius를 따르고, 가로 폭은 width로 정한다."
+      },
+      {
+        "num": "1-2",
+        "title": "인디케이터 · Indicator",
+        "body": "<상태/조건>\n- value가 0보다 크면 → 트랙 왼쪽부터 진행률만큼 채워 노출하고, 0이면 미노출한다.\n- 색으로 status를 나타낸다: 'default' progress-bar-indicator-color-bg-default / 'completed' progress-bar-completed-indicator-color-bg-default(초록) / 'error' progress-bar-indicator-color-bg-error(빨강) / 'stopped' progress-bar-indicator-color-bg-disabled(회색)\n- 'error', 'stopped' → 멈춘 시점의 진행률을 그대로 채워 둔다.\n- 모서리는 트랙과 같은 progress-bar-radius를 따른다."
+      }
+    ]
+  }
+}

@@ -139,6 +139,30 @@ export default async function pages(site, b) {
     await p.waitForTimeout(600);
     if (!(await p.locator('.cmp-row').count())) r.fail(`${cmp}: Figma 비교 행이 없음`);
   }
+  // 아이콘 고르기(조절 칸): 목록 안 포커스를 받지 않는 곳(안쪽 여백 · '맞는 아이콘이 없습니다')을 눌러도 닫히지 않는다 (포커스가 main으로 빠져 닫히던 것)
+  {
+    cur = 'c-remove-chip';
+    await p.goto(`${site}#${cur}`);
+    await p.waitForTimeout(600);
+    const btn = p.locator('.ctl2-icon-btn').first();
+    if (!(await btn.count())) r.fail(`${cur}: 아이콘 조절 칸이 없음`);
+    else {
+      await btn.click();
+      const pop = p.locator('.ctl2-icon-pop');
+      await pop.waitFor();
+      await pop.click({ position: { x: 2, y: 2 } });
+      await p.waitForTimeout(100);
+      const pad = await pop.count();
+      let msg = 0;
+      if (pad) {
+        await p.fill('.ctl2-icon-pop input', 'zzzz-없는-아이콘');
+        await p.click('.ctl2-icon-pop .muted');
+        await p.waitForTimeout(100);
+        msg = await pop.count();
+      }
+      if (!pad || !msg) r.fail(`${cur}: 아이콘 목록 안의 여백 · '맞는 아이콘이 없습니다'를 누르면 목록이 닫힘 (여백 ${pad ? '열림' : '닫힘'} · 글 ${msg ? '열림' : '닫힘'})`);
+    }
+  }
   await p.close();
   return r.done();
 }

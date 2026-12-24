@@ -141,7 +141,8 @@ export function CtlIcon({ sub, name, value, onChange }: { sub?: number; name: st
           <span>{cur?.label || value}</span>
         </button>
         {open ? (
-          <div ref={pop} className={`ctl2-icon-pop${up ? ' up' : ''}`}>
+          // 포커스를 받지 않는 곳(안쪽 여백 · 목록 스크롤바 · '맞는 아이콘이 없습니다')을 눌러도 포커스가 검색칸에 남게 한다 — 바깥(main)으로 빠지면 위 onBlur가 닫아 버린다
+          <div ref={pop} className={`ctl2-icon-pop${up ? ' up' : ''}`} onMouseDown={(e) => { if (!(e.target as Element).closest('input, button')) e.preventDefault(); }}>
             <input ref={search} className="ctl2-text" placeholder="아이콘 찾기" value={q} onChange={(e) => setQ(e.target.value)} aria-label="아이콘 찾기" />
             <div className="ctl2-icon-list" role="listbox" aria-label={`${name} 아이콘`}>
               {L.map((i) => (

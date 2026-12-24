@@ -1,0 +1,41 @@
+{
+  "c-popover": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "팝오버 · Popover",
+        "body": "<상태/조건>\n- Trigger를 누르면 열리는 패널로, 제목 · 본문 · 액션을 담아 Tooltip보다 상세한 정보를 현재 맥락을 유지한 채 보여 준다.\n- 구성 요소 (상 → 하): 컨테이너 [@1-1] 안에 헤더(제목 [@1-2] / 닫기 버튼 [@1-4]) / 본문 [@1-3] / 푸터 [@1-5], Trigger 쪽 가장자리에 화살표 [@1-6]\n- 위치(placement) → top(기본) / bottom / right / left 중에서 Trigger 기준으로 고르고, 닫기 버튼 · 본문 · 푸터 · 화살표는 각각 켜고 끈다(showClose · showContent · showFooter · showArrow 기본 켬).\n- 컴포넌트는 패널만 놓인 자리에 그린다 → Trigger 옆 위치 잡기, 열고 닫기(open), 바깥 선택 닫기는 쓰는 화면이 한다.\n- 닫기 버튼 · Esc는 onClose를 부르고, 쓰는 화면이 open을 false로 바꾸면 → 사라지는 움직임이 끝난 뒤 화면에서 뺀다(open을 넘기지 않으면 움직임 없이 그대로 보인다).\n<적용 범위>\n- 제목 · 본문 · 액션이 있는 상세 정보를 Trigger 가까이 표시하는 경우, 눌러서 여는 내용 → 적용한다. (UI-COMP-FEEDBACK-04)\n- 아이콘 버튼의 기능처럼 짧은 보조 정보만 알리는 경우 → 적용하지 않고 Tooltip을 쓴다.\n- 작업을 멈추고 확인이나 결정을 받아야 하는 경우 → 적용하지 않는다.\n- (TBD) 이 경우의 대안을 Dialog로 할지 여부 (담당자 확정)\n<인터랙션>\n- (이벤트) : Trigger 선택\n- (액션) : UI 상태 변경(팝오버 열림)\n- (대상/값) : Trigger 가까이 placement 위치에 팝오버\n\n- (이벤트) : Trigger 다시 선택 또는 팝오버 바깥 영역 선택\n- (액션) : UI 상태 변경(팝오버 닫힘)\n- (대상/값) : 팝오버\n\n- (이벤트) : 팝오버 안에서 Esc 키 입력\n- (액션) : UI 상태 변경(팝오버 닫힘)\n- (대상/값) : onClose 호출\n<기타>\n- role=\"dialog\"(aria-modal 없음)이며 aria-labelledby는 제목 [@1-2]를 가리키고, 열릴 때 포커스를 옮기거나 가두지 않는다.\n- 운영체제의 '동작 줄이기'가 켜져 있으면 → 나타남 · 사라짐 움직임(enter-small · exit-small) 시간을 0으로 한다."
+      },
+      {
+        "num": "1-1",
+        "title": "컨테이너 · Container",
+        "body": "<상태/조건>\n- 배경과 구분되는 영역으로, 바탕 popover-color-bg-default, 모서리 popover-radius, 그림자 popover-shadow 토큰을 쓴다.\n- 너비 → 마스터 너비는 대표 너비로 정책 값이 아니며, style.width로 바꾸면 본문이 따라 늘어난다.\n- 전역 레이어 순위를 주지 않는다. (UI-COMP-FEEDBACK-11)"
+      },
+      {
+        "num": "1-2",
+        "title": "제목 · Title",
+        "body": "<상태/조건>\n- 헤더 왼쪽에 항상 노출한다(title, 기본 'Title', h3, label-14-600).\n<데이터>\n- 제목 → 팝오버 내용을 대표하는 짧은 문구로 쓴다. (AI 판단)"
+      },
+      {
+        "num": "1-3",
+        "title": "본문 · Content (Optional)",
+        "body": "<상태/조건>\n- showContent(기본 켬)를 켜면 → 제목 아래에 content 슬롯을 노출한다(label-14-400).\n- 내용 글은 Item/Popover/Text(PopoverText)로 넣고, type plain(문단) 또는 bullet(글머리 점 목록)을 고른다.\n<데이터>\n- 상세한 안내 내용을 넣는다."
+      },
+      {
+        "num": "1-4",
+        "title": "닫기 버튼 · Close Button (Optional)",
+        "body": "<상태/조건>\n- showClose(기본 켬)를 켜면 → 헤더 오른쪽에 노출한다(Button type iconPlain, size small, aria-label \"Close\").\n<인터랙션>\n- (이벤트) : [@1-4] 선택\n- (액션) : UI 상태 변경(팝오버 닫힘)\n- (대상/값) : onClose 호출"
+      },
+      {
+        "num": "1-5",
+        "title": "푸터 · Footer (Optional)",
+        "body": "<상태/조건>\n- showFooter(기본 켬)를 켜면 → 본문 아래에 footer 슬롯을 노출하고, 버튼은 오른쪽에 정렬한다.\n- footer를 넘기지 않으면 → 기본 텍스트 버튼(type text, appearance accent, 라벨 'Text Button')을 노출한다.\n- 액션은 footer에 두고, 버튼 · 링크 등으로 다음 행동을 유도한다."
+      },
+      {
+        "num": "1-6",
+        "title": "화살표 · Arrow (Optional)",
+        "body": "<상태/조건>\n- showArrow(기본 켬)를 켜면 → Trigger 쪽 가장자리 가운데에 붙어 Trigger 방향을 가리키고, 바탕과 같은 popover-color-bg-default 색을 쓴다.\n- 읽지 않는 장식이다(aria-hidden)."
+      }
+    ]
+  }
+}

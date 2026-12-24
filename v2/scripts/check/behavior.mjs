@@ -575,8 +575,14 @@ export default async function behavior(_url, b) {
         await page.waitForTimeout(250);
       };
       // 화면 아래에 고정된 띠 안의 제자리 Select (창 높이 320): 아래로 두면 화면 밖이라 닿을 수 없다 → 넓은 쪽(위)에 두고 높이를 줄여 다 보이게
-      await page.setViewportSize({ width: 1280, height: 320 });
+      await page.setViewportSize({ width: 1280, height: 600 });
       await page.evaluate(([n, st]) => window.mount(n, st), ['fixedBand', strict]);
+      await page.waitForTimeout(80);
+      // 자리가 넉넉할 때의 목록 안 높이 (7개 상한)
+      await openSel('fb-sel');
+      const cap = (await lg('fb-sel'))?.ch;
+      await shut();
+      await page.setViewportSize({ width: 1280, height: 320 });
       await page.waitForTimeout(80);
       for (const id of ['fb-sel', 'fb-sel2']) {
         await openSel(id);
@@ -585,6 +591,15 @@ export default async function behavior(_url, b) {
         await toLast();
         const k = await lg(id);
         expect(k?.act && k.act.inList && /12/.test(k.act.text), `Select(${id}${tag}): 키보드로 옮긴 마지막 옵션이 줄인 목록 안에 보이지 않음 (${JSON.stringify(k?.act)})`);
+        // 줄인 채 연 뒤 창이 커져도 7개 상한을 넘겨 늘어나지 않는다 (다시 잴 때 전체 옵션 높이로 되돌리지 않게)
+        if (id === 'fb-sel') {
+          await page.setViewportSize({ width: 1280, height: 460 });
+          await page.waitForTimeout(150);
+          const g2 = await lg(id);
+          expect(cap && g2 && g2.ch <= cap + 1, `Select(${id}${tag}): 줄인 채 연 뒤 창 높이가 커지면 7개 상한(목록 안 ${cap})까지만 늘어나야 함 (지금 ${g2 && g2.ch})`);
+          await page.setViewportSize({ width: 1280, height: 320 });
+          await page.waitForTimeout(80);
+        }
         await shut();
       }
       await page.setViewportSize({ width: 1280, height: 900 });
@@ -620,6 +635,86 @@ export default async function behavior(_url, b) {
       const wd = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
       expect(wu === '2026.02.27' && wd === '2026.08.03', `Calendar(주말 막힘${tag}): PageUp 3.31 → 2.27 · PageDown 7.01 → 8.03이어야 함 (옆 달로 넘어가지 않게) (${wu} · ${wd})`);
       for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 5에서 오류${tag}: ${e}`);
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // ---------- 칸에 붙어 뜨는 목록 · 달력 6: sticky이면서 넘침 상자 · CSS zoom 안의 굴림 상자 · portal Select의 스크롤바 ----------
+    for (const strict of [false, true]) {
+      const tag = strict ? ' (StrictMode)' : '';
+      await page.setViewportSize({ width: 1280, height: 700 });
+      await page.evaluate(([n, st]) => window.mount(n, st), ['anchored6', strict]);
+      await page.waitForTimeout(80);
+      /** 문서 · 사이드바 스크롤, 칸(입력 상자) · 달력 자리 */
+      const st = (id) => page.evaluate((id) => {
+        const b = document.querySelector(`#${id} [data-part="controlGroup"]`).getBoundingClientRect();
+        const c = document.querySelector('[data-part="calendarLayer"]')?.getBoundingClientRect();
+        return { sy: scrollY, side: document.getElementById('ss-side').scrollTop, bt: b.top, bb: b.bottom, ct: c?.top, cb: c?.bottom };
+      }, id);
+      const openCal = async (id) => {
+        await page.click(`#${id} [data-part="calendarButton"]`);
+        await page.waitForSelector(CAL);
+        await page.waitForTimeout(150);
+      };
+      const shut = async () => {
+        await page.keyboard.press('Escape');
+        await page.waitForSelector(CAL, { state: 'detached', timeout: 3000 }).catch(() => {});
+        await page.waitForTimeout(80);
+      };
+      // sticky 사이드바(overflow-y auto) 안의 칸: 사이드바를 굴려 자리를 만들고 문서는 굴리지 않는다
+      await page.evaluate(() => {
+        window.scrollTo(0, 1000);
+        const s = document.getElementById('ss-side');
+        s.scrollTop += document.getElementById('ss-a').getBoundingClientRect().top - 330;
+      });
+      await page.waitForTimeout(80);
+      const a0 = await st('ss-a');
+      await openCal('ss-a');
+      const a1 = await st('ss-a');
+      const aClear = a1.ct != null && (a1.ct >= a1.bb - 1 || a1.cb <= a1.bt + 1);
+      expect(Math.abs(a1.sy - a0.sy) <= 1 && a1.side !== a0.side && aClear, `DatePicker portal${tag}: sticky 사이드바(overflow-y auto) 안의 칸은 사이드바를 굴려 자리를 만들고 문서는 그대로여야 함 (문서 ${Math.round(a0.sy)} → ${Math.round(a1.sy)} · 사이드바 ${Math.round(a0.side)} → ${Math.round(a1.side)} · 달력 ${a1.ct && Math.round(a1.ct)}~${a1.cb && Math.round(a1.cb)} · 칸 ${Math.round(a1.bt)}~${Math.round(a1.bb)})`);
+      await shut();
+      // overflow hidden인 sticky 카드 안의 칸: 굴려도 움직이지 않으니 아무것도 굴리지 않는다
+      await page.evaluate(() => window.scrollTo(0, 800));
+      await page.waitForTimeout(80);
+      const b0 = await st('ss-b');
+      await openCal('ss-b');
+      const b1 = await st('ss-b');
+      expect(Math.abs(b1.sy - b0.sy) <= 1 && b1.ct >= -1 && b1.cb <= 701, `DatePicker portal${tag}: overflow hidden인 sticky 카드 안의 칸은 화면을 굴리지 않아야 함 (문서 ${Math.round(b0.sy)} → ${Math.round(b1.sy)})`);
+      await shut();
+      // portal Select(옵션 12개 · 7개까지 보임): 열자마자 스크롤바가 보인다 (목록이 붙은 다음 그림에서 다시 맞춤)
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(50);
+      await page.click('#ss-sel [aria-haspopup="listbox"]');
+      await page.waitForSelector('[role="listbox"]');
+      await page.waitForTimeout(150);
+      const bar = await page.evaluate(() => { const ul = document.querySelector('[role="listbox"]'); return { over: ul.scrollHeight > ul.clientHeight + 1, bar: !!document.querySelector('[data-part="list"] [data-part="scrollbar"]') }; });
+      expect(bar.over && bar.bar, `Select portal${tag}: 옵션이 7개를 넘으면 열자마자 스크롤바가 보여야 함 (넘침 ${bar.over} · 스크롤바 ${bar.bar})`);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(250);
+      // 옵션이 없는 Select: 눌러도 빈 목록을 열지 않는다 (열린 빈 띠가 Esc로도 닫히지 않던 것)
+      await page.click('#ss-empty [aria-haspopup="listbox"]');
+      await page.waitForTimeout(100);
+      const em = await page.evaluate(() => ({ exp: document.querySelector('#ss-empty [aria-haspopup="listbox"]').getAttribute('aria-expanded'), list: !!document.querySelector('#ss-empty [role="listbox"]') }));
+      expect(em.exp === 'false' && !em.list, `Select${tag}: 옵션이 없으면 눌러도 빈 목록을 열지 않아야 함 (aria-expanded ${em.exp} · 목록 ${em.list})`);
+      // CSS zoom 0.5 안의 굴림 상자(맨 아래까지 굴림): 칸을 상자 밖으로 굴려 보내지 않는다 — 달력이 숨거나 칸이 가려지면 안 된다
+      await page.evaluate(([n, st]) => window.mount(n, st), ['zoomBox', strict]);
+      await page.waitForTimeout(80);
+      await page.evaluate(() => { const b = document.getElementById('zm-box'); b.scrollTop = b.scrollHeight; });
+      await page.waitForTimeout(80);
+      await page.click('#zm-a [data-part="calendarButton"]');
+      await page.waitForSelector(CAL, { state: 'attached' });
+      await page.waitForTimeout(150);
+      const z = await page.evaluate(() => {
+        const box = document.getElementById('zm-box');
+        const q = box.getBoundingClientRect();
+        const f = document.querySelector('#zm-a [data-part="controlGroup"]').getBoundingClientRect();
+        const cal = document.querySelector('[data-part="calendarLayer"]');
+        return { vis: getComputedStyle(cal).visibility, inBox: f.top >= q.top - 1 && f.bottom <= q.bottom + 1, ft: f.top, fb: f.bottom, qt: q.top, qb: q.bottom };
+      });
+      expect(z.vis !== 'hidden' && z.inBox, `DatePicker portal${tag}: CSS zoom 0.5 안의 굴림 상자에서 열면 칸이 상자 안에 남고 달력이 보여야 함 (달력 ${z.vis} · 칸 ${Math.round(z.ft)}~${Math.round(z.fb)} · 상자 ${Math.round(z.qt)}~${Math.round(z.qb)})`);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`목록 · 달력 6에서 오류${tag}: ${e}`);
     }
     await page.setViewportSize({ width: 1280, height: 900 });
 

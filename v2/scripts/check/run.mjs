@@ -7,6 +7,7 @@ import interaction from './interaction.mjs';
 import extract from './extract.mjs';
 import sbcheck from './sbcheck.mjs';
 import sbnods from './sbnods.mjs';
+import dsdesc from './dsdesc.mjs';
 import pages from './pages.mjs';
 import dark from './dark.mjs';
 import figmaCompare from './figma-compare.mjs';
@@ -21,6 +22,7 @@ fails += await interaction();
 fails += extract();
 fails += sbcheck();
 fails += sbnods();
+fails += dsdesc();
 if (!fast) {
   const site = await serve();
   const b = await browser();

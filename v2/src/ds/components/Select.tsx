@@ -114,7 +114,19 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(e);
-    if (locked || !list.length) return;
+    if (locked) return;
+    // 닫기(Esc · Tab)는 옵션이 없어도 받는다
+    if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (e.key === 'Tab' && openInner) {
+      // 포커스가 다음 칸으로 가면 목록을 닫는다 (값은 바꾸지 않는다)
+      setOpen(false);
+      return;
+    }
+    if (!list.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       setKeyNav(true);
@@ -125,12 +137,6 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
     } else if ((e.key === 'Enter' || e.key === ' ') && open && active >= 0) {
       e.preventDefault();
       pick(list[active]);
-    } else if (e.key === 'Escape' && open) {
-      e.preventDefault();
-      setOpen(false);
-    } else if (e.key === 'Tab' && openInner) {
-      // 포커스가 다음 칸으로 가면 목록을 닫는다 (값은 바꾸지 않는다)
-      setOpen(false);
     }
   };
 
@@ -160,7 +166,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   const fitH = anchor?.maxHeight ?? null;
   /** 목록 안 스크롤: 스크롤바를 켰거나 자리에 맞춰 줄였을 때 */
   const scrolls = showScrollbar || fitH !== null;
-  useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state, fitH]);
+  // portal 목록은 자리(anchor)를 잰 다음 그림에서 붙으므로, 그때 다시 스크롤바를 맞춘다 (처음에는 목록이 없어 막대를 지운다)
+  useIsoLayoutEffect(syncBar, [open, showScrollbar, options.length, size, state, fitH, !!anchor]);
   // 키보드로 옮긴 옵션이 목록 스크롤 밖이면 목록 안만 굴려 보이게 한다 (문서 · 바깥 상자는 움직이지 않는다)
   useIsoLayoutEffect(() => {
     const ul = scroller.current;
@@ -211,6 +218,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
           onClick={(e) => {
             onClick?.(e);
             if (locked) return;
+            // 옵션이 없으면 빈 목록을 열지 않는다 (열려 있으면 닫기만)
+            if (!list.length && !openInner) return;
             setKeyNav(false);
             setOpen(!openInner);
             setActive(list.findIndex((o) => o.value === v));
@@ -283,7 +292,8 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
               margin: 0,
               padding: 0,
               listStyle: 'none',
-              maxHeight: fitH !== null ? fitH : showScrollbar ? maxHeight : undefined,
+              // 자리에 맞춰 줄여도 7개 상한은 넘지 않는다
+              maxHeight: fitH !== null ? (showScrollbar ? `min(${fitH}px, ${maxHeight})` : fitH) : showScrollbar ? maxHeight : undefined,
               overflowY: scrolls ? 'auto' : 'visible',
               scrollbarWidth: 'none',
             }}

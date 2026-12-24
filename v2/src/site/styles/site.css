@@ -337,6 +337,9 @@ details.dev h2:first-of-type { margin-top: 12px; }
   color: #FFFFFF; font-size: 14px; font-weight: 800; line-height: 20px; letter-spacing: -0.168px;
 }
 .pt-mark span { position: relative; z-index: 1; }
+/* 디스크립션이 있는 컴포넌트의 Anatomy 번호: 눌러서 디스크립션 창의 그 부품 줄로 (그림 위 번호는 .gd-mark의 pointer-events: none을 되살림) */
+button.pt-num-go { border: 0; padding: 0; cursor: pointer; pointer-events: auto; font-family: inherit; }
+button.pt-num-go:hover { background: var(--accent); }
 .pt-parts { display: grid; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
 .pt-parts li { display: grid; grid-template-columns: 28px minmax(120px, 184px) 1fr; gap: 8px; align-items: start; }
 .pt-parts strong { padding-top: 3px; }

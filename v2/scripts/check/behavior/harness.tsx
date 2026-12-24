@@ -368,8 +368,51 @@ function FixedBand() {
     </div>
   );
 }
+/**
+ * sticky인데 스스로 넘침 상자인 것: sticky 사이드바(overflow-y auto) 안의 칸은 사이드바를 굴리고 문서는 그대로 ·
+ * overflow hidden인 sticky 카드 안의 칸은 아무것도 굴리지 않음 · portal Select(옵션 12개 · 7개까지)는 열자마자 스크롤바 · 옵션이 없는 Select는 열지 않음
+ */
+function Anchored6() {
+  const dp = <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" />;
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+      <nav id="ss-side" style={{ position: 'sticky', top: 0, height: '100vh', overflowY: 'auto', width: 300, flex: 'none' }}>
+        <div style={{ position: 'relative', height: 1900 }}>
+          <div id="ss-a" style={{ position: 'absolute', left: 12, top: 800 }}>
+            {dp}
+          </div>
+        </div>
+      </nav>
+      <main style={{ flex: 1, height: 3600, position: 'relative' }}>
+        <div id="ss-card" style={{ position: 'sticky', top: 330, width: 320, overflow: 'hidden' }}>
+          <div id="ss-b">{dp}</div>
+        </div>
+        <div id="ss-sel" style={{ position: 'absolute', left: 400, top: 40, width: 200 }}>
+          <DS.Select portal options={OPTS12} />
+        </div>
+        <div id="ss-empty" style={{ position: 'absolute', left: 660, top: 40, width: 200 }}>
+          <DS.Select options={[]} />
+        </div>
+      </main>
+    </div>
+  );
+}
+/** CSS zoom 0.5 안의 굴림 상자(테두리 · 맨 아래까지 굴림, 문서는 굴릴 수 없음): 칸을 상자 밖으로 굴려 보내 달력이 숨으면 안 된다 */
+function ZoomBox() {
+  return (
+    <div style={{ zoom: 0.5, position: 'absolute', top: 20, left: 20 } as CSSProperties}>
+      <div id="zm-box" style={{ height: 684, width: 420, overflowY: 'auto', border: '1px solid' }}>
+        <div style={{ position: 'relative', height: 1600 }}>
+          <div id="zm-a" style={{ position: 'absolute', left: 10, top: 1500 }}>
+            <DS.DatePicker portal showCalendar={false} today="2026.10.08" monthLabel="2026.10" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, anchored5: () => <Anchored5 />, fixedBand: () => <FixedBand />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
+const SCENES: Record<string, () => ReactNode> = { moves: () => <Moves />, refs: () => <Refs />, events: () => <Events />, popups: () => <Popups />, anchored: () => <Anchored />, anchored2: () => <Anchored2 />, anchored3: () => <Anchored3 />, anchored4: () => <Anchored4 />, anchored5: () => <Anchored5 />, anchored6: () => <Anchored6 />, zoomBox: () => <ZoomBox />, fixedBand: () => <FixedBand />, modalPop: () => <ModalPop />, modalEndSel: () => <ModalEnd last="sel" />, modalEndAcc: () => <ModalEnd last="acc" /> };
 let root: Root | null = null;
 Object.assign(window, {
   log,

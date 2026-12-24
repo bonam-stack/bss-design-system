@@ -1,0 +1,21 @@
+{
+  "c-table-cell": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "테이블 셀 · TableCell",
+        "body": "<상태/조건>\n- 한 건의 정보를 항목과 값으로 짝지어 보여 주는 Table에서 항목 제목 칸(TableHeader) 오른쪽에 놓여, 그 항목의 값을 표시하거나 입력받는 칸이다.\n- 구성 요소: [@1-1] 안에 [@1-2] 하나를 둔다.\n- 고르는 변형 속성이 없고, [@1-2]에 넣는 콘텐츠(Text · Selection · Badge · Button · Tag · Text Field)로 쓰임을 나눈다.\n- 기본값 → showTopDivider='false'이며, 내용 슬롯을 비우면 Item/TableCell/Text의 예시 글 'Text'를 그리므로 실제 값을 넣는다.\n- 여백 · 높이 → table-form-cell-space-padding-x · padding-y 여백과 table-form-cell-size-min-height 최소 높이를 쓰고, 내용이 높으면 그만큼 늘어난다. (UX-TABLE-CELL-03)\n- 테두리 → 아래에 table-border-width 선을 긋고, 표의 첫 행처럼 위 경계가 필요하면 showTopDivider를 켠다.\n- 너비 → 기본은 Figma 예시 너비이며, 표 폭에 맞출 때는 width를 준다.\n- 칸 자체에는 상태 변형이 없고, 상태는 안에 넣은 입력 · 선택 컴포넌트가 표시한다. (UX-TABLE-CELL-02)\n<적용 범위>\n- 한 건의 정보를 입력하거나 확인하는 화면(예: 고객 정보 등록, 가입 상세 조회) → 항목과 값을 짝지어 Table로 적용한다. (UX-TABLE-CELL-04)\n- 여러 건의 데이터를 다루는 화면 → 적용하지 않는다.\n  - (예외: Data Grid의 GridCell 적용)\n<기타>\n- 칸은 role='cell'이며, 같은 행의 TableHeader와 함께 행(role='row') · 표(role='table') 묶음으로 감싸는 것은 쓰는 화면이 한다. (AI 판단)\n- 칸 자체는 포커스를 받지 않고, 안에 넣은 버튼 · 입력 컴포넌트만 Tab 순서에 들어간다."
+      },
+      {
+        "num": "1-1",
+        "title": "값 칸 · Cell",
+        "body": "<상태/조건>\n- 칸 바탕은 table-cell-color-bg-default 한 가지이며, 마우스를 올리거나 눌러도 바뀌지 않는다.\n- [@1-2]는 칸 높이의 세로 가운데에 놓는다."
+      },
+      {
+        "num": "1-2",
+        "title": "내용 영역 · Contents Area",
+        "body": "<상태/조건>\n- content 슬롯(children) 자리로 너비는 가변이며, 추천 아이템 Item/TableCell/Text 등을 넣는다.\n- Item/TableCell/Text → type='plain'은 글만, type='bullet'은 글 앞에 점을 붙여 label-14-400 글자 스타일로 노출한다.\n<데이터>\n- 넣을 수 있는 콘텐츠 → Text(텍스트 · 숫자 · 금액), Selection(Radio · Checkbox), Badge(Basic · Dot Badge), Button, Tag(Keyword Tag), Text Field(Text Field · Select · Date Field)로 한정한다. (UX-TABLE-CELL-01)\n- 조회용 데이터 → 입력 요소로 만들면 편집할 수 있다고 오해하므로 글자(Text)로 표시한다. (R-LW-06)"
+      }
+    ]
+  }
+}

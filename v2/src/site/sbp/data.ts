@@ -77,12 +77,15 @@ export interface SbDescRow {
   body: string;
 }
 const descFiles = import.meta.glob<{ default: Record<string, { rows: SbDescRow[] }> }>('../../../catalog/sb-descriptions/*.json');
+/** DS라이브러리 컴포넌트 디스크립션 (catalog/ds-descriptions/c-<key>.json · 같은 형식, 키는 카탈로그 코드). SB 블록 디스크립션(기획자 원문)과 폴더를 나눈다 */
+const dsDescFiles = import.meta.glob<{ default: Record<string, { rows: SbDescRow[] }> }>('../../../catalog/ds-descriptions/*.json');
+const DS_OWN = new Set(Object.keys(dsDescFiles).map((p) => p.replace(/^.*\/([^/]+)\.json$/, '$1')));
 let descs: Promise<Record<string, SbDescRow[]>> | null = null;
 export const loadDescriptions = () =>
-  (descs ??= Promise.all(Object.values(descFiles).map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
-/** DS라이브러리 항목에 띄울 디스크립션 (DS 코드 → SB 블록 아이디 · 같은 것을 그린 SB 블록의 디스크립션을 그대로 쓴다) */
+  (descs ??= Promise.all([...Object.values(descFiles), ...Object.values(dsDescFiles)].map((f) => f())).then((L) => Object.fromEntries(L.flatMap((m) => Object.entries(m.default).map(([id, v]) => [id, v.rows])))));
+/** DS라이브러리 항목에 띄울 디스크립션: 컴포넌트는 제 디스크립션(ds-descriptions), 컴포넌트 폴더가 없는 항목은 같은 것을 그린 SB 블록의 디스크립션을 그대로 쓴다 */
 const DS_DESC: Record<string, string> = { 'c-page-header': 'page_title' };
-export const dsDescId = (code: string): string | null => DS_DESC[code] || null;
+export const dsDescId = (code: string): string | null => DS_DESC[code] || (DS_OWN.has(code) ? code : null);
 /** DS라이브러리 블록 문서에 보일 미리보기 (DS 코드 → SB 블록 아이디). 여러 SB 블록이 한 DS 블록을 바탕으로 하면 기본이 되는 것 */
 const DS_PREVIEW: Record<string, string> = {
   'b-gnb': 'b-gnb',

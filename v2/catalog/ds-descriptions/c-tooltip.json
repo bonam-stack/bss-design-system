@@ -1,0 +1,26 @@
+{
+  "c-tooltip": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "툴팁 · Tooltip",
+        "body": "<상태/조건>\n- 마우스를 올리거나 포커스하면 Trigger 주변에 짧은 보조 문구를 띄우는 말풍선이다.\n- 구성 요소: 컨테이너 [@1-1] 안에 문구 [@1-2], Trigger 쪽 가장자리에 화살표 [@1-3]\n- 유형(state) → 표시할 때 고르고 사용 중에는 바꾸지 않는다: default(기본, 아이콘 버튼의 기능처럼 짧은 보조 정보) / error(입력 오류 등 문제 상황)\n- 위치 → placement top(기본) / bottom / right / left와 align start(기본) / center / end를 조합하고, align은 top · bottom에서만 고르며 right · left는 화살표를 가운데에 고정한다.\n- 너비는 문구 길이에 맞춰 정해진다.\n- 컴포넌트는 말풍선만 놓인 자리에 그린다 → Trigger 옆 위치 잡기와 보이기 · 숨기기(open)는 쓰는 화면이 한다.\n- 쓰는 화면이 open을 false로 바꾸면 → 사라지는 움직임이 끝난 뒤 화면에서 뺀다(open을 넘기지 않으면 움직임 없이 그대로 보인다).\n<적용 범위>\n- 아이콘 버튼의 기능처럼 짧은 보조 정보를 알리는 경우 → 적용한다. (UI-COMP-FEEDBACK-04)\n- 긴 설명이나 액션(링크 · 닫기 버튼 포함)이 필요한 경우 → 적용하지 않고 Popover를 쓴다.\n- 꼭 읽어야 하는 정보 → 적용하지 않고 화면에 직접 표시한다(입력 오류는 Helper Text).\n- (TBD) error 유형을 쓰는 경우: 입력 오류를 Helper Text로 알리는 기준과 나누는 방법 확정 필요 (담당자 확정)\n<인터랙션>\n- (이벤트) : Trigger에 마우스 올림 또는 키보드 포커스\n- (액션) : UI 상태 변경(툴팁 노출)\n- (대상/값) : Trigger 주변 placement · align 위치에 툴팁\n\n- (이벤트) : Trigger에서 마우스 벗어남 또는 포커스 벗어남 (AI 판단)\n- (액션) : UI 상태 변경(툴팁 미노출)\n- (대상/값) : 툴팁\n<기타>\n- role=\"tooltip\"이며, Trigger와 툴팁을 잇는 aria-describedby는 컴포넌트가 걸지 않으므로 → 쓰는 화면이 Trigger에 건다. (AI 판단)\n- 운영체제의 '동작 줄이기'가 켜져 있으면 → 나타남 · 사라짐 움직임(enter-small · exit-small) 시간을 0으로 한다."
+      },
+      {
+        "num": "1-1",
+        "title": "컨테이너 · Container",
+        "body": "<상태/조건>\n- 문구를 담는 말풍선 영역으로, 바탕 tooltip-color-bg-<state>, 모서리 tooltip-radius, 안쪽 여백 tooltip-space-padding-y · tooltip-space-padding-x 토큰을 쓴다.\n- state default · error에 따라 → 바탕색과 글자색(tooltip-color-fg-<state>)을 바꾼다.\n- 전역 레이어 순위를 주지 않는다. (UI-COMP-FEEDBACK-11)"
+      },
+      {
+        "num": "1-2",
+        "title": "문구 · Text",
+        "body": "<상태/조건>\n- text(기본 'Tooltip text')를 label-12-500으로 노출한다.\n<데이터>\n- 아이콘 버튼의 기능명처럼 한눈에 읽히는 짧은 보조 문구만 쓰고, 긴 설명 · 액션은 넣지 않는다."
+      },
+      {
+        "num": "1-3",
+        "title": "화살표 · Arrow (Optional)",
+        "body": "<상태/조건>\n- showArrow(기본 켬)를 켜면 → Trigger 쪽 가장자리에 붙어 Trigger 방향을 가리키고, 바탕과 같은 색을 쓴다.\n- align start · end → 화살표를 가장자리 왼쪽 · 오른쪽에 맞추고, align center이거나 placement right · left → 가운데에 둔다.\n- 읽지 않는 장식이다(aria-hidden)."
+      }
+    ]
+  }
+}

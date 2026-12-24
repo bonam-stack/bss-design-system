@@ -1,0 +1,21 @@
+{
+  "c-toast": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "토스트 · Toast",
+        "body": "<상태/조건>\n- 작업 결과를 한 줄로 잠시 알리는 컴포넌트이며, 화면 흐름을 막지 않는다.\n- 구성 요소 (좌 → 우): 상태 아이콘 [@1-1] / 메시지 [@1-2]이며, 닫기 버튼과 액션 버튼은 두지 않는다.\n- status 선택지: 'default'(기본값) / 'success' / 'warning' / 'danger' / 'loading'\n- 안내하거나 진행을 시작했을 때 → 'default'를 적용한다.\n- 저장, 전송이 끝났거나 되돌릴 수 없는 동작을 다이얼로그로 확인받아 실행한 뒤 → 'success'를 적용한다. (RESP-TOAST-05)\n- 다 처리하지는 못했지만 사용자가 더 할 일이 없을 때 → 'warning'을 적용한다.\n- 시간이 걸리는 처리가 진행 중일 때 → 'loading'을 적용한다.\n- 'danger' → 컴포넌트에는 있으나 화면에서는 사용하지 않는다. (RESP-TOAST-13)\n- 노출 위치와 노출 시간 → 컴포넌트에 타이머가 없으므로 쓰는 화면이 open으로 여닫고, SB 블록 toast 규칙(컨텐트영역 하단 중앙, 4초 뒤 닫힘, 마우스 오버 동안 시간 정지, 동시에 하나만 노출)을 따른다.\n<적용 범위>\n- 사용자가 실행한 처리의 성공 결과, 시간이 걸리는 처리의 시작 안내, 다이얼로그로 확인받아 실행한 결과 → 적용한다. (RESP-TOAST-01)\n- 처리 실패, 사용자가 다시 조치해야 하는 결과 → 적용하지 않고 Alert를 사용한다. (MSG-SYSTEM-08)\n- 건수가 갈리는 결과 → 적용하지 않고 Snackbar를 사용한다. (RESP-TOAST-02)\n- 실행 전 확인, 입력값 검증 실패 → 적용하지 않고 각각 Dialog, HelperText를 사용한다.\n<인터랙션>\n- (이벤트) : open을 true로 변경\n- (액션) : UI 상태 변경(나타남)\n- (대상/값) : [@1]이 투명도 전환(motion-duration-enter-small)으로 나타남\n\n- (이벤트) : open을 false로 변경\n- (액션) : UI 상태 변경(사라짐)\n- (대상/값) : [@1]이 투명도 전환(motion-duration-exit-small)으로 사라진 뒤 화면에서 빠짐, 사라지는 동안 마지막 문구 유지\n<기타>\n- role 'status'로 작업을 끊지 않고 읽히며('danger'는 role 'alert', 'loading'은 aria-busy), 포커스를 받는 요소가 없어 나타나도 포커스를 옮기지 않는다.\n- open을 넘기지 않으면 → 움직임 없이 놓인 자리에 그대로 노출한다.\n- 동작 줄이기를 켜면 → 나타남, 사라짐 시간이 0이 된다."
+      },
+      {
+        "num": "1-1",
+        "title": "상태 아이콘 · Status Icon",
+        "body": "<상태/조건>\n- status 'default' → 아이콘 없이 메시지만 노출한다.\n- 'success' → 'colored/success', 'warning' → 'colored/warning', 'loading' → 'colored/loading', 'danger' → 'colored/error' 아이콘을 메시지 앞에 노출한다.\n- 바탕 색(toast-color-bg-default)은 모든 status에서 같으므로 → 아이콘으로 유형을 구분하며, 성공은 원, 경고는 삼각형처럼 모양도 다르다.\n- 노드 UI의 토스트 → 아이콘이 있는 status를 적용한다. (RESP-TOAST-11)\n- 아이콘을 바꾸는 속성은 없으며, 크기는 toast-icon-size를 따른다.\n<기타>\n- 아이콘은 보조기기가 읽지 않으며(aria-hidden), 'loading' 아이콘은 회전하지 않는 그림이다."
+      },
+      {
+        "num": "1-2",
+        "title": "메시지 · Message",
+        "body": "<상태/조건>\n- 한 줄로 노출하고 줄바꿈하지 않으며, 토스트 가로 폭은 문구 길이에 따라 달라진다.\n- 글자 스타일 label/14/500, 색 toast-color-fg-default를 따른다.\n<데이터>\n- 무엇이 어떻게 되었는지만 쓰고, '성공적으로' 같은 상투적인 표현은 쓰지 않는다. (RESP-TOAST-18)\n- 유형별 예시 → 'default' \"내려받기를 시작했습니다.\" / 'success' \"저장했습니다.\" / 'warning' \"이미 적용된 3건은 제외했습니다.\" / 'loading' \"요금을 다시 계산하고 있습니다.\"\n- 실패 건수 → 'warning' 토스트에 담지 않고 Snackbar로 알린다. (RESP-TOAST-14)\n- 정보 Alert 등 다른 자리와 같은 내용을 반복하지 않는다. (UI-COMP-FEEDBACK-07)\n- message 기본값 'Message'는 Figma 예시 글이므로 → 실제 문구를 넘긴다."
+      }
+    ]
+  }
+}

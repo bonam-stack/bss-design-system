@@ -22,6 +22,8 @@ import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
 import { Badge } from '../../ds';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
+import { DescFact, SbDescription } from './SbPatternPage';
+import { dsDescId } from '../sbp/data';
 import { ZoomCanvas } from '../ZoomCanvas';
 import { familyOf } from '../family';
 
@@ -197,6 +199,8 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const ru = compRules(key);
   const itemMeaning = P.itemByKey(key)?.meaning;
   const itemCode = P.itemByKey(key)?.code;
+  // 디스크립션 (catalog/ds-descriptions, SB 블록 디스크립션과 같은 형식 · 같은 창)
+  const descId = itemCode ? dsDescId(itemCode) : null;
   const onSel = (v: string) => a.selectProp && update({ ...sel, [a.selectProp.name]: v });
 
   const saveDraft = () =>
@@ -218,6 +222,11 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
       </div>
       <Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />
       <CompChecks c={c} hasGuide={!!sc.guide} />
+      {descId ? (
+        <dl className="bk-facts">
+          <DescFact id={descId} />
+        </dl>
+      ) : null}
       <TocInline />
       <PatternLinks k={key} />
       <CompEditor c={c} />
@@ -302,13 +311,15 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
         <p className="error">이 컴포넌트는 예전 형식 JSON이라 미리보기를 그릴 수 없어요. Figma 링크로 다시 읽으면 나타나요.</p>
       )}
       {textEdit && can('code') ? <DraftBox d={openDraft} /> : null}
+      {/* 디스크립션 창: SB라이브러리 블록과 같은 창 (붙임 · 띄움, 번호 · 제목 · 본문) */}
+      {descId ? <SbDescription id={descId} /> : null}
       {/* 핵심 요약은 미리보기 아래 (2026-12-15) */}
       <AiSummary k={key} name={P.itemByKey(key)?.name || base.name} codeName={sc.name} meaning={itemMeaning || c.description || ''} props={base.props} policy={g?.policy} />
       <div id="guideBody">
         {g?.anatomy ? (
           <>
             <h2 className="sec-n">Anatomy</h2>
-            <AnatomySection sc={sc} an={g.anatomy} />
+            <AnatomySection sc={sc} an={g.anatomy} desc={!!descId} />
           </>
         ) : null}
         <h2 className="sec-n">Properties</h2>
@@ -1160,7 +1171,17 @@ interface Mark {
   y1?: number;
 }
 
-function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['anatomy']> }) {
+/** Anatomy 번호: 디스크립션이 있으면 누르면 디스크립션 창이 그 부품 줄(1-n)로 열린다 (SB 블록 그림 번호와 같은 동작) */
+function NumBadge({ n, desc }: { n: number; desc: boolean }) {
+  if (!desc) return <span className="pt-num-badge">{n}</span>;
+  return (
+    <button type="button" className="pt-num-badge pt-num-go" title={`디스크립션 1-${n} 보기`} aria-label={`디스크립션 1-${n} 보기`} onClick={() => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: `1-${n}` }))}>
+      {n}
+    </button>
+  );
+}
+
+function AnatomySection({ sc, an, desc = false }: { sc: SiteComponent; an: NonNullable<Guide['anatomy']>; desc?: boolean }) {
   const c = sc.data;
   const host = useRef<HTMLDivElement>(null);
   // 첫 예시에 없는 요소(예: Text 버튼의 Underline)는 guide.json anatomy.more 예시로 함께 그린다
@@ -1240,7 +1261,7 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
             : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${len}px` };
       // 번호 동그라미의 위 · 아래 끝 (그림 범위 계산용)
       const y0 = side === 'top' ? r.y - lenTop - BADGE : side === 'right' ? r.y + r.h / 2 - BADGE / 2 : r.y + r.h + len;
-      out.push({ cls: 'gd-mark gd-badge', side, style, text: <span className="pt-num-badge">{p.n}</span>, y0, y1: y0 + BADGE });
+      out.push({ cls: 'gd-mark gd-badge', side, style, text: <NumBadge n={p.n} desc={desc} />, y0, y1: y0 + BADGE });
     }
     // 그림(예시 + 떠 있는 목록 + 번호)의 위 · 아래 끝 → 위아래 여백을 PAD로 맞춘다
     const hb = host.current.getBoundingClientRect();
@@ -1269,7 +1290,7 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
       last = x;
     }
     setMarks(out);
-  }, [c.key, an, pop]);
+  }, [c.key, an, pop, desc]);
   return (
     <>
       <h3>
@@ -1289,7 +1310,7 @@ function AnatomySection({ sc, an }: { sc: SiteComponent; an: NonNullable<Guide['
       <ol className="pt-parts">
         {an.parts.map((x) => (
           <li key={x.n}>
-            <span className="pt-num-badge">{x.n}</span>
+            <NumBadge n={x.n} desc={desc} />
             <strong>
               <Editable path={`anatomy.${x.layer}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
             </strong>

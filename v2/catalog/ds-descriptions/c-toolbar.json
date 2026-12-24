@@ -1,0 +1,46 @@
+{
+  "c-toolbar": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "툴바 · Toolbar",
+        "body": "<상태/조건>\n- 단계 진행 정보(제목 · 진행 단계 · 단계 수)와 보기 도구(배율 선택 · 버튼 · 토글 버튼)를 한 막대에 모아 화면 위에 떠 있게 두는 컴포넌트다.\n- 구성 요소 (좌 → 우): [@1-1] / [@1-2] / [@1-3] / [@1-4] / [@1-5] / [@1-6] / [@1-7]\n- 고르는 변형 속성이 없고, 일곱 요소를 늘 모두 노출한다.\n- 기본값 → title='Title' · currentStep='2' · totalSteps='8' · 배율 '110%' · 버튼 글 '전체뷰' · 화면 이동 꺼짐이며, title과 단계 값은 Figma 예시이므로 실제 값을 넘긴다.\n- 배율 · 화면 이동 → zoom · panMode를 넘기면 쓰는 화면이 값을 관리하고, 넘기지 않으면 defaultZoom · defaultPanMode에서 시작해 컴포넌트가 스스로 바꾼다.\n- 모양 → toolbar-color-bg-default 바탕, toolbar-radius 모서리, shadow-medium 그림자를 쓰고, 상태 변형은 안의 [@1-5] · [@1-6] · [@1-7]만 가진다.\n- 노드형 화면 캔버스 위쪽 가운데에 고정해 화면 이동 · 확대 · 축소에도 같은 자리에 두고, 화면마다 위치를 바꾸지 않는다. (LAYOUT-NODE-03 · LAYOUT-NODE-13) (AI 판단)\n<적용 범위>\n- 노드형 화면에서 전체 단계 중 어디까지 왔는지 확인하고 캔버스의 배율과 보기를 바꾸는 컨트롤 바(HUD) → 적용한다. (AI 판단)\n- 일반형 화면에서 순서만 보여 주는 경우 → 적용하지 않는다. (AI 판단)\n  - (예외: Steps 적용)\n<기타>\n- 막대는 role='toolbar'이며 title을 이름(aria-label)으로 쓴다.\n- 키보드 → [@1-5] → [@1-6] → [@1-7] 순서로 Tab 이동하며, 화살표 키로 요소 사이를 옮기는 동작은 없다.\n- 안의 마우스 올림 · 누름 색 전환은 모션 토큰 state를 따르며, 운영체제 '동작 줄이기'를 켜면 바로 바뀐다."
+      },
+      {
+        "num": "1-1",
+        "title": "작업 이름 · Title",
+        "body": "<상태/조건>\n- title 글을 label-14-600 글자 스타일 · toolbar-title-color-fg-default 색으로 한 줄로 노출하며, 줄을 바꾸지 않는다.\n<데이터>\n- title 문구 → 진행 중인 업무의 이름을 짧게 쓴다. (AI 판단)"
+      },
+      {
+        "num": "1-2",
+        "title": "진행 단계 · Steps",
+        "body": "<상태/조건>\n- totalSteps만큼 단계 원을 선으로 이어 그리고, currentStep 앞 단계는 완료(체크 아이콘), currentStep은 현재(번호), 뒤 단계는 예정(번호)으로 노출하며 구성은 Steps 문서를 따른다.\n- 단계 원 색 → 완료는 steps-completed-*, 현재는 steps-current-*, 예정은 steps-upcoming-* 토큰을 쓴다.\n- 단계마다 화면 읽기 프로그램에 \"n단계 완료 · 현재 단계 · 예정\"으로 읽히고, 현재 단계에 aria-current를 건다.\n- (TBD) 노드형 화면 HUD 가이드의 단계 점 색(대기 빈 원 · 진행 info · 완료 success)과 Steps 색(예정 neutral · 현재 brand · 완료 success)이 다르다 → 어느 쪽을 따를지 (담당자 확정)"
+      },
+      {
+        "num": "1-3",
+        "title": "단계 수 · Step Count",
+        "body": "<상태/조건>\n- currentStep / totalSteps를 label-14-500 글자 스타일의 자리 폭이 같은 숫자(tabular)로 노출하며, 지금 단계는 toolbar-current-count-color-fg-default, 전체 단계는 toolbar-count-color-fg-default 색으로 구분한다.\n<기타>\n- 보이는 숫자는 화면 읽기 프로그램에서 숨기고, 단계 수에 \"{totalSteps}단계 중 {currentStep}단계\" 이름(aria-label)을 붙인다."
+      },
+      {
+        "num": "1-4",
+        "title": "구분선 · Divider",
+        "body": "<상태/조건>\n- 단계 정보([@1-1] ~ [@1-3])와 보기 도구([@1-5] ~ [@1-7]) 사이에 세로 Divider를 글자 줄 높이(font-label-14-600-line-height)만큼 늘 노출한다.\n<기타>\n- 화면 읽기 프로그램에는 세로 구분선(role='separator')으로 알린다."
+      },
+      {
+        "num": "1-5",
+        "title": "배율 선택 · Select",
+        "body": "<상태/조건>\n- 현재 배율을 Select(medium) 모양 칸에 노출하고, 누르면 zoomOptions(기본 '50%' ~ '200%') 목록에서 고른다.\n- 칸 모양은 select · field 토큰으로 그리며, 마우스를 올리면 hover, 포커스하면 focus 바탕 · 테두리로 바뀌고 키보드 포커스에는 포커스 링을 두른다.\n- 실제 선택은 칸 위에 겹친 투명한 기본 선택 목록(select)이 받으므로, 열린 목록의 모양과 키보드 동작은 브라우저 기본을 따른다.\n<인터랙션>\n- (이벤트) : 배율 목록에서 값 선택\n- (액션) : UI 상태 변경(배율)\n- (대상/값) : onZoomChange로 고른 값을 알림 → 쓰는 화면이 고른 배율을 화면에 적용, zoom을 넘기지 않으면 칸 값도 스스로 바뀜\n- (TBD) 노드형 화면 HUD 가이드의 − / + · 맞춤 버튼을 더할지: Toolbar에는 배율 목록만 있다 (담당자 확정)\n<기타>\n- 선택 목록은 \"배율\"로 읽힌다."
+      },
+      {
+        "num": "1-6",
+        "title": "보기 버튼 · Button",
+        "body": "<상태/조건>\n- viewLabel 글을 Button(square · base · medium)으로 노출하며 기본 글은 [전체뷰]이고, 모양과 상태는 Button 문서를 따른다.\n<인터랙션>\n- (이벤트) : [@1-6] 선택\n- (액션) : UI 상태 변경(보기 전환)\n- (대상/값) : onViewClick으로 알림 → 쓰는 화면이 전체보기(모든 노드 조망)와 진행(처리할 노드에 포커스)을 바꿈 (AI 판단)"
+      },
+      {
+        "num": "1-7",
+        "title": "화면 이동 토글 · Toggle Button",
+        "body": "<상태/조건>\n- 손 아이콘(line/hand-grab) 토글 버튼으로, 켜면 toggle-button-selected-color-* 색, 끄면 toggle-button-color-* 색으로 노출하며 마우스 올림 · 누름 색이 따로 있다.\n- panMode로 켜짐 상태를 받으며, 넘기지 않으면 꺼짐(defaultPanMode)에서 시작해 누를 때마다 스스로 바뀐다.\n<인터랙션>\n- (이벤트) : [@1-7] 선택\n- (액션) : UI 상태 변경(화면 이동 켜기 · 끄기)\n- (대상/값) : onPanModeChange로 바뀐 값을 알림 → 쓰는 화면이 캔버스를 끌어 옮기는 이동 모드를 켜거나 끔 (AI 판단)\n<기타>\n- 버튼은 \"화면 이동\"으로 읽히고 aria-pressed로 켜짐 상태를 알리며, Tab으로 포커스해 Enter · Space로 누를 수 있다."
+      }
+    ]
+  }
+}

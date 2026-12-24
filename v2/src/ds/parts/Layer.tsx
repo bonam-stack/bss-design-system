@@ -291,11 +291,12 @@ function scrollers(el: HTMLElement): HTMLElement[] {
     // body의 넘침은 문서(창)로 넘어간다 (html이 visible일 때)
     if (p === document.body && getComputedStyle(html).overflowY === 'visible') break;
     const cs = getComputedStyle(p);
-    if (cs.position === 'sticky') sticky = true;
+    // 자기 넘침을 먼저 본다: sticky 요소가 스스로 스크롤 상자이면(sticky 사이드바 · overflow hidden 카드) 그 안은 굴릴 수 있고, 붙어 있는 것은 그 바깥 스크롤 상자다
     if (p !== el && /(auto|scroll|hidden)/.test(cs.overflowY)) {
       if (!sticky && cs.overflowY !== 'hidden' && p.scrollHeight > p.clientHeight) out.push(p);
       sticky = false;
     }
+    if (cs.position === 'sticky') sticky = true;
     if (cs.position === 'fixed') return out;
   }
   const doc = document.scrollingElement as HTMLElement | null;
@@ -323,8 +324,10 @@ function makeRoom(a: HTMLElement, box: HTMLElement | null, clips: HTMLElement[],
     for (const c of clips) {
       if (c !== s && !c.contains(s)) continue;
       const q = c.getBoundingClientRect();
-      top = Math.max(top, q.top + c.clientTop);
-      bottom = Math.min(bottom, q.top + c.clientTop + c.clientHeight);
+      // clientTop · clientHeight는 상자 자신의 CSS px: 조상의 CSS zoom 배율을 곱해 화면 길이로 (getBoundingClientRect는 화면 길이)
+      const cz = (c as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom || 1;
+      top = Math.max(top, q.top + c.clientTop * cz);
+      bottom = Math.min(bottom, q.top + (c.clientTop + c.clientHeight) * cz);
     }
     return { top, bottom };
   };
@@ -377,6 +380,8 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
   const grow = useRef(true);
   /** 이번 열림에서 팝업을 처음 쟀는지 (화면을 굴려 자리를 만드는 것은 그때 한 번만 — 연 뒤의 스크롤 · 창 크기 · 달 바꿈으로는 굴리지 않는다) */
   const measured = useRef(false);
+  /** 줄이기 전 fit 상자(목록)의 본래 높이 (CSS px, 이번 열림에서 줄이지 않은 동안 잰 값) */
+  const natural = useRef(0);
   const update = useRef(() => {});
   update.current = () => {
     const a = anchor.current;
@@ -414,8 +419,10 @@ export function useAnchorRect(anchor: RefObject<HTMLElement>, active: boolean, p
       const f = opts?.fit?.() ?? null;
       // 팝업 본래 높이 (offsetHeight는 나타남 움직임의 transform에 흔들리지 않는다). 줄여 둔 fit 상자만 가려진 만큼을 더한다 — 줄인 높이로 재면 다음 재기에서 '들어간다'로 바뀌어 흔들린다.
       // 줄이지 않았으면 더하지 않는다: 안에 제자리로 뜬 시간 목록의 넘침까지 scrollHeight에 들어가 높이를 부풀린다
+      // 줄이지 않은 때의 fit 상자 높이를 기억해 두고, 줄인 뒤 다시 잴 때는 그 높이까지만 되돌린다 (scrollHeight는 전체 옵션 높이라 7개 상한을 넘는다)
+      if (f && last.current?.maxHeight == null) natural.current = f.offsetHeight;
       const own = el.offsetHeight + gap;
-      const h = (own + (f && last.current?.maxHeight != null ? Math.max(0, f.scrollHeight - f.clientHeight) : 0)) * k;
+      const h = (own + (f && last.current?.maxHeight != null ? Math.max(0, Math.min(f.scrollHeight, natural.current || f.scrollHeight) - f.clientHeight) : 0)) * k;
       const w = el.offsetWidth * k;
       // 들어갈 자리: portal은 화면, 제자리는 화면과 넘침을 자르는 상자가 겹친 안 (상자 밖으로 뒤집으면 잘려서 보이지 않는다)
       const below = (inline ? Math.min(vh, cb) : vh) - r.bottom;

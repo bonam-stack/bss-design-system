@@ -1,0 +1,21 @@
+{
+  "c-label": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "라벨 · Label",
+        "body": "<상태/조건>\n- 입력칸 · 선택칸 위에 놓는 항목명이며, 실제 label 요소라 htmlFor로 칸과 이어진다.\n- 구성 요소 (좌 → 우): 항목명 [@1-1] / 필수 표시 [@1-2]\n- emphasis 선택지: 'strong'(기본값, 진한 글자 fieldLabel/color/fg/default) / 'subtle'(회색 글자 fieldLabel/subtle/color/fg/default) → 바뀌는 것은 항목명 글자색뿐이다.\n- 입력 필드(TextField · TextArea · PasswordField · SearchField · LookupField · Stepper) 안의 라벨은 emphasis 'subtle'로 노출한다.\n- 상태 → Default와 Required(필수 표시) 두 가지이며, 필드의 Error · ReadOnly · Disabled 상태와 관계없이 같은 모양을 유지한다. (UX-LABEL-01)\n- 글자 → label-14-500 글자 스타일로 노출한다.\n<적용 범위>\n- 입력칸 · 선택칸 위에 입력 항목의 이름을 표시하거나, 필수 항목의 항목명 뒤에 필수 표시를 붙여야 할 때 → 적용한다.\n- 조회 조건 바처럼 필드마다 라벨이 없는 영역 → 적용하지 않고 플레이스홀더에 항목명을 쓰며, 필수는 컨트롤 배경으로 표시한다. (UX-LABEL-18)\n<데이터>\n- 문구 → label로 넘기고(기본 글 'Label'은 Figma 예시 글), children을 주면 label보다 우선한다.\n<인터랙션>\n- (이벤트) : [@1] 클릭\n- (액션) : 포커스 이동\n- (대상/값) : htmlFor로 이어진 입력 요소\n<기타>\n- 필수 여부는 컨트롤 배경(required 스타일)으로 표시하는 것이 기준이며, 바탕색만으로는 전달되지 않으므로 입력 요소에 aria-required=\"true\"를 함께 넣는다. (UX-LABEL-16)\n- ref는 label 요소를 가리키며, 예전 이름 FieldLabel로도 쓸 수 있다."
+      },
+      {
+        "num": "1-1",
+        "title": "항목명 · Label",
+        "body": "<상태/조건>\n- 입력 항목의 이름을 필드 위에 노출한다.\n- 문구 → 입력할 값의 이름을 명사형으로 쓴다. (예: \"고객명\") (UX-LABEL-19)\n- 선택 항목에는 \"(선택)\"을 붙이지 않는다(필수가 배경으로 이미 구분됨). (UX-LABEL-17)\n- 같은 화면 안에서 라벨 위치(위쪽 · 왼쪽)를 하나로 통일한다. (UX-LABEL-20)"
+      },
+      {
+        "num": "1-2",
+        "title": "필수 표시 · Required Mark (Optional)",
+        "body": "<상태/조건>\n- showRequired(기본 끔)를 켜면 → 항목명 뒤에 별표 아이콘(line/asterisk)을 노출한다.\n- 색 → emphasis와 관계없이 fieldLabel/icon/color/fg/default(오류 도움말과 같은 빨강)이며, 크기는 fieldLabel/icon/size를 쓴다.\n- 화면 낭독기에는 화면에 보이지 않는 \"(필수)\" 글자를 함께 읽힌다.\n- 입력 필드 안에서는 → importance 'required'이면 자동으로 붙인다(LookupField 외에는 showRequired로 따로 정할 수 있음).\n- 일반 폼 → 폼 오른쪽 위 범례로 바탕색이 필수라는 뜻을 알리고, 노드 본문 · 사이드 패널은 범례 없이 컨트롤 배경만 쓴다. (UX-LABEL-17)"
+      }
+    ]
+  }
+}

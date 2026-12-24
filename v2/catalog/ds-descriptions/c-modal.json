@@ -1,0 +1,41 @@
+{
+  "c-modal": {
+    "rows": [
+      {
+        "num": "1",
+        "title": "모달 · Modal",
+        "body": "<상태/조건>\n- 화면 위에 레이어로 열려 정보 입력 · 수정 · 상세 확인 같은 별도 작업을 하게 하는 창이다.\n- 구성 요소 (상 → 하): 컨테이너 [@1-1] 안에 헤더(제목 [@1-2] / 닫기 버튼 [@1-5]) / 본문 [@1-3] / 버튼 영역 [@1-4], 뒤에 딤 [@1-6]\n- 크기(size) → 내용 양과 작업 범위에 맞춰 small(기본, 단일 폼 · 간단한 정보 조회) / medium(입력 항목이 많거나 2단 레이아웃) / large(테이블 · 여러 단계 폼처럼 넓은 작업 공간) 중에서 고른다.\n- 너비 → size별 토큰(modal-small-size-width · modal-medium-size-width · modal-large-size-width)으로 정하고, 높이는 내용 양에 맞춰 늘어난다.\n- portal을 켜면 → 화면 위 레이어로 띄워 화면 가운데에 두고, 딤 [@1-6]을 깔고 뒤 화면 스크롤을 막는다. 끄면(기본) 놓인 자리에 그린다.\n- 닫기 버튼 · Esc · 딤 선택은 onClose를 부르고, 쓰는 화면이 open을 false로 바꾸면 → 사라지는 움직임이 끝난 뒤 화면에서 뺀다.\n<적용 범위>\n- 정보 입력, 수정, 상세 확인처럼 별도 작업이 필요한 경우 → 적용한다.\n- 단순한 확인이나 결정만 받는 경우(한 줄 확인 포함) → 적용하지 않고 Dialog를 쓴다.\n- 뒤 화면을 계속 조작하면서 함께 봐야 하는 경우 → 적용하지 않고 Side Panel을 쓴다.\n<인터랙션>\n- (이벤트) : Esc 키 입력\n- (액션) : UI 상태 변경(모달 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 열기 전 포커스 요소(트리거)로 복귀(portal일 때)\n  - (예외: 안쪽 Select 목록 · DatePicker 달력이 먼저 처리한 Esc는 그 목록만 닫는다)\n\n- (조건) : portal로 열림\n- (이벤트) : 모달 열림\n- (액션) : 포커스 이동\n- (대상/값) : initialFocus 요소, 없으면 모달 안 첫 번째 포커스 가능 요소(size small · medium 기본 구성에서는 [@1-5])\n<기타>\n- role=\"dialog\", aria-modal=\"true\"이며, aria-labelledby는 제목 [@1-2]를 가리킨다.\n- portal일 때 → Tab · Shift+Tab이 모달 안에서만 돌고(trapFocus={false}로 끔), 닫히면 열기 전 포커스로 돌려준다(restoreFocus={false}로 끔).\n- 운영체제의 '동작 줄이기'가 켜져 있으면 → 나타남 · 사라짐 움직임(enter-large · exit-large) 시간을 0으로 한다."
+      },
+      {
+        "num": "1-1",
+        "title": "컨테이너 · Container",
+        "body": "<상태/조건>\n- 배경과 구분되는 레이어 영역으로, 모달 전체 구조와 범위를 정한다.\n- 바탕 overlay-color-bg-default, 모서리 overlay-radius, 그림자 modal-shadow 토큰을 쓰고, 화면 너비보다 넓어지지 않는다.\n- 헤더 아래에 구분선(modal-header-color-border-default), 버튼 영역 위에 구분선(modal-footer-color-border-default)을 둔다."
+      },
+      {
+        "num": "1-2",
+        "title": "제목 · Title",
+        "body": "<상태/조건>\n- 헤더 왼쪽에 항상 노출한다(title, 기본 'Title', h2, heading-20-700).\n- showBadge(기본 끔)를 켜면 → 제목 오른쪽에 배지(badgeLabel, 기본 'Badge', Badge type basic · tone highlight)를 노출한다.\n- size large에서 showGuide(기본 끔)를 켜면 → 배지 뒤에 안내 문구(guide, 기본 'Ctrl + 마우스 휠로 표 확대/축소', label-14-400)를 노출한다.\n<데이터>\n- 제목 → 작업의 목적이나 내용의 요약을 짧게 쓴다.\n- 배지 → 팝업 상태(예: '조회', '신규')를 아이콘 없이 텍스트로 쓴다.\n- (TBD) 배지 색: 사이드 패널과 같은 상태 팔레트로 나눌지(POPUP-08), 컴포넌트 기본 tone highlight로 둘지 여부 (담당자 확정)"
+      },
+      {
+        "num": "1-3",
+        "title": "본문 · Content",
+        "body": "<상태/조건>\n- content 슬롯에 작업에 필요한 텍스트 · 폼 · 리스트 등을 넣는다.\n- 기본은 여백 없이 모달 폭을 채우고, showContentPadding(기본 끔)을 켜면 → 둘레에 overlay-space-padding-y · overlay-space-padding-x 여백을 둔다.\n- 모달 안에 스크롤을 둘 이상 두지 않는다. (POPUP-15)\n- 본문에 페이지 CTA를 두지 않는다. (POPUP-14)\n- 모달 안에서 다른 사이드 패널이나 상세 팝업 · 전체 화면 팝업을 열지 않는다. (POPUP-13)"
+      },
+      {
+        "num": "1-4",
+        "title": "버튼 영역 · Button (Optional)",
+        "body": "<상태/조건>\n- showAction(기본 켬)을 켜면 → 모달 아래에 노출하고, 왼쪽 leadingActions · 오른쪽 trailingActions 슬롯에 버튼(size large)을 둔다.\n- trailingActions를 넘기지 않으면 → 기본 [취소](appearance secondary) · [저장](appearance primary)을 노출하며, 기본 [저장]에는 누를 때 동작이 없다.\n- 버튼은 오른쪽에 둔다: 조회 · 미리보기 → [닫기] 하나만, 그 외 → [취소]와 맨 오른쪽 주 버튼, 삭제 · 해지 · 초기화처럼 지우는 동작 → danger로 구분한다.\n<인터랙션>\n- (이벤트) : 기본 [취소] 선택\n- (액션) : UI 상태 변경(모달 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 열기 전 포커스 요소(트리거)로 복귀(portal일 때)"
+      },
+      {
+        "num": "1-5",
+        "title": "닫기 버튼 · Close Button (Optional)",
+        "body": "<상태/조건>\n- showClose(기본 켬)를 켜면 → 헤더 오른쪽 끝, 제목 [@1-2] 오른쪽에 노출한다(Button type iconPlain, size large, aria-label \"Close\").\n- size large에서 showHeaderActions(기본 켬)를 켜면 → 닫기 버튼 왼쪽에 헤더 액션(headerActions 슬롯, 기본은 확대 비율 Stepper · 원래 크기 아이콘 버튼)을 노출한다.\n<인터랙션>\n- (이벤트) : [@1-5] 선택\n- (액션) : UI 상태 변경(모달 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 열기 전 포커스 요소(트리거)로 복귀(portal일 때)"
+      },
+      {
+        "num": "1-6",
+        "title": "딤 · Dim",
+        "body": "<상태/조건>\n- 모달이 열리면 → 뒤 화면 전체를 반투명 딤(overlay-backdrop-color-bg-default)으로 덮어 시선을 모으고 뒤 화면 조작을 막는다.\n- portal이면 → 기본으로 깔고(showBackdrop={false}로 끔), 놓인 자리에 그리면 → showBackdrop을 켤 때만 그린다.\n- 중요한 작업 → closeOnBackdrop={false}로 딤 선택 닫힘을 막는다.\n- (TBD) 딤 영역 선택으로 모달을 닫을지 여부 (담당자 확정)\n<인터랙션>\n- (조건) : portal, closeOnBackdrop 켬(기본)\n- (이벤트) : 딤 영역 선택(누르고 뗀 곳이 모두 딤)\n- (액션) : UI 상태 변경(모달 닫힘), 포커스 이동\n- (대상/값) : onClose 호출, 열기 전 포커스 요소(트리거)로 복귀"
+      }
+    ]
+  }
+}
