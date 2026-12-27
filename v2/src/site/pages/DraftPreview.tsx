@@ -2,6 +2,7 @@
 // 코드 · 새 컴포넌트는 실제로 그려 보고, 토큰은 견본, 글 · 규칙은 바뀌기 전 → 후로 보여 준다.
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
+import { Button } from '../../ds';
 import { useFocusManager, useScrollLock } from '../../ds/parts/Layer';
 import * as P from '../portal/store';
 import type { Draft } from '../portal/store';
@@ -136,6 +137,8 @@ function Body({ d }: { d: Draft }) {
 /**
  * 미리보기 창(.pv-overlay · .pv-win) 공통: 창 안에 포커스를 가두고(Tab이 뒤 화면으로 빠지지 않게) 닫으면 연 단추로 돌려준다 · 뒤 화면 스크롤 막기 ·
  * Esc로 닫기(창 안 목록 등이 먼저 처리한 Esc는 두고). 돌려주는 값은 뒤 배경에 건다: 배경에서 누르고 뗐을 때만 닫는다(창 안에서 끌다 밖에서 뗀 것은 그대로).
+ * 창 안에 펼친 선택 목록(DS Select · 아이콘 고르기)이 있으면 배경 누름은 목록만 접고 창은 둔다 — 다음 누름에서 닫힘 (M-05).
+ * 머리는 대화 모달 모양(Y-452 ②): 제목 heading-20-700 · 오른쪽 위 DS Button iconPlain large ✕(28 칸) — portal.css .pv-bar · .pv-close
  * GNB보다 위에 뜨는 것은 CSS(portal.css .pv-overlay: 창이 열린 동안 .studio-panel 층을 GNB 위로)
  */
 export function usePvWindow(box: RefObject<HTMLDivElement>, onClose: () => void) {
@@ -155,7 +158,9 @@ export function usePvWindow(box: RefObject<HTMLDivElement>, onClose: () => void)
   const down = useRef<EventTarget | null>(null);
   return {
     onMouseDown: (e: MouseEvent) => {
-      down.current = e.target;
+      // 목록 쪽 바깥 닫기(document mousedown)보다 먼저 돌므로 이때는 펼친 목록의 aria-expanded가 아직 true다.
+      // 펼친 목록이 있으면 배경 누름을 기록하지 않는다 → 이어지는 click에서 창을 닫지 않음. 미리보기 속 Accordion 같은 aria-expanded는 aria-haspopup="listbox"로 걸러 냄
+      down.current = box.current?.querySelector('[aria-haspopup="listbox"][aria-expanded="true"]') ? null : e.target;
     },
     onClick: (e: MouseEvent) => {
       if (e.target === e.currentTarget && down.current === e.currentTarget) close.current();
@@ -170,20 +175,15 @@ export function DraftPreview({ d, onClose }: { d: Draft; onClose: () => void }) 
     <div className="pv-overlay" {...backdrop}>
       <div className="pv-win" role="dialog" aria-modal="true" aria-label={`${d.id} 미리보기`} tabIndex={-1} ref={box}>
         <div className="pv-bar">
-          <span className="pv-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
           <b>미리보기 · {d.id}</b>
           <span className="pv-title">{d.title}</span>
           <BumpTag b={d.bump} />
           <a className="btn2 sm" href={draftHref(d)} onClick={onClose}>
             페이지로 열기
           </a>
-          <button type="button" className="btn2 sm" onClick={onClose} aria-label="닫기">
-            닫기 ✕
-          </button>
+          <span className="pv-close">
+            <Button type="iconPlain" size="large" icon="line/close" label="닫기" onClick={onClose} />
+          </span>
         </div>
         <div className="pv-body">
           <ul className="mini pv-lines">

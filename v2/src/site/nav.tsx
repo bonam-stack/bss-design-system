@@ -223,7 +223,7 @@ export function StudioNav() {
   );
 }
 
-/** 로고: BSS SB Studio ⌄ — 누르면 스튜디오 전환(BSS · BO) · 대문. 이 사이트는 BSS Studio 안의 디자인 포털이라 전환은 POC 밖 */
+/** 로고: BSS SB Studio ⌄ — 누르면 플랫폼 전환(BSS 스토리보드 · 채널 어드민 스토리보드) · 홈(Y-430 ③ · Y-168). 이 사이트는 BSS 스토리보드 안의 디자인 포털이라 전환은 POC 밖 */
 export function StudioLogo() {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -244,7 +244,7 @@ export function StudioLogo() {
   }, [open]);
   return (
     <div className="gnb-logo" ref={box}>
-      <button type="button" className="brand" aria-expanded={open} aria-haspopup="menu" title="스튜디오 전환(BSS · BO) · 대문" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="brand" aria-expanded={open} aria-haspopup="menu" title="플랫폼 전환 · 홈" onClick={() => setOpen((o) => !o)}>
         <span className="brand-mark" aria-hidden="true">
           SB
         </span>
@@ -252,18 +252,18 @@ export function StudioLogo() {
         <Icon name={open ? 'line/chevron-up' : 'line/chevron-down'} size={16} />
       </button>
       {open ? (
-        <div className="gnb-dd-in gnb-sw" role="menu" aria-label="스튜디오 전환">
+        <div className="gnb-dd-in gnb-sw" role="menu" aria-label="플랫폼 전환">
           <a role="menuitem" href="#overview" className="cur" aria-current="true" onClick={() => setOpen(false)}>
-            <b>BSS Studio</b>
-            <span>NEXT BSS 업무 화면 SB</span>
+            <b>BSS 스토리보드</b>
+            <span>업무 Flow · BPD 기반</span>
           </a>
           <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
-            <b>BO Studio</b>
-            <span>채널 BO admin 화면 SB</span>
+            <b>채널 어드민 스토리보드</b>
+            <span>정책서 · 기능 목록 기반</span>
           </span>
           <hr />
           <span role="menuitem" aria-disabled="true" className="off" title={OFF}>
-            대문으로
+            홈
           </span>
         </div>
       ) : null}
@@ -418,7 +418,8 @@ export const endFind = () => {
 const wordsOf = (q: string) => norm(q).trim().split(' ').filter(Boolean);
 
 type DocHit = { it: NavItem; tab: string; rank: number; here: number; n: number };
-/** 모든 탭의 문서(이름 · 한글명 · 코드 · 설명 · 묶음)에서 찾는다. 이름이 맞는 문서가 먼저, 같으면 지금 탭이 먼저 (시안 Y-453 ③) */
+/** 모든 탭의 문서(이름 · 한글명 · 코드 · 설명 · 묶음 · 탭 이름)에서 찾는다. 이름이 맞는 문서가 먼저, 같으면 지금 탭이 먼저 (시안 Y-453 ③).
+ *  탭 이름도 찾는 글에 넣어 탭 이름으로 찾으면 그 탭 문서가 모두 나온다 — 탭 이름만 맞은 문서는 설명만 맞은 문서와 같은 낮은 순위 (Y-569) */
 function searchDocs(ws: string[], role: Role, cur: string): DocHit[] {
   if (!ws.length) return [];
   const hit = (hay: string) => ws.every((w) => hay.includes(w));
@@ -432,7 +433,7 @@ function searchDocs(ws: string[], role: Role, cur: string): DocHit[] {
       const i = P.item(r);
       const g = r.startsWith('g-') ? guideDoc(r.slice(2)) : null;
       const name = norm(`${label} ${i?.nameKo || ''} ${i?.key || ''}`);
-      if (!hit(norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''}`))) continue;
+      if (!hit(norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''} ${tab}`))) continue;
       out.push({ it, tab, rank: hit(name) ? (name.startsWith(ws[0]) ? 0 : 1) : 2, here: k === cur ? 0 : 1, n: out.length });
     }
   }
@@ -508,7 +509,8 @@ export function PortalSearch() {
   );
 }
 
-/** 검색 결과: 왼쪽 목록 자리에 (시안 Y-453 ③ · ④). 줄마다 이름 + 탭 이름부터 경로. 다른 탭 결과를 누르면 그 탭으로 옮기고 검색어 · 결과는 그대로 */
+/** 검색 결과: 왼쪽 목록 자리에 (시안 Y-453 ③ · ④). 줄마다 이름 + 탭 이름부터 경로. 다른 탭 결과를 누르면 그 탭으로 옮기고 검색어 · 결과는 그대로.
+ *  걸린 문서는 자르지 않고 모두 그린다 — 머리의 '문서 n'과 보이는 줄 수가 같고, 길면 왼쪽 목록 칸 안에서 굴린다 (Y-569 '그 아래를 모두 보임') */
 function PortalResults({ route, cur }: { route: string; cur: string }) {
   const { role } = usePortal();
   const { q } = useFind();
@@ -516,7 +518,9 @@ function PortalResults({ route, cur }: { route: string; cur: string }) {
   const hit = (hay: string) => ws.every((w) => hay.includes(w));
   const docs = searchDocs(ws, role, cur);
   const lib = sections(role).find(([k]) => k === 'dslib')?.[1] || 'DS라이브러리';
-  const iconHits = icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`)));
+  // 아이콘 쪽 검색(IconsPage)과 같은 찾는 글: 종류 제목(Outlined Icon 등) · 그룹 · 이름 (Y-569)
+  const iconKind = (style: string) => icons.sections.find((sec) => sec.style === style)?.title || '';
+  const iconHits = icons.icons.filter((i) => hit(norm(`${iconKind(i.style)} ${i.group} ${i.name} ${i.style} ${i.figmaName}`)));
   const tokenHits = Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`)));
   // 인터랙션(모션) 토큰은 토큰 목록이 아니라 모션 페이지에 따로 있다
   const motionHits = MOTION.filter((t) => hit(norm(`${t.name} ${t.figma} ${t.description} 인터랙션 모션`)));
@@ -528,7 +532,7 @@ function PortalResults({ route, cur }: { route: string; cur: string }) {
         {tokenHits.length ? ` · 토큰 ${tokenHits.length}` : ''}
         {motionHits.length ? ` · 모션 토큰 ${motionHits.length}` : ''}
       </p>
-      {docs.slice(0, 40).map(({ it: [r, label, sub, tag], tab }) => (
+      {docs.map(({ it: [r, label, sub, tag], tab }) => (
         <a key={r} href={`#${r}`} className={r === route ? 'on' : ''} aria-current={r === route ? 'page' : undefined}>
           <span className="nav-res-l">
             {label}

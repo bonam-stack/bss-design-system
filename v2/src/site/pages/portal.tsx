@@ -21,6 +21,7 @@ import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
 import { familyParent } from '../family';
+import { Button } from '../../ds';
 
 
 const KIND_LABEL: Record<Kind, string> = { block: 'Blocks', comp: 'Components', layout: 'UX 가이드라인 · 레이아웃' };
@@ -41,9 +42,9 @@ export function portalPage(route: string, role: Role): ReactNode | null {
     case 'typography': return <TypographyPage />;
     case 'spacing': case 'sizing': case 'radius': case 'border-width': case 'shadow': return <ScalePage key={route} id={route} />;
     case 'motion': return <MotionPage />;
-    case 'writing': return <PendingPage title="문구 (보이스 · 표기)" lead="화면 문구의 말투와 표기 규칙을 정합니다." todo={['말투 · 존댓말 기준', '버튼 · 안내 · 오류 문구 패턴', '숫자 · 날짜 · 단위 표기 (UX 규칙의 표기 규칙과 연결)']} />;
+    case 'writing': return <PendingPage title="문구 (보이스 · 표기)" lead="화면 문구의 말투와 표기 규칙을 정합니다." todo={['말투 · 존댓말 기준', '버튼 · 안내 · 오류 문구 패턴', '숫자 · 날짜 · 단위 표기 (UX 패턴 가이드 › 작성 · 용어의 표기 기준과 연결)']} />;
     case 'process': return <Process />;
-    case 'ui-rules': return <PendingPage eyebrow="거버넌스 · UI 규칙" title="UI 규칙" lead="화면을 그릴 때 지키는 시각 규칙입니다. UX 규칙(화면을 어떻게 짜는가)과 짝을 이루고, Foundations · Components · Blocks는 모두 이 규칙을 따릅니다." todo={['값 대신 디자인 토큰만 쓰기 (색 · 글자 · 여백 · 모서리 · 그림자)', '컴포넌트 변형 · 상태(hover · pressed · disabled · focus)를 정해진 것만 쓰기', '간격 · 정렬 · 밀도 기준', 'Do · Don\'t와 규칙 번호 (UX 규칙과 같은 형식)']} />;
+    case 'ui-rules': return <PendingPage eyebrow="거버넌스 · UI 규칙" title="UI 규칙" lead="화면을 그릴 때 지키는 시각 규칙입니다. UX 패턴 가이드(화면을 어떻게 짜는가)와 짝을 이루고, DS라이브러리의 토큰 · 스타일 · 아이콘 · 컴포넌트 · 블록은 모두 이 규칙을 따릅니다." todo={['값 대신 디자인 토큰만 쓰기 (색 · 글자 · 여백 · 모서리 · 그림자)', '컴포넌트 변형 · 상태(hover · pressed · disabled · focus)를 정해진 것만 쓰기', '간격 · 정렬 · 밀도 기준', 'Do · Don\'t와 규칙 번호 (UX 패턴 가이드 Do / Don\'t와 같은 형식)']} />;
     case 'design-review': return <PendingPage eyebrow="거버넌스 · UI 규칙" title="디자인 검수 기준" lead="UI팀이 컴포넌트 · 블록을 배포하거나 업무 블록을 승격할 때 확인하는 항목입니다. 승격 심사 2단계(UI팀 디자인)의 기준이 됩니다." todo={['토큰 연결 · 하드코딩 값 없음', 'Figma 디자인 라이브러리와 일치 (속성 · 변형 · 이름)', '상태 · 접근성(대비 · 포커스) 확인', '승격 심사 2단계 체크리스트']} />;
     case 'figma-guide': return <FigmaGuidePage />;
     case 'workboard': return <MyRequests />;
@@ -76,7 +77,7 @@ function Overview() {
   const cards = [
     ['tokens', 'DS라이브러리', '토큰 · 스타일 · 아이콘', '모든 부품이 쓰는 디자인 에셋'],
     ['components', 'DS라이브러리', '컴포넌트', 'BSS DS library에 정의된 Figma 컴포넌트 · 사용 가이드'],
-    ['blocks', 'DS라이브러리 · SB라이브러리', '블록', '화면에서 하나의 역할을 하는 단위 · 코어 블록 · 블록'],
+    ['blocks', 'DS라이브러리 · SB라이브러리', '블록', '화면에서 하나의 역할을 하는 단위 · 공통 블록 · 기능 블록 · BO 블록'],
     ['ux-guide', '거버넌스', 'UX 패턴 가이드', '시작 · 화면 구조 · 화면 가이드 · 컴포넌트 공통 · SB 작성 가이드 · 용어사전'],
     ['ui-rules', '거버넌스', 'UI 가이드라인', 'UI 규칙 · 디자인 검수 기준 · Figma 작성 기준'],
     ['workboard', 'Workboard', '요청이 어디까지 진행됐나', '단계별 건수 · 요청 목록 · 요청하기'],
@@ -218,7 +219,7 @@ function Updates() {
     <>
       <Head eyebrow="BSS Design" title="업데이트" lead="게시된 버전과 변경 노트입니다. MAJOR는 기존 것을 고치거나 지울 때(이미 만든 SB 재검수), MINOR는 추가 · 승격, PATCH는 설명 수정입니다." />
       <p className="note">
-        UX 패턴 가이드는 {guideSource.release} 릴리스를 반영했습니다 ({guideSource.generated} 추출). 파운데이션 · 패턴 · 블록 · 컴포넌트 가이드는 각 섹션에, 권장 · 금지는 규칙에, 용어는 용어사전에 있습니다.
+        UX 패턴 가이드는 {guideSource.release} 릴리스를 반영했습니다 ({guideSource.generated} 추출). 화면 구조 · 화면 가이드 · 컴포넌트 공통은 거버넌스 › UX 패턴 가이드에, 컴포넌트 · 블록 가이드는 DS라이브러리의 그 문서 안에, 권장 · 금지는 각 문서의 Do / Don't에, 용어는 용어사전에 있습니다.
       </p>
       {P.history().map((h, i) => (
         <div key={i}>
@@ -369,7 +370,7 @@ function BlockSections({ list: I }: { list: Item[] }) {
         </>
       ) : null}
       <h2 id="modules">블록 정의</h2>
-      <p className="note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 블록 문서입니다. 그 안의 지켜야 할 규칙은 거버넌스 › 규칙에 번호로 모여 있습니다.</p>
+      <p className="note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 블록 문서입니다. 지켜야 할 권장 · 금지는 각 블록 정의 문서의 Do / Don't에 번호로 있습니다.</p>
       {[...new Set(docsIn('blocks').map((d) => d.group.split(' › ')[0] || '블록'))].map((g) => (
         <p key={g}>
           <b>{g}</b>{' '}
@@ -845,9 +846,8 @@ function Rules() {
                     <button type="button" className="btn2 sm" onClick={() => setUi((u) => ({ ...u, editRule: null }))}>
                       취소
                     </button>
-                    <button type="button" className="btn2 sm danger" onClick={() => act(() => P.draftRule(role, r.id, {}, true), () => '규칙 삭제 초안 저장').then(() => setUi((u) => ({ ...u, editRule: null })))}>
-                      삭제 초안
-                    </button>
+                    {/* 규칙 한 줄을 지우는 단추 = 휴지통(규칙서 Y-501): 단추 줄 맨 오른쪽, 옆과 12(.row 사이 10 + 2). 바로 지우지 않고 삭제 초안으로 저장 */}
+                    <Button type="iconPlain" size="medium" icon="line/delete" label={`${r.id} 삭제`} title="삭제" style={{ marginLeft: 'var(--space-2)' }} onClick={() => act(() => P.draftRule(role, r.id, {}, true), () => '규칙 삭제 초안 저장').then(() => setUi((u) => ({ ...u, editRule: null })))} />
                   </div>
                 </form>
               </td>

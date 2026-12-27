@@ -163,7 +163,7 @@ ol.flow span { color: var(--fg-muted); font-size: 14px; }
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
 table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.data th, table.data td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+table.data th, table.data td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data th { background: var(--bg-subtle); font-weight: 600; font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
 table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -191,29 +191,26 @@ table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .glyph svg { width: 24px; height: 24px; display: block; }
 .tile.on-dark .glyph { background: var(--dark-tile); border-radius: 8px; }
 .tile-name { font-size: 12px; line-height: 1.3; color: var(--fg-muted); word-break: break-word; }
-dialog {
-  width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
-  background: var(--bg); color: var(--fg);
-}
-dialog::backdrop { background: var(--scrim); }
-.d-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-.d-head h2 { margin: 0; font-size: 18px; }
-.d-body { display: grid; gap: 16px; padding: 20px; }
+/* 아이콘 창(DS Modal · IconsPage): 바탕 · 모서리 · 그림자 · 머리 · 아래 단추 줄은 DS 그대로, 안쪽 차례만 */
+.icon-pop-body { display: grid; gap: var(--space-16); }
 .sizes { display: flex; align-items: flex-end; gap: 20px; padding: 18px; border-radius: 10px; background: var(--bg-subtle); overflow-x: auto; }
 .sizes.on-dark { background: var(--dark-tile); }
 .sizes figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
 .sizes figcaption { font-size: 11px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-.d-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--border); }
-.icon-btn { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; color: var(--fg-muted); font-size: 16px; }
-.icon-btn:hover { background: var(--bg-subtle); color: var(--fg); }
 
+/* 짧은 알림(I-06 · Y-504 · Y-378 ④ · Y-79): 모양 · 나타남은 DS Toast 그대로(toast-* 토큰), 이 칸은 자리 · 폭 · 쌓임만.
+   자리 = 화면 아래 space-24 · 가운데 (편집 막대 · 띄운 창 아래 단추 줄이 있으면 App.tsx placeToast가 그 위 space-16으로 올린다).
+   폭 = 글만큼, 가장 넓어야 min(size-720, 화면 폭 − 좌우 20) · 넘으면 알림 안에서 낱말 단위로 줄 바꿈 (모든 폭).
+   쌓임 = 띄운 창(DS 층 1000) · 편집 막대(60)보다 위 (I-06 9995) */
 .toast {
-  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40;
-  transform: translate(-50%, 12px); padding: 10px 16px; border-radius: 8px;
-  background: var(--toast-bg); color: var(--toast-fg); font-size: 14px;
-  opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+  position: fixed; left: 50%; bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); z-index: 9995;
+  transform: translateX(-50%); display: flex; justify-content: center;
+  width: max-content; max-width: min(var(--size-720), calc(100vw - var(--space-40)));
+  pointer-events: none;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast > [data-part="toast"] { min-width: 0; }
+/* DS Toast 글 칸은 한 줄(nowrap)로 그려져 덮어야 줄이 바뀐다 (스튜디오 #toast와 같음) */
+.toast [data-part="message"] { min-width: 0; white-space: normal !important; word-break: keep-all; overflow-wrap: anywhere; }
 .error { padding: 12px 14px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-fg); }
 
 /* ---------- component playground (Storybook-style) ---------- */
@@ -294,7 +291,7 @@ details.dev h2:first-of-type { margin-top: 12px; }
   h1 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .toast, .sidebar { transition: none; }
+  .sidebar { transition: none; }
 }
 
 /* ---------- patterns (values from the Figma pattern guide) ---------- */
@@ -434,5 +431,5 @@ table.data.gd-table td { vertical-align: middle; }
 .gd-related { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--fg-muted); }
 .usage-ex { margin-bottom: 16px; }
 .tbl-plain { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tbl-plain th, .tbl-plain td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--border); }
+.tbl-plain th, .tbl-plain td { text-align: left; vertical-align: middle; padding: 10px 12px; border-top: 1px solid var(--border); }
 .tbl-plain th { width: 180px; font-weight: 600; white-space: nowrap; }

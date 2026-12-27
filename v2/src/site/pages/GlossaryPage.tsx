@@ -6,7 +6,8 @@ import { glossary, guideDoc, guideRoute, guideSource, inline } from '../guide';
 export function GlossaryPage() {
   const [q, setQ] = useState('');
   const query = q.trim().toLowerCase();
-  const hit = (t: (typeof glossary)[number]) => !query || `${t.term} ${t.extra} ${t.en} ${t.abbr} ${t.meaning}`.toLowerCase().includes(query);
+  // 윗단(구역 · 분류) 이름으로도 찾는다: 구역이나 분류 이름이 맞으면 그 아래 용어를 모두 보인다 (규칙서 Y-569). 빈 칸은 글자로 섞지 않는다
+  const hit = (t: (typeof glossary)[number]) => !query || [t.section, t.group, t.term, t.extra, t.en, t.abbr, t.meaning].filter(Boolean).join(' ').toLowerCase().includes(query);
   const sections = [...new Set(glossary.map((t) => t.section))];
   const found = glossary.filter(hit);
   return (
@@ -18,7 +19,7 @@ export function GlossaryPage() {
         extra={<p className="gd-source">출처 UX 패턴 가이드 {guideSource.release} · 용어 {glossary.length}개</p>}
       />
       <div className="toolbar">
-        <input type="search" className="search" placeholder="대표어 · 영문 · 약어 · 뜻 검색 (예: 콘텍스트 바, CTXT_BAR)" aria-label="용어 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input type="search" className="search" placeholder="구역, 분류, 대표어, 영문 · 약어, 뜻 검색 (예: 콘텍스트 바, CTXT_BAR)" aria-label="용어 검색" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {query ? <p className="note">{found.length}개</p> : null}
       {sections.map((s) => {

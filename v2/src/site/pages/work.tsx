@@ -4,7 +4,7 @@
 // 케이스 3 업무 블록: SB library 편집 → 자동 검사 → 미리보기 → 담당자 확인 → 배포 요청 → 관리자 배포 → 사용 집계 → 승격
 // 케이스 4 아이콘: Workboard에서 요청(AI 더미로 기획 계속) → 디자인 요청 → 소스 변환 → 배포 → 더미 교체 · 알림
 import { FigmaTokenRow } from './PortalCompPage';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import * as P from '../portal/store';
 import type { Draft, Request } from '../portal/store';
@@ -12,6 +12,7 @@ import { usePortal } from '../portal/ctx';
 import { components, patterns } from '../data';
 import { PreviewButton, draftHref } from './DraftPreview';
 import { BumpTag, ConfirmButton, DraftBox, Head, St, Table, human } from '../ui';
+import { Button, FilterChip, Modal } from '../../ds';
 
 const FIGMA_FILE = '9AioWOXVOVm5C7kdSxSEEP';
 export const TYPE_NAME: Record<P.DraftType, string> = { item: '카탈로그', rule: '규칙', guide: '사용 가이드', figma: 'Figma 변환', code: '코드', text: '설명', token: '토큰' };
@@ -63,17 +64,33 @@ const Steps = ({ r }: { r: Request }) => (
   </>
 );
 
-/** Workboard (모두): 아이콘 · 컴포넌트 · 블록 · 토큰 요청이 어디까지 진행됐는지 단계별로 본다. 요청도 여기서 보낸다 */
+/** 보조 글 안의 ID(SVC-02-001 등) · 크기(16px 등) 덩어리는 가운데서 꺾지 않는다 (규칙서 Y-355 · Y-376) */
+const keepWhole = (t: string) => String(t || '').split(/([A-Z]{2,}-\d+(?:-\d+)*|\d+px)/).map((x, i) => (i % 2 ? <span key={i} className="nw">{x}</span> : x));
+
+/** 요청 창 폼 id: 창 아래 '요청' 단추(footer)가 이 폼을 보낸다 */
+const REQ_FORM = 'wb-req-form';
+
+/**
+ * Workboard (모두): 아이콘 · 컴포넌트 · 블록 · 토큰 요청이 어디까지 진행됐는지 단계별로 본다. 요청도 여기서 보낸다.
+ * 표 바로 위 한 줄(규칙서 Y-545 · Y-335 ④ · Y-499): 왼쪽 보기 탭(DS FilterChip small) · 오른쪽 건수와 등록 단추 '요청하기'(오른쪽 끝 = 표 오른쪽 끝).
+ * 요청은 입력 하나로 끝나므로 그 단추로 여는 대화 모달(DS Modal small, M-02 ②)로 받는다. 닫으면 초점은 단추로 돌아간다(DS Layer)
+ */
 export function MyRequests() {
   const { role, act } = usePortal();
   const [mine, setMine] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const first = useRef<HTMLSelectElement>(null);
   const all = P.requests();
   const L = mine ? all.filter((r) => r.by === role) : all;
   const onAdd = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = e.currentTarget;
     const v = formValues(f);
-    act(() => P.addRequest(role, { kind: v.kind, title: v.title, detail: v.detail }), (r) => `${r.id} 요청 · DS 담당자에게 전달`).then((x) => x && f.reset());
+    act(() => P.addRequest(role, { kind: v.kind, title: v.title, detail: v.detail }), (r) => `${r.id} 요청 · DS 담당자에게 전달`).then((x) => {
+      if (!x) return;
+      f.reset();
+      setAdding(false);
+    });
   };
   return (
     <>
@@ -87,13 +104,15 @@ export function MyRequests() {
         ))}
       </div>
       <h2 id="list">요청 목록</h2>
-      <div className="seg" role="group" aria-label="보기">
-        <button aria-pressed={!mine} onClick={() => setMine(false)}>
-          전체
-        </button>
-        <button aria-pressed={mine} onClick={() => setMine(true)}>
-          내 요청
-        </button>
+      <div className="wb-bar">
+        <div className="wb-tabs" role="group" aria-label="보기">
+          <FilterChip size="small" label="전체" selection={mine ? 'unselected' : 'selected'} onSelectionChange={() => setMine(false)} />
+          <FilterChip size="small" label="내 요청" selection={mine ? 'selected' : 'unselected'} onSelectionChange={() => setMine(true)} />
+        </div>
+        <span className="wb-n" aria-live="polite">
+          {L.length}건
+        </span>
+        <Button type="square" appearance="primary" size="small" label="요청하기" aria-haspopup="dialog" onClick={() => setAdding(true)} />
       </div>
       <Table
         cols={['요청', '종류', '내용', '요청자', '진행', '알림']}
@@ -106,7 +125,7 @@ export function MyRequests() {
             <td>
               {r.title}
               <br />
-              <span className="muted">{r.detail}</span>
+              <span className="muted">{keepWhole(r.detail)}</span>
             </td>
             <td className="nw">{P.ROLES[r.by]}</td>
             <td className="nw">
@@ -116,34 +135,46 @@ export function MyRequests() {
           </tr>
         ))}
       />
-      <h2 id="new">요청하기</h2>
-      <section className="ed-panel" aria-label="요청하기">
-        <form className="ef" onSubmit={onAdd}>
-          <div className="ef-r">
+      <Modal
+        open={adding}
+        portal
+        size="small"
+        title="요청하기"
+        showHeaderActions={false}
+        showContentPadding
+        initialFocus={first}
+        onClose={() => setAdding(false)}
+        content={
+          <form id={REQ_FORM} className="ef wb-req" onSubmit={onAdd}>
+            <div className="ef-r">
+              <label>
+                종류
+                <select name="kind" ref={first}>
+                  {Object.entries(P.REQ_KINDS).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="w">
+                무엇이 필요한가요
+                <input name="title" required placeholder="예: export 아이콘" />
+              </label>
+            </div>
             <label>
-              종류
-              <select name="kind">
-                {Object.entries(P.REQ_KINDS).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
+              자세히 (쓰는 화면 · 크기 · 이유)
+              <input name="detail" placeholder="예: SVC-02-001 조회 화면 · 16px" />
             </label>
-            <label className="w">
-              무엇이 필요한가요
-              <input name="title" required placeholder="예: export 아이콘" />
-            </label>
-          </div>
-          <label>
-            자세히 (쓰는 화면 · 크기 · 이유)
-            <input name="detail" placeholder="예: SVC-02-001 조회 화면 · 16px" />
-          </label>
-          <div className="row">
-            <button className="btn2 primary sm">요청</button>
-          </div>
-        </form>
-      </section>
+          </form>
+        }
+        trailingActions={
+          <>
+            <Button appearance="secondary" size="large" label="취소" onClick={() => setAdding(false)} />
+            <Button appearance="primary" size="large" label="요청" htmlType="submit" form={REQ_FORM} />
+          </>
+        }
+      />
     </>
   );
 }
@@ -155,7 +186,7 @@ export function UxEdit() {
   const guides = components.filter((c) => P.guide(c.data.key));
   return (
     <>
-      <Head eyebrow="UX 편집" title="기준 편집" lead="UX 패턴 · 레이아웃 규칙 · 컴포넌트 사용 가이드 · UX 규칙을 고칩니다. 문서를 열면 그 자리에 편집 칸이 있고, 저장하면 초안이 됩니다. 규칙 번호는 저장할 때 자동으로 붙고 바뀌지 않습니다." />
+      <Head eyebrow="UX 편집" title="기준 편집" lead="UX 패턴 · 레이아웃 규칙 · 컴포넌트 사용 가이드를 고칩니다. 문서를 열면 그 자리에 편집 칸이 있고, 저장하면 초안이 됩니다. 규칙 번호는 저장할 때 자동으로 붙고 바뀌지 않습니다." />
       <h2 id="patterns">UX 패턴 · 레이아웃 규칙</h2>
       <Table
         cols={['문서', '종류']}
@@ -274,9 +305,8 @@ export function My() {
                     배포 요청
                   </button>
                 ) : null}
-                <button type="button" className="btn2 sm" onClick={() => act(() => P.discard(role, d.id), (x) => `${x.id} 초안을 버렸습니다`)}>
-                  버리기
-                </button>
+                {/* 항목 하나를 지우는 단추 = 휴지통(규칙서 Y-501): 단추 줄 맨 오른쪽, 옆 단추와 12(앞 단추 margin-right 4 + 8) */}
+                <Button type="iconPlain" size="medium" icon="line/delete" label={`초안 ${d.id} 삭제`} title="삭제" style={{ marginLeft: 'var(--space-8)', verticalAlign: 'middle' }} onClick={() => act(() => P.discard(role, d.id), (x) => `${x.id} 초안을 버렸습니다`)} />
               </>
             }
           />
@@ -317,7 +347,7 @@ export function Requests() {
             <td>
               {r.title}
               <br />
-              <span className="muted">{r.detail}</span>
+              <span className="muted">{keepWhole(r.detail)}</span>
             </td>
             <td className="nw">{P.ROLES[r.by]}</td>
             <td className="nw">
@@ -399,7 +429,7 @@ export function Convert() {
       <section className="ed-panel" aria-label="토큰">
         <div className="ed-h">
           <b>토큰</b>
-          <span>토큰은 Foundations › 디자인 토큰 문서에서 추가 · 수정합니다. 배포되면 토큰 소스(:root CSS)에 함께 반영됩니다.</span>
+          <span>토큰은 DS라이브러리 › 디자인 토큰 문서에서 추가 · 수정합니다. 배포되면 토큰 소스(:root CSS)에 함께 반영됩니다.</span>
         </div>
         <div className="row">
           <a className="btn2 sm" href="#tokens">
@@ -542,7 +572,7 @@ export function Deploy() {
           <Table cols={['초안', '종류', '내용', '버전', '결과', '']} rows={done.map((d) => <DraftRow key={d.id} d={d} />)} />
         </>
       ) : null}
-      <h2 id="reset">시연 데이터</h2>
+      <h2 id="reset">이 브라우저 데이터</h2>
       <p className="row">
         <ConfirmButton className="btn2 sm danger" onConfirm={() => act(() => P.reset(), '처음 상태로 되돌렸습니다', '#overview')}>
           처음 상태로 되돌리기

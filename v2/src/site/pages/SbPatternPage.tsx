@@ -984,14 +984,14 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {},
           title={dock ? '끌어 내면 떠 있는 창으로' : '끌어서 옮기기 · 오른쪽 끝에 놓으면 붙이기 · 두 번 누르면 처음 자리로'}
         >
           <b className="sbp-drawer-t">디스크립션</b>
-          {/* 머리 오른쪽: 복사 · 오른쪽 고정(핀 토글, 시안 7-2 B-14) · 닫기 — DS Button iconPlain large(칸 20) */}
+          {/* 머리 오른쪽: 복사 · 오른쪽 고정(핀 토글, 시안 7-2 B-14) — DS Button iconPlain large(칸 20) · 닫기 ✕ — iconPlain medium(16, 떠 있는 창 ✕ 규칙서 Y-452 ②) */}
           <Button type="iconPlain" size="large" icon="line/copy" label="디스크립션 복사" title="디스크립션 복사" onClick={copy} disabled={!rows} />
           <button type="button" className={`sbp-pin${dock ? ' on' : ''}`} aria-pressed={dock} aria-label="오른쪽에 고정" title={dock ? '끄면 떠 있는 창으로 바뀌어 끌어 옮길 수 있음' : '켜면 화면 오른쪽에 붙여 고정'} onClick={() => setDock(!dock)}>
             <svg data-pi="draft/pin" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M6 2.5h4M6.8 2.5v3.7L4.8 8.6v1h6.4v-1L9.2 6.2V2.5M8 9.6v3.9" />
             </svg>
           </button>
-          <Button className="sbp-x" type="iconPlain" size="large" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={close} />
+          <Button className="sbp-x" type="iconPlain" size="medium" icon="line/close" label="디스크립션 닫기" title="디스크립션 닫기" onClick={close} />
         </div>
         <div className="sbp-drawer-body" ref={body}>
           {/* 기준 자료 상자(시안 Y-55 ①: 회색 면 · 제목. 건수(N행)는 쓸모없어 뺌 — 12-22 사용자) · 그 아래 오른쪽 끝 '번호 표시' 스위치(Y-55 ②: 글 → 스위치) */}

@@ -265,12 +265,9 @@ function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; o
           </div>
         </div>
       }
-      trailingActions={
-        <>
-          <Button appearance="secondary" size="large" label="닫기" onClick={onClose} />
-          {home ? <Button appearance="primary" size="large" label="문서 열기" onClick={() => go(home)} /> : null}
-        </>
-      }
+      // 아래 단추 줄에는 할 일 '문서 열기'만 둔다. 닫기는 머리 ✕ · 딤 · Esc (규칙서 Y-506). 열 문서가 없으면 단추 줄 자체가 없다
+      showAction={!!home}
+      trailingActions={home ? <Button appearance="primary" size="large" label="문서 열기" onClick={() => go(home)} /> : null}
     />
   );
 }

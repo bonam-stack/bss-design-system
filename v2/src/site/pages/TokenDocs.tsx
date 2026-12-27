@@ -9,8 +9,13 @@ import variables from '../../../tokens/variables.json';
 const md = new Marked({ gfm: true });
 /** 큰 제목의 '1. ' 같은 번호는 뗀다: 섹션 번호는 페이지 틀(기준 문서)이 붙인다 — v2/PAGE_RULES.md §3-C */
 const unnum = (t: string) => t.replace(/^(##\s+)\d+\.\s+/gm, '$1');
-/** 표는 본문 폭을 다 쓰고, 넓은 표만 가로로 넘긴다 (표를 감싸는 칸이 가로 스크롤을 맡음) */
-const html = (t: string) => (md.parse(t) as string).replace(/<table>/g, '<div class="ux-tbl"><table>').replace(/<\/table>/g, '</table></div>');
+/** 표는 본문 폭을 다 쓰고, 넓은 표만 가로로 넘긴다 (표를 감싸는 칸이 가로 스크롤을 맡음).
+ *  판정 코드 모양만 든 칸(예 FIG-01)은 한 줄로 둔다(.nw): 화면에 보이는 코드가 'FIG-' / '01'로 꺾이지 않게 (규칙서 Y-376) */
+const html = (t: string) =>
+  (md.parse(t) as string)
+    .replace(/<table>/g, '<div class="ux-tbl"><table>')
+    .replace(/<\/table>/g, '</table></div>')
+    .replace(/<td( align="\w+")?>((?:<code>)?[A-Z]{2,}-\d[\w-]*(?:<\/code>)?)<\/td>/g, '<td$1 class="nw">$2</td>');
 const V = variables as { source: { name: string; version?: string } };
 
 export function TokenDoc(_: { which: 'guide' }) {

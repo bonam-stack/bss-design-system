@@ -6,7 +6,7 @@ import type { Draft, Rule } from './portal/store';
 import { usePortal } from './portal/ctx';
 import { docsFor, guideDoc, guideRef, guideRoute, shownDoc } from './guide';
 import { crumbOf } from './nav';
-import { Badge, Icon } from '../ds';
+import { Badge, Button, Icon } from '../ds';
 import type { BadgeTone } from '../ds/components/Badge';
 
 export const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
@@ -266,16 +266,13 @@ export function DraftBox({ d }: { d: Draft | null }) {
             </button>
           </>
         ) : null}
-        {mine ? (
-          <button className="btn2 sm" onClick={discard}>
-            초안 버리기
-          </button>
-        ) : null}
         {isEditor ? (
           <a className="lnk" href={role === 'approver' ? '#deploy' : '#my'}>
             {role === 'approver' ? '운영 서버 배포' : '내 변경'}
           </a>
         ) : null}
+        {/* 초안 하나를 지우는 단추 = 휴지통(규칙서 Y-501): 줄 맨 오른쪽, 옆과 12(.row 사이 10 + 2) */}
+        {mine ? <Button type="iconPlain" size="medium" icon="line/delete" label={`초안 ${d.id} 삭제`} title="삭제" style={{ marginLeft: 'var(--space-2)' }} onClick={discard} /> : null}
       </div>
     </div>
   );

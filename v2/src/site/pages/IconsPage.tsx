@@ -1,5 +1,7 @@
 // 아이콘: Figma ❖ Icon(2409:27235)의 마스터 컴포넌트 · 제작 사이즈(IconSlot · ColorIconSlot). 검색 · 크기별 보기 · SVG 복사.
-import { useEffect, useRef, useState } from 'react';
+// 아이콘을 누르면 DS Modal(정보 한 덩어리 창 576, M-10 ②)로 크기별 보기 · 코드 · 출처를 보인다. 닫으면 누른 타일로 초점이 돌아간다.
+import { useState } from 'react';
+import { Button, Modal, tok } from '../../ds';
 import { icons } from '../data';
 import type { IconEntry } from '../data';
 import { CopyBtn, Head, copy, figmaUrl } from '../ui';
@@ -22,17 +24,18 @@ const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCas
 /** 제작 사이즈 (Figma IconSlot size 변형) */
 const SIZES = icons.slots[0]?.sizes.map((x) => x.size) ?? [16, 20, 24];
 const sized = (svg: string, px: number) => svg.replace(/width="\d+" height="\d+"/, `width="${px}" height="${px}"`);
+/** 아이콘이 든 종류의 제목 (Outlined Icon · Filled Icon · Colored Icon): 검색은 종류 › 그룹 › 이름 차례로 찾는다 (Y-569) */
+const sectionTitle = (i: IconEntry) => icons.sections.find((sec) => sec.style === i.style)?.title || '';
+/** 아이콘 창 폭: 정보 한 덩어리 창 576 (M-10 ② · Y-452 ①). DS Modal size에 576이 없어 small(720)의 0.8로 폭만 준다 */
+const ICON_POP_WIDTH = `calc(${tok('modal-small-size-width')} * 0.8)`;
 
 export function IconsPage() {
   const [q, setQ] = useState(() => takeSearch('icons'));
+  // 창에 보일 아이콘은 닫히는 움직임 동안에도 남겨 두고, 여닫기는 open으로 한다
   const [current, setCurrent] = useState<IconEntry | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (current && dialog.current && !dialog.current.open) dialog.current.showModal();
-  }, [current]);
+  const [open, setOpen] = useState(false);
   const query = q.trim().toLowerCase();
-  const match = (i: IconEntry) => !query || query.split(/\s+/).every((w) => `${i.name} ${i.group} ${i.style} ${i.figmaName}`.toLowerCase().includes(w));
+  const match = (i: IconEntry) => !query || query.split(/\s+/).every((w) => `${sectionTitle(i)} ${i.group} ${i.name} ${i.style} ${i.figmaName}`.toLowerCase().includes(w));
   const sections = icons.sections
     .map((sec) => {
       const inSec = icons.icons.filter((i) => i.style === sec.style && match(i));
@@ -58,8 +61,10 @@ export function IconsPage() {
                       className={`tile${i.onDark ? ' on-dark' : ''}`}
                       title={i.figmaName}
                       onClick={(e) => {
-                        opener.current = e.currentTarget;
+                        // 누른 타일에 초점을 두어야 창이 닫힐 때 DS 층이 이 타일로 돌려준다 (누를 때 초점을 주지 않는 브라우저도 같게)
+                        e.currentTarget.focus();
                         setCurrent(i);
+                        setOpen(true);
                       }}
                     >
                       <span className="glyph" aria-hidden="true" dangerouslySetInnerHTML={{ __html: i.svg || '' }} />
@@ -141,33 +146,21 @@ export function IconsPage() {
         </table>
       </div>
       <div className="toolbar" style={{ marginTop: 24 }}>
-        <input type="search" className="search" placeholder="이름·그룹 검색 (예: arrow, Status)" aria-label="아이콘 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input type="search" className="search" placeholder="종류, 그룹, 이름 검색 (예: Outlined, Status, arrow)" aria-label="아이콘 검색" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div id="iconList">{sections.length ? sections : <p className="note">찾는 아이콘이 없습니다. 다른 이름이나 그룹으로 검색해 보세요.</p>}</div>
-      <dialog
-        id="iconDialog"
-        aria-labelledby="iconName"
-        ref={dialog}
-        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        onClose={() => {
-          setCurrent(null);
-          opener.current?.focus();
-        }}
-      >
-        {current ? (
-          <>
-            <div className="d-head">
-              <div>
-                <h2 id="iconName">{current.name}</h2>
-                <div className="count">
-                  {current.style} · {current.group}
-                </div>
-              </div>
-              <button className="icon-btn" aria-label="닫기" onClick={() => dialog.current?.close()}>
-                ✕
-              </button>
-            </div>
-            <div className="d-body">
+      {current ? (
+        <Modal
+          open={open}
+          portal
+          className="icon-pop"
+          title={current.name}
+          showHeaderActions={false}
+          showContentPadding
+          onClose={() => setOpen(false)}
+          style={{ width: ICON_POP_WIDTH }}
+          content={
+            <div className="icon-pop-body">
               <div className={`sizes${current.onDark ? ' on-dark' : ''}`}>
                 {SIZES.map((s) => (
                   <figure key={s}>
@@ -177,6 +170,10 @@ export function IconsPage() {
                 ))}
               </div>
               <dl className="dl">
+                <dt>종류 › 그룹</dt>
+                <dd>
+                  {sectionTitle(current) || current.style} › {current.group}
+                </dd>
                 <dt>코드</dt>
                 <dd>
                   <CopyBtn value={`<Icon name="${codeName(current)}" />`} />
@@ -219,17 +216,15 @@ export function IconsPage() {
                 ) : null}
               </dl>
             </div>
-            <div className="d-foot">
-              <button className="btn" onClick={() => copy(current.svg || '')}>
-                SVG 복사
-              </button>
-              <button className="btn" onClick={() => copy(current.name)}>
-                이름 복사
-              </button>
-            </div>
-          </>
-        ) : null}
-      </dialog>
+          }
+          trailingActions={
+            <>
+              <Button appearance="secondary" size="large" label="SVG 복사" onClick={() => copy(current.svg || '')} />
+              <Button appearance="secondary" size="large" label="이름 복사" onClick={() => copy(current.name)} />
+            </>
+          }
+        />
+      ) : null}
     </>
   );
 }

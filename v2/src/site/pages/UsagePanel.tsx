@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import * as P from '../portal/store';
 import type { Usage } from '../portal/store';
 import { usage } from '../data';
+import { Button } from '../../ds';
 import { usePvWindow } from './DraftPreview';
 
 const ver = (v: string) => v.split('.').map(Number);
@@ -35,19 +36,15 @@ function UsageWindow({ list, onClose }: { list: Usage[]; onClose: () => void }) 
   return (
     <div className="pv-overlay" {...backdrop}>
       <div className="pv-win" role="dialog" aria-modal="true" aria-label="사용 현황 전체" tabIndex={-1} ref={box}>
+        {/* 머리 = 대화 모달 모양(Y-452 ②): 제목 heading-20-700 · 부제 · 오른쪽 위 DS Button iconPlain large ✕ (portal.css .pv-bar · .pv-close) */}
         <div className="pv-bar">
-          <span className="pv-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
           <b>사용 현황 전체</b>
           <span className="pv-title">
             {L.length} 화면 · {bySb.length} SB {usage.sample ? '· 예시 데이터' : ''}
           </span>
-          <button type="button" className="btn2 sm" onClick={onClose}>
-            닫기 ✕
-          </button>
+          <span className="pv-close">
+            <Button type="iconPlain" size="large" icon="line/close" label="닫기" onClick={onClose} />
+          </span>
         </div>
         <div className="pv-body">
           <div className="toolbar">
