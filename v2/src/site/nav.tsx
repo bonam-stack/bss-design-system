@@ -1,8 +1,7 @@
 // 디자인 포털 (BSS SB Studio의 1뎁스 메뉴). 위쪽 1줄 = Studio 1뎁스 메뉴, 2줄 = 포털 2뎁스 탭(DS라이브러리 · SB라이브러리 · 거버넌스 · Workboard), 왼쪽 = 3뎁스 → 문서.
 // 누구에게나 같은 문서와 "Workboard"가 보이고, 역할(SB Studio 계정에서 받음)에 따라 작업 메뉴와 문서 안 편집 칸이 켜진다.
 // 작업 메뉴: UX 담당자 = UX 편집, DS 담당자 = DS 작업, 관리자 = 관리자.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import * as P from './portal/store';
 import type { Role } from './portal/store';
 import { usePortal } from './portal/ctx';
@@ -153,11 +152,19 @@ const workCount = (role: Role) =>
 /** BSS SB Studio의 1뎁스 메뉴 (시안 7 GNB). 마우스를 올리면 아래로 드롭다운(공통 UI 지침 I-04).
  *  디자인 포털(이 사이트)만 열리고, 나머지는 SB Studio 도구 화면이라 이 POC에서는 열리지 않는다(드롭다운 항목은 흐린 글자) */
 export const STUDIO_MENU: [key: string, label: string, items: string[]][] = [
-  ['storyboard', '스토리보드', ['목록', '새 생성', '정보구조(IA)']],
-  ['docs', '업무자료', ['등록', '조회', '연결 구조']],
+  ['storyboard', '스토리보드', ['목록', '생성', '정보구조']],
+  // 시안 이름 바꿈('업무자료' → '기획 자료') · 하위 메뉴 없이 바로 열림(시안 Y-438)
+  ['docs', '기획 자료', []],
   ['board', '게시판', ['업데이트 이력']],
   ['portal', '디자인 포털', []],
   ['common', '공통 관리', ['골든 샘플', '프롬프트 비교 시험', '공통 Activity']],
+];
+/** 공통 관리 › 디자인 시스템 묶음: 누르면 디자인 포털의 맞는 탭 (시안 Y-350). 관리자 메뉴 둘은 관리자에게만 */
+const commonDs = (role: Role): [string, string][] => [
+  ['디자인 시스템', 'tokens'],
+  ['생성된 컴포넌트', 'components'],
+  ['등록된 패턴', sections(role).find(([k]) => k === 'sblib')?.[2].find(([r]) => r)?.[0] || 'overview'],
+  ...(role === 'approver' ? ([['UI 패턴 등록', 'workboard'], ['패턴 블록 매핑', 'ds-map']] as [string, string][]) : []),
 ];
 const OFF = 'BSS SB Studio 도구 화면 (이 POC 밖)';
 
@@ -177,25 +184,39 @@ export function StudioNav() {
               {label}
             </a>
           ) : (
-            <span className="gnb-b off" tabIndex={0} aria-haspopup="menu" title={OFF}>
+            <span className="gnb-b off" tabIndex={0} aria-haspopup={items.length ? 'menu' : undefined} title={OFF}>
               {label}
             </span>
           )}
-          <div className="gnb-dd">
-            <div className="gnb-dd-in" role="menu" aria-label={label}>
-              {k === 'portal'
-                ? portalItems.map(([t, r]) => (
-                    <a key={t} role="menuitem" href={`#${r}`} onClick={leave}>
-                      {t}
-                    </a>
-                  ))
-                : items.map((t) => (
-                    <span key={t} role="menuitem" aria-disabled="true" className="off" title={OFF}>
-                      {t}
+          {k === 'portal' || items.length ? (
+            <div className="gnb-dd">
+              <div className="gnb-dd-in" role="menu" aria-label={label}>
+                {k === 'portal'
+                  ? portalItems.map(([t, r]) => (
+                      <a key={t} role="menuitem" href={`#${r}`} onClick={leave}>
+                        {t}
+                      </a>
+                    ))
+                  : items.map((t) => (
+                      <span key={t} role="menuitem" aria-disabled="true" className="off" title={OFF}>
+                        {t}
+                      </span>
+                    ))}
+                {k === 'common' ? (
+                  <>
+                    <span className="gnb-dd-sub" role="presentation">
+                      디자인 시스템
                     </span>
-                  ))}
+                    {commonDs(role).map(([t, r]) => (
+                      <a key={t} role="menuitem" className="i2" href={`#${r}`} onClick={leave}>
+                        {t}
+                      </a>
+                    ))}
+                  </>
+                ) : null}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       ))}
     </>
@@ -368,23 +389,67 @@ const savedLibQ = () => {
   }
 };
 
-/** DS라이브러리 검색: 문서(이름 · 한글명 · 코드 · 설명 · 묶음) · 아이콘 · 토큰.
- *  시안 7-2 P-13(업무 목록 검색)과 같은 틀: 칸은 목록 머리 돋보기 단추로 열고 닫는다. 열면 칸에 초점, 닫으면 검색어를 비운다 */
-function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: { items: NavItem[]; route: string; open: boolean; focusKey: number; onOpen: () => void; onClose: (refocus: boolean) => void; children: ReactNode }) {
-  const [q, setQ] = useState(savedLibQ);
-  const box = useRef<HTMLDivElement>(null);
+/** 포털 검색 상태 (시안 Y-453): 칸은 머리 제목 줄, 결과는 왼쪽 목록 자리라 둘이 함께 본다. 검색어는 이 창(탭)에만 기억해 새로 고쳐도 열린 채 */
+type FindState = { open: boolean; q: string; focus: number };
+let findState: FindState = { open: !!savedLibQ(), q: savedLibQ(), focus: 0 };
+const findSubs = new Set<() => void>();
+const setFind = (p: Partial<FindState>) => {
+  findState = { ...findState, ...p };
+  try {
+    sessionStorage.setItem(LIB_Q, findState.q);
+  } catch {}
+  findSubs.forEach((f) => f());
+};
+const useFind = () =>
+  useSyncExternalStore(
+    (cb) => {
+      findSubs.add(cb);
+      return () => {
+        findSubs.delete(cb);
+      };
+    },
+    () => findState,
+  );
+const openFind = () => setFind({ open: true, focus: findState.focus + 1 });
+/** 검색 끝: 검색어를 지우고 칸을 닫는다 (단추를 다시 누름 · 빈 칸에서 Esc · 탭을 직접 누름) */
+export const endFind = () => {
+  if (findState.open || findState.q) setFind({ open: false, q: '' });
+};
+const wordsOf = (q: string) => norm(q).trim().split(' ').filter(Boolean);
+
+type DocHit = { it: NavItem; tab: string; rank: number; here: number; n: number };
+/** 모든 탭의 문서(이름 · 한글명 · 코드 · 설명 · 묶음)에서 찾는다. 이름이 맞는 문서가 먼저, 같으면 지금 탭이 먼저 (시안 Y-453 ③) */
+function searchDocs(ws: string[], role: Role, cur: string): DocHit[] {
+  if (!ws.length) return [];
+  const hit = (hay: string) => ws.every((w) => hay.includes(w));
+  const seen = new Set<string>();
+  const out: DocHit[] = [];
+  for (const [k, tab, items] of sections(role)) {
+    for (const it of items) {
+      const [r, label, sub] = it;
+      if (!r || seen.has(r)) continue;
+      seen.add(r);
+      const i = P.item(r);
+      const g = r.startsWith('g-') ? guideDoc(r.slice(2)) : null;
+      const name = norm(`${label} ${i?.nameKo || ''} ${i?.key || ''}`);
+      if (!hit(norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''}`))) continue;
+      out.push({ it, tab, rank: hit(name) ? (name.startsWith(ws[0]) ? 0 : 1) : 2, here: k === cur ? 0 : 1, n: out.length });
+    }
+  }
+  return out.sort((a, b) => a.rank - b.rank || a.here - b.here || a.n - b.n);
+}
+const curSection = (role: Role) => sectionOf(hostRoute(location.hash.replace(/^#/, '') || 'overview'), role);
+
+/** 포털 검색 (시안 Y-453): 창 제목 줄 오른쪽 아이콘 버튼 하나(DS Button icon base small). 누르면 버튼 왼쪽에 검색칸(DS SearchField small)이 열리고 초점.
+ *  머리 높이 · 탭 · 목록은 움직이지 않는다. 다시 누르면 지우고 닫힘(초점은 단추) · Esc는 검색어 → 칸 순서 · '/'는 닫혀 있어도 열고 초점 */
+export function PortalSearch() {
+  const { role } = usePortal();
+  const { open, q, focus } = useFind();
+  const btn = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    try {
-      sessionStorage.setItem(LIB_Q, q);
-    } catch {}
-  }, [q]);
-  useEffect(() => {
-    if (!open) setQ('');
-  }, [open]);
-  useEffect(() => {
-    if (focusKey) box.current?.querySelector('input')?.focus();
-  }, [focusKey]);
-  // '/' 키로 검색칸을 열고 초점 (입력 중이 아닐 때)
+    if (focus) box.current?.querySelector('input')?.focus();
+  }, [focus]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -392,97 +457,105 @@ function LibSearch({ items, route, open, focusKey, onOpen, onClose, children }: 
       // 모달 창(초안 미리보기 · 사용 현황 · 화면 위로 띄운 DS 모달)이 떠 있으면 뒤 화면의 검색칸을 열지 않는다 (문서 안에 제자리로 그린 모달 예시는 빼고)
       if (document.querySelector('.pv-overlay, [data-ds-layer] [aria-modal="true"]')) return;
       e.preventDefault();
-      onOpen();
+      openFind();
     };
     document.addEventListener('keydown', on);
     return () => document.removeEventListener('keydown', on);
-  }, [onOpen]);
-  const words = norm(q).trim().split(' ').filter(Boolean);
-  const hit = (hay: string) => words.every((w) => hay.includes(w));
-  const docs = words.length
-    ? items
-        .filter(([r]) => r)
-        .map((it) => {
-          const [r, label, sub] = it;
-          const i = P.item(r);
-          const g = r.startsWith('g-') ? guideDoc(r.slice(2)) : null;
-          const name = norm(`${label} ${i?.nameKo || ''} ${i?.key || ''}`);
-          const hay = norm(`${name} ${r} ${sub || ''} ${i?.meaning || ''} ${i?.group || ''} ${g?.lead || ''}`);
-          // 이름이 맞으면 앞에, 설명만 맞으면 뒤에
-          return hit(hay) ? { it, rank: hit(name) ? (name.startsWith(words[0]) ? 0 : 1) : 2 } : null;
-        })
-        .filter((x): x is { it: NavItem; rank: number } => !!x)
-        .sort((a, b) => a.rank - b.rank)
-    : [];
-  const iconHits = words.length ? icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`))) : [];
-  const tokenHits = words.length ? Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`))) : [];
-  // 인터랙션(모션) 토큰은 토큰 목록이 아니라 모션 페이지에 따로 있다
-  const motionHits = words.length ? MOTION.filter((t) => hit(norm(`${t.name} ${t.figma} ${t.description} 인터랙션 모션`))) : [];
-  const first = docs[0]?.it[0];
+  }, []);
   return (
-    <div className={`nav-search${words.length ? ' q' : ''}`}>
+    <span className="panel-find">
       {open ? (
-        <div ref={box} id="nav-find">
+        <span ref={box} id="portal-find">
           <SearchField
-            size="medium"
+            size="small"
             width="100%"
-            placeholder="DS라이브러리 검색  /"
-            aria-label="DS라이브러리 검색 (문서 · 아이콘 · 토큰)"
+            placeholder="문서 · 토큰 검색  /"
+            aria-label="포털 문서 · 토큰 검색 (모든 탭)"
             value={q}
-            onChange={setQ}
+            onChange={(v) => setFind({ q: v })}
             onSearch={() => {
+              const first = searchDocs(wordsOf(q), role, curSection(role))[0]?.it[0];
               if (first) location.hash = `#${first}`;
             }}
             onKeyDown={(e) => {
               // Esc: 검색어가 있으면 비우고, 비어 있으면 칸을 닫고 돋보기 단추로
               if (e.key !== 'Escape') return;
               e.preventDefault();
-              if (q) setQ('');
-              else onClose(true);
+              if (q) setFind({ q: '' });
+              else {
+                endFind();
+                btn.current?.focus();
+              }
             }}
           />
-        </div>
+        </span>
       ) : null}
-      {words.length ? (
-        <div className="nav-results" aria-live="polite">
-          <p className="nav-res-h">
-            문서 {docs.length}
-            {iconHits.length ? ` · 아이콘 ${iconHits.length}` : ''}
-            {tokenHits.length ? ` · 토큰 ${tokenHits.length}` : ''}
-            {motionHits.length ? ` · 모션 토큰 ${motionHits.length}` : ''}
-          </p>
-          {docs.slice(0, 40).map(({ it: [r, label, sub, tag] }) => (
-            <a key={r} href={`#${r}`} className={r === route ? 'on' : ''}>
-              <span className="nav-res-l">
-                {label}
-                {tag ? <span className="nv-tag">{tag}</span> : null}
-              </span>
-              <span className="nav-res-p">{(sub || '').replace(/ › /g, ' · ')}</span>
-            </a>
-          ))}
-          {iconHits.length ? (
-            <a href="#icons" onClick={() => handoff('icons', q.trim())}>
-              <span className="nav-res-l">아이콘 {iconHits.length}개</span>
-              <span className="nav-res-p">{iconHits.slice(0, 4).map((i) => i.name).join(' · ')}{iconHits.length > 4 ? ' …' : ''}</span>
-            </a>
-          ) : null}
-          {tokenHits.length ? (
-            <a href="#tokens" onClick={() => handoff('tokens', q.trim())}>
-              <span className="nav-res-l">토큰 {tokenHits.length}개</span>
-              <span className="nav-res-p">{tokenHits.slice(0, 3).map(([n]) => n.replace(/^--/, '')).join(' · ')}{tokenHits.length > 3 ? ' …' : ''}</span>
-            </a>
-          ) : null}
-          {motionHits.length ? (
-            <a href="#motion">
-              <span className="nav-res-l">모션 토큰 {motionHits.length}개</span>
-              <span className="nav-res-p">{motionHits.slice(0, 3).map((t) => t.name.replace(/^--/, '')).join(' · ')}{motionHits.length > 3 ? ' …' : ''}</span>
-            </a>
-          ) : null}
-          {!docs.length && !iconHits.length && !tokenHits.length && !motionHits.length ? <p className="nav-res-none">찾는 것이 없습니다. 영문 이름 · 한글 이름 · 코드로 찾아 보세요.</p> : null}
-        </div>
-      ) : (
-        children
-      )}
+      <Button
+        ref={btn}
+        className="panel-find-btn"
+        type="icon"
+        appearance="base"
+        size="small"
+        icon="line/search"
+        label="포털 검색 (/)"
+        title="포털 검색 (/)"
+        aria-expanded={open}
+        aria-controls="portal-find"
+        state={open ? 'pressed' : undefined}
+        onClick={() => (open ? endFind() : openFind())}
+      />
+    </span>
+  );
+}
+
+/** 검색 결과: 왼쪽 목록 자리에 (시안 Y-453 ③ · ④). 줄마다 이름 + 탭 이름부터 경로. 다른 탭 결과를 누르면 그 탭으로 옮기고 검색어 · 결과는 그대로 */
+function PortalResults({ route, cur }: { route: string; cur: string }) {
+  const { role } = usePortal();
+  const { q } = useFind();
+  const ws = wordsOf(q);
+  const hit = (hay: string) => ws.every((w) => hay.includes(w));
+  const docs = searchDocs(ws, role, cur);
+  const lib = sections(role).find(([k]) => k === 'dslib')?.[1] || 'DS라이브러리';
+  const iconHits = icons.icons.filter((i) => hit(norm(`${i.name} ${i.group} ${i.style} ${i.figmaName}`)));
+  const tokenHits = Object.entries(P.tokens()).filter(([name, t]) => hit(norm(`${name} ${(t as { figma?: string }).figma || ''} ${(t as { description?: string }).description || ''}`)));
+  // 인터랙션(모션) 토큰은 토큰 목록이 아니라 모션 페이지에 따로 있다
+  const motionHits = MOTION.filter((t) => hit(norm(`${t.name} ${t.figma} ${t.description} 인터랙션 모션`)));
+  return (
+    <div className="nav-results" aria-live="polite">
+      <p className="nav-res-h">
+        문서 {docs.length}
+        {iconHits.length ? ` · 아이콘 ${iconHits.length}` : ''}
+        {tokenHits.length ? ` · 토큰 ${tokenHits.length}` : ''}
+        {motionHits.length ? ` · 모션 토큰 ${motionHits.length}` : ''}
+      </p>
+      {docs.slice(0, 40).map(({ it: [r, label, sub, tag], tab }) => (
+        <a key={r} href={`#${r}`} className={r === route ? 'on' : ''} aria-current={r === route ? 'page' : undefined}>
+          <span className="nav-res-l">
+            {label}
+            {tag ? <span className="nv-tag">{tag}</span> : null}
+          </span>
+          <span className="nav-res-p">{[tab, ...(sub ? sub.split(' › ') : [])].join(' · ')}</span>
+        </a>
+      ))}
+      {iconHits.length ? (
+        <a href="#icons" onClick={() => handoff('icons', q.trim())}>
+          <span className="nav-res-l">아이콘 {iconHits.length}개</span>
+          <span className="nav-res-p">{lib} · 아이콘 · {iconHits.slice(0, 4).map((i) => i.name).join(' · ')}{iconHits.length > 4 ? ' …' : ''}</span>
+        </a>
+      ) : null}
+      {tokenHits.length ? (
+        <a href="#tokens" onClick={() => handoff('tokens', q.trim())}>
+          <span className="nav-res-l">토큰 {tokenHits.length}개</span>
+          <span className="nav-res-p">{lib} · 토큰 · {tokenHits.slice(0, 3).map(([n]) => n.replace(/^--/, '')).join(' · ')}{tokenHits.length > 3 ? ' …' : ''}</span>
+        </a>
+      ) : null}
+      {motionHits.length ? (
+        <a href="#motion">
+          <span className="nav-res-l">모션 토큰 {motionHits.length}개</span>
+          <span className="nav-res-p">{lib} · 모션 · {motionHits.slice(0, 3).map((t) => t.name.replace(/^--/, '')).join(' · ')}{motionHits.length > 3 ? ' …' : ''}</span>
+        </a>
+      ) : null}
+      {!docs.length && !iconHits.length && !tokenHits.length && !motionHits.length ? <p className="nav-res-none">찾는 것이 없습니다. 영문 이름 · 한글 이름 · 코드로 찾아 보세요.</p> : null}
     </div>
   );
 }
@@ -586,18 +659,8 @@ export function SideNav({ route: here }: { route: string }) {
     if (want.some((k) => !open.has(k))) setOpen((o) => new Set([...o, ...want]));
   }, [route, cur]); // eslint-disable-line react-hooks/exhaustive-deps
   const allKeys = (gs: NavGroup[], path: string[]): string[] => gs.flatMap((g) => [keyOf([...path, g.label]), ...allKeys(g.groups, [...path, g.label])]);
-  // DS라이브러리 검색 칸: 머리 돋보기 단추로 열고 닫음. 남은 검색어가 있으면 열린 채로 시작
-  const [find, setFind] = useState(() => !!savedLibQ());
-  const [findFocus, setFindFocus] = useState(0);
-  const findBtn = useRef<HTMLButtonElement>(null);
-  const openFind = useCallback(() => {
-    setFind(true);
-    setFindFocus((n) => n + 1);
-  }, []);
-  const closeFind = useCallback((refocus: boolean) => {
-    setFind(false);
-    if (refocus) findBtn.current?.focus();
-  }, []);
+  // 포털 검색(머리 제목 줄 단추 · 시안 Y-453) 중이면 이 자리에 모든 탭의 검색 결과
+  const searching = wordsOf(useFind().q).length > 0;
   const toggle = (k: string) => setOpen((o) => {
     const n = new Set(o);
     if (n.has(k)) n.delete(k);
@@ -644,35 +707,18 @@ export function SideNav({ route: here }: { route: string }) {
     <>
       {/* 2뎁스는 위쪽 탭(PortalTabs). 왼쪽 목록은 고른 2뎁스의 3뎁스 묶음 → 문서만 */}
       <div className="nav-head">
-        <div className="nav-title">{cur === 'home' ? '디자인 포털' : label}</div>
-        {/* 시안 7-2 P-13: 검색은 목록 머리 돋보기 단추 하나(DS Button iconPlain large · 열림 = 눌림 표시) — DS라이브러리 탭만 */}
-        {cur === 'dslib' ? (
-          <Button
-            ref={findBtn}
-            className="nav-find-btn"
-            type="iconPlain"
-            size="large"
-            icon="line/search"
-            label="DS라이브러리 검색 (/)"
-            title="DS라이브러리 검색 (/)"
-            aria-expanded={find}
-            aria-controls="nav-find"
-            state={find ? 'pressed' : undefined}
-            onClick={() => (find ? closeFind(false) : openFind())}
-          />
-        ) : null}
+        <div className="nav-title">{searching ? '검색 결과' : cur === 'home' ? '디자인 포털' : label}</div>
       </div>
-      {cur === 'dslib' ? (
-        <LibSearch items={items} route={route} open={find} focusKey={findFocus} onOpen={openFind} onClose={closeFind}>
-          {top.map(link)}
-          {groups.map((g) => group(g, [g.label], 0))}
-        </LibSearch>
-      ) : (
-        <>
-          {top.map(link)}
-          {groups.map((g) => group(g, [g.label], 0))}
-        </>
-      )}
+      <div className={`nav-search${searching ? ' q' : ''}`}>
+        {searching ? (
+          <PortalResults route={route} cur={cur} />
+        ) : (
+          <>
+            {top.map(link)}
+            {groups.map((g) => group(g, [g.label], 0))}
+          </>
+        )}
+      </div>
       {/* 목록 전체 펼치기 · 접기: 목록 맨 아래에 고정 (검색 결과를 보는 동안은 숨김) */}
       {groups.length ? (
         <div className="nav-all nav-foot">
@@ -698,7 +744,7 @@ export function PortalTabs({ route }: { route: string }) {
       {sections(role)
         .filter(([k]) => k !== 'home')
         .map(([k, label, items]) => (
-          <a key={k} href={`#${items.find(([r]) => r)?.[0] || 'overview'}`} className={`${k === cur ? 'on' : ''}${k === 'work' ? ' admin' : ''}`} aria-current={k === cur ? 'true' : undefined}>
+          <a key={k} href={`#${items.find(([r]) => r)?.[0] || 'overview'}`} className={`${k === cur ? 'on' : ''}${k === 'work' ? ' admin' : ''}`} aria-current={k === cur ? 'true' : undefined} onClick={endFind}>
             {label}
             {k === 'work' && n ? <em>{n}</em> : null}
           </a>

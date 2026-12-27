@@ -5,7 +5,7 @@ import type { PortalComp, Role } from './portal/store';
 import { Ctx, emptyUi } from './portal/ctx';
 import type { PendingText, PortalCtx, TocItem, UiState } from './portal/ctx';
 import { catalog, components, componentByKey, patterns, baseTokens } from './data';
-import { NavResizer, Pager, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
+import { NavResizer, Pager, PortalSearch, PortalTabs, SideNav, StudioLogo, StudioNav, StudioTools, TextEditBar, pageKind } from './nav';
 import { LastUpdated, TocList, setToast } from './ui';
 import { Icon } from '../ds/shared';
 import { portalPage } from './pages/portal';
@@ -38,9 +38,9 @@ P.init({
   tokens: baseTokens,
 });
 
-// 판 머리 부제: 기준 버전 (카탈로그 meta) — UX 패턴 가이드 버전 · 디자인(DS Library Figma) 버전
-const META = (catalog as { meta?: { uxGuideVersion?: string; design?: string } }).meta || {};
-const PANEL_SUB = ['기준 버전', META.uxGuideVersion && `UX 패턴 가이드 v${META.uxGuideVersion}`, META.design && `디자인 v${META.design}`].filter(Boolean).join(' · ');
+// 판 머리 부제: 올라온 버전 셋만 (시안 Y-454) — DS라이브러리 · UX 패턴 가이드 · SB라이브러리. 세로 구분선으로 나눈다
+const META = (catalog as { meta?: { uxGuideVersion?: string; design?: string; sbLibrary?: string } }).meta || {};
+const PANEL_VERSIONS = [META.design && `DS라이브러리 V${META.design}`, META.uxGuideVersion && `UX 패턴 가이드 V${META.uxGuideVersion}`, META.sbLibrary && `SB라이브러리 V${META.sbLibrary}`].filter(Boolean) as string[];
 
 const ROLE_KEY = 'bss-ds-v2.role';
 function lsGet(k: string) {
@@ -254,7 +254,13 @@ export function App() {
         <div className="panel-head">
           <div className="panel-title">
             <p className="panel-name">BSS DS 포털</p>
-            <p className="panel-sub">{PANEL_SUB}</p>
+            <p className="panel-sub" aria-label="올라온 버전">
+              {PANEL_VERSIONS.map((v) => (
+                <span key={v}>{v}</span>
+              ))}
+            </p>
+            {/* 시안 Y-453: 검색은 제목 줄 오른쪽 아이콘 버튼 하나 — 탭 위라서 모든 탭의 문서를 함께 찾는다 */}
+            <PortalSearch />
           </div>
           {/* 디자인 포털 2뎁스 탭 */}
           <nav className="portal-tabs" aria-label="디자인 포털 메뉴">

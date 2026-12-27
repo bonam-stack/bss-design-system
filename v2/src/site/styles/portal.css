@@ -1788,7 +1788,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content table.sbm { min-width: 1095px; }
 }
 
-/* 판 머리: 기준 버전(부제)은 제목 줄 오른쪽 끝 (12-22 사용자 '기준버전이 오른쪽 끝 · 높이값이 문제') —
+/* 판 머리: 버전(부제)은 제목 줄 오른쪽 끝 (12-22 사용자 '기준버전이 오른쪽 끝 · 높이값이 문제'), 그 뒤에 검색 단추(Y-453) —
    제목 아래 부제 줄(2 + 18)이 없어져 머리가 그만큼 낮아지고 본문이 더 보인다. 부제 끝 = 판 안쪽 24(탭 밑줄 끝과 같음) */
 @media (min-width: 861px) {
   :root { --panel-head-h: calc(var(--space-24) + 28px + var(--space-20) + var(--tab-underline-medium-size-height)); }
@@ -1796,6 +1796,19 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .panel-name { flex: none; }
   .panel-sub { flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; }
 }
+
+/* 판 머리 부제 = 올라온 버전 셋 (시안 Y-454): 세로 구분선 border-width-thin · 높이 size-10 · 좌우 space-12 */
+.panel-sub > span + span::before { content: ''; display: inline-block; width: var(--border-width-thin); height: var(--size-10); margin: 0 var(--space-12); background: var(--color-border-neutral-strong); vertical-align: middle; }
+/* 포털 검색 (시안 Y-453): 제목 줄 오른쪽 끝 아이콘 버튼(DS Button icon base small 28) · 누르면 버튼 왼쪽 space-8에 검색칸(DS SearchField small · 폭 248).
+   칸이 열려도 머리 높이 · 탭 · 목록은 그대로(제목 줄 28 안에 든다) */
+.panel-find { flex: none; display: flex; align-items: center; gap: var(--space-8); }
+.panel-find > #portal-find { display: block; width: calc(var(--size-40) * 6 + var(--space-8)); }
+.panel-title:not(:has(.panel-sub > span)) .panel-find { margin-left: auto; }
+/* 왼쪽 목록 머리는 제목만 (검색 단추는 판 머리로 옮김) */
+.sidebar .nav-head { padding-right: 0; }
+/* GNB 공통 관리 › 디자인 시스템 묶음 (시안 Y-350): 가는 선 위 흐린 묶음 이름 → 한 단 들인 항목 */
+.gnb-dd-in > .gnb-dd-sub { display: block; min-height: 0; margin-top: var(--space-8); padding: var(--space-12) var(--space-12) var(--space-4); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: 0; font: var(--font-caption-12-400); color: var(--color-fg-neutral-faint); cursor: default; }
+.gnb-dd-in > a.i2 { padding-left: var(--space-24); }
 
 /* Do / Don't 카드: 둘 다 같은 흰 카드 → 옅은 색 바탕 (12-22 사용자 '동일하게 안하고, bg 연하게 컬러 깔면') —
    Do = success-faint, Don't = danger-faint를 흰색과 반씩 섞어 더 옅게(배지 바탕 green/red-100이 묻히지 않게), 테두리 없음.
