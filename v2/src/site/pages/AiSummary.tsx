@@ -3,7 +3,7 @@
 import * as P from '../portal/store';
 import type { Policy } from '../data';
 import { guideSource } from '../guide';
-import { human } from '../ui';
+import { RuleCode, human } from '../ui';
 import { makeSummary } from '../summary';
 
 const txt = (t: string | { text: string }) => (typeof t === 'string' ? t : t.text);
@@ -60,7 +60,7 @@ export function AiSummary({ k, name, codeName, meaning, props, policy, actions }
               <ul>
                 {s.rules.map((r, i) => (
                   <li key={i}>
-                    {r.id ? <code className="rid">{r.id}</code> : null} <b>{r.name}</b> {human(r.rule)}
+                    {r.id ? <RuleCode id={r.id} /> : null} <b>{r.name}</b> {human(r.rule)}
                   </li>
                 ))}
               </ul>

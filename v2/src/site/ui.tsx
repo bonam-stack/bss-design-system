@@ -1,5 +1,5 @@
-// 문서 사이트 공통 조각: 복사 버튼, 상태 표시, 표, 페이지 머리, 초안 상자, 규칙 목록.
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+// 문서 사이트 공통 조각: 코드 · 복사(판정 코드 · 복사 값 · 복사 단추 · 받기 단추 · 코드 블록), 상태 표시, 표, 페이지 머리, 초안 상자, 규칙 목록.
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import * as P from './portal/store';
 import type { Draft, Rule } from './portal/store';
@@ -26,7 +26,7 @@ export const setToast = (fn: (msg: string) => void) => {
 };
 export const toast = (msg: string) => toastFn(msg);
 
-/** 글을 파일로 내려받는다 (.md · .json · .tsx 등, UTF-8) */
+/** 글을 파일로 내려받는다 (.md · .json · .tsx 등, UTF-8). 화면 단추는 SaveButton으로 */
 export function download(file: string, text: string, type = 'text/plain') {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
@@ -35,16 +35,42 @@ export function download(file: string, text: string, type = 'text/plain') {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/** 클릭 안에서 불러야 한다. 클립보드가 막히면 글을 선택해 둔다. */
+// ---------- 코드 · 복사 (규칙서 v2/PAGE_RULES.md §8) ----------
+// 종류마다 아래 컴포넌트 하나만 쓴다. 페이지에서 복사 단추 · 판정 코드 꼬리표 · 코드 상자를 따로 만들지 않는다(검사 sitecode.mjs).
+
+/** 숨은 글 상자로 복사 (클립보드 API가 막힌 브라우저). 포커스를 가두는 창 안이면 그 창 안에 둔다 */
+function copyByTextarea(text: string) {
+  const active = document.activeElement as HTMLElement | null;
+  const host = active?.closest('[role="dialog"]') ?? document.body;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.setAttribute('aria-hidden', 'true');
+  Object.assign(ta.style, { position: 'fixed', top: '0', left: '0', opacity: '0', pointerEvents: 'none' });
+  host.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  active?.focus?.({ preventScroll: true });
+  return ok;
+}
+
+/** 복사는 모두 이 함수 하나로 (알림 문구 · 실패 처리 하나). 클릭 안에서 불러야 한다.
+ *  클립보드 → 막히면 숨은 글 상자 → 그래도 안 되면 보이는 글(el)을 선택해 두고 Ctrl/Cmd+C 안내 */
 export function copy(text: string, el?: Element | null) {
   const fail = () => {
-    if (el) {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const sel = window.getSelection()!;
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
+    if (copyByTextarea(text)) return toast('복사했어요');
+    if (!el) return toast('복사하지 못했어요. 브라우저가 클립보드를 막았어요');
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection()!;
+    sel.removeAllRanges();
+    sel.addRange(range);
     toast('텍스트를 선택했어요. Ctrl/Cmd+C로 복사하세요');
   };
   try {
@@ -54,11 +80,100 @@ export function copy(text: string, el?: Element | null) {
   }
 }
 
-export function CopyBtn({ value, label }: { value: string; label?: string }) {
+/** 토큰 이름 = tok('…')에 넣는 이름 (--x · var(--x) → x). 토큰 이름은 어느 페이지에서나 이 꼴로 보이고 복사한다 */
+export const tokenName = (v: string) => v.trim().replace(/^var\(\s*|\s*\)$/g, '').replace(/^--/, '');
+
+/** 복사 값: 보이는 값 그대로 복사하는 글자 단추 (토큰 이름 · 키 · 파일 경로 · 레이어 ID · 노드 ID · 코드 한 줄).
+ *  보이는 글자 = 복사되는 글자. 점선 밑줄 · label-13-400 · 올리면 브랜드 색 */
+export function CopyBtn({ value }: { value: string }) {
   return (
-    <button className="copy" title="클릭해서 복사" onClick={(e) => copy(value, e.currentTarget)}>
-      {label ?? value}
+    <button type="button" className="copy" title="눌러서 복사" aria-label={`${value} 복사`} onClick={(e) => copy(value, e.currentTarget)}>
+      {value}
     </button>
+  );
+}
+
+/** 단추로 복사: 여러 줄 · 숨긴 값 (표 TSV · JSON · AI 설명글 · SVG · Figma 키 · 디스크립션 전체). DS Button square base small, 글자 '<무엇> 복사'.
+ *  자리마다 크기만 다르다(규칙서 B-17 · B-14): 창 아래 단추 줄 = size large(secondary) · 창 머리 도구 줄 = icon(iconPlain large, line/copy).
+ *  from = 복사가 막혔을 때 선택해 둘 보이는 글 */
+export function CopyButton({ text, label = '복사', name, from, size = 'small', icon, disabled, title }: { text: string | (() => string); label?: string; /** 같은 글자 단추가 여럿일 때 보조기기 이름 (예: 'Button AI 설명글 복사') */ name?: string; from?: () => Element | null; size?: 'small' | 'large'; icon?: boolean; disabled?: boolean; title?: string }) {
+  const run = () => copy(typeof text === 'function' ? text() : text, from?.());
+  if (icon) return <Button type="iconPlain" size="large" icon="line/copy" label={name ?? label} title={title ?? name ?? label} disabled={disabled} onClick={run} />;
+  return <Button type="square" appearance={size === 'large' ? 'secondary' : 'base'} size={size} label={label} aria-label={name} title={title} disabled={disabled} onClick={run} />;
+}
+
+/** 파일로 받기 (.md · .json · .tsx). DS Button square base small + 내려받기 아이콘, 글자 '<무엇> 받기' */
+export function SaveButton({ file, text, type, label, name, disabled, title }: { file: string | (() => string); /** 함수면 누를 때 만든다(불러와야 하면 Promise) */ text: string | (() => string | Promise<string>); type?: string; label: string; name?: string; disabled?: boolean; title?: string }) {
+  return (
+    <Button
+      type="square"
+      appearance="base"
+      size="small"
+      label={label}
+      showLeadingIcon
+      leadingIcon="line/download"
+      aria-label={name}
+      title={title}
+      disabled={disabled}
+      onClick={async () => {
+        const f = typeof file === 'function' ? file() : file;
+        download(f, typeof text === 'function' ? await text() : text, type);
+        toast(`${f} 파일을 내려받았어요`);
+      }}
+    />
+  );
+}
+
+/** 판정 코드 꼬리표 (규칙 ID · 검증 규칙 코드 · 정책 코드 UX-…-NN · 가이드 권장 · 금지 번호). Tag basic 모양 하나, 복사하지 않는다.
+ *  onClick · href가 있으면 그 줄로 가는 단추 · 링크(모양 같음) */
+export function RuleCode({ id, onClick, href, title }: { id: string; onClick?: () => void; href?: string; title?: string }) {
+  if (href)
+    return (
+      <a className="rid" href={href} title={title}>
+        {id}
+      </a>
+    );
+  if (onClick)
+    return (
+      <button type="button" className="rid" title={title} onClick={onClick}>
+        {id}
+      </button>
+    );
+  return <code className="rid">{id}</code>;
+}
+
+/** 마크다운에서 그린 HTML 글 안의 판정 코드 (RuleCode와 같은 꼴) */
+export const ruleCodeHtml = (id: string) => `<code class="rid">${id.replace(/[<>&"]/g, '')}</code>`;
+
+/** 코드 블록: 머리 줄(이름 · 오른쪽 끝 [복사]) + 고정폭 글꼴 상자(Y-157). 여러 줄 코드 · 설명글은 모두 이것으로.
+ *  copyText = 복사할 글이 보이는 글과 다를 때(앞에 붙는 공통 지시 등) · clamp = 표 칸 안 미리보기(7줄 · 아래 흐림) · actions = [복사] 앞 단추 */
+export function CodeBlock({ label, text, copyText, hideLabel, clamp, actions, disabled }: { label: string; text: string; copyText?: string; hideLabel?: boolean; clamp?: boolean; actions?: ReactNode; disabled?: boolean }) {
+  // 넘쳐서 스크롤되면 Tab으로 갈 수 있게 (키보드로 스크롤 · 포커스를 가두는 창이 이 상자를 알게)
+  const pre = useRef<HTMLPreElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useLayoutEffect(() => {
+    const el = pre.current;
+    if (!el || clamp) return;
+    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    check();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text, clamp]);
+  return (
+    <div className={`code-block${clamp ? ' is-clamp' : ''}`}>
+      <div className="code-head">
+        <span className={hideLabel ? 'sr' : undefined}>{label}</span>
+        <span className="code-acts">
+          {actions}
+          <CopyButton text={copyText ?? text} name={`${label} 복사`} from={() => pre.current} disabled={disabled || !text} />
+        </span>
+      </div>
+      <pre ref={pre} className="code-box" tabIndex={scrolls ? 0 : undefined} aria-label={scrolls ? `${label} 코드` : undefined}>
+        {text}
+      </pre>
+    </div>
   );
 }
 
@@ -289,7 +404,7 @@ export function RuleList({ list }: { list: Rule[] }) {
     <ul className="rl">
       {list.map((x) => (
         <li key={x.id}>
-          <code className="rid">{x.id}</code>
+          <RuleCode id={x.id} />
           <span className="rk">{x.kind}</span>
           <p>
             {human(x.text)}

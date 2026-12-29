@@ -16,9 +16,9 @@ import { codeFromFigma } from '../figma-codegen';
 import { generateComponent, getApiKey } from '../codechat';
 import { fetchFigmaLayers, getFigmaToken, saveFigmaToken } from '../figma';
 import { AiSummary } from './AiSummary';
-import { DraftBox, Editable, Table, TextEditToggle, TextScope, TocInline, Crumb, download } from '../ui';
+import { CodeBlock, DraftBox, Editable, SaveButton, Table, TextEditToggle, TextScope, TocInline, Crumb } from '../ui';
 import { CompChecks, CompEditor, CompRules, CompUsage, compRules } from './compPortal';
-import { Boundary, CodeBlock, CodeChat } from './ComponentPage';
+import { Boundary, CodeChat } from './ComponentPage';
 
 type C = PortalComp & { draftId?: string; code?: string };
 
@@ -306,17 +306,15 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
         </>
       ) : null}
       {published && !draft ? (
-        <p className="note">
-          저장소에는 아직 파일이 없습니다. 개발 담당이{' '}
-          <button className="lnk" onClick={() => download(`${name}.tsx`, published)}>
-            {name}.tsx
-          </button>
-          와{' '}
-          <button className="lnk" onClick={() => download('component.json', componentJson(c))}>
-            component.json
-          </button>
-          을 받아 <code>src/ds/components/</code> · <code>components/{c.key}/</code>에 커밋하면 저장소 컴포넌트가 됩니다.
-        </p>
+        <>
+          <p className="note">
+            저장소에는 아직 파일이 없습니다. 개발 담당이 아래 두 파일을 받아 <code>src/ds/components/</code> · <code>components/{c.key}/</code>에 커밋하면 저장소 컴포넌트가 됩니다.
+          </p>
+          <div className="act-row">
+            <SaveButton label={`${name}.tsx 받기`} file={`${name}.tsx`} text={published} />
+            <SaveButton label="component.json 받기" file="component.json" text={() => componentJson(c)} type="application/json" />
+          </div>
+        </>
       ) : null}
       <h2 id="props" className="sec-n">Properties</h2>
       <h3>Figma 속성</h3>
@@ -324,10 +322,10 @@ export function PortalOnlyPage({ c, draft }: { c: C; draft?: boolean }) {
         cols={['속성', '타입', '기본값', '선택지']}
         rows={c.props.map((p) => (
           <tr key={p.name}>
-            <td>{p.name}</td>
+            <td className="mono">{p.name}</td>
             <td>{p.type}</td>
-            <td>{String(p.default ?? '')}</td>
-            <td>{(p.options || []).join(', ')}</td>
+            <td className="mono">{String(p.default ?? '')}</td>
+            <td>{p.options?.length ? <span className="pt-opts">{p.options.map((o) => <code key={o}>{o}</code>)}</span> : '-'}</td>
           </tr>
         ))}
       />

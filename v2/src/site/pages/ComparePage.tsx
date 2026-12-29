@@ -1,4 +1,4 @@
-// 모든 변형을 React 컴포넌트와 Figma 원본으로 나란히 그린다 (#compare-<key>). DS 담당자이 코드를 고친 뒤 확인하는 화면.
+// 모든 변형을 React 컴포넌트와 Figma 원본으로 나란히 그린다 (#compare-<key>). 전체 검사(figma-compare · codegen · pages)가 픽셀로 견주는 화면이며, 12-29부터 화면 링크는 없다.
 import { Component as ReactComponent, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { SiteComponent } from '../data';
@@ -105,7 +105,7 @@ export function ComparePage({ sc }: { sc: SiteComponent }) {
   const fit = (n: ReactNode, w: number) => (wide ? <span style={{ display: 'flex', flexShrink: 0, zoom: Math.min(1, avail / Math.max(1, w)) }}>{n}</span> : n);
   return (
     <>
-      <Head eyebrow="Components" title={`${c.name} · Figma 비교`} lead={`변형 ${c.variants.length}개를 React 컴포넌트(왼쪽)와 Figma 원본(오른쪽)으로 나란히 그립니다.${published ? ' 포털에 게시된 코드로 그렸습니다.' : ''}`} extra={<p><a className="lnk" href={`#${code}`}>← {c.name} 문서로</a></p>} />
+      <Head eyebrow="Components" title={`${c.name} · Figma 비교`} lead={`변형 ${c.variants.length}개를 React 컴포넌트(왼쪽)와 Figma 원본(오른쪽)으로 나란히 그립니다. 자동 검사(React = Figma 픽셀 비교)가 쓰는 화면이라 메뉴 · 링크에는 없습니다.${published ? ' 포털에 게시된 코드로 그렸습니다.' : ''}`} extra={<p><a className="lnk" href={`#${code}`}>← {c.name} 문서로</a></p>} />
       {flags.length ? (
         <div className="cmp-flags" role="group" aria-label="모든 칸에 켜기">
           {flags.map((p) => (

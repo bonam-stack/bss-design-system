@@ -7,9 +7,8 @@ import { roles } from '../interaction-core.js';
 import type { MotionRoleRow, MotionToken } from '../interaction-core.js';
 import { MOTION_DEMO_NAMES, MotionDemo } from '../motionDemos';
 import { CompLink, CompLinks, MOTION, MOTION_INFO, usersOf } from '../tokenUse';
-import { CopyBtn, Head, St, Table, UxRef } from '../ui';
+import { CodeBlock, CopyBtn, Head, RuleCode, St, Table, UxRef, tokenName } from '../ui';
 import { MOTION_TOKENS, MotionTokenTable } from './FoundationPages';
-import { CodeBlock } from './ComponentPage';
 
 interface Rule { id: string; kind: string; text: string; source: string; check: string }
 interface Plan { stage: number; title: string; role: string[]; components: string[]; note: string }
@@ -88,7 +87,7 @@ function Curve({ t }: { t: MotionToken }) {
 
 const RuleItem = ({ r }: { r: Rule }) => (
   <li>
-    <code className="rid">{r.id}</code>
+    <RuleCode id={r.id} />
     <span>
       {r.text}
       <span className="fd-sub">
@@ -206,9 +205,9 @@ export function MotionPage() {
             <tr key={r.role}>
               <td className="mono nowrap">{r.role}</td>
               <td className="nowrap">
-                <CopyBtn value={r.duration.name.slice(2)} />
+                <CopyBtn value={tokenName(r.duration.name)} />
                 <br />
-                {r.easing ? <CopyBtn value={r.easing.name.slice(2)} /> : null}
+                {r.easing ? <CopyBtn value={tokenName(r.easing.name)} /> : null}
               </td>
               <td className="mono nowrap">
                 {r.duration.value}
@@ -234,7 +233,7 @@ export function MotionPage() {
               <i className="mo-bar" style={{ width: `${((t.ms || 0) / longest) * 100}%` }} />
             </td>
             <td>
-              <CopyBtn value={t.name.slice(2)} />
+              <CopyBtn value={tokenName(t.name)} />
             </td>
             <td className="mono nowrap">{t.value}</td>
             <td>{t.description}</td>
@@ -253,7 +252,7 @@ export function MotionPage() {
               <i style={{ left: run ? '100%' : '0%', transition: still ? 'none' : `left 1000ms ${t.value}` }} />
             </div>
             <figcaption>
-              <CopyBtn value={t.name.slice(2)} />
+              <CopyBtn value={tokenName(t.name)} />
               <span className="mono fd-sub">{t.value}</span>
               <span>{t.description}</span>
               <span className="fd-sub">역할 {rolesFor(t).join(' · ')}</span>
@@ -406,7 +405,7 @@ export function MotionPage() {
         rows={must.map((r) => (
           <tr key={r.id}>
             <td className="nowrap">
-              <code className="rid">{r.id}</code>
+              <RuleCode id={r.id} />
             </td>
             <td>{r.text}</td>
             <td className="nowrap">{SOURCE[r.source]}</td>

@@ -5,11 +5,11 @@ import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { fileOf, liveComponent, repoSource } from '../live';
-import { Editable, Head, Table, TextEditToggle, TextScope, propKey, textKey } from '../ui';
+import { CodeBlock, CopyBtn, Editable, Head, Table, TextEditToggle, TextScope, propKey, textKey, tokenName } from '../ui';
 import specs from '../../../tokens/ds/component-specs.json';
 import { AiSummary } from './AiSummary';
 import { Preview } from './PortalCompPage';
-import { CodeBlock, GuideIntro, PolicySection } from './ComponentPage';
+import { GuideIntro, PolicySection } from './ComponentPage';
 import { CompChecks, CompRules, CompUsage, applyGuide } from './compPortal';
 
 type Spec = { colors?: Record<string, Record<string, Record<string, Record<string, string>>>>; sizeTokens?: Record<string, Record<string, Record<string, string>>>; common?: Record<string, Record<string, string>>; textStyles?: Record<string, { size?: string | null; target: string; style: string }> };
@@ -169,7 +169,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
             <td className="mono">{p.name}</td>
             <td>{p.type}</td>
             <td className="mono">{JSON.stringify(p.default)}</td>
-            <td>{p.options ? p.options.join(' · ') : '-'}</td>
+            <td>{p.options ? <span className="pt-opts">{p.options.map((o) => <code key={o}>{o}</code>)}</span> : '-'}</td>
           </tr>
         ))}
       />
@@ -209,7 +209,9 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
                 <td className="nowrap">{r.where}</td>
                 <td className="mono">{r.target}</td>
                 <td className="mono">{r.prop}</td>
-                <td className="mono">{r.v.replace(/^var\(|\)$/g, '')}</td>
+                <td>
+                  <CopyBtn value={tokenName(r.v)} />
+                </td>
               </tr>
             ))}
           />

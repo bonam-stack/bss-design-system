@@ -1,5 +1,8 @@
 {
   "c-grid-header": {
+    "design": [
+      "Leading·Trailing Space (Optional)"
+    ],
     "rows": [
       {
         "num": "1",
@@ -20,11 +23,6 @@
         "num": "1-3",
         "title": "정보 버튼 · Info Button (Optional)",
         "body": "<상태/조건>\n- 줄임말 · 업무 용어나 값을 센 기준처럼 제목만으로 뜻이 전달되지 않는 열이면 → 제목 바로 오른쪽에 아이콘이 있는 버튼을 둔다.\n- 꼭 읽어야 하는 내용은 툴팁에만 두지 않는다. UI-COMP-TABLE-12\n<인터랙션>\n- (이벤트) : 버튼 클릭 · Enter · Space\n- (액션) : 설명 열기 요청\n- (대상/값) : 툴팁은 쓰는 화면이 버튼 옆에 연다."
-      },
-      {
-        "num": "1-4",
-        "title": "앞 · 뒤 여백 · Leading·Trailing Space (Optional)",
-        "body": "<상태/조건>\n- 표의 첫 열 앞 · 마지막 열 뒤에 여백을 더해 표 가장자리와 띄우며, 같은 열의 셀 여백과 맞춘다."
       }
     ]
   }

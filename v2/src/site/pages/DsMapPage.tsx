@@ -6,7 +6,7 @@
 // 미리보기 · 이름 · 대신 코드 · '전체 보기'를 누르면 페이지를 떠나지 않고 빠른 보기(DS Modal)로 본다. 문서로는 '문서 열기'로만 간다
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { Head, copy as copyText, download } from '../ui';
+import { CodeBlock, CopyButton, Head, SaveButton } from '../ui';
 import { catalog, components } from '../data';
 import { pascal, repoComponent, sampleFor } from '../live';
 import { Boundary } from './ComponentPage';
@@ -234,11 +234,7 @@ function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; o
                 <dt>DS라이브러리</dt>
                 <dd>
                   {r.ds.exists ? <b>있음</b> : <span className="sbm-no">없음</span>}
-                  {r.ds.figmaKey ? (
-                    <button type="button" className="sbm-key" title={`Figma 컴포넌트 키 ${r.ds.figmaKey} · 눌러서 복사`} onClick={(e) => copyText(r.ds.figmaKey!, e.currentTarget)}>
-                      Figma 키 복사
-                    </button>
-                  ) : null}
+                  {r.ds.figmaKey ? <CopyButton label="Figma 키 복사" text={r.ds.figmaKey} title={`Figma 컴포넌트 키 ${r.ds.figmaKey}`} /> : null}
                 </dd>
               </div>
               <div>
@@ -255,13 +251,7 @@ function QuickView({ r, ready, onPick, onClose }: { r: MapRow; ready: boolean; o
             </dl>
           </div>
           <div className="sbm-pop-ai">
-            <p className="sbm-pop-ai-t">
-              AI 설명글
-              <button type="button" className="btn2 sm" disabled={!ready} onClick={(e) => copyText(`${AI_BASE}\n\n${aiText(r)}`, e.currentTarget)}>
-                복사
-              </button>
-            </p>
-            <pre>{ready ? aiText(r) : '불러오는 중…'}</pre>
+            <CodeBlock label="AI 설명글" text={ready ? aiText(r) : '불러오는 중…'} copyText={ready ? `${AI_BASE}\n\n${aiText(r)}` : ''} disabled={!ready} />
           </div>
         </div>
       }
@@ -280,7 +270,7 @@ const groupLabel = (g: string) => (g === '블록' ? 'DS에 있는 블록' : g.re
 const FILTER: Record<Filter, string> = { all: '전체', both: 'DS · SB 모두 있음', ds: 'DS에만 있음', sb: 'SB에만 있음' };
 
 /** 'AI 설명글 .md 받기' 파일 이름: bss-ds-sb-map-<종류>[-<거르기>]-<날짜>.md */
-const mdFile = (kind: Kind, f: Filter) => `bss-ds-sb-map-${kind === 'comp' ? 'components' : 'blocks'}${f === 'all' ? '' : `-${f}`}-${new Date().toISOString().slice(0, 10)}.md`;
+const mdFile = (kind: Kind, f: Filter) => `bss-ds-sb-map-${kind === 'comp' ? 'components' : 'blocks'}${f === 'all' ? '' : `-${f}`}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })}.md`; // 날짜는 KST
 
 /** 지금 탭 · 거르기의 줄을 마크다운 한 파일로: 머리(출처 · 받은 날 · 읽는 법) → 묶음(##) → 줄마다 AI 설명글(###) */
 function mapMarkdown(rows: MapRow[], kind: Kind, f: Filter) {
@@ -343,12 +333,8 @@ function MissingTable() {
           ))}
         </span>
         <span className="sbm-actions">
-          <button type="button" className="btn2 sm" title="지금 거른 줄을 .md 파일 하나로 받습니다" onClick={() => download(`bss-ds-missing${f === 'all' ? '' : `-${f}`}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })}.md`, missMd(list), 'text/markdown')}>
-            목록 .md 받기
-          </button>
-          <button type="button" className="btn2 sm" title="엑셀에 붙여 넣을 수 있게 복사합니다" onClick={(e) => copyText(missTsv(list), e.currentTarget)}>
-            표 복사
-          </button>
+          <SaveButton label="목록 .md 받기" title="지금 거른 줄을 .md 파일 하나로 받습니다" file={() => `bss-ds-missing${f === 'all' ? '' : `-${f}`}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })}.md`} text={() => missMd(list)} type="text/markdown" />
+          <CopyButton label="표 복사" title="엑셀에 붙여 넣을 수 있게 복사합니다" text={() => missTsv(list)} />
         </span>
       </div>
       <div className="sbm-scroll">
@@ -487,12 +473,8 @@ export function DsMapPage() {
           {chip('sb', 'SB에만 있음')}
         </span>
         <span className="sbm-actions">
-          <button type="button" className="btn2 sm" disabled={!secs} title="지금 탭에서 거른 줄의 AI 설명글을 .md 파일 하나로 받습니다" onClick={() => download(mdFile(kind, f), mapMarkdown(shown, kind, f), 'text/markdown')}>
-            AI 설명글 .md 받기
-          </button>
-          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(JSON.stringify(shown, null, 2), e.currentTarget)}>
-            JSON 복사
-          </button>
+          <SaveButton label="AI 설명글 .md 받기" disabled={!secs} title="지금 탭에서 거른 줄의 AI 설명글을 .md 파일 하나로 받습니다" file={() => mdFile(kind, f)} text={() => mapMarkdown(shown, kind, f)} type="text/markdown" />
+          <CopyButton label="JSON 복사" disabled={!secs} title="지금 탭에서 거른 줄을 JSON으로 복사합니다" text={() => JSON.stringify(shown, null, 2)} />
         </span>
       </div>
       {!shown.length ? (
@@ -564,9 +546,7 @@ export function DsMapPage() {
                       <td className="sbm-lib">
                         {r.ds.exists ? <b className="sbm-has on">있음</b> : <span className="sbm-has">없음</span>}
                         {r.ds.figmaKey ? (
-                          <button type="button" className="sbm-key" title={`Figma 컴포넌트 키 ${r.ds.figmaKey} · 눌러서 복사`} onClick={(e) => copyText(r.ds.figmaKey!, e.currentTarget)}>
-                            Figma 키 복사
-                          </button>
+                          <CopyButton label="Figma 키 복사" name={`${r.name} Figma 키 복사`} text={r.ds.figmaKey} title={`Figma 컴포넌트 키 ${r.ds.figmaKey}`} />
                         ) : r.ds.exists && r.kind === 'comp' ? (
                           <span className="sbm-empty">Figma 키 없음</span>
                         ) : null}
@@ -579,15 +559,15 @@ export function DsMapPage() {
                         <Usage r={r} onPick={pick} compact />
                       </td>
                       <td className="sbm-ai">
-                        <pre>{secs ? text : '불러오는 중…'}</pre>
-                        <span className="sbm-aiacts">
-                          <button type="button" className="btn2 sm" onClick={() => setPop(r.code)}>
-                            전체 보기
-                          </button>
-                          <button type="button" className="btn2 sm" disabled={!secs} onClick={(e) => copyText(`${AI_BASE}\n\n${text}`, e.currentTarget)}>
-                            복사
-                          </button>
-                        </span>
+                        <CodeBlock
+                          label={`${r.name} AI 설명글`}
+                          hideLabel
+                          clamp
+                          text={secs ? text : '불러오는 중…'}
+                          copyText={secs ? `${AI_BASE}\n\n${text}` : ''}
+                          disabled={!secs}
+                          actions={<Button type="square" appearance="base" size="small" label="전체 보기" aria-label={`${r.name} AI 설명글 전체 보기`} onClick={() => setPop(r.code)} />}
+                        />
                       </td>
                     </tr>
                   );

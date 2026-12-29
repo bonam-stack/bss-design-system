@@ -119,7 +119,7 @@ function Body({ text, inline }: { text: string; inline: Inline }) {
     t.split(/(`[^`]+`)/).flatMap((seg, i) =>
       seg.startsWith('`')
         ? inline(seg).map((n, j) => <Fragment key={`${i}-${j}`}>{n}</Fragment>)
-        : seg.split(PROP).map((x, j) => (j % 2 ? <code key={`${i}-${j}`} className="sbp-prop">{x}</code> : <Fragment key={`${i}-${j}`}>{inline(x)}</Fragment>)),
+        : seg.split(PROP).map((x, j) => (j % 2 ? <code key={`${i}-${j}`}>{x}</code> : <Fragment key={`${i}-${j}`}>{inline(x)}</Fragment>)),
     );
   const out: ReactNode[] = [];
   const impl: string[] = [];

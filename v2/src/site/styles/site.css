@@ -27,7 +27,9 @@
   --toast-bg: #1c1f23;
   --toast-fg: #ffffff;
   --font: 'Pretendard', 'Pretendard Variable', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* 코드 · 식별자 글자도 Pretendard(스튜디오 7-2 · PAGE_RULES §8). 고정폭은 코드 블록 상자 · 코드 편집 칸만 --code-font (Y-157) */
+  --mono: var(--font-family-pretendard);
+  --code-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --sidebar-w: 232px;
   --topbar-h: 56px;
 }
@@ -51,7 +53,7 @@ body::before {
 button, input { font: inherit; color: inherit; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.mono { font-family: var(--mono); }
 h1, h2, h3 { text-wrap: balance; line-height: 1.3; }
 
 /* ---------- top bar ---------- */
@@ -133,12 +135,6 @@ button.chip[aria-pressed='true'] { background: var(--accent); color: var(--on-ac
   font-size: 14px; color: var(--fg); text-decoration: none; cursor: pointer;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
-.copy {
-  padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
-  font-family: var(--mono); font-size: 12px; color: inherit; overflow-wrap: anywhere;
-  text-decoration: underline dotted; text-underline-offset: 3px;
-}
-.copy:hover { color: var(--accent); }
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -249,12 +245,6 @@ label.ctl:has(textarea) { grid-template-columns: minmax(0, 1fr); }
 }
 .seg button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sb-code { display: block; padding: 16px; }
-.code-head { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 8px; font-size: 13px; font-weight: 600; }
-.code-head .btn { height: 28px; font-size: 12px; }
-.sb-code pre {
-  margin: 0 0 16px; max-height: 360px; overflow: auto; padding: 14px; border-radius: 8px;
-  background: var(--bg-subtle); font: 12px/1.6 var(--mono); white-space: pre;
-}
 
 .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--case-w, 150px)), 1fr)); gap: 10px; }
 .case {
@@ -401,7 +391,6 @@ table.data.gd-table td { vertical-align: middle; }
 .gd-gap span { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700; line-height: 12px; color: #EF5533; }
 .gd-radius span { padding: 1px 5px; border-radius: 3px; background: #1A1A1A; color: #fff; font-size: 10px; font-weight: 700; line-height: 12px; }
 .gd-spec-table { margin-top: 12px; }
-.gd-token { margin-left: 4px; font-family: var(--mono); font-size: 11px; color: var(--fg-muted); }
 .gd-notes { margin: 14px 0 0; padding-left: 18px; font-size: 13px; color: var(--fg-muted); }
 @media (max-width: 720px) {
   .gd-zoom { zoom: 2; }

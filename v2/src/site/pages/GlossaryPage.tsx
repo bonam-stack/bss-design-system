@@ -52,7 +52,11 @@ export function GlossaryPage() {
                       </td>
                       <td>
                         {t.en}
-                        {t.abbr ? <code className="gx-sub">{t.abbr}</code> : null}
+                        {t.abbr ? (
+                          <span className="gx-sub">
+                            <code>{t.abbr}</code>
+                          </span>
+                        ) : null}
                       </td>
                       <td dangerouslySetInnerHTML={{ __html: inline(t.meaning) }} />
                       <td>

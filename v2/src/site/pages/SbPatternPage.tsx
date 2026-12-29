@@ -2,11 +2,10 @@
 // 미리보기 = DS 컴포넌트로 다시 그린 것(src/site/sbp/previews), DS라이브러리 연결 = 바탕 블록 · 쓰는 컴포넌트, 스펙 = Storyboard 원문.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Check, CodeLink, CopyBtn, FigmaOpen, Head, joinNodes } from '../ui';
+import { Check, CodeLink, CopyBtn, CopyButton, FigmaOpen, Head, joinNodes } from '../ui';
 import * as P from '../portal/store';
 import { MISS_LEVEL, descText, dsCode, loadDescriptions, loadSections, sbBase, sbBlockType, sbDiff, sbMissing, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbDescRow, SbDiffRef, SbPattern, SbSection } from '../sbp/data';
-import { copy as copyText } from '../ui';
 import { PREVIEWS } from '../sbp/previews';
 import { MasterInfo, MasterProps, layerIdsOf, loadMastersOf, masterPropRows, masterUrl, mastersOf } from '../sbp/master';
 import type { MasterData } from '../sbp/master';
@@ -956,9 +955,6 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {},
   });
   useEffect(() => setSel(null), [id]);
   if (rows === null) return null;
-  const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (rows) copyText(descText(rows), e.currentTarget.closest('aside'));
-  };
   return (
     <>
       {/* 디스크립션 열기: 화면 오른쪽 아래에 떠 있는 버튼 (창이 열리면 숨김, 닫기는 창 머리의 X) */}
@@ -985,7 +981,7 @@ export function SbDescription({ id, nums = false, setNums, setActive = () => {},
         >
           <b className="sbp-drawer-t">디스크립션</b>
           {/* 머리 오른쪽: 복사 · 오른쪽 고정(핀 토글, 시안 7-2 B-14) — DS Button iconPlain large(칸 20) · 닫기 ✕ — iconPlain medium(16, 떠 있는 창 ✕ 규칙서 Y-452 ②) */}
-          <Button type="iconPlain" size="large" icon="line/copy" label="디스크립션 복사" title="디스크립션 복사" onClick={copy} disabled={!rows} />
+          <CopyButton icon name="디스크립션 복사" text={() => (rows ? descText(rows) : '')} from={() => box.current} disabled={!rows} />
           <button type="button" className={`sbp-pin${dock ? ' on' : ''}`} aria-pressed={dock} aria-label="오른쪽에 고정" title={dock ? '끄면 떠 있는 창으로 바뀌어 끌어 옮길 수 있음' : '켜면 화면 오른쪽에 붙여 고정'} onClick={() => setDock(!dock)}>
             <svg data-pi="draft/pin" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M6 2.5h4M6.8 2.5v3.7L4.8 8.6v1h6.4v-1L9.2 6.2V2.5M8 9.6v3.9" />

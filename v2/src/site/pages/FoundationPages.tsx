@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import variables from '../../../tokens/variables.json';
-import { CopyBtn, Head, Table } from '../ui';
+import { CopyBtn, Head, Table, tokenName } from '../ui';
 import * as P from '../portal/store';
 import { takeSearch } from '../nav';
 import { usePortal } from '../portal/ctx';
@@ -82,7 +82,7 @@ export function ColorPage() {
                       {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
                     </td>
                     <td>
-                      <CopyBtn value={t.name.slice(2)} />
+                      <CopyBtn value={tokenName(t.name)} />
                     </td>
                     <td className="mono">{t.value || '—'}</td>
                     <td className="mono">{t.ref ? t.ref.replace(/^--color-/, '') : '—'}</td>
@@ -187,7 +187,7 @@ export function TypographyPage() {
       <div className="fd-chips">
         {TOKENS.filter((t) => t.collection === 'Primitive' && t.name.startsWith('--font-')).map((t) => (
           <span key={t.name} className="fd-chip" title={t.description}>
-            <CopyBtn value={t.name.slice(2)} /> <b className="mono">{t.value}</b>
+            <CopyBtn value={tokenName(t.name)} /> <b className="mono">{t.value}</b>
           </span>
         ))}
       </div>
@@ -295,7 +295,7 @@ export function TokenTable({ list, by, uses, onPick }: { list: Token[]; by: Map<
       rows={list.map((t) => (
         <tr key={t.name} id={`tok-${t.name.slice(2)}`}>
           <td>
-            <CopyBtn value={t.name.slice(2)} />
+            <CopyBtn value={tokenName(t.name)} />
             <span className="fd-sub mono">{t.figma}</span>
           </td>
           <td className={t.type === 'MOTION' ? 'mono' : 'mono nowrap'}>
@@ -500,7 +500,7 @@ function ScaleTable({ kind, list, semantic }: { kind: Kind; list: Token[]; seman
             <Visual kind={kind} v={t.value} />
           </td>
           <td>
-            <CopyBtn value={t.name.slice(2)} />
+            <CopyBtn value={tokenName(t.name)} />
             {t.description && !t.derived ? <span className="fd-sub">{t.description}</span> : null}
             {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
           </td>
@@ -579,7 +579,7 @@ export function ScalePage({ id }: { id: keyof typeof SCALES }) {
                   .map((t) => (
                     <span key={t.name} className="fd-chip fd-lt" title={t.description}>
                       <i className="fd-shadow-demo" style={{ boxShadow: g === 'blur' ? `0 2px ${t.value} rgba(0,0,0,.18)` : g === 'offsetY' ? `0 ${t.value} 6px rgba(0,0,0,.18)` : undefined }} />
-                      <CopyBtn value={t.name.slice(2)} /> <b className="mono">{t.value}</b>
+                      <CopyBtn value={tokenName(t.name)} /> <b className="mono">{t.value}</b>
                     </span>
                   ))}
               </div>
@@ -589,7 +589,7 @@ export function ScalePage({ id }: { id: keyof typeof SCALES }) {
           <div className="fd-chips">
             {shadowColors.map((t) => (
               <span key={t.name} className="fd-chip" title={t.description}>
-                <Swatch value={t.value} /> <CopyBtn value={t.name.slice(2)} /> <b className="mono">{t.value || '값 없음'}</b>
+                <Swatch value={t.value} /> <CopyBtn value={tokenName(t.name)} /> <b className="mono">{t.value || '값 없음'}</b>
               </span>
             ))}
           </div>

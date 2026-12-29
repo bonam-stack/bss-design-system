@@ -178,6 +178,7 @@ export function App() {
     page = <SbPatternPage key={route} p={sbPattern(route)!} />;
     withUpdated = true;
   }
+  // #compare-<key>: React ↔ Figma 픽셀 비교 화면. 12-29 사용자 '이후에는 필요 없을 것 같다'로 화면 링크는 모두 뺐고, 전체 검사(figma-compare · codegen · pages)만 이 주소를 연다
   else if (route.startsWith('compare-') && componentByKey(route.slice(8))) page = <ComparePage sc={withPublished(componentByKey(route.slice(8)))!} />;
   else if (pattern) {
     page = <PatternPage key={pattern.key} p={pattern} />;

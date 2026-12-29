@@ -2,7 +2,7 @@
 // 놓이는 섹션(거버넌스 · UX 가이드라인 · Components)은 문서마다 정해져 있다.
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Head } from '../ui';
+import { Head, RuleCode } from '../ui';
 import { guideDoc, guideRoute, guideSource, inline, loadGuideDoc, shownDoc, guideRules } from '../guide';
 import type { Block, GuideDoc, Place } from '../guide';
 import { EXAMPLES } from '../examples';
@@ -156,7 +156,7 @@ export function GuideBody({ d, level = 2 }: { d: GuideDoc; level?: 2 | 3 }) {
                     <ul>
                       {d.do.map((t, i) => (
                         <li key={i}>
-                          {ruleIdOf(d.id, '권장', i) ? <code className="rid">{ruleIdOf(d.id, '권장', i)}</code> : null} <Html text={t} />
+                          {ruleIdOf(d.id, '권장', i) ? <RuleCode id={ruleIdOf(d.id, '권장', i)!} /> : null} <Html text={t} />
                         </li>
                       ))}
                     </ul>
@@ -168,7 +168,7 @@ export function GuideBody({ d, level = 2 }: { d: GuideDoc; level?: 2 | 3 }) {
                     <ul>
                       {d.dont.map((t, i) => (
                         <li key={i}>
-                          {ruleIdOf(d.id, '금지', i) ? <code className="rid">{ruleIdOf(d.id, '금지', i)}</code> : null} <Html text={t} />
+                          {ruleIdOf(d.id, '금지', i) ? <RuleCode id={ruleIdOf(d.id, '금지', i)!} /> : null} <Html text={t} />
                         </li>
                       ))}
                     </ul>

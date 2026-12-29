@@ -6,6 +6,7 @@ import data from '../../../catalog/ds-policy-check.json';
 import { Badge, Button } from '../../ds';
 import { guideDoc, guideRoute, guideRules } from '../guide';
 import * as P from '../portal/store';
+import { RuleCode } from '../ui';
 
 export interface PdRef {
   /** 지금 동작: fact(글) · code(v2/src/ds 아래 파일) · comp(component.json + guide.json) / 정책: policy(UX-<KEY>-NN) · rule(UX 패턴 가이드 권장 · 금지 판정 코드) · ux(가이드 문서) */
@@ -83,13 +84,13 @@ function RefSrc({ r, k }: { r: PdRef; k: string }) {
     if (owner === k)
       return (
         <>
-          <button type="button" className="lnk mono" onClick={() => goTo(`pol-${code}`)}>{code}</button> 이 컴포넌트 정책
+          <RuleCode id={code} onClick={() => goTo(`pol-${code}`)} title="03 Guidelines의 이 정책 줄로" /> 이 컴포넌트 정책
         </>
       );
     const it = P.item(`c-${owner}`);
     return (
       <>
-        <span className="mono">{code}</span> {it ? <a href={`#${it.code}`}>{it.name}</a> : owner} 정책
+        <RuleCode id={code} /> {it ? <a href={`#${it.code}`}>{it.name}</a> : owner} 정책
       </>
     );
   }
@@ -97,7 +98,7 @@ function RefSrc({ r, k }: { r: PdRef; k: string }) {
   const g = guideDoc(doc);
   return (
     <>
-      {r.kind === 'rule' ? <span className="mono">{code} </span> : null}
+      {r.kind === 'rule' ? <><RuleCode id={code} />{' '}</> : null}
       {g ? <a href={`#${guideRoute(doc)}`}>{g.title}</a> : doc} · UX 패턴 가이드
     </>
   );
@@ -108,7 +109,7 @@ function Refs({ list, k }: { list: PdRef[]; k: string }) {
     <ul className="sbd-refs">
       {list.map((r, i) => (
         <li key={i}>
-          {r.kind === 'fact' ? <span>{r.text}</span> : r.kind === 'code' ? <code className="pd-code">{r.quote}</code> : <q>{r.quote}</q>}
+          {r.kind === 'fact' ? <span>{r.text}</span> : r.kind === 'code' ? <code>{r.quote}</code> : <q>{r.quote}</q>}
           {r.kind === 'fact' ? null : (
             <span className="sbd-src">
               <RefSrc r={r} k={k} />

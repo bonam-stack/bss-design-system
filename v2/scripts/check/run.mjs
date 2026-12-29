@@ -9,6 +9,7 @@ import sbcheck from './sbcheck.mjs';
 import sbnods from './sbnods.mjs';
 import dsdesc from './dsdesc.mjs';
 import dspolicy from './dspolicy.mjs';
+import sitecode from './sitecode.mjs';
 import pages from './pages.mjs';
 import dark from './dark.mjs';
 import figmaCompare from './figma-compare.mjs';
@@ -25,6 +26,7 @@ fails += sbcheck();
 fails += sbnods();
 fails += dsdesc();
 fails += dspolicy();
+fails += sitecode();
 if (!fast) {
   const site = await serve();
   const b = await browser();

@@ -1,10 +1,10 @@
 // 아이콘: Figma ❖ Icon(2409:27235)의 마스터 컴포넌트 · 제작 사이즈(IconSlot · ColorIconSlot). 검색 · 크기별 보기 · SVG 복사.
 // 아이콘을 누르면 DS Modal(정보 한 덩어리 창 576, M-10 ②)로 크기별 보기 · 코드 · 출처를 보인다. 닫으면 누른 타일로 초점이 돌아간다.
 import { useState } from 'react';
-import { Button, Modal, tok } from '../../ds';
+import { Modal, tok } from '../../ds';
 import { icons } from '../data';
 import type { IconEntry } from '../data';
-import { CopyBtn, Head, copy, figmaUrl } from '../ui';
+import { CopyBtn, CopyButton, Head, figmaUrl } from '../ui';
 import { repoSources } from '../live';
 import * as P from '../portal/store';
 import { takeSearch } from '../nav';
@@ -128,7 +128,7 @@ export function IconsPage() {
               <tr key={size}>
                 <td className="slot-px">{size}px</td>
                 <td>
-                  <code>{icons.slots[0]?.sizes.find((x) => x.size === size)?.token}</code>
+                  <CopyBtn value={icons.slots[0]?.sizes.find((x) => x.size === size)?.token || ''} />
                 </td>
                 {icons.slots.map((sl) => {
                   const sample = icons.icons.find((i) => sl.styles.includes(i.style) && i.svg);
@@ -136,7 +136,7 @@ export function IconsPage() {
                   return (
                     <td key={sl.name} className={`slot-ex${sample?.onDark ? ' on-dark' : ''}`}>
                       {x ? <span className="isz-box" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: sized(sample?.svg || '', size) }} /> : '-'}
-                      {x && x.token !== icons.slots[0]?.sizes.find((y) => y.size === size)?.token ? <code>{x.token}</code> : null}
+                      {x && x.token !== icons.slots[0]?.sizes.find((y) => y.size === size)?.token ? <CopyBtn value={x.token} /> : null}
                     </td>
                   );
                 })}
@@ -219,8 +219,8 @@ export function IconsPage() {
           }
           trailingActions={
             <>
-              <Button appearance="secondary" size="large" label="SVG 복사" onClick={() => copy(current.svg || '')} />
-              <Button appearance="secondary" size="large" label="이름 복사" onClick={() => copy(current.name)} />
+              <CopyButton size="large" label="SVG 복사" text={current.svg || ''} disabled={!current.svg} />
+              <CopyButton size="large" label="이름 복사" title={`아이콘 이름 ${codeName(current)} (코드의 name 값)`} text={codeName(current)} />
             </>
           }
         />

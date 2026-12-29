@@ -11,12 +11,11 @@ import { usePortal } from '../portal/ctx';
 import type { ComponentData, Layer, PropValues } from '../../ds/figma/types';
 import { analyze, defaultSelection, defaultValues, findVariant, fixSelection, optionsFor, propPlaces, propsFor, usedProps, variantOf } from '../../ds/figma/variants';
 import { isRenderable } from '../../ds/figma/tree';
-import { FigmaView } from '../../ds/figma/FigmaView';
 import { compile, fileOf, fixSlot, liveComponent, repoSource, sampleFor, slotDefaults, slotProps } from '../live';
 import { editWithChat, getApiKey, setApiKey } from '../codechat';
 import type { ChatTurn } from '../codechat';
 import type { LiveComponent, Meta, SlotMeta, SlotValue } from '../live';
-import { CopyBtn, DraftBox, FlagChip, EditBtn, Editable, TextEditToggle, TextScope, TocInline, UxRef, copy, figmaUrl, propKey, textKey, Crumb, CodeLink, human, Table } from '../ui';
+import { CodeBlock, CopyBtn, DraftBox, FlagChip, EditBtn, Editable, RuleCode, TextEditToggle, TextScope, TocInline, UxRef, figmaUrl, tokenName, propKey, textKey, Crumb, CodeLink, human, Table } from '../ui';
 import { MotionDemo } from '../motionDemos';
 import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
@@ -175,7 +174,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   const [texts, setTexts] = useState<Record<string, string>>(() => ({ ...live.meta.texts, ...live.meta.icons }));
   const [slotV, setSlotV] = useState<Record<string, SlotValue>>(() => slotDefaults(live.meta.slot));
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
-  const [compare, setCompare] = useState(false);
   const sbRef = useRef<HTMLElement>(null);
   const update = (next: Sel) => setSel(fixSelection(base, next));
   // 함께 보는 컴포넌트에서 넘어왔으면 미리보기를 고르기 전 높이에 다시 놓는다
@@ -200,6 +198,9 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   // 정책과 다른 점 목록의 번호 단추에 보일 부품 이름 (디스크립션 행 제목)
   const descRows = useDescRows(descId || '');
   const descTitles = useMemo(() => Object.fromEntries((descRows || []).map((r) => [r.num, r.title])), [descRows]);
+  // Anatomy 부품 → 디스크립션 번호 (제목 끝 ' · <부품 이름>'). 디스크립션은 기능 · 정책이 있는 부품만 번호를 받고(design 부품은 빠짐),
+  // 그래서 Anatomy 차례(n)와 디스크립션 번호(1-k)가 다를 수 있다. 줄이 없는 부품 = 디자인 요소 → 번호 단추를 누를 수 없다
+  const descNums = useMemo(() => (descId ? Object.fromEntries((descRows || []).filter((r) => r.num !== '1').map((r) => [r.title.split(' · ').pop()!, r.num])) : null), [descId, descRows]);
   const onSel = (v: string) => a.selectProp && update({ ...sel, [a.selectProp.name]: v });
 
   const saveDraft = () =>
@@ -240,27 +241,15 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                   {t === 'preview' ? '미리보기' : '코드'}
                 </button>
               ))}
-              <label className="sb-compare">
-                <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> Figma 원본과 나란히
-              </label>
             </div>
             {tab === 'preview' ? (
               <div className="sb-body">
-                <ZoomCanvas bare className={compare ? 'sb-canvas--compare' : ''}>
+                <ZoomCanvas bare>
                   <figure className="sb-fig">
-                    {compare ? <figcaption>React{editing ? ' · 편집 중' : published ? ' · 게시된 코드' : ''}</figcaption> : null}
                     <div className="sb-stage">
                       <Render sel={sel} values={values} texts={texts} extra={{ onSelectionChange: onSel, ...slotProps(live.meta.slot, slotV) }} />
                     </div>
                   </figure>
-                  {compare ? (
-                    <figure className="sb-fig">
-                      <figcaption>Figma 원본</figcaption>
-                      <div className="sb-stage" {...{ inert: '' }}>
-                        <FigmaView data={base} icons={sc.icons} selection={sel} values={values} />
-                      </div>
-                    </figure>
-                  ) : null}
                 </ZoomCanvas>
                 <Controls c={base} icons={live.meta.icons} defaults={live.meta.texts} sel={sel} values={values} texts={texts} onSel={update} onValues={setValues} onTexts={setTexts} slot={live.meta.slot} slotV={slotV} onSlot={(v) => setSlotV(fixSlot(live.meta.slot, v))} />
               </div>
@@ -282,9 +271,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
               </div>
               <div className="row">
                 <EditBtn k={`code:${key}`} label="AI로 코드 고치기" />
-                <a className="lnk" href={`#compare-${key}`}>
-                  모든 변형 Figma와 비교
-                </a>
               </div>
               {editing ? (
                 <CodeChat
@@ -295,11 +281,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                   onSave={saveDraft}
                   onReset={() => setDraftSrc(current)}
                   onRepo={published ? () => setDraftSrc(repo) : undefined}
-                  onCompare={() => {
-                    setCompare(true);
-                    setTab('preview');
-                    sbRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-                  }}
                 />
               ) : null}
             </section>
@@ -319,7 +300,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
         {g?.anatomy ? (
           <>
             <h2 className="sec-n">Anatomy</h2>
-            <AnatomySection sc={sc} an={g.anatomy} desc={!!descId} />
+            <AnatomySection sc={sc} an={g.anatomy} descNums={descNums} />
           </>
         ) : null}
         <h2 className="sec-n">Properties</h2>
@@ -403,35 +384,8 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   );
 }
 
-export function CodeBlock({ label, text }: { label: string; text: string }) {
-  // 넘쳐서 스크롤되면 Tab으로 갈 수 있게 (키보드로 스크롤 · 포커스를 가두는 창이 이 상자를 알게)
-  const pre = useRef<HTMLPreElement>(null);
-  const [scrolls, setScrolls] = useState(false);
-  useLayoutEffect(() => {
-    const el = pre.current;
-    if (!el) return;
-    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
-    check();
-    if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [text]);
-  return (
-    <>
-      <div className="code-head">
-        <span>{label}</span>
-        <button className="btn" onClick={(e) => copy(text, e.currentTarget.parentElement!.nextElementSibling)}>
-          복사
-        </button>
-      </div>
-      <pre ref={pre} tabIndex={scrolls ? 0 : undefined} aria-label={scrolls ? `${label} 코드` : undefined}>{text}</pre>
-    </>
-  );
-}
-
 /** AI 채팅으로 코드 고치기: 말로 요청하면 Claude가 파일을 고쳐 미리보기에 바로 반영한다. 코드를 직접 보고 고칠 수도 있다 */
-export function CodeChat(p: { name: string; value: string; onChange: (v: string) => void; error?: string; onSave: () => void; onReset: () => void; onRepo?: () => void; onCompare?: () => void; hint?: string }) {
+export function CodeChat(p: { name: string; value: string; onChange: (v: string) => void; error?: string; onSave: () => void; onReset: () => void; onRepo?: () => void; hint?: string }) {
   const [turns, setTurns] = useState<(ChatTurn & { mode?: string; failed?: boolean })[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -540,11 +494,6 @@ export function CodeChat(p: { name: string; value: string; onChange: (v: string)
             <button className="btn2 primary sm" disabled={!!p.error} onClick={p.onSave}>
               초안 저장
             </button>
-            {p.onCompare ? (
-              <button className="btn2 sm" onClick={p.onCompare}>
-                Figma 원본과 비교
-              </button>
-            ) : null}
             <button className="btn2 sm" onClick={p.onReset}>
               고친 것 되돌리기
             </button>
@@ -561,7 +510,7 @@ export function CodeChat(p: { name: string; value: string; onChange: (v: string)
 }
 
 /** 코드 편집기: 고정폭 글자, Tab은 공백 2칸, 줄 번호 */
-function CodeEditor({ value, onChange, error, onSave, onReset, onRepo, onCompare }: { value: string; onChange: (v: string) => void; error?: string; onSave: () => void; onReset: () => void; onRepo?: () => void; onCompare?: () => void }) {
+function CodeEditor({ value, onChange, error, onSave, onReset, onRepo }: { value: string; onChange: (v: string) => void; error?: string; onSave: () => void; onReset: () => void; onRepo?: () => void }) {
   const ta = useRef<HTMLTextAreaElement>(null);
   const gutter = useRef<HTMLPreElement>(null);
   const lines = value.split('\n').length;
@@ -604,11 +553,6 @@ function CodeEditor({ value, onChange, error, onSave, onReset, onRepo, onCompare
         <button className="btn2 primary sm" disabled={!!error} onClick={onSave}>
           초안 저장 (Ctrl/Cmd+S)
         </button>
-        {onCompare ? (
-          <button className="btn2 sm" onClick={onCompare}>
-            Figma 원본과 비교
-          </button>
-        ) : null}
         <button className="btn2 sm" onClick={onReset}>
           고친 것 되돌리기
         </button>
@@ -871,8 +815,8 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           <tbody>
             {pl.rules.map((r, i) => (
               <tr key={i} id={r.id ? `pol-${r.id}` : undefined}>
-                <td className="mono nowrap">
-                  {r.id || ''}
+                <td className="nowrap">
+                  {r.id ? <RuleCode id={r.id} /> : null}
                   <PolicyMark k={key} code={r.id} />
                 </td>
                 <td className="pt-type">
@@ -893,13 +837,13 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
           {(pl.do || []).length ? (
             <section className="gd-do">
               <h4><Badge type="basic" tone="success" label="Do" /> 이렇게 합니다</h4>
-              <ul>{pl.do!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Do`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
+              <ul>{pl.do!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><RuleCode id={t.id} /><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Do`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}
           {(pl.dont || []).length ? (
             <section className="gd-dont">
               <h4><Badge type="basic" tone="danger" label="Don't" /> 이건 피합니다</h4>
-              <ul>{pl.dont!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><code className="rid">{t.id}</code><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Don't`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
+              <ul>{pl.dont!.map((t, i) => <li key={i} id={typeof t !== 'string' && t.id ? `pol-${t.id}` : undefined}>{typeof t !== 'string' && t.id ? <><RuleCode id={t.id} /><PolicyMark k={key} code={t.id} /> <Editable {...G} path={`policy.${t.id}`} label={`${t.id} Don't`} value={t.text} onSave={setRule(t.id, () => '\u0000')} /></> : itemText(t)}</li>)}</ul>
             </section>
           ) : null}
         </div>
@@ -1159,16 +1103,18 @@ interface Mark {
 }
 
 /** Anatomy 번호: 디스크립션이 있으면 누르면 디스크립션 창이 그 부품 줄(1-n)로 열린다 (SB 블록 그림 번호와 같은 동작) */
-function NumBadge({ n, desc }: { n: number; desc: boolean }) {
-  if (!desc) return <span className="pt-num-badge">{n}</span>;
+/** Anatomy 번호. go = 그 부품의 디스크립션 번호(누르면 디스크립션 창의 그 줄). 디스크립션이 있는데 줄이 없는 부품은 디자인 요소 */
+function NumBadge({ n, go, desc }: { n: number; go?: string; desc: boolean }) {
+  if (!go) return <span className="pt-num-badge" title={desc ? '디자인 요소 · 기능 · 정책이 없어 디스크립션에 번호가 없습니다' : undefined}>{n}</span>;
   return (
-    <button type="button" className="pt-num-badge pt-num-go" title={`디스크립션 1-${n} 보기`} aria-label={`디스크립션 1-${n} 보기`} onClick={() => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: `1-${n}` }))}>
+    <button type="button" className="pt-num-badge pt-num-go" title={`디스크립션 ${go} 보기`} aria-label={`디스크립션 ${go} 보기`} onClick={() => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: go }))}>
       {n}
     </button>
   );
 }
 
-function AnatomySection({ sc, an, desc = false }: { sc: SiteComponent; an: NonNullable<Guide['anatomy']>; desc?: boolean }) {
+function AnatomySection({ sc, an, descNums }: { sc: SiteComponent; an: NonNullable<Guide['anatomy']>; descNums: Record<string, string> | null }) {
+  const desc = !!descNums;
   const c = sc.data;
   const host = useRef<HTMLDivElement>(null);
   // 첫 예시에 없는 요소(예: Text 버튼의 Underline)는 guide.json anatomy.more 예시로 함께 그린다
@@ -1248,7 +1194,7 @@ function AnatomySection({ sc, an, desc = false }: { sc: SiteComponent; an: NonNu
             : { left: `${r.x + r.w / 2}px`, top: `${r.y + r.h}px`, '--len': `${len}px` };
       // 번호 동그라미의 위 · 아래 끝 (그림 범위 계산용)
       const y0 = side === 'top' ? r.y - lenTop - BADGE : side === 'right' ? r.y + r.h / 2 - BADGE / 2 : r.y + r.h + len;
-      out.push({ cls: 'gd-mark gd-badge', side, style, text: <NumBadge n={p.n} desc={desc} />, y0, y1: y0 + BADGE });
+      out.push({ cls: 'gd-mark gd-badge', side, style, text: <NumBadge n={p.n} go={descNums?.[p.name]} desc={desc} />, y0, y1: y0 + BADGE });
     }
     // 그림(예시 + 떠 있는 목록 + 번호)의 위 · 아래 끝 → 위아래 여백을 PAD로 맞춘다
     const hb = host.current.getBoundingClientRect();
@@ -1277,7 +1223,7 @@ function AnatomySection({ sc, an, desc = false }: { sc: SiteComponent; an: NonNu
       last = x;
     }
     setMarks(out);
-  }, [c.key, an, pop, desc]);
+  }, [c.key, an, pop, descNums]);
   return (
     <>
       <h3>
@@ -1297,7 +1243,7 @@ function AnatomySection({ sc, an, desc = false }: { sc: SiteComponent; an: NonNu
       <ol className="pt-parts">
         {an.parts.map((x) => (
           <li key={x.n}>
-            <NumBadge n={x.n} desc={desc} />
+            <NumBadge n={x.n} go={descNums?.[x.name]} desc={desc} />
             <strong>
               <Editable path={`anatomy.${x.layer}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
             </strong>
@@ -1351,7 +1297,7 @@ function SpecSection({ sc, sp }: { sc: SiteComponent; sp: NonNullable<Guide['spe
     const name = node && node.variables && (node.variables[field] || node.variables[`${field}[0]`]);
     return name ? c.tokens.find((t) => t.figma === name) || { figma: name } : null;
   };
-  const Tok = ({ t }: { t: { figma: string } | null }) => (t ? <> <code className="gd-token">{t.figma}</code></> : null);
+  const Tok = ({ t }: { t: { figma: string } | null }) => (t ? <> <span className="mono gd-token">{t.figma}</span></> : null);
   const Flag = ({ have, want }: { have?: number; want?: number }) =>
     want != null && have !== want ? (
       <>
@@ -1460,7 +1406,7 @@ function DevDetails({ c, name }: { c: ComponentData; name: string }) {
         <dd>{c.figma.componentKey ? <CopyBtn value={c.figma.componentKey} /> : '-'}</dd>
         <dt>Figma 페이지</dt>
         <dd>
-          {c.figma.page?.name || '-'} <span className="count mono">{c.figma.page?.nodeId || ''}</span>
+          {c.figma.page?.name || '-'} {c.figma.page?.nodeId ? <CopyBtn value={c.figma.page.nodeId} /> : null}
         </dd>
         <dt>JSON 파일</dt>
         <dd>
@@ -1523,7 +1469,7 @@ function VariantTable({ c }: { c: ComponentData }) {
         변형 <span className="count">{c.variants.length}</span>
       </h3>
       <p className="note">
-        {c.variants.length === total ? `속성 값의 모든 조합(${total}가지)이 Figma에 있습니다.` : `속성 값을 곱하면 ${total}가지지만 Figma에는 실제로 쓰는 ${c.variants.length}가지만 있습니다.`} 노드 ID를 누르면 Figma에서 열리고, 컴포넌트 키를 누르면 복사됩니다.
+        {c.variants.length === total ? `속성 값의 모든 조합(${total}가지)이 Figma에 있습니다.` : `속성 값을 곱하면 ${total}가지지만 Figma에는 실제로 쓰는 ${c.variants.length}가지만 있습니다.`} 노드 ID · 컴포넌트 키를 누르면 복사되고, ↗를 누르면 Figma에서 열립니다.
       </p>
       <div className="filters">
         {vprops.map((p) => {
@@ -1572,8 +1518,10 @@ function VariantTable({ c }: { c: ComponentData }) {
                 ))}
                 <td className="num">{v.size ? `${Math.round(v.size[0])}×${Math.round(v.size[1])}` : ''}</td>
                 <td className="nowrap">
-                  <a className="mono" href={figmaUrl(c.figma.fileKey, v.nodeId)} target="_blank" rel="noopener">
-                    {v.nodeId}
+                  {/* 노드 ID는 어디서나 복사 값(PAGE_RULES §8) · Figma 열기는 옆 ↗ */}
+                  <CopyBtn value={v.nodeId} />{' '}
+                  <a className="lnk" href={figmaUrl(c.figma.fileKey, v.nodeId)} target="_blank" rel="noopener" title="Figma에서 열기" aria-label={`${v.nodeId} Figma에서 열기`}>
+                    ↗
                   </a>
                 </td>
                 <td>
@@ -1602,11 +1550,11 @@ function MotionTokens({ name }: { name: string }) {
       </p>
       <MotionDemo name={name} />
       <Table
-        cols={['CSS 변수', '값', '쓰는 때']}
+        cols={['토큰', '값', '쓰는 때']}
         rows={L.map((t) => (
           <tr key={t.name}>
             <td>
-              <CopyBtn value={`var(${t.name})`} label={t.name} />
+              <CopyBtn value={tokenName(t.name)} />
             </td>
             <td className="mono">{t.value}</td>
             <td>{t.description}</td>
@@ -1626,7 +1574,7 @@ function TokenTables({ c }: { c: ComponentData }) {
         연결된 토큰 <span className="count">{c.tokens.length}</span>
       </h3>
       <p className="note">
-        컴포넌트 안에 바인딩된 Figma 변수입니다. CSS 변수 이름을 누르면 <code>var(--…)</code> 형태로 복사됩니다. 값은 토큰 CSS를 만든 뒤에 연결합니다.
+        컴포넌트 안에 바인딩된 Figma 변수입니다. 토큰 이름을 누르면 복사됩니다(코드에서는 <code>tok('이름')</code>, CSS에서는 <code>var(--이름)</code>). 값은 토큰 CSS를 만든 뒤에 연결합니다.
       </p>
       {collections.map((col) => {
         const list = c.tokens.filter((t) => t.collection === col);
@@ -1640,7 +1588,7 @@ function TokenTables({ c }: { c: ComponentData }) {
                 <thead>
                   <tr>
                     <th>Figma 변수</th>
-                    <th>CSS 변수</th>
+                    <th>토큰</th>
                     <th>타입</th>
                   </tr>
                 </thead>
@@ -1649,7 +1597,7 @@ function TokenTables({ c }: { c: ComponentData }) {
                     <tr key={t.figma}>
                       <td className="mono">{t.figma}</td>
                       <td>
-                        <CopyBtn value={`var(${t.css})`} label={t.css} />
+                        <CopyBtn value={tokenName(t.css)} />
                       </td>
                       <td className="mono">{t.type}</td>
                     </tr>

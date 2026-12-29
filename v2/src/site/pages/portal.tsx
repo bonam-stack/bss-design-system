@@ -566,11 +566,11 @@ function ItemPage({ it }: { it: Item }) {
                     </td>
                     <td>
                       {p.props && Object.keys(p.props).length ? (
-                        Object.entries(p.props).map(([k, v]) => (
-                          <span key={k} className="kv-chip">
-                            <code>{k}</code> {v}
-                          </span>
-                        ))
+                        <span className="pt-opts">
+                          {Object.entries(p.props).map(([k, v]) => (
+                            <code key={k}>{`${k}=${v}`}</code>
+                          ))}
+                        </span>
                       ) : (
                         <span className="muted">기본값</span>
                       )}

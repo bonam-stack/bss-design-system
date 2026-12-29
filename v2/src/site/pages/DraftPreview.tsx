@@ -8,9 +8,8 @@ import * as P from '../portal/store';
 import type { Draft } from '../portal/store';
 import { compile, pascal, repoSource } from '../live';
 import { componentByKey } from '../data';
-import { BumpTag } from '../ui';
+import { BumpTag, CodeBlock } from '../ui';
 import { Preview } from './PortalCompPage';
-import { CodeBlock } from './ComponentPage';
 
 /** 이 초안을 페이지에서 보는 주소 (배포 전 새 컴포넌트는 #new-<key>) */
 export function draftHref(d: Draft): string {

@@ -1,7 +1,7 @@
 // SB 블록 문서의 인터랙션 정책 · 필수값 설정 (02 Properties) · 컴포넌트 키 변형 목록 · block.json 받기 (04 개발 정보)
 // 데이터는 blockjson.ts (디스크립션 원문을 나눔 · catalog/sb-keys.json). 블록 페이지가 디스크립션 · 키를 한꺼번에 불러와 넘긴다
-import { Badge, Button } from '../../ds';
-import { CopyBtn, download, toast } from '../ui';
+import { Badge } from '../../ds';
+import { CopyBtn, SaveButton } from '../ui';
 import { loadDescriptions } from './data';
 import { blockJson, loadKeys } from './blockjson';
 import type { SbInteraction, SbKeyComp, SbRequired, SbRequiredKind } from './blockjson';
@@ -110,16 +110,15 @@ export function VariantList({ c }: { c: SbKeyComp }) {
 
 /** 04 개발 정보 첫 줄: 레이어 ID · Figma 마스터 · 컴포넌트 키 · 인터랙션 정책 · 필수값 설정을 한 파일로 */
 export function BlockJsonBar({ id }: { id: string }) {
-  const save = async () => {
+  const text = async () => {
     const [m, k] = await Promise.all([loadDescriptions(), loadKeys()]);
-    download(`${id}.block.json`, JSON.stringify(blockJson(id, m[id] || [], k), null, 2) + '\n', 'application/json');
-    toast('block.json을 내려받았어요');
+    return JSON.stringify(blockJson(id, m[id] || [], k), null, 2) + '\n';
   };
   return (
     <p className="sbp-bj">
       <b>block.json</b>
       <span>레이어 ID · Figma 마스터 · 컴포넌트 키 · 인터랙션 정책 · 필수값 설정을 한 파일로 받습니다.</span>
-      <Button className="sbp-bj-go" type="text" appearance="accent" size="medium" label="받기" showTrailingIcon trailingIcon="line/download" onClick={save} />
+      <SaveButton label="block.json 받기" file={`${id}.block.json`} text={text} type="application/json" />
     </p>
   );
 }

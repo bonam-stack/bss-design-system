@@ -11,7 +11,7 @@ import type { Draft, Request } from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { components, patterns } from '../data';
 import { PreviewButton, draftHref } from './DraftPreview';
-import { BumpTag, ConfirmButton, DraftBox, Head, St, Table, human } from '../ui';
+import { BumpTag, ConfirmButton, DraftBox, Head, RuleCode, St, Table, human } from '../ui';
 import { Button, FilterChip, Modal } from '../../ds';
 
 const FIGMA_FILE = '9AioWOXVOVm5C7kdSxSEEP';
@@ -217,7 +217,9 @@ export function UxEdit() {
             <td>
               <a href={`#${P.itemByKey(c.data.key)?.code || `c-${c.data.key}`}`}>{c.data.name}</a> <Open type="guide" t={c.data.key} />
             </td>
-            <td className="mono">UX-{c.data.key.toUpperCase()}-NN</td>
+            <td>
+              <RuleCode id={`UX-${c.data.key.toUpperCase()}-NN`} />
+            </td>
           </tr>
         ))}
       />
