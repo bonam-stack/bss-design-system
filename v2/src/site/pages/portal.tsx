@@ -283,7 +283,8 @@ function LibTag({ on, label }: { on: boolean; label: string }) {
   );
 }
 
-/** 목록 카드 하나. 상태(초안 · 임시)는 무대 왼쪽 위 배지(St/StOf와 같은 색), 최근 바뀜은 오른쪽 위 점 — 둘 다 이름 뒤 화면 읽기용 글로도 */
+/** 목록 카드 하나('안쪽 액자'): 회색 액자 안 흰 미리보기 타일 + 이름 줄 + 설명 + 꼬리 줄(꼬리표 · →).
+ *  최근 바뀜은 한글 이름 뒤 점, 상태(초안 · 임시)는 이름 줄 오른쪽 끝 배지(St/StOf와 같은 색, 미리보기를 가리지 않게) — 둘 다 이름 뒤 화면 읽기용 글로도 */
 function LibCard({ it }: { it: Item }) {
   const f = P.flagOf(it.code);
   const ko = it.nameKo && it.nameKo !== it.name ? it.nameKo : '';
@@ -291,24 +292,29 @@ function LibCard({ it }: { it: Item }) {
     <a className="lib-card" href={`#${it.code}`}>
       <span className="lib-stage sbm-thumb">
         <CardThumb code={it.code} />
-        {it.status !== 'pub' ? (
-          <span className="lib-st" aria-hidden="true">
-            <StOf s={it.status} />
-          </span>
-        ) : null}
-        {f ? <span className="lib-dot" aria-hidden="true" /> : null}
       </span>
       <span className="lib-body">
         <span className="lib-name">
           <b>{it.name}</b>
           {ko ? <small>{ko}</small> : null}
+          {f ? <span className="lib-dot" aria-hidden="true" /> : null}
           {it.status !== 'pub' ? <span className="sr">{` · ${P.STATUS[it.status]}`}</span> : null}
           {f ? <span className="sr"> · 최근 바뀜</span> : null}
+          {it.status !== 'pub' ? (
+            <span className="lib-st" aria-hidden="true">
+              <StOf s={it.status} />
+            </span>
+          ) : null}
         </span>
         <span className="lib-desc">{human(it.meaning)}</span>
-        <span className="lib-tags">
-          <LibTag on={it.design} label="Figma" />
-          <LibTag on={it.ux} label="UX 가이드" />
+        <span className="lib-foot">
+          <span className="lib-tags">
+            <LibTag on={it.design} label="Figma" />
+            <LibTag on={it.ux} label="UX 가이드" />
+          </span>
+          <span className="lib-go" aria-hidden="true">
+            <Icon name="line/arrow-right" size="var(--size-16)" />
+          </span>
         </span>
       </span>
     </a>
