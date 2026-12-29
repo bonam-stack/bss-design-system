@@ -1,5 +1,7 @@
 // 컴포넌트 디스크립션 점검 (v2/catalog/ds-descriptions/c-<key>.json · SB 블록 디스크립션과 같은 형식)
-// 모든 컴포넌트에 하나씩 · 파일 이름 = 안의 키 = 카탈로그 코드, 번호는 1(컴포넌트) → guide.json anatomy.parts 순서대로 1-n(빠짐없이),
+// 디스크립션 = 기획자 · 개발자에게 그 요소의 기능과 따라야 할 정책을 알리는 글 (UI 모양 설명이 아님, 12-29 사용자 '라인은 디자인요소고 디스크랩션에 왜 포함되는지').
+// 모든 컴포넌트에 하나씩 · 파일 이름 = 안의 키 = 카탈로그 코드, 번호는 1(컴포넌트) → guide.json anatomy.parts 순서대로 기능 · 정책이 있는 부품만 1-n(차례로, 빈 번호 없이).
+// 기능 · 정책 없이 모양만 있는 부품(구분선 · 연결선 · 장식 등)은 줄을 두지 않고 "design": ["부품 이름"]에 적는다 — 모든 부품은 줄이 있거나 design에 있어야 한다.
 // 제목의 영문 이름은 Figma 부품 이름 그대로, [@n] 참조는 있는 번호, 섹션 태그는 정해진 것만 정해진 순서로, 숫자 값(px · ms · 헥스 색)은 적지 않는다.
 // 기능 디스크립션이므로 화면 스펙(크기 값 · 토큰 · 아이콘 이름 · 속성 이름과 값 · ARIA 이름)은 쓰지 않고, 1번 700 · 부품 줄 300 · 전체 2400자 이하로 짧게.
 // 컴포넌트 정책 코드(UX-<KEY>-NN, 포털이 guide.json policy의 rules → do → dont 순서로 매김)는 그 컴포넌트에 있는 번호여야 한다.
@@ -43,18 +45,28 @@ export default function dsdesc() {
       r.fail(`${f}: {"${id}": {"rows": [...]}} 모양이 아님 (키 ${own.join(', ')})`);
       continue;
     }
+    const extra = Object.keys(data[id]).filter((x) => x !== 'rows' && x !== 'design');
+    if (extra.length) r.fail(`${id}: rows · design 말고 다른 칸 ${extra.join(', ')}`);
     const rows = data[id].rows;
     const parts = readJson(V2 + `components/${key}/guide.json`).anatomy?.parts || [];
+    /** 기능 · 정책 없이 모양만 있어 줄을 두지 않은 부품 (Anatomy 부품 이름 그대로) */
+    const design = data[id].design ?? [];
+    if (!Array.isArray(design) || design.some((x) => typeof x !== 'string')) r.fail(`${id}: design은 부품 이름 목록`);
+    const names = parts.map((p) => p.name);
+    for (const d of design) if (!names.includes(d)) r.fail(`${id}: design의 '${d}'는 Anatomy 부품이 아님 (${names.join(' · ')})`);
+    if (new Set(design).size !== design.length) r.fail(`${id}: design에 같은 부품이 두 번`);
+    const shown = parts.filter((p) => !design.includes(p.name));
     const nums = rows.map((x) => x.num);
     const top = nums.filter((n) => /^1(-\d+)?$/.test(n));
-    const want = ['1', ...parts.map((_, i) => `1-${i + 1}`)];
-    if (top.join(' ') !== want.join(' ')) r.fail(`${id}: 번호가 1 → Anatomy 부품 순서(${want.join(' ')})와 다름 (${top.join(' ')})`);
+    const want = ['1', ...shown.map((_, i) => `1-${i + 1}`)];
+    if (top.join(' ') !== want.join(' ')) r.fail(`${id}: 번호가 1 → 기능 부품 차례(${want.join(' ')}, design 뺌)와 다름 (${top.join(' ')})`);
     for (const n of nums) if (!/^1(-\d+){0,2}$/.test(n)) r.fail(`${id}: 번호 모양이 다름 ${n}`);
     if (new Set(nums).size !== nums.length) r.fail(`${id}: 같은 번호가 두 번 나옴`);
-    parts.forEach((p, i) => {
+    shown.forEach((p, i) => {
       const row = rows.find((x) => x.num === `1-${i + 1}`);
-      if (row && !row.title.endsWith(` · ${p.name}`)) r.fail(`${id} 1-${i + 1}: 제목의 영문 이름이 부품 이름 '${p.name}'과 다름 (${row.title})`);
+      if (row && !row.title.endsWith(` · ${p.name}`)) r.fail(`${id} 1-${i + 1}: 제목의 영문 이름이 부품 이름 '${p.name}'과 다름 (${row.title}) — Anatomy 차례에서 design 부품을 뺀 ${i + 1}번째`);
     });
+    for (const d of design) if (rows.some((x) => x.num !== '1' && x.title.endsWith(` · ${d}`))) r.fail(`${id}: design 부품 '${d}'에 줄이 있음 (줄을 빼거나 design에서 뺀다)`);
     const has = new Set(nums);
     for (const x of rows) {
       const at = `${id} ${x.num}`;
