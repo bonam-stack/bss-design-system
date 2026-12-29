@@ -192,11 +192,6 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
     place();
     requestAnimationFrame(() => requestAnimationFrame(place));
   }, []);
-  const showVariant = (props: Sel) => {
-    update({ ...sel, ...props });
-    setTab('code');
-    sbRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  };
   const ru = compRules(key);
   const itemMeaning = P.itemByKey(key)?.meaning;
   const itemCode = P.itemByKey(key)?.code;
@@ -328,8 +323,9 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
           </>
         ) : null}
         <h2 className="sec-n">Properties</h2>
-        {g?.states ? <StatesSection sc={sc} st={g.states} onCode={showVariant} /> : null}
-        {g?.variants ? <VariantsSection sc={sc} vr={g.variants} onCode={showVariant} /> : null}
+        {/* 속성 표는 모양 · 쓰임을 보는 자리라 줄마다 '코드' 버튼을 두지 않는다 (12-29 사용자 '코드 베이스가 아니라서 코드가 메인으로 안 나와도 돼') — 코드는 위 미리보기의 코드 탭 */}
+        {g?.states ? <StatesSection sc={sc} st={g.states} /> : null}
+        {g?.variants ? <VariantsSection sc={sc} vr={g.variants} /> : null}
         {ok && !g?.states ? <Cases sc={sc} sel={sel} /> : null}
         {g?.spec ? <SpecSection sc={sc} sp={g.spec} /> : null}
         <h3>
@@ -1012,12 +1008,6 @@ function Example({ sc, props, zoom, slotRef }: { sc: SiteComponent; props: Sel; 
   );
 }
 
-const CodeBtn = ({ props, onCode }: { props: Sel; onCode: (p: Sel) => void }) => (
-  <button className="gd-code" title="위 미리보기에 이 변형을 띄우고 코드 보기" onClick={() => onCode(props)}>
-    코드
-  </button>
-);
-
 // 가이드 표에 없는 컴포넌트 선택지(예: pressed)도 빠지지 않게 "가이드 설명 없음" 줄로 더한다
 function missingRows(c: ComponentData, rows: GuideRow[]): GuideRow[] {
   const extra: GuideRow[] = [];
@@ -1031,7 +1021,7 @@ function missingRows(c: ComponentData, rows: GuideRow[]): GuideRow[] {
   return extra;
 }
 
-function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<Guide['states']>; onCode: (p: Sel) => void }) {
+function StatesSection({ sc, st }: { sc: SiteComponent; st: NonNullable<Guide['states']> }) {
   const c = sc.data;
   const rows = [...st.rows, ...missingRows(c, st.rows)];
   return (
@@ -1047,9 +1037,6 @@ function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<
               <th>State</th>
               <th>Example</th>
               <th>Use case</th>
-              <th>
-                <span className="sr-only">코드</span>
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -1070,9 +1057,6 @@ function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<
                       <Editable path={`states.${propKey(r.props)}.desc`} label={`States › ${r.name}`} value={r.desc} />
                     )}
                   </td>
-                  <td className="gd-act">
-                    <CodeBtn props={props} onCode={onCode} />
-                  </td>
                 </tr>
               );
             })}
@@ -1083,7 +1067,7 @@ function StatesSection({ sc, st, onCode }: { sc: SiteComponent; st: NonNullable<
   );
 }
 
-function VariantsSection({ sc, vr, onCode }: { sc: SiteComponent; vr: NonNullable<Guide['variants']>; onCode: (p: Sel) => void }) {
+function VariantsSection({ sc, vr }: { sc: SiteComponent; vr: NonNullable<Guide['variants']> }) {
   const c = sc.data;
   return (
     <>
@@ -1104,9 +1088,6 @@ function VariantsSection({ sc, vr, onCode }: { sc: SiteComponent; vr: NonNullabl
                   <th>Type</th>
                   <th>Example</th>
                   <th>Description</th>
-                  <th>
-                    <span className="sr-only">코드</span>
-                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -1123,9 +1104,6 @@ function VariantsSection({ sc, vr, onCode }: { sc: SiteComponent; vr: NonNullabl
                       </td>
                       <td className="pt-text">
                         <Editable path={`variants.${grp.title}.${propKey(r.props)}.desc`} label={`Variants › ${grp.title} › ${r.name}`} value={r.desc} />
-                      </td>
-                      <td className="gd-act">
-                        <CodeBtn props={props} onCode={onCode} />
                       </td>
                     </tr>
                   );

@@ -379,12 +379,6 @@ table.data.gd-table td { vertical-align: middle; }
 .gd-table td.pt-text { min-width: 240px; }
 .gd-ex { width: 160px; text-align: center; }
 .gd-ex .gd-slot { padding: 6px 10px; }
-.gd-act { width: 1%; white-space: nowrap; }
-.gd-code {
-  padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
-  font: inherit; font-size: 12px; color: var(--fg-muted); cursor: pointer;
-}
-.gd-code:hover { border-color: var(--accent); color: var(--accent); }
 .gd-prop { display: block; margin-top: 2px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--fg-muted); }
 .gd-mark { position: absolute; pointer-events: none; }
 .gd-badge { width: 0; height: 0; }

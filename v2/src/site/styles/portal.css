@@ -1168,7 +1168,7 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content td { font-size: 14px; }
   .studio-panel .content td.mono, .studio-panel .content td.num, .studio-panel .content td.gd-from { font-size: 13px; }
   .studio-panel .content a.mono, .studio-panel .content button.copy, .studio-panel .content code.sbp-prop { font-size: 13px; }
-  .studio-panel .content .chip, .studio-panel .content button.chip, .studio-panel .content .filter-row .label, .studio-panel .content .gd-code { font-size: 13px; }
+  .studio-panel .content .chip, .studio-panel .content button.chip, .studio-panel .content .filter-row .label { font-size: 13px; }
   .studio-panel .content small, .studio-panel .content .nx span, .studio-panel .content .row .muted, .studio-panel .content .sbp-cgrp-k { font-size: 13px; }
 
   /* 꼬리표 · 판정 코드 · 개수 12 (11 없앰) */
