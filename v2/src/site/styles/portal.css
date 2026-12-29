@@ -2093,13 +2093,14 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content a.lib-card:hover { border-color: var(--color-border-neutral-strong); box-shadow: var(--shadow-small); }
 .content a.lib-card:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
 
-/* 미리보기 무대 (높이 160): 회색 면 + 점 무늬. .sbm-thumb(매핑표 칸) 기본 모양은 여기서 모두 덮는다 */
+/* 미리보기 무대 (높이 160): 흰 면 + 점 무늬 — 컴포넌트 문서 미리보기 캔버스(.studio-panel .sb .sb-canvas)와 같은 바탕 · 점 색 · 간격(12-29 사용자 결정).
+   .sbm-thumb(매핑표 칸) 기본 모양은 여기서 모두 덮는다 */
 .content .lib-card .lib-stage {
   position: relative; display: block; flex: none; width: auto; height: calc(var(--size-40) * 4); margin: 0; padding: 0; overflow: hidden;
   border: 0; border-radius: 0; cursor: inherit;
-  background-color: var(--color-bg-neutral-muted);
-  background-image: radial-gradient(var(--color-border-neutral-strong) var(--border-width-thin), transparent var(--border-width-thin));
-  background-size: var(--space-16) var(--space-16); background-position: var(--space-8) var(--space-8);
+  background-color: var(--color-bg-base);
+  background-image: radial-gradient(var(--color-border-neutral-muted) var(--border-width-thin), transparent var(--border-width-thin));
+  background-size: var(--space-20) var(--space-20); background-position: 0 0;
 }
 .content .lib-thumb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-20) var(--space-24); overflow: hidden; box-sizing: border-box; pointer-events: none; }
 /* 컴포넌트: 무대 왼쪽 위에 제 크기(max-content)로 놓고, thumbs.tsx useFitScale이 잰 배율 · 자리(translate + scale, 기준점 왼쪽 위)로 옮긴다.
@@ -2123,7 +2124,7 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 
 /* 글 묶음: 영문 이름 16/600(원본 그대로) + 한글 이름 12 · 설명 두 줄 자리(긴 설명은 세 줄까지 — 줄의 카드 높이는 격자가 맞춘다) · 꼬리표.
    꼬리표는 판정 코드 꼬리표(RuleCode .rid)와 같은 T-04 보조 꼬리표(높이 18 · 모서리 4 · caption-12). 없음 = 테두리만 + 글 muted(대비 4.5:1 이상) */
-.content .lib-body { display: flex; flex-direction: column; flex: 1; gap: var(--space-4); padding: var(--space-14) var(--space-16) var(--space-16); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); }
+.content .lib-body { display: flex; flex-direction: column; flex: 1; gap: var(--space-4); padding: var(--space-14) var(--space-16) var(--space-16); border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); }
 .content .lib-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-6); min-width: 0; }
 .content .lib-name b { font: var(--font-label-16-600); color: var(--color-fg-neutral-strongest); }
 .content .lib-name small { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
