@@ -2009,3 +2009,118 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 
 /* ---------- DS라이브러리 컬러 · 토큰: 팔레트 띠 · 견본 카드 · 토큰 목록 카드 (2026-12-29) ----------
    .lib-color · .lib-tokens 범위에만 건다 */
+
+/* 출처 줄 → 라벨 '출처' + 칩 (Tag basic 모양 · C-07) */
+.content .lib-color.lib-src { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.content .lib-color .lib-src-t { margin-right: var(--space-2); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.content .lib-color .lib-src-chip { display: inline-flex; align-items: center; height: var(--tag-basic-size-height); padding: 0 var(--tag-basic-space-padding-x); border-radius: var(--tag-basic-radius); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.content .lib-color .lib-src-chip.is-warn { background: var(--color-bg-attention-faint); color: var(--color-fg-attention-strongest); white-space: normal; }
+
+/* Primitive 팔레트 띠 (01 Semantic 색 앞): 계열 이름 + 단계 칸 줄, Gray 한 줄 전체 · 나머지 두 계열씩. 줄 전체가 누름 자리(이름 단추를 줄 위로 펼침) */
+.content .lib-color.lib-pal { margin: var(--space-24) 0 0; padding: var(--space-16) var(--space-20) var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-large); background: var(--color-bg-base); }
+.content .lib-color .lib-pal-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-10); margin: 0 0 var(--space-12); }
+.content .lib-color .lib-pal-head b { font: var(--font-title-14-700); color: var(--color-fg-neutral-strongest); }
+.content .lib-color .lib-pal-head span { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.content .lib-color .lib-pal-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10) var(--space-24); }
+.content .lib-color .lib-pal-row { position: relative; display: grid; grid-template-columns: calc(var(--size-40) + var(--size-16)) minmax(0, 1fr); align-items: center; gap: var(--space-10); }
+.content .lib-color .lib-pal-row:first-child { grid-column: 1 / -1; }
+.content .lib-color .lib-pal-n { margin: 0; padding: 0; border: 0; background: none; font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); text-align: left; cursor: pointer; }
+.content .lib-color .lib-pal-n::after { content: ''; position: absolute; inset: calc(var(--space-4) * -1); border-radius: var(--radius-small); }
+.content .lib-color .lib-pal-n:focus-visible { outline: none; }
+.content .lib-color .lib-pal-n:focus-visible::after { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
+.content .lib-color .lib-pal-row:hover .lib-pal-n { color: var(--color-fg-neutral-strongest); text-decoration: underline; text-underline-offset: var(--space-2); }
+.content .lib-color .lib-pal-strip { display: flex; height: var(--size-28); margin: 0; padding: 0; overflow: hidden; border-radius: var(--radius-small); list-style: none; }
+.content .lib-color .lib-pal-c { flex: 1 1 0; min-width: 0; margin: 0; background: var(--sw, var(--color-bg-neutral-faint)); }
+
+/* Semantic 견본 카드: 용도 묶음마다 머리(이름 + 개수) + 4열 카드. 1~3장 묶음은 4칸 선반에 이어 놓는다(n1~n4 = 차지하는 칸 수) */
+.content .lib-color.lib-sw-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24) var(--space-12); margin: var(--space-12) 0 0; }
+.content .lib-color .lib-sw-grp { grid-column: span 1; min-width: 0; }
+.content .lib-color .lib-sw-grp.n2 { grid-column: span 2; }
+.content .lib-color .lib-sw-grp.n3 { grid-column: span 3; }
+.content .lib-color .lib-sw-grp.n4 { grid-column: span 4; }
+.content .lib-color .lib-sw-gh { display: flex; align-items: center; gap: var(--space-6); margin: 0 0 var(--space-10); font: var(--font-label-14-600); color: var(--color-fg-neutral-strong-default); }
+.content .lib-color .lib-sw-n { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-18); height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-full); background: var(--badge-counter-neutral-subtle-color-bg-default); color: var(--badge-counter-neutral-subtle-color-fg-default); font: var(--font-label-11-500); font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.content .lib-color .lib-sw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.content .lib-color .lib-sw-grp.n1 > .lib-sw-grid { grid-template-columns: minmax(0, 1fr); }
+.content .lib-color .lib-sw-grp.n2 > .lib-sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.content .lib-color .lib-sw-grp.n3 > .lib-sw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.content .lib-color .lib-sw { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-medium); background: var(--color-bg-base); }
+/* 견본 무대 (LIGHT_SCOPE): 배경 = 그 색 면(알파 색은 바둑판 위) · 글자 = 흰 바탕 위 '가 Aa'(진한 배경 위 글자 색은 어두운 면 위) · 테두리 = 그 색 선 상자 · 그림자 = 회색 무대 위 흰 종이 */
+.content .lib-color .lib-sw-stage { display: flex; align-items: center; justify-content: center; height: var(--size-72); background: linear-gradient(var(--sw), var(--sw)), repeating-conic-gradient(var(--color-bg-neutral-muted) 0 25%, var(--color-bg-base) 0 50%) 0 0 / var(--size-12) var(--size-12); }
+.content .lib-color .lib-sw-stage.is-none { background: var(--color-bg-neutral-faint); }
+.content .lib-color :is(.lib-sw--fg, .lib-sw--border) .lib-sw-stage { background: var(--color-bg-base); }
+.content .lib-color .lib-sw--fg .lib-sw-stage.is-dark { background: var(--color-bg-neutral-strongest-default); }
+.content .lib-color .lib-sw--shadow .lib-sw-stage { background: var(--color-bg-neutral-muted); }
+.content .lib-color .lib-sw-glyph { font: var(--font-display-24-700); color: var(--sw); }
+.content .lib-color .lib-sw-box { width: 60%; height: var(--size-36); border: var(--border-width-2) solid var(--sw); border-radius: var(--radius-small); box-sizing: border-box; }
+.content .lib-color .lib-sw-paper { width: 60%; height: var(--size-36); border-radius: var(--radius-medium); background: var(--color-bg-base); }
+.content .lib-color .lib-sw-empty { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.content .lib-color .lib-sw-body { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); padding: var(--space-10) var(--space-12) var(--space-12); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); }
+.content .lib-color .lib-sw-name { font: var(--font-label-13-500); color: var(--color-fg-neutral-strongest); overflow-wrap: anywhere; }
+.content .lib-color .lib-sw-body > button { align-self: flex-start; }
+.content .lib-color .lib-sw-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); font: var(--font-caption-12-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
+.content .lib-color .lib-sw-meta .mono { font: inherit; color: inherit; }
+.content .lib-color .lib-sw-prim::before { content: '·'; margin-right: var(--space-6); color: var(--color-fg-neutral-faint); }
+.content .lib-color .lib-sw-body .fd-flag { align-self: flex-start; margin-left: 0; }
+
+/* 디자인 토큰: 조회 줄 (회색 조회 조건 상자 없음 — 고르기 2개 · 검색 36 · 초기화) */
+/* 폭이 모자라면 검색 칸(+ 초기화)이 다음 줄로 내려가 넓게 쓴다 */
+.content .lib-tokens.lib-tok-query { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin: var(--space-20) 0 0; }
+.content .lib-tokens .lib-tok-sel { display: flex; flex: none; min-width: 0; }
+.content .lib-tokens .lib-tok-sel--use { flex: 0 1 calc(var(--size-56) * 4); min-width: calc(var(--size-56) * 3); }
+.content .lib-tokens .lib-tok-sel--by { flex: 0 1 calc(var(--size-56) * 4 + var(--size-16)); min-width: calc(var(--size-56) * 3); }
+.content .lib-tokens .lib-tok-sel--comp { width: calc(var(--size-56) * 3 + var(--size-16)); margin-left: var(--space-4); }
+.content .lib-tokens .lib-tok-search { display: flex; flex: 1 1 calc(var(--size-56) * 5); min-width: calc(var(--size-56) * 4); }
+
+/* 목록 카드: 윗줄(층 거름 칩 · 개수 · 읽는 법) → 표 → 꼬리 줄 (테두리 muted · radius-medium · 그림자 없음) */
+.content .lib-tokens.lib-tok-list { margin: var(--space-12) 0 0; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); }
+.content .lib-tokens .lib-tok-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16); min-height: calc(var(--size-56) + var(--space-4)); padding: var(--space-12) var(--space-24); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); box-sizing: border-box; }
+.content .lib-tokens .lib-tok-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+/* 층 거름 = DS FilterChip small 모양(chip-filter-*), 고른 칩은 포털 칩과 같은 회색 면 + 진한 선 */
+.content .lib-tokens .lib-tok-chip { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--chip-filter-small-size-height); margin: 0; padding: 0 var(--chip-filter-small-space-padding-x); border: 0; border-radius: var(--chip-filter-radius); background: var(--chip-filter-color-bg-default); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--chip-filter-color-border-default); font: var(--font-label-13-500); color: var(--chip-filter-color-fg-default); white-space: nowrap; cursor: pointer; transition: background-color var(--motion-duration-state) var(--motion-easing-state); }
+.content .lib-tokens .lib-tok-chip:hover { background: var(--chip-filter-color-bg-hover); }
+.content .lib-tokens .lib-tok-chip:active { background: var(--chip-filter-color-bg-pressed); }
+.content .lib-tokens .lib-tok-chip[aria-pressed='true'] { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--color-fg-neutral-strongest); }
+.content .lib-tokens .lib-tok-chip:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
+.content .lib-tokens .lib-tok-chip-n { font: var(--font-label-13-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
+.content .lib-tokens .lib-tok-chip[aria-pressed='true'] .lib-tok-chip-n { color: inherit; }
+.content .lib-tokens .lib-tok-tools { display: flex; align-items: center; gap: var(--space-12); margin-left: auto; }
+.content .lib-tokens .lib-tok-count { font: var(--font-label-14-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
+.content .lib-tokens .lib-tok-count b { font: var(--font-label-14-700); color: var(--color-fg-neutral-strongest); }
+/* 읽는 법: 단추 오른쪽 끝에 맞춰 아래로 여는 DS Popover (제자리 · 화살표 없음) */
+.content .lib-tokens .lib-tok-how { position: relative; display: inline-flex; }
+.content .lib-tokens .lib-tok-pop { position: absolute; z-index: 5; top: calc(100% + var(--space-8)); right: 0; display: flex; }
+.content .lib-tokens .lib-tok-picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin: 0; padding: var(--space-10) var(--space-24); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); background: var(--color-bg-brand-faint-default); font: var(--font-label-13-400); color: var(--color-fg-neutral-strong-default); }
+.content .lib-tokens .lib-tok-picked b.mono { font: var(--font-label-13-500); color: var(--color-fg-neutral-strongest); }
+.content .lib-tokens .lib-tok-foot { display: flex; align-items: center; gap: var(--space-6); min-height: var(--size-48); margin: 0; padding: var(--space-10) var(--space-24); border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: 0 0 calc(var(--radius-medium) - var(--border-width-thin)) calc(var(--radius-medium) - var(--border-width-thin)); background: var(--color-bg-neutral-faint); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); box-sizing: border-box; }
+.content .lib-tokens .lib-tok-foot svg { flex: none; color: var(--color-fg-neutral-muted-default); }
+
+/* 토큰 표: 카드 안 · 본문 폭에 고정(table-layout fixed + 열 비율) · 머리 회색 면 + label-14-600(D-03) · 칸 안쪽 12(D-14) · 설명은 자르지 않음 */
+.content .lib-tokens .fd-token-table .tw { margin: 0; border: 0; border-radius: 0; }
+.content .lib-tokens.lib-tok-list > .fd-token-table:last-child .tw { border-radius: 0 0 calc(var(--radius-medium) - var(--border-width-thin)) calc(var(--radius-medium) - var(--border-width-thin)); }
+.content .lib-tokens .fd-token-table table.t { width: 100%; table-layout: fixed; margin: 0; }
+.content .lib-tokens .fd-token-table th { height: var(--size-40); padding: var(--space-8) var(--space-12); border-top: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-strong); background: var(--color-bg-neutral-strong); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); white-space: normal; box-sizing: border-box; }
+.content .lib-tokens .fd-token-table td { padding: var(--space-12); vertical-align: top; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+.content .lib-tokens .fd-token-table :is(th, td):first-child { padding-left: var(--space-24); }
+.content .lib-tokens .fd-token-table :is(th, td):last-child { padding-right: var(--space-24); }
+.content .lib-tokens .fd-token-table tbody tr:last-child td { border-bottom: 0; }
+.content .lib-tokens .fd-token-table tbody tr:hover td { background: var(--color-bg-neutral-faint); }
+.content .lib-tokens .fd-token-table th:nth-child(1) { width: 26%; }
+.content .lib-tokens .fd-token-table th:nth-child(2) { width: 13%; }
+.content .lib-tokens .fd-token-table th:nth-child(3) { width: 20%; }
+.content .lib-tokens .fd-token-table th:nth-child(4) { width: 18%; }
+.content .lib-tokens .fd-token-table td.nowrap { white-space: normal; overflow-wrap: anywhere; }
+.content .lib-tokens .fd-token-table .fd-desc { min-width: 0; max-width: none; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); overflow-wrap: anywhere; }
+.content .lib-tokens .fd-token-table :is(.fd-chain, .fd-use) { min-width: 0; }
+.content .lib-tokens .fd-token-table .fd-use dl { max-width: none; }
+/* '원값' = 꼬리표(Tag basic) · '쓰는 곳 없음' = 작은 경고 배지(Badge basic warning) */
+.content .lib-tokens .fd-token-table .fd-raw { display: inline-flex; align-items: center; height: var(--tag-basic-size-height); padding: 0 var(--tag-basic-space-padding-x); border-radius: var(--tag-basic-radius); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); white-space: nowrap; }
+.content .lib-tokens .fd-token-table .fd-flag.none { display: inline-flex; align-items: center; height: var(--badge-basic-size-height); margin: 0; padding: 0 var(--badge-basic-space-padding-x); border-radius: var(--badge-basic-radius); background: var(--badge-basic-warning-color-bg-default); color: var(--badge-basic-warning-color-fg-default); font: var(--font-label-12-600); white-space: nowrap; }
+
+/* 좁은 화면(860 이하): 견본 카드 2열 · 팔레트 띠 한 줄에 한 계열 */
+@media (max-width: 860px) {
+  .content .lib-color.lib-sw-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content .lib-color .lib-sw-grp:is(.n2, .n3, .n4) { grid-column: 1 / -1; }
+  .content .lib-color .lib-sw-grp:is(.n3, .n4) > .lib-sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content .lib-color .lib-pal-rows { grid-template-columns: minmax(0, 1fr); }
+}

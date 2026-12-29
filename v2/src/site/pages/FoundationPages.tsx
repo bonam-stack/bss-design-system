@@ -1,7 +1,9 @@
 // Foundations · 디자인 에셋: 컬러 · 타이포그래피 · 디자인 토큰. 모두 tokens/variables.json(Figma 변수에서 읽은 값)으로 그린다.
-import { useMemo, useState } from 'react';
-import type { CSSProperties } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import variables from '../../../tokens/variables.json';
+import { Button, Icon, Popover, SearchField, Select } from '../../ds';
+import { PopoverText } from '../../ds/components/Popover';
 import { CopyBtn, Head, Table, tokenName } from '../ui';
 import * as P from '../portal/store';
 import { takeSearch } from '../nav';
@@ -33,70 +35,168 @@ const SRC = `${V.source.name}`;
 /** 인터랙션 토큰: DS 전달본에 없어 포털이 따로 관리한다. 토큰 목록에는 넣지 않고 모션 페이지의 목록에 따로 보인다 (편집 칸에서는 고치지 않음) */
 export const MOTION_TOKENS: Token[] = MOTION.map((t) => ({ name: t.name, figma: t.figma, collection: t.collection, type: 'MOTION', value: t.value, ref: t.ref, description: t.description, status: t.status, stage: t.stage }));
 
-/** 값이 없는 토큰(알파 색 등)은 Figma에서 값을 다시 읽어야 한다 */
+/** 값이 없는 토큰(알파 색 등)은 Figma에서 값을 다시 읽어야 한다. 값은 견본 옆에 글로 보이므로 견본에는 title 툴팁을 달지 않는다(규칙서 B-15) */
 const Swatch = ({ value, big, small }: { value?: string; big?: boolean; small?: boolean }) => (
-  <i className={`fd-sw${big ? ' big' : ''}${small ? ' sm' : ''}${value ? '' : ' none'}`} style={value ? ({ '--sw': value } as CSSProperties) : undefined} title={value || '값 없음 · Figma에서 다시 읽어야 함'} />
+  <i className={`fd-sw${big ? ' big' : ''}${small ? ' sm' : ''}${value ? '' : ' none'}`} style={value ? ({ '--sw': value } as CSSProperties) : undefined} aria-hidden="true" />
 );
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const PRIM_ORDER = ['gray', 'tGray', 'tBlue', 'blue', 'green', 'yellow', 'orange', 'red', 'white', 'grayAlpha', 'blackAlpha', 'whiteAlpha', 'transparent'];
 const FAMILY_LABEL: Record<string, string> = { gray: 'Gray', tGray: 'T Gray', tBlue: 'T Blue (브랜드)', blue: 'Blue', green: 'Green', yellow: 'Yellow', orange: 'Orange', red: 'Red', white: 'White', grayAlpha: 'Gray Alpha', blackAlpha: 'Black Alpha', whiteAlpha: 'White Alpha', transparent: 'Transparent' };
 const PROP_LABEL: Record<string, string> = { bg: '배경 (bg)', fg: '글자 · 아이콘 (fg)', border: '테두리 (border)', shadow: '그림자 (shadow)' };
 const ROLE_LABEL: Record<string, string> = { neutral: '기본', brand: '브랜드', danger: '위험', warning: '경고', attention: '주의', success: '성공', info: '정보', base: '바탕', backdrop: '딤', transparent: '투명', onStrongest: '진한 배경 위', focusRing: '포커스 링', small: 'small', medium: 'medium', large: 'large', xlarge: 'xlarge' };
 
+/** 맨 위 Primitive 팔레트 띠에 올리는 11단계 계열 (Gray는 한 줄 전체, 나머지는 두 계열씩) — 알파 · 흰색 · 투명은 아래 팔레트에만 */
+const BAND = ['gray', 't-blue', 'tBlue', 'blue', 'green', 'yellow', 'orange', 'red'];
+const famOf = (t: Token) => t.figma.split('/')[1];
+
+/** Primitive 팔레트 띠: 계열마다 이름 + 단계 칸 줄. 줄을 누르면 아래 그 계열(#prim-…)로 간다.
+ *  칸 색은 실제 값이고 다크에서도 원래 색(theme.ts LIGHT_SCOPE .lib-pal-strip), 단계 이름 · 값은 화면 읽기용 글로 (title 툴팁 없음, B-15) */
+function PaletteBand({ prim }: { prim: Token[] }) {
+  const rows = BAND.map((f) => ({ f, L: prim.filter((t) => famOf(t) === f) })).filter((r) => r.L.length >= 5);
+  if (!rows.length) return null;
+  const go = (f: string) => document.getElementById(`prim-${f}`)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  return (
+    <section className="lib-color lib-pal" aria-labelledby="lib-pal-t">
+      <div className="lib-pal-head">
+        <b id="lib-pal-t">Primitive 팔레트</b>
+        <span>계열을 누르면 아래 단계별 값으로 갑니다</span>
+      </div>
+      <div className="lib-pal-rows">
+        {rows.map(({ f, L }) => {
+          const name = FAMILY_LABEL[f] || f;
+          return (
+            <div key={f} className="lib-pal-row">
+              <button type="button" className="lib-pal-n" onClick={() => go(f)}>
+                {name}
+                <span className="sr"> 계열 단계별 값으로 가기</span>
+              </button>
+              <ul className="lib-pal-strip" aria-label={`${name} 단계`}>
+                {L.map((t) => (
+                  <li key={t.name} className="lib-pal-c" style={t.value ? ({ '--sw': t.value } as CSSProperties) : undefined}>
+                    <span className="sr">
+                      {t.figma.split('/').slice(2).join('/') || f} {t.value || '값 없음'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** 그림자 견본: 같은 크기 이름의 DS 그림자(offset · blur)에 이 색을 쓴다 */
+const SHADOW_SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'];
+/** 진한 배경 위에 쓰는 글자 색(on-inverse · on-strongest)은 어두운 견본 위에 */
+const onDark = (t: Token) => /-on-(?:inverse|strongest)(?:-|$)/.test(t.name);
+
+/** Semantic 견본 카드 하나: 견본(배경 = 색 면 · 글자 = '가 Aa' · 테두리 = 선 상자 · 그림자 = 종이) 아래 이름 · 토큰 이름(누르면 복사) · 값 · Primitive.
+ *  견본 무대는 다크에서도 원래 색(theme.ts LIGHT_SCOPE .lib-sw-stage) */
+function SemCard({ p, t, name, role }: { p: string; t: Token; name: string; role: string }) {
+  const v = t.value;
+  const stage = `lib-sw-stage${p === 'fg' && onDark(t) ? ' is-dark' : ''}${v ? '' : ' is-none'}`;
+  return (
+    <li className={`lib-sw lib-sw--${p}`}>
+      <span className={stage} style={v ? ({ '--sw': v } as CSSProperties) : undefined} aria-hidden="true">
+        {!v ? <span className="lib-sw-empty">값 없음</span> : p === 'fg' ? <span className="lib-sw-glyph">가 Aa</span> : p === 'border' ? <span className="lib-sw-box" /> : p === 'shadow' ? <span className="lib-sw-paper" style={{ boxShadow: SHADOW_SIZES.includes(role) ? `var(--shadow-${role})` : `var(--shadow-small)` }} /> : null}
+      </span>
+      <span className="lib-sw-body">
+        <b className="lib-sw-name">{name}</b>
+        <CopyBtn value={tokenName(t.name)} />
+        <span className="lib-sw-meta">
+          <span className="mono">{v || '값 없음'}</span>
+          <span className="mono lib-sw-prim">{t.ref ? t.ref.replace(/^--color-/, '') : '—'}</span>
+        </span>
+        {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
+      </span>
+    </li>
+  );
+}
+
+/** 용도 묶음별 견본 카드 (4열). 묶음 머리 = 용도 이름 + 개수, 카드 이름은 용도 낱말을 되풀이하지 않는 나머지 경로(muted / hover).
+ *  나머지 경로가 없는 한 장짜리 용도(바탕 · 딤 …)는 '그 밖의 용도' 한 묶음으로 모은다. 1~3장 묶음은 4칸 선반에 이어 놓아 빈 줄을 줄인다 */
+function SemSwatches({ p, L }: { p: string; L: Token[] }) {
+  const roleOf = (t: Token) => t.figma.split('/')[2];
+  const subOf = (t: Token) => t.figma.split('/').slice(3).join(' / ');
+  const roles = [...new Set(L.map(roleOf))];
+  const named = roles.filter((r) => L.some((t) => roleOf(t) === r && subOf(t)));
+  const solo = roles.filter((r) => !named.includes(r));
+  const card = (t: Token, name: string) => ({ t, name, role: roleOf(t) });
+  const groups = [
+    ...named.map((r) => ({ key: r, label: ROLE_LABEL[r] || r, items: L.filter((t) => roleOf(t) === r).map((t) => card(t, subOf(t) || ROLE_LABEL[r] || r)) })),
+    ...(solo.length ? [{ key: '', label: '그 밖의 용도', items: solo.flatMap((r) => L.filter((t) => roleOf(t) === r).map((t) => card(t, ROLE_LABEL[r] || r))) }] : []),
+  ];
+  // 묶음이 하나뿐이면(그림자) 머리를 두지 않는다 — 바로 위 소제목과 같은 말이 된다
+  const heads = groups.length > 1;
+  return (
+    <div className={`lib-color lib-sw-wrap lib-sw-wrap--${p}`}>
+      {groups.map((g) => (
+        <div key={g.key} className={`lib-sw-grp n${Math.min(g.items.length, 4)}`}>
+          {heads ? (
+            <h4 className="lib-sw-gh">
+              {g.label}
+              <span className="lib-sw-n">
+                {g.items.length}
+                <span className="sr">개</span>
+              </span>
+            </h4>
+          ) : null}
+          <ul className="lib-sw-grid">
+            {g.items.map((c) => (
+              <SemCard key={c.t.name} p={p} t={c.t} name={c.name} role={c.role} />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ColorPage() {
   const ALL = live();
   const prim = ALL.filter((t) => t.collection === 'Primitive' && t.type === 'COLOR');
-  const fams = [...new Set(prim.map((t) => t.figma.split('/')[1]))].sort((a, b) => (PRIM_ORDER.indexOf(a) + 99) % 99 - (PRIM_ORDER.indexOf(b) + 99) % 99);
+  const fams = [...new Set(prim.map(famOf))].sort((a, b) => (PRIM_ORDER.indexOf(a) + 99) % 99 - (PRIM_ORDER.indexOf(b) + 99) % 99);
   const sem = ALL.filter((t) => t.collection === 'Semantic' && t.type === 'COLOR');
   const props = [...new Set(sem.map((t) => t.figma.split('/')[1]))];
   const missing = prim.filter((t) => !t.value).length + sem.filter((t) => !t.value).length;
   const derived = sem.filter((t) => t.derived).length;
+  // 출처 줄 = 라벨 '출처' + 칩 (전달본 이름 · 판 · 개수)
+  const chips = [...SRC.split(' · '), `Primitive ${prim.length}`, `Semantic ${sem.length}`];
   return (
     <>
       <Head
         eyebrow="Foundations · 디자인 에셋"
         title="컬러"
         lead="색은 두 층으로 씁니다. Primitive는 색 이름(gray-500)이고, 화면과 컴포넌트는 그 위의 Semantic 색(용도 이름: 배경 · 글자 · 테두리)만 씁니다. Primitive를 직접 쓰지 않습니다."
-        extra={<p className="gd-source">출처 {SRC} · Primitive {prim.length} · Semantic {sem.length}{missing ? ` · 값이 비어 있는 ${missing}개는 Figma에서 다시 읽어야 합니다` : ''}{derived ? ` · Semantic ${derived}개는 Component 토큰에서 거꾸로 찾은 값입니다` : ''}</p>}
+        extra={
+          <p className="gd-source lib-color lib-src">
+            <span className="lib-src-t">출처</span>
+            {chips.map((c) => (
+              <span key={c} className="lib-src-chip">
+                {c}
+              </span>
+            ))}
+            {missing ? <span className="lib-src-chip is-warn">값이 비어 있는 {missing}개는 Figma에서 다시 읽어야 합니다</span> : null}
+            {derived ? <span className="lib-src-chip is-warn">Semantic {derived}개는 Component 토큰에서 거꾸로 찾은 값입니다</span> : null}
+          </p>
+        }
       />
+      <PaletteBand prim={prim} />
       <h2 id="semantic">Semantic 색</h2>
       <p className="note">컴포넌트 코드에서는 <code>tok('color-bg-brand-strongest-default', '#3617CE')</code>처럼 Semantic 토큰 이름으로 씁니다. 이름을 누르면 복사됩니다.</p>
-      {props.map((p) => {
-        const L = sem.filter((t) => t.figma.split('/')[1] === p);
-        const roles = [...new Set(L.map((t) => t.figma.split('/')[2]))];
-        return (
-          <div key={p}>
-            <h3 id={`sem-${p}`}>{PROP_LABEL[p] || p}</h3>
-            <Table
-              cols={['', '용도', '토큰', '값', 'Primitive']}
-              rows={roles.flatMap((r) =>
-                L.filter((t) => t.figma.split('/')[2] === r).map((t) => (
-                  <tr key={t.name}>
-                    <td className={p === 'shadow' ? 'fd-swc fd-lt' : 'fd-swc'}>
-                      <Swatch value={p === 'shadow' ? undefined : t.value} />
-                      {p === 'shadow' ? <i className="fd-shadow" style={{ boxShadow: t.value ? `0 2px 8px ${t.value}` : undefined }} /> : null}
-                    </td>
-                    <td>
-                      {ROLE_LABEL[r] || r}
-                      <span className="fd-sub">{t.figma.split('/').slice(3).join(' / ') || ''}</span>
-                      {t.derived ? <span className="fd-flag">Component에서 찾은 값</span> : null}
-                    </td>
-                    <td>
-                      <CopyBtn value={tokenName(t.name)} />
-                    </td>
-                    <td className="mono">{t.value || '—'}</td>
-                    <td className="mono">{t.ref ? t.ref.replace(/^--color-/, '') : '—'}</td>
-                  </tr>
-                )),
-              )}
-            />
-          </div>
-        );
-      })}
+      {props.map((p) => (
+        <div key={p}>
+          <h3 id={`sem-${p}`}>{PROP_LABEL[p] || p}</h3>
+          <SemSwatches p={p} L={sem.filter((t) => t.figma.split('/')[1] === p)} />
+        </div>
+      ))}
       <h2 id="primitive">Primitive 팔레트</h2>
       <p className="note">Semantic 색이 가리키는 원색입니다. 화면 설계와 컴포넌트 코드에서 직접 쓰지 않습니다.</p>
       {fams.map((f) => {
-        const L = prim.filter((t) => t.figma.split('/')[1] === f);
+        const L = prim.filter((t) => famOf(t) === f);
         return (
           <div key={f} className="fd-fam">
             <h3 id={`prim-${f}`}>{FAMILY_LABEL[f] || f}</h3>
@@ -256,7 +356,7 @@ const pullsFrom = (t: Token, target: string, by: Map<string, Token>) => chainOf(
 
 /** 참조 칸: Component → Semantic → Primitive 사슬. 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰을 본다 */
 function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?: (name: string) => void }) {
-  if (!t.ref) return <span className="fd-sub2">{t.collection === 'Primitive' ? '원값' : '—'}</span>;
+  if (!t.ref) return t.collection === 'Primitive' ? <span className="fd-sub2 fd-raw">원값</span> : <span className="fd-sub2">—</span>;
   const chain = chainOf(t, by);
   if (!chain.length) return <span className="mono fd-sub2">{t.ref.slice(2)}</span>;
   return (
@@ -272,8 +372,9 @@ function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?
           <span key={r.name} className="fd-chain-step">
             {i ? <span className="fd-chain-arrow" aria-hidden="true">↳</span> : null}
             {onPick ? (
-              <button type="button" className="fd-chain-link" onClick={() => onPick(r.name)} title={`${r.value ? `${r.value} · ` : ''}누르면 이 토큰과 이 토큰을 끌어 쓰는 토큰을 봅니다`}>
+              <button type="button" className="fd-chain-link" onClick={() => onPick(r.name)}>
                 {label}
+                <span className="sr"> · 이 토큰과 이 토큰을 끌어 쓰는 토큰 보기</span>
               </button>
             ) : (
               <span className="fd-chain-link">{label}</span>
@@ -363,7 +464,7 @@ export function TokensPage() {
     setUse('');
     setBy('');
     setQ(name.slice(2));
-    document.querySelector('.fd-tokens-top')?.scrollIntoView({ block: 'start' });
+    document.querySelector('.lib-tok-list')?.scrollIntoView({ block: 'start' });
   };
   // 예정 토큰은 아직 쓰지 않는 것이 맞으므로 '쓰는 곳 없음'에 넣지 않는다
   // 컴포넌트를 고르면 쓰임도 그 컴포넌트 기준으로 본다 (Button을 고르면: Button이 바로 씀 · Button이 거쳐 씀)
@@ -385,6 +486,17 @@ export function TokensPage() {
   if (exact) L.sort((a, b) => Number(b.name === exact) - Number(a.name === exact));
   const LIMIT = 500;
   const count = (c: string) => ALL.filter((t) => inColl(t, c)).length;
+  // 조회 조건이 하나라도 걸렸는지 (초기화 단추 · '결과 n개 / 총 N개')
+  const dirty = !!(coll || comp || use || by || q.trim());
+  const reset = () => {
+    setColl('');
+    setComp('');
+    setUse('');
+    setBy('');
+    setQ('');
+  };
+  // 고르기 '전체'는 빈 값 대신 '*'로 둔다 — 빈 값이면 DS Select가 흐린 안내 글(placeholder)로 그린다
+  const ALL_V = '*';
   return (
     <>
       <Head
@@ -398,64 +510,119 @@ export function TokensPage() {
         }
       />
       {can('token') ? <TokenEditor /> : null}
-      <div className="toolbar fd-tokens-top">
-        <div className="seg" role="group" aria-label="토큰 층">
-          <button aria-pressed={coll === ''} onClick={() => setColl('')}>
-            전체
-          </button>
-          {COLL.map((c) => (
-            <button key={c} aria-pressed={coll === c} onClick={() => setColl(c)}>
-              {c} {count(c)}
-            </button>
-          ))}
-        </div>
-        {coll === 'Component' ? (
-          <select className="in-sm" aria-label="컴포넌트" value={comp} onChange={(e) => setComp(e.target.value)}>
-            <option value="">컴포넌트 전체 ({comps.length})</option>
-            {comps.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        ) : null}
-        <select className="in-sm" aria-label="쓰임" value={use} onChange={(e) => setUse(e.target.value as Use | '')}>
-          <option value="">쓰임 전체</option>
-          {(Object.keys(USE_LABEL) as Use[]).map((k) => (
-            <option key={k} value={k}>
-              {USE_LABEL[k]} ({ALL.filter((t) => useOf(t) === k).length})
-            </option>
-          ))}
-        </select>
-        <select className="in-sm" aria-label="쓰는 컴포넌트" value={by} onChange={(e) => setBy(e.target.value)}>
-          <option value="">쓰는 컴포넌트 전체 ({TRACKED.length})</option>
-          {TRACKED.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        <input type="search" className="search" placeholder="토큰 · Figma 이름 · 값 · 설명 검색 (예: button, radius, #3617CE, 비활성)" aria-label="토큰 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+      {/* 조회 줄: 회색 조회 조건 상자 없이 고르기 2개(스튜디오 모양 목록 = DS Select) · 검색(36 · 돋보기 · 지우기) · 초기화 */}
+      <div className="lib-tokens lib-tok-query" role="search" aria-label="토큰 찾기">
+        <span className="lib-tok-sel lib-tok-sel--use">
+          <Select
+            aria-label="쓰임"
+            size="medium"
+            width="100%"
+            minWidth={0}
+            portal
+            value={use || ALL_V}
+            onChange={(v) => setUse(v === ALL_V ? '' : (v as Use))}
+            options={[{ value: ALL_V, label: '쓰임 전체' }, ...(Object.keys(USE_LABEL) as Use[]).map((k) => ({ value: k, label: `${USE_LABEL[k]} (${ALL.filter((t) => useOf(t) === k).length})` }))]}
+          />
+        </span>
+        <span className="lib-tok-sel lib-tok-sel--by">
+          <Select aria-label="쓰는 컴포넌트" size="medium" width="100%" minWidth={0} portal value={by || ALL_V} onChange={(v) => setBy(v === ALL_V ? '' : v)} options={[{ value: ALL_V, label: `쓰는 컴포넌트 전체 (${TRACKED.length})` }, ...TRACKED]} />
+        </span>
+        <span className="lib-tok-search">
+          <SearchField size="medium" width="100%" aria-label="토큰 검색" placeholder="토큰 · Figma 이름 · 값 · 설명 검색 (예: button, radius, #3617CE, 비활성)" value={q} onChange={setQ} />
+        </span>
+        <Button type="text" appearance="subtle" size="medium" label="초기화" showLeadingIcon leadingIcon="line/retry" disabled={!dirty} onClick={reset} />
       </div>
-      <p className="note">
+      {/* 목록 카드: 윗줄(층 거름 칩 · 개수 · 읽는 법) → 표 → 꼬리 줄 */}
+      <section className="lib-tokens lib-tok-list" aria-label="토큰 목록">
+        <div className="lib-tok-top">
+          <div className="lib-tok-chips" role="group" aria-label="토큰 층">
+            <button type="button" className="lib-tok-chip" aria-pressed={coll === ''} onClick={() => setColl('')}>
+              전체
+            </button>
+            {COLL.map((c) => (
+              <button key={c} type="button" className="lib-tok-chip" aria-pressed={coll === c} onClick={() => setColl(c)}>
+                {c} <span className="lib-tok-chip-n">{count(c)}</span>
+              </button>
+            ))}
+            {coll === 'Component' ? (
+              <span className="lib-tok-sel lib-tok-sel--comp">
+                <Select aria-label="컴포넌트" size="small" width="100%" minWidth={0} portal value={comp || ALL_V} onChange={(v) => setComp(v === ALL_V ? '' : v)} options={[{ value: ALL_V, label: `컴포넌트 전체 (${comps.length})` }, ...comps]} />
+              </span>
+            ) : null}
+          </div>
+          <div className="lib-tok-tools">
+            <span className="lib-tok-count" aria-live="polite">
+              {dirty ? (
+                <>
+                  결과 <b>{L.length.toLocaleString()}</b>개 / 총 {ALL.length.toLocaleString()}개
+                </>
+              ) : (
+                <>
+                  총 <b>{ALL.length.toLocaleString()}</b>개
+                </>
+              )}
+            </span>
+            <HowToRead>
+              '참조'는 이 토큰이 가리키는 토큰을 Primitive(원값)까지 차례로 보이며, 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰만 봅니다. '쓰는 곳'은 DS 컴포넌트 코드에서 자동으로 모으며, '거쳐서'는 이 토큰을 가리키는 다른 토큰으로 쓴다는 뜻입니다. 업무 화면에서 직접 쓰는 것은 알 수 없으니, '쓰는 곳 없음'이라고 해서 바로 지우지 말고 DS와 확인하세요.
+            </HowToRead>
+          </div>
+        </div>
         {exact ? (
-          <>
-            고른 토큰 <b className="mono">{exact.slice(2)}</b> · 이 토큰을 끌어 쓰는 토큰 {L.length - 1}개{' '}
+          <p className="lib-tok-picked">
+            고른 토큰 <b className="mono">{exact.slice(2)}</b> · 이 토큰을 끌어 쓰는 토큰 {L.length - 1}개
             <button type="button" className="fd-chain-clear" onClick={() => setQ('')}>
               전체 목록 보기
             </button>
-          </>
-        ) : (
-          <>
-            {L.length}개{L.length > LIMIT ? ` · 앞 ${LIMIT}개만 보입니다. 컴포넌트나 검색어로 좁혀 주세요` : ''}
-          </>
-        )}
-      </p>
-      <p className="note">
-        '참조'는 이 토큰이 가리키는 토큰을 Primitive(원값)까지 차례로 보이며, 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰만 봅니다. '쓰는 곳'은 DS 컴포넌트 코드에서 자동으로 모으며, '거쳐서'는 이 토큰을 가리키는 다른 토큰으로 쓴다는 뜻입니다. 업무 화면에서 직접 쓰는 것은 알 수 없으니, '쓰는 곳 없음'이라고 해서 바로 지우지 말고 DS와 확인하세요.
-      </p>
-      <TokenTable list={L.slice(0, LIMIT)} by={liveBy} uses={uses} onPick={pick} />
+          </p>
+        ) : null}
+        <TokenTable list={L.slice(0, LIMIT)} by={liveBy} uses={uses} onPick={pick} />
+        {L.length > LIMIT ? (
+          <p className="lib-tok-foot">
+            <Icon name="line/info" size="var(--size-16)" />
+            앞 {LIMIT}개만 보입니다. 층 · 컴포넌트나 검색어로 좁혀 주세요
+          </p>
+        ) : null}
+      </section>
     </>
+  );
+}
+
+/** '읽는 법' 단추 + DS Popover (B-16): 열면 창으로 포커스, Esc · 닫기 단추로 닫으면 단추로 돌아온다. 밖을 누르면 그냥 닫는다(누른 곳의 포커스를 뺏지 않음) */
+function HowToRead({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef<HTMLSpanElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
+  const shut = () => {
+    setOpen(false);
+    btn.current?.focus({ preventScroll: true });
+  };
+  useEffect(() => {
+    if (!open) return;
+    pop.current?.focus({ preventScroll: true });
+    const away = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+  return (
+    <span
+      className="lib-tok-how"
+      ref={box}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open && !e.defaultPrevented) {
+          e.preventDefault();
+          shut();
+        }
+      }}
+    >
+      <Button ref={btn} type="square" appearance="base" size="small" label="읽는 법" showLeadingIcon leadingIcon="line/info" aria-haspopup="dialog" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} />
+      <span className="lib-tok-pop">
+        <Popover ref={pop} id={id} tabIndex={-1} open={open} placement="bottom" showArrow={false} showFooter={false} title="읽는 법" content={<PopoverText text={children} />} onClose={shut} />
+      </span>
+    </span>
   );
 }
 
