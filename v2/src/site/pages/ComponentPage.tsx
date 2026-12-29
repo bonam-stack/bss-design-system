@@ -19,11 +19,13 @@ import { CodeBlock, CopyBtn, DraftBox, FlagChip, EditBtn, Editable, RuleCode, Te
 import { MotionDemo } from '../motionDemos';
 import { MOTION, usersOf } from '../tokenUse';
 import { AiSummary } from './AiSummary';
-import { Badge } from '../../ds';
+import { Badge, Icon } from '../../ds';
 import { CompChecks, CompEditor, CompRules, CompUsage, GuideEditor, applyGuide, compRules } from './compPortal';
 import { DescFact, SbDescription, useDescRows } from './SbPatternPage';
 import { PolicyDiffs, PolicyFact, PolicyMark, policyDiff, policyLegend, policyRowNote } from './PolicyDiff';
-import { dsDescId } from '../sbp/data';
+import { dsDescId, sbUsing } from '../sbp/data';
+import { LibHero, MetaSep, byId, headBefore } from './LibHead';
+import type { LibStat } from './LibHead';
 import { ZoomCanvas } from '../ZoomCanvas';
 import { familyOf } from '../family';
 
@@ -202,6 +204,14 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
   // 그래서 Anatomy 차례(n)와 디스크립션 번호(1-k)가 다를 수 있다. 줄이 없는 부품 = 디자인 요소 → 번호 단추를 누를 수 없다
   const descNums = useMemo(() => (descId ? Object.fromEntries((descRows || []).filter((r) => r.num !== '1').map((r) => [r.title.split(' · ').pop()!, r.num])) : null), [descId, descRows]);
   const onSel = (v: string) => a.selectProp && update({ ...sel, [a.selectProp.name]: v });
+  // 머리 숫자 칸 (v2/PAGE_RULES.md §1): 본문에 그려지는 그대로 센다 — 속성 목록 줄 · States 표 줄(가이드가 없으면 케이스의 상태 칸) · 기준 표의 판정 코드 줄 · 쓰는 SB 블록
+  const stateCases = !g?.states && ok && a.stateProp ? optionsFor(base, a.stateProp, sel).length : 0;
+  const stats: LibStat[] = [
+    { label: '속성', n: base.props.length, find: byId('sec-props') },
+    { label: '상태', n: g?.states ? g.states.rows.length + missingRows(base, g.states.rows).length : stateCases >= 2 ? stateCases + (a.focusFlag ? 1 : 0) : 0, find: byId('sec-states') },
+    { label: '사용 기준', n: (g?.policy?.rules || []).filter((r) => r.id).length, find: byId('sec-policy') },
+    { label: '쓰는 SB 블록', n: itemCode ? sbUsing(itemCode).length : 0, find: headBefore('.sb-used') },
+  ];
 
   const saveDraft = () =>
     act(() => P.draftCode(role, key, fileOf(sc.name), editorSrc, repo), (d) => `초안 ${d.id} 저장 · 관리자가 배포하면 모두에게 반영`).then((d) => {
@@ -215,19 +225,29 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
     <TextScope.Provider value={{ key, name: base.name }}>
     <LiveCtx.Provider value={live}>
       <Crumb fallback="컴포넌트" />
-      <div className="h1-row">
-        <Editable as="h1" path="title" label="컴포넌트 제목" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.name : undefined) || P.itemByKey(key)?.name || base.name} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { name: v.trim() }) : undefined} />
-        {itemCode ? <FlagChip code={itemCode} /> : null}
-        <TextEditToggle />
-      </div>
-      <Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />
-      <CompChecks c={c} hasGuide={!!sc.guide} />
-      {descId || policyDiff(key) ? (
-        <dl className="bk-facts">
-          {descId ? <DescFact id={descId} /> : null}
-          <PolicyFact k={key} />
-        </dl>
-      ) : null}
+      {/* 머리: 제목 · 설명 | 숫자 칸, 아래 확인 칩 한 줄 (확인 표시 | 디스크립션 · 정책과 다른 점) — v2/PAGE_RULES.md §1 */}
+      <LibHero
+        title={
+          <div className="h1-row">
+            <Editable as="h1" path="title" label="컴포넌트 제목" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.name : undefined) || P.itemByKey(key)?.name || base.name} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { name: v.trim() }) : undefined} />
+            {itemCode ? <FlagChip code={itemCode} /> : null}
+            <TextEditToggle />
+          </div>
+        }
+        lead={<Editable as="p" className="lead" path="lead" label="페이지 설명" value={(textEdit && itemCode ? P.openDraft('item', itemCode)?.after.meaning : undefined) || itemMeaning || c.description || ''} onSave={itemCode ? (v) => P.draftItem(role, itemCode, { meaning: v }) : undefined} />}
+        stats={stats}
+      >
+        <CompChecks c={c} hasGuide={!!sc.guide} />
+        {descId || policyDiff(key) ? (
+          <>
+            <MetaSep />
+            <dl className="bk-facts">
+              {descId ? <DescFact id={descId} /> : null}
+              <PolicyFact k={key} />
+            </dl>
+          </>
+        ) : null}
+      </LibHero>
       <TocInline />
       <PatternLinks k={key} />
       <CompEditor c={c} />
@@ -259,8 +279,14 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
                 <CodeBlock label={`${fileOf(sc.name)}${published ? ' (포털에 게시된 코드)' : ''}`} text={current} />
               </div>
             )}
+            {/* 직접 해보기 안내: 무대 아래 info 아이콘이 붙은 회색 꼬리 줄 (미리보기 탭에서만) */}
+            {tab === 'preview' && (a.stateProp || a.selectProp) ? (
+              <p className="lib-stage-foot">
+                <Icon name="line/info" size="var(--size-icon-xsmall)" />
+                마우스를 올리거나 누르고, 키보드 Tab으로 포커스해 보세요. 실제 입력 요소라 그대로 동작합니다.
+              </p>
+            ) : null}
           </section>
-          {a.stateProp || a.selectProp ? <p className="note">마우스를 올리거나 누르고, 키보드 Tab으로 포커스해 보세요. 실제 입력 요소라 그대로 동작합니다.</p> : null}
           {textEdit && can('code') ? (
             <section className="ed-panel">
               <div className="ed-h">
@@ -309,7 +335,7 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
         {g?.variants ? <VariantsSection sc={sc} vr={g.variants} /> : null}
         {ok && !g?.states ? <Cases sc={sc} sel={sel} /> : null}
         {g?.spec ? <SpecSection sc={sc} sp={g.spec} /> : null}
-        <h3>
+        <h3 id="sec-props">
           속성 목록 <span className="count">{base.props.length}</span>
         </h3>
         <div className="table-wrap">
@@ -700,7 +726,7 @@ function Cases({ sc, sel }: { sc: SiteComponent; sel: Sel }) {
           if (opts.length < 2) return null;
           return (
             <div key={p.name}>
-              <h3>{p.name}</h3>
+              <h3 id={p === a.stateProp ? 'sec-states' : undefined}>{p.name}</h3>
               <div className="cases">
                 {opts.map((o) => (
                   <div key={o} className="case">
@@ -772,7 +798,7 @@ export function PolicySection({ pl }: { pl: NonNullable<Guide['policy']> }) {
   const G = { perm: 'guide' as const };
   return (
     <>
-      <h3>
+      <h3 id="sec-policy">
         <Editable path="policy.title" label="Policy 제목" value={pl.title} />
       </h3>
       {pl.lead ? <Editable {...G} as="p" className="note" path="policy.lead" label="정책 요약" value={pl.lead} onSave={(v) => saveGuide((g) => ({ ...g, lead: v }))} /> : null}
@@ -970,7 +996,7 @@ function StatesSection({ sc, st }: { sc: SiteComponent; st: NonNullable<Guide['s
   const rows = [...st.rows, ...missingRows(c, st.rows)];
   return (
     <>
-      <h3>
+      <h3 id="sec-states">
         <Editable path="states.title" label="States 제목" value={st.title} />
       </h3>
       <Editable as="p" className="note" path="states.lead" label="States 설명" value={st.lead} />
@@ -1103,11 +1129,12 @@ interface Mark {
 }
 
 /** Anatomy 번호: 디스크립션이 있으면 누르면 디스크립션 창이 그 부품 줄(1-n)로 열린다 (SB 블록 그림 번호와 같은 동작) */
-/** Anatomy 번호. go = 그 부품의 디스크립션 번호(누르면 디스크립션 창의 그 줄). 디스크립션이 있는데 줄이 없는 부품은 디자인 요소 */
+/** Anatomy 번호. go = 그 부품의 디스크립션 번호(누르면 디스크립션 창의 그 줄). 디스크립션이 있는데 줄이 없는 부품은 디자인 요소.
+ *  브라우저 툴팁(title)은 쓰지 않는다(규칙서 B-15): 디자인 요소는 부품 목록에 보이는 글 '디자인 요소', 번호에는 화면 읽기용 글 */
 function NumBadge({ n, go, desc }: { n: number; go?: string; desc: boolean }) {
-  if (!go) return <span className="pt-num-badge" title={desc ? '디자인 요소 · 기능 · 정책이 없어 디스크립션에 번호가 없습니다' : undefined}>{n}</span>;
+  if (!go) return <span className="pt-num-badge">{n}{desc ? <span className="sr"> 디자인 요소 · 기능 · 정책이 없어 디스크립션에 번호가 없습니다</span> : null}</span>;
   return (
-    <button type="button" className="pt-num-badge pt-num-go" title={`디스크립션 ${go} 보기`} aria-label={`디스크립션 ${go} 보기`} onClick={() => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: go }))}>
+    <button type="button" className="pt-num-badge pt-num-go" aria-label={`디스크립션 ${go} 보기`} onClick={() => window.dispatchEvent(new CustomEvent<string>('sbp-pick', { detail: go }))}>
       {n}
     </button>
   );
@@ -1246,6 +1273,7 @@ function AnatomySection({ sc, an, descNums }: { sc: SiteComponent; an: NonNullab
             <NumBadge n={x.n} go={descNums?.[x.name]} desc={desc} />
             <strong>
               <Editable path={`anatomy.${x.layer}.name`} label={`Anatomy ${x.n} 이름`} value={x.name} />
+              {desc && !descNums?.[x.name] ? <span className="pt-design">디자인 요소</span> : null}
             </strong>
             <Editable path={`anatomy.${x.layer}.desc`} label={`Anatomy › ${x.name}`} value={x.desc} />
           </li>
