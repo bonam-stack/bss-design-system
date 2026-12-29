@@ -5,12 +5,14 @@ import type { SiteComponent } from '../data';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { fileOf, liveComponent, repoSource } from '../live';
-import { CodeBlock, CopyBtn, Editable, Head, Table, TextEditToggle, TextScope, propKey, textKey, tokenName } from '../ui';
+import { CodeBlock, CopyBtn, Crumb, Editable, FlagChip, Table, TextEditToggle, TextScope, TocInline, human, propKey, textKey, tokenName } from '../ui';
 import specs from '../../../tokens/ds/component-specs.json';
 import { AiSummary } from './AiSummary';
 import { Preview } from './PortalCompPage';
 import { GuideIntro, PolicySection } from './ComponentPage';
 import { CompChecks, CompRules, CompUsage, applyGuide } from './compPortal';
+import { LibHero, byId, headBefore } from './LibHead';
+import { sbUsing } from '../sbp/data';
 
 type Spec = { colors?: Record<string, Record<string, Record<string, Record<string, string>>>>; sizeTokens?: Record<string, Record<string, Record<string, string>>>; common?: Record<string, Record<string, string>>; textStyles?: Record<string, { size?: string | null; target: string; style: string }> };
 const SPECS = (specs as unknown as { components: Record<string, Spec> }).components;
@@ -59,19 +61,30 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
   const toks = tokenRows(specNames).filter((r) => !q || `${r.where} ${r.target} ${r.prop} ${r.v}`.includes(q));
   const textStyles = specNames.flatMap((n) => Object.values(SPECS[n]?.textStyles || {}).map((t) => ({ ...t, spec: n })));
   const props = base.props.map((p) => ({ name: p.name, type: p.type, default: p.default, options: p.options }));
+  const lead = item?.meaning || base.description;
   return (
     <TextScope.Provider value={{ key, name: base.name }}>
-      <Head
-        eyebrow="Components"
-        title={item?.name || base.name}
-        lead={item?.meaning || base.description}
-        extra={
-          <>
+      {/* 머리는 컴포넌트 문서(ComponentPage)와 같은 틀: 제목 · 설명 | 숫자 칸, 아래 확인 칩 한 줄 (v2/PAGE_RULES.md §1) */}
+      <Crumb fallback="컴포넌트" />
+      <LibHero
+        title={
+          <div className="h1-row">
+            <h1>{item?.name || base.name}</h1>
+            {item ? <FlagChip code={item.code} /> : null}
             <TextEditToggle />
-            <CompChecks c={base} hasGuide={!!sc.guide} />
-          </>
+          </div>
         }
-      />
+        lead={lead ? <p className="lead">{human(lead)}</p> : null}
+        stats={[
+          { label: '속성', n: base.props.length, find: byId('sec-props') },
+          { label: '상태', n: g?.states?.rows.length || 0, find: byId('sec-states') },
+          { label: '사용 기준', n: (g?.policy?.rules || []).filter((r) => r.id).length, find: byId('sec-policy') },
+          { label: '쓰는 SB 블록', n: item ? sbUsing(item.code).length : 0, find: headBefore('.sb-used') },
+        ]}
+      >
+        <CompChecks c={base} hasGuide={!!sc.guide} />
+      </LibHero>
+      <TocInline />
       {C ? (
         <section className="sb" id="sb">
           <div className="sb-tabs" role="tablist">
@@ -117,7 +130,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
       <h2 id="props" className="sec-n">Properties</h2>
       {g?.states ? (
         <>
-          <h3>
+          <h3 id="sec-states">
             <Editable path="states.title" label="States 제목" value={g.states.title} />
           </h3>
           {g.states.lead ? <Editable as="p" className="note" path="states.lead" label="States 설명" value={g.states.lead} /> : null}
@@ -159,7 +172,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
           />
         </div>
       ))}
-      <h3>
+      <h3 id="sec-props">
         속성 목록 <span className="count">{base.props.length}</span>
       </h3>
       <Table

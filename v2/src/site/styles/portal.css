@@ -2161,6 +2161,87 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 
 /* ---------- DS라이브러리 컴포넌트 문서: 머리 숫자 · 확인 칩 · 미리보기 무대 · 핵심 요약 · Anatomy (2026-12-29) ----------
    DS라이브러리 컴포넌트 문서 범위(.lib-doc)에만 건다 */
+/* 범위 클래스는 LibHead.tsx가 본문(main.content)에 붙인다. 공용 .ai-sum · h2.sec-n · .pt-parts · .sb · .bk-facts는 이 범위 밖(블록 · SB 블록 · 거버넌스 문서)에서 그대로다.
+   값은 DS 토큰만. 규칙서: T-07 숫자 칸 숫자 heading-20-700 · Y-125 숫자 알약을 누르면 그 칸으로 · B-17 ③ 칩 높이 28 · S-01 사이 8 ·
+   D-03 · D-14 폼 표(머리 칸 gray-100 · label-14-500 · 칸 12/12 · 줄 선 muted) · Y-18 모서리 · B-15 툴팁 대신 보이는 글 */
+
+/* ① 머리: 왼쪽 제목(24) · 설명, 오른쪽 숫자 칸(칸 사이 세로선). 좁으면 숫자 칸이 제목 아래로 */
+.studio-panel .content.lib-doc .lib-hero { margin: 0 0 var(--space-24); }
+.studio-panel .content.lib-doc .lib-hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-16) var(--space-32); }
+.studio-panel .content.lib-doc .lib-hero-title { flex: 1 1 var(--size-360); min-width: 0; }
+.studio-panel .content.lib-doc .lib-hero-title .h1-row { min-height: var(--size-32); }
+.studio-panel .content.lib-doc .lib-hero-title h1 { margin: 0; font: var(--font-heading-24-700); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .lib-hero-title .lead { margin: var(--space-8) 0 0; font: var(--font-body-14-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .lib-stats { display: flex; flex: none; align-items: stretch; margin: 0; }
+.studio-panel .content.lib-doc .lib-stat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: var(--size-72); margin: 0; padding: var(--space-4) var(--space-16);
+  border: 0; border-left: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: 0;
+  background: transparent; color: inherit; font: inherit; text-align: center; cursor: pointer;
+}
+.studio-panel .content.lib-doc .lib-stat:first-child { border-left: 0; }
+.studio-panel .content.lib-doc .lib-stat:last-child { padding-right: 0; }
+.studio-panel .content.lib-doc .lib-stat-n { font: var(--font-heading-20-700); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .lib-stat-t { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
+.studio-panel .content.lib-doc .lib-stat:hover .lib-stat-t { color: var(--color-fg-neutral-strongest); text-decoration: underline; text-underline-offset: var(--space-2); }
+.studio-panel .content.lib-doc .lib-stat:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); border-radius: var(--focus-ring-radius); }
+
+/* ② 확인 칩 한 줄: 확인 표시(Figma ↗ · 사용 가이드 = 흰 칩 · 게시 = DS Badge) | 값 칩(디스크립션 · 정책과 다른 점 = 회색 면, 이름 흐리게 · 값 진하게) */
+.studio-panel .content.lib-doc .lib-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-16); }
+.studio-panel .content.lib-doc .lib-meta > .checks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin: 0; }
+.studio-panel .content.lib-doc .lib-meta .ck {
+  gap: var(--space-6); height: var(--size-28); padding: 0 var(--space-12);
+  border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-full);
+  background: var(--color-bg-base); color: var(--color-fg-neutral-strong-default); font: var(--font-label-13-500);
+  transition: border-color var(--motion-duration-state) var(--motion-easing-state), background-color var(--motion-duration-state) var(--motion-easing-state);
+}
+.studio-panel .content.lib-doc .lib-meta .ck > svg { width: var(--size-14); height: var(--size-14); }
+.studio-panel .content.lib-doc .lib-meta .ck.off { color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .lib-meta a.ck-go:hover { border-color: var(--color-border-neutral-strongest); background: var(--color-bg-neutral-faint); text-decoration: none; }
+.studio-panel .content.lib-doc .lib-meta > .checks > .muted { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .lib-meta-sep { flex: none; width: var(--border-width-thin); height: var(--size-16); margin: 0 var(--space-4); background: var(--color-border-neutral-muted); }
+.studio-panel .content.lib-doc .lib-meta > dl.bk-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin: 0; padding: 0; border-radius: 0; background: none; }
+.studio-panel .content.lib-doc .lib-meta .bk-fact { flex-direction: row; align-items: center; gap: var(--space-8); height: var(--size-28); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); }
+.studio-panel .content.lib-doc .lib-meta .bk-fact > dt { font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .lib-meta .bk-fact > dd { gap: var(--space-6); min-height: 0; font: var(--font-label-13-500); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .lib-meta .bk-none { font: inherit; color: inherit; }
+.studio-panel .content.lib-doc .lib-meta .bk-go { margin-left: 0; }
+
+/* ③ 미리보기 무대: 회색 판 · 큰 모서리(20) · 가는 테두리, 캔버스(흰 바탕 점 격자 그대로)는 더 높게, 아래 info 아이콘 회색 꼬리 줄 */
+.studio-panel .content.lib-doc .sb { border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-xxlarge); }
+.studio-panel .content.lib-doc .sb .sb-canvas { min-height: calc(var(--size-40) * 10); }
+.studio-panel .content.lib-doc .sb:has(> .lib-stage-foot) .sb-canvas { border-bottom-left-radius: var(--radius-medium); }
+.studio-panel .content.lib-doc .sb:has(> .lib-stage-foot) .sb-body:not(:has(> .sb-controls)) > .sb-canvas { border-bottom-right-radius: var(--radius-medium); }
+.studio-panel .content.lib-doc .lib-stage-foot { display: flex; align-items: center; gap: var(--space-6); max-width: none; margin: 0; padding: var(--space-8) var(--space-16) var(--space-12); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+
+/* ④ 핵심 요약 = 흰 카드 + 폼 표: 머리 아래 선 strong, 이름 칸 회색 면(gray-100) label-14-500 · 값 칸 body-14-400, 칸 12/12, 줄 사이 선 muted.
+   판정 코드는 RuleCode 꼬리표 그대로. 'AI가 먼저 읽는 부분 · 자동 생성'은 면 없는 흐린 글로 */
+.studio-panel .content.lib-doc .ai-sum { margin: var(--space-32) 0 0; padding: 0; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-large); background: var(--color-bg-base); overflow: hidden; }
+.studio-panel .content.lib-doc .ai-sum-head { gap: var(--space-4) var(--space-10); margin: 0; padding: var(--space-14) var(--space-20); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-strong); }
+.studio-panel .content.lib-doc .ai-sum-head h2 { margin: 0; font: var(--font-title-16-700); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .ai-sum-tag { padding: 0; border-radius: 0; background: none; font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .ai-sum-grid { grid-template-columns: calc(var(--doc-key-col, var(--size-56)) + var(--space-24)) minmax(0, 1fr); gap: 0; margin: 0; }
+.studio-panel .content.lib-doc .ai-sum-grid > dt { margin: 0; padding: var(--space-12) var(--space-12) var(--space-12) var(--space-20); border-right: var(--border-width-thin) solid var(--color-border-neutral-muted); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); background: var(--color-bg-neutral-strong); font: var(--font-label-14-500); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .ai-sum-grid > dd { margin: 0; padding: var(--space-12) var(--space-20) var(--space-12) var(--space-16); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); font: var(--font-body-14-400); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .ai-sum-grid > :is(dt, dd):nth-last-child(-n + 2) { border-bottom: 0; }
+.studio-panel .content.lib-doc .ai-sum-grid ul { margin: 0; padding-left: var(--space-16); }
+.studio-panel .content.lib-doc .ai-sum-grid li + li { margin-top: var(--space-4); }
+
+/* ⑤ 섹션 제목(01 Anatomy …): 번호 = 검은 알약(neutral-strongest 바탕 · on-strongest 글자), 제목 title-20-700, 섹션 위 64 · 선 아래 32 */
+.studio-panel .content.lib-doc h2.sec-n { display: flex; align-items: center; gap: var(--space-10); margin-top: var(--size-64); padding-top: var(--space-32); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); font: var(--font-title-20-700); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc h2.sec-n::before {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--size-28); height: var(--size-22); margin: 0; padding: 0 var(--space-6);
+  border-radius: var(--radius-full); background: var(--color-bg-neutral-strongest-default); color: var(--color-fg-on-strongest);
+  font: var(--font-label-12-600); font-variant-numeric: tabular-nums; vertical-align: baseline;
+}
+
+/* ⑥ Anatomy 부품 목록 = 두 단 카드(회색 면 · 모서리 8): 번호 동그라미 | 영문 부품 이름(원본 그대로) · 설명. 디자인 요소(디스크립션 번호 없음)는 이름 옆 흐린 글 */
+.studio-panel .content.lib-doc .pt-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin: var(--space-16) 0 0; }
+.studio-panel .content.lib-doc .pt-parts > li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: var(--space-12); row-gap: var(--space-2); margin: 0; padding: var(--space-14) var(--space-16); border-radius: var(--radius-medium); background: var(--color-bg-neutral-muted); }
+.studio-panel .content.lib-doc .pt-parts > li > .pt-num-badge { grid-row: 1 / span 2; align-self: start; }
+.studio-panel .content.lib-doc .pt-parts > li > strong { grid-column: 2; padding-top: var(--space-4); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content.lib-doc .pt-parts > li > :last-child:not(strong):not(.pt-num-badge) { grid-column: 2; padding-top: 0; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content.lib-doc .pt-parts .pt-design { margin-left: var(--space-6); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
 
 /* ---------- DS라이브러리 컬러 · 토큰: 팔레트 띠 · 견본 카드 · 토큰 목록 카드 (2026-12-29) ----------
    .lib-color · .lib-tokens 범위에만 건다 */
