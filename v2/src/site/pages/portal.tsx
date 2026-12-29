@@ -12,12 +12,13 @@ import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
 import { BlockChecks, BlockFacts, BlockPreview, SbDescription, SbMissingList, SbUsedBy } from './SbPatternPage';
 import { dsDescId, dsPreviewId, sbMissing, sbUsing } from '../sbp/data';
-import { MasterInfo, MasterProps, mastersOf } from '../sbp/master';
+import { MasterInfo, MasterProps, layerIdsOf, mastersOf } from '../sbp/master';
 import { SbSpec } from './SbSpec';
 import { commonDocs, compGroups } from '../nav';
 import { GuideEmbed } from './GuidePage';
 import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPages';
-import { BumpTag, Check, CodeLink, UxRef, DraftBox, Drafts, EditBtn, Head, RulesBlock, St, StOf, Table, TextScope, fmt, human, joinNodes } from '../ui';
+import { BumpTag, Check, CodeLink, Crumb, UxRef, DraftBox, Drafts, EditBtn, FlagChip, Head, RulesBlock, St, StOf, Table, TextScope, TocInline, fmt, human, joinNodes } from '../ui';
+import { LibHero, MetaSep, headBefore, headText } from './LibHead';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
@@ -354,7 +355,7 @@ const hit = (i: Item, w: string[]) => {
 };
 
 /** 거름 칩(FilterChip small 모양) · 검색 칸(DS SearchField) · 총 n개 한 줄. 조회 조건 상자는 두지 않는다(업무 화면 느낌 피함) */
-function LibFilter({ label, chips, value, onPick, after, q, onQ, place, shown, total }: { label: string; chips: { v: string; t: string; n: number }[]; value: string; onPick: (v: string) => void; after?: ReactNode; q: string; onQ: (q: string) => void; place: string; shown: number; total: number }) {
+function LibFilter({ label, chips, value, onPick, after, q, onQ, place, placeLabel, shown, total }: { label: string; chips: { v: string; t: string; n: number }[]; value: string; onPick: (v: string) => void; after?: ReactNode; q: string; onQ: (q: string) => void; /** 검색 칸 안내 글 — 칸 폭(200)에 다 보이게 짧게 */ place: string; /** 화면 읽기용 검색 칸 이름 (없으면 안내 글) */ placeLabel?: string; shown: number; total: number }) {
   return (
     <div className="lib-bar">
       <div className="lib-chips" role="group" aria-label={label}>
@@ -374,7 +375,7 @@ function LibFilter({ label, chips, value, onPick, after, q, onQ, place, shown, t
             value={q}
             onChange={onQ}
             placeholder={place}
-            aria-label={place}
+            aria-label={placeLabel || place}
             onKeyDown={(e) => {
               if (e.key === 'Escape' && q) {
                 e.preventDefault();
@@ -512,7 +513,7 @@ function CompList({ list: I, figma }: { list: Item[]; figma: boolean }) {
           </a>
         </p>
       ) : null}
-      <LibFilter label="묶음으로 거르기" chips={[{ v: 'all', t: '전체', n: I.length }, ...groups.map((x) => ({ v: x.g, t: x.g, n: x.L.length }))]} value={sel} onPick={setSel} q={q} onQ={setQ} place="컴포넌트 이름 · 한글 이름 · 설명 검색" shown={n} total={inSel.length} />
+      <LibFilter label="묶음으로 거르기" chips={[{ v: 'all', t: '전체', n: I.length }, ...groups.map((x) => ({ v: x.g, t: x.g, n: x.L.length }))]} value={sel} onPick={setSel} q={q} onQ={setQ} place="이름 · 설명 검색" placeLabel="컴포넌트 이름 · 한글 이름 · 설명 검색" shown={n} total={inSel.length} />
       {shown.length ? (
         shown.map((x) => (
           <section key={x.g} className="lib-sec">
@@ -550,7 +551,8 @@ function TypeShelf({ list, empty }: { list: Item[]; empty: string }) {
   );
 }
 
-/** 블록 전체: 공통 블록 · 업무 블록(기능 · BO, + 승격 진행) · 블록 정의. 거름 칩 = 블록 성격(공통 · 기능 · BO가 같은 분류) */
+/** 블록 전체: 공통 블록 · 업무 블록(기능 · BO, + 승격 진행) · 블록 정의. 거름 칩 = 블록 성격(공통 · 기능 · BO가 같은 분류).
+ *  묶음 제목 옆 개수는 거른 뒤의 수(컴포넌트 목록과 같게) — 거르지 않으면 전체 수와 같다 */
 function BlockList({ list: I }: { list: Item[] }) {
   const [sel, setSel] = useState('all');
   const [q, setQ] = useState('');
@@ -605,7 +607,7 @@ function BlockList({ list: I }: { list: Item[] }) {
       />
       <section className="lib-sec lib-sec--top">
         <h2 id="common" className="lib-h2">
-          공통 블록 <span className="count lib-count">{common.length}</span>
+          공통 블록 <span className="count lib-count">{common.filter(pass).length}</span>
         </h2>
         <TypeShelf list={common.filter(pass)} empty={none('공통 블록', common)} />
       </section>
@@ -614,7 +616,7 @@ function BlockList({ list: I }: { list: Item[] }) {
         return (
           <section key={dm} className="lib-sec lib-sec--top">
             <h2 id={`blk-${dm}`} className="lib-h2">
-              {P.SB_GROUP[dm]} <span className="count lib-count">{L.length}</span>
+              {P.SB_GROUP[dm]} <span className="count lib-count">{L.filter(pass).length}</span>
             </h2>
             <TypeShelf list={L.filter(pass)} empty={none(P.SB_GROUP[dm], L)} />
           </section>
@@ -769,20 +771,52 @@ function ItemPage({ it }: { it: Item }) {
       it.promotedFrom ? ['승격', `${it.promotedFrom}에서`] : null,
     ] as ([string, ReactNode] | null)[]
   ).filter((x): x is [string, ReactNode] => !!x);
+  // SB 블록 문서와 같은 머리 정보: 확인 줄(Figma 원본 · UX 패턴 가이드 + 게시 상태) → 정보 줄(레이어 ID · 디스크립션 · DS에 없어 직접 그린 것) — 12-23
+  const checks = <BlockChecks code={it.code} design={it.design} guide={it.ux} extra={<StOf s={it.status} />} />;
+  const facts = <BlockFacts code={it.code} desc={preview || dsDescId(it.code)} preview={preview} always={it.kind === 'block'} />;
+  const hasFacts = it.kind === 'block' || !!(layerIdsOf(it.code).length || preview || dsDescId(it.code));
   return (
     <TextScope.Provider value={{ key: it.code, name: it.name }}>
-      <Head
-        eyebrow={it.kind === 'block' ? `Blocks · ${P.sbDomain(it) ? P.SB_GROUP[P.sbDomain(it)!] : '공통 블록'} · ${P.blockType(it)}` : KIND_LABEL[it.kind]}
-        title={it.name}
-        lead={it.meaning}
-        extra={
-          <>
-            {/* SB 블록 문서와 같은 머리: 확인 줄(Figma 원본 · UX 패턴 가이드 + 게시 상태) → 정보 줄(레이어 ID · 디스크립션 · DS에 없어 직접 그린 것) — 12-23 */}
-            <BlockChecks code={it.code} design={it.design} guide={it.ux} extra={<StOf s={it.status} />} />
-            <BlockFacts code={it.code} desc={preview || dsDescId(it.code)} preview={preview} always={it.kind === 'block'} />
-          </>
-        }
-      />
+      {it.kind === 'comp' ? (
+        <>
+          {/* 상세 코드가 없는 카탈로그 컴포넌트(PageHeader 등)도 DS라이브러리 컴포넌트 문서와 같은 머리 — LibHero(.lib-doc), v2/PAGE_RULES.md §1 */}
+          <Crumb fallback="컴포넌트" />
+          <LibHero
+            title={
+              <div className="h1-row">
+                <h1>{it.name}</h1>
+                <FlagChip code={it.code} />
+              </div>
+            }
+            lead={it.meaning ? <p className="lead">{human(it.meaning)}</p> : null}
+            stats={[
+              { label: '사용 기준', n: ru.filter((r) => !r.source).length, find: headText('사용 규칙') },
+              { label: '쓰는 SB 블록', n: sbs.length, find: headBefore('.sb-used') },
+            ]}
+          >
+            {checks}
+            {hasFacts ? (
+              <>
+                <MetaSep />
+                {facts}
+              </>
+            ) : null}
+          </LibHero>
+          <TocInline />
+        </>
+      ) : (
+        <Head
+          eyebrow={it.kind === 'block' ? `Blocks · ${P.sbDomain(it) ? P.SB_GROUP[P.sbDomain(it)!] : '공통 블록'} · ${P.blockType(it)}` : KIND_LABEL[it.kind]}
+          title={it.name}
+          lead={it.meaning}
+          extra={
+            <>
+              {checks}
+              {facts}
+            </>
+          }
+        />
+      )}
       <Drafts type="item" target={it.code} />
       {/* 같은 것을 짠 SB 블록이 있으면 그 상태 그림 · 직접 해보기 · 디스크립션을 그대로 보인다 (DS 컴포넌트로 조립한 코드) */}
       {preview ? <BlockPreview key={it.code} id={preview} /> : <div className="sb-ph">

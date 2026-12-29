@@ -18,9 +18,12 @@ export const headBefore = (sel: string) => () => {
   const el = document.querySelector<HTMLElement>(`.content ${sel}`)?.previousElementSibling;
   return el instanceof HTMLElement && /^H[23]$/.test(el.tagName) ? el : null;
 };
+/** 본문에서 글이 이것으로 시작하는 섹션 제목(h2 · h3) — id가 없는 공용 제목(예: RulesBlock '사용 규칙')용 */
+export const headText = (t: string) => () => [...document.querySelectorAll<HTMLElement>('.content h2, .content h3')].find((h) => h.textContent!.trim().startsWith(t)) || null;
 
 /** 그 제목으로 굴러가고 포커스도 옮긴다 (키보드 · 화면 읽기로 이어 읽게, 굴림은 한 번만).
- *  본문 스크롤 칸(.layout)만 굴린다: scrollIntoView는 overflow:hidden인 판(.studio-panel)까지 밀어 포털 머리가 가려진다 */
+ *  가장 가까운 본문 스크롤 칸(.layout)만 굴린다. 판(.studio-panel)은 overflow hidden이라, 판 안에 넘침이 생기면 scrollIntoView가 판까지 굴려
+ *  포털 머리가 가려진다 — 넘침 자체는 portal.css가 막고(화면 읽기 글 .sr의 위치 기준), 여기서는 판을 건드리지 않게 한 번 더 막는다 */
 function go(find: () => HTMLElement | null) {
   const el = find();
   if (!el) return;

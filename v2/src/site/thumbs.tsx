@@ -128,24 +128,32 @@ export function useInView(ref: RefObject<Element>) {
 export interface Fit {
   /** 줄임 배율 (1 = 제 크기) */
   scale: number;
-  /** 줄여도 칸보다 넓다: 왼쪽부터 보인다 */
+  /** 무대 안쪽 왼쪽 위에서 그림을 옮길 거리(px, 줄인 뒤 값) — 잰 상자의 가운데가 무대 가운데에 오게 */
+  x: number;
+  y: number;
+  /** 가장 작은 배율로도 칸보다 넓다: 왼쪽부터 보인다 */
   wide: boolean;
-  /** 줄여도 칸보다 높다: 위부터 보인다 */
+  /** 가장 작은 배율로도 칸보다 높다: 위부터 보인다 */
   tall: boolean;
 }
 
 /**
- * 칸(box)에 그림(body)이 들어가는 배율. 그림 크기는 안쪽 요소를 모두 합친 상자(펼친 목록 등 넘친 것 포함)로 재고,
- * 칸 안쪽 여백(CSS padding — 토큰)을 뺀 자리에 max 배율까지 키운다. 너무 작아지면(min 아래) 가로로만 긴 것은 floor 배율에서 멈추고 왼쪽부터 보인다.
- * 그림은 transform으로 줄이므로 재는 크기(레이아웃)는 배율과 상관없고, 칸 · 그림 크기가 바뀌면(글꼴을 늦게 받는 등) 다시 잰다.
+ * 칸(box)에 그림(body)이 들어가는 배율과 자리. 그림 크기는 안쪽 요소를 모두 합친 상자(달력 · 펼친 목록처럼 absolute로 넘친 것 포함)로 재고,
+ * 칸 안쪽 여백(CSS padding — 토큰)을 뺀 자리에 max 배율까지 키운다. 가로로 긴 것 · 큰 팝업도 자르지 않고 칸에 다 들어가는 배율을 쓴다(min까지).
+ * 가운데 맞춤도 같은 합친 상자로 한다: flex 가운데 맞춤은 그림 자신의 상자(입력 칸 하나)만 보고 넘친 달력을 무대 밖으로 밀기 때문이다.
+ * 그림은 transform(translate + scale, 기준점 왼쪽 위)으로 옮기고 줄이므로 재는 크기(레이아웃)는 배율과 상관없다.
+ * 지금 걸린 transform은 계산된 값에서 읽는다(처음 그린 배율과 잰 배율이 어긋나지 않게). 칸 · 그림 크기가 바뀌면(글꼴을 늦게 받는 등) 다시 잰다.
  */
-export function useFitScale(box: RefObject<HTMLElement>, body: RefObject<HTMLElement>, { active, max = 0.8, floor = 0.6, min = 0.25 }: { active: boolean; max?: number; floor?: number; min?: number }): Fit | null {
+export function useFitScale(box: RefObject<HTMLElement>, body: RefObject<HTMLElement>, { active, max = 0.8, min = 0.12 }: { active: boolean; max?: number; min?: number }): Fit | null {
   const [fit, setFit] = useState<Fit | null>(null);
   useLayoutEffect(() => {
     const B = box.current, el = body.current;
     if (!active || !B || !el) return;
+    let live = true;
     const measure = () => {
-      const s = Number(el.dataset.scale || 1) || 1;
+      if (!live) return;
+      const tf = getComputedStyle(el).transform;
+      const s = tf && tf !== 'none' ? new DOMMatrixReadOnly(tf).a || 1 : 1;
       const o = el.getBoundingClientRect();
       let l = o.left, t = o.top, r = o.right, b = o.bottom;
       for (const e of el.querySelectorAll('*')) {
@@ -153,22 +161,33 @@ export function useFitScale(box: RefObject<HTMLElement>, body: RefObject<HTMLEle
         if (!q.width || !q.height) continue;
         l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
       }
+      // 그림 자신의 왼쪽 위(0, 0)를 기준으로 한 합친 상자 (줄이기 전 값)
+      const ox = (l - o.left) / s, oy = (t - o.top) / s;
       const w = (r - l) / s, h = (b - t) / s;
       const cs = getComputedStyle(B);
-      const W = B.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = B.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop);
+      const W = B.clientWidth - pl - parseFloat(cs.paddingRight), H = B.clientHeight - pt - parseFloat(cs.paddingBottom);
       if (!w || !h || W <= 0 || H <= 0) return;
-      let k = Math.min(max, W / w, H / h);
-      if (k < floor) k = h * floor <= H ? floor : Math.max(min, k);
-      const next = { scale: Math.round(k * 1000) / 1000, wide: w * k > W + 1, tall: h * k > H + 1 };
-      el.dataset.scale = String(next.scale);
-      setFit((cur) => (cur && cur.scale === next.scale && cur.wide === next.wide && cur.tall === next.tall ? cur : next));
+      const k = Math.round(Math.max(min, Math.min(max, W / w, H / h)) * 1000) / 1000;
+      const wide = w * k > W + 1, tall = h * k > H + 1;
+      const next = { scale: k, x: Math.round(pl + (wide ? 0 : (W - w * k) / 2) - ox * k), y: Math.round(pt + (tall ? 0 : (H - h * k) / 2) - oy * k), wide, tall };
+      setFit((cur) => (cur && cur.scale === next.scale && cur.x === next.x && cur.y === next.y && cur.wide === next.wide && cur.tall === next.tall ? cur : next));
     };
     measure();
+    // 늦게 펼쳐지는 부분(달력 · 목록)은 그림 자신의 크기를 바꾸지 않아 ResizeObserver가 못 잡는다 — 다음 장면 · 조금 뒤 · 글꼴을 받은 뒤 한 번씩 더 잰다
+    const raf = requestAnimationFrame(measure);
+    const late = setTimeout(measure, 400);
+    document.fonts?.ready.then(measure).catch(() => {});
     const ro = new ResizeObserver(measure);
     ro.observe(B);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [active, box, body, max, floor, min]);
+    return () => {
+      live = false;
+      cancelAnimationFrame(raf);
+      clearTimeout(late);
+      ro.disconnect();
+    };
+  }, [active, box, body, max, min]);
   return fit;
 }
 
@@ -181,7 +200,7 @@ export function hasCardThumb(code: string) {
 
 /**
  * 목록 카드 위 미리보기 칸 안쪽 (칸 = 쓰는 쪽의 .sbm-thumb 무대). 화면에 들어오면 그린다.
- * 컴포넌트는 칸에 맞춰 줄이고(0.25 ~ 0.8, 가로로 긴 것은 0.6에서 왼쪽부터), 블록은 흰 화면 한 장을 0.4로 줄여 왼쪽 위에서 들어온 모양.
+ * 컴포넌트는 칸에 다 들어가게 줄여(0.12 ~ 0.8) 넘친 부분까지 합친 상자를 가운데에 놓고, 블록은 흰 화면 한 장을 0.4로 줄여 왼쪽 위에서 들어온 모양.
  * 미리보기가 없으면 '미리보기 준비 중' 빈 무대.
  */
 export function CardThumb({ code }: { code: string }) {
@@ -203,7 +222,7 @@ export function CardThumb({ code }: { code: string }) {
     <span ref={box} className={cls} aria-hidden="true">
       {on ? (
         isComp ? (
-          <span ref={body} className="lib-fit" style={{ transform: `scale(${fit?.scale ?? 0.8})`, visibility: fit ? undefined : 'hidden' }}>
+          <span ref={body} className="lib-fit" style={{ transform: fit ? `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` : undefined, visibility: fit ? undefined : 'hidden' }}>
             {compNode(code)}
           </span>
         ) : (

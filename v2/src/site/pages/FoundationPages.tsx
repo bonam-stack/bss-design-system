@@ -185,21 +185,21 @@ export function ColorPage() {
         }
       />
       <PaletteBand prim={prim} />
-      <h2 id="semantic">Semantic 색</h2>
+      <h2 id="semantic" className="lib-color-h">Semantic 색</h2>
       <p className="note">컴포넌트 코드에서는 <code>tok('color-bg-brand-strongest-default', '#3617CE')</code>처럼 Semantic 토큰 이름으로 씁니다. 이름을 누르면 복사됩니다.</p>
       {props.map((p) => (
         <div key={p}>
-          <h3 id={`sem-${p}`}>{PROP_LABEL[p] || p}</h3>
+          <h3 id={`sem-${p}`} className="lib-color-h3">{PROP_LABEL[p] || p}</h3>
           <SemSwatches p={p} L={sem.filter((t) => t.figma.split('/')[1] === p)} />
         </div>
       ))}
-      <h2 id="primitive">Primitive 팔레트</h2>
+      <h2 id="primitive" className="lib-color-h">Primitive 팔레트</h2>
       <p className="note">Semantic 색이 가리키는 원색입니다. 화면 설계와 컴포넌트 코드에서 직접 쓰지 않습니다.</p>
       {fams.map((f) => {
         const L = prim.filter((t) => famOf(t) === f);
         return (
           <div key={f} className="fd-fam">
-            <h3 id={`prim-${f}`}>{FAMILY_LABEL[f] || f}</h3>
+            <h3 id={`prim-${f}`} className="lib-color-h3">{FAMILY_LABEL[f] || f}</h3>
             <div className="fd-ramp">
               {L.map((t) => (
                 <div key={t.name} className="fd-step">
@@ -354,8 +354,9 @@ const chainOf = (t: Token, by: Map<string, Token>): Token[] => {
 /** 이 토큰을 끌어 쓰는가 (참조 사슬 어딘가에 target이 있음) */
 const pullsFrom = (t: Token, target: string, by: Map<string, Token>) => chainOf(t, by).some((r) => r.name === target);
 
-/** 참조 칸: Component → Semantic → Primitive 사슬. 이름을 누르면 그 토큰과 그 토큰을 끌어 쓰는 토큰을 본다 */
-function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?: (name: string) => void }) {
+/** 참조 칸: Component → Semantic → Primitive 사슬. 이름을 누르면 onPick (토큰 목록 = 그 토큰과 그 토큰을 끌어 쓰는 토큰 보기 · 모션 = 그 줄로 가기).
+ *  pickHint = 단추가 하는 일을 화면 읽기로 알리는 글 — 쓰는 쪽의 실제 동작과 같게 */
+function RefChain({ t, by, onPick, pickHint = '이 토큰과 이 토큰을 끌어 쓰는 토큰 보기' }: { t: Token; by: Map<string, Token>; onPick?: (name: string) => void; pickHint?: string }) {
   if (!t.ref) return t.collection === 'Primitive' ? <span className="fd-sub2 fd-raw">원값</span> : <span className="fd-sub2">—</span>;
   const chain = chainOf(t, by);
   if (!chain.length) return <span className="mono fd-sub2">{t.ref.slice(2)}</span>;
@@ -374,7 +375,7 @@ function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?
             {onPick ? (
               <button type="button" className="fd-chain-link" onClick={() => onPick(r.name)}>
                 {label}
-                <span className="sr"> · 이 토큰과 이 토큰을 끌어 쓰는 토큰 보기</span>
+                <span className="sr"> · {pickHint}</span>
               </button>
             ) : (
               <span className="fd-chain-link">{label}</span>
@@ -388,7 +389,7 @@ function RefChain({ t, by, onPick }: { t: Token; by: Map<string, Token>; onPick?
 }
 
 /** 토큰 표 (토큰 목록 · 모션 공통): 토큰 · 값 · 참조(Primitive까지) · 쓰는 곳 · 설명 */
-export function TokenTable({ list, by, uses, onPick }: { list: Token[]; by: Map<string, Token>; uses: Map<string, Tracked>; onPick?: (name: string) => void }) {
+export function TokenTable({ list, by, uses, onPick, pickHint }: { list: Token[]; by: Map<string, Token>; uses: Map<string, Tracked>; onPick?: (name: string) => void; /** 참조 이름 단추의 화면 읽기 글 (RefChain) */ pickHint?: string }) {
   return (
     <div className="fd-token-table">
       <Table
@@ -403,7 +404,7 @@ export function TokenTable({ list, by, uses, onPick }: { list: Token[]; by: Map<
             {t.type === 'COLOR' ? <Swatch value={t.value} /> : null} {t.value ?? '—'}
           </td>
           <td>
-            <RefChain t={t} by={by} onPick={onPick} />
+            <RefChain t={t} by={by} onPick={onPick} pickHint={pickHint} />
           </td>
           <td>
             <UseCell t={t} u={uses.get(t.name)!} />
@@ -432,7 +433,7 @@ export function MotionTokenTable() {
   return (
     <div className="fd-motion-list" data-hl={hl ? hl.slice(2) : undefined}>
       {hl ? <style>{`#tok-${hl.slice(2)} > td { background: var(--color-bg-brand-faint-default); }`}</style> : null}
-      <TokenTable list={MOTION_TOKENS} by={by} uses={uses} onPick={pick} />
+      <TokenTable list={MOTION_TOKENS} by={by} uses={uses} onPick={pick} pickHint="이 토큰 줄로 가기" />
     </div>
   );
 }
@@ -488,12 +489,15 @@ export function TokensPage() {
   const count = (c: string) => ALL.filter((t) => inColl(t, c)).length;
   // 조회 조건이 하나라도 걸렸는지 (초기화 단추 · '결과 n개 / 총 N개')
   const dirty = !!(coll || comp || use || by || q.trim());
+  // 초기화하면 조건이 비어 단추가 꺼지므로(disabled) 포커스가 BODY로 떨어지지 않게 검색 칸으로 옮긴다
+  const searchRef = useRef<HTMLInputElement>(null);
   const reset = () => {
     setColl('');
     setComp('');
     setUse('');
     setBy('');
     setQ('');
+    searchRef.current?.focus({ preventScroll: true });
   };
   // 고르기 '전체'는 빈 값 대신 '*'로 둔다 — 빈 값이면 DS Select가 흐린 안내 글(placeholder)로 그린다
   const ALL_V = '*';
@@ -528,7 +532,7 @@ export function TokensPage() {
           <Select aria-label="쓰는 컴포넌트" size="medium" width="100%" minWidth={0} portal value={by || ALL_V} onChange={(v) => setBy(v === ALL_V ? '' : v)} options={[{ value: ALL_V, label: `쓰는 컴포넌트 전체 (${TRACKED.length})` }, ...TRACKED]} />
         </span>
         <span className="lib-tok-search">
-          <SearchField size="medium" width="100%" aria-label="토큰 검색" placeholder="토큰 · Figma 이름 · 값 · 설명 검색 (예: button, radius, #3617CE, 비활성)" value={q} onChange={setQ} />
+          <SearchField ref={searchRef} size="medium" width="100%" aria-label="토큰 검색" placeholder="토큰 · 값 · 설명 검색 (예: radius)" value={q} onChange={setQ} />
         </span>
         <Button type="text" appearance="subtle" size="medium" label="초기화" showLeadingIcon leadingIcon="line/retry" disabled={!dirty} onClick={reset} />
       </div>
@@ -536,12 +540,12 @@ export function TokensPage() {
       <section className="lib-tokens lib-tok-list" aria-label="토큰 목록">
         <div className="lib-tok-top">
           <div className="lib-tok-chips" role="group" aria-label="토큰 층">
-            <button type="button" className="lib-tok-chip" aria-pressed={coll === ''} onClick={() => setColl('')}>
+            <button type="button" className="lib-fchip" aria-pressed={coll === ''} onClick={() => setColl('')}>
               전체
             </button>
             {COLL.map((c) => (
-              <button key={c} type="button" className="lib-tok-chip" aria-pressed={coll === c} onClick={() => setColl(c)}>
-                {c} <span className="lib-tok-chip-n">{count(c)}</span>
+              <button key={c} type="button" className="lib-fchip" aria-pressed={coll === c} onClick={() => setColl(c)}>
+                {c} <span>{count(c)}</span>
               </button>
             ))}
             {coll === 'Component' ? (
@@ -587,7 +591,8 @@ export function TokensPage() {
   );
 }
 
-/** '읽는 법' 단추 + DS Popover (B-16): 열면 창으로 포커스, Esc · 닫기 단추로 닫으면 단추로 돌아온다. 밖을 누르면 그냥 닫는다(누른 곳의 포커스를 뺏지 않음) */
+/** '읽는 법' 단추 + DS Popover (B-16): 열면 창으로 포커스, Esc · 닫기 단추로 닫으면 단추로 돌아온다. 밖을 누르거나 Tab으로 나가면 그냥 닫는다(간 곳의 포커스를 뺏지 않음).
+ *  aria-controls는 창이 있을 때(열림)만 건다 */
 function HowToRead({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -617,8 +622,13 @@ function HowToRead({ children }: { children: ReactNode }) {
           shut();
         }
       }}
+      onBlur={(e) => {
+        // Tab으로 상자 밖에 나가면 닫는다 (블록 성격 기준 팝오버 InfoPop과 같게) — 열린 창이 다음 포커스 칸을 덮지 않게
+        const to = e.relatedTarget as Node | null;
+        if (open && to && !box.current?.contains(to)) setOpen(false);
+      }}
     >
-      <Button ref={btn} type="square" appearance="base" size="small" label="읽는 법" showLeadingIcon leadingIcon="line/info" aria-haspopup="dialog" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} />
+      <Button ref={btn} type="square" appearance="base" size="small" label="읽는 법" showLeadingIcon leadingIcon="line/info" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((o) => !o)} />
       <span className="lib-tok-pop">
         <Popover ref={pop} id={id} tabIndex={-1} open={open} placement="bottom" showArrow={false} showFooter={false} title="읽는 법" content={<PopoverText text={children} />} onClose={shut} />
       </span>

@@ -1982,7 +1982,7 @@ button.copy:hover { color: var(--color-fg-brand-strong-default); }
 
 /* ④ 코드 블록 */
 .code-block + .code-block { margin-top: var(--space-24); }
-.code-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); min-height: var(--size-28); margin: 0 0 var(--space-8); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
+.code-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); min-height: var(--size-28); margin: 0 0 var(--space-8); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); } /* relative: 숨긴 이름(.sr, hideLabel)이 판(.studio-panel)을 기준으로 잡혀 판을 넘치지 않게 (12-29 매핑표) */
 .code-acts { display: inline-flex; flex: none; align-items: center; gap: var(--space-8); margin-left: auto; }
 pre.code-box { margin: 0; max-height: calc(var(--size-40) * 9); overflow: auto; padding: var(--space-16); border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-medium); background: var(--color-bg-base); color: var(--color-fg-neutral-strongest); font: var(--font-caption-12-400); font-family: var(--code-font); line-height: var(--font-line-height-20); white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; tab-size: 2; }
 /* 표 칸 안 미리보기(매핑표 AI 설명글): 앞 7줄만, 아래는 흐리게 — 전체는 빠른 보기에서 */
@@ -2012,7 +2012,7 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-stat { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: var(--space-12) var(--space-16) var(--space-14); border-radius: var(--radius-medium); background: var(--color-bg-neutral-muted); }
 .content .lib-stat-k { display: flex; align-items: center; gap: var(--space-6); font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
 /* 최근 바뀜 칸 이름 앞 점 = 카드 오른쪽 위 점 · 왼쪽 메뉴 점과 같은 색 */
-.content .lib-stat-dot { flex: none; width: var(--size-6); height: var(--size-6); border-radius: var(--radius-full); background: var(--warn-fg); }
+.content .lib-stat-dot { flex: none; width: var(--size-6); height: var(--size-6); border-radius: var(--radius-full); background: var(--color-fg-warning-strongest); } /* 메뉴 점의 --warn-fg와 같은 값(라이트 orange-800 · 다크 같은 토큰)을 DS 토큰으로 */
 .content .lib-stat-v { display: flex; align-items: baseline; gap: var(--space-4); margin-top: var(--space-6); }
 .content .lib-stat-v b { font: var(--font-heading-20-700); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); }
 .content .lib-stat-v small { font: var(--font-label-14-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
@@ -2102,13 +2102,9 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
   background-size: var(--space-16) var(--space-16); background-position: var(--space-8) var(--space-8);
 }
 .content .lib-thumb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-20) var(--space-24); overflow: hidden; box-sizing: border-box; pointer-events: none; }
-/* 컴포넌트: 칸에 맞춘 배율(thumbs.tsx useFitScale)로 줄인다. 줄여도 넓으면 왼쪽부터, 높으면 위부터 */
-.content .lib-fit { display: inline-flex; flex: none; transform-origin: center; }
-.content .lib-thumb.is-wide { justify-content: flex-start; }
-.content .lib-thumb.is-wide .lib-fit { transform-origin: left center; }
-.content .lib-thumb.is-tall { align-items: flex-start; }
-.content .lib-thumb.is-tall .lib-fit { transform-origin: center top; }
-.content .lib-thumb.is-wide.is-tall .lib-fit { transform-origin: left top; }
+/* 컴포넌트: 무대 왼쪽 위에 제 크기(max-content)로 놓고, thumbs.tsx useFitScale이 잰 배율 · 자리(translate + scale, 기준점 왼쪽 위)로 옮긴다.
+   배율과 가운데 맞춤 모두 넘친 부분(달력 · 펼친 목록)까지 합친 상자로 재므로 flex 가운데 맞춤은 쓰지 않는다. 가로로 긴 것 · 큰 팝업도 칸에 다 들어가게 줄인다 */
+.content .lib-fit { position: absolute; top: 0; left: 0; display: inline-flex; width: max-content; transform-origin: 0 0; }
 /* 블록: 흰 화면 한 장(SB 블록 미리보기 첫 상태)을 0.4로 줄여 왼쪽 위에서 들어온 모양 — 오른쪽 · 아래는 무대 밖으로 흘려 보낸다 */
 .content .lib-thumb.is-block { display: block; padding: 0; }
 .content .lib-paper {
@@ -2122,27 +2118,28 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-card .lib-st { position: absolute; top: var(--space-10); left: var(--space-10); z-index: 1; display: inline-flex; }
 .content .lib-card .lib-dot {
   position: absolute; top: var(--space-12); right: var(--space-12); z-index: 1; width: var(--size-8); height: var(--size-8);
-  border-radius: var(--radius-full); background: var(--warn-fg); box-shadow: 0 0 0 var(--border-width-2) var(--color-bg-base);
+  border-radius: var(--radius-full); background: var(--color-fg-warning-strongest); box-shadow: 0 0 0 var(--border-width-2) var(--color-bg-base);
 }
 
-/* 글 묶음: 영문 이름 16/600(원본 그대로) + 한글 이름 12 · 설명 두 줄(카드 높이 맞춤) · 꼬리표(T-04 높이 18) */
+/* 글 묶음: 영문 이름 16/600(원본 그대로) + 한글 이름 12 · 설명 두 줄 자리(긴 설명은 세 줄까지 — 줄의 카드 높이는 격자가 맞춘다) · 꼬리표.
+   꼬리표는 판정 코드 꼬리표(RuleCode .rid)와 같은 T-04 보조 꼬리표(높이 18 · 모서리 4 · caption-12). 없음 = 테두리만 + 글 muted(대비 4.5:1 이상) */
 .content .lib-body { display: flex; flex-direction: column; flex: 1; gap: var(--space-4); padding: var(--space-14) var(--space-16) var(--space-16); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); }
 .content .lib-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-6); min-width: 0; }
 .content .lib-name b { font: var(--font-label-16-600); color: var(--color-fg-neutral-strongest); }
 .content .lib-name small { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
 .content .lib-desc {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
   min-height: calc(var(--font-label-13-400-line-height) * 2); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default);
 }
 .content .lib-tags { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: auto; padding-top: var(--space-8); }
 .content .lib-tag {
   display: inline-flex; align-items: center; gap: var(--space-2); height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-xsmall);
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-neutral-muted); font: var(--font-caption-12-400); color: var(--color-fg-neutral-faint);
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-neutral-muted); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default);
 }
 .content .lib-tag.on { background: var(--tag-basic-color-bg-default); box-shadow: none; color: var(--tag-basic-neutral-color-fg-default); }
 
-/* 빈 상태 (D-08): 한 줄 안내 글만 · caption-12 흐림 */
-.content .lib-empty { margin: var(--space-16) 0 0; padding: var(--space-8) 0; font: var(--font-caption-12-400); color: var(--color-fg-neutral-faint); }
+/* 빈 상태 (D-08): 한 줄 안내 글만 · caption-12 muted(정보를 전하는 글이라 대비 4.5:1 이상) */
+.content .lib-empty { margin: var(--space-16) 0 0; padding: var(--space-8) 0; font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
 .content .lib-h2 + .lib-empty { margin-top: 0; padding-top: 0; }
 .content .lib-note { margin: 0; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
 /* 블록 정의: 묶음 이름 칸(고정 폭) + 칩 칸 — 칩이 넘쳐도 이름 칸 아래로 흘러들지 않는다 */
@@ -2207,8 +2204,11 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .studio-panel .content.lib-doc .lib-meta .bk-none { font: inherit; color: inherit; }
 .studio-panel .content.lib-doc .lib-meta .bk-go { margin-left: 0; }
 
-/* ③ 미리보기 무대: 회색 판 · 큰 모서리(20) · 가는 테두리, 캔버스(흰 바탕 점 격자 그대로)는 더 높게, 아래 info 아이콘 회색 꼬리 줄 */
-.studio-panel .content.lib-doc .sb { border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-xxlarge); }
+/* ③ 미리보기 무대: 회색 판 · 모서리 16(radius-xlarge — 규칙서 Y-18 판 · 창 16, 시안 gallery.css와 같음) · 가는 테두리, 캔버스(흰 바탕 점 격자 그대로)는 더 높게, 아래 info 아이콘 회색 꼬리 줄.
+   캔버스는 판에서 4 들어가므로 아래 모서리 12(radius-large)로 판 모서리와 같은 중심 — 꼬리 줄이 있으면 아래 규칙대로 8 */
+.studio-panel .content.lib-doc .sb { border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-xlarge); }
+.studio-panel .content.lib-doc .sb .sb-canvas { border-bottom-left-radius: var(--radius-large); }
+.studio-panel .content.lib-doc .sb-body:not(:has(> .sb-controls)) > .sb-canvas { border-bottom-right-radius: var(--radius-large); }
 .studio-panel .content.lib-doc .sb .sb-canvas { min-height: calc(var(--size-40) * 10); }
 .studio-panel .content.lib-doc .sb:has(> .lib-stage-foot) .sb-canvas { border-bottom-left-radius: var(--radius-medium); }
 .studio-panel .content.lib-doc .sb:has(> .lib-stage-foot) .sb-body:not(:has(> .sb-controls)) > .sb-canvas { border-bottom-right-radius: var(--radius-medium); }
@@ -2239,6 +2239,9 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .studio-panel .content.lib-doc .pt-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin: var(--space-16) 0 0; }
 .studio-panel .content.lib-doc .pt-parts > li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: var(--space-12); row-gap: var(--space-2); margin: 0; padding: var(--space-14) var(--space-16); border-radius: var(--radius-medium); background: var(--color-bg-neutral-muted); }
 .studio-panel .content.lib-doc .pt-parts > li > .pt-num-badge { grid-row: 1 / span 2; align-self: start; }
+/* 부품 칸은 위치 기준(relative): 번호 안 화면 읽기 글(.sr, position absolute)이 굴림 칸(.layout) 밖 판(.studio-panel)을 기준으로 잡혀 판을 넘치면,
+   목차 · scrollIntoView가 overflow hidden인 판까지 굴려 포털 머리 · 2뎁스 탭이 가려진다 (12-29 검증) */
+.studio-panel .content.lib-doc .pt-parts > li { position: relative; }
 .studio-panel .content.lib-doc .pt-parts > li > strong { grid-column: 2; padding-top: var(--space-4); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
 .studio-panel .content.lib-doc .pt-parts > li > :last-child:not(strong):not(.pt-num-badge) { grid-column: 2; padding-top: 0; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
 .studio-panel .content.lib-doc .pt-parts .pt-design { margin-left: var(--space-6); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
@@ -2252,10 +2255,20 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-color .lib-src-chip { display: inline-flex; align-items: center; height: var(--tag-basic-size-height); padding: 0 var(--tag-basic-space-padding-x); border-radius: var(--tag-basic-radius); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .content .lib-color .lib-src-chip.is-warn { background: var(--color-bg-attention-faint); color: var(--color-fg-attention-strongest); white-space: normal; }
 
+/* 섹션 제목 위계 (12-29 검증 '섹션 제목과 카드 제목 차이가 2px'): h2 = 컴포넌트 문서(.lib-doc)와 같은 검은 번호 알약 + title-20-700,
+   h3(용도 · 계열) = title-16-700, 띠 카드 제목 · 묶음 머리(h4) = label-14-600. 번호는 기준 문서 자동 번호(counter sec) 그대로 */
+.studio-panel .content[data-kind='doc'] h2.lib-color-h:not(.sr):not(.ai-sum h2):not([class*='ds-']) { display: flex; align-items: center; gap: var(--space-10); font: var(--font-title-20-700); color: var(--color-fg-neutral-strongest); }
+.studio-panel .content[data-kind='doc'] h2.lib-color-h:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--size-28); height: var(--size-22); margin: 0; padding: 0 var(--space-6);
+  border-radius: var(--radius-full); background: var(--color-bg-neutral-strongest-default); color: var(--color-fg-on-strongest);
+  font: var(--font-label-12-600); font-variant-numeric: tabular-nums; vertical-align: baseline; box-sizing: border-box;
+}
+.studio-panel .content h3.lib-color-h3 { font: var(--font-title-16-700); color: var(--color-fg-neutral-strongest); }
+
 /* Primitive 팔레트 띠 (01 Semantic 색 앞): 계열 이름 + 단계 칸 줄, Gray 한 줄 전체 · 나머지 두 계열씩. 줄 전체가 누름 자리(이름 단추를 줄 위로 펼침) */
-.content .lib-color.lib-pal { margin: var(--space-24) 0 0; padding: var(--space-16) var(--space-20) var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-large); background: var(--color-bg-base); }
+.content .lib-color.lib-pal { margin: var(--space-24) 0 0; padding: var(--space-16) var(--space-20) var(--space-20); border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); } /* 콘텐츠 카드(목록 카드 · 견본 카드 · 토큰 목록 카드)와 같은 테두리 muted · 모서리 8 (Y-18) */
 .content .lib-color .lib-pal-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-10); margin: 0 0 var(--space-12); }
-.content .lib-color .lib-pal-head b { font: var(--font-title-14-700); color: var(--color-fg-neutral-strongest); }
+.content .lib-color .lib-pal-head b { font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
 .content .lib-color .lib-pal-head span { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
 .content .lib-color .lib-pal-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10) var(--space-24); }
 .content .lib-color .lib-pal-row { position: relative; display: grid; grid-template-columns: calc(var(--size-40) + var(--size-16)) minmax(0, 1fr); align-items: center; gap: var(--space-10); }
@@ -2268,25 +2281,27 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-color .lib-pal-strip { display: flex; height: var(--size-28); margin: 0; padding: 0; overflow: hidden; border-radius: var(--radius-small); list-style: none; }
 .content .lib-color .lib-pal-c { flex: 1 1 0; min-width: 0; margin: 0; background: var(--sw, var(--color-bg-neutral-faint)); }
 
-/* Semantic 견본 카드: 용도 묶음마다 머리(이름 + 개수) + 4열 카드. 1~3장 묶음은 4칸 선반에 이어 놓는다(n1~n4 = 차지하는 칸 수) */
+/* Semantic 견본 카드: 용도 묶음마다 머리(이름 + 개수 — 개수 칸은 안의 화면 읽기 글 .sr가 판을 넘치지 않게 relative) + 4열 카드. 1~3장 묶음은 4칸 선반에 이어 놓는다(n1~n4 = 차지하는 칸 수) */
 .content .lib-color.lib-sw-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24) var(--space-12); margin: var(--space-12) 0 0; }
 .content .lib-color .lib-sw-grp { grid-column: span 1; min-width: 0; }
 .content .lib-color .lib-sw-grp.n2 { grid-column: span 2; }
 .content .lib-color .lib-sw-grp.n3 { grid-column: span 3; }
 .content .lib-color .lib-sw-grp.n4 { grid-column: span 4; }
 .content .lib-color .lib-sw-gh { display: flex; align-items: center; gap: var(--space-6); margin: 0 0 var(--space-10); font: var(--font-label-14-600); color: var(--color-fg-neutral-strong-default); }
-.content .lib-color .lib-sw-n { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-18); height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-full); background: var(--badge-counter-neutral-subtle-color-bg-default); color: var(--badge-counter-neutral-subtle-color-fg-default); font: var(--font-label-11-500); font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.content .lib-color .lib-sw-n { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-18); height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-full); background: var(--badge-counter-neutral-subtle-color-bg-default); color: var(--badge-counter-neutral-subtle-color-fg-default); font: var(--font-label-11-500); font-variant-numeric: tabular-nums; box-sizing: border-box; }
 .content .lib-color .lib-sw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
 .content .lib-color .lib-sw-grp.n1 > .lib-sw-grid { grid-template-columns: minmax(0, 1fr); }
 .content .lib-color .lib-sw-grp.n2 > .lib-sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .content .lib-color .lib-sw-grp.n3 > .lib-sw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.content .lib-color .lib-sw { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-medium); background: var(--color-bg-base); }
+.content .lib-color .lib-sw { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); }
 /* 견본 무대 (LIGHT_SCOPE): 배경 = 그 색 면(알파 색은 바둑판 위) · 글자 = 흰 바탕 위 '가 Aa'(진한 배경 위 글자 색은 어두운 면 위) · 테두리 = 그 색 선 상자 · 그림자 = 회색 무대 위 흰 종이 */
 .content .lib-color .lib-sw-stage { display: flex; align-items: center; justify-content: center; height: var(--size-72); background: linear-gradient(var(--sw), var(--sw)), repeating-conic-gradient(var(--color-bg-neutral-muted) 0 25%, var(--color-bg-base) 0 50%) 0 0 / var(--size-12) var(--size-12); }
 .content .lib-color .lib-sw-stage.is-none { background: var(--color-bg-neutral-faint); }
 .content .lib-color :is(.lib-sw--fg, .lib-sw--border) .lib-sw-stage { background: var(--color-bg-base); }
 .content .lib-color .lib-sw--fg .lib-sw-stage.is-dark { background: var(--color-bg-neutral-strongest-default); }
-.content .lib-color .lib-sw--shadow .lib-sw-stage { background: var(--color-bg-neutral-muted); }
+/* 그림자 무대: large · xlarge 흐림(32 · 44)이 72 무대 밖 글 칸까지 번지지 않게 무대를 96으로 높이고 종이를 32로, 남는 번짐은 무대 안에서 자른다 */
+.content .lib-color .lib-sw--shadow .lib-sw-stage { height: calc(var(--size-48) * 2); overflow: hidden; background: var(--color-bg-neutral-muted); }
+.content .lib-color .lib-sw--shadow .lib-sw-paper { height: var(--size-32); }
 .content .lib-color .lib-sw-glyph { font: var(--font-display-24-700); color: var(--sw); }
 .content .lib-color .lib-sw-box { width: 60%; height: var(--size-36); border: var(--border-width-2) solid var(--sw); border-radius: var(--radius-small); box-sizing: border-box; }
 .content .lib-color .lib-sw-paper { width: 60%; height: var(--size-36); border-radius: var(--radius-medium); background: var(--color-bg-base); }
@@ -2312,14 +2327,7 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-tokens.lib-tok-list { margin: var(--space-12) 0 0; border: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: var(--radius-medium); background: var(--color-bg-base); }
 .content .lib-tokens .lib-tok-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16); min-height: calc(var(--size-56) + var(--space-4)); padding: var(--space-12) var(--space-24); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); box-sizing: border-box; }
 .content .lib-tokens .lib-tok-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
-/* 층 거름 = DS FilterChip small 모양(chip-filter-*), 고른 칩은 포털 칩과 같은 회색 면 + 진한 선 */
-.content .lib-tokens .lib-tok-chip { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--chip-filter-small-size-height); margin: 0; padding: 0 var(--chip-filter-small-space-padding-x); border: 0; border-radius: var(--chip-filter-radius); background: var(--chip-filter-color-bg-default); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--chip-filter-color-border-default); font: var(--font-label-13-500); color: var(--chip-filter-color-fg-default); white-space: nowrap; cursor: pointer; transition: background-color var(--motion-duration-state) var(--motion-easing-state); }
-.content .lib-tokens .lib-tok-chip:hover { background: var(--chip-filter-color-bg-hover); }
-.content .lib-tokens .lib-tok-chip:active { background: var(--chip-filter-color-bg-pressed); }
-.content .lib-tokens .lib-tok-chip[aria-pressed='true'] { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--color-fg-neutral-strongest); }
-.content .lib-tokens .lib-tok-chip:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
-.content .lib-tokens .lib-tok-chip-n { font: var(--font-label-13-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
-.content .lib-tokens .lib-tok-chip[aria-pressed='true'] .lib-tok-chip-n { color: inherit; }
+/* 층 거름 = 목록(#components · #blocks)과 같은 거름 칩 .lib-fchip 한 벌(DS FilterChip small 모양 · 고름 = 회색 면 + border-neutral-strongest, 다크 보완도 같이) */
 .content .lib-tokens .lib-tok-tools { display: flex; align-items: center; gap: var(--space-12); margin-left: auto; }
 .content .lib-tokens .lib-tok-count { font: var(--font-label-14-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
 .content .lib-tokens .lib-tok-count b { font: var(--font-label-14-700); color: var(--color-fg-neutral-strongest); }
@@ -2341,8 +2349,9 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-tokens .fd-token-table :is(th, td):last-child { padding-right: var(--space-24); }
 .content .lib-tokens .fd-token-table tbody tr:last-child td { border-bottom: 0; }
 .content .lib-tokens .fd-token-table tbody tr:hover td { background: var(--color-bg-neutral-faint); }
-.content .lib-tokens .fd-token-table th:nth-child(1) { width: 26%; }
-.content .lib-tokens .fd-token-table th:nth-child(2) { width: 13%; }
+/* 값 칸 최소 120: 좁은 창(1280)에서도 견본 + 헥스가 한 줄. 늘어난 만큼은 토큰 칸에서 가져온다(두 칸 합 39% 그대로 — 설명 칸은 좁아지지 않게) */
+.content .lib-tokens .fd-token-table th:nth-child(1) { width: min(26%, calc(39% - var(--size-40) * 3)); }
+.content .lib-tokens .fd-token-table th:nth-child(2) { width: max(13%, calc(var(--size-40) * 3)); }
 .content .lib-tokens .fd-token-table th:nth-child(3) { width: 20%; }
 .content .lib-tokens .fd-token-table th:nth-child(4) { width: 18%; }
 .content .lib-tokens .fd-token-table td.nowrap { white-space: normal; overflow-wrap: anywhere; }
