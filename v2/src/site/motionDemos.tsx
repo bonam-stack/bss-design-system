@@ -10,27 +10,36 @@ import { Accordion, Alert, Button, DatePicker, Dialog, Modal, Popover, Select, S
 import { lightLayerHost } from './theme';
 import { placeStripe, placeToast } from './floatPlace';
 
-/** 화면 아래 알림 자리(Toast · Snackbar)는 한 번에 하나: 새로 띄우면 앞의 것을 닫는다 (가이드: 여러 개를 겹쳐 쌓지 않습니다) */
-let closeBottom: (() => void) | null = null;
+/** 띄운 예시는 한 번에 하나: 다른 예시를 띄우면 앞의 것을 닫는다(12-29 사용자 '다른 액션 띄우면 사라져야'). 가이드도 알림을 여러 개 겹쳐 쌓지 않는다 */
+let closeOpen: (() => void) | null = null;
 
-/** 버튼으로 여닫는 예시 한 벌. slot="bottom"이면 화면 아래 알림 자리를 차지한다. 띄운 알림 안에서 닫으면 포커스를 버튼으로 돌려준다 */
-function Toggle({ on, off = '닫기', slot, children }: { on: string; off?: string; slot?: 'bottom'; children: (open: boolean, set: (v: boolean) => void) => ReactNode }) {
+/** 버튼으로 여닫는 예시 한 벌. 띄운 알림 안에서 닫으면 포커스를 버튼으로 돌려준다.
+ *  열려 있는 동안 다른 예시 칸(.mo-live — 스위치 · 아코디언 · 선택 목록 등)을 눌러도 닫는다. 띄운 알림 자체(라이트 층)를 누르는 것은 그대로 */
+function Toggle({ on, off = '닫기', children }: { on: string; off?: string; children: (open: boolean, set: (v: boolean) => void) => ReactNode }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+  // 스스로 닫을 때(닫기 · Esc)만 포커스를 이 버튼으로 돌려준다. 다른 예시 때문에 닫힐 때는 돌려주지 않는다:
+  // 돌려주면 화면이 이 버튼으로 굴러 가 방금 누른 단추를 놓친다 (그래서 사이드 패널은 restoreFocus를 끄고 여기서 돌려준다)
   const set = (v: boolean) => {
     const cur = document.activeElement;
-    if (!v && cur instanceof HTMLElement && cur.closest('.mo-float')) btn.current?.focus();
+    if (!v && cur instanceof HTMLElement && cur.closest('.mo-float, [data-ds-layer]')) btn.current?.focus();
     setOpen(v);
   };
   useEffect(() => {
-    if (slot !== 'bottom' || !open) return;
-    closeBottom?.();
+    if (!open) return;
+    closeOpen?.();
     const mine = () => setOpen(false);
-    closeBottom = mine;
-    return () => {
-      if (closeBottom === mine) closeBottom = null;
+    closeOpen = mine;
+    const away = (e: PointerEvent) => {
+      const card = e.target instanceof Element ? e.target.closest('.mo-live') : null;
+      if (card && !card.contains(btn.current)) mine();
     };
-  }, [open, slot]);
+    document.addEventListener('pointerdown', away, true);
+    return () => {
+      document.removeEventListener('pointerdown', away, true);
+      if (closeOpen === mine) closeOpen = null;
+    };
+  }, [open]);
   return (
     <>
       <Button ref={btn} type="square" size="small" label={open ? off : on} aria-expanded={open} onClick={() => set(!open)} />
@@ -59,7 +68,7 @@ function Float({ at, open, children }: { at: 'bottom' | 'top'; open: boolean; ch
 
 /** 토스트: 4초 뒤 스스로 사라지고, 마우스를 올린 동안은 시간을 멈춘다 (가이드 표시 규칙) */
 function ToastDemo() {
-  return <Toggle on="토스트 띄우기" off="토스트 닫기" slot="bottom">{(open, set) => <ToastFloat open={open} onDone={() => set(false)} />}</Toggle>;
+  return <Toggle on="토스트 띄우기" off="토스트 닫기">{(open, set) => <ToastFloat open={open} onDone={() => set(false)} />}</Toggle>;
 }
 function ToastFloat({ open, onDone }: { open: boolean; onDone: () => void }) {
   const [hold, setHold] = useState(false);
@@ -113,7 +122,7 @@ const DEMOS: Record<string, () => ReactNode> = {
   ),
   Toast: () => <ToastDemo />,
   Snackbar: () => (
-    <Toggle on="스낵바 띄우기" off="스낵바 닫기" slot="bottom">
+    <Toggle on="스낵바 띄우기" off="스낵바 닫기">
       {(open, set) => (
         <Float at="bottom" open={open}>
           <Snackbar open={open} type="basic" title="보관했습니다" message="보관함에서 볼 수 있습니다." actionLabel="실행 취소" style={{ maxWidth: '100%', boxSizing: 'border-box' }} onAction={() => set(false)} onClose={() => set(false)} />
@@ -139,7 +148,7 @@ const DEMOS: Record<string, () => ReactNode> = {
   ViewerModal: () => <Toggle on="뷰어 열기">{(open, set) => <ViewerModal open={open} portal={lightLayerHost()} title="신청서" onClose={() => set(false)} trailingActions={<Button appearance="base" size="xlarge" label="닫기" onClick={() => set(false)} />} />}</Toggle>,
   SidePanel: () => (
     <Toggle on="사이드 패널 열기" off="사이드 패널 닫기">
-      {(open, set) => <SidePanel open={open} portal={lightLayerHost()} title="요금제 정보" onClose={() => set(false)} actions={<Button appearance="base" size="xlarge" label="닫기" onClick={() => set(false)} style={{ flex: 1 }} />} />}
+      {(open, set) => <SidePanel open={open} portal={lightLayerHost()} restoreFocus={false} title="요금제 정보" onClose={() => set(false)} actions={<Button appearance="base" size="xlarge" label="닫기" onClick={() => set(false)} style={{ flex: 1 }} />} />}
     </Toggle>
   ),
   Alert: () => <Toggle on="얼럿 띄우기" off="얼럿 닫기">{(open, set) => <Alert open={open} portal={lightLayerHost()} title="저장하지 못했습니다" message="잠시 후 다시 시도해 주세요." actionLabel="확인" onConfirm={() => set(false)} />}</Toggle>,
