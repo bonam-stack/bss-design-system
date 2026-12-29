@@ -1,5 +1,6 @@
 // BSS 디자인 포털 페이지: 홈 · 목록 · 카탈로그 항목 · 거버넌스 · UX 가이드라인 · 승격 심사, 그리고 Foundations · 역할별 작업 페이지로 나눈다.
 // 고친 내용은 초안 → 미리보기 확인 → 배포 요청 → 관리자 배포.
+import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import * as P from '../portal/store';
 import type { Draft, HistoryEntry, Item, Kind, Role } from '../portal/store';
@@ -21,7 +22,11 @@ import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
 import { familyParent } from '../family';
-import { Button } from '../../ds';
+import { CardThumb } from '../thumbs';
+import updatesData from '../../../catalog/updates.json';
+import { Button, Icon, Popover, SearchField } from '../../ds';
+import { PopoverText } from '../../ds/components/Popover';
+import { useFocusManager } from '../../ds/parts/Layer';
 
 
 const KIND_LABEL: Record<Kind, string> = { block: 'Blocks', comp: 'Components', layout: 'UX 가이드라인 · 레이아웃' };
@@ -56,8 +61,8 @@ export function portalPage(route: string, role: Role): ReactNode | null {
     case 'deploy': return role === 'approver' ? <Deploy /> : null;
     case 'recheck': return role === 'approver' ? <Recheck /> : null;
     case 'roles': return role === 'approver' ? <Roles /> : null;
-    case 'components': return <ItemList kind="comp" />;
-    case 'blocks': return <ItemList kind="block" />;
+    case 'components': return <ItemList key="comp" kind="comp" />;
+    case 'blocks': return <ItemList key="block" kind="block" />;
     case 'patterns': return <PatternList />;
     case 'ux-guide': return <UxGuide />;
     case 'rules': return <Rules />;
@@ -261,6 +266,198 @@ function Grid({ list: L }: { list: Item[] }) {
   );
 }
 
+// ---------- DS라이브러리 목록 (컴포넌트 · 블록 전체): 미리보기 카드 갤러리 ----------
+// 위에서 아래로: 공통 머리 → 숫자 칸 4개(이름 · 숫자 · 회색 한 줄) → 함께 보는 칩 줄 → 거름 칩 · 검색 · 총 n개 → 묶음(h2 · h3)마다 카드 3열.
+// 카드 = 미리보기 무대(점 격자 · 라이트 원소스, ../thumbs.tsx) + 이름 · 한글 이름 · 설명 2줄 · Figma · UX 가이드 꼬리표. 카드 전체가 링크 하나.
+// 모양은 portal.css 'DS라이브러리 목록' 구역(.lib-…)에만 있다 — 공용 .cards · .card는 쓰지 않는다.
+
+/** 확인 꼬리표: 있음 = 채운 꼬리표 + ✓, 없음 = 흐린 테두리 꼬리표 + 화면 읽기용 '없음' (title 툴팁 없음) */
+function LibTag({ on, label }: { on: boolean; label: string }) {
+  return (
+    <span className={`lib-tag${on ? ' on' : ''}`}>
+      {on ? <Icon name="line/check" size="var(--size-12)" /> : null}
+      {label}
+      <span className="sr">{on ? ' 있음' : ' 없음'}</span>
+    </span>
+  );
+}
+
+/** 목록 카드 하나. 상태(초안 · 임시)는 무대 왼쪽 위 배지(St/StOf와 같은 색), 최근 바뀜은 오른쪽 위 점 — 둘 다 이름 뒤 화면 읽기용 글로도 */
+function LibCard({ it }: { it: Item }) {
+  const f = P.flagOf(it.code);
+  const ko = it.nameKo && it.nameKo !== it.name ? it.nameKo : '';
+  return (
+    <a className="lib-card" href={`#${it.code}`}>
+      <span className="lib-stage sbm-thumb">
+        <CardThumb code={it.code} />
+        {it.status !== 'pub' ? (
+          <span className="lib-st" aria-hidden="true">
+            <StOf s={it.status} />
+          </span>
+        ) : null}
+        {f ? <span className="lib-dot" aria-hidden="true" /> : null}
+      </span>
+      <span className="lib-body">
+        <span className="lib-name">
+          <b>{it.name}</b>
+          {ko ? <small>{ko}</small> : null}
+          {it.status !== 'pub' ? <span className="sr">{` · ${P.STATUS[it.status]}`}</span> : null}
+          {f ? <span className="sr"> · 최근 바뀜</span> : null}
+        </span>
+        <span className="lib-desc">{human(it.meaning)}</span>
+        <span className="lib-tags">
+          <LibTag on={it.design} label="Figma" />
+          <LibTag on={it.ux} label="UX 가이드" />
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function LibGrid({ list, cols }: { list: Item[]; cols?: number }) {
+  return (
+    <div className={`lib-grid${cols ? ` lib-cols-${cols}` : ''}`}>
+      {list.map((i) => (
+        <LibCard key={i.code} it={i} />
+      ))}
+    </div>
+  );
+}
+
+/** 숫자 칸 (스튜디오 Y-119 형식): 칸마다 이름 · 숫자(+ 단위 또는 / 전체) · 회색 한 줄 */
+function LibStats({ items }: { items: { k: string; n: number; of?: number; sub: string; dot?: boolean }[] }) {
+  return (
+    <ul className="lib-stats" aria-label="한눈에 보기">
+      {items.map((x) => (
+        <li key={x.k} className="lib-stat">
+          <span className="lib-stat-k">
+            {x.dot ? <span className="lib-stat-dot" aria-hidden="true" /> : null}
+            {x.k}
+          </span>
+          <span className="lib-stat-v">
+            <b>{x.n}</b>
+            <small>{x.of != null ? `/ ${x.of}` : '개'}</small>
+          </span>
+          <span className="lib-stat-s">{x.sub}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 검색어 → 낱말들 (모두 들어 있어야 맞음) */
+const words = (q: string) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hit = (i: Item, w: string[]) => {
+  if (!w.length) return true;
+  const hay = `${i.name} ${i.nameKo || ''} ${human(i.meaning)} ${i.code}`.toLowerCase();
+  return w.every((x) => hay.includes(x));
+};
+
+/** 거름 칩(FilterChip small 모양) · 검색 칸(DS SearchField) · 총 n개 한 줄. 조회 조건 상자는 두지 않는다(업무 화면 느낌 피함) */
+function LibFilter({ label, chips, value, onPick, after, q, onQ, place, shown, total }: { label: string; chips: { v: string; t: string; n: number }[]; value: string; onPick: (v: string) => void; after?: ReactNode; q: string; onQ: (q: string) => void; place: string; shown: number; total: number }) {
+  return (
+    <div className="lib-bar">
+      <div className="lib-chips" role="group" aria-label={label}>
+        {chips.map((c) => (
+          <button key={c.v} type="button" className="lib-fchip" aria-pressed={value === c.v} onClick={() => onPick(c.v)}>
+            {c.t}
+            <span>{c.n}</span>
+          </button>
+        ))}
+        {after}
+      </div>
+      <div className="lib-bar-r">
+        <span className="lib-search">
+          <SearchField
+            size="small"
+            width="100%"
+            value={q}
+            onChange={onQ}
+            placeholder={place}
+            aria-label={place}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && q) {
+                e.preventDefault();
+                onQ('');
+              }
+            }}
+          />
+        </span>
+        <span className="lib-total" aria-live="polite">
+          {q.trim() ? (
+            <>
+              검색결과 <b>{shown}</b>개 / 총 {total}개
+            </>
+          ) : (
+            <>
+              총 <b>{shown}</b>개
+            </>
+          )}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** 정보 단추로 여는 설명 (DS Popover): 열면 창 안으로 포커스(parts/Layer useFocusManager), Esc · 닫기 → 단추로 복귀, 밖을 누르거나 Tab으로 나가면 닫힘 */
+function InfoPop({ label, title, lines }: { label: string; title: string; lines: string[] }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLSpanElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
+  const id = useId();
+  useFocusManager(pop, { active: open, trap: false, restore: false, focusOnOpen: true });
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: MouseEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', down);
+    return () => document.removeEventListener('mousedown', down);
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    btn.current?.focus();
+  };
+  return (
+    <span
+      ref={wrap}
+      className="lib-info"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          e.preventDefault();
+          close();
+        }
+      }}
+      onBlur={(e) => {
+        const to = e.relatedTarget as Node | null;
+        if (open && to && !wrap.current?.contains(to)) setOpen(false);
+      }}
+    >
+      <button ref={btn} type="button" className="lib-info-btn" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => (open ? close() : setOpen(true))}>
+        <Icon name="line/info" size="var(--size-icon-xsmall)" />
+        {label}
+      </button>
+      <span className="lib-pop">
+        <Popover ref={pop} id={id} open={open} placement="bottom" showFooter={false} title={title} style={{ width: 'var(--size-360)' }} content={lines.map((t) => <PopoverText key={t} text={t} />)} onClose={close} />
+      </span>
+    </span>
+  );
+}
+
+/** 페이지 안 다른 자리로 가는 칩 (해시는 페이지 경로로 쓰므로 링크 대신 굴리기 단추 — 목차와 같다) */
+function JumpChip({ to, label }: { to: string; label: string }) {
+  return (
+    <button
+      type="button"
+      className="lib-chip"
+      onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}
+    >
+      {label}
+    </button>
+  );
+}
+
 function ItemList({ kind }: { kind: 'comp' | 'block' }) {
   const { can } = usePortal();
   // 함께 보는 하위 컴포넌트(RadioGroup 등)는 부모 카드로 들어간다
@@ -273,86 +470,159 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
         title={isComp ? '컴포넌트' : '블록'}
         lead={isComp ? '블록 안에 들어가는 최소 부품입니다. ✓ 표시는 Figma 디자인 에셋과 사용 가이드가 있는 것입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 블록 정의에 있습니다.'}
       />
-      {isComp ? (
-        <p className="note">
-          여러 컴포넌트에 같이 쓰는 사용 가이드는 거버넌스 › UX 패턴 가이드 › 컴포넌트 공통에 있습니다:{' '}
-          {commonDocs().map((d, j) => (
-            <span key={d.id}>
-              {j ? ' · ' : ''}
-              <a href={`#${guideRoute(d.id)}`}>{d.title}</a>
-            </span>
-          ))}
-        </p>
-      ) : null}
-      {isComp && can('figma') ? (
+      {isComp ? <CompList list={I} figma={can('figma')} /> : <BlockList list={I} />}
+    </>
+  );
+}
+
+/** 컴포넌트 전체: 묶음(내비게이션 · 버튼 · 입력 …)마다 카드. 거름 칩 = 묶음 */
+function CompList({ list: I, figma }: { list: Item[]; figma: boolean }) {
+  const [sel, setSel] = useState('all');
+  const [q, setQ] = useState('');
+  const w = words(q);
+  const groups = compGroups()
+    .map((g) => ({ g, L: I.filter((i) => (i.group || '기타') === g) }))
+    .filter((x) => x.L.length);
+  const inSel = sel === 'all' ? I : groups.find((x) => x.g === sel)?.L || [];
+  const shown = groups.filter((x) => sel === 'all' || x.g === sel).map((x) => ({ ...x, L: x.L.filter((i) => hit(i, w)) })).filter((x) => x.L.length);
+  const n = shown.reduce((a, x) => a + x.L.length, 0);
+  const days = (updatesData as { days: number }).days;
+  return (
+    <div className="lib-list lib-list--comp">
+      <LibStats
+        items={[
+          { k: '전체', n: I.length, sub: `묶음 ${groups.length}개 · 블록 안 최소 부품` },
+          { k: 'Figma 에셋', n: I.filter((i) => i.design).length, of: I.length, sub: 'Figma 컴포넌트 세트 연결' },
+          { k: 'UX 가이드', n: I.filter((i) => i.ux).length, of: I.length, sub: 'UX 패턴 가이드 사용 기준 있음' },
+          { k: '최근 바뀜', n: I.filter((i) => P.flagOf(i.code)).length, sub: `new · updated · ${days}일 동안 표시`, dot: true },
+        ]}
+      />
+      <div className="lib-rel">
+        <span className="lib-rel-t">여러 컴포넌트에 같이 쓰는 가이드</span>
+        {commonDocs().map((d) => (
+          <a key={d.id} className="lib-chip" href={`#${guideRoute(d.id)}`}>
+            {d.title}
+          </a>
+        ))}
+      </div>
+      {figma ? (
         <p className="row">
           <a className="btn2 sm" href="#convert">
             새 컴포넌트는 DS 작업 › 소스 변환에서 Figma 주소로 추가
           </a>
         </p>
       ) : null}
-      {isComp ? (
-        compGroups().map((g) => {
-          const L = I.filter((i) => (i.group || '기타') === g);
-          if (!L.length) return null;
-          return (
-            <div key={g}>
-              <h2 id={`g-${g}`}>
-                {g} <span className="count">{L.length}</span>
-              </h2>
-              <Grid list={L} />
-            </div>
-          );
-        })
+      <LibFilter label="묶음으로 거르기" chips={[{ v: 'all', t: '전체', n: I.length }, ...groups.map((x) => ({ v: x.g, t: x.g, n: x.L.length }))]} value={sel} onPick={setSel} q={q} onQ={setQ} place="컴포넌트 이름 · 한글 이름 · 설명 검색" shown={n} total={inSel.length} />
+      {shown.length ? (
+        shown.map((x) => (
+          <section key={x.g} className="lib-sec">
+            <h2 id={`g-${x.g}`} className="lib-h2">
+              {x.g} <span className="count lib-count">{x.L.length}</span>
+            </h2>
+            <LibGrid list={x.L} />
+          </section>
+        ))
       ) : (
-        <BlockSections list={I} />
+        <p className="lib-empty">검색에 맞는 컴포넌트가 없습니다.</p>
       )}
-    </>
+    </div>
   );
 }
 
-/** 블록 성격별 묶음 (공통 · 기능 · BO 블록이 같은 분류) */
-function TypeGrid({ list }: { list: Item[] }) {
+/** 블록 성격별 묶음(h3) 선반: 1~3장짜리 묶음은 한 줄에 이어 붙여 빈칸을 줄이고, 4장 이상은 한 줄을 다 쓴다 (카드 폭은 모두 같다) */
+function TypeShelf({ list, empty }: { list: Item[]; empty: string }) {
+  const groups = P.BLOCK_TYPES.map((t) => ({ t, L: list.filter((i) => P.blockType(i) === t) })).filter((x) => x.L.length);
+  if (!groups.length) return <p className="lib-empty">{empty}</p>;
   return (
-    <>
-      {P.BLOCK_TYPES.map((t) => {
-        const L = list.filter((i) => P.blockType(i) === t);
-        return L.length ? (
-          <div key={t}>
-            <h3>
-              {t} <span className="count">{L.length}</span>
+    <div className="lib-shelf">
+      {groups.map((x) => {
+        const span = Math.min(3, x.L.length);
+        return (
+          <div key={x.t} className={`lib-grp lib-span-${span}`}>
+            <h3 className="lib-h3">
+              {x.t} <span className="count lib-count">{x.L.length}</span>
             </h3>
-            <Grid list={L} />
+            <LibGrid list={x.L} cols={span} />
           </div>
-        ) : null;
+        );
       })}
-    </>
+    </div>
   );
 }
 
-/** Blocks: 공통 블록 · 업무 블록(+ 승격 진행) */
-function BlockSections({ list: I }: { list: Item[] }) {
+/** 블록 전체: 공통 블록 · 업무 블록(기능 · BO, + 승격 진행) · 블록 정의. 거름 칩 = 블록 성격(공통 · 기능 · BO가 같은 분류) */
+function BlockList({ list: I }: { list: Item[] }) {
+  const [sel, setSel] = useState('all');
+  const [q, setQ] = useState('');
+  const w = words(q);
   const sb = I.filter((i) => P.isSb(i));
+  const common = I.filter((i) => !P.isSb(i));
   const promos = P.promotions().filter((p) => /^tb-/.test(p.code));
+  const types = P.BLOCK_TYPES.filter((t) => I.some((i) => P.blockType(i) === t));
+  const pass = (i: Item) => (sel === 'all' || P.blockType(i) === sel) && hit(i, w);
+  const inSel = I.filter((i) => sel === 'all' || P.blockType(i) === sel);
+  const n = I.filter(pass).length;
+  const filtering = sel !== 'all' || !!w.length;
+  const none = (label: string, all: Item[]) => (filtering ? '고른 조건에 맞는 블록이 없습니다.' : all.length ? '' : `${label}이 아직 없습니다.`);
+  const draft = I.filter((i) => i.status === 'draft').length;
+  const tmp = I.filter((i) => i.status === 'tmp').length;
+  const commonTypes = new Set(common.map((i) => P.blockType(i))).size;
   return (
-    <>
-      <p className="note">공통 · 기능 · BO 블록은 같은 성격으로 나눕니다: {P.BLOCK_TYPES.join(' · ')}. 성격은 블록이 놓이는 슬롯과 블록 정의를 따르므로, 같은 성격끼리 비교해 겹치는 업무 블록을 공통 블록으로 승격합니다.</p>
-      <h2 id="common">공통 블록</h2>
-      <TypeGrid list={I.filter((i) => !P.isSb(i))} />
+    <div className="lib-list lib-list--block">
+      <LibStats
+        items={[
+          { k: '전체', n: I.length, sub: [`공통 ${common.length}`, ...P.SB_DOMAINS.map((d) => `${P.SB_GROUP[d].replace(' 블록', '')} ${sb.filter((i) => P.sbDomain(i) === d).length}`)].join(' · ') },
+          { k: '공통 블록', n: common.length, sub: `성격 ${commonTypes}가지 · 승격된 표준 블록` },
+          { k: 'Figma 에셋', n: I.filter((i) => i.design).length, of: I.length, sub: 'Figma 디자인 에셋 있음' },
+          { k: '초안 · 임시', n: draft + tmp, sub: `초안 ${draft} · 임시 ${tmp} · 게시 전` },
+        ]}
+      />
+      <div className="lib-rel">
+        <span className="lib-rel-t">바로 가기</span>
+        <JumpChip to="common" label="공통 블록" />
+        {P.SB_DOMAINS.map((d) => (
+          <JumpChip key={d} to={`blk-${d}`} label={P.SB_GROUP[d]} />
+        ))}
+        <JumpChip to="modules" label="블록 정의" />
+      </div>
+      <LibFilter
+        label="블록 성격으로 거르기"
+        chips={[{ v: 'all', t: '전체', n: I.length }, ...types.map((t) => ({ v: t, t, n: I.filter((i) => P.blockType(i) === t).length }))]}
+        value={sel}
+        onPick={setSel}
+        after={
+          <InfoPop
+            label="블록 성격 기준"
+            title="블록 성격 기준"
+            lines={[`공통 · 기능 · BO 블록은 같은 성격으로 나눕니다: ${P.BLOCK_TYPES.join(' · ')}.`, '성격은 블록이 놓이는 슬롯과 블록 정의를 따르므로, 같은 성격끼리 비교해 겹치는 업무 블록을 공통 블록으로 승격합니다.']}
+          />
+        }
+        q={q}
+        onQ={setQ}
+        place="블록 이름 · 설명 검색"
+        shown={n}
+        total={inSel.length}
+      />
+      <section className="lib-sec lib-sec--top">
+        <h2 id="common" className="lib-h2">
+          공통 블록 <span className="count lib-count">{common.length}</span>
+        </h2>
+        <TypeShelf list={common.filter(pass)} empty={none('공통 블록', common)} />
+      </section>
       {P.SB_DOMAINS.map((dm) => {
         const L = sb.filter((i) => P.sbDomain(i) === dm);
         return (
-          <div key={dm}>
-            <h2 id={`blk-${dm}`}>
-              {P.SB_GROUP[dm]} <span className="count">{L.length}</span>
+          <section key={dm} className="lib-sec lib-sec--top">
+            <h2 id={`blk-${dm}`} className="lib-h2">
+              {P.SB_GROUP[dm]} <span className="count lib-count">{L.length}</span>
             </h2>
-            {L.length ? <TypeGrid list={L} /> : null}
-          </div>
+            <TypeShelf list={L.filter(pass)} empty={none(P.SB_GROUP[dm], L)} />
+          </section>
         );
       })}
       {promos.length ? (
         <>
-          <h3>승격 진행</h3>
+          <h3 className="lib-h3">승격 진행</h3>
           <Table
             cols={['업무 블록', '사용', '판단', '단계', '상태']}
             rows={promos.map((p) => (
@@ -369,22 +639,27 @@ function BlockSections({ list: I }: { list: Item[] }) {
           />
         </>
       ) : null}
-      <h2 id="modules">블록 정의</h2>
-      <p className="note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 블록 문서입니다. 지켜야 할 권장 · 금지는 각 블록 정의 문서의 Do / Don't에 번호로 있습니다.</p>
-      {[...new Set(docsIn('blocks').map((d) => d.group.split(' › ')[0] || '블록'))].map((g) => (
-        <p key={g}>
-          <b>{g}</b>{' '}
-          {docsIn('blocks')
-            .filter((d) => (d.group.split(' › ')[0] || '블록') === g)
-            .map((d, j) => (
-              <span key={d.id}>
-                {j ? ' · ' : ''}
-                <a href={`#${guideRoute(d.id)}`}>{d.title}</a>
-              </span>
-            ))}
-        </p>
-      ))}
-    </>
+      <section className="lib-sec lib-sec--top">
+        <h2 id="modules" className="lib-h2">
+          블록 정의
+        </h2>
+        <p className="lib-note">블록이 무엇이고 어떻게 구성되는지 정한 UX 패턴 가이드의 블록 문서입니다. 지켜야 할 권장 · 금지는 각 블록 정의 문서의 Do / Don't에 번호로 있습니다.</p>
+        {[...new Set(docsIn('blocks').map((d) => d.group.split(' › ')[0] || '블록'))].map((g) => (
+          <div key={g} className="lib-def">
+            <span className="lib-def-t">{g}</span>
+            <span className="lib-def-chips">
+              {docsIn('blocks')
+                .filter((d) => (d.group.split(' › ')[0] || '블록') === g)
+                .map((d) => (
+                  <a key={d.id} className="lib-chip" href={`#${guideRoute(d.id)}`}>
+                    {d.title}
+                  </a>
+                ))}
+            </span>
+          </div>
+        ))}
+      </section>
+    </div>
   );
 }
 

@@ -29,6 +29,8 @@ const ROUTES = {
   'sbp-search_multi_toggle': ['.sbp-preview .sbp-mock'],
   'b-gnb': ['.sbp-preview .sbp-mock'],
   'ds-map': ['.sbm-thumb .sbm-thumb-in'],
+  components: ['.lib-stage .lib-fit'], // 목록 카드 미리보기 무대(.lib-stage = .sbm-thumb 범위) — 화면에 든 카드만 그린다
+  blocks: ['.lib-stage .lib-paper'],
   'g-resp-dialog': ['.gx-ex-screen .gx-ex-page'],
 };
 /** 좁은 창(860 이하 규칙)에서도 한 쪽 */
@@ -101,8 +103,11 @@ async function open(b, site, route, theme, width = 1400) {
   await p.goto(`${site}#${route}`);
   // SB · DS 블록 본문은 스펙 · 디스크립션 · 키 · 마스터를 다 불러온 뒤 그린다
   if (/^(sbp|b)-/.test(route)) await p.waitForFunction(() => [...document.querySelectorAll('.content h2')].some((h) => h.textContent.trim().startsWith('개발 정보')), null, { timeout: 15000 }).catch(() => {});
+  // 늦게 불러오는 자료(매핑표 섹션 등)가 다 온 뒤, 그때 켜진 단추의 색 전환(0.1초)까지 끝나고 잰다 — 전환 중간 색(꺼진 색)을 재면 대비가 낮게 나온다
+  await p.waitForLoadState('networkidle').catch(() => {});
   await p.waitForTimeout(700);
   await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => {}))));
   return { ctx, p, errs };
 }
 

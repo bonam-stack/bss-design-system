@@ -202,12 +202,13 @@ export function App() {
     if (redirect) location.replace(`#${redirect}`);
   }, [redirect]);
 
-  // 목차: 본문 h2 · h3 (해시는 페이지 경로로 쓰므로 목차는 버튼으로 스크롤)
+  // 목차: 본문 h2 · h3 (해시는 페이지 경로로 쓰므로 목차는 버튼으로 스크롤).
+  // 그림으로만 둔 미리보기(inert · aria-hidden — 목록 카드 섬네일 등)와 열린 팝오버 안 제목은 문서 제목이 아니라 건너뛴다
   useLayoutEffect(() => {
     const el = content.current;
     if (!el) return;
     const build = () => {
-      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, details.dev, .dbox, .sbp-preview, .sbm, .gx-ex, .mo-live') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
+      const hs = [...el.querySelectorAll('h2, h3')].filter((h) => !h.closest('.ed-panel, dialog, [role="dialog"], [inert], [aria-hidden="true"], details.dev, .dbox, .sbp-preview, .sbm, .gx-ex, .mo-live') && !h.classList.contains('sr') && h.textContent!.trim()) as HTMLElement[];
       // 늦게 그려진 제목도 이미 쓴 번호와 겹치지 않게 빈 번호를 준다
       const used = new Set(hs.map((h) => h.id).filter(Boolean));
       let n = 0;

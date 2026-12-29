@@ -8,8 +8,6 @@ import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { CodeBlock, CopyButton, Head, SaveButton } from '../ui';
 import { catalog, components } from '../data';
-import { pascal, repoComponent, sampleFor } from '../live';
-import { Boundary } from './ComponentPage';
 import { MISS_LEVEL, loadSections, sbMissingParts, sbPatterns, sbRoute } from '../sbp/data';
 import type { SbMissingPart, SbSection } from '../sbp/data';
 import mapJson from '../../../catalog/sb-ds-map.json';
@@ -17,26 +15,10 @@ import { AI_BASE, SITE, aiText, buildMap, groupRows } from '../map-core.js';
 import type { MapRow } from '../map-core.js';
 import { PREVIEWS } from '../sbp/previews';
 import { CaseCtx } from '../sbp/kit';
+import { CompThumb, Thumb, inert, sbPreviewId, sbWithPreview } from '../thumbs';
 import { Badge, Button, Modal, Tabs } from '../../ds';
 
 const comps = Object.fromEntries(components.map((c) => [c.data.key, { figmaKey: c.data.figma?.componentKey || null, guide: c.guide || null }]));
-
-/** DS 컴포넌트 기본 모양 (Figma 기본 속성 + 미리보기 글). 표에서는 줄여서(sbm-cthumb), 빠른 보기에서는 제 크기로(big) */
-function CompThumb({ code, big = false }: { code: string; big?: boolean }) {
-  const sc = components.find((c) => c.data.key === code.slice(2));
-  const C = repoComponent(pascal(code.slice(2)));
-  if (!sc || !C) return <span className="sbm-none">미리보기 없음</span>;
-  const props: Record<string, unknown> = {};
-  for (const p of sc.data.props || []) if ((p.type === 'variant' || p.type === 'boolean') && p.default != null) props[p.name.replace(/[^a-zA-Z0-9]/g, '')] = p.type === 'boolean' ? p.default === true || p.default === 'true' : p.default;
-  const all = { ...props, ...(C.meta?.texts || {}), ...(sampleFor(C.meta, props) || {}) };
-  return (
-    <span className={big ? 'sbm-cbig' : 'sbm-cthumb'} aria-hidden="true">
-      <Boundary resetKey={code}>
-        <C {...all} />
-      </Boundary>
-    </span>
-  );
-}
 
 /** 화면에는 주소의 # 뒤만 (전체 주소는 링크 title · AI 설명글에) */
 const hashOf = (url: string) => url.replace(SITE, '');
@@ -126,37 +108,7 @@ function Usage({ r, onPick, compact = false }: { r: MapRow; onPick?: (code: stri
 
 /** 줄의 문서 주소: DS에 있으면 DS 문서, 없으면 첫 SB 블록 문서 */
 const homeOf = (r: MapRow) => (r.ds.exists ? `#${r.code}` : r.sb.items[0] ? `#${r.sb.items[0].url.split('#')[1]}` : null);
-/** SB 블록 주소(#sbp-<id>) → 미리보기 id */
-const sbPreviewId = (url: string) => {
-  const h = url.split('#')[1] || '';
-  return h.startsWith('sbp-') ? h.slice(4) : null;
-};
-
-/** 미리보기는 그림일 뿐: 안의 단추 · 입력이 Tab · 스크린리더에 잡히지 않게 inert (React 18은 inert 속성을 모른다) */
-const inert = (el: HTMLElement | null) => el?.setAttribute('inert', '');
-/** 블록 미리보기에서는 첫 케이스(기본 상태)만 */
-const noCases = { one: true, sel: 0, setCaps: () => {} };
-/** 블록 미리보기에 쓸 SB 블록 (미리보기가 있는 것만) */
-const sbWithPreview = (r: MapRow) => r.sb.items.filter((x) => { const id = sbPreviewId(x.url); return !!id && !!PREVIEWS[id]; });
-
-/** 표 미리보기 칸: 컴포넌트는 기본 모양, 블록은 SB 블록 미리보기를 줄여서 */
-function Thumb({ r }: { r: MapRow }) {
-  if (r.kind === 'comp' && r.ds.exists) return <CompThumb code={r.code} />;
-  const it = sbWithPreview(r)[0];
-  const Pv = it ? PREVIEWS[sbPreviewId(it.url)!] : null;
-  if (!Pv) return <span className="sbm-none">미리보기 없음</span>;
-  return (
-    <span className="sbm-bthumb" aria-hidden="true">
-      <span className="sbm-bzoom">
-        <Boundary resetKey={r.code}>
-          <CaseCtx.Provider value={noCases}>
-            <Pv />
-          </CaseCtx.Provider>
-        </Boundary>
-      </span>
-    </span>
-  );
-}
+// 표 미리보기 칸(Thumb · CompThumb)과 SB 블록 미리보기 고르기는 목록 카드와 함께 쓰는 ../thumbs.tsx에 있다
 
 /** 빠른 보기 (DS Modal): 미리보기(컴포넌트는 제 크기 · 블록은 SB 블록 미리보기와 상태 고르기) + 사용 안내 + DS · SB. 문서로는 '문서 열기'로만 */
 /** 빠른 보기 고르기: 드롭다운 대신 칩을 다 펼쳐 둔다 (한 번에 눌러 바꿈 · 표의 거르기 칩과 같은 모양) */

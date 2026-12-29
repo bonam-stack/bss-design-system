@@ -20,7 +20,7 @@ const SB_H3 = {
 async function blockRules(p, sb) {
   const s = await p.evaluate(() => {
     const c = document.querySelector('.content');
-    const own = (h) => !h.closest('.sbp-preview, .sbp-try, .sb-stage, .sbm, dialog, .ed-panel, .dbox, .ai-sum, details, .sbp-drawer') && !/(^|\s)ds-/.test(h.className) && !h.classList.contains('sr');
+    const own = (h) => !h.closest('.sbp-preview, .sbp-try, .sb-stage, .sbm, dialog, .ed-panel, .dbox, .ai-sum, details, .sbp-drawer, [inert], [aria-hidden="true"]') && !/(^|\s)ds-/.test(h.className) && !h.classList.contains('sr');
     const hs = [...c.querySelectorAll('h2, h3')].filter(own).map((h) => [h.tagName, h.textContent.trim()]);
     const dev = [...c.querySelectorAll('h2')].find((h) => h.textContent.trim().startsWith('개발 정보'));
     const inDev = (id) => { const el = document.getElementById(id); return !el || !!(dev && dev.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING); };
@@ -58,8 +58,8 @@ async function blockRules(p, sb) {
 async function pageRules(p) {
   const s = await p.evaluate(() => {
     const c = document.querySelector('.content');
-    // 미리보기 · DS 컴포넌트 안 제목은 페이지 제목이 아니다
-    const own = (h) => !h.closest('.sbp-preview, .sbp-try, .sb-stage, .sbm, dialog, .ed-panel, .dbox') && !/(^|\s)ds-/.test(h.className) && !h.classList.contains('sr');
+    // 미리보기 · DS 컴포넌트 안 제목은 페이지 제목이 아니다 (그림으로만 둔 미리보기 = inert · aria-hidden, 예: 목록 카드 섬네일)
+    const own = (h) => !h.closest('.sbp-preview, .sbp-try, .sb-stage, .sbm, dialog, .ed-panel, .dbox, [inert], [aria-hidden="true"]') && !/(^|\s)ds-/.test(h.className) && !h.classList.contains('sr');
     const h2 = [...c.querySelectorAll('h2')].filter(own).filter((h) => !h.closest('.ai-sum'));
     return {
       kind: c.dataset.kind,
