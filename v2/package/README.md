@@ -46,7 +46,7 @@ const input = useRef<HTMLInputElement>(null);
 <TextField ref={input} label="이름" onBlur={check} />;
 ```
 
-### 팝업 (Modal · Dialog · ViewerModal · SidePanel)
+### 팝업 (Modal · Dialog · ViewerModal · SidePanel · Alert)
 
 기본값은 놓인 자리에 그대로 그리는 것입니다. 포털 문서의 미리보기가 이 방식을 씁니다. 실제 화면에서는 `portal`을 켭니다.
 
@@ -65,6 +65,7 @@ const [open, setOpen] = useState(false);
 - 닫히면 열기 전에 포커스가 있던 요소로 포커스가 돌아갑니다(`restoreFocus`).
 - 뒤 화면 스크롤을 막습니다.
 - SidePanel은 화면 오른쪽에 붙습니다. 뒤 화면을 계속 조작할 수 있으므로 포커스를 가두지 않습니다.
+- Alert은 확인 버튼으로만 닫습니다. 배경을 눌러도 Esc를 눌러도 닫히지 않습니다. 배경 클릭으로 닫으려면 `closeOnBackdrop`을 켭니다(`onConfirm`이 불림).
 
 ### 목록 · 달력이 잘릴 때 (Select · DatePicker)
 
@@ -98,6 +99,10 @@ const [open, setOpen] = useState(false);
 - Alert · Popover · Tooltip · Toast · Snackbar · Stripe에 `open`이 생겼습니다. 넘기지 않으면 전처럼 움직임 없이 놓인 자리에 보입니다. Stripe만은 `open` 없이 × · `duration`으로 스스로 닫힐 때도 사라지는 움직임이 있습니다.
 - **닫은 뒤 화면에서 빠지는 때가 늦어집니다.** Modal · Dialog · ViewerModal · SidePanel의 `open`을 false로 바꾸거나 Select 목록 · DatePicker 달력 · Accordion · Stripe를 닫으면, 사라지는 움직임(기본 300ms)이 끝난 뒤 DOM에서 빠집니다. 닫자마자 요소가 없는지 보는 테스트는 기다리게 하거나 동작 줄이기로 여세요.
 - 겹쳐 열린 팝업이 엇갈려 닫혀도 뒤 화면 스크롤 막기가 꼬이지 않습니다.
+
+## 0.7.2에서 바뀐 점
+
+- Alert에 `portal` · `trapFocus` · `initialFocus` · `restoreFocus` · `closeOnBackdrop`이 생겼습니다(Dialog와 같은 팝업 층). `portal`을 켜면 화면 위 레이어로 뜨고, 뒤 배경이 깔리며, 포커스가 확인 버튼으로 옮겨져 창 안에서만 돌고, 닫히면 열기 전 요소로 돌아갑니다. 확인 버튼으로만 닫으므로 `closeOnBackdrop`의 기본값은 false입니다. `portal` 없이 쓰면 전처럼 놓인 자리에 그립니다(뒤 배경은 `showBackdrop`).
 
 ## 0.7.1에서 바뀐 점
 

@@ -30,6 +30,7 @@ import { sbPattern } from './sbp/data';
 import { guideDoc , shownDoc } from './guide';
 import { familyOf } from './family';
 import { lightScopeCss } from './theme';
+import { placeToast } from './floatPlace';
 
 // BSS 디자인 포털: 저장소 JSON + SB Studio 카탈로그가 기준, 게시된 변경은 브라우저 저장소에서
 P.init({
@@ -326,48 +327,6 @@ function withPublished<T extends { data: { key: string } } | null>(sc: T): T {
 function scrollBox(): HTMLElement | Window {
   const el = document.querySelector<HTMLElement>('.layout');
   return el && /auto|scroll/.test(getComputedStyle(el).overflowY) ? el : window;
-}
-
-/** 화면 위로 띄운 창(DS 층 · 초안 미리보기)이 열려 있는지 */
-const OPEN_MODAL = '.pv-overlay, [data-ds-layer] [aria-modal="true"]';
-/** 띄운 창의 아래 단추 줄 (문서 안 제자리 미리보기의 창은 뺀다 — 화면 위로 띄운 층 안의 것만) */
-const MODAL_ROWS = ['.ds-modal__footer', '.ds-viewer-modal__footer', '.ds-dialog__actions', '.ds-side-panel__footer'].map((s) => `[data-ds-layer] ${s}`).join(', ');
-
-/**
- * 짧은 알림 자리 (Y-504): ① 화면 아래 space-24 · 가운데(CSS 기본).
- * ② 그 자리에 화면 편집 막대(.te-bar) · 띄운 창의 아래 단추 줄이 있으면 그 위 끝에서 space-16 위로 올린다 (막대는 줄이 바뀌면 높이가 달라 그때그때 잰다).
- * ③ 창이 열려 있으면 뒤에 덮인 막대는 따지지 않는다 (초안 미리보기가 열리면 막대는 숨는다 · portal.css).
- */
-function placeToast(el: HTMLElement | null) {
-  if (!el) return;
-  el.style.removeProperty('bottom');
-  const h = el.offsetHeight;
-  const w = el.offsetWidth;
-  if (!h || !w) return;
-  const H = window.innerHeight;
-  // 기본 자리 아래 끝(화면 위에서) · 띄울 간격 space-16을 px로 (토큰 값을 그대로 따른다)
-  const base = H - parseFloat(getComputedStyle(el).bottom);
-  el.style.bottom = 'var(--space-16)';
-  const gap = parseFloat(getComputedStyle(el).bottom) || 0;
-  el.style.removeProperty('bottom');
-  const mid = document.documentElement.clientWidth / 2;
-  const left = mid - w / 2;
-  const right = mid + w / 2;
-  const sel = document.querySelector(OPEN_MODAL) ? MODAL_ROWS : `.te-bar, ${MODAL_ROWS}`;
-  const rows = [...document.querySelectorAll<HTMLElement>(sel)]
-    .filter((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden')
-    .map((e) => e.getBoundingClientRect())
-    // 화면 아래쪽에 있고 알림과 가로로 겹치는 것만
-    .filter((q) => q.width > 0 && q.top > H * 0.4 && q.left < right + gap && q.right > left - gap);
-  let y = base;
-  let top: number | null = null;
-  for (let i = 0; i < rows.length; i++) {
-    const o = rows.find((q) => y - h < q.bottom + gap && y > q.top - gap);
-    if (!o) break;
-    top = o.top;
-    y = o.top - gap;
-  }
-  if (top !== null) el.style.bottom = `calc(${Math.round(H - top)}px + var(--space-16))`;
 }
 
 /** 맨 위로: 한 화면 넘게 내려가면 오른쪽 아래에 나타난다 */

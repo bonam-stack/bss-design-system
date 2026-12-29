@@ -2,79 +2,8 @@
   "$description": "DS 컴포넌트(코드 v2/src/ds · Figma 스펙 component.json)가 그 정책(guide.json policy UX-<KEY>-NN · UX 패턴 가이드 문서와 권장 · 금지 판정 코드)과 다른 곳. 확인용 표시만 하고 코드는 고치지 않는다 (12-24 사용자 '정책이랑 다른건 표시해죠'). nums = 그 다른 점이 있는 디스크립션 번호(catalog/ds-descriptions/c-<key>.json). level: conflict = 지금 컴포넌트로는 정책대로 만들 수 없음 · check = 해석이 갈리거나 기본값이 정책과 다름(정해야 함). impl = 지금 동작(fact · code: v2/src/ds 아래 파일 · comp: component.json+guide.json), policy = 정책 원문(policy: 컴포넌트 정책 코드 · rule: UX 패턴 가이드 권장 · 금지 판정 코드 · ux: 가이드 문서). 인용(quote)은 원문 그대로이며 scripts/check/dspolicy.mjs가 확인한다 — 원문이 바뀌어 인용이 사라지면 그 컴포넌트를 다시 점검한다. items가 비면 점검 결과 다른 점이 없음.",
   "components": {
     "alert": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-29",
       "items": [
-        {
-          "level": "conflict",
-          "topic": "열 때 · 닫을 때 포커스 처리가 없음",
-          "nums": [
-            "1",
-            "1-4"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "Modal · Dialog와 달리 레이어 도구를 쓰지 않아, 열릴 때 확인 버튼으로 포커스 이동 · Tab 가두기 · 닫은 뒤 트리거로 복귀가 없다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Alert.tsx",
-              "quote": "포털 미리보기 안에 보이도록 화면에 고정(fixed · portal)하지 않고 제자리에 그린다."
-            }
-          ],
-          "policy": [
-            {
-              "kind": "ux",
-              "code": "resp-dialog",
-              "quote": "위험·의사결정은 취소, 인지는 실행에 둡니다"
-            },
-            {
-              "kind": "ux",
-              "code": "resp-dialog",
-              "quote": "Tab이 팝업 밖으로 나가지 않습니다. 딤과 반드시 같이 구현합니다"
-            },
-            {
-              "kind": "ux",
-              "code": "resp-dialog",
-              "quote": "열었던 트리거로 포커스를 되돌립니다"
-            }
-          ],
-          "why": "정책은 알림창이 열리면 확인 버튼에 포커스를 두고 Tab을 안에 가두며 닫으면 트리거로 돌리라는데, 지금 컴포넌트는 이 포커스 처리를 하지 않는다.",
-          "hint": "Modal · Dialog처럼 레이어 도구(포커스 이동 · 가두기 · 복귀)를 붙인다."
-        },
-        {
-          "level": "check",
-          "topic": "화면 위 레이어로 띄우는 기능이 없음",
-          "nums": [
-            "1",
-            "1-1"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "딤은 켜면 상자 둘레에 함께 그리지만, 화면 가운데에 띄우고 뒤 화면 스크롤을 막는 것은 쓰는 화면이 만든다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Alert.tsx",
-              "quote": "포털 미리보기 안에 보이도록 화면에 고정(fixed · portal)하지 않고 제자리에 그린다."
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-ALERT-01",
-              "quote": "Alert은 화면(Viewport) 기준 가로 세로 중앙에 정렬됩니다."
-            },
-            {
-              "kind": "rule",
-              "code": "RESP-DIALOG-08",
-              "quote": "딤을 화면 전체에 걸고 다이얼로그를 화면 중앙에 둡니다."
-            }
-          ],
-          "why": "정책은 화면 전체 딤과 화면 가운데 정렬인데, 지금 컴포넌트는 Modal · Dialog와 달리 화면 위 레이어로 띄우는 값이 없어 쓰는 화면이 만들어야 한다.",
-          "hint": "Modal · Dialog처럼 화면 위 레이어로 띄우는 값을 더한다."
-        },
         {
           "level": "check",
           "topic": "닫는 방법: 정책 문서끼리 갈림",
@@ -85,12 +14,12 @@
           "impl": [
             {
               "kind": "fact",
-              "text": "확인 버튼을 눌렀을 때만 알리고, Esc · 딤 클릭은 받지 않는다."
+              "text": "확인 버튼을 눌렀을 때만 알리고 Esc는 받지 않는다. 딤 클릭은 closeOnBackdrop을 켰을 때만 받는다(기본 꺼짐)."
             },
             {
               "kind": "code",
               "code": "components/Alert.tsx",
-              "quote": "확인 버튼을 누를 때 (Alert은 이 버튼으로만 닫는다)"
+              "quote": "Alert은 이 버튼으로만 닫는다"
             }
           ],
           "policy": [

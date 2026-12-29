@@ -1964,6 +1964,14 @@ button.fd-chain-link:hover .mono, button.fd-chain-link:focus-visible .mono { col
 .content .mo-lives { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-12); margin: 0 0 var(--space-16); }
 .mo-live { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--space-16); box-sizing: border-box; width: 100%; min-height: 176px; padding: var(--space-20); border-radius: var(--radius-small); background: var(--color-bg-neutral-faint); }
 .mo-demo .mo-live { flex: 1 0 auto; }
+/* 모션 예시의 Toast · Snackbar · Stripe: 카드 안이 아니라 정해진 화면 자리에 뜬다 (motionDemos.tsx Float · floatPlace.ts).
+   bottom = 포털 짧은 알림(.toast)과 같은 자리 · 쌓임: 화면 아래 space-24 · 가운데, 편집 막대 · 창 아래 단추 줄이 있으면 placeToast가 그 위 space-16으로 올린다.
+   top = GNB 아래 머리 줄(.panel-title) 가운데에 placeStripe가 맞춘다 (판이 없으면 화면 위 space-16).
+   칸 자체는 마우스를 통과시키고 알림만 누를 수 있다. 폭은 알림만큼, 가장 넓어야 화면 폭 − 좌우 20 */
+.mo-float { position: fixed; left: 50%; z-index: 9995; transform: translateX(-50%); display: flex; justify-content: center; width: max-content; max-width: calc(100vw - var(--space-40)); pointer-events: none; }
+.mo-float > * { pointer-events: auto; }
+.mo-float--bottom { bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
+.mo-float--top { top: var(--space-16); }
 .content .mo-live .mo-text { margin: 0; }
 .mo-at { position: relative; display: inline-flex; margin-top: var(--space-40); }
 .mo-over { position: relative; }
