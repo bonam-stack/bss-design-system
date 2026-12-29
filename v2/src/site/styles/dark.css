@@ -212,3 +212,8 @@
 /* ── 6. DS라이브러리 컴포넌트 문서 (2026-12-29) */
 
 /* ── 7. DS라이브러리 컬러 · 토큰 (2026-12-29) */
+/* 견본 카드 · 팔레트 띠 테두리: 어두운 바닥에서 faint 선은 묻혀 한 단계 진하게 */
+:root[data-theme="dark"] .content :is(.lib-color.lib-pal, .lib-color .lib-sw) { border-color: var(--color-border-neutral-muted); }
+:root[data-theme="dark"] .content .lib-color .lib-sw-body { border-top-color: var(--color-border-neutral-muted); }
+/* 읽는 법 팝오버: 같은 어두운 면 위에 떠서 가장자리가 묻히므로 가는 선을 두른다 */
+:root[data-theme="dark"] .content .lib-tokens .lib-tok-pop .ds-popover__contents { outline: var(--border-width-thin) solid var(--color-border-neutral-strong); }

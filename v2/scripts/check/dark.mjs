@@ -24,7 +24,7 @@ const ROUTES = {
   'compare-button': ['.cmp-row > *'],
   icons: ['.icon-grid .tile', '.slot-ex .isz-box'],
   motion: ['.mo-stage .mo-box', '.mo-stage .mo-side', '.mo-live > *'],
-  color: ['.fd-lt .fd-shadow'],
+  color: ['.lib-sw--shadow .lib-sw-stage .lib-sw-paper', '.lib-sw--fg .lib-sw-stage .lib-sw-glyph', '.lib-pal-strip .lib-pal-c'], // Semantic 견본 카드 무대 · 맨 위 Primitive 팔레트 띠
   shadow: ['.fd-lt .fd-box.sh', '.fd-lt .fd-shadow-demo'],
   'sbp-search_multi_toggle': ['.sbp-preview .sbp-mock'],
   'b-gnb': ['.sbp-preview .sbp-mock'],

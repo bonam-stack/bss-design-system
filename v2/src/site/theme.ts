@@ -40,6 +40,8 @@ export const LIGHT_SCOPE: readonly string[] = [
   '.pt-canvas', // UX 패턴 그림
   '.pt-example', // UX 패턴 유형 견본
   '.fd-lt', // 그림자 견본 칸 (검정 그림자는 어두운 바닥에서 안 보여 흰 바탕에 원래대로)
+  '.lib-pal-strip', // 컬러 맨 위 Primitive 팔레트 띠의 단계 칸 줄
+  '.lib-sw-stage', // 컬러 Semantic 견본 카드의 견본 무대 (색 면 · 글자 · 테두리 상자 · 그림자 종이)
   '.ctl2-ic-lt', // 속성 조절 아이콘 고르기의 색 아이콘(색이 고정이라 어두운 목록에서 묻힘)
   '.light-layer', // 미리보기에서 연 팝업이 붙는 층 (lightLayerHost)
 ];
