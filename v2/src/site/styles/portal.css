@@ -2000,3 +2000,12 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 
 /* 받기 · 복사 단추 줄 */
 .act-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-16); }
+
+/* ---------- DS라이브러리 목록: 컴포넌트 · 블록 전체 목록 미리보기 카드 (2026-12-29 사용자 '라이브러리가 너무 개발화면같아') ----------
+   .lib-… 클래스에만 건다. 공용 .cards · .card(패턴 · 기초 · Workboard · SB라이브러리)는 건드리지 않는다 */
+
+/* ---------- DS라이브러리 컴포넌트 문서: 머리 숫자 · 확인 칩 · 미리보기 무대 · 핵심 요약 · Anatomy (2026-12-29) ----------
+   DS라이브러리 컴포넌트 문서 범위(.lib-doc)에만 건다 */
+
+/* ---------- DS라이브러리 컬러 · 토큰: 팔레트 띠 · 견본 카드 · 토큰 목록 카드 (2026-12-29) ----------
+   .lib-color · .lib-tokens 범위에만 건다 */
