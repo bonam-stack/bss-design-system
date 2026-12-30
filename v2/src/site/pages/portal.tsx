@@ -18,7 +18,7 @@ import { commonDocs, compGroups } from '../nav';
 import { GuideEmbed } from './GuidePage';
 import { ColorPage, ScalePage, TokensPage, TypographyPage } from './FoundationPages';
 import { BumpTag, Check, CodeLink, Crumb, UxRef, DraftBox, Drafts, EditBtn, FlagChip, Head, RulesBlock, St, StOf, Table, TextScope, TocInline, fmt, human, joinNodes } from '../ui';
-import { LibHero, MetaSep, headBefore, headText } from './LibHead';
+import { LibHero, MetaSep } from './LibHead';
 import { FoundationsOverview, PendingPage } from './foundations';
 import { MotionPage } from './MotionPage';
 import { Convert, Deploy, My, MyRequests, Recheck, Requests, Roles, SbEdit, SbStatus, UxEdit } from './work';
@@ -795,10 +795,6 @@ function ItemPage({ it }: { it: Item }) {
               </div>
             }
             lead={it.meaning ? <p className="lead">{human(it.meaning)}</p> : null}
-            stats={[
-              { label: '사용 기준', n: ru.filter((r) => !r.source).length, find: headText('사용 규칙') },
-              { label: '쓰는 SB 블록', n: sbs.length, find: headBefore('.sb-used') },
-            ]}
           >
             {checks}
             {hasFacts ? (
@@ -954,7 +950,7 @@ function ItemPage({ it }: { it: Item }) {
           <h2 className="sec-n">Usage</h2>
           {usedIn.length ? (
             <>
-              <h3>쓰이는 블록</h3>
+              <h3>사용한 블록</h3>
               <p className="chips">{joinNodes(usedIn.map((b) => <CodeLink key={b} code={b} />), ' · ')}</p>
             </>
           ) : null}

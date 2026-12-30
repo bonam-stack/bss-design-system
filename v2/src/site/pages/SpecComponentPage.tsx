@@ -11,8 +11,7 @@ import { AiSummary } from './AiSummary';
 import { Preview } from './PortalCompPage';
 import { GuideIntro, PolicySection } from './ComponentPage';
 import { CompChecks, CompRules, CompUsage, applyGuide } from './compPortal';
-import { LibHero, byId, headBefore } from './LibHead';
-import { sbUsing } from '../sbp/data';
+import { LibHero } from './LibHead';
 
 type Spec = { colors?: Record<string, Record<string, Record<string, Record<string, string>>>>; sizeTokens?: Record<string, Record<string, Record<string, string>>>; common?: Record<string, Record<string, string>>; textStyles?: Record<string, { size?: string | null; target: string; style: string }> };
 const SPECS = (specs as unknown as { components: Record<string, Spec> }).components;
@@ -64,7 +63,7 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
   const lead = item?.meaning || base.description;
   return (
     <TextScope.Provider value={{ key, name: base.name }}>
-      {/* 머리는 컴포넌트 문서(ComponentPage)와 같은 틀: 제목 · 설명 | 숫자 칸, 아래 확인 칩 한 줄 (v2/PAGE_RULES.md §1) */}
+      {/* 머리는 컴포넌트 문서(ComponentPage)와 같은 틀: 제목 · 설명, 아래 확인 칩 한 줄 (v2/PAGE_RULES.md §1) */}
       <Crumb fallback="컴포넌트" />
       <LibHero
         title={
@@ -75,12 +74,6 @@ export function SpecComponentPage({ sc }: { sc: SiteComponent }) {
           </div>
         }
         lead={lead ? <p className="lead">{human(lead)}</p> : null}
-        stats={[
-          { label: '속성', n: base.props.length, find: byId('sec-props') },
-          { label: '상태', n: g?.states?.rows.length || 0, find: byId('sec-states') },
-          { label: '사용 기준', n: (g?.policy?.rules || []).filter((r) => r.id).length, find: byId('sec-policy') },
-          { label: '쓰는 SB 블록', n: item ? sbUsing(item.code).length : 0, find: headBefore('.sb-used') },
-        ]}
       >
         <CompChecks c={base} hasGuide={!!sc.guide} />
       </LibHero>

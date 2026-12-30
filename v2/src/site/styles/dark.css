@@ -166,8 +166,9 @@
 /* ── 3. 포털 화면 손질 (범위 안 요소를 겨냥하면 var()가 라이트 값으로 풀린다 — 그때는 리터럴이나 --dk- 변수를 쓴다) */
 /* 고른 1뎁스 메뉴 알약 = 포인트(스튜디오 9-2: #F5F5F5 · 위 글자 bg-base) */
 :root[data-theme="dark"] .gnb-b.on { background: var(--accent); color: var(--on-accent); }
-/* 번호 배지: 본문 목록(구성 · 부분 설명)은 포인트색 배지(스튜디오 .pt-sn). 그림 안 배지는 미리보기라 그대로 */
-:root[data-theme="dark"] .pt-parts .pt-num-badge { background: var(--accent); color: var(--on-accent); }
+/* 번호 배지: 본문 목록(구성 · 부분 설명)은 연한 회색 동그라미 — 다크에선 판(bg-base)보다 한 단계 밝은 면(12-30 검은 · 포인트색 배지는 버튼 같아 뺌). 그림 안 배지는 미리보기라 그대로 */
+:root[data-theme="dark"] .studio-panel .content .pt-parts .pt-num-badge { background: var(--color-bg-neutral-strong); color: var(--color-fg-neutral-strong-default); }
+:root[data-theme="dark"] .studio-panel .content .pt-parts button.pt-num-go:hover { background: var(--color-bg-neutral-stronger-default); color: var(--color-fg-neutral-strongest); }
 /* 팝업 그림자: 어두운 바닥에서도 보이게 DS 그림자(스튜디오 팝오버) */
 :root[data-theme="dark"] :is(.role-pop, .ctl2-icon-pop) { box-shadow: var(--shadow-small); }
 /* 텍스트 편집 막대(반전 면 #4F4F4F) 안 보조 단추: 한 단계 밝은 회색 */
@@ -222,3 +223,7 @@
 :root[data-theme="dark"] .content .lib-color .lib-sw-body { border-top-color: var(--color-border-neutral-muted); }
 /* 읽는 법 팝오버: 같은 어두운 면 위에 떠서 가장자리가 묻히므로 가는 선을 두른다 */
 :root[data-theme="dark"] .content .lib-tokens .lib-tok-pop .ds-popover__contents { outline: var(--border-width-thin) solid var(--color-border-neutral-strong); }
+
+/* 섹션 번호 알약(01 · 02 …): 라이트는 bg-neutral-muted, 다크에선 그 값이 판(bg-base)보다 어두워 꺼져 보여 한 단계 밝은 면으로 (12-30) */
+:root[data-theme="dark"] .studio-panel .content h2.sec-n::before,
+:root[data-theme="dark"] .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { background: var(--color-bg-neutral-strong); }

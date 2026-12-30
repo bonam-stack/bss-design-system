@@ -170,7 +170,7 @@ export function CompUsage({ k }: { k: string }) {
       <h2 className="sec-n">Usage</h2>
       {parts.length ? (
         <>
-          <h3>쓰이는 블록</h3>
+          <h3>사용한 블록</h3>
           <Table
             cols={['블록', '자리', '필수']}
             rows={parts.map((p, i) => (

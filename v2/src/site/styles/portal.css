@@ -1274,8 +1274,15 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
    묶음 안 줄 사이 8(S-01), 카드 머리 → 목록 12, 카드 안쪽 20, 모서리 8(Y-156) */
 @media (min-width: 861px) {
 
-  /* 섹션 번호 01 · 02 … */
-  .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { min-width: calc(var(--size-24) + var(--space-2)); margin-right: var(--space-10); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); vertical-align: baseline; }
+  /* 섹션 번호 01 · 02 … (12-30 사용자 '01이랑 제목 간격값이 이상해 · 숫자 크기도 디자인스럽지 않아'):
+     포털 전체의 번호 섹션 제목을 DS라이브러리 컴포넌트 문서(.lib-doc)와 같은 모양으로 — 번호 = 연한 회색 알약(bg neutral-muted · strong-default 글자 · label-12-600 · 높이 22 · 최소 28. 검은 알약은 12-30 '버튼 같아 부담'으로 뺌),
+     번호 → 제목 10(h2는 원래 flex라 간격은 gap 하나로만 — 번호 바깥 여백 0), 제목 title-20-700 */
+  .studio-panel .content h2.sec-n, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-']) { display: flex; align-items: center; gap: var(--space-10); font: var(--font-title-20-700); color: var(--color-fg-neutral-strongest); }
+  .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before {
+    display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--size-28); height: var(--size-22); margin: 0; padding: 0 var(--space-6); box-sizing: border-box;
+    border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default);
+    font: var(--font-label-12-600); font-variant-numeric: tabular-nums; vertical-align: baseline;
+  }
 
 
   /* 속성 표: 이름 14/500 진하게 · 기본값 흐리게 (기준 표 코드 칸은 판정 코드 꼬리표 — PAGE_RULES §8) */
@@ -1578,9 +1585,8 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
   .studio-panel .content .ai-sum { border-radius: var(--doc-card-radius); }
   .studio-panel .content .ai-sum-head { margin-bottom: var(--doc-card-head); }
   .studio-panel .content .ai-sum-grid { grid-template-columns: var(--doc-key-col) minmax(0, 1fr); }
-  /* 섹션: 위 48 (번호 없는 섹션 제목도 같게) · 17 번호 칸 26 + 줄 사이 10 = 제목 36에서 시작 */
+  /* 섹션: 위 48 (번호 없는 섹션 제목도 같게) · 번호 알약 28 + 사이 10 = 제목 38에서 시작 (컴포넌트 문서와 같음) */
   .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > h2:not(.sec-n):not(.sr) { margin-top: var(--doc-section-top); }
-  .studio-panel .content h2.sec-n::before, .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { margin-right: 0; }
   /* 21 작은 소제목 */
   .studio-panel :is(.content, #guideBody, #guideBody > div:not([class]), details.dev) > h4 { margin: var(--doc-h4-top) 0 var(--doc-h4-bottom); font: var(--font-label-14-600); }
   /* 22 · 24 글: 위 0, 다음이 글이면 8 · 블록이면 12. ul/ol 아래 12 */
@@ -2083,7 +2089,7 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-span-2 { grid-column: span 2; }
 .content .lib-span-3 { grid-column: span 3; }
 
-/* 카드 = '안쪽 액자'(12-29 사용자 결정, 시안 A): 회색 액자(bg-neutral-muted · 테두리 없음) 안 8 들어간 자리에 흰 미리보기 타일(모서리 8),
+/* 카드 = '안쪽 액자'(12-29 사용자 결정, 시안 A): 회색 액자(bg-neutral-muted · 테두리 없음) 안 8 들어간 자리에 흰 미리보기 타일(모서리 8 · 점 격자 없음),
    글 · 꼬리표는 같은 회색 면 위. 액자 모서리 16 = 타일 8 + 안쪽 여백 8(모서리 중심을 맞춤) — 규칙서 Y-18(판 안 콘텐츠 면 8)의 예외로 PAGE_RULES §3-A에 적음.
    올리면 액자 둘레에 진한 선(면 색은 그대로 — 이름 줄의 상태 배지 면이 묻히지 않게) + 타일 shadow-small(P-15 올렸을 때만) + 꼬리 줄 → 진하게.
    카드 전체가 링크 하나, 키보드 포커스 링 */
@@ -2096,15 +2102,13 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content a.lib-card:hover { box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-neutral-strong); }
 .content a.lib-card:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); }
 
-/* 미리보기 무대 (높이 160): 흰 면 + 점 무늬 — 컴포넌트 문서 미리보기 캔버스(.studio-panel .sb .sb-canvas)와 같은 바탕 · 점 색 · 간격(12-29 사용자 결정).
-   .sbm-thumb(매핑표 칸) 기본 모양은 여기서 모두 덮는다 */
+/* 미리보기 무대 (높이 160): 그냥 흰 면 — 점 격자 없음(12-30 사용자 '여기서는 캔버스보다 리스트 역할이라 캔버스 느낌 안 줘도 됨'.
+   점 격자 캔버스는 컴포넌트 문서 미리보기에만). .sbm-thumb(매핑표 칸) 기본 모양은 여기서 모두 덮는다 */
 /* 액자 안 흰 타일: 모서리 8 · 회색 액자 위 흰 면이라 둘레선 thin(faint), 쉴 때 그림자 없음 · 올리면 shadow-small로 떠오름 */
 .content .lib-card .lib-stage {
   position: relative; display: block; flex: none; width: auto; height: calc(var(--size-40) * 4); margin: 0; padding: 0; overflow: hidden;
   border: 0; border-radius: var(--radius-medium); cursor: inherit;
-  background-color: var(--color-bg-base);
-  background-image: radial-gradient(var(--color-border-neutral-muted) var(--border-width-thin), transparent var(--border-width-thin));
-  background-size: var(--space-20) var(--space-20); background-position: 0 0;
+  background: var(--color-bg-base);
   box-shadow: 0 0 0 var(--border-width-thin) var(--color-border-neutral-faint);
   transition: box-shadow var(--motion-duration-state) var(--motion-easing-state);
 }
@@ -2182,17 +2186,6 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .studio-panel .content.lib-doc .lib-hero-title .h1-row { min-height: var(--size-32); }
 .studio-panel .content.lib-doc .lib-hero-title h1 { margin: 0; font: var(--font-heading-24-700); color: var(--color-fg-neutral-strongest); }
 .studio-panel .content.lib-doc .lib-hero-title .lead { margin: var(--space-8) 0 0; font: var(--font-body-14-400); color: var(--color-fg-neutral-muted-default); }
-.studio-panel .content.lib-doc .lib-stats { display: flex; flex: none; align-items: stretch; gap: 0; margin: 0; } /* 목록 구역 .content .lib-stats(칸 사이 12)와 이름이 같아 사이를 0으로 되돌린다 — 칸은 세로선으로 나눈다 */
-.studio-panel .content.lib-doc .lib-stat {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
-  min-width: var(--size-72); margin: 0; padding: var(--space-4) var(--space-16);
-  border: 0; border-left: var(--border-width-thin) solid var(--color-border-neutral-muted); border-radius: 0;
-  background: transparent; color: inherit; font: inherit; text-align: center; cursor: pointer;
-}
-.studio-panel .content.lib-doc .lib-stat:first-child { border-left: 0; }
-.studio-panel .content.lib-doc .lib-stat:last-child { padding-right: 0; }
-.studio-panel .content.lib-doc .lib-stat-n { font: var(--font-heading-20-700); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-strongest); }
-.studio-panel .content.lib-doc .lib-stat-t { font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }
 .studio-panel .content.lib-doc .lib-stat:hover .lib-stat-t { color: var(--color-fg-neutral-strongest); text-decoration: underline; text-underline-offset: var(--space-2); }
 .studio-panel .content.lib-doc .lib-stat:focus-visible { outline: var(--focus-ring-border-width) solid var(--focus-ring-color-border); outline-offset: var(--focus-ring-space-offset); border-radius: var(--focus-ring-radius); }
 
@@ -2240,24 +2233,28 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .studio-panel .content.lib-doc .ai-sum-grid ul { margin: 0; padding-left: var(--space-16); }
 .studio-panel .content.lib-doc .ai-sum-grid li + li { margin-top: var(--space-4); }
 
-/* ⑤ 섹션 제목(01 Anatomy …): 번호 = 검은 알약(neutral-strongest 바탕 · on-strongest 글자), 제목 title-20-700, 섹션 위 64 · 선 아래 32 */
+/* ⑤ 섹션 제목(01 Anatomy …): 번호 = 연한 회색 알약(neutral-muted 바탕 · strong-default 글자 — 12-30 검은 알약은 버튼 같아 뺌), 제목 title-20-700, 섹션 위 64 · 선 아래 32 */
 .studio-panel .content.lib-doc h2.sec-n { display: flex; align-items: center; gap: var(--space-10); margin-top: var(--size-64); padding-top: var(--space-32); border-top: var(--border-width-thin) solid var(--color-border-neutral-faint); font: var(--font-title-20-700); color: var(--color-fg-neutral-strongest); }
 .studio-panel .content.lib-doc h2.sec-n::before {
   display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--size-28); height: var(--size-22); margin: 0; padding: 0 var(--space-6);
-  border-radius: var(--radius-full); background: var(--color-bg-neutral-strongest-default); color: var(--color-fg-on-strongest);
+  border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default);
   font: var(--font-label-12-600); font-variant-numeric: tabular-nums; vertical-align: baseline;
 }
 
-/* ⑥ Anatomy 부품 목록 = 두 단 카드(회색 면 · 모서리 8): 번호 동그라미 | 영문 부품 이름(원본 그대로) · 설명. 디자인 요소(디스크립션 번호 없음)는 이름 옆 흐린 글 */
-.studio-panel .content.lib-doc .pt-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin: var(--space-16) 0 0; }
-.studio-panel .content.lib-doc .pt-parts > li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: var(--space-12); row-gap: var(--space-2); margin: 0; padding: var(--space-14) var(--space-16); border-radius: var(--radius-medium); background: var(--color-bg-neutral-muted); }
-.studio-panel .content.lib-doc .pt-parts > li > .pt-num-badge { grid-row: 1 / span 2; align-self: start; }
-/* 부품 칸은 위치 기준(relative): 번호 안 화면 읽기 글(.sr, position absolute)이 굴림 칸(.layout) 밖 판(.studio-panel)을 기준으로 잡혀 판을 넘치면,
+/* ⑥ Anatomy · 구성 부품 목록 = 표 목록 (12-30 사용자 '테이블 리스트가 나아 · 지금은 너무 커 · 검정 번호가 버튼 같아 부담'):
+   줄마다 번호 | 영문 부품 이름(원본 그대로 · 디자인 요소면 옆에 흐린 글) | 설명, 위 끝 선 muted · 줄 사이 선 faint. 모든 문서의 .pt-parts에 같게(컴포넌트 · 가이드 · 패턴).
+   번호 = 연한 회색 동그라미 22(bg-neutral-muted · strong-default · label-12-600), 누를 수 있는 번호(디스크립션의 그 줄로)는 올리면 bg-neutral-strong.
+   그림 위 번호(.gd-badge · .pt-mark)는 그림에 붙은 표시라 그대로 둔다 */
+.studio-panel .content .pt-parts { display: block; margin: var(--space-16) 0 0; padding: 0; border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+/* 줄은 위치 기준(relative): 번호 안 화면 읽기 글(.sr, position absolute)이 굴림 칸(.layout) 밖 판(.studio-panel)을 기준으로 잡혀 판을 넘치면,
    목차 · scrollIntoView가 overflow hidden인 판까지 굴려 포털 머리 · 2뎁스 탭이 가려진다 (12-29 검증) */
-.studio-panel .content.lib-doc .pt-parts > li { position: relative; }
-.studio-panel .content.lib-doc .pt-parts > li > strong { grid-column: 2; padding-top: var(--space-4); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
-.studio-panel .content.lib-doc .pt-parts > li > :last-child:not(strong):not(.pt-num-badge) { grid-column: 2; padding-top: 0; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
-.studio-panel .content.lib-doc .pt-parts .pt-design { margin-left: var(--space-6); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content .pt-parts > li { position: relative; display: grid; grid-template-columns: var(--size-22) calc(var(--size-40) * 5) minmax(0, 1fr); column-gap: var(--space-16); align-items: baseline; margin: 0; padding: var(--space-10) var(--space-8); border-bottom: var(--border-width-thin) solid var(--color-border-neutral-faint); }
+.studio-panel .content .pt-parts > li > strong { grid-column: 2; padding-top: 0; font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); overflow-wrap: anywhere; }
+.studio-panel .content .pt-parts > li > :last-child:not(strong):not(.pt-num-badge) { grid-column: 3; padding-top: 0; font: var(--font-label-13-400); color: var(--color-fg-neutral-strong-default); }
+.studio-panel .content .pt-parts .gx-wide { grid-column: 2 / -1; }
+.studio-panel .content .pt-parts .pt-design { margin-left: var(--space-6); font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
+.studio-panel .content .pt-parts .pt-num-badge { width: var(--size-22); height: var(--size-22); border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.studio-panel .content .pt-parts button.pt-num-go:hover { background: var(--color-bg-neutral-strong); color: var(--color-fg-neutral-strongest); }
 
 /* ---------- DS라이브러리 컬러 · 토큰: 팔레트 띠 · 견본 카드 · 토큰 목록 카드 (2026-12-29) ----------
    .lib-color · .lib-tokens 범위에만 건다 */
@@ -2268,12 +2265,12 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 .content .lib-color .lib-src-chip { display: inline-flex; align-items: center; height: var(--tag-basic-size-height); padding: 0 var(--tag-basic-space-padding-x); border-radius: var(--tag-basic-radius); background: var(--tag-basic-color-bg-default); color: var(--tag-basic-neutral-color-fg-default); font: var(--font-caption-12-400); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .content .lib-color .lib-src-chip.is-warn { background: var(--color-bg-attention-faint); color: var(--color-fg-attention-strongest); white-space: normal; }
 
-/* 섹션 제목 위계 (12-29 검증 '섹션 제목과 카드 제목 차이가 2px'): h2 = 컴포넌트 문서(.lib-doc)와 같은 검은 번호 알약 + title-20-700,
+/* 섹션 제목 위계 (12-29 검증 '섹션 제목과 카드 제목 차이가 2px'): h2 = 컴포넌트 문서(.lib-doc)와 같은 번호 알약 + title-20-700,
    h3(용도 · 계열) = title-16-700, 띠 카드 제목 · 묶음 머리(h4) = label-14-600. 번호는 기준 문서 자동 번호(counter sec) 그대로 */
 .studio-panel .content[data-kind='doc'] h2.lib-color-h:not(.sr):not(.ai-sum h2):not([class*='ds-']) { display: flex; align-items: center; gap: var(--space-10); font: var(--font-title-20-700); color: var(--color-fg-neutral-strongest); }
 .studio-panel .content[data-kind='doc'] h2.lib-color-h:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before {
   display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--size-28); height: var(--size-22); margin: 0; padding: 0 var(--space-6);
-  border-radius: var(--radius-full); background: var(--color-bg-neutral-strongest-default); color: var(--color-fg-on-strongest);
+  border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default);
   font: var(--font-label-12-600); font-variant-numeric: tabular-nums; vertical-align: baseline; box-sizing: border-box;
 }
 .studio-panel .content h3.lib-color-h3 { font: var(--font-title-16-700); color: var(--color-fg-neutral-strongest); }
