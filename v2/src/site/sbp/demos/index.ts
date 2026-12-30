@@ -10,5 +10,9 @@ import { node } from './node';
 import { popup } from './popup';
 import { content } from './content';
 import { layer } from './layer';
+import { contextbar } from './contextbar';
+import { action } from './action';
+import { vertical } from './vertical';
+import { sidepanel } from './sidepanel';
 
-export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar, ...shell, ...node, ...popup, ...content, ...layer };
+export const DEMOS: Record<string, FC> = { ...area, ...overlay, ...search, ...table, ...statusbar, ...shell, ...node, ...popup, ...content, ...layer, ...contextbar, ...action, ...vertical, ...sidepanel };

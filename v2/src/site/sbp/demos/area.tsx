@@ -1850,12 +1850,14 @@ function PageTitleDemo() {
     return () => ro.disconnect();
   }, [title]);
   const t = title.trim();
-  const rules: { ok: boolean; rule: string; why: string }[] = [
-    { ok: t.length > 0, rule: '화면의 최상위 제목(h1)으로 화면당 한 번만 노출한다.', why: '제목이 비어 있습니다.' },
-    { ok: lines <= 1, rule: '제목 → 왼쪽 정렬, 1행으로 노출 · 줄바꿈이 필요한 긴 설명 → 이 영역에 넣지 않는다.', why: `제목이 ${lines}줄로 넘어갑니다.` },
-    { ok: !/[.?!。]/.test(t) && !/(니다|세요|해요|어요|아요)$/.test(t), rule: '문장형 설명, 마침표, 부가 설명은 넣지 않는다.', why: '문장형이거나 마침표가 있습니다.' },
-    { ok: !/[()[\]]/.test(t), rule: '제목 문구 → 화면 이름을 나타내는 짧은 명사형으로 적용', why: '괄호로 덧붙인 부가 설명이 있습니다.' },
-    { ok: !/관리$/.test(t), rule: "모호하거나 왜곡된 명칭('~관리', 중간 과정 업무를 전체 명칭으로 쓰는 경우) → 적용하지 않는다.", why: "'~관리'로 끝나는 모호한 명칭입니다." },
+  // rule = 디스크립션 1-1 문장 원문(여러 문장이면 줄마다 하나)
+  const sentence = /[.?!。]/.test(t) || /(니다|세요|해요|어요|아요)$/.test(t);
+  const extra = /[()[\]]/.test(t);
+  const rules: { ok: boolean; rule: string[]; why: string }[] = [
+    { ok: t.length > 0, rule: ['화면의 최상위 제목(h1)으로 화면당 한 번만 노출한다.'], why: '제목이 비어 있습니다.' },
+    { ok: lines <= 1, rule: ['제목 → 왼쪽 정렬, 1행으로 노출하며 가운데 정렬, 오른쪽 정렬은 적용하지 않는다.', '줄바꿈이 필요한 긴 설명 → 이 영역에 넣지 않는다.'], why: `제목이 ${lines}줄로 넘어갑니다.` },
+    { ok: !sentence && !extra, rule: ['제목 문구 → 화면 이름을 나타내는 짧은 명사형으로 적용하고, 문장형 설명, 마침표, 부가 설명은 넣지 않는다.'], why: [sentence ? '문장형이거나 마침표가 있습니다.' : '', extra ? '괄호로 덧붙인 부가 설명이 있습니다.' : ''].filter(Boolean).join(' ') },
+    { ok: !/관리$/.test(t), rule: ["모호하거나 왜곡된 명칭('~관리', 중간 과정 업무를 전체 명칭으로 쓰는 경우) → 적용하지 않는다."], why: "'~관리'로 끝나는 모호한 명칭입니다." },
   ];
   const bad = rules.filter((r) => !r.ok).length;
   return (
@@ -1898,12 +1900,16 @@ function PageTitleDemo() {
         </Text>
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: tok('space-6') }}>
           {rules.map((r) => (
-            <li key={r.rule} style={{ display: 'flex', alignItems: 'flex-start', gap: tok('space-8') }}>
+            <li key={r.rule[0]} style={{ display: 'flex', alignItems: 'flex-start', gap: tok('space-8') }}>
               <span style={{ display: 'inline-flex', flexShrink: 0, paddingTop: tok('space-2'), color: tok(r.ok ? 'color-fg-success-strongest' : 'color-fg-danger-strong') }}>
                 <Icon name={r.ok ? 'line/check' : 'line/close'} size={tok('size-16')} />
               </span>
               <Text size={14} tone={r.ok ? 'muted' : 'strong'}>
-                {r.rule}
+                {r.rule.map((x) => (
+                  <span key={x} style={{ display: 'block' }}>
+                    {x}
+                  </span>
+                ))}
                 {r.ok ? <span className="sr"> 맞음</span> : <Text size={14} tone="danger" style={{ display: 'block' }}>{r.why}</Text>}
               </Text>
             </li>
