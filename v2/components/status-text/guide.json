@@ -1,0 +1,154 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 StatusText 문서가 아직 없어 DS 라이브러리 ❖ StatusText › StatusText(19182:6021)의 컴포넌트 설명과 변형 레이어(size × tone)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "19182:6021",
+    "name": "❖ StatusText › StatusText",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=19182-6021",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "피드백·알림",
+  "overview": "StatusText는 상태를 아이콘과 문구로 함께 표시하는 텍스트입니다. tone에 따라 아이콘과 글자 색이 함께 바뀌고, 바탕 · 테두리 없이 아이콘과 문구만 표시합니다. 입력 필드의 안내 · 오류 문구는 StatusText가 아니라 HelperText를 사용합니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "StatusText를 이루는 요소의 구조를 말합니다. 두 요소 모두 늘 표시합니다.",
+    "example": {
+      "size": "medium",
+      "tone": "success"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Icon",
+        "layer": "icon",
+        "desc": "tone을 나타내는 상태 아이콘입니다(neutral · info: Info, success: Success, warning: Warning, danger: Danger). 문구와 같은 색을 쓰며 크기는 medium 16(size/icon/medium) · small 14(size/icon/small)입니다."
+      },
+      {
+        "n": 2,
+        "name": "Label",
+        "layer": "label",
+        "desc": "상태를 알리는 문구입니다. medium은 label/13/500, small은 caption/12/400 글자 스타일을 쓰고 tone 색을 따릅니다. 아이콘과의 간격은 medium 6(space/6) · small 4(space/4)입니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다. tone 5종 × size 2종입니다.",
+    "groups": [
+      {
+        "title": "Tone",
+        "lead": "tone에 따라 아이콘 모양과 아이콘 · 문구 색이 함께 바뀝니다. 색만으로 구분하지 않도록 아이콘과 문구를 함께 씁니다.",
+        "rows": [
+          {
+            "name": "Neutral",
+            "props": {
+              "tone": "neutral",
+              "size": "medium"
+            },
+            "desc": "Info 아이콘과 흐린 회색(color/fg/neutral/muted/default)으로 표시합니다."
+          },
+          {
+            "name": "Info",
+            "props": {
+              "tone": "info",
+              "size": "medium"
+            },
+            "desc": "Info 아이콘과 파란색(color/fg/info/strong)으로 표시합니다."
+          },
+          {
+            "name": "Success",
+            "props": {
+              "tone": "success",
+              "size": "medium"
+            },
+            "desc": "Success 아이콘과 초록색(color/fg/success/strong)으로 표시합니다."
+          },
+          {
+            "name": "Warning",
+            "props": {
+              "tone": "warning",
+              "size": "medium"
+            },
+            "desc": "Warning 아이콘과 주황색(color/fg/warning/strongest)으로 표시합니다."
+          },
+          {
+            "name": "Danger",
+            "props": {
+              "tone": "danger",
+              "size": "medium"
+            },
+            "desc": "Danger 아이콘과 빨간색(color/fg/danger/strong)으로 표시합니다."
+          }
+        ]
+      },
+      {
+        "title": "Size",
+        "lead": "아이콘 크기 · 글자 스타일 · 간격이 함께 바뀝니다. StatusTextGroup 안에서는 그룹과 같은 size를 씁니다.",
+        "rows": [
+          {
+            "name": "Medium",
+            "props": {
+              "size": "medium",
+              "tone": "neutral"
+            },
+            "desc": "아이콘 16 · label/13/500(줄 높이 20) · 간격 6입니다. 기본 크기입니다."
+          },
+          {
+            "name": "Small",
+            "props": {
+              "size": "small",
+              "tone": "neutral"
+            },
+            "desc": "아이콘 14 · caption/12/400(줄 높이 16) · 간격 4입니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "상태를 아이콘과 문구로 함께 표시합니다. 입력 필드의 안내 · 오류 문구에는 쓰지 않습니다.",
+    "when": {
+      "use": [
+        "상태를 아이콘과 짧은 문구로 함께 보여 줄 때"
+      ],
+      "avoid": [
+        {
+          "text": "입력 필드 아래의 안내 · 오류 문구",
+          "alt": "HelperText"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "상태 표시",
+        "desc": "상태는 아이콘과 문구로 함께 표시합니다.",
+        "from": "DS 라이브러리 · ❖ StatusText 설명"
+      },
+      {
+        "name": "입력 필드 안내",
+        "desc": "입력 필드 안내는 HelperText를 사용합니다.",
+        "from": "DS 라이브러리 · ❖ StatusText 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "아이콘은 장식이라 화면 낭독기가 읽지 않고 문구만 읽습니다. 색 · 아이콘 없이 문구만으로도 상태가 전해지게 씁니다.",
+    "상태가 바뀔 때 화면 낭독기에 바로 알려야 하면 쓰는 화면이 알림 영역(role=status 등)을 함께 둡니다. StatusText는 스스로 알리지 않습니다."
+  ],
+  "compare": [
+    {
+      "with": "helper-text",
+      "diff": "HelperText는 입력 필드 바로 아래의 안내 · 오류 문구이고, StatusText는 입력 필드 안내가 아닌 상태를 아이콘과 문구로 표시합니다."
+    },
+    {
+      "with": "badge",
+      "diff": "Badge는 꼬리표(바탕 색) · 점 · 숫자 모양으로 상태 · 속성 · 개수처럼 바뀌는 정보를 강조하고, StatusText는 바탕 없이 tone별 상태 아이콘과 문구로 상태를 표시합니다."
+    },
+    {
+      "with": "status-text-group",
+      "diff": "여러 StatusText를 한 줄에 나란히 놓을 때는 StatusTextGroup으로 묶습니다."
+    }
+  ]
+}

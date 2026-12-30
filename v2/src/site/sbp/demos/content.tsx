@@ -202,7 +202,7 @@ function GraphDemo() {
   return (
     <Stack gap={16}>
       <Row justify="space-between">
-        <Row gap={8}>{KINDS.map((k) => <FilterChip key={k} size="medium" label={k} showCount={false} selection={k === kind ? 'selected' : 'unselected'} onSelectionChange={() => setKind(k)} />)}</Row>
+        <Row gap={8}>{KINDS.map((k) => <FilterChip key={k} size="medium" label={k} selection={k === kind ? 'selected' : 'unselected'} onSelectionChange={() => setKind(k)} />)}</Row>
         <Button type="text" appearance="accent" size="medium" label={table ? '표 닫기' : '표로 보기'} onClick={() => setTable(!table)} />
       </Row>
       <Row gap={24} align="flex-start" wrap>

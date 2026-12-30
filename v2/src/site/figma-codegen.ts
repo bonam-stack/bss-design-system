@@ -306,6 +306,11 @@ function styleOf(ctx: Ctx, nodes: (Layer | undefined)[], parent: (Layer | undefi
       const side = unify(ctx, nodes.map((n) => (n ? (n.size[0] === 0 ? 'borderLeft' : 'borderTop') : undefined)), (i) => i, (v) => q(v))!;
       const dash = unify(ctx, nodes.map((n) => (n ? (n.dash?.length ? 'dashed' : 'solid') : undefined)), (i) => i, (v) => q(v))!;
       out.push([side.startsWith('"') ? JSON.parse(side) : `[${side}]`, `\`\${${we}} \${${dash}} \${${color}}\``]);
+    } else if (nodes.every((n) => !n || n.dash?.length)) {
+      // 점선 테두리(예: FileDropzone · ImageAddButton dash 4·4): 그림자로는 점선을 못 그리므로 점선 바깥선으로 (안쪽 선은 두께만큼 안으로)
+      const off = unify(ctx, nodes.map((n) => (n ? (n.strokeAlign === 'INSIDE' ? 'in' : n.strokeAlign === 'CENTER' ? 'mid' : 'out') : undefined)), (i) => i, (v) => q(v))!;
+      out.push(['outline', `\`\${${we}} dashed \${${color}}\``]);
+      out.push(['outlineOffset', off === '"in"' ? `\`calc(-1 * \${${we}})\`` : off === '"mid"' ? `\`calc(\${${we}} / -2)\`` : q('0')]);
     } else {
       // 안쪽 선은 inset, 바깥 선(OUTSIDE)은 바깥 그림자
       const ins = unify(ctx, nodes.map((n) => (n ? (n.strokeAlign === 'OUTSIDE' ? '' : 'inset ') : undefined)), (i) => i, (v) => q(v))!;

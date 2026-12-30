@@ -149,7 +149,7 @@ function Candidates({ items, hi, onPick, onHover }: { items: string[]; hi: numbe
 
 /**
  * 자동완성 검색 필드: 입력하면 후보를 아래에 띄우고, 고르면(클릭 · Enter) 필드에 반영하고 닫는다.
- * 방향키로 강조 후보를 옮기고 Esc로 닫는다. 목록이 닫혀 있을 때 Enter · 검색 버튼은 onEnter(조회 · 상세조회).
+ * 방향키로 강조 후보를 옮기고 Esc로 닫는다. 목록이 닫혀 있을 때 Enter는 onEnter(조회 · 상세조회).
  */
 function AutoField({ value, onChange, items, placeholder, importance = 'none', error, width, onEnter }: { value: string; onChange: (v: string) => void; items: string[]; placeholder: string; importance?: 'none' | 'required'; error?: string; width: string; onEnter: () => void }) {
   const [open, setOpen] = useState(false);
@@ -182,7 +182,7 @@ function AutoField({ value, onChange, items, placeholder, importance = 'none', e
           setOpen(true);
           setHi(0);
         }}
-        // Enter · 검색 버튼: 목록이 열려 있으면 강조 후보를 고르고, 닫혀 있으면 조회
+        // Enter: 목록이 열려 있으면 강조 후보를 고르고, 닫혀 있으면 조회 (앞 검색 아이콘은 누르지 않는 표시용)
         onSearch={() => (show && matches.length ? pick(matches[hi]) : onEnter())}
         onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
           if (!show) return;
@@ -275,7 +275,7 @@ function MultiSelect({ placeholder, options, value, onChange, width }: { placeho
           }
         }}
       >
-        <Select size="medium" state={open ? 'open' : undefined} options={[]} value={value[0] ?? ''} valueText={text} placeholder={placeholder} width={width} showScrollbar={false} />
+        <Select size="medium" state={open ? 'open' : undefined} options={[]} value={value[0] ?? ''} valueText={text} placeholder={placeholder} width={width} />
       </div>
       {open ? (
         <div
@@ -311,9 +311,9 @@ function MultiSelect({ placeholder, options, value, onChange, width }: { placeho
   );
 }
 
-/** 적용 상태 칩: removeChip(outlined · selected · 앞 아이콘 · 개수 없음), ×로 그 조건만 해제 */
+/** 적용 상태 칩: RemoveChip(선택한 값 + × 버튼), ×로 그 조건만 해제 */
 const Applied = ({ label, name, onRemove }: { label: string; name: string; onRemove: () => void }) => (
-  <RemoveChip appearance="outlined" selection="selected" label={label} showLeadingIcon={false} showCount={false} removeLabel={`${name} 조건 해제`} onRemove={onRemove} />
+  <RemoveChip label={label} removeLabel={`${name} 조건 해제`} onRemove={onRemove} />
 );
 /** 필터 상태 줄 (flex-wrap · gap-2 · py-3 px-6) */
 const FilterRow = ({ children }: { children: ReactNode }) => (
@@ -482,7 +482,6 @@ function AssistDemo() {
                   readOnly
                   placeholder="주소 검색"
                   value={addrText(addrs)}
-                  showClear={false}
                   width={w(6)}
                   invalid={err.addr}
                   showHelperText={err.addr}
@@ -558,7 +557,6 @@ function MultiToggleDemo() {
       invalid={!!err[k]}
       showHelperText={!!err[k]}
       helperText={err[k]}
-      showScrollbar={false}
     />
   );
   const stores = STORES[f.branch] ?? [];
@@ -612,8 +610,8 @@ function MultiToggleDemo() {
                 {fields()}
                 <Row gap={16} wrap justify="space-between">
                   <Row gap={10} wrap style={{ minWidth: 0 }}>
-                    <Select size="medium" options={['전체', '오프라인', '온라인']} value={f.kind} onChange={(x) => set({ kind: x })} showScrollbar={false} />
-                    <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} value={f.channel} onChange={(x) => set({ channel: x })} showScrollbar={false} />
+                    <Select size="medium" options={['전체', '오프라인', '온라인']} value={f.kind} onChange={(x) => set({ kind: x })} />
+                    <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} value={f.channel} onChange={(x) => set({ channel: x })} />
                     <SearchField size="medium" placeholder="통합검색어 입력" value={f.q} onChange={(x) => set({ q: x })} onSearch={run} width={w(5)} />
                   </Row>
                   {actions({ alignSelf: 'flex-end' })}
@@ -671,7 +669,6 @@ function MultiWrapDemo() {
       invalid={!!err[k]}
       showHelperText={!!err[k]}
       helperText={err[k]}
-      showScrollbar={false}
     />
   );
   return (
@@ -771,7 +768,6 @@ function SelectDemo() {
                     setKind(k);
                     setErr(false);
                   }}
-                  showScrollbar={false}
                 />
                 <SearchField
                   size="medium"
@@ -844,7 +840,6 @@ function SelectTargetDemo() {
                     }
                     setLead(x);
                   }}
-                  showScrollbar={false}
                 />
                 <Select
                   size="medium"
@@ -859,7 +854,6 @@ function SelectTargetDemo() {
                   invalid={err}
                   showHelperText={err}
                   helperText="매장을 선택해 주세요."
-                  showScrollbar={false}
                 />
                 <SearchField size="medium" placeholder="매장명·코드 입력" value={q} onChange={setQ} onSearch={run} width={w(5)} />
               </Row>
@@ -913,7 +907,7 @@ function SubAssistDemo() {
           <Row gap={12} align="flex-start" style={{ minWidth: 0 }}>
             <AutoField value={prod} onChange={setProd} items={ITEMS} placeholder="상품명∙코드 검색" width={w(5)} onEnter={() => apply({ prod: prod.trim(), addrs })} />
             <Row gap={6} style={{ flexShrink: 0 }}>
-              <TextField size="medium" state="readOnly" readOnly placeholder="주소 검색" value={addrText(addrs)} showClear={false} width={w(6)} onKeyDown={(e) => e.key === 'Enter' && apply({ prod: prod.trim(), addrs })} />
+              <TextField size="medium" state="readOnly" readOnly placeholder="주소 검색" value={addrText(addrs)} width={w(6)} onKeyDown={(e) => e.key === 'Enter' && apply({ prod: prod.trim(), addrs })} />
               <PanelOpen onClick={() => setPanel(true)} />
             </Row>
           </Row>
@@ -1025,7 +1019,7 @@ function SubGeneralDemo() {
               helperText={err}
               {...D}
             />
-            <Select size="medium" options={['전체', '접수', '처리중', '완료']} value={f.status} placeholder="상태 선택" onChange={(status) => setF((x) => ({ ...x, status }))} showScrollbar={false} />
+            <Select size="medium" options={['전체', '접수', '처리중', '완료']} value={f.status} placeholder="상태 선택" onChange={(status) => setF((x) => ({ ...x, status }))} />
           </Row>
           <Actions onReset={reset} last={<Detail onClick={() => apply(f)} />} style={{ alignSelf: 'flex-start' }} />
         </Row>
@@ -1061,7 +1055,7 @@ function SubInstantDemo() {
   return (
     <Room min={10}>
       <FilterRow>
-        <Select size="medium" options={['전체 보기', '내 담당만']} value={mine} onChange={setMine} showScrollbar={false} />
+        <Select size="medium" options={['전체 보기', '내 담당만']} value={mine} onChange={setMine} />
         <div role="radiogroup" aria-label="확인 상태" style={{ display: 'flex', alignItems: 'center', gap: tok('space-8') }}>
           {['전체', '미확인', '확인'].map((t) => (
             <FilterChip key={t} size="medium" label={t} role="radio" aria-checked={chip === t} selection={chip === t ? 'selected' : 'unselected'} onClick={() => setChip(t)} />
@@ -1112,7 +1106,7 @@ function SubMultiDemo() {
   const a = applied;
   const rows = MULTI.filter((r) => (!a.kind || r[1] === a.kind) && (!a.ch || r[2] === a.ch) && inRange(r[5], a.date) && (!a.q || r[0].includes(a.q)) && (!a.types.length || a.types.includes(r[3])) && (!a.status || r[4] === a.status));
   const dateLabel = full(a.date.date) || full(a.date.endDate) ? `${a.date.date ?? ''} - ${a.date.endDate ?? ''}` : '';
-  const sel = (ph: string, options: string[], v: string, on: (x: string) => void) => <Select size="medium" placeholder={ph} options={options} value={v} onChange={on} width={w(3)} showScrollbar={false} />;
+  const sel = (ph: string, options: string[], v: string, on: (x: string) => void) => <Select size="medium" placeholder={ph} options={options} value={v} onChange={on} width={w(3)} />;
   const line1 = (
     <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
       <Row gap={10} align="flex-start" style={{ flexShrink: 0 }}>

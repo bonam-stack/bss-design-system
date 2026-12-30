@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "key": "stepper",
-  "name": "Stepper",
-  "description": "숫자를 직접 입력하거나 −/+ 버튼으로 1씩 늘리고 줄이는 숫자 입력 필드입니다(input type=number, role=spinbutton). 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 숫자 글자는 _Item/Stepper/Value를 씁니다. state: default 기본, hover :hover, focus :focus-within, readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·focus는 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). −/+ 버튼은 Button(type=iconPlain, base) 인스턴스로 아이콘은 large·medium 16, small 14이고, readOnly·disabled이면 disabled 모양입니다. size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 stepper/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 stepper/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 stepper-*·field-*입니다.",
+  "key": "number-field",
+  "name": "NumberField",
+  "description": "숫자를 직접 입력하거나 −/+ 버튼으로 1씩 늘리고 줄이는 숫자 입력 필드입니다(input type=number, role=spinbutton). 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 숫자 글자는 Item/NumberField/Value를 씁니다. state: default 기본, hover :hover, typing 입력 중(:focus-within), readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·typing은 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). −/+ 버튼은 Button(type=iconPlain, base) 인스턴스로 아이콘은 large·medium 16, small 14이고, readOnly·disabled이면 disabled 모양입니다. size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 stepper/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 stepper/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 stepper-*·field-*입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "7896:1164",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=7896-1164",
     "page": {
       "nodeId": "7324:555",
-      "name": "    ❖ Stepper "
+      "name": "    ❖ Number Field                                                    📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "6b6e1c4ccc97a9c71431e208686ad14072e4dc30",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -54,7 +54,7 @@
       "options": [
         "default",
         "hover",
-        "focus",
+        "typing",
         "readOnly",
         "disabled"
       ]
@@ -171,7 +171,7 @@
       "key": "17780c2bcefe668e406ca069b518699b65c922e2",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -185,7 +185,7 @@
       "key": "4de62c288e8dc37448944ade30d393a1182fdfcd",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -199,7 +199,7 @@
       "key": "6a6dbb720e1af753b07331185cbb832384485302",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -381,7 +381,7 @@
       "key": "90b5ece711db2f9992e45a446ac17aaf47302ec1",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -395,7 +395,7 @@
       "key": "96ad0aa987a7e7cc5341ddf966afc5da7164816b",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -409,7 +409,7 @@
       "key": "6721f0f675c4e9c1f67e431ee369a200ba964aee",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -591,7 +591,7 @@
       "key": "4e55033d1d003703c7e3111ee24126161507a9d4",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -605,7 +605,7 @@
       "key": "a0d221bd623121bf0de9a30ae2ec1a971ec635c4",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -619,7 +619,7 @@
       "key": "a3e2273646cd89c6ad9db447d8db3d8b38484e0f",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -801,7 +801,7 @@
       "key": "e143b25c321c11d911858f41e54315d4b1249be1",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -815,7 +815,7 @@
       "key": "df4288910930a817618162ee253742b9438bb849",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -829,7 +829,7 @@
       "key": "640e4b3e7f66bc992b2b7d6093965f42be6da751",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -1011,7 +1011,7 @@
       "key": "15f83b1cc153dc665cbfa331fb56332aec054a8b",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -1025,7 +1025,7 @@
       "key": "4535e35a58b485fcf22afb6d0fd4e16f8b582f51",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -1039,7 +1039,7 @@
       "key": "ec7db5fc2ee6571262c2e466d6f6809e00e4c961",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -1221,7 +1221,7 @@
       "key": "58b2ee371350f6001d34968729975f2d6d66601a",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -1235,7 +1235,7 @@
       "key": "a440fed3c4523843b8ff5329cf889f7af56282c6",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -1249,7 +1249,7 @@
       "key": "5689de42434e7b0ee5ed38fcaecd945c3c41af65",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -1813,15 +1813,6 @@
       "key": "80a6f5e8abfca1b0e160eed2e5129aadd5dee1e9"
     },
     {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
-    },
-    {
       "figma": "fieldLabel/icon/size",
       "css": "--field-label-icon-size",
       "collection": "Component",
@@ -1865,15 +1856,6 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
-    },
-    {
-      "figma": "focusRing/radius",
-      "css": "--focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 4,
-      "alias": "radius/4",
-      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/caption/12/400/family",

@@ -1,0 +1,148 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 OptionList 문서가 아직 없어 DS 라이브러리 ❖ Select / Dropdown › OptionList(21680:1334)의 컴포넌트 설명과 변형 레이어(type · size · showScrollbar, 항목 Item/OptionList/SelectOption · Item/OptionList/Suggestion)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "21680:1334",
+    "name": "❖ Select / Dropdown › OptionList",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=21680-1334",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "OptionList는 옵션을 세로로 모아 보여 주는 목록(listbox)입니다. type=select는 Select의 펼친 목록(항목 Item/OptionList/SelectOption), type=suggestion은 SearchField의 검색 결과 목록(항목 Item/OptionList/Suggestion)으로 씁니다. size는 붙는 필드의 크기를 따르고, 너비는 붙는 필드에 맞춰 Fill로 씁니다. Figma는 화면에서 목록을 보여 주는 예시용이라 항목을 7개로 고정하고 적게 쓸 때는 항목을 숨기며, 항목 문구 · 상태는 안의 항목에서 바꿉니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "OptionList를 이루는 요소의 구조를 말합니다. Figma에는 항목 자리(Item1~20)가 있고 기본으로 7개를 표시합니다(type=select는 둘째 항목이 selected).",
+    "example": {
+      "type": "select",
+      "size": "large",
+      "showScrollbar": true
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Container",
+        "layer": "list",
+        "desc": "목록 전체를 감싸는 상자입니다. 바탕 · 모서리 · 그림자와 안쪽 여백(select/list/*)을 가지며, 너비는 붙는 필드에 맞춰 씁니다(Figma 기본 200)."
+      },
+      {
+        "n": 2,
+        "name": "optionItems",
+        "layer": "optionItems",
+        "desc": "항목을 세로로 쌓는 자리입니다. 항목 사이는 고정 간격(select/list/space/gap)이고, 항목 7개 높이까지 보이며 넘치면 이 자리 안에서 스크롤합니다."
+      },
+      {
+        "n": 3,
+        "name": "Item",
+        "layer": "option",
+        "desc": "고를 수 있는 항목 하나입니다. type=select는 Item/OptionList/SelectOption(selection: unselected · selected, 고른 항목은 브랜드 색 글자), type=suggestion은 Item/OptionList/Suggestion(고른 표시 없음)이며, 둘 다 state default · hover · pressed · disabled가 있습니다. 키보드로 가리킨 항목에는 포커스 링(showFocus)을 표시합니다."
+      },
+      {
+        "n": 4,
+        "name": "label",
+        "layer": "label",
+        "desc": "항목의 문구입니다. size에 따라 label/16/400 · label/15/400 · label/14/400을 쓰고, 한 줄로 넘치면 말줄임합니다."
+      },
+      {
+        "n": 5,
+        "name": "Scrollbar (Optional)",
+        "layer": "scrollbar",
+        "desc": "목록 오른쪽 안쪽 여백 자리에 겹쳐 놓는 Scrollbar(vertical · medium)입니다. showScrollbar로 켜고 끄며(기본 켬), 코드에서는 항목이 목록 높이를 넘칠 때만 표시합니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
+    "groups": [
+      {
+        "title": "Type",
+        "lead": "어느 필드에 붙는 목록인지에 따라 항목 모양을 고릅니다. 목록 상자 · 간격 · 크기는 같습니다.",
+        "rows": [
+          {
+            "name": "Select",
+            "props": {
+              "type": "select"
+            },
+            "desc": "Select의 펼친 목록입니다. 항목은 Item/OptionList/SelectOption이며, 지금 고른 항목을 브랜드 색 글자(selected)로 표시합니다. 기본 type입니다."
+          },
+          {
+            "name": "Suggestion",
+            "props": {
+              "type": "suggestion"
+            },
+            "desc": "SearchField의 검색 결과 목록입니다. 항목은 Item/OptionList/Suggestion이며 고른 표시가 없습니다."
+          }
+        ]
+      },
+      {
+        "title": "Size",
+        "lead": "붙는 필드의 size를 그대로 따릅니다. 항목 높이와 글자가 달라집니다.",
+        "rows": [
+          {
+            "name": "Large",
+            "props": {
+              "size": "large"
+            },
+            "desc": "항목 높이 40(select/large/option/size/height) · label/16/400 · 좌우 여백 10입니다. 기본 size입니다."
+          },
+          {
+            "name": "Medium",
+            "props": {
+              "size": "medium"
+            },
+            "desc": "항목 높이 36(select/medium/option/size/height) · label/15/400 · 좌우 여백 10입니다."
+          },
+          {
+            "name": "Small",
+            "props": {
+              "size": "small"
+            },
+            "desc": "항목 높이 28(select/small/option/size/height) · label/14/400 · 좌우 여백 8(select/small/option/space/paddingX)입니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "Select의 펼친 목록과 SearchField의 검색 결과 목록을 같은 모양으로 보여 줄 때 OptionList를 씁니다.",
+    "when": {
+      "use": [
+        "Select를 펼쳤을 때 고를 옵션을 보여 줄 때 (type=select)",
+        "SearchField에 입력한 검색어의 결과를 목록으로 보여 줄 때 (type=suggestion)"
+      ],
+      "avoid": [
+        {
+          "text": "옵션을 모두 펼쳐 놓고 비교하며 하나를 고를 때",
+          "alt": "RadioGroup"
+        },
+        {
+          "text": "여러 옵션을 함께 고를 때",
+          "alt": "CheckboxGroup"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "size는 붙는 필드의 size와 같게 씁니다.",
+    "너비는 붙는 필드에 맞춰 Fill로 씁니다(코드는 width='100%').",
+    "항목은 7개 높이까지 보이고, 넘치면 목록 안에서 스크롤합니다(Figma는 예시라 7개로 고정하고 적게 쓸 때는 항목을 숨깁니다)."
+  ],
+  "a11y": [
+    "목록은 listbox, 항목은 option으로 읽힙니다. type=select는 고른 항목에 선택 상태(aria-selected)를 둡니다. 무엇을 고르는 목록인지 aria-label 또는 aria-labelledby로 이름을 줍니다.",
+    "목록에 포커스가 오면 고른 항목(없으면 첫 항목)을 가리키고, ↑ · ↓로 옮기며 Home · End로 처음 · 끝으로, 글자를 치면 그 글자로 시작하는 항목으로 갑니다. Enter · Space로 고릅니다. 사용할 수 없는 항목은 건너뜁니다.",
+    "가리킨 항목은 aria-activedescendant로 알리고 포커스 링으로 보입니다. 입력 칸에 포커스를 둔 채 목록을 움직이는 콤보박스에서는 activeIndex를 넘기고 목록 id로 입력 칸의 aria-controls · aria-activedescendant를 잇습니다(항목 id = 목록 id-opt-순서).",
+    "항목을 눌러도 포커스는 옮겨지지 않아 입력 칸에 남고, 목록이 포커스를 받는 단독 목록이면 누른 뒤 목록으로 옮깁니다."
+  ],
+  "compare": [
+    {
+      "with": "select",
+      "diff": "Select는 값을 보여 주는 칸과 펼치는 동작까지 갖춘 입력 필드이고, OptionList는 그 칸 아래 펼쳐지는 옵션 목록만입니다. Select 펼친 목록은 OptionList(type=select)와 같은 모양입니다."
+    },
+    {
+      "with": "search-field",
+      "diff": "SearchField는 검색어를 입력하는 필드이고, OptionList(type=suggestion)는 그 아래 보여 주는 검색 결과 목록입니다."
+    }
+  ]
+}

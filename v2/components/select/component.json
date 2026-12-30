@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "select",
   "name": "Select",
-  "description": "셀렉트(드롭다운) 필드입니다. 라벨·선택 상자·도움말을 묶은 필드에 대응하며, 선택 값 표시는 _Item/Select/Value, 펼친 목록의 항목은 _Item/Select/Option을 씁니다. state: default 기본, hover :hover, open 목록을 펼친 상태(aria-expanded=true, focus와 같은 색), selected 값 선택 완료(목록 닫힘, 고른 값 있음), readOnly, disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·open는 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. 목록(listbox)은 선택 상자 아래 4px에 뜹니다. showLabel은 라벨, showHelperText는 도움말, showScrollbar는 목록 스크롤바, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 꺾쇠는 button/iconOnly/plain/color/fg/*, 치수는 select/*, 목록·옵션은 select/list·option/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 select/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 select-*·field-*입니다.",
+  "description": "셀렉트(드롭다운) 필드입니다. 라벨·선택 상자·도움말을 묶은 필드에 대응하며, 선택 값 표시는 Item/Select/Value, 펼친 목록은 OptionList(type=select)를 넣어 두었고, 항목은 Item/OptionList/SelectOption입니다. 스크롤바(showScrollbar)와 항목은 안의 OptionList에서 바꿉니다. state: default 기본, hover :hover, open 목록을 펼친 상태(aria-expanded=true, focus와 같은 색), selected 값 선택 완료(목록 닫힘, 고른 값 있음), readOnly, disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·open는 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. 목록(listbox)은 선택 상자 아래 4px에 뜹니다. showLabel은 라벨, showHelperText는 도움말, showScrollbar는 목록 스크롤바, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 꺾쇠는 button/iconOnly/plain/color/fg/*, 치수는 select/*, 목록·옵션은 select/list·option/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 select/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 select-*·field-*입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "3053:37864",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=3053-37864",
     "page": {
       "nodeId": "2095:27725",
-      "name": "    ❖ Select / Dropdown "
+      "name": "    ❖ Select / Dropdown                                        📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "5407b25f45acc42c65c379ddd441be69527b5c58",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -34,12 +34,6 @@
       "figmaName": "showLabel#12292:0",
       "type": "boolean",
       "default": false
-    },
-    {
-      "name": "showScrollbar",
-      "figmaName": "showScrollbar#12319:0",
-      "type": "boolean",
-      "default": true
     },
     {
       "name": "importance",
@@ -2045,15 +2039,6 @@
       "key": "80a6f5e8abfca1b0e160eed2e5129aadd5dee1e9"
     },
     {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
-    },
-    {
       "figma": "fieldLabel/icon/size",
       "css": "--field-label-icon-size",
       "collection": "Component",
@@ -2630,15 +2615,6 @@
       "key": "7227341cdf1a51d91350eda0d1e5f17267923354"
     },
     {
-      "figma": "select/option/color/bg/hover",
-      "css": "--select-option-color-bg-hover",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#F8F9FB",
-      "alias": "color/bg/neutral/faint",
-      "key": "6073dd8758c6c5aa373f2ef646f776854437a7fb"
-    },
-    {
       "figma": "select/option/color/fg/default",
       "css": "--select-option-color-fg-default",
       "collection": "Component",
@@ -2646,24 +2622,6 @@
       "value": "#1C1F23",
       "alias": "color/fg/neutral/strongest",
       "key": "ff7e7f7acf6c0e6b9c172b31a9d35c6110906d77"
-    },
-    {
-      "figma": "select/option/color/fg/hover",
-      "css": "--select-option-color-fg-hover",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#1C1F23",
-      "alias": "color/fg/neutral/strongest",
-      "key": "8751601c5fef781d4e811e93aba2251c2e616f67"
-    },
-    {
-      "figma": "select/option/focusRing/radius",
-      "css": "--select-option-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 6,
-      "alias": "radius/6",
-      "key": "baad69b2afd1b7c9a7fc6feea1751cee2b979d60"
     },
     {
       "figma": "select/option/radius",
@@ -2815,12 +2773,5 @@
       "remote": false
     }
   ],
-  "otherStyles": [
-    {
-      "name": "shadow/small",
-      "type": "EFFECT",
-      "key": "d7d0d9fd4a6215949828b5beb3519b45637cd2f2",
-      "remote": false
-    }
-  ]
+  "otherStyles": []
 }

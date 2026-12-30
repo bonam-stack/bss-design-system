@@ -1,5 +1,6 @@
 // FilterChip: 목록을 걸러 보는 조건을 눌러서 선택 · 해제한다. 실제 <button aria-pressed>.
-// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Chip › FilterChip (5768:1424) · size 3 × selection 2 × state 4, label · showFocus · showCount(medium, 라벨–숫자 간격 space/4)
+// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Chip › FilterChip (5768:1424) · type 2(basic · count) × size 3 × selection 2 × state 4 (count는 medium만, 32개), label · showFocus
+//        2026-12-30: 켜기/끄기 showCount가 변형 type=count로 바뀜 (count = 라벨 뒤 숫자 Item/FilterChip/Count, 라벨–숫자 간격 space/4). 예전 showCount는 type="count"로 받는다
 // 토큰: DS 컴포넌트 명세 chip (chip-filter-*). large 선택은 채움형(chip-filter-filled-selected-*), medium · small 선택은 기본형(chip-filter-selected-*)
 import { useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
@@ -18,18 +19,23 @@ export interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   label?: string;
   /** 포커스 링을 늘 표시 (키보드 포커스 때는 자동으로 표시) */
   showFocus?: boolean;
-  /** 라벨 뒤 숫자 (Figma showCount, medium에 있음 · _Item/FilterChip/Count) */
-  showCount?: boolean;
+  /** basic 라벨만 · count 라벨 뒤 숫자(Item/FilterChip/Count, Figma는 medium에만 있음) */
+  type?: 'basic' | 'count';
+  /** 라벨 뒤 숫자 (type="count") */
   count?: string;
+  /** @deprecated 2026-12-30 Figma에서 변형 type으로 바뀜. type="count"로 쓴다 (true면 type="count"와 같다) */
+  showCount?: boolean;
 }
 
-/** 숫자 글자색 (_Item/FilterChip/Count color=default): 선택 브랜드 · 안 선택 기본 글자, 끔은 흐리게 */
+/** 숫자 글자색 (Item/FilterChip/Count tone=neutral): 선택 브랜드 · 안 선택 기본 글자, 끔은 흐리게 */
 const countColor = (on: boolean, off: boolean) => (on ? (off ? tok('color-t-blue-400') : tok('color-t-blue-600')) : off ? tok('color-gray-400') : tok('color-gray-900'));
 
 const TEXT = { large: textStyle('font-label-14-500'), medium: textStyle('font-label-14-500'), small: textStyle('font-label-12-500') };
 
-export const FilterChip = ds<HTMLButtonElement, FilterChipProps>(function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, showCount = false, count = '00', disabled, onClick, style, className, ...rest }: FilterChipProps, ref) {
+export const FilterChip = ds<HTMLButtonElement, FilterChipProps>(function FilterChip({ selection, defaultSelection = 'unselected', onSelectionChange, size = 'large', state, label = 'Label', showFocus = false, type = 'basic', count = '00', showCount, disabled, onClick, style, className, ...rest }: FilterChipProps, ref) {
   const [inner, setInner] = useState<FilterChipSelection>(defaultSelection);
+  // 숫자는 Figma처럼 medium에만 (예전 showCount도 같은 뜻)
+  const counted = (type === 'count' || !!showCount) && size === 'medium';
   const value = selection ?? inner;
   const on = value === 'selected';
   const it = useInteraction(rest); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
@@ -84,8 +90,8 @@ export const FilterChip = ds<HTMLButtonElement, FilterChipProps>(function Filter
       }}
     >
       <span data-part="label">{label}</span>
-      {showCount && size === 'medium' ? (
-        <span data-part="count" style={{ color: countColor(on, off), transition: motion('state', 'color') }}>
+      {counted ? (
+        <span data-part="Item/FilterChip/Count" style={{ color: countColor(on, off), transition: motion('state', 'color') }}>
           {count}
         </span>
       ) : null}

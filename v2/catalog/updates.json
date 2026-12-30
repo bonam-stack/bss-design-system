@@ -11,8 +11,8 @@
     {
       "code": "tokens",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "토큰마다 쓰는 컴포넌트 · 가리키는 토큰 · 쓰는 곳 없음을 표시 · DS 컴포넌트 토큰 명세 v2.0.1 반영: 명세에 새로 들어온 토큰 50개(stripe 25 · table 21 · divider 2 · switch 1 · select 1, 41개는 Figma 보충으로 이미 있던 것), context-menu 항목 모서리 6→4px · 포커스 링 8→6px, 설명 59개 · Figma에만 있는 modal · radio · side-panel 변수 11개를 Figma 보충에 더함 (tokens.css 변수 21개 늘어남) · 인터랙션(모션) 토큰은 목록에서 빼 모션 페이지로 옮김 · 참조 칸을 Primitive까지 이어진 사슬(견본 · 층)로 보이고, 이름을 누르면 그 토큰과 끌어 쓰는 토큰만 봄"
+      "at": "2026-12-30",
+      "note": "Figma 보충에 Figma에만 있는 변수 10개 추가: checkbox-group-space-gap · chip-select-*(선택값 칩 바탕 · 글자 · 모서리 · 간격 · 묶음 간격) — 새 CheckboxGroup · RemoveChip이 씀"
     },
     {
       "code": "token-guide",
@@ -455,8 +455,8 @@
     {
       "code": "c-checkbox",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 뒤 액션 버튼(showTrailingAction) 추가 — 라벨 뒤 아이콘 버튼, 눌러도 체크는 그대로 · 키보드로 따로 닿음"
     },
     {
       "code": "c-radio",
@@ -467,8 +467,8 @@
     {
       "code": "c-radio-group",
       "flag": "updated",
-      "at": "2026-12-21",
-      "note": "구성 그림 번호 · UX 패턴 가이드 v2.6(20261218) 반영: 관련 문서 이름(폼 유효성 체크 · 빅 폼)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: content 슬롯 속성이 빠지고 항목 자리 이름이 radioItems로"
     },
     {
       "code": "c-alert",
@@ -533,8 +533,8 @@
     {
       "code": "c-search-field",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 앞 검색 아이콘(showLeadingIcon) · 조회 버튼 actionType none · icon · round, state focus → typing, 필수 별표 기본 끔(대신 보조기기에 필수 알림)"
     },
     {
       "code": "c-label",
@@ -569,20 +569,20 @@
     {
       "code": "c-text-field",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 옆 버튼 actionType none · square, 수정 표시 showEdited(예전 수정 표시 · 수정 바탕 대신), state focus → typing, 필수 별표 기본 끔(대신 보조기기에 필수 알림)"
     },
     {
       "code": "c-password-field",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: state focus → typing, 필수 별표 기본 끔"
     },
     {
       "code": "c-text-area",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: state focus → typing, 필수 별표 기본 끔"
     },
     {
       "code": "c-table-header",
@@ -605,14 +605,14 @@
     {
       "code": "c-filter-chip",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 개수 표시 showCount → type basic · count"
     },
     {
       "code": "c-remove-chip",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스 올림 · 누름 · 선택 · 사용 불가 색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로)"
+      "at": "2026-12-30",
+      "note": "Figma 새 세트로 교체: 회색 바탕 선택값 칩 + 지우기 버튼(label · state만), 예전 filled · outlined · 선택 · 개수 · 앞 아이콘 없어짐"
     },
     {
       "code": "c-tag",
@@ -641,8 +641,8 @@
     {
       "code": "c-select",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "목록의 나타남 · 사라짐에 움직임(투명도, 인터랙션 토큰 enter-small · exit-small 300ms) · 마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 펼친 목록이 새 OptionList로 나뉘어 showScrollbar가 Select 속성에서 빠짐(7개 넘을 때만 스크롤바)"
     },
     {
       "code": "c-grid-cell",
@@ -663,10 +663,10 @@
       "note": "Figma 다시 추출 (REST): 숨긴 연결선 레이어 · 단계 번호 모서리 토큰 연결 정리 · 미리보기 조절 칸: content 슬롯 아래 _Item/Steps/Step 하위 속성(Step 수 · current)"
     },
     {
-      "code": "c-stepper",
+      "code": "c-number-field",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma에서 이름이 Stepper → NumberField로 바뀌어 포털 이름 · 주소도 맞춤(#c-number-field, 예전 #c-stepper도 이리로), state focus → typing, 필수 별표 기본 끔"
     },
     {
       "code": "c-calendar",
@@ -689,8 +689,8 @@
     {
       "code": "c-lookup-field",
       "flag": "updated",
-      "at": "2026-12-23",
-      "note": "마우스를 올릴 때 칸 바탕색이 부드럽게 바뀜(인터랙션 토큰 state 100ms, 색 값은 그대로 · 포커스 · 오류 테두리는 바로)"
+      "at": "2026-12-30",
+      "note": "Figma 갱신 반영: 조회 버튼 actionType icon · square · leadingSquare (예전 round · file 대신), showActionButton · showTrailingButton 없어짐, 기본 아이콘 사이드 패널"
     },
     {
       "code": "c-side-panel",
@@ -1275,7 +1275,7 @@
       "note": "디스크립션 추가(기능 · 기본 정책만 짧게 쓴 기능 디스크립션, SB 블록 디스크립션과 같은 형식: 1 컴포넌트 · 1-n Anatomy 부품, 머리 정보 줄의 디스크립션 열기) · 정책과 다른 점 표시(머리 정보 줄 · 04 개발 정보 › 정책과 다른 점 · 디스크립션 창의 그 번호 · 기준 표의 그 정책 코드, 확인용 · 코드는 그대로)"
     },
     {
-      "code": "c-stepper",
+      "code": "c-number-field",
       "flag": "updated",
       "at": "2026-12-24",
       "note": "입력 칸에 확정 전 글자가 있을 때 −/+ · 방향키는 그 수에서 증감하고 보이는 글자도 바꿈(전에는 흐려질 때 옛 글자로 되돌아가고, 단위 글자가 있으면 포커스 중 −/+가 보이지 않았음), −/+ 단추 막힘도 그 수 기준 · 디스크립션 추가(기능 · 기본 정책만 짧게 쓴 기능 디스크립션, SB 블록 디스크립션과 같은 형식: 1 컴포넌트 · 1-n Anatomy 부품, 머리 정보 줄의 디스크립션 열기) · 정책과 다른 점 표시(머리 정보 줄 · 04 개발 정보 › 정책과 다른 점 · 디스크립션 창의 그 번호 · 기준 표의 그 정책 코드, 확인용 · 코드는 그대로)"
@@ -1509,7 +1509,7 @@
       "note": "디스크립션: 기능 · 정책이 없는 디자인 부품(Container · Scrollbar (Optional))은 번호에서 빼고 남은 부품만 차례로 번호를 매김(디스크립션 = 기능 · 정책, 12-29) · 그 부품의 Anatomy 번호는 디스크립션으로 가지 않음"
     },
     {
-      "code": "c-stepper",
+      "code": "c-number-field",
       "flag": "updated",
       "at": "2026-12-29",
       "note": "디스크립션: 기능 · 정책이 없는 디자인 부품(Focus Ring (Optional))은 번호에서 빼고 남은 부품만 차례로 번호를 매김(디스크립션 = 기능 · 정책, 12-29) · 그 부품의 Anatomy 번호는 디스크립션으로 가지 않음"
@@ -1591,6 +1591,102 @@
       "flag": "new",
       "at": "2026-12-30",
       "note": "새 문서: Figma ❖ Image(Utilities) 반영 — ImgSlot(ratio square · landscape × size 48 · 80 · 144, 이미지 교체)의 크기별 모습, Image Resource 3개(Utility Blank · Device Phone · Photo Photo, 파일 · 노드 · 키), Usage Examples(ImageCard 2개). DS라이브러리 › 아이콘 옆"
+    },
+    {
+      "code": "c-status-text",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "StatusText 추가 (Figma ❖ Status Text) — 상태를 아이콘과 문구로 표시, tone 5 · size 2"
+    },
+    {
+      "code": "c-status-text-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "StatusTextGroup 추가 — StatusText를 가로로 나열하는 묶음"
+    },
+    {
+      "code": "c-checkbox-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "CheckboxGroup 추가 — Checkbox를 가로로 배치하는 묶음 (그룹 라벨 선택)"
+    },
+    {
+      "code": "c-checkbox-card",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "CheckboxCard 추가 — 체크박스 + 제목 · 보조 텍스트 · 값의 카드형 복수 선택 항목"
+    },
+    {
+      "code": "c-checkbox-card-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "CheckboxCardGroup 추가 — CheckboxCard를 세로로 나열하는 복수 선택 그룹"
+    },
+    {
+      "code": "c-radio-card",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "RadioCard 추가 — 카드형 단일 선택 항목 (vertical 이미지형 · horizontal 목록형)"
+    },
+    {
+      "code": "c-radio-card-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "RadioCardGroup 추가 — RadioCard 단일 선택 그룹"
+    },
+    {
+      "code": "c-radio-chip",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "RadioChip 추가 — 하나만 고르는 스퀘어형 칩"
+    },
+    {
+      "code": "c-radio-chip-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "RadioChipGroup 추가 — RadioChip을 가로로 나열해 하나만 고르는 묶음"
+    },
+    {
+      "code": "c-filter-chip-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "FilterChipGroup 추가 — FilterChip을 가로로 나열하는 묶음"
+    },
+    {
+      "code": "c-remove-chip-group",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "RemoveChipGroup 추가 — 고른 값 RemoveChip을 나란히 놓는 묶음"
+    },
+    {
+      "code": "c-option-list",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "OptionList 추가 — Select 펼친 목록 · SearchField 검색 결과 목록(listbox)"
+    },
+    {
+      "code": "c-file-dropzone",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "FileDropzone 추가 — 파일을 끌어다 놓거나 [파일 선택]으로 첨부하는 영역"
+    },
+    {
+      "code": "c-file-upload-item",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "FileUploadItem 추가 — 파일 한 건의 이름 · 크기 · 업로드 진행 상태"
+    },
+    {
+      "code": "c-image-upload-item",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "ImageUploadItem 추가 — 첨부한 이미지 한 건의 썸네일 항목"
+    },
+    {
+      "code": "c-image-add-button",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "ImageAddButton 추가 — 눌러서 이미지를 고르는 추가 버튼"
     }
   ]
 }

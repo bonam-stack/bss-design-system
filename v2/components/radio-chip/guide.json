@@ -1,0 +1,179 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 RadioChip 문서가 아직 없어 DS 라이브러리 ❖ Radio › RadioChip(19470:6921)의 컴포넌트 설명과 변형 레이어(selection · state)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "19470:6921",
+    "name": "❖ Radio › RadioChip",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=19470-6921",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "RadioChip은 여러 항목 중 하나만 고르는 스퀘어형 칩입니다(라디오 방식). RadioChipGroup 안에서 하나만 checked가 됩니다. 값은 FilterChip small과 같고 모서리만 스퀘어입니다. 여러 개를 고르는 필터에는 FilterChip(알약형)을 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "RadioChip을 이루는 필수/선택 요소의 구조를 말합니다.",
+    "example": {
+      "selection": "checked",
+      "state": "default",
+      "showFocus": true
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Container",
+        "layer": "root",
+        "desc": "칩의 바탕과 테두리입니다. 칩 전체가 누르는 영역입니다. 높이 28 · 모서리 4이고, checked이면 연한 강조 바탕과 강조 테두리로 바뀝니다. Hover · Pressed에서 바탕색이 한 단계씩 진해집니다."
+      },
+      {
+        "n": 2,
+        "name": "Label",
+        "layer": "label",
+        "desc": "선택 항목의 이름입니다. 줄을 바꾸지 않고 글 길이만큼 칩이 늘어납니다. checked이면 강조색으로 바뀌고, 화면 읽기에서 라디오의 이름으로 읽힙니다."
+      },
+      {
+        "n": 3,
+        "name": "Focus Ring (Optional)",
+        "layer": "focusRing",
+        "desc": "키보드로 포커스를 이동했을 때 칩 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
+      }
+    ]
+  },
+  "states": {
+    "title": "States (상태)",
+    "lead": "사용자 입력과 시스템의 상황에 따라 컴포넌트의 표현 방식을 정리한 기준입니다.",
+    "rows": [
+      {
+        "name": "Default",
+        "props": {
+          "selection": "unchecked",
+          "state": "default"
+        },
+        "desc": "조작하지 않은 기본 상태입니다. 투명 바탕에 회색 테두리입니다."
+      },
+      {
+        "name": "Hover",
+        "props": {
+          "selection": "unchecked",
+          "state": "hover"
+        },
+        "desc": "마우스 커서가 칩 위에 올라간 상태입니다. 바탕색이 한 단계 진해집니다."
+      },
+      {
+        "name": "Pressed",
+        "props": {
+          "selection": "unchecked",
+          "state": "pressed"
+        },
+        "desc": "칩을 누르고 있는 상태입니다. 바탕색이 Hover보다 한 단계 더 진해집니다."
+      },
+      {
+        "name": "Focus Visible",
+        "props": {
+          "selection": "unchecked",
+          "state": "default",
+          "showFocus": true
+        },
+        "desc": "키보드로 이동해 칩 바깥에 Focus Ring을 표시한 상태입니다."
+      },
+      {
+        "name": "Checked",
+        "props": {
+          "selection": "checked",
+          "state": "default"
+        },
+        "desc": "선택된 상태입니다. 연한 강조 바탕에 강조 테두리 · 강조 글자로 표시합니다. Hover · Pressed에서는 바탕이 한 단계씩 진해집니다."
+      },
+      {
+        "name": "Disabled",
+        "props": {
+          "selection": "unchecked",
+          "state": "disabled"
+        },
+        "desc": "사용할 수 없는 상태입니다. 글자를 흐리게 표시하고 고를 수 없습니다. checked이면 강조색을 흐리게 표시합니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
+    "groups": [
+      {
+        "title": "Selection",
+        "lead": "선택 여부입니다. 묶음 안에서는 한 칩만 checked가 됩니다.",
+        "rows": [
+          {
+            "name": "Unchecked",
+            "props": {
+              "selection": "unchecked",
+              "state": "default"
+            },
+            "desc": "선택되지 않은 칩입니다. 투명 바탕 · 회색 테두리입니다."
+          },
+          {
+            "name": "Checked",
+            "props": {
+              "selection": "checked",
+              "state": "default"
+            },
+            "desc": "선택된 칩입니다. 연한 강조 바탕 · 강조 테두리 · 강조 글자입니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "짧은 이름의 선택지 중 하나를 칩 모양으로 고르게 할 때 씁니다. 여러 칩은 RadioChipGroup으로 묶습니다.",
+    "when": {
+      "use": [
+        "짧은 이름의 선택지 몇 개 중 하나만 고르게 할 때 (예: 색상 선택)"
+      ],
+      "avoid": [
+        {
+          "text": "여러 개를 함께 고르는 필터일 때",
+          "alt": "FilterChip"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "단일 선택",
+        "desc": "RadioChipGroup 안에서 하나만 checked가 됩니다.",
+        "from": "DS 라이브러리 · ❖ RadioChip 설명"
+      },
+      {
+        "name": "모양",
+        "desc": "FilterChip small과 같은 값(높이 28 · 좌우 안쪽 10 · 테두리 1 · 글자 label/12/500)에 모서리만 스퀘어(4)입니다.",
+        "from": "DS 라이브러리 · ❖ RadioChip 설명"
+      },
+      {
+        "name": "필터와 구분",
+        "desc": "여러 개를 고르는 필터에는 FilterChip(알약형)을 씁니다.",
+        "from": "DS 라이브러리 · ❖ RadioChip 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "칩마다 실제 라디오라 칩을 누르면 고릅니다. RadioChipGroup 안에서는 Tab이 묶음에 한 번 들어가고 방향키로 칩을 옮겨 고릅니다.",
+    "칩 글이 라디오 이름으로 읽힙니다. 키보드 포커스는 칩 바깥에 Focus Ring으로 표시합니다."
+  ],
+  "compare": [
+    {
+      "with": "filter-chip",
+      "diff": "FilterChip은 알약형으로 누를 때마다 켜고 끄며 여러 개를 함께 고르고, RadioChip은 스퀘어형으로 묶음 안에서 하나만 고르며 고른 칩을 다시 눌러도 풀리지 않습니다."
+    },
+    {
+      "with": "radio",
+      "diff": "Radio는 선택 표시(동그라미)와 라벨이고, RadioChip은 동그라미 없이 칩 전체의 바탕 · 테두리로 선택을 보입니다."
+    },
+    {
+      "with": "radio-chip-group",
+      "diff": "RadioChip은 칩 하나이고, RadioChipGroup은 칩 여러 개를 가로로 나열하고 하나만 고르게 합니다."
+    }
+  ],
+  "notes": [
+    "Figma 레이어는 칩의 색 · 치수 · 모서리를 변수에 연결하지 않고 값으로 적었습니다. 값이 FilterChip small 토큰과 모두 같아 React는 그 토큰(chip-filter-*)을 쓰고, 모서리는 같은 값의 radius-xsmall(4)을 씁니다. Focus Ring은 Figma처럼 radius/6에 연결돼 있습니다.",
+    "고른 칩을 다시 눌러도 풀리지 않습니다(라디오 방식). 고르기 값은 React의 value(라디오 값)로 주고, 묶음 안에서는 RadioChipGroup의 value가 정합니다."
+  ]
+}

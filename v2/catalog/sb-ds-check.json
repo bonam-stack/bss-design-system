@@ -1596,7 +1596,7 @@
             }
           ],
           "why": "DS는 요금제처럼 찾아 넣는 값을 TextField가 아니라 LookupField(값 표시 상자 + 조회 버튼 한 몸)로 그립니다. 같은 SB의 layout_form_big은 반대로 textField와 버튼을 나란히 두지 말라고 합니다.",
-          "hint": "LookupField(actionType icon 또는 round)를 씁니다."
+          "hint": "LookupField(actionType icon 또는 square)를 씁니다."
         },
         {
           "level": "conflict",
@@ -2707,7 +2707,7 @@
             {
               "kind": "comp",
               "code": "search-field",
-              "quote": "focus :focus-within"
+              "quote": "typing 입력 중(:focus-within)"
             },
             {
               "kind": "comp",
@@ -2715,7 +2715,7 @@
               "quote": "showFocus는 키보드 포커스 링입니다."
             }
           ],
-          "why": "입력란에 포커스가 있으면 DS는 focus 상태(입력 중 테두리 · 커서)로 그리고, showFocus는 키보드로 옮겨 왔을 때의 링입니다. 진입 포커스를 어느 쪽으로 그릴지 정해야 합니다."
+          "why": "입력란에 포커스가 있으면 DS는 typing 상태(입력 중 테두리 · 커서)로 그리고, showFocus는 키보드로 옮겨 왔을 때의 링입니다. 진입 포커스를 어느 쪽으로 그릴지 정해야 합니다."
         },
         {
           "level": "check",
@@ -4775,11 +4775,11 @@
             },
             {
               "kind": "fact",
-              "text": "수정 표시 속성(showModifiedMark · showModifiedFill)은 TextField에만 있고 Select · LookupField 코드에는 없다."
+              "text": "수정 표시 속성(showEdited, 예전 이름 showModifiedMark)은 TextField에만 있고 Select · LookupField에는 없다."
             }
           ],
           "why": "select · lookupField는 변경을 importance:attention으로만 낼 수 있어 필수(required) 필드에서는 변경 표시가 사라지고, textField(빨간 모서리)와도 모양이 다릅니다. 같은 문제가 table_form_inline에도 있습니다.",
-          "hint": "Select · LookupField에도 TextField와 같은 showModifiedMark를 더하거나 셀 단위 변경 표시를 DS에 정합니다."
+          "hint": "Select · LookupField에도 TextField와 같은 showEdited를 더하거나 셀 단위 변경 표시를 DS에 정합니다."
         },
         {
           "level": "conflict",
@@ -4837,6 +4837,30 @@
             }
           ],
           "why": "가이드의 편집 테이블은 상태바 오른쪽에 전체보기를 둡니다. 편집 테이블 전체보기 규정을 정해 임시 비활성을 풀지 결정이 필요합니다. 같은 문제가 table_form_drag · table_form_inline에도 있습니다."
+        },
+        {
+          "level": "check",
+          "topic": "주소 lookupField actionType:round · 아이콘 search ↔ DS는 square(아이콘 없음)",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "table_form_expand",
+              "quote": "lookupField는 actionType:round, showActionButton:true, showLabel:true, size:medium으로 두며, 액션 버튼은 아이콘 search와 라벨 \"주소검색\"을 쓴다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "comp",
+              "code": "lookup-field",
+              "quote": "square 값 표시 상자 오른쪽에 텍스트 버튼(Button square · secondary, 문구는 actionButton의 label에서 변경, 예: 주소검색)"
+            },
+            {
+              "kind": "fact",
+              "text": "DS LookupField에는 actionType round와 showActionButton이 없다(2026-12-30 Figma에서 빠짐, 조회 버튼은 늘 있음). 텍스트 버튼은 square뿐이고 버튼에 아이콘을 두지 않는다."
+            }
+          ],
+          "why": "SB가 적은 round 액션 버튼(아이콘 search + '주소검색')은 DS에서 빠져 이 조합의 변형 키가 없습니다(DS 변형 없음). DS로는 아이콘 없는 square 버튼으로 그려집니다.",
+          "hint": "LookupField actionType=square, 버튼 글 '주소검색'으로 둡니다."
         }
       ]
     },
@@ -4867,7 +4891,7 @@
             {
               "kind": "comp",
               "code": "lookup-field",
-              "quote": "값은 표시되지만 변경할 수 없는 상태입니다. Search Button은 비활성으로 표시합니다."
+              "quote": "값은 표시되지만 변경할 수 없는 상태입니다. Action Button은 비활성으로 표시합니다."
             },
             {
               "kind": "comp",
@@ -4875,7 +4899,7 @@
               "quote": "테두리·바깥 링으로 오류를 표시하며, ReadOnly·Disabled에서는 표시하지"
             }
           ],
-          "why": "DS LookupField는 readOnly면 검색 버튼이 비활성이고 오류도 그리지 않습니다. 그래서 주소 칸에서 검색으로 값을 고를 수 없고, 필수 · 오류 표시도 보이지 않습니다.",
+          "why": "DS LookupField는 readOnly면 조회 버튼이 비활성이고 오류도 그리지 않습니다. 그래서 주소 칸에서 검색으로 값을 고를 수 없고, 필수 · 오류 표시도 보이지 않습니다.",
           "hint": "LookupField는 원래 직접 입력이 없으므로 state:default로 둡니다."
         },
         {
@@ -4975,11 +4999,11 @@
             },
             {
               "kind": "fact",
-              "text": "수정 표시 속성(showModifiedMark · showModifiedFill)은 TextField에만 있고 Select · LookupField 코드에는 없다."
+              "text": "수정 표시 속성(showEdited, 예전 이름 showModifiedMark)은 TextField에만 있고 Select · LookupField에는 없다."
             }
           ],
           "why": "필수 셀인 담당자 select는 importance:required라 변경 표시(attention)를 함께 낼 수 없고, textField(빨간 모서리)와 select(노랑 바탕)의 변경 표시 모양도 다릅니다. 같은 문제가 table_form_expand에도 있습니다.",
-          "hint": "Select · LookupField에도 showModifiedMark를 더하거나 셀 단위 변경 표시를 DS에 정합니다."
+          "hint": "Select · LookupField에도 showEdited를 더하거나 셀 단위 변경 표시를 DS에 정합니다."
         },
         {
           "level": "check",
@@ -7176,7 +7200,7 @@
               "quote": "showHeaderActions(headerActions 슬롯, size=large에만 있음, 기본 켬"
             }
           ],
-          "why": "DS Modal large는 닫기 왼쪽에 확대 비율 Stepper · 되돌리기 버튼을 기본으로 그립니다. SB 헤더(제목 · 배지 · 닫기)대로 하려면 showHeaderActions를 꺼야 하는데 SB 옵션에 없습니다."
+          "why": "DS Modal large는 닫기 왼쪽에 확대 비율 NumberField · 되돌리기 버튼을 기본으로 그립니다. SB 헤더(제목 · 배지 · 닫기)대로 하려면 showHeaderActions를 꺼야 하는데 SB 옵션에 없습니다."
         },
         {
           "level": "check",
@@ -9372,11 +9396,11 @@
             {
               "kind": "comp",
               "code": "search-field",
-              "quote": "showTrailingButton을 켜면 입력 상자 뒤에 버튼"
+              "quote": "round 입력 상자 오른쪽에 문구 조회 버튼(예: 주소검색)"
             }
           ],
-          "why": "DS는 키워드 검색을 TextField가 아니라 SearchField로 그리며, 뒤에 붙는 버튼도 SearchField에 있습니다.",
-          "hint": "SearchField(showTrailingButton, 문구 '검색')를 씁니다."
+          "why": "DS는 키워드 검색을 TextField가 아니라 SearchField로 그리며, 뒤에 붙는 문구 버튼도 SearchField(actionType round)에 있습니다.",
+          "hint": "SearchField(actionType round, 문구 '검색')를 씁니다."
         }
       ]
     },
@@ -9411,35 +9435,6 @@
             }
           ],
           "why": "노드 화면에서는 팝업 '확인'이 전송을 시작하는 것이 가이드와 같지만, 사이드 패널 · 인라인 셀에서 연 팝업(일반 화면)도 '확인'이 바로 올리면 '저장' 전에 첨부만 올라갑니다. 어느 화면의 팝업인지에 따라 정해야 합니다."
-        },
-        {
-          "level": "check",
-          "topic": "좁은 자리 진입점: 읽기 전용 입력 + 오른쪽 [찾기] ↔ DS 파일용 LookupField",
-          "sb": [
-            {
-              "kind": "spec",
-              "code": "file_upload",
-              "quote": "읽기 전용 입력과 찾기 버튼"
-            },
-            {
-              "kind": "desc",
-              "code": "file_upload",
-              "quote": "읽기 전용 입력란과 함께 노출한다."
-            }
-          ],
-          "ds": [
-            {
-              "kind": "comp",
-              "code": "lookup-field",
-              "quote": "file 파일 선택 버튼(값 표시 상자 앞에 두고, 고른 파일 이름을 값 표시 상자에 표시"
-            },
-            {
-              "kind": "ux",
-              "code": "form-file-upload",
-              "quote": "입력에는 안내 문구만 두고, 담긴 파일은 아래 목록이 보입니다."
-            }
-          ],
-          "why": "가이드 · SB는 오른쪽 '찾기' 버튼에 입력란은 안내 문구만 두는데, DS의 파일용 LookupField는 왼쪽 '파일 선택' 버튼에 고른 파일 이름을 상자에 보입니다. DS로 그릴 때 어느 모양을 따를지 정해야 합니다."
         }
       ]
     },
@@ -9477,7 +9472,7 @@
         },
         {
           "level": "check",
-          "topic": "파일 선택 줄을 TextField로 ↔ DS LookupField(file + 유효성 검사)",
+          "topic": "파일 선택 줄을 TextField로 ↔ DS LookupField(leadingSquare)",
           "sb": [
             {
               "kind": "desc",
@@ -9494,16 +9489,15 @@
             {
               "kind": "comp",
               "code": "lookup-field",
-              "quote": "file 파일 선택 버튼(값 표시 상자 앞에 두고"
+              "quote": "같은 텍스트 버튼을 값 표시 영역 왼쪽에 둡니다."
             },
             {
-              "kind": "comp",
-              "code": "lookup-field",
-              "quote": "Button square · primary, 기본 문구 '유효성 검사'"
+              "kind": "fact",
+              "text": "DS LookupField는 조회 버튼 하나만 있고, 값 칸 뒤에 붙는 두 번째 버튼(유효성 검사)은 없다(2026-12-30 Figma에서 file 유형과 showTrailingButton이 빠짐)."
             }
           ],
-          "why": "DS에는 이 줄 그대로인 LookupField(파일 선택 + 유효성 검사 버튼)가 있는데 SB는 TextField로 적어, TextField로 만들면 앞뒤 버튼을 붙일 수 없습니다.",
-          "hint": "LookupField actionType=file, showTrailingButton을 씁니다."
+          "why": "SB는 파일 선택 버튼 · 파일 이름 · 유효성 검사 버튼 한 줄을 TextField로 적어, TextField로 만들면 앞뒤 버튼을 붙일 수 없습니다. DS LookupField(leadingSquare)는 앞의 버튼과 값 칸까지만 한 몸으로 그려, 유효성 검사 버튼은 따로 둬야 합니다.",
+          "hint": "LookupField actionType=leadingSquare(버튼 글 '파일 선택') 뒤에 Button(유효성 검사)을 나란히 둡니다."
         },
         {
           "level": "check",
@@ -9836,7 +9830,7 @@
             {
               "kind": "comp",
               "code": "lookup-field",
-              "quote": "직접 입력하지 않고 조회 창에서 고른 값을 표시합니다"
+              "quote": "직접 입력 없이 트리거(오른쪽 버튼)로만 값을 채우는 조회 필드"
             },
             {
               "kind": "fact",
@@ -9863,11 +9857,16 @@
               "quote": "목록 아이콘을 둡니다."
             },
             {
+              "kind": "comp",
+              "code": "lookup-field",
+              "quote": "기본 Icon/OutlinedSidePanel"
+            },
+            {
               "kind": "fact",
-              "text": "DS 아이콘(v2/icons/svg)에 목록(list) 아이콘이 없고, LookupField icon 유형의 조회 버튼은 검색 아이콘입니다."
+              "text": "DS 아이콘(v2/icons/svg)에 목록(list) 아이콘이 없고, LookupField icon 유형의 조회 버튼은 기본이 사이드 패널 아이콘입니다(아이콘은 바꿀 수 있음)."
             }
           ],
-          "why": "가이드대로 목록 아이콘을 둘 수 없고, SB가 고른 LookupField로 그리면 검색 아이콘이 됩니다. 어느 아이콘으로 할지 정해야 합니다."
+          "why": "가이드대로 목록 아이콘을 둘 수 없고, SB가 고른 LookupField로 그리면 사이드 패널 아이콘이 됩니다. 어느 아이콘으로 할지 정해야 합니다."
         }
       ]
     },
@@ -9897,10 +9896,10 @@
             },
             {
               "kind": "fact",
-              "text": "DS TextField에는 복사 아이콘 칸이 없고, 필드 안 오른쪽 버튼은 showClear(지우기, 코드 기본 켬)뿐입니다."
+              "text": "DS TextField에는 복사 아이콘 칸이 없고, 필드 안 오른쪽 버튼은 지우기 버튼뿐입니다. Figma는 값이 있으면 입력 중 · 입력 완료에 늘 보이고 끄는 속성이 빠졌습니다(코드는 지난 속성 showClear로만 끌 수 있음)."
             }
           ],
-          "why": "UX 입력 가이드(ui-comp-input)는 복사 아이콘을 두는 필드에 삭제 아이콘을 두지 않는다고 해 SB와 같지만, DS TextField 가이드에는 이 예외가 없고 복사 아이콘을 넣을 속성도 없습니다."
+          "why": "UX 입력 가이드(ui-comp-input)는 복사 아이콘을 두는 필드에 삭제 아이콘을 두지 않는다고 해 SB와 같지만, DS TextField 가이드에는 이 예외가 없고 복사 아이콘을 넣을 속성도, 지우기 버튼을 끌 속성도 없습니다."
         },
         {
           "level": "check",

@@ -721,7 +721,7 @@
       ]
     },
     "password-field": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "check",
@@ -759,33 +759,6 @@
           ],
           "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
           "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
-        },
-        {
-          "level": "check",
-          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
-          "nums": [
-            "1"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Label.tsx",
-              "quote": "<span style={visuallyHidden}>(필수)</span>"
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-PASSWORD-FIELD-30",
-              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
-            }
-          ],
-          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
-          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
         },
         {
           "level": "check",
@@ -1168,7 +1141,7 @@
       "items": []
     },
     "text-area": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "conflict",
@@ -1241,33 +1214,6 @@
         },
         {
           "level": "check",
-          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
-          "nums": [
-            "1"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Label.tsx",
-              "quote": "<span style={visuallyHidden}>(필수)</span>"
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-TEXT-AREA-27",
-              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
-            }
-          ],
-          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
-          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
-        },
-        {
-          "level": "check",
           "topic": "읽기 전용 · 비활성에서도 화면 낭독기에는 오류로 알림",
           "nums": [
             "1"
@@ -1301,13 +1247,13 @@
       ]
     },
     "text-field": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "conflict",
           "topic": "서버 확인 결과의 성공 문구 없음",
           "nums": [
-            "1-6"
+            "1-7"
           ],
           "impl": [
             {
@@ -1339,7 +1285,7 @@
           "level": "check",
           "topic": "값이 있는 오류 칸에 오류 아이콘 없음",
           "nums": [
-            "1-2-3"
+            "1-2-2"
           ],
           "impl": [
             {
@@ -1364,36 +1310,9 @@
         },
         {
           "level": "check",
-          "topic": "수정 바탕이 오류 테두리를 가림",
-          "nums": [
-            "1-2-2"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "수정 바탕을 켜면 오류여도 테두리를 수정 테두리로 그리고, 오류는 바깥 링으로만 보인다."
-            },
-            {
-              "kind": "code",
-              "code": "components/TextField.tsx",
-              "quote": "showModifiedFill ? tok('color-orange-300') : c.border"
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-TEXT-FIELD-19",
-              "quote": "Error가 있으면 오류 테두리(color/border/danger/strong)가 다른 상태보다 우선합니다."
-            }
-          ],
-          "why": "정책은 오류 테두리가 다른 상태보다 우선한다고 하는데, 지금 컴포넌트는 수정 바탕을 켜면 오류 테두리 대신 수정 테두리를 그린다.",
-          "hint": "수정 바탕과 오류가 겹칠 때 어느 테두리를 우선할지 정한다."
-        },
-        {
-          "level": "check",
           "topic": "안내 문구에도 아이콘이 붙음",
           "nums": [
-            "1-6"
+            "1-7"
           ],
           "impl": [
             {
@@ -1428,33 +1347,6 @@
         },
         {
           "level": "check",
-          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
-          "nums": [
-            "1"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Label.tsx",
-              "quote": "<span style={visuallyHidden}>(필수)</span>"
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-TEXT-FIELD-30",
-              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로, 개발에서 aria-required=\"true\"를 함께 적용합니다."
-            }
-          ],
-          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
-          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
-        },
-        {
-          "level": "check",
           "topic": "읽기 전용 · 비활성의 지우기 버튼",
           "nums": [
             "1-5"
@@ -1467,7 +1359,7 @@
             {
               "kind": "code",
               "code": "components/TextField.tsx",
-              "quote": "const clear = showClear && !!v && (look === 'focus' || look === 'entered' || look === 'hover');"
+              "quote": "const clear = showClear && !!v && (look === 'typing' || look === 'entered' || look === 'hover');"
             }
           ],
           "policy": [
@@ -1477,7 +1369,7 @@
               "quote": "ReadOnly·Disabled에서는 Clear Button을 비활성 색으로 표시합니다."
             }
           ],
-          "why": "정책의 앞 문장은 읽기 전용 · 비활성에서 지우기 버튼을 비활성 색으로 보이라고 하고 뒤 문장은 Focus · Filled에서만 보이라고 하는데, 지금 컴포넌트는 뒤 문장을 따라 숨긴다.",
+          "why": "정책의 앞 문장은 읽기 전용 · 비활성에서 지우기 버튼을 비활성 색으로 보이라고 하고 뒤 문장은 Typing(입력 중) · Filled에서만 보이라고 하는데, 지금 컴포넌트는 뒤 문장을 따라 숨긴다.",
           "hint": "읽기 전용 · 비활성에서 숨길지, 비활성으로 보일지 정책 문구를 하나로 정한다."
         },
         {
@@ -1761,7 +1653,7 @@
       ]
     },
     "search-field": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "check",
@@ -1831,33 +1723,6 @@
           ],
           "why": "정책은 아이콘을 오류 메시지의 표시로 쓰고(폼 유효성 체크의 필드 상태표도 아이콘은 오류에만 둠) Helper Text 가이드의 안내 문구 변형도 아이콘이 없는데, 지금 필드는 안내 문구에도 같은 아이콘을 붙여 아이콘만으로는 오류인지 가를 수 없다.",
           "hint": "필드의 안내 문구에서 아이콘을 뺄지, 끌 수 있게 할지 정한다."
-        },
-        {
-          "level": "check",
-          "topic": "필수 여부를 보조기기에 자동으로 알리지 않음",
-          "nums": [
-            "1"
-          ],
-          "impl": [
-            {
-              "kind": "fact",
-              "text": "필수 바탕을 고르면 라벨 뒤에 화면 낭독기만 읽는 “(필수)” 글을 붙이지만, 입력 요소에는 필수 속성을 넣지 않아 라벨이 없으면 필수가 전달되지 않는다."
-            },
-            {
-              "kind": "code",
-              "code": "components/Label.tsx",
-              "quote": "<span style={visuallyHidden}>(필수)</span>"
-            }
-          ],
-          "policy": [
-            {
-              "kind": "policy",
-              "code": "UX-SEARCH-FIELD-08",
-              "quote": "바탕색만으로는 필수 여부가 전달되지 않으므로 개발에서 aria-required=\"true\"를 함께 적용합니다."
-            }
-          ],
-          "why": "정책은 필수 바탕과 함께 개발에서 필수 속성을 적용하라고 하는데, 지금 컴포넌트는 라벨에 숨은 글만 붙이고 입력 요소의 필수 속성은 쓰는 화면이 따로 넘겨야 한다.",
-          "hint": "필수 바탕을 고르면 컴포넌트가 필수 속성을 자동으로 넣을지 정한다."
         },
         {
           "level": "check",
@@ -2417,24 +2282,28 @@
         }
       ]
     },
+    "filter-chip-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
     "remove-chip": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "check",
-          "topic": "개수가 기본으로 켜져 있음",
+          "topic": "개수를 함께 보일 수 없음",
           "nums": [
-            "1-2"
+            "1"
           ],
           "impl": [
             {
               "kind": "fact",
-              "text": "개수를 기본으로 보이며, 받은 글자를 그대로 그린다(세 자리 넘는 수를 줄이는 것은 쓰는 화면이 한다)."
+              "text": "2026-12-30 새 Figma 세트(18884:18057)에는 개수 자리가 없어, 라벨 뒤에 수치를 따로 보일 수 없다(예전 개수 속성은 넘겨도 무시한다)."
             },
             {
               "kind": "code",
               "code": "components/RemoveChip.tsx",
-              "quote": "showCount = true"
+              "quote": "Figma에서 없어짐 (개수 없음). 넘겨도 무시한다"
             }
           ],
           "policy": [
@@ -2444,13 +2313,33 @@
               "quote": "삭제 아이콘을 제공하여 담긴 조건을 하나씩 해제합니다. 수치는 필요한 경우에만 함께 표시합니다."
             }
           ],
-          "why": "정책은 삭제 칩의 개수를 필요한 경우에만 함께 보이라는데, 지금 컴포넌트는 개수가 기본으로 켜져 있다.",
-          "hint": "개수 기본값을 끌지 정한다."
+          "why": "정책은 삭제 칩에 수치를 필요한 경우 함께 보일 수 있다고 하는데, 새 컴포넌트에는 개수 자리가 없어 필요해도 수치를 구분해 보일 수 없다.",
+          "hint": "수치가 필요한 화면은 라벨 글에 넣을지, Figma에 개수가 있는 변형을 다시 둘지 정한다."
         }
       ]
     },
+    "remove-chip-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "file-dropzone": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "file-upload-item": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "image-upload-item": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "image-add-button": {
+      "checked": "2026-12-30",
+      "items": []
+    },
     "lookup-field": {
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "conflict",
@@ -2467,7 +2356,7 @@
             {
               "kind": "code",
               "code": "components/LookupField.tsx",
-              "quote": "값은 직접 입력하지 않고, 오른쪽 검색 버튼 · 칸 클릭 · Enter로 검색 창을 연다(onSearch)."
+              "quote": "값은 직접 입력하지 않고, 조회 버튼 · 칸 클릭 · Enter로 검색 창을 연다(onSearch)."
             }
           ],
           "policy": [
@@ -2592,6 +2481,42 @@
           "hint": "Status 배지를 더할지, 가이드에서 뺄지 정한다."
         }
       ]
+    },
+    "status-text": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "status-text-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "checkbox-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "checkbox-card": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "checkbox-card-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "radio-card": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "radio-card-group": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "radio-chip": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "radio-chip-group": {
+      "checked": "2026-12-30",
+      "items": []
     },
     "tag": {
       "checked": "2026-12-24",
@@ -2885,8 +2810,12 @@
         }
       ]
     },
-    "stepper": {
-      "checked": "2026-12-24",
+    "option-list": {
+      "checked": "2026-12-30",
+      "items": []
+    },
+    "number-field": {
+      "checked": "2026-12-30",
       "items": [
         {
           "level": "check",
@@ -2901,14 +2830,14 @@
             },
             {
               "kind": "code",
-              "code": "components/Stepper.tsx",
+              "code": "components/NumberField.tsx",
               "quote": "off={locked || base <= min}"
             }
           ],
           "policy": [
             {
               "kind": "policy",
-              "code": "UX-STEPPER-02",
+              "code": "UX-NUMBER-FIELD-02",
               "quote": "ReadOnly·Disabled이면 비활성 색으로 표시합니다. 그 밖의 상태에서는 기본 색을 유지합니다."
             }
           ],
@@ -2928,24 +2857,24 @@
             },
             {
               "kind": "code",
-              "code": "components/Stepper.tsx",
+              "code": "components/NumberField.tsx",
               "quote": "hasValue: true"
             }
           ],
           "policy": [
             {
               "kind": "policy",
-              "code": "UX-STEPPER-17",
+              "code": "UX-NUMBER-FIELD-17",
               "quote": "보이는 이름이 없으므로 Placeholder에 항목명을 입력합니다."
             },
             {
               "kind": "policy",
-              "code": "UX-STEPPER-23",
+              "code": "UX-NUMBER-FIELD-23",
               "quote": "필드 안 Placeholder로 항목명을 알리고"
             }
           ],
           "why": "정책은 라벨이 없는 영역에서 Placeholder에 항목명을 넣으라고 하는데, 지금 컴포넌트는 Placeholder가 없어 그렇게 할 수 없다.",
-          "hint": "Stepper에 이 정책을 적용할지(라벨 필수로 둘지, 항목명을 보일 다른 방법을 둘지) 정해야 한다."
+          "hint": "NumberField에 이 정책을 적용할지(라벨 필수로 둘지, 항목명을 보일 다른 방법을 둘지) 정해야 한다."
         }
       ]
     },

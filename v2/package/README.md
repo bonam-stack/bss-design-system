@@ -35,8 +35,8 @@ import { Button, TextField, Modal } from '@bss/ds';
 
 | 컴포넌트 | ref가 가리키는 요소 |
 |---|---|
-| TextField · TextArea · SearchField · PasswordField · LookupField · Stepper · Checkbox · Radio · Switch | 입력 요소(`input` · `textarea`) |
-| Button · Select · FilterChip | `button` |
+| TextField · TextArea · SearchField · PasswordField · LookupField · NumberField(예전 이름 Stepper) · Checkbox · CheckboxCard · Radio · RadioCard · RadioChip · Switch | 입력 요소(`input` · `textarea`) |
+| Button · Select · FilterChip · ImageAddButton | `button` |
 | DateField | 시작 날짜 입력 |
 | Modal · Dialog · ViewerModal · SidePanel | 팝업 상자(`role="dialog"`) |
 | 그 밖 | 바깥 요소 |
@@ -100,6 +100,35 @@ const [open, setOpen] = useState(false);
 - **닫은 뒤 화면에서 빠지는 때가 늦어집니다.** Modal · Dialog · ViewerModal · SidePanel의 `open`을 false로 바꾸거나 Select 목록 · DatePicker 달력 · Accordion · Stripe를 닫으면, 사라지는 움직임(기본 300ms)이 끝난 뒤 DOM에서 빠집니다. 닫자마자 요소가 없는지 보는 테스트는 기다리게 하거나 동작 줄이기로 여세요.
 - 겹쳐 열린 팝업이 엇갈려 닫혀도 뒤 화면 스크롤 막기가 꼬이지 않습니다.
 
+## 0.8.0에서 바뀐 점
+
+Figma BSS DS Library의 확정 페이지(2026-12-30)를 반영했습니다. **모양이나 속성이 바뀐 컴포넌트가 있으니 올리기 전에 아래를 확인하세요.** 지운 속성은 대부분 `@deprecated` 별칭으로 계속 받습니다.
+
+새 컴포넌트 16개
+- 상태: `StatusText`(tone neutral · info · success · warning · danger, size medium · small) · `StatusTextGroup`(`items` 또는 children, `role="list"`).
+- 고르기: `CheckboxGroup` · `CheckboxCard` · `CheckboxCardGroup`(여럿 고르기, `value: string[]` · `onValueChange`), `RadioCard` · `RadioCardGroup` · `RadioChip` · `RadioChipGroup`(하나 고르기, `role="radiogroup"` · 방향키 이동). 카드의 `value`는 화면에 보이는 값 글이고, 폼 · 그룹에서 고르는 값은 `formValue`로 줍니다. 그룹은 처음 값이 없으면 첫 항목을 고른 채로 시작합니다(RadioGroup과 같음).
+- 칩 묶음: `FilterChipGroup`(type · size를 칩에 넘김, 여럿 고르기) · `RemoveChipGroup`(`onRemove(item, index)`, 칩은 스스로 사라지지 않으니 받은 쪽이 `items`에서 뺍니다. 키보드로 지우면 다음 칩으로 포커스가 이어집니다).
+- 목록: `OptionList`(listbox, type select · suggestion, `options` · `value` · `onChange`, ↑↓ · Home · End · Enter · 첫 글자 찾기). 콤보박스로 쓸 때는 `tabIndex={-1}`과 `activeIndex`로 바깥에서 가리킨 항목을 조종합니다.
+- 파일: `FileDropzone`(끌어 놓기 · [파일 선택], `onFiles(files)`) · `FileUploadItem`(status waiting · uploading · completed · error) · `ImageUploadItem`(`src`가 없으면 Figma 빈 썸네일) · `ImageAddButton`.
+
+이름이 바뀐 것
+- **Stepper → NumberField** (Figma 이름이 바뀜). `Stepper` · `StepperProps`는 별칭으로 남아 있습니다. 토큰 이름(`--stepper-*`)은 그대로입니다.
+
+모양 · 속성이 바뀐 것
+- **RemoveChip**: Figma 새 세트로 바뀌었습니다. 회색 바탕 · 높이 28 · 모서리 4 · 테두리 없음의 '고른 값' 칩에 지우기(×) 버튼, 속성은 `label` · `state` · `showFocus` · `onRemove`뿐입니다. `appearance` · `selection` · `showLeadingIcon` · `showCount` 등은 받기만 하고 무시합니다. 기본 글이 'Text' → 'Label'입니다. 칩 어디를 눌러도 `onRemove`가 불리고, 키보드는 × 버튼이 받습니다.
+- **LookupField**: `actionType`이 icon · square · leadingSquare가 됐습니다. icon 기본 아이콘이 검색 → 사이드 패널(`actionIcon`으로 바꿈), 아이콘 버튼 이름이 '검색' → '찾기'입니다. 예전 round는 square(글자 버튼, 오른쪽), file은 leadingSquare(글자 버튼, 왼쪽)로 받습니다. `showActionButton` · `showSearchButton` · `showTrailingButton` · `fileLabel`은 `@deprecated`입니다. 버튼의 `data-part`가 searchButton → actionButton입니다.
+- **SearchField**: 칸 안 앞쪽이 누르는 검색 버튼에서 누르지 않는 아이콘(`showLeadingIcon`)으로 바뀌었습니다. 마우스로 검색하게 하려면 `actionType` icon(아이콘 버튼) · round(글자 버튼, `actionLabel`)를 씁니다. `showTrailingButton`은 round로 받습니다. **`width`는 이제 조회 버튼까지 포함한 전체 폭**입니다.
+- **TextField**: `actionType` square(옆 글자 버튼, `actionLabel` · `onAction`)가 생겼고 이때 `width`는 전체 폭입니다. 수정 표시는 `showEdited`(예전 `showModifiedMark`는 별칭), `showModifiedFill`은 없어졌습니다. `showClear`는 `@deprecated`입니다.
+- **입력 칸 상태 이름**: TextField · PasswordField · TextArea · SearchField · NumberField의 `state="focus"`가 `"typing"`이 됐습니다(`focus`도 계속 받음). 모양은 같습니다.
+- **필수 별표**: TextField · PasswordField · TextArea · SearchField · NumberField는 `importance="required"`여도 라벨 별표를 기본으로 그리지 않습니다(Figma 새 기준). 별표가 필요하면 `showRequired`를 켜세요. 대신 읽기 전용 · 비활성이 아니면 입력 요소에 `aria-required`를 자동으로 붙입니다.
+- **TextArea**: 글자 수(0 / 최대)는 `maxLength`를 줄 때만 보입니다.
+- **Select**: `showScrollbar`가 Figma에서 OptionList로 옮겨 가 `@deprecated`입니다. 스크롤바는 옵션이 7개를 넘을 때만 그립니다(짧은 목록에 `showScrollbar={false}`를 줄 필요가 없음). 문서 예시 `state="open"`의 첫 옵션이 hover가 아닙니다.
+- **FilterChip**: `showCount` → `type="count"`(숫자는 medium에서만). `showCount`는 별칭입니다.
+- **Checkbox**: `showTrailingAction`(라벨 뒤 아이콘 버튼, `trailingIcon` · `trailingActionLabel` · `onTrailingAction`)이 생겼습니다. 눌러도 체크는 바뀌지 않습니다. 켰을 때만 맨 바깥 요소가 `label` → `span`이 되어 `className` · `style`이 그쪽에 붙습니다.
+- **RadioGroup**: 항목 자리의 `data-part`가 content → radioItems입니다.
+- **Button**: `emphasis`(default · strong · subtle), `appearance` inverse(round · iconPlain) · overlay(icon), `size="xsmall"`이 생겼습니다. 예전 `appearance` strong · subtle은 base + emphasis로 그립니다. 앞 · 뒤 아이콘 기본값이 `line/blank`입니다.
+- 토큰: Figma에만 있는 변수 10개(`--checkbox-group-space-gap`, `--chip-select-*`)를 `tokens.css` 끝 'Figma 보충'에 더했습니다.
+
 ## 0.7.2에서 바뀐 점
 
 - Alert에 `portal` · `trapFocus` · `initialFocus` · `restoreFocus` · `closeOnBackdrop`이 생겼습니다(Dialog와 같은 팝업 층). `portal`을 켜면 화면 위 레이어로 뜨고, 뒤 배경이 깔리며, 포커스가 확인 버튼으로 옮겨져 창 안에서만 돌고, 닫히면 열기 전 요소로 돌아갑니다. 확인 버튼으로만 닫으므로 `closeOnBackdrop`의 기본값은 false입니다. `portal` 없이 쓰면 전처럼 놓인 자리에 그립니다(뒤 배경은 `showBackdrop`).
@@ -117,7 +146,7 @@ const [open, setOpen] = useState(false);
 - Checkbox · Radio: 라벨을 숨기면(`showLabel={false}`) 넘긴 `aria-label`이 이름이 됩니다(전에는 `label` 기본 글 'Label'로 덮여, GridHeader의 전체 선택 · GridRowHeader의 행 선택 체크박스가 'Label'로 읽혔음). 라벨을 보이면 전처럼 보이는 라벨이 이름입니다.
 - Button(type `icon` · `iconPlain`): 넘긴 `aria-label`이 이름이 됩니다(전에는 `label` 기본 글 'Button'으로 덮였음). `aria-label` 없이 `label`만 주면 전처럼 그 글이 이름입니다.
 - TextField · SearchField: 키보드로 지우기 단추를 누르면 값을 비우고 포커스를 입력 칸으로 돌려줍니다(전에는 단추가 사라지며 포커스가 문서로 빠짐). 마우스로 누르면 전처럼 포커스를 옮기지 않습니다.
-- Stepper: 입력 칸에 확정 전 글자가 있을 때 −/+ · 방향키는 그 수에서 증감하고 보이는 글자도 새 값으로 바꿉니다(전에는 흐려질 때 옛 글자로 다시 확정되어 증감이 되돌아갔고, `suffix`가 있으면 포커스 중 −/+가 화면에 보이지 않았음). −/+ 단추가 막히는 것도 그 수 기준입니다(값이 `min`이어도 5를 쳐 두면 −로 4).
+- Stepper(지금 이름 NumberField): 입력 칸에 확정 전 글자가 있을 때 −/+ · 방향키는 그 수에서 증감하고 보이는 글자도 새 값으로 바꿉니다(전에는 흐려질 때 옛 글자로 다시 확정되어 증감이 되돌아갔고, `suffix`가 있으면 포커스 중 −/+가 화면에 보이지 않았음). −/+ 단추가 막히는 것도 그 수 기준입니다(값이 `min`이어도 5를 쳐 두면 −로 4).
 - 화면을 굴려 자리 만들기: 스스로 넘침 상자인 sticky 요소(예: `position: sticky; overflow-y: auto` 사이드바) 안의 필드는 그 상자를 굴리고 문서는 굴리지 않습니다. `overflow: hidden`인 sticky 카드 안의 필드는 아무것도 굴리지 않습니다. 조상에 CSS `zoom`이 걸린 스크롤 상자도 상자 끝을 바르게 재어, 필드를 상자 밖으로 굴려 보내지 않습니다(전에는 zoom 1 미만에서 달력이 숨을 수 있었음).
 - 움직임(인터랙션 토큰 0.3.0, 아래 '움직임' 표): Accordion은 펼칠 때와 접을 때 같은 곡선(`expand`)으로 높이와 내용 투명도가 함께 움직이고, 꺾쇠가 같은 시간으로 돕니다(아래쪽 꺾쇠 하나를 돌려 위쪽 모양을 만듭니다. 전에는 꺾쇠가 바로 바뀌고 접힐 때 끝에서 갑자기 멈췄습니다). Modal · Dialog · ViewerModal · Alert은 제자리에서 96% 크기에서 커지며 나타나고, 뒤 배경(딤)은 새 `dim` 역할(200ms, 고른 빠르기)로 어두워져 깜빡이지 않습니다. SidePanel은 오른쪽 바깥에서 밀려 들어오고 같은 쪽으로 나갑니다. 큰 층이 사라지는 시간은 300ms에서 200ms로 줄었습니다. 토큰 `--motion-duration-expand` · `--motion-easing-expand` · `--motion-duration-dim` · `--motion-easing-dim` · `--motion-duration-200` · `--motion-easing-linear`가 생기고 `--motion-easing-in-quart`는 없어졌습니다. 상자에 `style.transform`을 넘기면 커지는 · 밀려 들어오는 움직임은 빠집니다. 제자리(`portal` 없음)에 그린 SidePanel을 `open`으로 여닫으면 놓인 상자 안에서 오른쪽으로 밀려 나가므로, 그 상자에 `overflow: hidden`을 거세요(가로 스크롤이 잠깐 생기지 않게).
 - Esc: Select 목록 · DatePicker 달력 · 시간 목록을 닫은 Esc에는 `preventDefault`가 걸려 있습니다. Modal · Dialog · ViewerModal · SidePanel · Popover는 이렇게 처리된 Esc로 닫히지 않습니다(전에는 모달 안 Select 목록을 Esc로 닫으면 모달까지 닫힘). 앱에서 창 전체에 Esc를 받는다면 `e.defaultPrevented`인 Esc는 건너뛰세요.

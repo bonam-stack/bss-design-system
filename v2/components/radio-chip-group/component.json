@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "key": "radio-chip-group",
+  "name": "RadioChipGroup",
+  "description": "RadioChip을 가로로 나열해 하나만 고르게 하는 묶음입니다. Item1~20(기본 3개 표시)에 RadioChip을 두고, 항목 간격은 5(싱크 디자인 값)입니다. 라벨은 화면에서 따로 둡니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "19470:6922",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=19470-6922",
+    "page": {
+      "nodeId": "2064:17256",
+      "name": "    ❖ Radio                                                               📌 (수정) ✅"
+    },
+    "type": "COMPONENT",
+    "componentKey": "c14e82579fb2ec42a263500b9b7eb3264135dd2d",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-30"
+  },
+  "props": [],
+  "variants": [
+    {
+      "nodeId": "19470:6922",
+      "key": "c14e82579fb2ec42a263500b9b7eb3264135dd2d",
+      "props": {},
+      "size": [
+        189,
+        28
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "font/label/12/500/family",
+      "css": "--font-label-12-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "70e998f1f01f3e835d988a0471a52d36a0b1de4a"
+    },
+    {
+      "figma": "font/label/12/500/letterSpacing",
+      "css": "--font-label-12-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "9145e31dbbf8a597966709496a78116aee71ecbf"
+    },
+    {
+      "figma": "font/label/12/500/lineHeight",
+      "css": "--font-label-12-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "7541fa9c677032e79dcae0030640c60ebeea0864"
+    },
+    {
+      "figma": "font/label/12/500/size",
+      "css": "--font-label-12-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "1394f379bd2a0d930d73741b66d72ddfe92bb0a6"
+    },
+    {
+      "figma": "font/label/12/500/weight",
+      "css": "--font-label-12-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "3a7a883c9240c0a99fb981f39eb627dcbfb85e07"
+    },
+    {
+      "figma": "radius/6",
+      "css": "--radius-6",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 6,
+      "key": "9ce7aa9df5a240c33e609682230f61be8fb9201e"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/12/500",
+      "type": "TEXT",
+      "key": "b8f4bcf1dfa6fa04ddea0507c572e3c132e52eb7",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

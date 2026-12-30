@@ -12,18 +12,23 @@
     ],
     "Snackbar.tsx": [
       "width: 506"
+    ],
+    "RadioCard.tsx": [
+      "minWidth: 126"
     ]
   },
   "figmaCompare": {
+    "radio-chip-group": {
+      "*": 1,
+      "why": "Figma 항목 간격이 5(설명 '싱크 디자인 값')로 변수에 연결돼 있지 않고 5인 토큰이 없어 React는 가장 가까운 space-4를 쓴다 — 칩 사이가 1씩 좁아 너비가 2 작다 (Figma 값 확인 필요, 칩 모양 · 색은 같음)"
+    },
+    "file-upload-item": {
+      "showActions": 2,
+      "why": "Figma ProgressBar의 채움 막대(indicator)는 제약이 왼쪽 고정(MIN)이라 showActions를 끄고 막대가 길어지면 Figma 그림의 채움이 옛 길이(133.5 · 252)에 머문다 — 50% · 100%인데 막대 비율이 맞지 않음 (Figma 데이터 불일치, 확인 필요). React는 진행률 비율대로 채운다 (uploading · completed 행)"
+    },
     "password-field": {
       "*": 72,
-      "why": "입력값을 브라우저는 •로 가리고 Figma는 *로 그린다 (entered · focus · readOnly · disabled 행)"
-    },
-    "text-area": {
-      "*": 3,
-      "showScrollbar": 36,
-      "why": "포커스 상태 Figma 그림에만 텍스트 커서(|)가 있다 · 스크롤바 막대가 1px 다르다 · 글자 수 칸: React는 실제 값(0 / -), Figma는 자리 표시 글자(count / max)",
-      "showHelperText": 36
+      "why": "입력값을 브라우저는 •로 가리고 Figma는 *로 그린다 (entered · typing · readOnly · disabled 행)"
     },
     "helper-text": {
       "showCount": 2,
@@ -47,10 +52,6 @@
       "showRequired": 1,
       "why": "별표를 끄면 React 칸은 내용만큼 좁아지고, Figma 비교 그림은 내용에 맞추는 부모 안의 FILL 줄(둘째 줄)에 Figma 너비를 최소로 둬 원래 너비(84)를 지킨다 (다른 점 0)"
     },
-    "lookup-field": {
-      "*": 1,
-      "why": "Figma 변형 하나(round · required · default · invalid · medium)만 조회 버튼 글이 '조회'이고 전체 폭 272 (나머지 round 변형은 'Button' · 281) — Figma 데이터 불일치, DS 확인 필요"
-    },
     "grid-cell": {
       "showLeadingSpace": 80,
       "showTrailingSpace": 80,
@@ -60,12 +61,9 @@
       "showLeadingSpace": 280,
       "why": "Figma 테스트 세트(❖ Grid 활성 상태 18448:1118)의 활성 변형(new~delete)은 앞 · 뒤 여백 레이어에 showLeadingSpace · showTrailingSpace가 연결돼 있지 않아 켜도 숨겨진 채로 그린다. React는 정식 규칙대로 여백을 보인다 (Figma 연결 확인 필요)"
     },
-    "stepper": {
-      "*": 6,
-      "showFocus": 6,
-      "showLabel": 6,
-      "showHelperText": 66,
-      "why": "포커스 상태 Figma 그림에만 텍스트 커서(_Item/Stepper/Cursor)가 있어 숫자 자리가 다르다 · 도움말을 켜면 Figma 도움말은 너비 94 고정이라 medium · small 칸(90 · 73)보다 넓고, React 도움말은 칸 너비를 따른다 (다른 점 0)"
+    "number-field": {
+      "showHelperText": 60,
+      "why": "도움말을 켜면 Figma 도움말(HelperText)은 너비 94 고정이라 medium · small 칸(90 · 73)보다 넓어 전체 폭이 94가 되고, React 도움말은 칸 너비를 따른다 (그린 점은 같음 · typing 행은 Figma에만 있는 텍스트 커서)"
     },
     "calendar": {
       "*": 2,
@@ -82,8 +80,8 @@
       "why": "Figma 비교 그림은 헤더 아래 · 아래 영역 위 구분선(안쪽 선)을 테두리로 그려 높이가 2 늘고 아래쪽이 1~2px 밀린다. React는 Figma처럼 안쪽 선이라 높이가 같다(606 · 794). 또 Figma large는 안내 문구(guideBox)에 showGuide가 연결돼 있지 않아 늘 보인다 (Figma 연결 확인 필요, React는 showGuide를 따른다)"
     },
     "text-field": {
-      "showModifiedMark": 108,
-      "why": "수정 표시(modifiedMark)는 Figma에서 모서리를 둥글린 삼각형 벡터인데, Figma 비교 그림은 벡터 모양 데이터가 없어 10×10 네모로 그린다. React는 Figma 벡터 경로대로 삼각형"
+      "showEdited": 216,
+      "why": "수정 표시(showEdited → modifiedMark 레이어)는 Figma에서 모서리를 둥글린 삼각형 벡터인데, layers.json에 벡터 경로 데이터가 없어 Figma 비교 그림은 10×10 네모로 그린다 (변형 216개 모두). React는 Figma 벡터 모양대로 삼각형"
     }
   },
   "codegen": {
@@ -98,14 +96,22 @@
       "grid-row-header": "checkbox 칸의 Checkbox 인스턴스(라벨 끔 · disabled)를 생성 코드가 그대로 그리지 못함 · 활성 변형 6종마다 같은 차이 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "stripe": "테두리를 자리에 넣는 것(strokesIncludedInLayout)을 생성 코드가 넘기지 못해 높이가 2 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "scrollbar": "막대 길이(Figma 예시 막대)를 생성 코드가 길 비율로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "lookup-field": "Figma 변형 하나(round · required · default · invalid · medium)만 버튼 글 '조회' · 폭 272 (figmaCompare와 같은 이유) · v2.0.1 새 file 변형(파일 선택 · 유효성 검사 단추 인스턴스)을 생성기가 재사용 Button으로 옮기지 못함 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "select": "열린 목록 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 (생성기 한계 · 저장소 코드는 Figma와 같음)",
-      "stepper": "포커스 변형의 텍스트 커서(_Item/Stepper/Cursor, 절대 위치)를 생성 코드가 Figma와 다르게 놓음 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "lookup-field": "actionType=leadingSquare 변형 90개는 조회 버튼(actionButton)이 값 칸(inputStack) 앞에 오는데, 생성 코드는 자식 차례를 변형마다 바꾸지 못해 버튼을 뒤에 그림 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "select": "열린 목록(OptionList 인스턴스) 안 Scrollbar의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 옆으로 감 · open 변형 18개 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "number-field": "importance=none · typing · invalid=true 변형 3개(크기별)의 텍스트 커서(Item/NumberField/Value › cursor, 절대 위치)를 생성 코드가 값 앞(줄이기 버튼 옆)에 놓음 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "calendar": "range 예시의 기간 띠(고른 날짜 사이 바탕)를 생성 코드가 칸마다 옮기지 못함 (생성기 한계)",
       "date-picker": "안의 Calendar range 기간 띠를 생성 코드가 옮기지 못함 (생성기 한계)",
       "button": "text · large · strong의 hover · pressed · disabled 글자색(회색 단계)을 생성기가 변형마다 갈라 옮기지 못함 · 가장 많은 값으로 둠 (생성기 한계 · 저장소 코드는 Figma와 같음)",
       "modal": "머리 · 바닥 안쪽 선(inset)을 렌더러가 테두리로 그려 높이가 2 다름 · large 안내 영역이 showGuide에 묶여 있지 않음 (figmaCompare와 같은 이유)",
-      "text-field": "v2.0.1 새 오류 아이콘(errorIcon)이 required · hover · invalid 변형에서 생성 코드와 자리가 다름 (생성기 한계 · 저장소 코드는 Figma와 같음)"
+      "text-field": "오류 아이콘(errorIcon › Icon/OutlinedInfo)의 빨강 색 덮어쓰기를 생성 코드가 옮기지 못해 검게 그림 — 아이콘이 있는 변형 36개(default · hover × invalid=true × actionType 2 × importance 3 × size 3) (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "checkbox-card": "안의 Checkbox 라벨 끄기(showLabel=false)를 생성 코드가 넘기지 못해 'Label'이 보이고, title · value는 글자 스타일 대신 primitive 글자 변수(13/600 · 13/700)에 묶여 있어 생성 코드가 굵기 · 크기를 옮기지 못함 · 변형 8개 모두 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "checkbox-card-group": "안의 CheckboxCard 3장에 checkbox-card와 같은 차이(Checkbox 라벨 · title · value 글자) (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "file-upload-item": "세로 Divider 인스턴스의 길이 덮어쓰기(10)를 재사용 Divider에 넘기지 못해 세로선이 기본 길이로 길어지고, 펼친 ProgressBar의 채움 막대(indicator) 고정 너비를 옮기지 못해 채움이 보이지 않음 · 변형 4개 모두 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "image-upload-item": "error 썸네일의 이미지 아이콘(line/image) 색 덮어쓰기(#FCB9B9 = color/red/200, 변수에 묶이지 않음)를 생성 코드가 옮기지 못해 검게 그림 · error 변형 1개 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "option-list": "Scrollbar 인스턴스의 길 폭 덮어쓰기(길 두께 = 막대 두께)를 재사용 Scrollbar에 넘기지 못해 막대가 2 왼쪽에 그려짐 · select와 같은 차이 · 변형 6개 모두 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "radio-card": "title · value(horizontal 13/600 · 13/700, vertical 제목 12/600)는 글자 스타일 대신 primitive 글자 변수에 묶여 있고 vertical 보조 텍스트는 label/12/400 변수에 크기 11이 직접 적혀 있어 생성 코드가 글자 크기 · 굵기를 옮기지 못함 (vertical은 높이 148 ↔ 140) · 변형 16개 모두(horizontal disabled 2개는 흐린 글자라 차이가 작음) (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "radio-card-group": "안의 RadioCard(vertical 4장 · horizontal 3장)에 radio-card와 같은 글자 차이 · 변형 2개 모두 (생성기 한계 · 저장소 코드는 Figma와 같음)",
+      "radio-chip": "칩 바탕 · 테두리 · 글자색이 변수에 묶이지 않은 값이라 생성 코드가 변형마다 갈라 옮기지 못하고 unchecked 기본 색으로 그림 · checked 4개 · unchecked disabled 1개 (생성기 한계 · 저장소 코드는 Figma와 같음)"
     },
     "snackbar": 2,
     "toolbar": 1,
@@ -116,13 +122,21 @@
     "stripe": 4,
     "scrollbar": 12,
     "accordion": 5,
-    "lookup-field": 91,
+    "lookup-field": 90,
     "select": 18,
-    "stepper": 18,
+    "number-field": 3,
     "calendar": 1,
     "date-picker": 2,
     "button": 7,
     "modal": 3,
-    "text-field": 18
+    "text-field": 36,
+    "checkbox-card": 8,
+    "checkbox-card-group": 1,
+    "file-upload-item": 4,
+    "image-upload-item": 1,
+    "option-list": 6,
+    "radio-card": 16,
+    "radio-card-group": 2,
+    "radio-chip": 5
   }
 }

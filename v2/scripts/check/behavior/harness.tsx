@@ -411,7 +411,7 @@ function ZoomBox() {
     </div>
   );
 }
-/** 숨긴 라벨 대신 넘긴 이름(aria-label)이 이김 · 키보드로 누른 지우기 단추는 포커스를 입력 칸으로 · Stepper 입력 중 −/+ · 방향키가 흐려질 때 되돌아가지 않음 */
+/** 숨긴 라벨 대신 넘긴 이름(aria-label)이 이김 · 키보드로 누른 지우기 단추는 포커스를 입력 칸으로 · NumberField 입력 중 −/+ · 방향키가 흐려질 때 되돌아가지 않음 */
 function Fixes4() {
   return (
     <div style={{ padding: 24, display: 'grid', gap: 24, justifyItems: 'start' }}>
@@ -434,16 +434,16 @@ function Fixes4() {
         <DS.SearchField defaultValue="abc" />
       </div>
       <div id="f4-st">
-        <DS.Stepper defaultValue={3} suffix="개" />
+        <DS.NumberField defaultValue={3} suffix="개" />
       </div>
       <div id="f4-st2">
-        <DS.Stepper defaultValue={3} />
+        <DS.NumberField defaultValue={3} />
       </div>
       <div id="f4-st3">
-        <DS.Stepper min={0} defaultValue={0} />
+        <DS.NumberField min={0} defaultValue={0} />
       </div>
       <div id="f4-st4">
-        <DS.Stepper max={10} defaultValue={10} />
+        <DS.NumberField max={10} defaultValue={10} />
       </div>
       <div id="f4-tf2">
         <DS.TextField defaultValue="abc" />

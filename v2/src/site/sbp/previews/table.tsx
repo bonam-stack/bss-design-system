@@ -697,7 +697,7 @@ export const table: Record<string, FC> = {
               </N>
               <N n="1-8-3">
                 <Wide>
-                  <LookupField size="medium" showLabel label="주소" actionType="round" showActionButton actionLabel="주소검색" defaultValue="부산광역시 해운대구 센텀중앙로 55(우동)" width="100%" />
+                  <LookupField size="medium" showLabel label="주소" actionType="square" actionLabel="주소검색" defaultValue="부산광역시 해운대구 센텀중앙로 55(우동)" width="100%" />
                 </Wide>
               </N>
               <N n="1-8-4">
@@ -760,10 +760,10 @@ export const table: Record<string, FC> = {
       <Select size="medium" importance="required" state={off ? 'disabled' : v ? 'selected' : 'default'} invalid={invalid} placeholder="담당자 선택" options={['박민준', '최지우', '김서연']} defaultValue={v} width="100%" minWidth={0} />
     );
     const addr = (v?: string, off?: boolean) => (
-      <LookupField size="medium" state={off ? 'disabled' : 'readOnly'} actionType="icon" showActionButton placeholder="주소 검색으로 입력" defaultValue={v} aria-label="주소 검색" width="100%" />
+      <LookupField size="medium" state={off ? 'disabled' : 'readOnly'} actionType="icon" placeholder="주소 검색으로 입력" defaultValue={v} aria-label="주소 검색" width="100%" />
     );
     const rows: RowDef[] = [
-      { cells: ['', <TextField size="medium" importance="required" state="focus" placeholder="이름" width="100%" />, who(), addr(), del] },
+      { cells: ['', <TextField size="medium" importance="required" state="typing" placeholder="이름" width="100%" />, who(), addr(), del] },
       // [삭제] 번호는 2번째 행에 (첫 행에 붙이면 배지가 헤더 '행 액션' 글자를 가린다)
       { cells: ['1', <TextField size="medium" importance="required" defaultValue="김서연" width="100%" />, who('박민준'), addr('강남구 테헤란로 152'), <N n="1-5-1"><Roomy>{del}</Roomy></N>] },
       { invalid: [1], cells: ['2', <TextField size="medium" importance="required" invalid defaultValue="" placeholder="이름" width="100%" />, who('최지우'), addr('해운대구 센텀중앙로 55'), del] },
@@ -781,7 +781,7 @@ export const table: Record<string, FC> = {
           [
             '1. 편집 중 · 맨 위 신규 행(이름 칸 포커스), 2행 이름 필수 오류, 3행 삭제 예정(흐림 · 취소선 · 삭제 취소), 변경이 있어 [저장] 활성',
             // 주소 검색 아이콘 번호는 맨 위 신규 행 칸에 (배지가 헤더 아래쪽 빈 자리에 앉는다)
-            <Pin marks={[['1-4-1', '[data-part="searchButton"]', true]]}>
+            <Pin marks={[['1-4-1', '[data-part="actionButton"]', true]]}>
             <Card pad={0} style={{ overflow: 'hidden' }}>
               <ActionBar roomy>
                 <N n="1-7">

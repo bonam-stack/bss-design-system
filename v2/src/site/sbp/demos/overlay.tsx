@@ -254,7 +254,7 @@ function SimpleForm() {
             <TextField size="large" label="신청자명" showLabel importance="required" showRequired aria-required="true" placeholder="신청자명 입력" width="100%" value={name} onChange={edit(setName)} invalid={bad('name')} showHelperText={bad('name')} helperText={errs.name} disabled={lock} />
           </div>
           <div data-f="doc">
-            <Select size="large" label="증빙자료 유형" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['사업자등록증', '법인등기부등본', '신분증 사본']} width="100%" showScrollbar={false} value={doc} onChange={edit(setDoc)} invalid={bad('doc')} showHelperText={bad('doc')} helperText={errs.doc} disabled={lock} />
+            <Select size="large" label="증빙자료 유형" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['사업자등록증', '법인등기부등본', '신분증 사본']} width="100%" value={doc} onChange={edit(setDoc)} invalid={bad('doc')} showHelperText={bad('doc')} helperText={errs.doc} disabled={lock} />
           </div>
           <div data-f="date">
             <DatePicker showCalendar={false} mode="date" size="large" label="발급일" showLabel importance="required" width="100%" style={{ width: '100%' }} value={date} onChange={edit(setDate)} invalid={bad('date')} showHelperText={bad('date')} helperText={errs.date} disabled={lock} today="2026.12.12" />
@@ -368,7 +368,7 @@ function GroupForm() {
         </Stack>
         {join === 'mnp' ? (
           <div data-f="carrier">
-            <Select size="medium" label="이전 통신사" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['A 통신', 'B 통신', '알뜰폰']} width="100%" showScrollbar={false} value={carrier} onChange={setCarrier} disabled={lock} />
+            <Select size="medium" label="이전 통신사" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['A 통신', 'B 통신', '알뜰폰']} width="100%" value={carrier} onChange={setCarrier} disabled={lock} />
           </div>
         ) : null}
       </div>
@@ -387,7 +387,7 @@ function GroupForm() {
             </Row>
           </Stack>
         </div>
-        <Select size="medium" label="약정" showLabel options={['24개월', '12개월', '무약정']} width="100%" showScrollbar={false} value={term} onChange={setTerm} disabled={lock} />
+        <Select size="medium" label="약정" showLabel options={['24개월', '12개월', '무약정']} width="100%" value={term} onChange={setTerm} disabled={lock} />
         <Stack gap={8}>
           <FieldLabel>월정액</FieldLabel>
           <Text size={16} weight={600}>
@@ -409,17 +409,17 @@ function GroupForm() {
     device: (
       <div style={grid2}>
         <div data-f="model">
-          <Select size="medium" label="단말 모델" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['5G 단말 A', '5G 단말 B', 'LTE 단말 C']} width="100%" showScrollbar={false} value={model} onChange={setModel} disabled={lock} />
+          <Select size="medium" label="단말 모델" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['5G 단말 A', '5G 단말 B', 'LTE 단말 C']} width="100%" value={model} onChange={setModel} disabled={lock} />
         </div>
-        <Select size="medium" label="할부 개월" showLabel options={['24개월', '36개월', '일시불']} width="100%" showScrollbar={false} value={inst} onChange={setInst} disabled={lock} />
+        <Select size="medium" label="할부 개월" showLabel options={['24개월', '36개월', '일시불']} width="100%" value={inst} onChange={setInst} disabled={lock} />
       </div>
     ),
     pay: (
       <div style={grid2}>
         <div data-f="pay">
-          <Select size="medium" label="결제수단" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['계좌이체', '신용카드', '지로']} width="100%" showScrollbar={false} value={pay} onChange={setPay} disabled={lock} />
+          <Select size="medium" label="결제수단" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['계좌이체', '신용카드', '지로']} width="100%" value={pay} onChange={setPay} disabled={lock} />
         </div>
-        <Select size="medium" label="청구서 수령" showLabel options={['모바일 청구서', '이메일', '우편']} width="100%" showScrollbar={false} value={bill} onChange={setBill} disabled={lock} />
+        <Select size="medium" label="청구서 수령" showLabel options={['모바일 청구서', '이메일', '우편']} width="100%" value={bill} onChange={setBill} disabled={lock} />
       </div>
     ),
     lines: (
@@ -439,7 +439,7 @@ function GroupForm() {
                 <div data-f={`line${l.id}`}>
                   <TextField size="medium" label="회선번호" showLabel importance="required" showRequired aria-required="true" placeholder="'-' 없이 입력" width="100%" value={l.no} onChange={(v) => setLine(l.id, { no: v })} disabled={lock} />
                 </div>
-                <Select size="medium" label="요금제" showLabel options={PLANS} width="100%" showScrollbar={false} value={l.plan} onChange={(v) => setLine(l.id, { plan: v })} disabled={lock} />
+                <Select size="medium" label="요금제" showLabel options={PLANS} width="100%" value={l.plan} onChange={(v) => setLine(l.id, { plan: v })} disabled={lock} />
               </div>
             </Stack>
           </Card>
@@ -674,7 +674,6 @@ function TransferDemo() {
                         disabled={lock}
                         width="100%"
                         minWidth={0}
-                        showScrollbar={false}
                       />,
                     ],
                   }))}
@@ -770,15 +769,15 @@ function LivePreview() {
             <Live>{saved}</Live>
           </Bar>
           <div style={{ ...grid2, padding: tok('space-16') }}>
-            <Select size="medium" label="가입유형" showLabel options={['신규 가입', '번호 이동(MNP)', '기기 변경']} width="100%" showScrollbar={false} value={kind} onChange={setKind} disabled={lock} />
+            <Select size="medium" label="가입유형" showLabel options={['신규 가입', '번호 이동(MNP)', '기기 변경']} width="100%" value={kind} onChange={setKind} disabled={lock} />
             <div data-f="name">
               <TextField size="medium" label="고객명" showLabel importance="required" showRequired aria-required="true" width="100%" value={name} onChange={setName} disabled={lock} />
             </div>
-            <Select size="medium" label="요금제" showLabel options={Object.keys(FEE)} width="100%" showScrollbar={false} value={plan} onChange={setPlan} disabled={lock} />
-            <Select size="medium" label="약정" showLabel options={Object.keys(TERM_OFF)} width="100%" showScrollbar={false} value={term} onChange={setTerm} disabled={lock} />
-            <Select size="medium" label="단말" showLabel options={Object.keys(DEVICE_FEE)} width="100%" showScrollbar={false} value={device} onChange={setDevice} disabled={lock} />
+            <Select size="medium" label="요금제" showLabel options={Object.keys(FEE)} width="100%" value={plan} onChange={setPlan} disabled={lock} />
+            <Select size="medium" label="약정" showLabel options={Object.keys(TERM_OFF)} width="100%" value={term} onChange={setTerm} disabled={lock} />
+            <Select size="medium" label="단말" showLabel options={Object.keys(DEVICE_FEE)} width="100%" value={device} onChange={setDevice} disabled={lock} />
             <div data-f="pay">
-              <Select size="medium" label="결제수단" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['계좌이체', '신용카드']} width="100%" showScrollbar={false} value={pay} onChange={setPay} disabled={lock} />
+              <Select size="medium" label="결제수단" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['계좌이체', '신용카드']} width="100%" value={pay} onChange={setPay} disabled={lock} />
             </div>
             <Stack gap={8}>
               <FieldLabel>부가서비스</FieldLabel>
@@ -924,7 +923,7 @@ function ResultPreview() {
               <TextField size="large" label="고객명" showLabel importance="required" showRequired aria-required="true" width="100%" value={name} onChange={setName} invalid={tried && !!errs.rname} showHelperText={tried && !!errs.rname} helperText={errs.rname} disabled={phase === 'loading'} />
             </div>
             <div data-f="rplan">
-              <Select size="large" label="변경 요금제" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={PLANS} width="100%" showScrollbar={false} value={plan} onChange={setPlan} invalid={tried && !!errs.rplan} showHelperText={tried && !!errs.rplan} helperText={errs.rplan} disabled={phase === 'loading'} />
+              <Select size="large" label="변경 요금제" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={PLANS} width="100%" value={plan} onChange={setPlan} invalid={tried && !!errs.rplan} showHelperText={tried && !!errs.rplan} helperText={errs.rplan} disabled={phase === 'loading'} />
             </div>
           </Stack>
         </Card>
@@ -1118,7 +1117,7 @@ function PageTabsDemo() {
     <Stack gap={12}>
       <Card tone="faint" pad={12}>
         <Row gap={12} align="flex-end">
-          <Select size="medium" label="조회 기간" showLabel options={Object.keys(PERIODS)} width={w(5)} showScrollbar={false} value={period} onChange={setPeriod} />
+          <Select size="medium" label="조회 기간" showLabel options={Object.keys(PERIODS)} width={w(5)} value={period} onChange={setPeriod} />
           <Button appearance="primary" size="medium" label="조회" disabled={loading} onClick={query} />
           <Text size={12} tone="muted" style={{ marginLeft: 'auto' }}>
             적용된 조회조건: {appliedPeriod}
@@ -1266,7 +1265,7 @@ function SidePanelSearchDemo() {
           <Row gap={12} wrap>
             <FieldLabel req>계약</FieldLabel>
             <div style={{ flex: `0 1 ${w(7)}`, minWidth: w(5) }}>
-              <TextField size="medium" readOnly aria-label="계약" placeholder="계약을 선택해 주세요" width="100%" value={fieldValue} showClear={false} />
+              <TextField size="medium" readOnly aria-label="계약" placeholder="계약을 선택해 주세요" width="100%" value={fieldValue} />
             </div>
             <Button appearance="base" size="medium" label="선택" showLeadingIcon leadingIcon="line/side-panel" onClick={() => setPanel(true)} />
             <Row gap={8} style={{ marginLeft: tok('space-16') }}>

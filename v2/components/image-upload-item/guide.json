@@ -1,0 +1,125 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 File Upload 문서가 아직 없어 DS 라이브러리 ❖ File Upload › ImageUploadItem(21625:496)의 컴포넌트 설명과 변형 레이어(status)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "21625:496",
+    "name": "❖ File Upload › ImageUploadItem",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=21625-496",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "ImageUploadItem은 첨부한 이미지 한 건을 썸네일(144×108)로 보여 주는 항목입니다. status는 completed(완료, 썸네일 · 파일 크기)와 error(오류, 오류 문구) 두 가지이고, 썸네일 위에 삭제 · 크게 보기 버튼을 둡니다. 이미지를 추가하는 칸은 ImageAddButton을 옆에 함께 씁니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "ImageUploadItem을 이루는 요소의 구조를 말합니다. 위에 썸네일, 아래에 파일 정보를 8 간격으로 쌓습니다.",
+    "example": {
+      "status": "completed"
+    },
+    "more": [
+      {
+        "status": "error"
+      }
+    ],
+    "parts": [
+      {
+        "n": 1,
+        "name": "Thumbnail",
+        "layer": "thumbnail",
+        "desc": "이미지 썸네일 칸(144×108 · 모서리 12 · 안쪽 선)입니다. completed는 ImgSlot(ratio=landscape · size=144) 자리로 이미지를 칸에 꽉 채워 보이고, 이미지가 없으면 옅은 회색 바탕(color/gray/50)만 보입니다. error는 옅은 빨강 바탕(color/red/50) · 빨강 선(color/red/600)에 이미지 아이콘(40)을 보입니다."
+      },
+      {
+        "n": 2,
+        "name": "removeButton (Optional)",
+        "layer": "removeButton",
+        "desc": "첨부한 이미지를 빼는 삭제 버튼입니다(Button type=icon · appearance=overlay · size=xsmall, 썸네일 오른쪽 위). showRemove로 켜고 끕니다(기본 표시)."
+      },
+      {
+        "n": 3,
+        "name": "openButton (Optional)",
+        "layer": "openButton",
+        "desc": "이미지를 크게 보는 버튼입니다(Button type=icon · appearance=overlay · size=xsmall, 썸네일 오른쪽 아래). completed에만 있고 showOpen으로 켜고 끕니다(기본 표시)."
+      },
+      {
+        "n": 4,
+        "name": "fileName",
+        "layer": "fileName",
+        "desc": "파일 이름입니다(label/14/500 · color/gray/900). 썸네일 너비에서 줄바꿈합니다."
+      },
+      {
+        "n": 5,
+        "name": "fileSize",
+        "layer": "fileSize",
+        "desc": "파일 크기입니다(caption/12/400 · color/gray/600). completed에만 있습니다."
+      },
+      {
+        "n": 6,
+        "name": "errorMessage",
+        "layer": "errorMessage",
+        "desc": "오류 문구입니다(caption/12/400 · color/red/600). error에만 파일 크기 대신 놓입니다."
+      }
+    ]
+  },
+  "states": {
+    "title": "States (상태)",
+    "lead": "첨부 결과에 따라 status로 표현이 바뀝니다.",
+    "rows": [
+      {
+        "name": "Completed",
+        "props": {
+          "status": "completed"
+        },
+        "desc": "첨부가 끝난 상태입니다. 썸네일에 이미지를 보이고, 아래에 파일 이름 · 크기를 표시합니다. 삭제 · 크게 보기 버튼을 둡니다."
+      },
+      {
+        "name": "Error",
+        "props": {
+          "status": "error"
+        },
+        "desc": "첨부에 실패한 상태입니다. 썸네일 대신 빨간 칸에 이미지 아이콘을 보이고, 파일 크기 대신 오류 문구를 표시합니다. 삭제 버튼만 둡니다."
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "첨부한 이미지를 한 건씩 썸네일로 보여 줄 때 씁니다. 이미지 추가 칸(ImageAddButton)과 나란히 놓습니다.",
+    "when": {
+      "use": [
+        "첨부한 이미지를 썸네일로 확인하며 지우거나 크게 볼 때"
+      ],
+      "avoid": [
+        {
+          "text": "이미지가 아닌 파일의 이름 · 크기 · 업로드 진행 표시",
+          "alt": "FileUploadItem"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "버튼",
+        "desc": "삭제 · 크게 보기 버튼은 Button(type=icon · appearance=overlay · size=xsmall)이며 선택해 아이콘을 바꿀 수 있습니다.",
+        "from": "DS 라이브러리 · ❖ File Upload › ImageUploadItem 설명"
+      },
+      {
+        "name": "이미지 추가",
+        "desc": "이미지 추가 버튼은 ImageAddButton을 옆에 함께 씁니다.",
+        "from": "DS 라이브러리 · ❖ File Upload › ImageUploadItem 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "썸네일은 이미지 대체 글로 파일 이름을 읽습니다. 이미지 내용을 알려야 하면 대체 글을 따로 줍니다.",
+    "삭제 · 크게 보기 버튼은 아이콘만 보이므로 '<파일 이름> 삭제' · '<파일 이름> 크게 보기'처럼 대상 파일을 포함한 이름으로 읽힙니다.",
+    "오류 문구는 나타날 때 바로 읽히고, 오류는 빨간 색만이 아니라 문구로도 전합니다."
+  ],
+  "compare": [
+    {
+      "with": "image-add-button",
+      "diff": "ImageAddButton은 이미지를 고르는 추가 칸(버튼)이고, ImageUploadItem은 고른 이미지 한 건을 보여 주는 항목입니다. 같은 크기(144×108)로 나란히 놓습니다."
+    },
+    {
+      "with": "file-upload-item",
+      "diff": "FileUploadItem은 파일 이름 · 크기 · 진행률을 한 줄로 보여 주는 목록형 항목이고, ImageUploadItem은 썸네일 중심의 카드형 항목입니다."
+    }
+  ]
+}

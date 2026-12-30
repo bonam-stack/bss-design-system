@@ -55,13 +55,13 @@
         "n": 6,
         "name": "Option List",
         "layer": "list",
-        "desc": "선택할 수 있는 옵션 목록이 펼쳐지는 영역입니다. 옵션을 목록 형태로 표시합니다."
+        "desc": "선택할 수 있는 옵션 목록이 펼쳐지는 영역입니다. 옵션을 목록 형태로 표시합니다. Figma에서는 OptionList(type=select) 컴포넌트를 넣어 둡니다."
       },
       {
         "n": 7,
         "name": "Option Item",
         "layer": "option",
-        "desc": "사용자가 선택할 수 있는 개별 항목입니다. 선택 여부와 조작 상태에 따라 표현이 달라집니다."
+        "desc": "사용자가 선택할 수 있는 개별 항목입니다(Item/OptionList/SelectOption). 선택 여부와 조작 상태에 따라 표현이 달라집니다."
       },
       {
         "n": 8,
@@ -73,7 +73,7 @@
         "n": 9,
         "name": "Scrollbar (Optional)",
         "layer": "scrollbar",
-        "desc": "옵션이 목록 높이를 넘을 때 표시하는 Scrollbar입니다. showScrollbar를 켜면 표시합니다."
+        "desc": "옵션이 목록 높이(옵션 7개)를 넘을 때 Option List 안에 표시하는 Scrollbar입니다. Select 속성이 아니라 안에 넣은 OptionList의 showScrollbar로 켜고 끄며, 코드에서는 옵션이 넘칠 때만 표시합니다."
       },
       {
         "n": 10,

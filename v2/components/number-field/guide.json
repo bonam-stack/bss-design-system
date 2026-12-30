@@ -9,10 +9,10 @@
     "extractedAt": "2026-11-26"
   },
   "group": "입력",
-  "overview": "Stepper는 정해진 범위의 숫자 값을 직접 입력하거나 버튼으로 조절할 수 있는 컴포넌트입니다. 증가(+)와 감소(−) 버튼을 통해 값을 조절합니다.",
+  "overview": "Number Field는 정해진 범위의 숫자 값을 직접 입력하거나 버튼으로 조절할 수 있는 컴포넌트입니다. 증가(+)와 감소(−) 버튼을 통해 값을 조절합니다.",
   "anatomy": {
     "title": "Anatomy (구성)",
-    "lead": "Stepper를 이루는 필수/선택 요소의 구조를 말합니다.",
+    "lead": "Number Field를 이루는 필수/선택 요소의 구조를 말합니다.",
     "example": {
       "state": "default",
       "size": "large",
@@ -77,14 +77,14 @@
         "props": {
           "state": "hover"
         },
-        "desc": "마우스 커서가 Stepper 위에 올라간 상태입니다. 값을 입력하거나 Button으로 증감할 수 있습니다."
+        "desc": "마우스 커서가 Number Field 위에 올라간 상태입니다. 값을 입력하거나 Button으로 증감할 수 있습니다."
       },
       {
-        "name": "Focus",
+        "name": "Typing",
         "props": {
-          "state": "focus"
+          "state": "typing"
         },
-        "desc": "값을 입력하고 있는 상태입니다. 숫자를 직접 입력할 수 있습니다."
+        "desc": "값을 입력하고 있는 상태입니다(포커스). 숫자를 직접 입력할 수 있습니다."
       },
       {
         "name": "Focus Visible",
@@ -168,7 +168,7 @@
       },
       {
         "title": "Size",
-        "lead": "Stepper를 크기별로 구분합니다.",
+        "lead": "Number Field를 크기별로 구분합니다.",
         "rows": [
           {
             "name": "Large",
@@ -212,7 +212,7 @@
     "rules": [
       {
         "name": "State Priority · Value",
-        "desc": "Focus·ReadOnly·Disabled 상태를 따릅니다. Error는 Value에 영향을 주지 않습니다.",
+        "desc": "Typing(입력 중)·ReadOnly·Disabled 상태를 따릅니다. Error는 Value에 영향을 주지 않습니다.",
         "from": "Guideline · States"
       },
       {
@@ -227,7 +227,7 @@
       },
       {
         "name": "State Priority · 배경",
-        "desc": "배경은 필드의 성격을 유지합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준이며, Hover이면 한 단계 진한 바탕, Focus·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕으로 바뀌고(Attention만 진한 강조 바탕), Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
+        "desc": "배경은 필드의 성격을 유지합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준이며, Hover이면 한 단계 진한 바탕, Typing(입력 중)·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕으로 바뀌고(Attention만 진한 강조 바탕), Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
         "from": "Guideline · Field Rules › States"
       },
       {
@@ -277,7 +277,7 @@
       },
       {
         "name": "상태 조합",
-        "desc": "Required + Error·Attention + Error는 필수·강조 배경을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Focus는 필수 배경에 입력 중 테두리, Required + ReadOnly는 읽기 전용 배경·테두리, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 유지합니다. Required·Attention + Disabled는 비활성 배경·테두리, Required + Filled는 필수 배경·테두리를 유지합니다.",
+        "desc": "Required + Error·Attention + Error는 필수·강조 배경을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Typing은 필수 배경에 입력 중 테두리, Required + ReadOnly는 읽기 전용 배경·테두리, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 유지합니다. Required·Attention + Disabled는 비활성 배경·테두리, Required + Filled는 필수 배경·테두리를 유지합니다.",
         "from": "Guideline · Field Rules › States › State Combination Examples"
       },
       {
@@ -309,7 +309,7 @@
       "필드 안 Placeholder로 항목명을 알리고, 필수 필드는 required 스타일로 표시합니다. (Label이 없어도 무엇을 입력하는 칸인지, 필수인지 알 수 있습니다.)"
     ],
     "dont": [
-      "금액처럼 범위가 넓은 숫자 입력에는 Stepper를 사용하지 않습니다. (Button으로 조절하기 어려운 값은 Text Field를 사용합니다.)",
+      "금액처럼 범위가 넓은 숫자 입력에는 Number Field를 사용하지 않습니다. (Button으로 조절하기 어려운 값은 Text Field를 사용합니다.)",
       "읽기 전용·비활성 필드에는 오류를 표시하지 않습니다. (고칠 방법이 없는 오류가 보여 사용자가 혼란을 겪습니다.)",
       "오류가 나도 배경을 빨강으로 바꾸지 않습니다. (필수·강조 배경이 사라져 어떤 값을 넣어야 하는 필드인지 알 수 없습니다.)",
       "색과 테두리만으로 오류를 알리지 않습니다. (색과 테두리만으로는 무엇이 잘못됐는지 전달되지 않습니다.)",
@@ -319,5 +319,9 @@
       "id": "guideline-stepper",
       "title": "BSS Design Guideline v2.0 · Stepper"
     }
-  }
+  },
+  "notes": [
+    "Figma 컴포넌트 이름은 2026-12에 Stepper에서 NumberField로 바뀌었습니다(같은 컴포넌트 · 같은 속성). 가이드 원본(BSS Design Guideline v2.0 › Components/Stepper)과 토큰 이름(stepper-*)은 예전 이름 그대로입니다.",
+    "가이드의 Focus(입력 중)는 컴포넌트 속성 state=typing에 해당합니다."
+  ]
 }

@@ -1,0 +1,91 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 CheckboxCardGroup 문서가 아직 없어 DS 라이브러리 ❖ Checkbox › CheckboxCardGroup(20748:706)의 컴포넌트 설명과 레이어(cardItems)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "20748:706",
+    "name": "❖ Checkbox › CheckboxCardGroup",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=20748-706",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "CheckboxCardGroup은 CheckboxCard를 세로로 나열하는 복수 선택 그룹입니다(예: 부가서비스 복수 선택). 여러 카드를 함께 checked로 둘 수 있고, 카드는 그룹 너비에 맞춰 늘어납니다. 카드 하나의 구성 · 상태는 CheckboxCard 문서를 따르고, 이 문서는 나열(간격 · 너비)을 다룹니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "CheckboxCardGroup을 이루는 요소의 구조를 말합니다. Figma에는 카드 자리(Item1~20)가 있고 기본으로 3개를 표시합니다.",
+    "example": {},
+    "parts": [
+      {
+        "n": 1,
+        "name": "CheckboxCard",
+        "layer": "checkboxCard",
+        "desc": "그룹에 들어가는 카드입니다. 구성과 상태는 CheckboxCard 문서를 따르며, 그룹 너비에 맞춰 늘어납니다(Fill). 카드마다 따로 켜고 끌 수 있습니다."
+      },
+      {
+        "n": 2,
+        "name": "카드 간격",
+        "layer": "cardItems",
+        "desc": "카드 사이의 고정 간격(8, space/8)입니다. 카드는 세로로 쌓입니다."
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "여러 개를 고를 수 있는 카드형 선택지를 세로로 나열할 때 CheckboxCardGroup으로 묶습니다.",
+    "when": {
+      "use": [
+        "설명 · 값이 있는 선택지 여러 개를 세로로 나열하고 함께 고르게 할 때 (예: 부가서비스 복수 선택)"
+      ],
+      "avoid": [
+        {
+          "text": "라벨만으로 고를 수 있는 짧은 선택지를 나열할 때",
+          "alt": "CheckboxGroup"
+        },
+        {
+          "text": "여러 카드 중 하나만 골라야 할 때",
+          "alt": "RadioCardGroup"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "복수 선택",
+        "desc": "여러 카드를 checked로 둘 수 있습니다.",
+        "from": "DS 라이브러리 · ❖ CheckboxCardGroup 설명"
+      },
+      {
+        "name": "나열 · 너비",
+        "desc": "CheckboxCard를 세로로 나열하고, 카드는 그룹 너비에 맞춰 늘어납니다(Fill).",
+        "from": "DS 라이브러리 · ❖ CheckboxCardGroup 설명"
+      },
+      {
+        "name": "카드 간격",
+        "desc": "카드 간격은 space/8입니다.",
+        "from": "DS 라이브러리 · ❖ CheckboxCardGroup 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "카드마다 실제 체크박스라 Tab으로 카드마다 이동하고 Space로 켜고 끕니다.",
+    "묶음은 그룹으로 읽힙니다. 무엇을 고르는 묶음인지 aria-label(또는 화면의 제목을 가리키는 aria-labelledby)로 묶음 이름을 줍니다."
+  ],
+  "compare": [
+    {
+      "with": "checkbox-card",
+      "diff": "CheckboxCard는 카드 한 장이고, CheckboxCardGroup은 카드 여러 장을 같은 너비 · 같은 간격으로 세로로 쌓고 고른 값을 목록으로 다룹니다."
+    },
+    {
+      "with": "checkbox-group",
+      "diff": "CheckboxGroup은 라벨만 있는 Checkbox를 가로로 나열하고, CheckboxCardGroup은 제목 · 보조 텍스트 · 값을 가진 카드를 세로로 쌓습니다."
+    },
+    {
+      "with": "radio-card-group",
+      "diff": "RadioCardGroup은 카드 중 한 장만 고르고, CheckboxCardGroup은 여러 카드를 함께 고릅니다."
+    }
+  ],
+  "notes": [
+    "Figma에는 속성이 없고 변형이 하나뿐입니다. 카드 수와 선택 값은 React에서 items · value(고른 카드 id 목록)로 줍니다.",
+    "Figma 예시는 첫 카드만 고른 모습이고 그룹 너비는 360입니다. React 그룹은 놓인 칸 너비를 따르고, 처음 값(defaultValue)을 주지 않으면 아무것도 고르지 않은 채로 시작합니다.",
+    "그룹 자체에는 상태가 없어 States를 두지 않습니다. 카드의 상태는 CheckboxCard 문서를 따릅니다."
+  ]
+}

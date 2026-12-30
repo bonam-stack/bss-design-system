@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "password-field",
   "name": "PasswordField",
-  "description": "비밀번호 입력 필드입니다. 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 입력 글자는 _Item/PasswordField/InputText, 보기 전환 버튼은 _Item/PasswordField/VisibilityToggle을 씁니다. state: default 기본, hover :hover, focus :focus-within, entered 값 입력 완료(포커스 없음, 값 있음), readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·focus는 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 passwordField/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 passwordField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 passwordField-*·field-*·visibilityToggle-*입니다.",
+  "description": "비밀번호 입력 필드입니다. 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 입력 글자는 Item/PasswordField/InputText, 보기 전환 버튼은 Item/PasswordField/VisibilityToggle을 씁니다. state: default 기본, hover :hover, typing 입력 중(:focus-within), entered 값 입력 완료(포커스 없음, 값 있음), readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·typing은 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 passwordField/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 passwordField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 passwordField-*·field-*·visibilityToggle-*입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "4971:32526",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=4971-32526",
     "page": {
       "nodeId": "2564:40901",
-      "name": "    ❖ Text Fields"
+      "name": "    ❖ Text Fields                                                    📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "4eed8a2207180f288487764b787bd29507a1abd1",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -54,7 +54,7 @@
       "options": [
         "default",
         "hover",
-        "focus",
+        "typing",
         "entered",
         "readOnly",
         "disabled"
@@ -172,7 +172,7 @@
       "key": "0eb1c35684fc6b1dee7c8ed0d49700ac566e93c9",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -186,7 +186,7 @@
       "key": "a4b494b1a9676996c44c6e8b6cfd04079df86896",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -200,7 +200,7 @@
       "key": "ef00ba1ee276949af7680c82a197a9d94aa314a6",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -298,7 +298,7 @@
       "key": "68283dbf45b2ee434e04329be82d0b3d51b6674d",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -312,7 +312,7 @@
       "key": "0d1245258b261726fe9cd4087792557dcdc63364",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -326,7 +326,7 @@
       "key": "f94caa5202fe2f9addc1516370b8278aaf780040",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -508,7 +508,7 @@
       "key": "3479f83bd6b4c93c5adbd0c2bd91caee9ef610fa",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -522,7 +522,7 @@
       "key": "ddd40fda379ab1cee0a9a47104c520f7f1d47826",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -536,7 +536,7 @@
       "key": "27935ea8e237a5c69fb8c72ebd14c3c0e6637ab4",
       "props": {
         "importance": "required",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -718,7 +718,7 @@
       "key": "6dc85439d2754cf7f6e6d1c7a4266283efdfc8db",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -732,7 +732,7 @@
       "key": "75ff0f957c039f8d80ccfcfaa8db88ccd04c36e7",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -746,7 +746,7 @@
       "key": "f54c0bb493b07b7806f608b755a1bd2e446b051f",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -928,7 +928,7 @@
       "key": "8d3a39e01b75383f0679cea81743f0c72abb0c89",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -942,7 +942,7 @@
       "key": "b0c0d548dbe75d06312730e4d7907e2e40976b48",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -956,7 +956,7 @@
       "key": "1f8def901d935a3c52fa24e2631dc18772c079aa",
       "props": {
         "importance": "attention",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -1138,7 +1138,7 @@
       "key": "fa342794f2c5c46160cb403fd6a1b4007370fbd8",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -1152,7 +1152,7 @@
       "key": "8908a25c746f840397ce3ef9e3de0573c0c6c239",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -1166,7 +1166,7 @@
       "key": "5ab7436afa2b28c069cbadd8373b0792f1753911",
       "props": {
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -2030,15 +2030,6 @@
       "key": "80a6f5e8abfca1b0e160eed2e5129aadd5dee1e9"
     },
     {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
-    },
-    {
       "figma": "fieldLabel/icon/size",
       "css": "--field-label-icon-size",
       "collection": "Component",
@@ -2082,15 +2073,6 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
-    },
-    {
-      "figma": "focusRing/radius",
-      "css": "--focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 4,
-      "alias": "radius/4",
-      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/caption/12/400/family",

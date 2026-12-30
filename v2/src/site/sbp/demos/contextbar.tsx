@@ -447,7 +447,7 @@ function SubDemo() {
             <DataItem k="요금제" v={c.plan} />
             <DataItem k="회선 상태" v={c.st} />
           </Row>
-          <TextField size="medium" label="상담 메모" showLabel placeholder="메모를 입력하세요" value={draft} onChange={setDraft} showModifiedMark={dirty} width="100%" />
+          <TextField size="medium" label="상담 메모" showLabel placeholder="메모를 입력하세요" value={draft} onChange={setDraft} showEdited={dirty} width="100%" />
         </Stack>
         {/* 액션 영역: [저장]만 둔다 ('목록' 같은 [뒤로]와 같은 기능의 버튼은 두지 않는다) */}
         <Bar top bottom={false} pad={12} style={{ justifyContent: 'flex-end' }}>

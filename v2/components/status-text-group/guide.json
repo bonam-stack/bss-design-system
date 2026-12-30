@@ -1,0 +1,92 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 StatusTextGroup 문서가 아직 없어 DS 라이브러리 ❖ StatusText › StatusTextGroup(19319:29039)의 컴포넌트 설명과 변형 레이어(size)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "19319:29039",
+    "name": "❖ StatusText › StatusTextGroup",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=19319-29039",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "피드백·알림",
+  "overview": "StatusTextGroup은 StatusText를 가로로 나열하는 묶음입니다. 여러 상태를 한 줄에 나란히 보여 줄 때 씁니다. StatusText 항목 하나의 구성 · tone은 StatusText 문서를 따르고, 이 문서는 나열(간격 · 크기)을 다룹니다. 고르는 동작은 없는 표시용 묶음입니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "StatusTextGroup을 이루는 요소의 구조를 말합니다. Figma에는 항목 자리(Item1~20)가 있고 기본으로 3개를 표시합니다.",
+    "example": {
+      "size": "medium"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "StatusText",
+        "layer": "statusText",
+        "desc": "묶음에 들어가는 상태 항목입니다. 구성과 tone은 StatusText 문서를 따르며, 그룹과 같은 size를 씁니다. 항목마다 tone과 문구를 따로 정합니다."
+      },
+      {
+        "n": 2,
+        "name": "항목 간격",
+        "layer": "statusItems",
+        "desc": "항목 사이의 고정 간격(16, space/16)입니다. 항목은 가로 한 줄로 놓이고 세로 가운데로 맞춥니다. size와 관계없이 같습니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
+    "groups": [
+      {
+        "title": "Size",
+        "lead": "StatusTextGroup과 그 안의 StatusText는 같은 size를 씁니다. 예를 들어 그룹이 small이면 안의 StatusText도 모두 small입니다.",
+        "rows": [
+          {
+            "name": "Medium",
+            "props": {
+              "size": "medium"
+            },
+            "desc": "medium StatusText(아이콘 16 · label/13/500)를 나열합니다. 기본 크기입니다."
+          },
+          {
+            "name": "Small",
+            "props": {
+              "size": "small"
+            },
+            "desc": "small StatusText(아이콘 14 · caption/12/400)를 나열합니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "여러 StatusText를 한 줄에 나란히 보여 줄 때 StatusTextGroup으로 묶어 가로로 나열합니다.",
+    "when": {
+      "use": [
+        "StatusText 여러 개를 한 줄에 나란히 보여 줄 때"
+      ],
+      "avoid": [
+        {
+          "text": "상태 하나만 보여 줄 때",
+          "alt": "StatusText"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "나열",
+        "desc": "StatusText를 가로로 나열합니다.",
+        "from": "DS 라이브러리 · ❖ StatusTextGroup 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "목록으로 읽혀 화면 낭독기가 항목 수를 함께 알립니다. 무엇의 상태인지 밝혀야 하면 aria-label로 묶음 이름을 줍니다.",
+    "항목의 아이콘은 장식이라 읽지 않으므로, 항목마다 문구만으로 상태가 전해지게 씁니다."
+  ],
+  "compare": [
+    {
+      "with": "status-text",
+      "diff": "StatusText는 상태 하나이고, StatusTextGroup은 StatusText 여러 개를 같은 size · 같은 간격으로 한 줄에 나열합니다."
+    }
+  ]
+}

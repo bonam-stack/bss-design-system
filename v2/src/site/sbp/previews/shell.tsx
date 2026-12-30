@@ -443,7 +443,7 @@ export function Content({
                   `${k}-4`,
                   <Row gap={10}>
                     {applied.map((a) => (
-                      <RemoveChip key={a.id} appearance="filled" label={a.label} showLeadingIcon={false} showCount={false} onRemove={() => onRemove?.(a.id)} removeLabel={`${a.label} 조건 해제`} />
+                      <RemoveChip key={a.id} label={a.label} onRemove={() => onRemove?.(a.id)} removeLabel={`${a.label} 조건 해제`} />
                     ))}
                     <Button type="text" appearance="base" label="전체 해제" showLeadingIcon leadingIcon="line/retry" onClick={onClear} />
                   </Row>,

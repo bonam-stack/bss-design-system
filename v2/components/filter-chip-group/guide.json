@@ -1,0 +1,152 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 FilterChipGroup 문서가 아직 없어 DS 라이브러리 ❖ Chip › FilterChipGroup(22379:1058)의 컴포넌트 설명과 변형 레이어(type · size)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "22379:1058",
+    "name": "❖ Chip › FilterChipGroup",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=22379-1058",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "FilterChipGroup은 FilterChip을 가로로 나열하는 묶음입니다. 목록을 걸러 보는 조건 여러 개를 한 줄에 놓고, 칩마다 눌러서 선택 · 해제합니다. 여러 칩을 함께 고를 수 있고, 고른 값은 칩 값의 목록으로 다룹니다. FilterChip 하나의 구성 · 상태는 FilterChip 문서를 따르고, 이 문서는 나열(간격 · type · size)을 다룹니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "FilterChipGroup을 이루는 요소의 구조를 말합니다. Figma에는 칩 자리(Item1~20)가 있고 기본으로 3개를 표시하며, 쓰지 않는 항목은 레이어를 숨깁니다.",
+    "example": {
+      "type": "count",
+      "size": "medium"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "FilterChip",
+        "layer": "filterChip",
+        "desc": "묶음에 들어가는 필터 조건 칩입니다. 구성과 상태는 FilterChip 문서를 따르며, 그룹과 같은 type · size를 씁니다. 칩마다 따로 선택 · 해제할 수 있습니다."
+      },
+      {
+        "n": 2,
+        "name": "칩 간격",
+        "layer": "filterItems",
+        "desc": "칩 사이의 고정 간격(8, space/8)입니다. 칩은 가로 한 줄로 놓입니다. type · size와 관계없이 같습니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다. 그룹의 type · size가 안의 FilterChip 모양을 정합니다.",
+    "groups": [
+      {
+        "title": "Type",
+        "lead": "칩에 라벨만 둘지, 라벨 뒤에 건수를 함께 둘지 구분합니다. 건수(count)는 Medium에만 있습니다.",
+        "rows": [
+          {
+            "name": "Basic",
+            "props": {
+              "type": "basic",
+              "size": "medium"
+            },
+            "desc": "라벨만 있는 FilterChip(basic)을 나열합니다. 기본 형태입니다."
+          },
+          {
+            "name": "Count",
+            "props": {
+              "type": "count",
+              "size": "medium"
+            },
+            "desc": "라벨 뒤에 그 조건의 건수를 함께 표시하는 FilterChip(count)을 나열합니다."
+          }
+        ]
+      },
+      {
+        "title": "Size",
+        "lead": "FilterChipGroup과 그 안의 FilterChip은 같은 size를 씁니다. 예를 들어 그룹이 small이면 안의 FilterChip도 모두 small입니다.",
+        "rows": [
+          {
+            "name": "Large",
+            "props": {
+              "type": "basic",
+              "size": "large"
+            },
+            "desc": "large FilterChip(높이 40 · label/14/500)을 나열합니다. 고른 칩은 브랜드 색으로 채워집니다. 기본 크기입니다."
+          },
+          {
+            "name": "Medium",
+            "props": {
+              "type": "basic",
+              "size": "medium"
+            },
+            "desc": "medium FilterChip(높이 36 · label/14/500)을 나열합니다. 고른 칩은 연한 브랜드 바탕과 테두리로 표시합니다."
+          },
+          {
+            "name": "Small",
+            "props": {
+              "type": "basic",
+              "size": "small"
+            },
+            "desc": "small FilterChip(높이 28 · label/12/500)을 나열합니다. 고른 칩은 연한 브랜드 바탕과 테두리로 표시합니다."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "목록을 걸러 보는 조건 여러 개를 한 줄에 나란히 두고 눌러서 선택 · 해제하게 할 때 FilterChipGroup으로 묶어 가로로 나열합니다.",
+    "when": {
+      "use": [
+        "필터 조건 여러 개를 한 줄에 묶어 나열하고, 칩마다 선택 · 해제하게 할 때"
+      ],
+      "avoid": [
+        {
+          "text": "조건 칩 하나만 둘 때",
+          "alt": "FilterChip"
+        },
+        {
+          "text": "이미 고른 값 여러 개를 보여 주고 지울 수 있게 할 때",
+          "alt": "RemoveChipGroup"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "나열",
+        "desc": "FilterChip을 가로로 나열합니다. 칩 사이 간격은 space/8(8)을 씁니다.",
+        "from": "DS 라이브러리 · ❖ FilterChipGroup 설명 · 레이어(filterItems)"
+      },
+      {
+        "name": "항목 수",
+        "desc": "칩 자리는 Item1~20이고 기본으로 3개를 표시합니다. 쓰지 않는 항목은 숨깁니다.",
+        "from": "DS 라이브러리 · ❖ FilterChipGroup 설명"
+      },
+      {
+        "name": "type · size 일치",
+        "desc": "그룹과 그 안의 FilterChip은 같은 type · size를 씁니다. 건수(type count)는 Medium에만 있습니다.",
+        "from": "DS 라이브러리 · ❖ FilterChipGroup 변형(type · size)"
+      }
+    ]
+  },
+  "a11y": [
+    "칩마다 실제 버튼(선택 여부를 눌림 상태로 읽음)이라 Tab으로 칩마다 이동하고 Space · Enter로 선택 · 해제합니다.",
+    "묶음은 그룹으로 읽힙니다. 화면에 보이는 제목이 있으면 aria-labelledby로, 없으면 aria-label로 묶음 이름을 줍니다."
+  ],
+  "compare": [
+    {
+      "with": "filter-chip",
+      "diff": "FilterChip은 조건 칩 하나이고, FilterChipGroup은 FilterChip 여러 개를 같은 type · size · 같은 간격으로 한 줄에 묶고 고른 값을 목록으로 다룹니다."
+    },
+    {
+      "with": "remove-chip-group",
+      "diff": "RemoveChipGroup은 이미 고른 값을 보여 주고 칩마다 지우게 하고, FilterChipGroup은 조건을 눌러서 선택 · 해제합니다."
+    },
+    {
+      "with": "checkbox-group",
+      "diff": "둘 다 여러 항목을 함께 고르지만, CheckboxGroup은 체크 칸과 라벨로 입력 값을 고르고, FilterChipGroup은 목록을 걸러 보는 조건을 칩 모양으로 고릅니다."
+    }
+  ],
+  "notes": [
+    "Figma 예시는 첫 칩(Item1)을 고른 모습입니다. React에서 처음 값(defaultValue)을 주지 않으면 아무것도 고르지 않은 채로 시작합니다.",
+    "칩은 Figma처럼 한 줄로 놓고 줄을 바꾸지 않습니다. 칸이 좁아 줄을 바꿔야 하면 쓰는 화면이 줄 바꿈을 켭니다(줄 사이도 같은 간격 space/8).",
+    "그룹 자체에는 상태가 없어 States를 두지 않습니다. 칩의 상태는 FilterChip 문서를 따릅니다."
+  ]
+}

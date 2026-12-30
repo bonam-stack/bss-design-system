@@ -1,6 +1,7 @@
 // Select: 목록에서 값 하나를 고른다. 칸(버튼)을 누르면 옵션 목록(listbox)이 열리고, 방향키 · Enter · Esc로도 고른다.
-// Figma: BSS_DS_Library_Component_v2.0 ❖ Select / Dropdown › Select (3053:37864) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showScrollbar · showFocus
-//        옵션 _Item/Select/Option (3082:38648) · selection 2 × size 3 × state 4, showFocus
+// Figma: BSS_DS_Library_Component_v2.0 ❖ Select / Dropdown › Select (3053:37864) · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus
+//        펼친 목록은 OptionList (21680:1334) type=select 인스턴스, 옵션 Item/OptionList/SelectOption (3082:38648) · selection 2 × size 3 × state 4
+//        목록 스크롤바(showScrollbar)는 Select 속성에서 빠지고 OptionList 속성이 되었다. 여기서는 옵션이 넘칠 때만 스크롤바를 그린다
 // 토큰: DS 컴포넌트 명세 select (칸 select-*, 색 field-*, 목록 select-list-*, 옵션 select-option-* · select-selected-option-*, 꺾쇠 button-icon-only-plain-*)
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, KeyboardEvent } from 'react';
@@ -41,7 +42,8 @@ export interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   placeholder?: string;
   helperText?: string;
   showHelperText?: boolean;
-  /** 옵션이 목록 높이를 넘으면 스크롤 (끄면 옵션을 모두 펼친다) */
+  /** @deprecated Figma Select 속성에서 빠졌다(목록 스크롤바는 안의 OptionList 속성). 옵션이 목록 높이(7개)를 넘을 때만 스크롤바를 그리므로 따로 줄 필요가 없다.
+   *  false이면 예전처럼 옵션을 모두 펼치고 스크롤바를 그리지 않는다 */
   showScrollbar?: boolean;
   showFocus?: boolean;
   /** 칸 폭 (기본 Figma 200). '100%'면 놓인 자리를 채운다 */
@@ -56,6 +58,8 @@ const TEXT = { large: textStyle('font-label-16-400'), medium: textStyle('font-la
 /** Figma open 변형의 스크롤 막대 길이 · 스크롤바 위아래 여백(scrollbar-medium-space-padding-y). 막대 비율(%) 계산에만 쓴다 */
 const FIGMA_THUMB = 60;
 const SCROLLBAR_PAD = 2;
+/** 목록에 한 번에 보이는 옵션 수 (Figma open 변형의 OptionList = 옵션 7개, 넘치면 스크롤) */
+const ROWS = 7;
 /** 옵션 좌우 여백: small만 따로 (Figma select/small/option/space/paddingX) */
 const OPTION_PAD = { large: tok('select-option-space-padding-x'), medium: tok('select-option-space-padding-x'), small: tok('select-small-option-space-padding-x') };
 const norm = (o: string | SelectOption): SelectOption => (typeof o === 'string' ? { value: o } : o);
@@ -143,16 +147,14 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
   // 꺾쇠: 열림이면 위쪽, 잠김이면 비활성 색
   const chevron = locked ? tok('button-icon-only-plain-color-fg-disabled') : tok('button-icon-only-plain-color-fg-default');
   // 목록은 옵션 7개까지 보이고 넘치면 스크롤 (Figma 목록 안쪽 높이 = 옵션 7개 + 간격 6개, 높이 토큰 없음)
-  const maxHeight = `calc(${tok(`select-${size}-option-size-height`)} * 7 + ${tok('select-list-space-gap')} * 6)`;
-  // 문서 예시(state=open)는 Figma처럼 첫 옵션을 hover 모양으로 그린다
-  const sampleHover = state === 'open' && hoverIdx < 0 && !keyNav ? 0 : -1;
+  const maxHeight = `calc(${tok(`select-${size}-option-size-height`)} * ${ROWS} + ${tok('select-list-space-gap')} * ${ROWS - 1})`;
 
   const syncBar = () => {
     const el = scroller.current;
     if (!el || !scrolls) return setBar(null);
     const over = el.scrollHeight - el.clientHeight;
-    // 넘치지 않으면 스크롤바를 숨긴다. 문서 예시(state=open)는 Figma 예시 막대(길이 60, 크기와 상관없이 같음)로 그린다
-    if (over <= 1) return setBar(state === 'open' ? { ratio: (FIGMA_THUMB / Math.max(1, el.clientHeight - 2 * SCROLLBAR_PAD)) * 100, pos: 0 } : null);
+    // 넘치지 않으면 스크롤바를 숨긴다. 문서 예시(state=open)는 목록이 꽉 찼을 때(옵션 7개, Figma open 변형) Figma 예시 막대(길이 60, 크기와 상관없이 같음)로 그린다
+    if (over <= 1) return setBar(state === 'open' && list.length >= ROWS ? { ratio: (FIGMA_THUMB / Math.max(1, el.clientHeight - 2 * SCROLLBAR_PAD)) * 100, pos: 0 } : null);
     setBar({ ratio: (el.clientHeight / el.scrollHeight) * 100, pos: (el.scrollTop / over) * 100 });
   };
   // portal이면 필드의 화면 좌표 바로 아래에 띄운다
@@ -294,13 +296,14 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
               listStyle: 'none',
               // 자리에 맞춰 줄여도 7개 상한은 넘지 않는다
               maxHeight: fitH !== null ? (showScrollbar ? `min(${fitH}px, ${maxHeight})` : fitH) : showScrollbar ? maxHeight : undefined,
-              overflowY: scrolls ? 'auto' : 'visible',
+              // 7개 이하는 넘칠 수 없으므로 스크롤 상자로 만들지 않는다 (스크롤 상자는 칸 밖으로 나온 키보드 옵션 FocusRing의 좌우를 자른다)
+              overflowY: fitH !== null || (showScrollbar && list.length > ROWS) ? 'auto' : 'visible',
               scrollbarWidth: 'none',
             }}
           >
             {list.map((o, i) => {
               const sel = o.value === v;
-              const st = o.disabled ? 'disabled' : pressIdx === i ? 'pressed' : hoverIdx === i || (keyNav && active === i) || sampleHover === i ? 'hover' : 'default';
+              const st = o.disabled ? 'disabled' : pressIdx === i ? 'pressed' : hoverIdx === i || (keyNav && active === i) ? 'hover' : 'default';
               return (
                 <li
                   key={`${o.value}-${i}`}
@@ -334,6 +337,7 @@ export const Select = ds<HTMLButtonElement, SelectProps>(function Select({ value
                   }}
                 >
                   <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{o.label ?? o.value}</span>
+                  {/* 키보드로 옮긴 옵션 표시 (Figma 옵션에서는 FocusRing이 빠졌지만 aria-activedescendant 위치를 보이려고 남긴다) */}
                   {keyNav && active === i ? <FocusRing radius={tok('select-option-focus-ring-radius')} /> : null}
                 </li>
               );
@@ -365,7 +369,7 @@ Select.meta = {
     selected: { defaultValue: 'Selected' },
     readOnly: { defaultValue: 'Selected' },
     disabled: { defaultValue: 'Selected' },
-    // Figma open 변형: 칸에는 고른 값 'Selected', 목록은 옵션 7개(모두 'Label', 둘째가 고른 옵션)
+    // Figma open 변형: 칸에는 고른 값 'Selected', 목록(OptionList)은 옵션 7개(모두 'Label', 둘째가 고른 옵션, 모두 default 모양) · 예시 스크롤 막대
     open: { defaultValue: 'Selected', valueText: 'Selected', options: ['a', 'Selected', 'c', 'd', 'e', 'f', 'g'].map((value) => ({ value, label: 'Label' })) },
   },
 };

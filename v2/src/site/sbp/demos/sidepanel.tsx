@@ -326,7 +326,7 @@ function SidePanelBasicDemo() {
             <TextField size="medium" label="요금제명" showLabel importance="required" placeholder="요금제명 입력" value={f.name} onChange={(x) => setF({ ...f, name: x })} width="100%" />
           </div>
           <div data-f="st">
-            <Select size="medium" label="상태" showLabel importance="required" showRequired placeholder="상태 선택" options={STATUS} value={f.st} onChange={(x) => setF({ ...f, st: x })} width="100%" showScrollbar={false} />
+            <Select size="medium" label="상태" showLabel importance="required" showRequired placeholder="상태 선택" options={STATUS} value={f.st} onChange={(x) => setF({ ...f, st: x })} width="100%" />
           </div>
         </Stack>
       </Accordion>

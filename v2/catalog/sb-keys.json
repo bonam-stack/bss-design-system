@@ -717,6 +717,7 @@
      {
       "spec": "importance:required, state:default, invalid:false, size:large",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -728,6 +729,7 @@
      {
       "spec": "importance:required, state:default, invalid:false, size:medium",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -739,6 +741,7 @@
      {
       "spec": "importance:none, state:default, invalid:false, size:medium",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -1098,6 +1101,7 @@
      {
       "spec": "importance:none, state:default",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -1121,6 +1125,7 @@
      {
       "spec": "size:medium, state:default",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -1391,6 +1396,7 @@
      {
       "spec": "importance:required, size:medium, state:default, invalid:false, showSearchButton:true, showHelperText:false",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -1402,6 +1408,7 @@
      {
       "spec": "importance:required, size:medium, state:entered, invalid:false, showSearchButton:true, showHelperText:false",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "entered",
        "invalid": "false",
@@ -1413,6 +1420,7 @@
      {
       "spec": "importance:required, size:medium, state:default, invalid:true, showSearchButton:true, showHelperText:true",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "true",
@@ -1490,6 +1498,7 @@
      {
       "spec": "importance:required, state:readOnly, invalid:false, size:medium, showHelperText:false",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "readOnly",
        "invalid": "false",
@@ -1501,6 +1510,7 @@
      {
       "spec": "importance:required, state:readOnly, invalid:true, size:medium, showHelperText:true",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "readOnly",
        "invalid": "true",
@@ -1567,6 +1577,7 @@
      {
       "spec": "importance:required, size:medium, state:default",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -1578,6 +1589,7 @@
      {
       "spec": "state:entered",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "entered",
        "invalid": "false",
@@ -1589,6 +1601,7 @@
      {
       "spec": "state:error",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "error",
        "invalid": "false",
@@ -1894,6 +1907,7 @@
      {
       "spec": "size:medium, state:default",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2030,6 +2044,7 @@
      {
       "spec": "importance:required, size:medium, state:entered, invalid:false",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "entered",
        "invalid": "false",
@@ -2041,6 +2056,7 @@
      {
       "spec": "importance:required, size:medium, state:default, invalid:true",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "true",
@@ -2052,6 +2068,7 @@
      {
       "spec": "importance:required, size:medium, state:default, invalid:false",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -2063,6 +2080,7 @@
      {
       "spec": "importance:none, size:medium, state:default, invalid:false",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2207,6 +2225,7 @@
      {
       "spec": "importance:required, size:medium, state:default",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -2218,6 +2237,7 @@
      {
       "spec": "importance:required, size:medium, state:entered",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "entered",
        "invalid": "false",
@@ -2229,6 +2249,7 @@
      {
       "spec": "importance:required, size:medium, state:default, invalid:true",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "true",
@@ -2427,6 +2448,7 @@
      {
       "spec": "importance:none, size:medium, state:default",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2566,6 +2588,7 @@
      {
       "spec": "size:medium, state:default, importance:none",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2577,6 +2600,7 @@
      {
       "spec": "size:medium, state:default, importance:required",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -2588,6 +2612,7 @@
      {
       "spec": "size:medium, state:entered, importance:none",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "entered",
        "invalid": "false",
@@ -2599,6 +2624,7 @@
      {
       "spec": "size:medium, state:entered, importance:required",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "entered",
        "invalid": "false",
@@ -2700,6 +2726,7 @@
      {
       "spec": "size:medium, state:readOnly, importance:none",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "readOnly",
        "invalid": "false",
@@ -2711,6 +2738,7 @@
      {
       "spec": "size:medium, state:readOnly, importance:required",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "readOnly",
        "invalid": "false",
@@ -2725,8 +2753,8 @@
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
-    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693",
+    "componentKey": "3b864ab1666fbb93c16dc91274d90e0c8e3a3325",
+    "nodeId": "18884:18057",
     "from": [
      "spec",
      "block"
@@ -2735,12 +2763,10 @@
      {
       "spec": "appearance:outlined, selection:selected, state:default, showLeadingIcon:false",
       "props": {
-       "appearance": "outlined",
-       "selection": "selected",
        "state": "default"
       },
-      "key": "d8dc51589fb94e641b015592e623f96ee1c8b0c8",
-      "nodeId": "5768:1748"
+      "key": "323f7cd9fcec2e347906b746923f11e361082f62",
+      "nodeId": "18884:2119"
      }
     ]
    },
@@ -2822,6 +2848,7 @@
      {
       "spec": "size:medium, state:default, selection:selected",
       "props": {
+       "type": "basic",
        "size": "medium",
        "selection": "selected",
        "state": "default"
@@ -2832,6 +2859,7 @@
      {
       "spec": "size:medium, state:default, selection:unselected",
       "props": {
+       "type": "basic",
        "size": "medium",
        "selection": "unselected",
        "state": "default"
@@ -2964,6 +2992,7 @@
      {
       "spec": "importance:none",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2975,6 +3004,7 @@
      {
       "spec": "required, state:default, invalid:false",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -2986,6 +3016,7 @@
      {
       "spec": "true, size:medium, showHelperText:false , _Item/SearchField/InputText.state:default, _Item/SearchField/InputText.content:empty, _Item/SearchField/InputText.size:medium",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -3147,8 +3178,8 @@
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
-    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693",
+    "componentKey": "3b864ab1666fbb93c16dc91274d90e0c8e3a3325",
+    "nodeId": "18884:18057",
     "from": [
      "spec",
      "block"
@@ -3157,12 +3188,10 @@
      {
       "spec": "appearance:outlined, selection:selected, state:default",
       "props": {
-       "appearance": "outlined",
-       "selection": "selected",
        "state": "default"
       },
-      "key": "d8dc51589fb94e641b015592e623f96ee1c8b0c8",
-      "nodeId": "5768:1748"
+      "key": "323f7cd9fcec2e347906b746923f11e361082f62",
+      "nodeId": "18884:2119"
      }
     ]
    },
@@ -3180,6 +3209,7 @@
      {
       "spec": "size:medium, selection:selected",
       "props": {
+       "type": "basic",
        "size": "medium",
        "selection": "selected",
        "state": "default"
@@ -3190,6 +3220,7 @@
      {
       "spec": "unselected, state:default",
       "props": {
+       "type": "basic",
        "size": "large",
        "selection": "unselected",
        "state": "default"
@@ -3290,6 +3321,7 @@
      {
       "spec": "size:medium, selection:selected, state:default",
       "props": {
+       "type": "basic",
        "size": "medium",
        "selection": "selected",
        "state": "default"
@@ -3300,6 +3332,7 @@
      {
       "spec": "size:medium, selection:unselected, state:default",
       "props": {
+       "type": "basic",
        "size": "medium",
        "selection": "unselected",
        "state": "default"
@@ -3498,6 +3531,7 @@
      {
       "spec": "importance:none, state:default, invalid:false, size:medium, _Item/SearchField/InputText.state:default, _Item/SearchField/InputText.content:empty, _Item/SearchField/InputText.size:medium",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -3556,8 +3590,8 @@
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
-    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693",
+    "componentKey": "3b864ab1666fbb93c16dc91274d90e0c8e3a3325",
+    "nodeId": "18884:18057",
     "from": [
      "block"
     ]
@@ -4488,6 +4522,7 @@
      {
       "spec": "importance:required, state:default, invalid:false, size:medium",
       "props": {
+       "actionType": "none",
        "importance": "required",
        "state": "default",
        "invalid": "false",
@@ -4499,6 +4534,7 @@
      {
       "spec": "importance:none, state:default, invalid:false, size:medium",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -4529,8 +4565,10 @@
        "invalid": "false",
        "size": "medium"
       },
-      "key": "c4c71afa50f4eac3d44c29ea9ea68647bf9826af",
-      "nodeId": "15454:2972"
+      "key": null,
+      "miss": [
+       "actionType:round"
+      ]
      }
     ]
    },
@@ -6848,6 +6886,7 @@
      {
       "spec": "state:entered",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "entered",
        "invalid": "false",
@@ -7000,6 +7039,7 @@
      {
       "spec": "size:medium",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -7011,6 +7051,7 @@
      {
       "spec": "결과 없음 State는 값이 채워진 상태",
       "props": {
+       "actionType": "none",
        "importance": "none",
        "state": "default",
        "invalid": "false",
@@ -8439,8 +8480,8 @@
     "name": "removeChip",
     "ds": "c-remove-chip",
     "title": "RemoveChip",
-    "componentKey": "b2d7a1edab732b45bbaa9573755eaf9e32a5b1c3",
-    "nodeId": "5768:1693",
+    "componentKey": "3b864ab1666fbb93c16dc91274d90e0c8e3a3325",
+    "nodeId": "18884:18057",
     "from": [
      "block"
     ]

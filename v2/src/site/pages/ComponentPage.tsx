@@ -40,8 +40,12 @@ interface Live {
 }
 const LiveCtx = createContext<Live>(null as unknown as Live);
 
+/** 글 칸 'value'를 처음 값(defaultValue)으로 넘길지: Figma에 글 속성 value가 있으면(CheckboxCard · RadioCard의 보이는 값 글) 그 이름 그대로 넘긴다 */
+const valueKey = (c: ComponentData) => (c.props.some((p) => p.type === 'text' && p.name === 'value') ? 'value' : 'defaultValue');
+
 function makeLive(c: ComponentData, C: LiveComponent | null): Live {
   const meta: Meta = C?.meta || { texts: {} };
+  const vk = valueKey(c);
   const top = new Map(c.props.map((p) => [p.figmaName, p]));
   const defV = defaultValues(c);
   return {
@@ -53,10 +57,10 @@ function makeLive(c: ComponentData, C: LiveComponent | null): Live {
         const p = top.get(fig);
         if (p && p.type === 'boolean') out[p.name] = v;
       }
-      for (const [k, v] of Object.entries(texts)) if (k !== 'value' || v) out[k === 'value' ? 'defaultValue' : k] = v;
+      for (const [k, v] of Object.entries(texts)) if (k !== 'value' || v) out[k === 'value' ? vk : k] = v;
       // 상태를 고정한 예시에는 그 상태다운 값(entered → 'Text')을 넣는다
       const sample = sampleFor(meta, sel);
-      if (sample && !texts.value) Object.assign(out, sample);
+      if (sample && (vk === 'value' || !texts.value)) Object.assign(out, sample);
       return out;
     },
   };
@@ -101,7 +105,7 @@ function reactCode(name: string, c: ComponentData, meta: Meta, sel: Sel, values:
     if (p.type === 'variant' && sel[p.name] !== def[p.name]) attrs.push(`${p.name}=${jsxValue(sel[p.name])}`);
     if (p.type === 'boolean' && values[p.figmaName] !== defV[p.figmaName]) attrs.push(`${p.name}=${jsxValue(values[p.figmaName])}`);
   }
-  for (const [k, v] of Object.entries(texts)) if (v !== (meta.texts[k] ?? meta.icons?.[k] ?? '')) attrs.push(`${k === 'value' ? 'defaultValue' : k}=${jsxValue(v)}`);
+  for (const [k, v] of Object.entries(texts)) if (v !== (meta.texts[k] ?? meta.icons?.[k] ?? '')) attrs.push(`${k === 'value' ? valueKey(c) : k}=${jsxValue(v)}`);
   // 슬롯 칸에서 바꾼 값 (기본값과 다른 것만)
   const sp = slotProps(meta.slot, slotV);
   for (const ct of meta.slot?.controls || []) if (JSON.stringify(slotV[ct.prop] ?? ct.default) !== JSON.stringify(ct.default)) attrs.push(`${ct.prop}=${jsxValue(sp[ct.prop])}`);
@@ -319,12 +323,15 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
             <AnatomySection sc={sc} an={g.anatomy} descNums={descNums} />
           </>
         ) : null}
-        <h2 className="sec-n">Properties</h2>
+        {/* 속성이 없는 컴포넌트(…Group 등 Figma 속성 0개)는 빈 '케이스' · '속성 목록 0'을 두지 않고, 상태 · 변형 · 스펙도 없으면 Properties 섹션을 통째로 뺀다 (PAGE_RULES: 없는 섹션은 생략) */}
+        {g?.states || g?.variants || g?.spec || base.props.length || (ok && hasCases(sc.data)) ? <h2 className="sec-n">Properties</h2> : null}
         {/* 속성 표는 모양 · 쓰임을 보는 자리라 줄마다 '코드' 버튼을 두지 않는다 (12-29 사용자 '코드 베이스가 아니라서 코드가 메인으로 안 나와도 돼') — 코드는 위 미리보기의 코드 탭 */}
         {g?.states ? <StatesSection sc={sc} st={g.states} /> : null}
         {g?.variants ? <VariantsSection sc={sc} vr={g.variants} /> : null}
         {ok && !g?.states ? <Cases sc={sc} sel={sel} /> : null}
         {g?.spec ? <SpecSection sc={sc} sp={g.spec} /> : null}
+        {base.props.length ? (
+        <>
         <h3 id="sec-props">
           속성 목록 <span className="count">{base.props.length}</span>
         </h3>
@@ -350,6 +357,8 @@ export function ComponentPage({ sc }: { sc: SiteComponent }) {
             </tbody>
           </table>
         </div>
+        </>
+        ) : null}
         {g || ru.length ? (
           <>
             <h2 className="sec-n">Guidelines</h2>
@@ -642,7 +651,7 @@ function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onT
   const flags = [...a.flags, ...(a.focusFlag ? [a.focusFlag] : [])].filter((p) => used.top.has(p.figmaName));
   const shown = new Set(flags.map((p) => p.figmaName));
   const parentOf = (fig?: string) => (fig && shown.has(fig) ? fig : undefined);
-  const textRow = (k: string, sub: number) => <CtlText key={`t-${k}`} sub={sub} name={k === 'value' ? 'value (처음 값)' : k} value={texts[k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />;
+  const textRow = (k: string, sub: number) => <CtlText key={`t-${k}`} sub={sub} name={k === 'value' && valueKey(c) !== 'value' ? 'value (처음 값)' : k} value={texts[k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />;
   const iconRow = (k: string, sub: number) => <CtlIcon key={`i-${k}`} sub={sub} name={k} value={texts[k] ?? icons![k]} onChange={(x) => onTexts({ ...texts, [k]: x })} />;
   // Figma 속성 패널처럼: 변형 = 드롭다운, 켜기/끄기 = 토글, 글 = 입력칸, 아이콘 = 목록에서 고르기. 켜기/끄기에 딸린 속성은 켰을 때만 그 아래에 들여 쓴다
   const rows: ReactNode[] = a.vprops.map((p) => <CtlSelect key={p.name} name={p.name} value={String(sel[p.name] ?? '')} options={optionsFor(c, p, sel)} onChange={(o) => onSel({ ...sel, [p.name]: o })} />);
@@ -700,10 +709,16 @@ function Controls({ c, icons, defaults, sel, values, texts, onSel, onValues, onT
 }
 
 /** 가이드가 없는 페이지: 속성 선택지마다 한 장씩 (Figma 프레임처럼) */
+/** 케이스로 보일 속성(선택지 2개 이상)이 하나라도 있는지 */
+function hasCases(c: ComponentData) {
+  return analyze(c).vprops.some((p) => new Set(c.variants.map((v) => v.props[p.name])).size > 1);
+}
+
 function Cases({ sc, sel }: { sc: SiteComponent; sel: Sel }) {
   const c = sc.data;
   const a = analyze(c);
   const values = useMemo(() => defaultValues(c), [c]);
+  if (!hasCases(c)) return null;
   // 카드는 가장 넓은 변형보다 넓게 해서 잘리지 않게
   const widest = Math.max(...c.variants.map((v) => v.size?.[0] || 0));
   return (

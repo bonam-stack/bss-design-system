@@ -63,7 +63,7 @@ function lsSet(k: string, v: string) {
 
 // 예전 주소(#cmp, #gov 탭 등)도 열리게
 // 예전 주소 → 컴포넌트 이름과 맞춘 주소 (c-popup → c-modal 등, 2026-12)
-const ALIAS: Record<string, string> = { 'sb-list': 'blocks', 'c-popup': 'c-modal', 'c-chip': 'c-filter-chip', 'c-table-column-header': 'c-table-header', 'c-table-text-cell': 'c-table-cell', 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
+const ALIAS: Record<string, string> = { 'sb-list': 'blocks', 'c-popup': 'c-modal', 'c-stepper': 'c-number-field', stepper: 'c-number-field', 'c-chip': 'c-filter-chip', 'c-table-column-header': 'c-table-header', 'c-table-text-cell': 'c-table-cell', 'my-requests': 'workboard', 'request-status': 'workboard', pub: 'deploy', chg: 'recheck', cmp: 'components', blk: 'blocks', gov: 'rules', 'gov-layouts': 'patterns', 'gov-slots': 'slots', 'gov-lint': 'lint', 'gov-patterns': 'patterns' };
 const readRoute = () => location.hash.replace(/^#/, '') || 'overview';
 const codeOf = (key: string) => P.itemByKey(key)?.code || `c-${key}`;
 

@@ -497,7 +497,7 @@ function ActionBottomDemo() {
             <Stack gap={12}>
               <GroupTitle>가입 정보</GroupTitle>
               <div style={grid3}>
-                <Select size="medium" label="요금제" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['5G 프리미엄', '5G 스탠다드', 'LTE 플러스']} width="100%" showScrollbar={false} value={v.plan} onChange={(x) => set({ plan: x })} disabled={lock} />
+                <Select size="medium" label="요금제" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['5G 프리미엄', '5G 스탠다드', 'LTE 플러스']} width="100%" value={v.plan} onChange={(x) => set({ plan: x })} disabled={lock} />
                 <Stack gap={8}>
                   <Label emphasis="subtle" label="납부 방법" />
                   <RadioGroup
@@ -519,7 +519,7 @@ function ActionBottomDemo() {
               <Stack gap={12}>
                 <GroupTitle>자동이체 정보</GroupTitle>
                 <div data-demo="autopay" style={grid3}>
-                  <Select size="medium" label="은행" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['한빛은행', '푸른은행', '새벽은행']} width="100%" showScrollbar={false} value={v.bank} onChange={(x) => set({ bank: x })} disabled={lock} />
+                  <Select size="medium" label="은행" showLabel importance="required" showRequired aria-required="true" placeholder="선택" options={['한빛은행', '푸른은행', '새벽은행']} width="100%" value={v.bank} onChange={(x) => set({ bank: x })} disabled={lock} />
                   <TextField size="medium" label="계좌번호" showLabel importance="required" showRequired aria-required="true" placeholder="'-' 포함 입력" width="100%" value={v.account} onChange={(x) => set({ account: x })} disabled={lock} />
                 </div>
               </Stack>

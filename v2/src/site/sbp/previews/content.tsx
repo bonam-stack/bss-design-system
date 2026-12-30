@@ -190,7 +190,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
   const few = !wide && !open && names.length > 2;
   const c = fieldColors(wide || open || state === 'focus' ? 'focus' : 'default', 'none', miss);
   const chips = (few ? names.slice(0, 2) : names).map((o, i) => {
-    const chip = <RemoveChip label={o.name} showLeadingIcon={false} showCount={false} removeLabel={`${o.name} 삭제`} style={{ height: tok('size-28'), padding: `0 ${tok('space-8')}`, borderRadius: tok('radius-4'), background: tok('color-bg-neutral-muted') }} onRemove={() => set(sel.filter((x) => x !== o.code))} />;
+    const chip = <RemoveChip label={o.name} removeLabel={`${o.name} 삭제`} onRemove={() => set(sel.filter((x) => x !== o.code))} />;
     return <Fragment key={o.code}>{i === 0 ? chipN('1-3-1', chip) : chip}</Fragment>;
   });
   // 번호를 붙이는 그림은 배지가 라벨을 가리지 않게 라벨과 입력란 사이를 조금 더 띄운다
@@ -236,7 +236,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
       placeholder="조직명 또는 코드"
       width="100%"
       size="large"
-      state={state}
+      state={state ? 'typing' : undefined}
       value={q || names[0]?.name || ''}
       invalid={miss}
       showHelperText={miss}
@@ -318,7 +318,7 @@ export const CopyItems = ({ onCopy, n = off, column, tip }: { onCopy?: OnCopy; n
     ))}
   </Row>
 );
-export function CopyField({ onCopy, n = off, state }: { onCopy?: OnCopy; n?: Nf; state?: 'focus' }) {
+export function CopyField({ onCopy, n = off, state }: { onCopy?: OnCopy; n?: Nf; state?: 'typing' }) {
   const [v, setV] = useState('https://tshop.example/order/148');
   return (
     <div style={{ position: 'relative', width: w(6) }}>
@@ -665,7 +665,7 @@ export function AccordionGroup({ n = off }: { n?: Nf }) {
       <Text size={12} weight={500}>{name}</Text>
       {(num ? n : off)(
         num || '',
-        <Row gap={4}>{list.map((x) => <FilterChip key={x} size="small" label={x} showCount={false} selection={v === x ? 'selected' : 'unselected'} onSelectionChange={() => set(x)} />)}</Row>,
+        <Row gap={4}>{list.map((x) => <FilterChip key={x} size="small" label={x} selection={v === x ? 'selected' : 'unselected'} onSelectionChange={() => set(x)} />)}</Row>,
       )}
     </Stack>
   );
@@ -963,7 +963,7 @@ export const content: Record<string, FC> = {
         ['1. 테이블 셀 — 값 바로 뒤, 긴 값은 말줄임 뒤, 빈 값은 아이콘 없음', <Out key="1" n="1-1"><CopyTable n={nn} /></Out>],
         ['2. 데이터 항목 · 가로 — 값 바로 뒤', <Out key="2" n="1-2" style={{ alignSelf: 'flex-start' }}><CopyItems n={nn} /></Out>],
         ['3. 데이터 항목 · 세로 — 마우스를 올린 상태(툴팁 "복사")', <CopyItems key="3" column tip />],
-        ['4. 입력칸 — 필드 안 오른쪽 끝 (Figma 견본에는 값 삭제 아이콘이 함께 있음 · 가이드 기준으로 뺌)', <Out key="4" n="1-3" style={{ alignSelf: 'flex-start' }}><CopyField n={nn} state="focus" /></Out>],
+        ['4. 입력칸 — 필드 안 오른쪽 끝 (Figma 견본에는 값 삭제 아이콘이 함께 있음 · 가이드 기준으로 뺌)', <Out key="4" n="1-3" style={{ alignSelf: 'flex-start' }}><CopyField n={nn} state="typing" /></Out>],
         ['5. 복사 후 토스트', <Out key="5" n="1-4" style={{ alignSelf: 'flex-start' }}><Toast message="복사했습니다." /></Out>],
       ]}
     />

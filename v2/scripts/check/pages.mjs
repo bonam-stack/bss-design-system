@@ -155,9 +155,12 @@ export default async function pages(site, b) {
   }
   // 아이콘 고르기(조절 칸): 목록 안 포커스를 받지 않는 곳(안쪽 여백 · '맞는 아이콘이 없습니다')을 눌러도 닫히지 않는다 (포커스가 main으로 빠져 닫히던 것)
   {
-    cur = 'c-remove-chip';
+    // RemoveChip은 12-30 새 Figma 세트에서 앞 아이콘이 없어졌다 → Badge의 앞 아이콘(showLeadingIcon을 켜면 나오는 조절 칸)으로 본다
+    cur = 'c-badge';
     await p.goto(`${site}#${cur}`);
     await p.waitForTimeout(600);
+    await p.locator('[role=switch][aria-label="showLeadingIcon"]').first().click().catch(() => {});
+    await p.waitForTimeout(200);
     const btn = p.locator('.ctl2-icon-btn').first();
     if (!(await btn.count())) r.fail(`${cur}: 아이콘 조절 칸이 없음`);
     else {

@@ -8,7 +8,7 @@ import type { CSSProperties, HTMLAttributes, KeyboardEvent, ReactNode } from 're
 import { useId } from 'react';
 import { Badge } from './Badge';
 import { Button } from './Button';
-import { Stepper } from './Stepper';
+import { NumberField } from './NumberField';
 import { textStyle, tok, ds } from '../shared';
 import { useLayer } from '../parts/Layer';
 import type { LayerProps } from '../parts/Layer';
@@ -37,7 +37,7 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   guide?: string;
   /** 닫기 왼쪽 헤더 액션 (Figma headerActions 슬롯, size=large에만 있음) */
   showHeaderActions?: boolean;
-  /** Figma headerActions 슬롯 (기본: 확대 비율 Stepper small · 되돌리기 Button icon small) */
+  /** Figma headerActions 슬롯 (기본: 확대 비율 NumberField small(Modal Figma 인스턴스 이름은 예전 이름 Stepper) · 되돌리기 Button icon small) */
   headerActions?: ReactNode;
   /** 본문 둘레 여백 24 (기본 끔 = 본문이 모달 폭을 채움) */
   showContentPadding?: boolean;
@@ -128,11 +128,11 @@ export const escToClose = (onClose?: () => void) => (e: KeyboardEvent<HTMLElemen
 /** 안쪽 선 (Figma INSIDE 선: 높이는 그대로) */
 const innerLine = (side: 'top' | 'bottom', color: string) => `inset 0 ${side === 'top' ? tok('modal-border-width') : `calc(-1 * ${tok('modal-border-width')})`} 0 ${tok(color)}`;
 
-/** 기본 헤더 액션: 확대 비율 Stepper(small, 100%) · 되돌리기 Button(icon, small) */
+/** 기본 헤더 액션: 확대 비율 NumberField(small, 100%) · 되돌리기 Button(icon, small) */
 function SampleHeaderActions() {
   return (
     <>
-      <Stepper size="small" defaultValue={100} suffix="%" step={10} min={10} label="확대 비율" aria-label="확대 비율" />
+      <NumberField size="small" defaultValue={100} suffix="%" step={10} min={10} label="확대 비율" aria-label="확대 비율" />
       <Button type="icon" size="small" icon="line/retry" label="원래 크기" />
     </>
   );

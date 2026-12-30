@@ -1,155 +1,131 @@
-// RemoveChip: 선택한 값을 표시하고 × 버튼으로 지운다. 칩 본체는 <button aria-pressed>(선택 · 해제), 지우기는 별도 <button>.
-// Figma: BSS_DS_Library_Component_v2.0 ❖ Chip › RemoveChip (5768:1693) · appearance 2 × selection 2 × state 4, showLeadingIcon · showCount · showFocus · label
-//        부품 _Item/RemoveChip/Count (5768:1642) · _Item/RemoveChip/Remove (5768:1655)
-// 토큰: DS 컴포넌트 명세 chip (chip-remove-*). 선택 안 된 칩의 ×는 Button type=iconPlain medium(Figma Button 인스턴스), 선택된 칩의 ×는 _Item/RemoveChip/Remove(chip-remove-*-selected-clear-button-*, 포커스 링 focus-ring-radius)
-import { useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
-import { FocusRing, Icon, motion, textStyle, tok, tokState, useInteraction, useIsoLayoutEffect, ds } from '../shared';
+// RemoveChip: 고른 값 · 적용한 조건을 보여 주고 × 버튼으로 지운다(멀티 셀렉트 입력 · 적용된 필터). 지우기는 실제 <button>(Button iconPlain small),
+// 마우스로는 칩 어디를 눌러도 같은 지우기다(× 버튼이 칩과 같은 state를 따라가는 Figma 모양 그대로, 누를 자리를 칩 전체로 넓힘). 키보드는 × 버튼으로 간다.
+// Figma: BSS DS Library ❖ Chip › RemoveChip (18884:18057) · state 4(default · hover · pressed · disabled), label · showFocus(× 버튼 둘레 포커스 링)
+//        2026-12-30 새 세트로 바뀜: 예전 5768:1693의 appearance(filled · outlined) · selection · showLeadingIcon · showCount는 없어졌다 (넘겨도 무시, @deprecated)
+// 토큰: chip/select/* (바탕 · 글자 · 여백 · 간격 · 모서리), hover · pressed 바탕은 color/gray/100 · 200, 글자 label/14/400, ×는 Button iconPlain small(button/iconOnly/*)
+import type { HTMLAttributes, MouseEvent } from 'react';
+import { motion, textStyle, tok, tokState, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 
-export type RemoveChipSelection = 'unselected' | 'selected';
 type Look = 'default' | 'hover' | 'pressed' | 'disabled';
 
-export interface RemoveChipProps {
-  /** filled 흰 바탕 · outlined 투명 바탕 + 테두리 */
-  appearance?: 'filled' | 'outlined';
-  /** 선택 상태. 주면 제어 컴포넌트 (onSelectionChange로 새 값을 받는다) */
-  selection?: RemoveChipSelection;
-  defaultSelection?: RemoveChipSelection;
-  onSelectionChange?: (selection: RemoveChipSelection) => void;
-  /** 모양을 이 상태로 고정 (문서 예시용) */
+export interface RemoveChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  label?: string;
+  /** × 버튼 둘레 포커스 링을 늘 표시 (키보드 포커스 때는 자동으로 표시) */
+  showFocus?: boolean;
+  /** 모양을 이 상태로 고정 (문서 예시용). × 버튼도 같은 상태를 따라간다 */
   state?: Look;
   disabled?: boolean;
-  label?: string;
-  /** 라벨 뒤 개수 (Figma _Item/RemoveChip/Count의 count) */
-  count?: string;
-  showLeadingIcon?: boolean;
-  showCount?: boolean;
-  /** 포커스 링을 늘 표시 (키보드 포커스 때는 자동으로 표시) */
-  showFocus?: boolean;
-  /** 앞 아이콘 (icons/svg 아래 이름) */
-  leadingIcon?: string;
-  /** × 버튼을 눌렀을 때 */
+  /** × 버튼(마우스로는 칩 어디든)을 눌렀을 때. 칩은 스스로 사라지지 않으므로 쓰는 화면이 값을 지우고 칩을 뺀다 */
   onRemove?: () => void;
-  /** × 버튼의 보조기기용 이름 */
+  /** × 버튼의 보조기기용 이름 (비우면 '<label> 지우기') */
   removeLabel?: string;
-  className?: string;
-  style?: CSSProperties;
+  /** @deprecated 2026-12-30 Figma에서 없어짐 (모양이 한 가지). 넘겨도 무시한다 */
+  appearance?: 'filled' | 'outlined';
+  /** @deprecated 2026-12-30 Figma에서 없어짐 (선택 · 해제하는 칩은 FilterChip). 넘겨도 무시한다 */
+  selection?: 'unselected' | 'selected';
+  /** @deprecated selection과 함께 없어짐. 넘겨도 무시한다 */
+  defaultSelection?: 'unselected' | 'selected';
+  /** @deprecated selection과 함께 없어짐. 부르지 않는다 */
+  onSelectionChange?: (selection: 'unselected' | 'selected') => void;
+  /** @deprecated 2026-12-30 Figma에서 없어짐 (앞 아이콘 없음). 넘겨도 무시한다 */
+  showLeadingIcon?: boolean;
+  /** @deprecated showLeadingIcon과 함께 없어짐. 넘겨도 무시한다 */
+  leadingIcon?: string;
+  /** @deprecated 2026-12-30 Figma에서 없어짐 (개수 없음). 넘겨도 무시한다 */
+  showCount?: boolean;
+  /** @deprecated showCount와 함께 없어짐. 넘겨도 무시한다 */
+  count?: string;
 }
 
-const bare: CSSProperties = { display: 'inline-flex', alignItems: 'center', margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: 'inherit', font: 'inherit', letterSpacing: 'inherit', WebkitTapHighlightColor: 'transparent' };
+/** 칩 바탕: default · disabled는 chip/select 토큰, hover · pressed는 Figma가 연결한 회색 단계 (chip/select에 hover · pressed 토큰이 없음) */
+const BG: Record<Look, string> = {
+  default: 'chip-select-color-bg-default',
+  hover: 'color-gray-100',
+  pressed: 'color-gray-200',
+  disabled: 'chip-select-color-bg-disabled',
+};
 
-export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveChip({ appearance = 'filled', selection, defaultSelection = 'unselected', onSelectionChange, state, disabled, label = 'Text', count = '00', showLeadingIcon = true, showCount = true, showFocus = false, leadingIcon = 'filled/won', onRemove, removeLabel, className, style }: RemoveChipProps, ref) {
-  const [inner, setInner] = useState<RemoveChipSelection>(defaultSelection);
-  const value = selection ?? inner;
-  const on = value === 'selected';
-  const it = useInteraction();
-  const rm = useInteraction();
+export const RemoveChip = ds<HTMLSpanElement, RemoveChipProps>(function RemoveChip(
+  {
+    label = 'Label',
+    showFocus = false,
+    state,
+    disabled,
+    onRemove,
+    removeLabel,
+    appearance: _appearance,
+    selection: _selection,
+    defaultSelection: _defaultSelection,
+    onSelectionChange: _onSelectionChange,
+    showLeadingIcon: _showLeadingIcon,
+    leadingIcon: _leadingIcon,
+    showCount: _showCount,
+    count: _count,
+    onClick,
+    className,
+    style,
+    ...rest
+  }: RemoveChipProps,
+  ref,
+) {
+  const it = useInteraction(rest); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const off = disabled || state === 'disabled';
   const look: Look = off ? 'disabled' : state && state !== 'default' ? state : it.pressed ? 'pressed' : it.hover ? 'hover' : 'default';
 
-  let bg: string;
-  let border: string | undefined;
-  let fg: string;
-  let countFg: string;
-  // 선택 안 된 칩의 ×는 Button(iconPlain)이 그린다. 선택된 칩의 ×는 _Item/RemoveChip/Remove 부품 색
-  let clearFg = '';
-  if (!on) {
-    bg = tokState(`chip-remove-${appearance}-color-bg`, look);
-    border = appearance === 'outlined' ? tok('chip-remove-outlined-color-border-default') : undefined;
-    fg = tokState('chip-remove-color-fg', look);
-    // 개수 부품은 default · disabled뿐이라 칩 hover · pressed에서도 default
-    countFg = tokState('chip-remove-count-color-fg', off ? 'disabled' : 'default');
-  } else if (appearance === 'filled') {
-    bg = tokState('chip-remove-filled-selected-color-bg', look);
-    fg = tok('chip-remove-filled-selected-color-fg-default');
-    countFg = tokState('chip-remove-filled-selected-count-color-fg', off ? 'disabled' : 'default');
-    clearFg = tok('chip-remove-filled-selected-clear-button-color-fg-default');
-  } else {
-    bg = tokState('chip-remove-outlined-selected-color-bg', look);
-    border = tokState('chip-remove-outlined-selected-color-border', look);
-    fg = tokState('chip-remove-outlined-selected-color-fg', look);
-    countFg = tokState('chip-remove-outlined-selected-count-color-fg', off ? 'disabled' : 'default');
-    clearFg = tokState('chip-remove-outlined-selected-clear-button-color-fg', look);
-  }
-
-  // ×는 선택 여부에 따라 다른 부품으로 바뀐다. 새로 놓인 ×가 앞의 색에서 시작해 칩 바탕 · 글자와 함께 바뀌게 한다
-  const clear = useRef<HTMLSpanElement>(null);
-  const [was, setWas] = useState(on);
-  useIsoLayoutEffect(() => {
-    if (was === on) return;
-    clear.current?.firstElementChild?.getBoundingClientRect();
-    setWas(on);
-  }, [was, on]);
-  const before = was === on || off ? undefined : tok(on ? 'button-icon-only-plain-color-fg-default' : `chip-remove-${appearance}-selected-clear-button-color-fg-default`);
-
   return (
-    <span ref={ref}
+    <span
+      ref={ref}
+      {...rest}
       data-part="root"
+      aria-disabled={off || undefined}
       className={className}
       {...it.pointer}
+      onClick={(e: MouseEvent<HTMLSpanElement>) => {
+        onClick?.(e);
+        // × 버튼을 직접 누른 것은 버튼이 부른다. 칩의 다른 곳을 누르면 같은 지우기
+        if (off || e.defaultPrevented || (e.target as Element).closest?.('button')) return;
+        onRemove?.();
+      }}
       style={{
         position: 'relative',
         display: 'inline-flex',
         alignItems: 'center',
         flexShrink: 0,
         boxSizing: 'border-box',
-        gap: tok('chip-remove-space-gap'),
-        height: tok('chip-remove-size-height'),
-        padding: `0 ${tok('chip-remove-space-padding-x')}`,
-        borderRadius: tok('chip-remove-radius'),
-        background: bg,
-        boxShadow: border ? `inset 0 0 0 ${tok('chip-remove-border-width')} ${border}` : undefined,
-        color: fg,
-        ...textStyle('font-label-14-500'),
+        maxWidth: '100%',
+        gap: tok('chip-select-space-gap'),
+        padding: `${tok('chip-select-space-padding-y')} ${tok('chip-select-space-padding-x')}`,
+        borderRadius: tok('chip-select-radius'),
+        background: tok(BG[look]),
+        color: tokState('chip-select-color-fg', look),
+        ...textStyle('font-label-14-400'),
         whiteSpace: 'nowrap',
         cursor: off ? 'not-allowed' : 'pointer',
-        transition: motion('state', 'background-color', 'color', 'box-shadow'),
+        WebkitTapHighlightColor: 'transparent',
+        transition: motion('state', 'background-color', 'color'),
         ...style,
       }}
     >
-      <button
-        type="button"
-        aria-pressed={on}
-        disabled={off}
-        {...it.focus}
-        onClick={() => {
-          const next: RemoveChipSelection = on ? 'unselected' : 'selected';
-          if (selection === undefined) setInner(next);
-          onSelectionChange?.(next);
-        }}
-        style={{ ...bare, gap: tok('chip-remove-space-gap'), alignSelf: 'stretch', cursor: 'inherit' }}
-      >
-        {showLeadingIcon ? (
-          <span data-part="IconSlot" style={{ display: 'flex' }}>
-            <Icon name={leadingIcon} size={tok('chip-remove-icon-size')} />
-          </span>
-        ) : null}
-        <span data-part="label">{label}</span>
-        {showCount ? <span data-part="_Item/RemoveChip/Count" style={{ ...textStyle('font-label-14-600'), fontVariantNumeric: 'tabular-nums', color: countFg, transition: motion('state', 'color') }}>{count}</span> : null}
-      </button>
-      <span ref={clear} data-part="_Item/RemoveChip/Remove" style={{ display: 'flex' }}>
-        {!on ? (
-        <Button type="iconPlain" size="medium" icon="line/close" label={removeLabel ?? `${label} 지우기`} disabled={off} onClick={onRemove} state={look === 'pressed' ? 'pressed' : undefined} style={before ? { color: before } : undefined} />
-      ) : (
-        <button
-          type="button"
-          aria-label={removeLabel ?? `${label} 지우기`}
-          disabled={off}
-          {...rm.pointer}
-          {...rm.focus}
-          onClick={onRemove}
-          style={{ ...bare, position: 'relative', color: before ?? clearFg, background: tok('chip-remove-clear-button-color-bg-default'), cursor: 'inherit', transition: motion('state', 'color') }}
-        >
-          <Icon name="line/close" size={tok('chip-remove-icon-size')} />
-          {rm.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
-        </button>
-        )}
+      {/* Figma 라벨은 한 줄(넘치면 말줄임) */}
+      <span data-part="label" style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        {label}
       </span>
-      {showFocus || it.focusVisible ? <FocusRing radius={tok('chip-remove-focus-ring-radius')} /> : null}
+      <Button
+        data-part="removeButton"
+        type="iconPlain"
+        size="small"
+        icon="line/close"
+        label={removeLabel ?? `${label} 지우기`}
+        disabled={off}
+        // 칩 hover · pressed를 × 버튼도 따라간다 (칩이 default면 버튼 스스로의 hover · pressed)
+        state={look === 'default' ? undefined : look}
+        showFocus={showFocus}
+        onClick={() => onRemove?.()}
+      />
     </span>
   );
 });
 
 /** 포털 미리보기 · 예시의 기본 글 */
-RemoveChip.meta = { texts: { label: 'Text', count: '00' }, icons: { leadingIcon: 'filled/won' } };
+RemoveChip.meta = { texts: { label: 'Label' } };

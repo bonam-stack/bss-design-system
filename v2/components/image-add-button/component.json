@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "key": "image-add-button",
+  "name": "ImageAddButton",
+  "description": "눌러서 이미지를 선택하는 추가 버튼입니다(144×108). 칸 전체가 버튼이라 state(default · hover · pressed · disabled)와 showFocus(포커스 링, disabled 포함)를 씁니다. label로 문구를 바꿉니다. 첨부한 이미지는 ImageUploadItem으로 옆에 나란히 보여 줍니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "21625:635",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=21625-635",
+    "page": {
+      "nodeId": "19365:2",
+      "name": "    ❖ File Upload                                                   📌 (수정) ✅"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "87d8c3470755be5abd5320e06d8a2bde2af2b45f",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-30"
+  },
+  "props": [
+    {
+      "name": "label",
+      "figmaName": "label#21625:0",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "showFocus",
+      "figmaName": "showFocus#21625:5",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "state",
+      "figmaName": "state",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "21625:603",
+      "key": "63b2494aed09e2c6e89e45f525ea437b6ef8f41b",
+      "props": {
+        "state": "default"
+      },
+      "size": [
+        144,
+        108
+      ]
+    },
+    {
+      "nodeId": "21625:611",
+      "key": "ab17516b81aaac5ac0cf58554d548bce450f07f2",
+      "props": {
+        "state": "hover"
+      },
+      "size": [
+        144,
+        108
+      ]
+    },
+    {
+      "nodeId": "21625:619",
+      "key": "984a13f2f1ffc35e3aa7c7d1e10b7c32efda506e",
+      "props": {
+        "state": "pressed"
+      },
+      "size": [
+        144,
+        108
+      ]
+    },
+    {
+      "nodeId": "21625:627",
+      "key": "4bcb056c97f7233ad7c8599e0479b13ff9994712",
+      "props": {
+        "state": "disabled"
+      },
+      "size": [
+        144,
+        108
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "color/gray/100",
+      "css": "--color-gray-100",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#E8ECEF",
+      "key": "6f86dda207b2b4c297e40d8ec82198b2e5b9a6ac"
+    },
+    {
+      "figma": "color/gray/300",
+      "css": "--color-gray-300",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "key": "486fa84e3dea7a001f1b810e87977d22fa434a2f"
+    },
+    {
+      "figma": "color/gray/400",
+      "css": "--color-gray-400",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "key": "7f35d29a344e381a91e70abc4371e29e20c3126e"
+    },
+    {
+      "figma": "color/gray/50",
+      "css": "--color-gray-50",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#F8F9FB",
+      "key": "dbf05133d3a4d242ae49e7b2d053e2dc5223ad32"
+    },
+    {
+      "figma": "color/gray/600",
+      "css": "--color-gray-600",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#697582",
+      "key": "088d542b4dfd55ad8116685cd5b3ca49ae52e6e5"
+    },
+    {
+      "figma": "color/white",
+      "css": "--color-white",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "key": "bb8e59d2adada7690ae12da4c2baa3466841186a"
+    },
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "font/label/16/400/family",
+      "css": "--font-label-16-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "3fdfdf6e72d628bf3e7f32e827712da5c9dedf5c"
+    },
+    {
+      "figma": "font/label/16/400/letterSpacing",
+      "css": "--font-label-16-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "e5d4f458817071aba6d52ae3f00ccc320a03b6e6"
+    },
+    {
+      "figma": "font/label/16/400/lineHeight",
+      "css": "--font-label-16-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "994ff74dcca195e92c36e124056d8bb9e9b2300f"
+    },
+    {
+      "figma": "font/label/16/400/size",
+      "css": "--font-label-16-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/size/16",
+      "key": "06c73d54a6fb66b39163dfa976883f1981fc52bd"
+    },
+    {
+      "figma": "font/label/16/400/weight",
+      "css": "--font-label-16-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "2e66f4e0971f2f0d93f23d7f30a1361127b857b5"
+    },
+    {
+      "figma": "size/spotIcon/small",
+      "css": "--size-spot-icon-small",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 28,
+      "alias": "size/28",
+      "key": "6bd91b9a52d06969cbcde9f90d9c45403b82495c"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/16/400",
+      "type": "TEXT",
+      "key": "4b75d473921b95cbe9b2b066755b47a227a800fa",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

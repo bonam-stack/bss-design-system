@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "key": "remove-chip-group",
+  "name": "RemoveChipGroup",
+  "description": "RemoveChip을 가로로 나란히 놓는 묶음입니다. 선택한 값 여러 개를 표시할 때 씁니다. Item1~20(기본 3개 표시)에 RemoveChip을 두고, 칩 사이 간격은 chip/select/group/space/gap(8)에 연결합니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "18884:2924",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=18884-2924",
+    "page": {
+      "nodeId": "2473:38383",
+      "name": "    ❖ Chip                                                               📌 (수정) ✅"
+    },
+    "type": "COMPONENT",
+    "componentKey": "e0d160fe53e12b47b2ae09098d81db9f7a4b0fba",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-30"
+  },
+  "props": [],
+  "variants": [
+    {
+      "nodeId": "18884:2924",
+      "key": "e0d160fe53e12b47b2ae09098d81db9f7a4b0fba",
+      "props": {},
+      "size": [
+        220,
+        28
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "button/iconOnly/plain/color/bg/default",
+      "css": "--button-icon-only-plain-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "225962830811925a112fb4ba0092ebc550019ba9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "button/iconOnly/small/icon/size",
+      "css": "--button-icon-only-small-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "size/icon/small",
+      "key": "69bacd94eb0ca68447b02fb0d88fa870972eeffa"
+    },
+    {
+      "figma": "chip/select/color/bg/default",
+      "css": "--chip-select-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#F1F3F5",
+      "alias": "color/bg/neutral/muted",
+      "key": "46216a5f634938ff935e656811293f1c40e64a00"
+    },
+    {
+      "figma": "chip/select/color/fg/default",
+      "css": "--chip-select-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "0ee425bab82465373d8222b52a718a187bfc9fa9"
+    },
+    {
+      "figma": "chip/select/group/space/gap",
+      "css": "--chip-select-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "7ca403f05a056079098b8600c47b2a29231551a6"
+    },
+    {
+      "figma": "chip/select/radius",
+      "css": "--chip-select-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "756895af6345acc3b2a2bf251891a67e61fd8bb3"
+    },
+    {
+      "figma": "chip/select/space/gap",
+      "css": "--chip-select-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "34f82523dc57dc64c351872c3750a5209a8ed691"
+    },
+    {
+      "figma": "chip/select/space/paddingX",
+      "css": "--chip-select-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 8,
+      "alias": "space/8",
+      "key": "fb443fd842e653b5cda5d7893914a074c16065f9"
+    },
+    {
+      "figma": "chip/select/space/paddingY",
+      "css": "--chip-select-space-padding-y",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "6d91fd2d8c533b4671df0969434eae16164fe4d4"
+    },
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
+    },
+    {
+      "figma": "font/label/14/400/family",
+      "css": "--font-label-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "b30934f3d0ff782e7ca13aea9499784749ff6b2d"
+    },
+    {
+      "figma": "font/label/14/400/letterSpacing",
+      "css": "--font-label-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "23e42b7836c1ea32d73aa88382950ba0dee595eb"
+    },
+    {
+      "figma": "font/label/14/400/lineHeight",
+      "css": "--font-label-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "114c23fcb16b09f1469b04d62405f2f302bf5270"
+    },
+    {
+      "figma": "font/label/14/400/size",
+      "css": "--font-label-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "025db52e6e43ba4afe5fdca5aeecf47e8dd73d64"
+    },
+    {
+      "figma": "font/label/14/400/weight",
+      "css": "--font-label-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/400",
+      "type": "TEXT",
+      "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

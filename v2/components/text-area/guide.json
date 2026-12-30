@@ -99,11 +99,11 @@
         "desc": "마우스 커서가 Container 위에 올라간 상태입니다."
       },
       {
-        "name": "Focus",
+        "name": "Typing",
         "props": {
-          "state": "focus"
+          "state": "typing"
         },
-        "desc": "값을 입력하고 있는 상태입니다. 커서를 표시합니다."
+        "desc": "값을 입력하고 있는 상태입니다(포커스). 커서를 표시합니다."
       },
       {
         "name": "Focus Visible",
@@ -238,7 +238,7 @@
         },
         {
           "text": "숫자를 일정 단위로 늘리거나 줄일 때",
-          "alt": "Stepper"
+          "alt": "NumberField"
         },
         {
           "text": "조회 팝업에서 값을 찾아 넣을 때",
@@ -327,12 +327,12 @@
       },
       {
         "name": "State Priority · 배경",
-        "desc": "배경은 필드의 성격을 유지해, 어떤 값을 넣어야 하는 필드인지 알 수 있게 합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준입니다. Hover이면 같은 스타일의 한 단계 진한 바탕을 사용하고, Focus·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕(color/bg/neutral/muted)으로 바뀌며, Attention만 예외로 진한 강조 바탕(color/bg/attention/strong)을 사용합니다. Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
+        "desc": "배경은 필드의 성격을 유지해, 어떤 값을 넣어야 하는 필드인지 알 수 있게 합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준입니다. Hover이면 같은 스타일의 한 단계 진한 바탕을 사용하고, Typing(입력 중)·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕(color/bg/neutral/muted)으로 바뀌며, Attention만 예외로 진한 강조 바탕(color/bg/attention/strong)을 사용합니다. Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
         "from": "Guideline · Field Rules › States › State Priority"
       },
       {
         "name": "State Priority · 테두리",
-        "desc": "테두리는 지금 일어난 상태를 우선해, 지금 확인하거나 고쳐야 할 것을 알 수 있게 합니다. Error가 있으면 오류 테두리(color/border/danger/strong)가 다른 상태보다 우선합니다. Error가 없으면 Focus는 입력 중 테두리(color/border/neutral/focus)를, Default·Hover는 필드 스타일의 테두리를 사용합니다. ReadOnly·Disabled이면 각 상태의 테두리를 사용하고 Error를 표시하지 않습니다.",
+        "desc": "테두리는 지금 일어난 상태를 우선해, 지금 확인하거나 고쳐야 할 것을 알 수 있게 합니다. Error가 있으면 오류 테두리(color/border/danger/strong)가 다른 상태보다 우선합니다. Error가 없으면 Typing(입력 중)은 입력 중 테두리(color/border/neutral/focus)를, Default·Hover는 필드 스타일의 테두리를 사용합니다. ReadOnly·Disabled이면 각 상태의 테두리를 사용하고 Error를 표시하지 않습니다.",
         "from": "Guideline · Field Rules › States › State Priority"
       },
       {
@@ -347,12 +347,12 @@
       },
       {
         "name": "State Priority · Focus Ring",
-        "desc": "Disabled를 포함한 모든 상태 위에 겹쳐 표시합니다. 입력 중 테두리(Focus)와는 별개입니다.",
+        "desc": "Disabled를 포함한 모든 상태 위에 겹쳐 표시합니다. 입력 중 테두리(Typing)와는 별개입니다.",
         "from": "Guideline · Field Rules › States › State Priority"
       },
       {
         "name": "상태 조합",
-        "desc": "Required·Attention + Error는 바탕(필수·강조)을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Focus는 필수 배경에 입력 중 테두리, Required + Filled는 필수 배경과 필수 테두리를 유지합니다. Required + ReadOnly는 필수 배경을 해제하고 읽기 전용 배경·테두리를, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 씁니다. Required·Attention + Disabled는 비활성 배경과 비활성 테두리(color/border/neutral/disabled)입니다.",
+        "desc": "Required·Attention + Error는 바탕(필수·강조)을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Typing은 필수 배경에 입력 중 테두리, Required + Filled는 필수 배경과 필수 테두리를 유지합니다. Required + ReadOnly는 필수 배경을 해제하고 읽기 전용 배경·테두리를, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 씁니다. Required·Attention + Disabled는 비활성 배경과 비활성 테두리(color/border/neutral/disabled)입니다.",
         "from": "Guideline · Field Rules › States › State Combination Examples"
       },
       {
@@ -487,7 +487,7 @@
     ]
   },
   "notes": [
-    "가이드의 Value › Filled는 컴포넌트 속성 state=entered, Validation › Error는 invalid=true, Modified는 importance=attention(값 입력 상태)에 해당합니다.",
+    "가이드의 Focus(입력 중)는 컴포넌트 속성 state=typing, Value › Filled는 컴포넌트 속성 state=entered, Validation › Error는 invalid=true, Modified는 importance=attention(값 입력 상태)에 해당합니다.",
     "Text Area는 Clear Button이 없습니다(Clear Button은 Text Field·Search Field에만 있습니다)."
   ]
 }

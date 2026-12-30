@@ -14,7 +14,8 @@
     "title": "Anatomy (구성)",
     "lead": "Chip을 이루는 필수/선택 요소의 구조를 말합니다.",
     "example": {
-      "size": "large",
+      "type": "count",
+      "size": "medium",
       "selection": "selected",
       "state": "default",
       "showFocus": true
@@ -34,6 +35,12 @@
       },
       {
         "n": 3,
+        "name": "Count (Optional)",
+        "layer": "Item/FilterChip/Count",
+        "desc": "Label 뒤에 그 조건의 건수를 표시하는 숫자입니다. type을 count로 두면 표시하며, Medium에만 있습니다. 선택되면 브랜드 색, 선택 안 되면 기본 글자색이고 Disabled이면 연한 색입니다."
+      },
+      {
+        "n": 4,
         "name": "Focus Ring (Optional)",
         "layer": "focusRing",
         "desc": "키보드로 포커스를 이동했을 때 Chip 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
@@ -114,6 +121,30 @@
     "title": "Variants (변형)",
     "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
     "groups": [
+      {
+        "title": "Type",
+        "lead": "Label만 표시할지, Label 뒤에 건수를 함께 표시할지 구분합니다. 건수는 Medium에만 있습니다.",
+        "rows": [
+          {
+            "name": "Basic",
+            "props": {
+              "type": "basic",
+              "size": "medium",
+              "selection": "selected"
+            },
+            "desc": "Label만 표시하는 기본 형태입니다."
+          },
+          {
+            "name": "Count",
+            "props": {
+              "type": "count",
+              "size": "medium",
+              "selection": "selected"
+            },
+            "desc": "Label 뒤에 그 조건의 건수를 함께 표시합니다. 숫자는 Label과 같은 글자 스타일이며, 선택 여부에 따라 색이 바뀝니다."
+          }
+        ]
+      },
       {
         "title": "Size",
         "lead": "Chip을 크기별로 구분합니다.",

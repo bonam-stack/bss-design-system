@@ -1,5 +1,6 @@
-// Stepper: 숫자 입력. 가운데 숫자 칸에 직접 입력하거나 −/+ 버튼(또는 ↑/↓ 키)으로 step만큼 줄이고 늘린다. 실제 <input inputMode="numeric">.
-// Figma: BSS_DS_Library_Component_v2.0.1 ❖ Stepper › Stepper (7896:1164) · importance 3 × state 5 × invalid 2 × size 3, showLabel · showHelperText · showFocus
+// NumberField: 숫자 입력. 가운데 숫자 칸에 직접 입력하거나 −/+ 버튼(또는 ↑/↓ 키)으로 step만큼 줄이고 늘린다. 실제 <input inputMode="numeric">.
+// Figma: BSS DS Library ❖ Number Field › NumberField (7896:1164, 예전 이름 Stepper) · importance 3 × state 5 × invalid 2 × size 3, showLabel · showHelperText · showFocus
+// 2026-12 갱신: 컴포넌트 이름 Stepper → NumberField, state focus → typing (토큰 이름은 그대로 stepper-* · field-*-focus)
 // 토큰: DS 컴포넌트 명세 stepper (칸 stepper-*, 색 field-*, −/+ 버튼은 Button type=iconPlain), 숫자는 font-label-[크기]-400 + tabular-nums
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
@@ -8,9 +9,10 @@ import { Button } from './Button';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
 import type { FieldState, Importance } from '../field';
 
-export type StepperState = 'default' | 'hover' | 'focus' | 'readOnly' | 'disabled';
+/** Figma state. focus는 예전 이름(@deprecated, typing과 같은 모양) */
+export type NumberFieldState = 'default' | 'hover' | 'typing' | 'readOnly' | 'disabled' | 'focus';
 
-export interface StepperProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'> {
+export interface NumberFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'> {
   value?: number;
   defaultValue?: number;
   onChange?: (value: number) => void;
@@ -20,11 +22,12 @@ export interface StepperProps extends Omit<InputHTMLAttributes<HTMLInputElement>
   size?: 'large' | 'medium' | 'small';
   importance?: Importance;
   invalid?: boolean | 'true' | 'false';
-  /** 모양을 이 상태로 고정 (문서 예시용). 실제 화면에서는 비워 둔다 */
-  state?: StepperState;
+  /** 모양을 이 상태로 고정 (문서 예시용). 실제 화면에서는 비워 둔다. 'focus'는 @deprecated — 'typing'을 쓴다 */
+  state?: NumberFieldState;
   label?: string;
   showLabel?: boolean;
-  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma: required 변형은 Label › showRequired 켬) */
+  /** 라벨 필수 별표 (기본 끔). Figma 2026-12-30부터 required 변형도 Label › showRequired를 끈다:
+   *  필수는 칸 바탕과 입력 요소의 aria-required(importance=required이고 읽기 전용 · 비활성이 아닐 때 자동)로 알린다 */
   showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
@@ -55,7 +58,7 @@ function StepButton({ icon, label, size, off, onClick }: { icon: string; label: 
   );
 }
 
-export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, suffix = '', disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: StepperProps, ref) {
+export const NumberField = ds<HTMLInputElement, NumberFieldProps>(function NumberField({ value, defaultValue = 1, onChange, min = -Infinity, max = Infinity, step = 1, size = 'large', importance = 'none', invalid, state, label = 'Label', showLabel = false, showRequired, helperText = 'HelperText', showHelperText = false, showFocus = false, width, suffix = '', disabled, readOnly, id, className, style, onKeyDown, onBlur, ...input }: NumberFieldProps, ref) {
   const auto = useId();
   const fid = id ?? auto;
   const [inner, setInner] = useState(defaultValue);
@@ -71,7 +74,9 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
   const it = useInteraction({ onFocus: input.onFocus }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
   const off = disabled || state === 'disabled';
   const ro = readOnly || state === 'readOnly';
-  const look = fieldLook({ state: state as FieldState | undefined, disabled: off, readOnly: ro, focused: it.focused, hover: it.hover, hasValue: true });
+  // 예전 이름 focus는 typing으로 (Figma 2026-12 이름 바꿈)
+  const fixed: FieldState | undefined = state === 'focus' ? 'typing' : state;
+  const look = fieldLook({ state: fixed, disabled: off, readOnly: ro, focused: it.focused, hover: it.hover, hasValue: true });
   const bad = bool(invalid);
   const c = fieldColors(look, importance, bad);
   const locked = off || ro;
@@ -92,7 +97,7 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
 
   return (
     <FieldFrame
-      showRequired={showRequired}
+      showRequired={showRequired ?? false}
       name="stepper"
       id={fid}
       width={width ?? 'auto'}
@@ -141,7 +146,7 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
             aria-valuemin={Number.isFinite(min) ? min : undefined}
             aria-valuemax={Number.isFinite(max) ? max : undefined}
             aria-invalid={c.error || undefined}
-            aria-required={importance === 'required' || undefined}
+            aria-required={input['aria-required'] ?? (importance === 'required' && !locked ? true : undefined)}
             aria-describedby={showHelperText ? `${fid}-help` : undefined}
             value={text}
             disabled={off}
@@ -174,4 +179,4 @@ export const Stepper = ds<HTMLInputElement, StepperProps>(function Stepper({ val
 });
 
 /** 포털 미리보기 · 예시의 기본 글 */
-Stepper.meta = { texts: { label: 'Label', helperText: 'HelperText' } };
+NumberField.meta = { texts: { label: 'Label', helperText: 'HelperText' } };

@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "checkbox",
   "name": "Checkbox",
-  "description": "켜고 끄는 선택 또는 여러 항목 중 여러 개를 고릅니다. size 2종(large·medium) × selection 3종(unchecked·checked·indeterminate) × state 4종. indeterminate는 하위 항목이 일부만 선택된 상태입니다. showLabel·label로 라벨을, showFocus로 포커스 링을 표시하며 showFocus는 disabled를 포함한 모든 상태에서 사용합니다. 색상·치수는 selectionControl/*·checkbox/* 배리어블에 연결합니다(포커스 링은 focusRing/*).",
+  "description": "켜고 끄는 선택 또는 여러 항목 중 여러 개를 고릅니다. size 2종(large·medium) × selection 3종(unchecked·checked·indeterminate) × state 4종. indeterminate는 하위 항목이 일부만 선택된 상태입니다. showLabel·label로 라벨을, showFocus로 포커스 링을 표시하며 showFocus는 disabled를 포함한 모든 상태에서 사용합니다. 색상·치수는 selectionControl/*·checkbox/* 배리어블에 연결합니다(포커스 링은 focusRing/*). showTrailingAction(기본 끔)을 켜면 라벨 바로 뒤에 아이콘 버튼(actionButton, Button iconPlain · base, 기본 Icon/OutlinedSidePanel)을 둡니다(예: 약관 상세보기). 버튼 크기는 large 20 · medium 16이고, 체크박스가 disabled면 버튼도 disabled입니다. 아이콘은 actionButton 안의 IconSlot에서 바꿉니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "2778:16890",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=2778-16890",
     "page": {
       "nodeId": "2064:17255",
-      "name": "    ❖ Checkbox "
+      "name": "    ❖ Checkbox                                                        📌 (수정 ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "5e47f51f9e3c55d7fe705e80a628ea77b2f9317a",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -34,6 +34,12 @@
       "figmaName": "label#4199:402",
       "type": "text",
       "default": "Label"
+    },
+    {
+      "name": "showTrailingAction",
+      "figmaName": "showTrailingAction#20725:0",
+      "type": "boolean",
+      "default": false
     },
     {
       "name": "selection",
@@ -385,6 +391,51 @@
   ],
   "tokens": [
     {
+      "figma": "button/iconOnly/large/icon/size",
+      "css": "--button-icon-only-large-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/icon/large",
+      "key": "0bebbcb27a9010b6469edd83fd44d7736f480e22"
+    },
+    {
+      "figma": "button/iconOnly/medium/icon/size",
+      "css": "--button-icon-only-medium-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/icon/medium",
+      "key": "39af07499f1e246dbaab0b1889ea5ee656bac590"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/bg/default",
+      "css": "--button-icon-only-plain-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "225962830811925a112fb4ba0092ebc550019ba9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/disabled",
+      "css": "--button-icon-only-plain-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/fg/neutral/disabled",
+      "key": "387de40e6d88a5bcebd7c1b6f05c6e257df032a6"
+    },
+    {
       "figma": "checkbox/borderWidth",
       "css": "--checkbox-border-width",
       "collection": "Component",
@@ -545,6 +596,15 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/label/14/400/family",

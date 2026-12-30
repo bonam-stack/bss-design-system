@@ -2,33 +2,21 @@
   "schemaVersion": 2,
   "key": "radio-group",
   "name": "RadioGroup",
-  "description": "Radio를 가로로 배치하는 묶음입니다. size 2종(large·medium). content 슬롯에 Radio를 넣고, 항목 간격은 radio/group/space/gap(12)에 연결합니다. showLabel(기본 끔)을 켜면 위에 라벨(Label, emphasis=subtle)을 표시합니다(TextField와 같은 방식). 라벨–라디오 간격은 large 12(space/12) · medium 8(space/8)입니다.",
+  "description": "Radio를 가로로 배치하는 묶음입니다. size 2종(large·medium). Item1~20(기본 3개 표시)에 Radio를 두고, 항목 간격은 radio/group/space/gap(12)에 연결합니다. showLabel(기본 끔)을 켜면 위에 라벨(Label, emphasis=subtle)을 표시합니다(TextField와 같은 방식). 라벨–라디오 간격은 large 12(space/12) · medium 8(space/8)입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "4971:31723",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=4971-31723",
     "page": {
       "nodeId": "2064:17256",
-      "name": "    ❖ Radio "
+      "name": "    ❖ Radio                                                               📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "9d95daa66589ba56101684a7a17724cfe7eba929",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
-    {
-      "name": "content",
-      "figmaName": "content#2810:17",
-      "type": "slot",
-      "default": null,
-      "preferredValues": [
-        {
-          "type": "COMPONENT_SET",
-          "key": "537ae389cd6fdbf0b28c63296738ed42a59e7158"
-        }
-      ]
-    },
     {
       "name": "showLabel",
       "figmaName": "showLabel#19232:391",
@@ -71,15 +59,6 @@
     }
   ],
   "tokens": [
-    {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
-    },
     {
       "figma": "fieldLabel/icon/size",
       "css": "--field-label-icon-size",

@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "search-field",
   "name": "SearchField",
-  "description": "검색어를 직접 입력하는 단독형 검색 필드입니다. 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 입력 글자는 _Item/SearchField/InputText를 씁니다. 앞 검색 버튼(searchButton)과 지우기 버튼(clearButton)은 Button(type=iconPlain, base) 인스턴스로 button/iconOnly/plain/* 색과 버튼 아이콘 크기(large·medium 필드 16, small 14)를 쓰고, 필드가 readOnly·disabled이면 disabled 모양입니다. state: default 기본, hover :hover, focus :focus-within, entered 값 입력 완료(포커스 없음, 값 있음), readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·focus는 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. 필드 폭은 화면에 놓을 때 정하며 최소 120(contentRow 최소 200)입니다. 검색어는 그 폭을 넘겨 입력할 수 없어 넘침·말줄임 처리가 없습니다(피그마 샘플은 입력 글자에 맞춰 넓어집니다). showLabel은 라벨, showHelperText는 도움말, showSearchButton은 검색 버튼, showClear는 지우기 버튼, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 searchField/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 searchField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 searchField-*·field-*입니다. showTrailingButton을 켜면 입력 상자 뒤에 버튼(trailingButton, Button square · primary, 기본 문구 '검색', 간격 space/8)을 둡니다(주소 검색 등). 버튼 size는 필드 size와 같고, 필드가 disabled면 버튼도 disabled입니다. 문구 · appearance는 trailingButton에서 바꿉니다. 오류 테두리 · 포커스 링 · 도움말은 입력 상자 폭 기준입니다.",
+  "description": "검색어를 직접 입력하는 검색 필드입니다. 라벨·입력 상자·도움말을 묶은 필드에 대응하며, 입력 글자는 Item/SearchField/InputText를 씁니다. actionType: none 앞 검색 아이콘형(기본), icon 입력 상자 오른쪽에 아이콘 조회 버튼, round 입력 상자 오른쪽에 문구 조회 버튼(예: 주소검색). icon·round에는 앞 검색 아이콘이 없습니다. 앞 검색 아이콘(leadingIcon)은 IconSlot(Icon/OutlinedSearch, large·medium 16 · small 14)이며 누르지 않는 표시용입니다. 색은 color/fg/neutral/strong/default, 필드가 readOnly·disabled이면 color/fg/neutral/disabled입니다. 조회 버튼(actionButton)은 icon이면 Button(type=icon, base, 돋보기), round면 Button(type=round, base) 인스턴스이고 문구는 actionButton의 label에서 바꿉니다. 버튼 size는 필드 size와 같고, 필드가 hover·typing이어도 버튼은 default, 필드가 readOnly·disabled이면 버튼도 disabled입니다. 입력 상자와 버튼 간격은 space/8이며, 오류 테두리·포커스 링·도움말은 입력 상자 폭 기준입니다. 지우기 버튼(clearButton)은 Button(type=iconPlain, base)으로 typing·entered에 표시합니다. state: default 기본, hover :hover, typing 입력 중(:focus-within), entered 값 입력 완료(포커스 없음, 값 있음), readOnly readonly, disabled disabled. importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover·typing은 바탕은 그 상태 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. 필드 폭은 화면에 놓을 때 정하며 최소 120(contentRow 최소 200)입니다. 검색어는 그 폭을 넘겨 입력할 수 없어 넘침·말줄임 처리가 없습니다(피그마 샘플은 입력 글자에 맞춰 넓어집니다). showLabel은 라벨, showHelperText는 도움말, showLeadingIcon은 앞 검색 아이콘(none에서만), showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 searchField/*, 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 searchField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 searchField-*·field-*입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "5168:15712",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=5168-15712",
     "page": {
-      "nodeId": "2564:40901",
-      "name": "    ❖ Text Fields"
+      "nodeId": "20351:4807",
+      "name": "    ❖ Search Field                                                    📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "2ca555cabe5f7099bc0d22ac4413bebdb9325c5d",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -30,14 +30,8 @@
       "default": false
     },
     {
-      "name": "showClear",
-      "figmaName": "showClear#12329:0",
-      "type": "boolean",
-      "default": true
-    },
-    {
-      "name": "showSearchButton",
-      "figmaName": "showSearchButton#12329:28",
+      "name": "showLeadingIcon",
+      "figmaName": "showLeadingIcon#12329:28",
       "type": "boolean",
       "default": true
     },
@@ -48,10 +42,15 @@
       "default": false
     },
     {
-      "name": "showTrailingButton",
-      "figmaName": "showTrailingButton#19232:282",
-      "type": "boolean",
-      "default": false
+      "name": "actionType",
+      "figmaName": "actionType",
+      "type": "variant",
+      "default": "none",
+      "options": [
+        "none",
+        "icon",
+        "round"
+      ]
     },
     {
       "name": "importance",
@@ -72,7 +71,7 @@
       "options": [
         "default",
         "hover",
-        "focus",
+        "typing",
         "entered",
         "readOnly",
         "disabled"
@@ -105,6 +104,7 @@
       "nodeId": "5168:15713",
       "key": "b50936a56852df7d2ff43743723e8c3813862609",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -119,6 +119,7 @@
       "nodeId": "5168:15725",
       "key": "153df19e38d4d6b80e3b00f13e4318ad3f17eded",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -133,6 +134,7 @@
       "nodeId": "5168:15737",
       "key": "6ac845e7a4139867cd2a885a717c5399db1d539e",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -144,9 +146,100 @@
       ]
     },
     {
+      "nodeId": "20519:1550",
+      "key": "9e995740826f99cef2b4a584f995fab67d6688bc",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1572",
+      "key": "99359c4d484e5b985284df2c9a66b75c04f6c31b",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1593",
+      "key": "a85cb768b08a53de508674cde047b4184a8897f5",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3849",
+      "key": "f8b467f288210ce10b4c876f28d139b727b73016",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3868",
+      "key": "935ee37b8e781a6bffbb6d5ded78d34c68831cee",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3887",
+      "key": "5015b9d4fb08147d5f078ab7b9b988754809d6dc",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
       "nodeId": "5168:15719",
       "key": "4b2729360d5eb5ec7c2622dc3b4545cc74057445",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -161,6 +254,7 @@
       "nodeId": "5168:15731",
       "key": "601a55f63c0bfa4b9f75a110a88b271bba441342",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -175,6 +269,7 @@
       "nodeId": "5168:15743",
       "key": "2137413fcb7d9a3a0d34a22184bfbf1f2623fd9e",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -186,11 +281,102 @@
       ]
     },
     {
+      "nodeId": "20519:1614",
+      "key": "8520f8a7ca10f6f6757b76be64f074a5f54d7e5e",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1633",
+      "key": "eb24db63ff69324700b6ddc7c8e1e1d4d49beb11",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1652",
+      "key": "1e4ae124e3a8a47fa77033e968d46d9f0a08666a",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3906",
+      "key": "19a14ca582157a82c9ca6c46265b31c812d9f16d",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3925",
+      "key": "78564eb4abb699b6f43a4430932198d4a43842f3",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3944",
+      "key": "92084875968e0d8a8149a314c8246dc2c417a5b6",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
       "nodeId": "5168:15826",
       "key": "3278dbe6babd0e3c34cfddcddf021fbca90e5cc3",
       "props": {
+        "actionType": "none",
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
@@ -203,8 +389,9 @@
       "nodeId": "5168:15749",
       "key": "8f02b54af0070da5ccc5c03e400802ee7da61981",
       "props": {
+        "actionType": "none",
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
@@ -217,8 +404,9 @@
       "nodeId": "5168:15834",
       "key": "de6f9d3a8147babe8894a7dbeee6513452cd34bd",
       "props": {
+        "actionType": "none",
         "importance": "none",
-        "state": "focus",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
@@ -228,1136 +416,92 @@
       ]
     },
     {
-      "nodeId": "12330:9184",
-      "key": "dfdf59be601af00066c9e8ddda2c7aac44971aa6",
+      "nodeId": "20519:1671",
+      "key": "81c28eee830829f0b16e8282205cabb5ba9dcb03",
       "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:9225",
-      "key": "2fb247a2131388fe4f6f0796140f0f05ff927e8c",
-      "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:9266",
-      "key": "838eb5037e95c0dde5ddf12a2906941e027a3fe0",
-      "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:9061",
-      "key": "5b64f89c0dfa4a74b40c0dce40f6ab196753f030",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:9102",
-      "key": "dae80a277c6912959d6271fd66bc144ce47270b4",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:9143",
-      "key": "96dfaacae914f4e99cceae67499cbc572dd21304",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8920",
-      "key": "616a31e809c37be743f5e0d67a67f54feba99408",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8967",
-      "key": "f75aa0da3fa48ec17e504ee5b76dd60d12f2d808",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:9014",
-      "key": "9545a848f0fcef1ff25c66eeb76404db6e2f87de",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8797",
-      "key": "869f88903c7147df2abcd1ec2851331d9bb703e3",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8838",
-      "key": "2c1ff3777b3a49c45af83c3df58c232edb584639",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8879",
-      "key": "b6bb27b18815b2f9d4c481e6051fe5fd29752bff",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8674",
-      "key": "9faf1c0f1e110754889da2632db05b556b8ab6c1",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8715",
-      "key": "2e2507a3940326598f7daf96ef0f3f6c619e3e2f",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8756",
-      "key": "48fe4b64eb6bf556fc315069d754da696a83388e",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8551",
-      "key": "12fb16a3c76f100c7dc20f98b89bc23655cf0ffa",
-      "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8592",
-      "key": "4620d8014b9d38d8a90a44798be6b6ebbc97c5c5",
-      "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8633",
-      "key": "7f0955fa70d7648f739673aa286e2d1360baef19",
-      "props": {
-        "importance": "required",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8428",
-      "key": "c3918fc6fd8f635ba97fbf2c45d0a3d12fa6a6d4",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8469",
-      "key": "db6397b2e0b1dc0157e6d7f3239d0a644c10f017",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8510",
-      "key": "6dd5e60f4148125bd9db18787873cdbee9693fc9",
-      "props": {
-        "importance": "required",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8287",
-      "key": "66cfbb1d4e602d02975bdc7eec416c3c27c74e34",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8334",
-      "key": "4dcce0ff4ffd189fd8bc489094852fa00a9c8739",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8381",
-      "key": "730f875ecc95c4d6bb2bb603bf19d525200912e3",
-      "props": {
-        "importance": "required",
-        "state": "focus",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8164",
-      "key": "1a628d006b3ac78be088ba47deb2ac4c2935e5b2",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8205",
-      "key": "f07e7deaaa3d54ffb731e5af9fc2174d9ae84b02",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8246",
-      "key": "b7dbd547a4b6b574c2f861091b40d51239c60568",
-      "props": {
-        "importance": "required",
-        "state": "hover",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "5168:15866",
-      "key": "c6dced8fa78fd2543b62eaad528d29e460bf59d5",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "5168:15872",
-      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "5168:15878",
-      "key": "64df3623dccfb8273bf0517fbea41cdec6e40724",
-      "props": {
-        "importance": "required",
-        "state": "default",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:8041",
-      "key": "3be7275c118d7fa608fb05b17679b73059682e2b",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:8082",
-      "key": "6458c59d14f9c7f16071921789b33695768d509c",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8123",
-      "key": "5792bd2f652141e90c2581a93925d15e9269f2e5",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7918",
-      "key": "6ddee6e0a482dc45bb8477cabe7981648591281d",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7959",
-      "key": "f287c70747692c8a477d29a199b1d865e5bff908",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:8000",
-      "key": "f0ea079a6560d59aafdc781e47131e78c7645cda",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7777",
-      "key": "bd0b6e4a86de55930715fefac01f9386589a597a",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7824",
-      "key": "9a6cacf74e41ac2e5f77159ea3b0eee34ca968d4",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7871",
-      "key": "455890ffd78e50155e88020fd118cd65aa186b54",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7654",
-      "key": "a0b58e96a5217067e4480b644781c1c8f8532b49",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7695",
-      "key": "1b3b8e33d1c665b88b13452cf95b434ad83e92fc",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7736",
-      "key": "1cb124bf43b855fbebe5bb8a99e68edb64e91b80",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7531",
-      "key": "f6f6f16643e6ef6e57eccca101400d38564ac856",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7572",
-      "key": "88a766b0a09b3416a8c73dd0a651f88667e505c4",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7613",
-      "key": "980956f4f2ce1f2b77e9d8ba2c992dcb21fd0d36",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7408",
-      "key": "4207b8db06750fb600c6364b191e7d53e76ed4c0",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7449",
-      "key": "471321e00a45490ee2b4e46b45e1aba441c0c5c1",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7490",
-      "key": "99c675c6ab9e44c1f206e5f0f08974ae70a55e36",
-      "props": {
-        "importance": "attention",
-        "state": "disabled",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7285",
-      "key": "af66fcf5da9bbfd4292a35fb80f4ae83b850a05b",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7326",
-      "key": "c43e8e4c1f3a926fddaca308c4cbdd7abb567c0c",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7367",
-      "key": "c745444785ec91200fd589af5c457e8070e0a867",
-      "props": {
-        "importance": "attention",
-        "state": "readOnly",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7144",
-      "key": "553bd5ab5fad6b20643039f30f96e0060fb8ab58",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7191",
-      "key": "d0ed913e47936efe10d4dafa7a1286e381f674b9",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7238",
-      "key": "d2fb88099f9b88de2a8efb252370836cac68c0bf",
-      "props": {
-        "importance": "attention",
-        "state": "focus",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:7021",
-      "key": "54b931fe30c1db0dfd0fac2551598d23bd39c5c5",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:7062",
-      "key": "34f2efdfd57e98137bcdb9cd9714456019491331",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:7103",
-      "key": "cccceedda0e02694c89c58419f178ff7dcfff015",
-      "props": {
-        "importance": "attention",
-        "state": "hover",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "5168:15848",
-      "key": "e9191a260995785d072434529c1d3de259899ccc",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "false",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "5168:15854",
-      "key": "49ac82f861e9d8a793c088b8f8760e7f8c3346bf",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "false",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "5168:15860",
-      "key": "9c616876585bebdd6b8af7e55cd9a65b17468537",
-      "props": {
-        "importance": "attention",
-        "state": "default",
-        "invalid": "false",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:6898",
-      "key": "0c6a09a82bbe263619e3bf48072acc2a2ed593c2",
-      "props": {
+        "actionType": "icon",
         "importance": "none",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:6939",
-      "key": "2b25eaf2b3504711d17d77cb1876902702c8ac3b",
-      "props": {
-        "importance": "none",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:6980",
-      "key": "2fdb1a64c01a9ffa93e3f9c16796ccb2b0da7c30",
-      "props": {
-        "importance": "none",
-        "state": "disabled",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:6775",
-      "key": "330987fa1195a211cf2b0cd396c5b7f3a459ece5",
-      "props": {
-        "importance": "none",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:6816",
-      "key": "ae490818a02e12490f82a2e967ae3f849a8a2bdc",
-      "props": {
-        "importance": "none",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:6857",
-      "key": "ae6be6e49d5827022e8d11723d4d890861c4d5f1",
-      "props": {
-        "importance": "none",
-        "state": "readOnly",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "12330:6634",
-      "key": "4cbe0b1dd078b0b6a08fd0649e9f2c3dc46a5715",
-      "props": {
-        "importance": "none",
-        "state": "focus",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "12330:6681",
-      "key": "e4c176c754bde34b761092f87c410fff7876df27",
-      "props": {
-        "importance": "none",
-        "state": "focus",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "12330:6728",
-      "key": "e2dd8957f46ade30a6f80bd67032de4d57473043",
-      "props": {
-        "importance": "none",
-        "state": "focus",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "5168:15757",
-      "key": "2ea0584c64aef64e39fa5eb95d3492f79a81c578",
-      "props": {
-        "importance": "none",
-        "state": "hover",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "5168:15763",
-      "key": "007e12a78dae4ddf9f9c897987aa70eb0e992300",
-      "props": {
-        "importance": "none",
-        "state": "hover",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "5168:15769",
-      "key": "650b74d642cf91b6e6444ed34b076da8e65a5f04",
-      "props": {
-        "importance": "none",
-        "state": "hover",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "5168:15775",
-      "key": "3cf1bc1b49e3f89407878c4958a8834e1fd366cf",
-      "props": {
-        "importance": "none",
-        "state": "default",
-        "invalid": "true",
-        "size": "large"
-      },
-      "size": [
-        200,
-        40
-      ]
-    },
-    {
-      "nodeId": "5168:15782",
-      "key": "3563c3ad2e40cab235e9d5055b999a43d4f739ae",
-      "props": {
-        "importance": "none",
-        "state": "default",
-        "invalid": "true",
-        "size": "medium"
-      },
-      "size": [
-        200,
-        36
-      ]
-    },
-    {
-      "nodeId": "5168:15789",
-      "key": "65c7c4e5c9c79540b7eb79027af962e29813d4d9",
-      "props": {
-        "importance": "none",
-        "state": "default",
-        "invalid": "true",
-        "size": "small"
-      },
-      "size": [
-        200,
-        28
-      ]
-    },
-    {
-      "nodeId": "5168:15814",
-      "key": "1af12209960a1e02cf9b53290471837a5a8f8502",
-      "props": {
-        "importance": "none",
-        "state": "disabled",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        200,
+        248,
         40
       ]
     },
     {
-      "nodeId": "5168:15842",
-      "key": "b8ffcfa6fadbb0fa404799aa02ceb6ef439f52ea",
+      "nodeId": "20519:1697",
+      "key": "61bc041607916ee28f7c42e1fbc514487b9b00af",
       "props": {
+        "actionType": "icon",
         "importance": "none",
-        "state": "disabled",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        200,
+        244,
         36
       ]
     },
     {
-      "nodeId": "5168:15820",
-      "key": "b0eb46e5229ec1a7a4d73c66b827d09d407dcdcc",
+      "nodeId": "20519:1723",
+      "key": "917480aa3a5bafbc5f48efdd74901afb773d02e0",
       "props": {
+        "actionType": "icon",
         "importance": "none",
-        "state": "disabled",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        200,
+        236,
         28
       ]
     },
     {
-      "nodeId": "5168:15796",
-      "key": "ff649917c942a99e096ac3a2e90157f60d22d24a",
+      "nodeId": "20519:3963",
+      "key": "87c7b7f36374f92626ef04fa659dca73c2d53b1b",
       "props": {
+        "actionType": "round",
         "importance": "none",
-        "state": "readOnly",
+        "state": "typing",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        200,
+        286,
         40
       ]
     },
     {
-      "nodeId": "5168:15802",
-      "key": "97255b256b7d428991b3ab38ed42f7d99d3a3ab4",
+      "nodeId": "20519:3989",
+      "key": "06c83b8bcfcaa24fc707f4679f985be4af2d2746",
       "props": {
+        "actionType": "round",
         "importance": "none",
-        "state": "readOnly",
+        "state": "typing",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        200,
+        281,
         36
       ]
     },
     {
-      "nodeId": "5168:15808",
-      "key": "ae53b26d4d2f39605690960e8a65273cc7baea25",
+      "nodeId": "20519:4015",
+      "key": "b911abbe460de12f67fc6bfbdf98ba902636793c",
       "props": {
+        "actionType": "round",
         "importance": "none",
-        "state": "readOnly",
+        "state": "typing",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        200,
+        274,
         28
       ]
     },
@@ -1365,6 +509,7 @@
       "nodeId": "13855:697",
       "key": "29831a3509fdb59cf01e8f830c92e991544f0580",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "false",
@@ -1379,6 +524,7 @@
       "nodeId": "13855:714",
       "key": "1cd1289e8f190f45819fa78741078c8a927205f7",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "false",
@@ -1393,6 +539,7 @@
       "nodeId": "13855:728",
       "key": "649e80c824b45da73c2f95c43c88522da6ea5d0b",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "false",
@@ -1404,11 +551,372 @@
       ]
     },
     {
-      "nodeId": "13855:745",
-      "key": "1bb32999311b3fede6b309266e3b25bbe2d0612d",
+      "nodeId": "20519:3399",
+      "key": "bcae961f478fda0bde98fd952d5a68e1d619bf13",
       "props": {
-        "importance": "required",
+        "actionType": "icon",
+        "importance": "none",
         "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3424",
+      "key": "5a085a09c9adcb92172a1efa52e8b65ebb82d4d4",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3449",
+      "key": "52dee79149ad8d7ac5e59e71649340bd3063c987",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5685",
+      "key": "a5584c2cea237f13d46619bad6456c7b900779d5",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5710",
+      "key": "d9bbe014b83ac96932c297e72b9ee4344595879f",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5735",
+      "key": "832b210ede966d5260682bf71e650989bbc50474",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15796",
+      "key": "ff649917c942a99e096ac3a2e90157f60d22d24a",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "5168:15802",
+      "key": "97255b256b7d428991b3ab38ed42f7d99d3a3ab4",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "5168:15808",
+      "key": "ae53b26d4d2f39605690960e8a65273cc7baea25",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3342",
+      "key": "db37471bfc3a1f4be900555ec857fd7923b73988",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3361",
+      "key": "dbce3175bbfc7292c3ce41f1ebf7eecf5c44f57c",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3380",
+      "key": "c5212ddbdc688ff4b7f620f7fa748d0b79d72c17",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5628",
+      "key": "52bebb1daa75091ce5f74c61aa56db4ae5a9f2e4",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5647",
+      "key": "020e36cc0911592b1df796e9f6a02357e34f0291",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5666",
+      "key": "5a02bd0d8c8460580eff4496562f0e187fc7d2ae",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15814",
+      "key": "1af12209960a1e02cf9b53290471837a5a8f8502",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "5168:15842",
+      "key": "b8ffcfa6fadbb0fa404799aa02ceb6ef439f52ea",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "5168:15820",
+      "key": "b0eb46e5229ec1a7a4d73c66b827d09d407dcdcc",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3285",
+      "key": "849853358cb11a7adf23f3c75205345ab0e7218d",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3304",
+      "key": "79dc6a3db8e0972fbb64eae2de06de8d07280962",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3323",
+      "key": "b5fd7e4f7f05252fe92f6e51d0f7d316805ba62a",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5571",
+      "key": "5c63cc8ed16ba1f732c36af5f795b0118d362157",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5590",
+      "key": "8affa7663040c88d452ded1676460f497983d0bb",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5609",
+      "key": "0bade8380301c36440a6c7693072416cb7ea1391",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15775",
+      "key": "3cf1bc1b49e3f89407878c4958a8834e1fd366cf",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "default",
         "invalid": "true",
         "size": "large"
       },
@@ -1418,11 +926,12 @@
       ]
     },
     {
-      "nodeId": "13855:759",
-      "key": "8a47be5fdbf0b06888c351b29ce30c13fefb4526",
+      "nodeId": "5168:15782",
+      "key": "3563c3ad2e40cab235e9d5055b999a43d4f739ae",
       "props": {
-        "importance": "required",
-        "state": "entered",
+        "actionType": "none",
+        "importance": "none",
+        "state": "default",
         "invalid": "true",
         "size": "medium"
       },
@@ -1432,11 +941,12 @@
       ]
     },
     {
-      "nodeId": "13855:773",
-      "key": "f28b5589034d9664f27ddbd601240f589cb4f184",
+      "nodeId": "5168:15789",
+      "key": "65c7c4e5c9c79540b7eb79027af962e29813d4d9",
       "props": {
-        "importance": "required",
-        "state": "entered",
+        "actionType": "none",
+        "importance": "none",
+        "state": "default",
         "invalid": "true",
         "size": "small"
       },
@@ -1446,12 +956,103 @@
       ]
     },
     {
-      "nodeId": "13855:787",
-      "key": "27c6acb63ec147a3044c05af94b341a8839e8581",
+      "nodeId": "20519:3228",
+      "key": "74f507a10fb0adfb2d3a332d390ba1860cfe2260",
       "props": {
-        "importance": "required",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3247",
+      "key": "0fc4b4b57871f47d89503febbaa9eb676a5db915",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3266",
+      "key": "b623f36e6b32de431428b0cb6d19676c800c2e57",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5514",
+      "key": "85342b055f1026a123c6d985e5baae35b18e67f4",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5533",
+      "key": "45280ae2277f27332a34d0c1234920d4a341337b",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5552",
+      "key": "193b11a1217800f874186d764ddf7b40976296c2",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15757",
+      "key": "2ea0584c64aef64e39fa5eb95d3492f79a81c578",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
         "size": "large"
       },
       "size": [
@@ -1460,12 +1061,13 @@
       ]
     },
     {
-      "nodeId": "13855:801",
-      "key": "020e7fcea390b67846a323d39beb748e52675cc4",
+      "nodeId": "5168:15763",
+      "key": "007e12a78dae4ddf9f9c897987aa70eb0e992300",
       "props": {
-        "importance": "required",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "none",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
         "size": "medium"
       },
       "size": [
@@ -1474,12 +1076,13 @@
       ]
     },
     {
-      "nodeId": "13855:815",
-      "key": "6b994acf391e26bb0ce29f10da35f2ee51e053d5",
+      "nodeId": "5168:15769",
+      "key": "650b74d642cf91b6e6444ed34b076da8e65a5f04",
       "props": {
-        "importance": "required",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "none",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
         "size": "small"
       },
       "size": [
@@ -1488,11 +1091,102 @@
       ]
     },
     {
-      "nodeId": "13855:829",
-      "key": "55bfd358a15ec575ed78620837d71953eabafb17",
+      "nodeId": "20519:3171",
+      "key": "5854956e01dbdfa54da1a0867ab36d451e2269b0",
       "props": {
-        "importance": "attention",
-        "state": "entered",
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3190",
+      "key": "c1b39925ebca19798dfdb9b3f5c26345123e7303",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3209",
+      "key": "6c6c25047903a9bcde6d136d3c3544e55442b382",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5457",
+      "key": "6e2ad9e96ad27db8314839fa3c2565a711153425",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5476",
+      "key": "10d8094f648e2634f80c7a45397974677928a68e",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5495",
+      "key": "62a6f52302a666d93983c22a58fea419d3a74de8",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:6634",
+      "key": "4cbe0b1dd078b0b6a08fd0649e9f2c3dc46a5715",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "typing",
         "invalid": "true",
         "size": "large"
       },
@@ -1502,11 +1196,12 @@
       ]
     },
     {
-      "nodeId": "13855:843",
-      "key": "435c67648f093f472998927a3bd09262bf807be5",
+      "nodeId": "12330:6681",
+      "key": "e4c176c754bde34b761092f87c410fff7876df27",
       "props": {
-        "importance": "attention",
-        "state": "entered",
+        "actionType": "none",
+        "importance": "none",
+        "state": "typing",
         "invalid": "true",
         "size": "medium"
       },
@@ -1516,11 +1211,12 @@
       ]
     },
     {
-      "nodeId": "13855:857",
-      "key": "0b4da63fb522cc3ae615d8a15a0e15e6d0e07d6c",
+      "nodeId": "12330:6728",
+      "key": "e2dd8957f46ade30a6f80bd67032de4d57473043",
       "props": {
-        "importance": "attention",
-        "state": "entered",
+        "actionType": "none",
+        "importance": "none",
+        "state": "typing",
         "invalid": "true",
         "size": "small"
       },
@@ -1530,44 +1226,92 @@
       ]
     },
     {
-      "nodeId": "13855:871",
-      "key": "389e69ba7f50cba3168e2477fd5a713638eaf23d",
+      "nodeId": "20519:3093",
+      "key": "dff5f36e3fb901e5d1bf812b8dce6157d54162ff",
       "props": {
-        "importance": "attention",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "icon",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
         "size": "large"
       },
       "size": [
-        200,
+        248,
         40
       ]
     },
     {
-      "nodeId": "13855:885",
-      "key": "fd0851e535ef0714160f45274ce990cae9e1bc36",
+      "nodeId": "20519:3119",
+      "key": "67ae99bc14c6de8478ecf86ea9b0371e2aa0280e",
       "props": {
-        "importance": "attention",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "icon",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
         "size": "medium"
       },
       "size": [
-        200,
+        244,
         36
       ]
     },
     {
-      "nodeId": "13855:899",
-      "key": "64eea1c9621c8e89ca73d844f2e8e5113b9f110d",
+      "nodeId": "20519:3145",
+      "key": "426576265430475c8bf67b8ebc08a81895b72669",
       "props": {
-        "importance": "attention",
-        "state": "entered",
-        "invalid": "false",
+        "actionType": "icon",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
         "size": "small"
       },
       "size": [
-        200,
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5379",
+      "key": "d6555bf732ea71b5a63b46fd518e956532967693",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5405",
+      "key": "4bded361429582b65225d18d9bb2ab1c3d8914de",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5431",
+      "key": "61411eba71b2fb2c2b1c36420a67749fd2576c77",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
         28
       ]
     },
@@ -1575,6 +1319,7 @@
       "nodeId": "13855:913",
       "key": "b35472b6d5bd900d68c8c69f6777d23818d64780",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "true",
@@ -1589,6 +1334,7 @@
       "nodeId": "13855:927",
       "key": "c8675a6b80416d685a766906770855ff67863d88",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "true",
@@ -1603,6 +1349,7 @@
       "nodeId": "13855:941",
       "key": "7d77ecbe34474546891dbd8411223c62cb53da2c",
       "props": {
+        "actionType": "none",
         "importance": "none",
         "state": "entered",
         "invalid": "true",
@@ -1612,188 +1359,3689 @@
         200,
         28
       ]
+    },
+    {
+      "nodeId": "20519:3774",
+      "key": "ddc169decc520249aef44d96c0cf13e561c5bdfc",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3799",
+      "key": "d37dc138b040247ba1348e0cbed78533d9894a5c",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3824",
+      "key": "af7b579e2d29da85fe6ec158a2e1d3014d2877d1",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:6060",
+      "key": "100c6d36c3499b65c9228c36f7673ff2f73d258a",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:6085",
+      "key": "9d86d8de3e90fbf692d163df1528ff82676e3bf9",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:6110",
+      "key": "7bc0ac9ce1fa12649debb824dd204ec63454850e",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:6775",
+      "key": "330987fa1195a211cf2b0cd396c5b7f3a459ece5",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:6816",
+      "key": "ae490818a02e12490f82a2e967ae3f849a8a2bdc",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:6857",
+      "key": "ae6be6e49d5827022e8d11723d4d890861c4d5f1",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3036",
+      "key": "7b0f348d201d1c9d8bcca2a58d07d1f936c45ab5",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3055",
+      "key": "d4010c2fe24fdeb10059fc1995a89c393db851c1",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3074",
+      "key": "0cba45fef667e63ea61862209b45f151a3b955ac",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5322",
+      "key": "adb3557755c0b7e92667ae225fa44161bc6a6bf6",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5341",
+      "key": "6187c029c9caf8ba624299bce024b4ef7d95cce7",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5360",
+      "key": "7ca923909255f68cc17aff956186cab99b5152ac",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:6898",
+      "key": "0c6a09a82bbe263619e3bf48072acc2a2ed593c2",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:6939",
+      "key": "2b25eaf2b3504711d17d77cb1876902702c8ac3b",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:6980",
+      "key": "2fdb1a64c01a9ffa93e3f9c16796ccb2b0da7c30",
+      "props": {
+        "actionType": "none",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2979",
+      "key": "77ba28fa9ce037b497afb77f14ee21386542f60a",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2998",
+      "key": "fdb8ba52bfd0a6d62bf7e851e0f76e223c92013d",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3017",
+      "key": "8dcd31b46967764b5025f2110e237e44b9e836cf",
+      "props": {
+        "actionType": "icon",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5265",
+      "key": "d49e90e6a5a7b057a87da509a7c76ff5fa594dd5",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5284",
+      "key": "13c4ca85bd0cdf6b1a6340b70058125b1c562a85",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5303",
+      "key": "3bd70be4ffa0ca8f5f77d65c00826b207bd7bdfb",
+      "props": {
+        "actionType": "round",
+        "importance": "none",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15848",
+      "key": "e9191a260995785d072434529c1d3de259899ccc",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "5168:15854",
+      "key": "49ac82f861e9d8a793c088b8f8760e7f8c3346bf",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "5168:15860",
+      "key": "9c616876585bebdd6b8af7e55cd9a65b17468537",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2922",
+      "key": "af04fe029b42e136399bbe6e2e26d025be4bae74",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2941",
+      "key": "4d04d1ca3eef54376fb7e067650a319841e326f6",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2960",
+      "key": "f291d2cdfdc07645b6f4169b0f1032242316121e",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5208",
+      "key": "2388b7775662606fbe8e43d73c96ac5dd317c054",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5227",
+      "key": "da91033f86d21b983f755865d098ed62f27aff34",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5246",
+      "key": "96673c6b9e377385e2b156d940be62e255e06d7b",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7021",
+      "key": "54b931fe30c1db0dfd0fac2551598d23bd39c5c5",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7062",
+      "key": "34f2efdfd57e98137bcdb9cd9714456019491331",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7103",
+      "key": "cccceedda0e02694c89c58419f178ff7dcfff015",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2865",
+      "key": "f26064bd6c4d9c939e09fedb84ea2a6857c863f2",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2884",
+      "key": "e658807aed4b8a13a67cfece5a45cd40c45981dc",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2903",
+      "key": "4640326bf1c5844296d3bae29bd2b5aff293b5c8",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5151",
+      "key": "5468ed73716956f93b9c085572dbe8729fac0969",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5170",
+      "key": "6c032dd56b95eff14c79d2f661d296a0ede36715",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5189",
+      "key": "c3d32754904c3ab9b4808ca587f6678c37296ed7",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7144",
+      "key": "553bd5ab5fad6b20643039f30f96e0060fb8ab58",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7191",
+      "key": "d0ed913e47936efe10d4dafa7a1286e381f674b9",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7238",
+      "key": "d2fb88099f9b88de2a8efb252370836cac68c0bf",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2787",
+      "key": "f21351b80e4a8f8b27f3cbfa5b239921272f287b",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2813",
+      "key": "ae8ffca9b591ff294cac332a36f25ddd9cb931cc",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2839",
+      "key": "21a62a90775aa9f20838a4f34161750f1392f017",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5073",
+      "key": "674bdd38b0ec6b31b1be77db1294c7292e77cfcf",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5099",
+      "key": "00305365d7e038ed1737e7194f6c2bdf9bda6ed4",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5125",
+      "key": "f0d6cdf1e8dc6cd678f0fa48a4a3cfbb5127e978",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "13855:871",
+      "key": "389e69ba7f50cba3168e2477fd5a713638eaf23d",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "13855:885",
+      "key": "fd0851e535ef0714160f45274ce990cae9e1bc36",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "13855:899",
+      "key": "64eea1c9621c8e89ca73d844f2e8e5113b9f110d",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3699",
+      "key": "62bcd3500264f50d760bedcf146ee5e40ca6a60e",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3724",
+      "key": "a49b7072b920976174ee866c5a5b84232d179b96",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3749",
+      "key": "5394407a1f8fc0693ed4df5546d13988f44a5ef7",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5985",
+      "key": "c45c49b62c60ab8c7a7f2c189270f52c5b79ca62",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:6010",
+      "key": "76a2b4bfc157b3d26897b26a1c5337683e919122",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:6035",
+      "key": "ab7b90994c46923c0c3ff41666d61c33bb481008",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7285",
+      "key": "af66fcf5da9bbfd4292a35fb80f4ae83b850a05b",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7326",
+      "key": "c43e8e4c1f3a926fddaca308c4cbdd7abb567c0c",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7367",
+      "key": "c745444785ec91200fd589af5c457e8070e0a867",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2730",
+      "key": "3c386d75c8f076c2e95ed4dc214292ce146fb334",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2749",
+      "key": "d09c50177bec7f76db700548ec2bc5e9325f900e",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2768",
+      "key": "dbb7b8b855a7c8d7d2d465e59e335a0c0a1eaf40",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5016",
+      "key": "d8563e9d812051bc96f99dd719e763a364f07f79",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5035",
+      "key": "828f6ff9e7cd4f1e1431c7b32263b28fce5a226e",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5054",
+      "key": "1014d134a58340eeb4b10d5e8cbf5b74edc24588",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7408",
+      "key": "4207b8db06750fb600c6364b191e7d53e76ed4c0",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7449",
+      "key": "471321e00a45490ee2b4e46b45e1aba441c0c5c1",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7490",
+      "key": "99c675c6ab9e44c1f206e5f0f08974ae70a55e36",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2673",
+      "key": "38e1e7ad2b0c02a23fdc731a00b218f7efe58983",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2692",
+      "key": "376460e95e78b7b53f212330eb576339800556df",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2711",
+      "key": "180fe3290ed4e43549f364706be31f6433f033f3",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4959",
+      "key": "bfeec534405352c4e84b78eeba7b70c97679df44",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4978",
+      "key": "05167f517bfeddec5d3e5af98d07f3c4dd0f36a8",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4997",
+      "key": "88c0cba72eb20f6bcb9b7fe7cacf0a2954d59125",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7531",
+      "key": "f6f6f16643e6ef6e57eccca101400d38564ac856",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7572",
+      "key": "88a766b0a09b3416a8c73dd0a651f88667e505c4",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7613",
+      "key": "980956f4f2ce1f2b77e9d8ba2c992dcb21fd0d36",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2616",
+      "key": "9f5182f91ca560532b023cfdd325ecd5d855bf57",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2635",
+      "key": "5d7469811a51d26af7eccb970ed7a3a87453385d",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2654",
+      "key": "974ec1f47c25030e475b0c8a646b507d4c3f6ad0",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4902",
+      "key": "54c26f4ea179f9c93cc99f64e17df150a25c606f",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4921",
+      "key": "841513cf50463d93691f77246e2d5536f92ea024",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4940",
+      "key": "0c6ef69633c9b588fea99a2c28d609635f480dfb",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7654",
+      "key": "a0b58e96a5217067e4480b644781c1c8f8532b49",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7695",
+      "key": "1b3b8e33d1c665b88b13452cf95b434ad83e92fc",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7736",
+      "key": "1cb124bf43b855fbebe5bb8a99e68edb64e91b80",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2559",
+      "key": "974f67317c70570764ffd2afffa2bc671aa38fde",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2578",
+      "key": "0825e242db652be718998fed7d458535d70c4920",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2597",
+      "key": "c76f7aa259f11f44791c5a4b6c75f272107106ad",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4845",
+      "key": "3fd73ac3394aac75d4a1a64dd515024b1c770abb",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4864",
+      "key": "4233b57b2b3aaef9db829db1cd77a60488bfe70f",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4883",
+      "key": "a85dd927149bcff4d7768f255d5806d0eecfd764",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7777",
+      "key": "bd0b6e4a86de55930715fefac01f9386589a597a",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7824",
+      "key": "9a6cacf74e41ac2e5f77159ea3b0eee34ca968d4",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:7871",
+      "key": "455890ffd78e50155e88020fd118cd65aa186b54",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2481",
+      "key": "c1edcd97e3a40c047e765a34468169172c2f001f",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2507",
+      "key": "657a2bb2b15612ce3fbde1ce02f025705dfbae52",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2533",
+      "key": "7dad24c147edc1812f713cabfa078f06c1671969",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4767",
+      "key": "99d1f7eefeeee75e882c5f3f74aa635f68713d43",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4793",
+      "key": "a76249951c501b8f97c22cf3c5cad4be78c781b3",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4819",
+      "key": "f3577c042341266ae41a23bf70746b6fcb808a50",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "13855:829",
+      "key": "55bfd358a15ec575ed78620837d71953eabafb17",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "13855:843",
+      "key": "435c67648f093f472998927a3bd09262bf807be5",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "13855:857",
+      "key": "0b4da63fb522cc3ae615d8a15a0e15e6d0e07d6c",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3624",
+      "key": "744903a30070c2ff08de400f9be7e2e220b47379",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3649",
+      "key": "e4894e1f18e6e4d82c1dc2364fbe574748b2aa87",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3674",
+      "key": "b3f288e351f26b78c4ae3cf8573590ab7e442e5d",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5910",
+      "key": "f91a29e268ed087e74c1f7c1b52bc5bb9702b4f8",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5935",
+      "key": "10d22e90fee77c29d279663aa5631c6c059ae59f",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5960",
+      "key": "15aea74fc3a2196c7fc58e45602880b7fb7f601d",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:7918",
+      "key": "6ddee6e0a482dc45bb8477cabe7981648591281d",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:7959",
+      "key": "f287c70747692c8a477d29a199b1d865e5bff908",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8000",
+      "key": "f0ea079a6560d59aafdc781e47131e78c7645cda",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2424",
+      "key": "e5addf4794a2933ad7805c0eedad80d27e025781",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2443",
+      "key": "a68edec7f9ba752cfc8d42099e5c1a7fb2199e3c",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2462",
+      "key": "4809ee44754b8ee2bb3c68c418f55c1244d124c6",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4710",
+      "key": "aba08a3d48e18e90b35e77a59d37c48fda8e943e",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4729",
+      "key": "772cbb6fdbaedcc2b759f4b42fb21314231326dc",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4748",
+      "key": "db663b482e1ba2d70c5b21b6b27449fa9b082697",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8041",
+      "key": "3be7275c118d7fa608fb05b17679b73059682e2b",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8082",
+      "key": "6458c59d14f9c7f16071921789b33695768d509c",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8123",
+      "key": "5792bd2f652141e90c2581a93925d15e9269f2e5",
+      "props": {
+        "actionType": "none",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2367",
+      "key": "c488da938617bea9acef2818ce6a21c195cf7972",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2386",
+      "key": "c44e832125bb2c258600a196ba2e1f337b2084b2",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2405",
+      "key": "6158c755135928761220900ebbddf11d702a9766",
+      "props": {
+        "actionType": "icon",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4653",
+      "key": "23960af276cdea19b1cde178228c38957d65104d",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4672",
+      "key": "fcc11995fe40cc1d806d32f3a4d16b7776d35357",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4691",
+      "key": "180e1d3c2ab6230cd624b09e9c5145f2da4ad8b8",
+      "props": {
+        "actionType": "round",
+        "importance": "attention",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "5168:15866",
+      "key": "c6dced8fa78fd2543b62eaad528d29e460bf59d5",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "5168:15872",
+      "key": "076ead66d4de8a1930297adbcd0f1a76d4262127",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "5168:15878",
+      "key": "64df3623dccfb8273bf0517fbea41cdec6e40724",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2310",
+      "key": "9beccea3467fc5cbf2e1b2bdc0f85e38b5cbaa44",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2329",
+      "key": "5adc8183afbf8bade8a1eb2b3845f7bffc2b40a5",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2348",
+      "key": "3b543e342477d057e556ce83ef1514e201f3ddbb",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4596",
+      "key": "74b887344806a4e4c86633454e49c34461a2a208",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4615",
+      "key": "b0161f252bbe24203c6f51472fac77f032b3ae64",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4634",
+      "key": "809ebdeb16361d1c51445a993b1ddc84c83e63cc",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8164",
+      "key": "1a628d006b3ac78be088ba47deb2ac4c2935e5b2",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8205",
+      "key": "f07e7deaaa3d54ffb731e5af9fc2174d9ae84b02",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8246",
+      "key": "b7dbd547a4b6b574c2f861091b40d51239c60568",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2253",
+      "key": "bdf0563c7d0439ae31710a3b5f02999eac20da89",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2272",
+      "key": "c2a2997f95ef0a53458b963208a8df7937d12e4c",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2291",
+      "key": "6f5223c663d0a85eb5f2b06e029b7c8d0a80a9fd",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4539",
+      "key": "78963b20ee01a72a846c035bc9e3a7aebbec3816",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4558",
+      "key": "10d8f05a367ed70ade452051c0cbedaf9670d92f",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4577",
+      "key": "6f5d0f401d493b8cae31f91d2c3d56d986b31021",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8287",
+      "key": "66cfbb1d4e602d02975bdc7eec416c3c27c74e34",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8334",
+      "key": "4dcce0ff4ffd189fd8bc489094852fa00a9c8739",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8381",
+      "key": "730f875ecc95c4d6bb2bb603bf19d525200912e3",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2175",
+      "key": "e69a1aa6a588d58e96e91ab28fcb858dc67bece1",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2201",
+      "key": "f9c05dfea53d6a58342ed54e5e946c98c0eb411c",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2227",
+      "key": "dcc73fdf70cde9f377886c6a3425505827d5d3f9",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4461",
+      "key": "bc32114b91b8dd7be2b312a6e4aa336775f4cbdc",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4487",
+      "key": "61acff32f0e0754b658d89fcfa63f4ccf325279b",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4513",
+      "key": "9227656cbbee26b166dcc87bbac3d039b37389ee",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "13855:787",
+      "key": "27c6acb63ec147a3044c05af94b341a8839e8581",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "13855:801",
+      "key": "020e7fcea390b67846a323d39beb748e52675cc4",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "13855:815",
+      "key": "6b994acf391e26bb0ce29f10da35f2ee51e053d5",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3549",
+      "key": "5209a025d5e52135ee04d90d861222560a16d8ac",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3574",
+      "key": "290e1774083b06ef0f68ae9e9110cd1261698096",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3599",
+      "key": "86d08bc6e3e9a9b97b3451c850ee69e492a81f8e",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5835",
+      "key": "a74493b6066070410e5382ded1768c81b80118e1",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5860",
+      "key": "002bbea85f8cb194b056ede0054e906ab581ed12",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5885",
+      "key": "e1c9f3a17454b69e94ec6d6ee4fc6e374c204ec9",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8428",
+      "key": "c3918fc6fd8f635ba97fbf2c45d0a3d12fa6a6d4",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8469",
+      "key": "db6397b2e0b1dc0157e6d7f3239d0a644c10f017",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8510",
+      "key": "6dd5e60f4148125bd9db18787873cdbee9693fc9",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2118",
+      "key": "0829f55b051899d4fb0577e961264475eb2fde9a",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2137",
+      "key": "ef274839cfa4070bd5789e46c97e77dfcd3dfd0d",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2156",
+      "key": "8b1f0ef2d52541347ecfe4d0606291f9bb5551d4",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4404",
+      "key": "526ef95a48d10841b10a2d783d674efd399bc72b",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4423",
+      "key": "93ce3522801704b8e987bb2ace3a03358f9f21e3",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4442",
+      "key": "cabe95dd897859dd88a1899f6b4cb45233034e2a",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8551",
+      "key": "12fb16a3c76f100c7dc20f98b89bc23655cf0ffa",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8592",
+      "key": "4620d8014b9d38d8a90a44798be6b6ebbc97c5c5",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8633",
+      "key": "7f0955fa70d7648f739673aa286e2d1360baef19",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2061",
+      "key": "f2d6660faf48dccf690acabab6b44c8d1ff52f0d",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2080",
+      "key": "300d6a58942d20a98729c026b07aca8929106f21",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2099",
+      "key": "ff2986091692f52c0b36a956b98c736c16009671",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4347",
+      "key": "a5509251cc006de8c432c94716685eb72fbd7580",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4366",
+      "key": "134b3d0f2e993047b6d38a244fde625332a36e72",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4385",
+      "key": "f67b6d3e3fcfa1a115cc1a73de65da9d433819bf",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "false",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8674",
+      "key": "9faf1c0f1e110754889da2632db05b556b8ab6c1",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8715",
+      "key": "2e2507a3940326598f7daf96ef0f3f6c619e3e2f",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8756",
+      "key": "48fe4b64eb6bf556fc315069d754da696a83388e",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:2004",
+      "key": "e3707459c8d9c10cd9eb3c01edda81a529f6a5f6",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:2023",
+      "key": "2d8d4ad0d73451e09aa5241b3d04f1ec087b78bf",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:2042",
+      "key": "f5c7d510c326023c66bde0f03d34c25a86636fa0",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4290",
+      "key": "d1c78414d2caeb5b2ac8b5b08e64e0cc739bf174",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4309",
+      "key": "cfd56500973fed80df3775d2f68c0d8f3c1ca435",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4328",
+      "key": "4f9b04f39a89fc2d95757084ff87e015fe9c2a19",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "default",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8797",
+      "key": "869f88903c7147df2abcd1ec2851331d9bb703e3",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8838",
+      "key": "2c1ff3777b3a49c45af83c3df58c232edb584639",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:8879",
+      "key": "b6bb27b18815b2f9d4c481e6051fe5fd29752bff",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:1947",
+      "key": "dcd8a75d57ce0b52026be57490fc0b0b1ee16922",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1966",
+      "key": "add84259510581c1d5fa8a354eab8b42c5cef7a8",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1985",
+      "key": "494d68f1d5dfc6345405224d1ece37e0e0d7f1a1",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4233",
+      "key": "810d115f01fc8d8438735b6a0a41b9454bf999ab",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4252",
+      "key": "39e385b5feba2328428224808025a2f18571eb16",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4271",
+      "key": "c8eb0bc380b40c71d83cc79a50e7e7dfceaab3fe",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "hover",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:8920",
+      "key": "616a31e809c37be743f5e0d67a67f54feba99408",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:8967",
+      "key": "f75aa0da3fa48ec17e504ee5b76dd60d12f2d808",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:9014",
+      "key": "9545a848f0fcef1ff25c66eeb76404db6e2f87de",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:1869",
+      "key": "6359c5af2fa9070b03aebfe5f01c54c7e6dcd63f",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1895",
+      "key": "747b113c9e328c01016cbc2e67d877184f51fbba",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1921",
+      "key": "eafbe325b47648f1c4c0a9c5c06db4cc5a642479",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4155",
+      "key": "ee80cdab93242778bba20bf6431af51db14670fe",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4181",
+      "key": "00027d7d846688091a57603dc0b0de55c86f8f8a",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4207",
+      "key": "4cefc95277ed31f6009856208fcee35f323c4acc",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "typing",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "13855:745",
+      "key": "1bb32999311b3fede6b309266e3b25bbe2d0612d",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "13855:759",
+      "key": "8a47be5fdbf0b06888c351b29ce30c13fefb4526",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "13855:773",
+      "key": "f28b5589034d9664f27ddbd601240f589cb4f184",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:3474",
+      "key": "f915803d2cd414449901845abb67a3acdaecee73",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:3499",
+      "key": "ad3dbca68ec2208df6a4541953834fa57efd692b",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:3524",
+      "key": "1b14b359172c33d40bbd8ed515d8eef55ce20184",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:5760",
+      "key": "c6a997f88c9461be23148be43478eaf6ba3bb081",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:5785",
+      "key": "507486444e592630e1e260dc115a161b6ab4fb8f",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:5810",
+      "key": "feadf4d56df6eda4df8f31adba6cf9851cd9634d",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "entered",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:9061",
+      "key": "5b64f89c0dfa4a74b40c0dce40f6ab196753f030",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:9102",
+      "key": "dae80a277c6912959d6271fd66bc144ce47270b4",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:9143",
+      "key": "96dfaacae914f4e99cceae67499cbc572dd21304",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:1812",
+      "key": "26fc0cec1f5b4b6b58b24e38c94e046b7563a75e",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1831",
+      "key": "d34b7b0c0d3ee9675a39f4f4ae5a1a826772035f",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1850",
+      "key": "a97904c4caf9089776972c90282658f1f9ec21a8",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4098",
+      "key": "bdea36a11d85b50e52d980b02923f98c72253e75",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4117",
+      "key": "a8fea7dd868ef59c315bf9a94dd5f093aac7e242",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4136",
+      "key": "de8292a125892ef5b6d6acb070158fca38902b57",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "readOnly",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
+    },
+    {
+      "nodeId": "12330:9184",
+      "key": "dfdf59be601af00066c9e8ddda2c7aac44971aa6",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        200,
+        40
+      ]
+    },
+    {
+      "nodeId": "12330:9225",
+      "key": "2fb247a2131388fe4f6f0796140f0f05ff927e8c",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        200,
+        36
+      ]
+    },
+    {
+      "nodeId": "12330:9266",
+      "key": "838eb5037e95c0dde5ddf12a2906941e027a3fe0",
+      "props": {
+        "actionType": "none",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        200,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:1749",
+      "key": "a67091d0c41c9c3a728c3a0e3e956cb94b8284c9",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        248,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:1770",
+      "key": "a59c62eb78fd92488f51e82e860e070d8cdba9be",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        244,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:1791",
+      "key": "8b3bd265c8b924a53b35bc46ecd7f03f80b0fc41",
+      "props": {
+        "actionType": "icon",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        236,
+        28
+      ]
+    },
+    {
+      "nodeId": "20519:4041",
+      "key": "293e267b988832cc912ef279cfe5b93f5f4bef74",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "large"
+      },
+      "size": [
+        286,
+        40
+      ]
+    },
+    {
+      "nodeId": "20519:4060",
+      "key": "28cf8f1a2bfc17929e64c062eda53071422f6251",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "medium"
+      },
+      "size": [
+        281,
+        36
+      ]
+    },
+    {
+      "nodeId": "20519:4079",
+      "key": "f5d8923ca37797c50324d986cc53aa4df327ebc0",
+      "props": {
+        "actionType": "round",
+        "importance": "required",
+        "state": "disabled",
+        "invalid": "true",
+        "size": "small"
+      },
+      "size": [
+        274,
+        28
+      ]
     }
   ],
   "tokens": [
     {
-      "figma": "button/action/borderWidth",
-      "css": "--button-action-border-width",
+      "figma": "button/base/color/bg/default",
+      "css": "--button-base-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "6b824b2d8ab8ebec90b6cc4426a78770bda8a6d7"
+    },
+    {
+      "figma": "button/base/color/bg/disabled",
+      "css": "--button-base-color-bg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "5b917c3d39fce9284b4f4635ba74ea5cf2bfa562"
+    },
+    {
+      "figma": "button/base/color/border/default",
+      "css": "--button-base-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/border/neutral/stronger",
+      "key": "f6137366811c23dfb0358080b6876d86419183d7"
+    },
+    {
+      "figma": "button/base/color/border/disabled",
+      "css": "--button-base-color-border-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "c688e7c72a73d0196b59073d2b0ae4138f9089d2"
+    },
+    {
+      "figma": "button/base/color/fg/default",
+      "css": "--button-base-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "2c9e79af3bc360d4f24f2855e172797a0690ffc9"
+    },
+    {
+      "figma": "button/base/color/fg/disabled",
+      "css": "--button-base-color-fg-disabled",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "alias": "color/fg/neutral/disabled",
+      "key": "31be6cba90f94811921d80897ce24ac4595a1723"
+    },
+    {
+      "figma": "button/iconOnly/borderWidth",
+      "css": "--button-icon-only-border-width",
       "collection": "Component",
       "type": "FLOAT",
       "value": 1,
       "alias": "borderWidth/thin",
-      "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
+      "key": "33babcd15e0483c45d189217c3b8c643214e8ff0"
     },
     {
-      "figma": "button/action/large/focusRing/radius",
-      "css": "--button-action-large-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "bab9e231fe979d9b27fb3c64ff3c87d56eb8a8d1"
-    },
-    {
-      "figma": "button/action/large/icon/size",
-      "css": "--button-action-large-icon-size",
+      "figma": "button/iconOnly/large/icon/size",
+      "css": "--button-icon-only-large-icon-size",
       "collection": "Component",
       "type": "FLOAT",
       "value": 20,
       "alias": "size/icon/large",
-      "key": "26ea519c125a2b692a987a36a2342c5498789d8b"
+      "key": "0bebbcb27a9010b6469edd83fd44d7736f480e22"
     },
     {
-      "figma": "button/action/large/radius",
-      "css": "--button-action-large-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 6,
-      "alias": "radius/small",
-      "key": "d7fd0f3307ff90329fab36f221de0e79d3a6d434"
-    },
-    {
-      "figma": "button/action/large/size/height",
-      "css": "--button-action-large-size-height",
+      "figma": "button/iconOnly/large/size",
+      "css": "--button-icon-only-large-size",
       "collection": "Component",
       "type": "FLOAT",
       "value": 40,
       "alias": "size/control/large",
-      "key": "eab80f41f6ca6a0772dcfd471ae06c62db68fb20"
-    },
-    {
-      "figma": "button/action/large/size/minWidth",
-      "css": "--button-action-large-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 72,
-      "alias": "size/72",
-      "key": "7a6daf1602b9bcb39d279536ddb37262f5d48e5f"
-    },
-    {
-      "figma": "button/action/large/space/paddingX",
-      "css": "--button-action-large-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "space/16",
-      "key": "c57c3f964993434799536b18ed363ce6b2eeccc2"
-    },
-    {
-      "figma": "button/action/medium/focusRing/radius",
-      "css": "--button-action-medium-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "0bb301661fe9ef1f64b05fb459ee328a69e10e5a"
-    },
-    {
-      "figma": "button/action/medium/icon/size",
-      "css": "--button-action-medium-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "size/icon/medium",
-      "key": "bd9dddf873622e698e9b42ff7945233f9ebf030d"
-    },
-    {
-      "figma": "button/action/medium/radius",
-      "css": "--button-action-medium-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 6,
-      "alias": "radius/small",
-      "key": "885049df9bb268a86569efee48a08cb705aa10b9"
-    },
-    {
-      "figma": "button/action/medium/size/height",
-      "css": "--button-action-medium-size-height",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 36,
-      "alias": "size/control/medium",
-      "key": "a6638e944e7a897c74c8adb55395c650962391f4"
-    },
-    {
-      "figma": "button/action/medium/size/minWidth",
-      "css": "--button-action-medium-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 64,
-      "alias": "size/64",
-      "key": "3bfaaeedbc81daf8087e1e55e8ea886120d3451f"
-    },
-    {
-      "figma": "button/action/medium/space/paddingX",
-      "css": "--button-action-medium-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 14,
-      "alias": "space/14",
-      "key": "3d114a9c124ba873d64400fed228d559ec867c2d"
-    },
-    {
-      "figma": "button/action/small/focusRing/radius",
-      "css": "--button-action-small-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "b310348f4f59cad5f132396888fc7478fa481b20"
-    },
-    {
-      "figma": "button/action/small/icon/size",
-      "css": "--button-action-small-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 14,
-      "alias": "size/icon/small",
-      "key": "aeca84834e2e5ee799f995ce52bc1505a8cc0271"
-    },
-    {
-      "figma": "button/action/small/radius",
-      "css": "--button-action-small-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 6,
-      "alias": "radius/small",
-      "key": "72ed8f91d37dfe1f8a945fff6f7da2a0585693b1"
-    },
-    {
-      "figma": "button/action/small/size/height",
-      "css": "--button-action-small-size-height",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 28,
-      "alias": "size/control/small",
-      "key": "64ba5d73cbc1932fe5ed2b0d05342e49f2f528f2"
-    },
-    {
-      "figma": "button/action/small/size/minWidth",
-      "css": "--button-action-small-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 56,
-      "alias": "size/56",
-      "key": "df86f3c9e2a967d8c753e3502ec9ee5d99b093d7"
-    },
-    {
-      "figma": "button/action/small/space/paddingX",
-      "css": "--button-action-small-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 12,
-      "alias": "space/12",
-      "key": "7ad7bd9d79d1df85c3e6c73d0374fb3359c62ada"
-    },
-    {
-      "figma": "button/action/space/gap",
-      "css": "--button-action-space-gap",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 4,
-      "alias": "space/4",
-      "key": "852f0d7335c949a88ce39bd39cb186cc37d39910"
+      "key": "87a0a6405f8068aab59b4734b39b8f09ffde375e"
     },
     {
       "figma": "button/iconOnly/medium/icon/size",
@@ -1803,6 +5051,15 @@
       "value": 16,
       "alias": "size/icon/medium",
       "key": "39af07499f1e246dbaab0b1889ea5ee656bac590"
+    },
+    {
+      "figma": "button/iconOnly/medium/size",
+      "css": "--button-icon-only-medium-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 36,
+      "alias": "size/control/medium",
+      "key": "8d8375a9854d64a458d44ed381265d5db083c000"
     },
     {
       "figma": "button/iconOnly/plain/color/bg/default",
@@ -1823,13 +5080,13 @@
       "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
     },
     {
-      "figma": "button/iconOnly/plain/color/fg/disabled",
-      "css": "--button-icon-only-plain-color-fg-disabled",
+      "figma": "button/iconOnly/radius",
+      "css": "--button-icon-only-radius",
       "collection": "Component",
-      "type": "COLOR",
-      "value": "#B3B9C0",
-      "alias": "color/fg/neutral/disabled",
-      "key": "387de40e6d88a5bcebd7c1b6f05c6e257df032a6"
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/small",
+      "key": "a30c9f74119b5e6618bd62983df2408eed6a5351"
     },
     {
       "figma": "button/iconOnly/small/icon/size",
@@ -1841,31 +5098,139 @@
       "key": "69bacd94eb0ca68447b02fb0d88fa870972eeffa"
     },
     {
-      "figma": "button/primary/color/bg/default",
-      "css": "--button-primary-color-bg-default",
+      "figma": "button/iconOnly/small/size",
+      "css": "--button-icon-only-small-size",
       "collection": "Component",
-      "type": "COLOR",
-      "value": "#3617CE",
-      "alias": "color/bg/brand/strongest/default",
-      "key": "741f019d2a1dd5b8704d741ae5f9d28b7c135fe7"
+      "type": "FLOAT",
+      "value": 28,
+      "alias": "size/control/small",
+      "key": "5cf2b54956db547128c5e2548c8cc0b18e3a3941"
     },
     {
-      "figma": "button/primary/color/bg/disabled",
-      "css": "--button-primary-color-bg-disabled",
+      "figma": "button/inline/borderWidth",
+      "css": "--button-inline-border-width",
       "collection": "Component",
+      "type": "FLOAT",
+      "value": 1,
+      "alias": "borderWidth/thin",
+      "key": "ff1f5bd4b74304d0bcb5a96879ef5fa936534f6c"
+    },
+    {
+      "figma": "button/inline/large/size/height",
+      "css": "--button-inline-large-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 40,
+      "alias": "size/control/large",
+      "key": "814e7a528e40eaaeb071cfc4f97a4c4d9dc775c2"
+    },
+    {
+      "figma": "button/inline/large/size/minWidth",
+      "css": "--button-inline-large-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 72,
+      "alias": "size/72",
+      "key": "ec026456ce8ad97aaccd802c2cdbf45f72e8cd48"
+    },
+    {
+      "figma": "button/inline/large/space/paddingX",
+      "css": "--button-inline-large-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "space/16",
+      "key": "2df13da980dac2ebfa1779ce50ecb13acaac5166"
+    },
+    {
+      "figma": "button/inline/medium/size/height",
+      "css": "--button-inline-medium-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 36,
+      "alias": "size/control/medium",
+      "key": "c34c3c6ff9f05e899a57d897c6b42e399babf716"
+    },
+    {
+      "figma": "button/inline/medium/size/minWidth",
+      "css": "--button-inline-medium-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 64,
+      "alias": "size/64",
+      "key": "b1117c17f45cf5d0d31fc23e50eec02522718121"
+    },
+    {
+      "figma": "button/inline/medium/space/paddingX",
+      "css": "--button-inline-medium-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "space/14",
+      "key": "6d6b9d06c6037183ac5c3a23948690c98ba33ac5"
+    },
+    {
+      "figma": "button/inline/radius",
+      "css": "--button-inline-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 9999,
+      "alias": "radius/full",
+      "key": "9676fc506a8a074e5313227892d68b187b249ac3"
+    },
+    {
+      "figma": "button/inline/small/size/height",
+      "css": "--button-inline-small-size-height",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 28,
+      "alias": "size/control/small",
+      "key": "66f00a774c664abd4d2d504b92beb9e1dd500778"
+    },
+    {
+      "figma": "button/inline/small/size/minWidth",
+      "css": "--button-inline-small-size-min-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 56,
+      "alias": "size/56",
+      "key": "1335f2e162f7c7dc0e366b5597a118ff9c42e7be"
+    },
+    {
+      "figma": "button/inline/small/space/paddingX",
+      "css": "--button-inline-small-space-padding-x",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "64a571c658d7958ee8658d0aa6642c08cf1f68b2"
+    },
+    {
+      "figma": "button/inline/space/gap",
+      "css": "--button-inline-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "space/4",
+      "key": "b8e3bf1156554d06728c45ef72e6eb2292e9ff0c"
+    },
+    {
+      "figma": "color/fg/neutral/disabled",
+      "css": "--color-fg-neutral-disabled",
+      "collection": "Semantic",
       "type": "COLOR",
       "value": "#B3B9C0",
-      "alias": "color/bg/neutral/stronger/default",
-      "key": "38d4bea164fcbd75054c208d215ba22d45981b68"
+      "alias": "color/gray/400",
+      "key": "1845690fe2aaa245b34c2921949f33fa5209f0d6"
     },
     {
-      "figma": "button/primary/color/fg/default",
-      "css": "--button-primary-color-fg-default",
-      "collection": "Component",
+      "figma": "color/fg/neutral/strong/default",
+      "css": "--color-fg-neutral-strong-default",
+      "collection": "Semantic",
       "type": "COLOR",
-      "value": "#FFFFFF",
-      "alias": "color/fg/onStrongest",
-      "key": "a6ddf0f356767d3ceddc6226ebf1acd5aa64a743"
+      "value": "#454F59",
+      "alias": "color/gray/700",
+      "key": "74f73e42605accde57f6f5c5c69507532d667296"
     },
     {
       "figma": "field/attention/color/bg/default",
@@ -2300,15 +5665,6 @@
       "key": "80a6f5e8abfca1b0e160eed2e5129aadd5dee1e9"
     },
     {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
-    },
-    {
       "figma": "fieldLabel/icon/size",
       "css": "--field-label-icon-size",
       "collection": "Component",
@@ -2352,15 +5708,6 @@
       "value": "#7FAEFF",
       "alias": "color/border/focusRing",
       "key": "dc891d9b8843339f22e79063e3131459a89d7587"
-    },
-    {
-      "figma": "focusRing/radius",
-      "css": "--focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 4,
-      "alias": "radius/4",
-      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
     },
     {
       "figma": "font/caption/12/400/family",
@@ -2874,6 +6221,24 @@
       "value": 8,
       "alias": "space/8",
       "key": "4a845d0387d902efb89a9b0dd2e15e67c5adf872"
+    },
+    {
+      "figma": "size/icon/medium",
+      "css": "--size-icon-medium",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "4d4d157f8a55f46cafda69685a05cd62d8db9673"
+    },
+    {
+      "figma": "size/icon/small",
+      "css": "--size-icon-small",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "size/14",
+      "key": "0a48142378dac4cb5c353975c9b322c5dc305eab"
     },
     {
       "figma": "space/8",

@@ -1,5 +1,7 @@
-// TextArea: 여러 줄 입력. 실제 <textarea>. 도움말 오른쪽에 글자 수가 나온다 (Figma: 도움말의 Count 켬). maxLength를 주면 최대 글자 수도.
-// Figma: BSS DS Library v2.0 ❖ TextArea (importance 3 × state 6 × invalid 2, showLabel · showHelperText · showResizeHandle · showFocus)
+// TextArea: 여러 줄 입력. 실제 <textarea>. maxLength를 주면 도움말 오른쪽에 지금 글자 수 / 최대 글자 수가 나온다
+// (Figma 2026-12-30: 도움말의 Count는 기본 끔 — 최대 글자 수가 있을 때만 켜는 것으로 옮김)
+// Figma: BSS DS Library ❖ TextArea (4971:33462 · importance 3 × state 6 × invalid 2, showLabel · showHelperText · showResizeHandle · showFocus)
+// 2026-12 갱신: state focus → typing (토큰 이름은 그대로 field-*-focus). 예전 이름 focus도 받는다(@deprecated)
 // 크기 조절 손잡이는 Figma resizeHandle = Button type=iconPlain medium (읽기 전용 · 비활성은 state=disabled)
 import { useId, useState } from 'react';
 import type { TextareaHTMLAttributes } from 'react';
@@ -7,7 +9,13 @@ import { bool, font, motion, tok, useInteraction, ds } from '../shared';
 import { Button } from './Button';
 import { Scrollbar, scrollbarOverlay } from './Scrollbar';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
-import type { FieldState, Importance } from '../field';
+import type { Importance } from '../field';
+
+/** 스크롤바 막대 길이 (길 안쪽 대비 %): Figma TextArea 안 Scrollbar는 길 116 · 위아래 여백 2 · 막대 60 → 60 / 112 */
+const SCROLL_THUMB = (60 / 112) * 100;
+
+/** 예전 state 이름 (Figma 2026-12에 focus → typing) */
+type LegacyState = 'focus';
 
 export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'defaultValue' | 'onChange'> {
   value?: string;
@@ -15,11 +23,12 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   onChange?: (value: string) => void;
   importance?: Importance;
   invalid?: boolean | 'true' | 'false';
-  /** 모양을 이 상태로 고정 (문서 예시용) */
-  state?: FieldState;
+  /** 모양을 이 상태로 고정 (문서 예시용). typing = 입력 중(포커스). 예전 이름 focus(@deprecated)는 typing과 같은 모양 */
+  state?: 'default' | 'hover' | 'typing' | 'entered' | 'readOnly' | 'disabled' | LegacyState;
   label?: string;
   showLabel?: boolean;
-  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma: required 변형은 Label › showRequired 켬) */
+  /** 라벨 필수 별표 (기본 끔). Figma 2026-12-30부터 required 변형도 Label › showRequired를 끈다:
+   *  필수는 칸 바탕과 입력 요소의 aria-required(importance=required이고 읽기 전용 · 비활성이 아닐 때 자동)로 알린다 */
   showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
@@ -48,7 +57,7 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
 
   return (
     <FieldFrame
-      showRequired={showRequired}
+      showRequired={showRequired ?? false}
       name="text-area"
       id={fid}
       width={width}
@@ -59,7 +68,7 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
       showHelperText={showHelperText}
       invalid={bad}
       look={look}
-      count={{ count: v.length, max: maxLength }}
+      count={maxLength !== undefined ? { count: v.length, max: maxLength } : undefined}
       height={height ?? MIN_H}
       minHeight={MIN_H}
       ringRadius={tok('text-area-focus-ring-radius')}
@@ -96,6 +105,7 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
             disabled={disabled || state === 'disabled'}
             readOnly={readOnly || state === 'readOnly'}
             aria-invalid={bad || undefined}
+            aria-required={input['aria-required'] ?? (importance === 'required' && look !== 'readOnly' && look !== 'disabled' ? true : undefined)}
             aria-describedby={showHelperText ? `${fid}-help` : undefined}
             onChange={(e) => {
               if (value === undefined) setInner(e.target.value);
@@ -111,8 +121,8 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
             </span>
           ) : null}
         </span>
-        {/* Figma: 입력 상자 안쪽 2만큼 띄워 오른쪽에 세운다 (Scrollbar 230,2 · 높이 116) */}
-        {showScrollbar ? <Scrollbar direction="vertical" size="medium" length="auto" style={{ ...scrollbarOverlay, top: tok('space-2'), right: tok('space-2'), bottom: tok('space-2') }} /> : null}
+        {/* Figma: 입력 상자 안쪽 2만큼 띄워 오른쪽에 세운다 (Scrollbar 230,2 · 높이 116). 막대는 Figma 예시 그대로 길 안쪽 112 중 60 (비율로 넘겨 높이를 바꾸면 함께 늘어난다) */}
+        {showScrollbar ? <Scrollbar direction="vertical" size="medium" length="auto" thumbRatio={SCROLL_THUMB} style={{ ...scrollbarOverlay, top: tok('space-2'), right: tok('space-2'), bottom: tok('space-2') }} /> : null}
         {showResizeHandle ? (
           <Button
             data-part="resizeHandle"
@@ -131,4 +141,4 @@ export const TextArea = ds<HTMLTextAreaElement, TextAreaProps>(function TextArea
   );
 });
 
-TextArea.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };
+TextArea.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { typing: { defaultValue: 'Text' }, focus: { defaultValue: 'Text' }, entered: { defaultValue: 'Text' }, readOnly: { defaultValue: 'Text' }, disabled: { defaultValue: 'Text' } } };

@@ -287,7 +287,7 @@ export const overlay: Record<string, FC> = {
                 <TextField size="large" label="신청자명" showLabel importance="required" showRequired placeholder="신청자명 입력" width="100%" />
               </div>
               <div data-pin="f2">
-                <Select size="large" label="증빙자료 유형" showLabel importance="required" showRequired state="selected" options={['사업자등록증', '법인등기부등본', '신분증 사본']} defaultValue="사업자등록증" width="100%" showScrollbar={false} />
+                <Select size="large" label="증빙자료 유형" showLabel importance="required" showRequired state="selected" options={['사업자등록증', '법인등기부등본', '신분증 사본']} defaultValue="사업자등록증" width="100%" />
               </div>
               <div data-pin="f3">
                 <DatePicker showCalendar={false} mode="date" size="large" label="발급일" showLabel importance="required" width="100%" style={{ width: '100%' }} />
@@ -346,7 +346,7 @@ export const overlay: Record<string, FC> = {
             </Stack>
           </div>
           <div data-pin="term">
-            <Select size="medium" label="약정" showLabel state="selected" options={['24개월', '12개월', '무약정']} defaultValue="24개월" width="100%" showScrollbar={false} />
+            <Select size="medium" label="약정" showLabel state="selected" options={['24개월', '12개월', '무약정']} defaultValue="24개월" width="100%" />
           </div>
         </div>
       ),
@@ -457,7 +457,7 @@ export const overlay: Record<string, FC> = {
         </Row>
       </Row>
     );
-    const role = (v: string) => <Select size="medium" importance="required" state="selected" options={['대표 회선', '일반']} defaultValue={v} width="100%" minWidth={0} showScrollbar={false} />;
+    const role = (v: string) => <Select size="medium" importance="required" state="selected" options={['대표 회선', '일반']} defaultValue={v} width="100%" minWidth={0} />;
     const view = (on: string[], filled: boolean) => (
       <Pin
         marks={pins(on, [
@@ -855,7 +855,7 @@ export const overlay: Record<string, FC> = {
                 <TextField size="medium" label="요금제명" showLabel importance="required" defaultValue="5G 프리미엄" width="100%" />
               </div>
               <div data-pin="status">
-                <Select size="medium" label="상태" showLabel importance="required" state="selected" options={['운영중', '대기', '중지']} defaultValue="운영중" width="100%" showScrollbar={false} />
+                <Select size="medium" label="상태" showLabel importance="required" state="selected" options={['운영중', '대기', '중지']} defaultValue="운영중" width="100%" />
               </div>
             </Stack>
           </Accordion>

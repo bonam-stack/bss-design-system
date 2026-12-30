@@ -203,6 +203,11 @@ export function buildTree(comp: ComponentData, layer: Layer, opts: TreeOptions):
         const side = node.size[0] === 0 ? 'left' : 'top';
         // 테두리 두께가 상자 크기에 들어가 부모 가운데 정렬로 선 중심이 맞는다
         css[`border-${side}`] = `${w} ${node.dash?.length ? 'dashed' : 'solid'} ${paint(stroke)}`;
+      } else if (node.dash?.length) {
+        // 점선 테두리(예: FileDropzone · ImageAddButton dash 4·4): 그림자로는 점선을 못 그리므로 점선 바깥선으로.
+        // 안쪽 선은 안으로 두께만큼 당겨(outline-offset) Figma처럼 크기 · 배치에 영향이 없다
+        css.outline = `${w} dashed ${paint(stroke)}`;
+        css['outline-offset'] = node.strokeAlign === 'INSIDE' ? `calc(-1 * ${w})` : node.strokeAlign === 'CENTER' ? `calc(${w} / -2)` : '0';
       } else if (node.strokeAlign === 'INSIDE') {
         shadows.push(`inset 0 0 0 ${w} ${paint(stroke)}`);
       } else {

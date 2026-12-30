@@ -4,7 +4,7 @@
 // 블록 하나 = 컴포넌트 하나(…Pop · …Bar). 상태 그림은 값만 넣어 그리고, 직접 해보기(demos/popup.tsx)는 같은 컴포넌트에 동작을 넣는다.
 import { Fragment } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Badge, Button, Callout, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, Modal, Pagination, PasswordField, ProgressBar, RadioGroup, SearchField, SidePanel, Stepper, Tabs, Tag, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Badge, Button, Callout, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, Modal, NumberField, Pagination, PasswordField, ProgressBar, RadioGroup, SearchField, SidePanel, Tabs, Tag, TextArea, TextField, Toast, tok } from '../../../ds';
 import { Select } from '../pick';
 import type { ModalSize } from '../../../ds/components/Modal';
 import { Card, DataGrid, Grow, N, Row, Slot, Stack, Stage, Text } from '../kit';
@@ -66,7 +66,7 @@ export function PlanCalc({ plan = PLANS[0][0], lines = 2, sale = '선택약정 2
     <>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: tok('space-16') }}>
         <Select size="large" showLabel label="요금제" value={plan} onChange={onPlan} options={PLANS.map((p) => p[0])} width="100%" minWidth={0} />
-        <Stepper size="large" showLabel label="회선 수" value={lines} onChange={onLines} min={1} max={10} suffix="회선" width="100%" />
+        <NumberField size="large" showLabel label="회선 수" value={lines} onChange={onLines} min={1} max={10} suffix="회선" width="100%" />
         <Select size="large" showLabel label="할인" value={sale} onChange={onSale} options={['없음', '선택약정 25%']} width="100%" minWidth={0} />
       </div>
       <Card tone="faint" style={{ ...box12, border: 0 }}>
@@ -518,7 +518,7 @@ export function ExcelPop({ n = off, step, open, file = '', mode = 'except', dup 
                         ['오류', bad.length],
                       ] as const
                     ).map(([k, c]) => (
-                      <FilterChip key={k} size="medium" label={k} showCount count={String(c)} selection={filter === k ? 'selected' : 'unselected'} onSelectionChange={() => onFilter?.(k)} />
+                      <FilterChip key={k} size="medium" type="count" label={k} count={String(c)} selection={filter === k ? 'selected' : 'unselected'} onSelectionChange={() => onFilter?.(k)} />
                     ))}
                   </Row>,
                 )}

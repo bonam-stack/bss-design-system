@@ -744,7 +744,7 @@
       "design": true,
       "ux": true,
       "meaning": "자유 입력 한 칸",
-      "variants": "default · clear",
+      "variants": "none · square / none · attention · required",
       "key": "text-field",
       "nameKo": "텍스트 입력",
       "group": "입력"
@@ -789,6 +789,45 @@
       "group": "입력"
     },
     {
+      "code": "c-checkbox-group",
+      "kind": "comp",
+      "name": "CheckboxGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "체크박스 여러 개를 가로로 묶음 · 여러 개 선택 · 위 라벨 선택",
+      "variants": "large · medium / 라벨 있음 · 없음",
+      "key": "checkbox-group",
+      "nameKo": "체크박스 그룹",
+      "group": "입력"
+    },
+    {
+      "code": "c-checkbox-card",
+      "kind": "comp",
+      "name": "CheckboxCard",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "제목 · 보조 텍스트 · 값이 있는 카드형 복수 선택 항목 (예: 부가서비스)",
+      "variants": "unchecked · checked / default · hover · pressed · disabled",
+      "key": "checkbox-card",
+      "nameKo": "체크박스 카드",
+      "group": "입력"
+    },
+    {
+      "code": "c-checkbox-card-group",
+      "kind": "comp",
+      "name": "CheckboxCardGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "체크박스 카드를 세로로 쌓는 복수 선택 그룹",
+      "variants": "-",
+      "key": "checkbox-card-group",
+      "nameKo": "체크박스 카드 그룹",
+      "group": "입력"
+    },
+    {
       "code": "c-radio-group",
       "kind": "comp",
       "name": "RadioGroup",
@@ -799,6 +838,58 @@
       "variants": "-",
       "key": "radio-group",
       "nameKo": "라디오 그룹",
+      "group": "입력"
+    },
+    {
+      "code": "c-radio-card",
+      "kind": "comp",
+      "name": "RadioCard",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "이미지 · 제목 · 보조 텍스트 · 값이 있는 카드형 단일 선택 항목 (예: 단말 · 요금제)",
+      "variants": "vertical · horizontal / unchecked · checked / default · hover · pressed · disabled",
+      "key": "radio-card",
+      "nameKo": "라디오 카드",
+      "group": "입력"
+    },
+    {
+      "code": "c-radio-card-group",
+      "kind": "comp",
+      "name": "RadioCardGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "라디오 카드를 2열(세로형) · 한 줄에 하나(가로형)로 나열하는 단일 선택 그룹",
+      "variants": "vertical · horizontal",
+      "key": "radio-card-group",
+      "nameKo": "라디오 카드 그룹",
+      "group": "입력"
+    },
+    {
+      "code": "c-radio-chip",
+      "kind": "comp",
+      "name": "RadioChip",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "여러 항목 중 하나만 고르는 스퀘어형 칩 (라디오 방식)",
+      "variants": "unchecked · checked / default · hover · pressed · disabled",
+      "key": "radio-chip",
+      "nameKo": "라디오 칩",
+      "group": "입력"
+    },
+    {
+      "code": "c-radio-chip-group",
+      "kind": "comp",
+      "name": "RadioChipGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "라디오 칩을 가로로 나열해 하나만 고르는 묶음",
+      "variants": "-",
+      "key": "radio-chip-group",
+      "nameKo": "라디오 칩 그룹",
       "group": "입력"
     },
     {
@@ -861,10 +952,23 @@
       "design": true,
       "ux": true,
       "meaning": "필터 전환·입력값 표시",
-      "variants": "filter · input",
+      "variants": "basic · count",
       "nameKo": "필터 칩",
       "group": "입력",
       "key": "filter-chip"
+    },
+    {
+      "code": "c-filter-chip-group",
+      "kind": "comp",
+      "name": "FilterChipGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "필터 조건 칩을 가로로 나열해 여럿을 선택 · 해제",
+      "variants": "basic · count / large · medium · small",
+      "key": "filter-chip-group",
+      "nameKo": "필터 칩 그룹",
+      "group": "입력"
     },
     {
       "code": "c-badge",
@@ -878,6 +982,32 @@
       "nameKo": "배지",
       "group": "피드백·알림",
       "key": "badge"
+    },
+    {
+      "code": "c-status-text",
+      "kind": "comp",
+      "name": "StatusText",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "상태를 아이콘과 문구로 표시",
+      "variants": "neutral · info · success · warning · danger / medium · small",
+      "key": "status-text",
+      "nameKo": "상태 텍스트",
+      "group": "피드백·알림"
+    },
+    {
+      "code": "c-status-text-group",
+      "kind": "comp",
+      "name": "StatusTextGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "상태 텍스트를 가로로 나열하는 묶음",
+      "variants": "medium · small",
+      "key": "status-text-group",
+      "nameKo": "상태 텍스트 그룹",
+      "group": "피드백·알림"
     },
     {
       "code": "c-tag",
@@ -968,7 +1098,59 @@
       "key": "lookup-field",
       "group": "입력",
       "meaning": "정해진 데이터 중 하나를 자동완성 · 찾기 팝업으로 찾아 지정",
-      "variants": "none · attention · required"
+      "variants": "icon · square · leadingSquare / none · attention · required"
+    },
+    {
+      "code": "c-file-dropzone",
+      "kind": "comp",
+      "name": "FileDropzone",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "파일을 끌어다 놓거나 버튼으로 골라 첨부하는 영역",
+      "variants": "default · dragOver · disabled",
+      "key": "file-dropzone",
+      "nameKo": "파일 첨부 영역",
+      "group": "입력"
+    },
+    {
+      "code": "c-file-upload-item",
+      "kind": "comp",
+      "name": "FileUploadItem",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "첨부한 파일 한 건의 이름 · 크기와 업로드 진행 상태 표시",
+      "variants": "waiting · uploading · completed · error",
+      "key": "file-upload-item",
+      "nameKo": "파일 업로드 항목",
+      "group": "입력"
+    },
+    {
+      "code": "c-image-upload-item",
+      "kind": "comp",
+      "name": "ImageUploadItem",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "첨부한 이미지 한 건을 썸네일과 파일 정보로 표시",
+      "variants": "completed · error",
+      "key": "image-upload-item",
+      "nameKo": "이미지 업로드 항목",
+      "group": "입력"
+    },
+    {
+      "code": "c-image-add-button",
+      "kind": "comp",
+      "name": "ImageAddButton",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "눌러서 첨부할 이미지를 고르는 추가 칸",
+      "variants": "default · hover · pressed · disabled",
+      "key": "image-add-button",
+      "nameKo": "이미지 추가 버튼",
+      "group": "입력"
     },
     {
       "code": "c-select",
@@ -978,10 +1160,23 @@
       "design": true,
       "ux": true,
       "meaning": "선택지 5개 이상에서 선택",
-      "variants": "single · multi",
+      "variants": "none · attention · required / large · medium · small",
       "nameKo": "셀렉트",
       "group": "입력",
       "key": "select"
+    },
+    {
+      "code": "c-option-list",
+      "kind": "comp",
+      "name": "OptionList",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "Select 펼친 목록 · 검색 결과 목록",
+      "variants": "select · suggestion / large · medium · small",
+      "key": "option-list",
+      "nameKo": "옵션 목록",
+      "group": "입력"
     },
     {
       "code": "c-remove-chip",
@@ -994,7 +1189,20 @@
       "key": "remove-chip",
       "group": "입력",
       "meaning": "선택한 값을 표시하고 지울 수 있게 할 때 씁니다",
-      "variants": "filled · outlined"
+      "variants": "-"
+    },
+    {
+      "code": "c-remove-chip-group",
+      "kind": "comp",
+      "name": "RemoveChipGroup",
+      "status": "pub",
+      "design": true,
+      "ux": false,
+      "meaning": "선택한 값 여러 개를 칩으로 나란히 표시하고 하나씩 지움",
+      "variants": "-",
+      "key": "remove-chip-group",
+      "nameKo": "삭제 칩 그룹",
+      "group": "입력"
     },
     {
       "code": "c-snackbar",
@@ -1120,7 +1328,7 @@
       "design": true,
       "ux": true,
       "meaning": "입력 후 바로 검색",
-      "variants": "large · medium · small",
+      "variants": "none · icon · round / large · medium · small",
       "nameKo": "검색 필드",
       "group": "입력",
       "key": "search-field"
@@ -1295,14 +1503,14 @@
       "variants": "top · right · bottom · left"
     },
     {
-      "code": "c-stepper",
+      "code": "c-number-field",
       "kind": "comp",
-      "name": "Stepper",
-      "nameKo": "스테퍼",
+      "name": "NumberField",
+      "nameKo": "숫자 입력",
       "status": "pub",
       "design": true,
       "ux": true,
-      "key": "stepper",
+      "key": "number-field",
       "group": "입력",
       "meaning": "범위가 정해져 있고 일정 단위로 늘리거나 줄이는 숫자를 입력할 때 씁니다",
       "variants": "none · attention · required"

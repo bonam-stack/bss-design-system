@@ -403,7 +403,7 @@ function ContentBasicDemo() {
           {chips.length ? (
             <>
               {chips.map(([k, label]) => (
-                <RemoveChip key={k} appearance="outlined" selection="selected" label={label} showLeadingIcon={false} showCount={false} removeLabel={`${label} 조건 해제`} onRemove={() => drop(k)} />
+                <RemoveChip key={k} label={label} removeLabel={`${label} 조건 해제`} onRemove={() => drop(k)} />
               ))}
               <Button type="text" appearance="base" label="전체 해제" showUnderline onClick={() => apply({})} />
             </>
@@ -809,6 +809,7 @@ function BasicCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
           label="신청자명"
           showLabel
           importance="required"
+          showRequired
           value={name}
           onChange={(v) => {
             setName(v);
@@ -828,8 +829,7 @@ function BasicCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
             label="요금제"
             showLabel
             importance="required"
-            actionType="round"
-            showActionButton
+            actionType="square"
             actionLabel="검색"
             placeholder="요금제를 검색해 고르세요"
             value={plan}
@@ -1038,13 +1038,14 @@ function GroupCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
   const fieldGrid: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: tok('space-16'), paddingTop: tok('space-12') };
   const fields: ReactNode[] = [
     <div key="0" style={fieldGrid}>
-      <TextField id={`${uid}-name`} size="medium" label="고객명" showLabel importance="required" value={v.name} onChange={(x) => set({ name: x })} invalid={!v.name.trim()} showHelperText={!v.name.trim()} helperText="고객명을 입력해 주세요." disabled={locked} width="100%" />
+      <TextField id={`${uid}-name`} size="medium" label="고객명" showLabel importance="required" showRequired value={v.name} onChange={(x) => set({ name: x })} invalid={!v.name.trim()} showHelperText={!v.name.trim()} helperText="고객명을 입력해 주세요." disabled={locked} width="100%" />
       <TextField
         id={`${uid}-birth`}
         size="medium"
         label="생년월일"
         showLabel
         importance="required"
+        showRequired
         placeholder="예: 1990.01.01"
         value={v.birth}
         onChange={(x) => set({ birth: x })}
@@ -1057,7 +1058,7 @@ function GroupCombo({ stack, scroller }: { stack?: boolean; scroller?: RefObject
     </div>,
     <div key="1" style={fieldGrid}>
       <div style={{ gridColumn: 'span 2' }}>
-        <LookupField id={`${uid}-plan`} size="medium" label="요금제" showLabel importance="required" actionType="round" showActionButton actionLabel="검색" placeholder="요금제를 검색해 고르세요" value={v.plan} onSearch={() => setPicker((o) => !o)} disabled={locked} width="100%" />
+        <LookupField id={`${uid}-plan`} size="medium" label="요금제" showLabel importance="required" actionType="square" actionLabel="검색" placeholder="요금제를 검색해 고르세요" value={v.plan} onSearch={() => setPicker((o) => !o)} disabled={locked} width="100%" />
         {picker ? (
           <PlanPicker
             onClose={() => setPicker(false)}

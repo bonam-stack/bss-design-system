@@ -6,7 +6,9 @@ import type { useInteraction } from './shared';
 import { FieldLabel } from './components/Label';
 import { HelperText } from './components/HelperText';
 
-export type FieldState = 'default' | 'hover' | 'focus' | 'entered' | 'readOnly' | 'disabled';
+// Figma 2026-12 갱신: TextField · PasswordField · TextArea · SearchField · NumberField의 state focus → typing (토큰 이름은 그대로 *-focus).
+// DateField · DatePicker는 아직 focus. 둘 다 받아 같은 모양(*-focus 토큰)으로 그린다
+export type FieldState = 'default' | 'hover' | 'focus' | 'typing' | 'entered' | 'readOnly' | 'disabled';
 export type Importance = 'none' | 'attention' | 'required';
 
 /** 모양을 정하는 상태: 고정한 state가 있으면 그것, 없으면 실제 상태(비활성 → 읽기 전용 → 포커스 → hover → 값 있음) */
@@ -22,9 +24,9 @@ export function fieldLook(o: { state?: FieldState; disabled?: boolean; readOnly?
 
 /** 상태 · 중요도 · 오류에 따른 칸 색 */
 export function fieldColors(look: FieldState, importance: Importance, invalid: boolean) {
-  const t = look === 'entered' ? 'default' : look === 'readOnly' ? 'readonly' : look;
+  const t = look === 'entered' ? 'default' : look === 'readOnly' ? 'readonly' : look === 'typing' ? 'focus' : look;
   const pre = importance === 'none' ? 'field' : `field-${importance}`;
-  const error = invalid && ['default', 'hover', 'focus', 'entered'].includes(look);
+  const error = invalid && ['default', 'hover', 'focus', 'typing', 'entered'].includes(look);
   const bgKey = error && t === 'default' ? 'error' : t;
   const borderKey = error ? 'error' : t;
   const fgKey = t === 'hover' ? 'default' : t;
@@ -87,7 +89,7 @@ export function FieldFrame(p: {
   /** 칸 오른쪽 버튼 (Figma fieldRow › trailingButton, 칸–버튼 간격 space/8). 있으면 칸 너비는 width, 전체는 버튼만큼 넓어진다 */
   trailing?: ReactNode;
 }) {
-  const helperError = p.invalid && ['default', 'hover', 'focus', 'entered'].includes(p.look);
+  const helperError = p.invalid && ['default', 'hover', 'focus', 'typing', 'entered'].includes(p.look);
   return (
     <div className={p.className} style={{ display: 'inline-flex', flexDirection: 'column', gap: tok(`${p.name}-label-space-gap`), width: p.trailing ? undefined : p.width, minWidth: p.trailing ? undefined : p.minWidth ?? `calc(${tok('size-40')} * 3)`, height: p.height, minHeight: p.minHeight, boxSizing: p.height ? 'border-box' : undefined, ...p.style }}>
       {p.showLabel && p.label ? (

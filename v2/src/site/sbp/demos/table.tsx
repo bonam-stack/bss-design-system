@@ -952,7 +952,7 @@ function ExpandDemo() {
             <div data-field="phone">
               <TextField size="medium" showLabel label="휴대폰" placeholder="'-' 없이 입력" value={draft.recv.phone} onChange={(v) => setRecv('phone', v)} invalid={!!err.phone} helperText={err.phone} showHelperText={!!err.phone} width="100%" />
             </div>
-            <LookupField size="medium" showLabel label="주소" actionType="round" showActionButton actionLabel="주소검색" value={draft.recv.addr} onSearch={() => setRecv('addr', ADDRS[(ADDRS.indexOf(draft.recv.addr) + 1) % ADDRS.length])} width="100%" />
+            <LookupField size="medium" showLabel label="주소" actionType="square" actionLabel="주소검색" value={draft.recv.addr} onSearch={() => setRecv('addr', ADDRS[(ADDRS.indexOf(draft.recv.addr) + 1) % ADDRS.length])} width="100%" />
             <Select size="medium" showLabel label="상태" options={Object.keys(ORDER_ST)} value={draft.recv.status} onChange={(v) => setRecv('status', v)} state="selected" width="100%" />
           </Stack>
         </div>
@@ -1161,7 +1161,7 @@ function InlineDemo() {
                 <CellTip msg={e.who} field="who">
                   <Select size="medium" importance="required" placeholder="담당자 선택" options={PEOPLE} value={r.who} onChange={(v) => { patch(r.key, { who: v }); setErr(r.key, 'who'); }} invalid={!!e.who} state={off ? 'disabled' : r.who ? 'selected' : undefined} aria-label="담당자" width="100%" minWidth={0} />
                 </CellTip>,
-                <LookupField size="medium" actionType="icon" showActionButton placeholder="주소 검색으로 입력" value={r.addr} onSearch={() => setPick(r.key)} state={off ? 'disabled' : undefined} aria-label="주소 검색" width="100%" />,
+                <LookupField size="medium" actionType="icon" placeholder="주소 검색으로 입력" value={r.addr} onSearch={() => setPick(r.key)} state={off ? 'disabled' : undefined} aria-label="주소 검색" width="100%" />,
                 // 행 액션 칸은 삭제 예정 행에서도 흐리게 하지 않는다 ([삭제 취소]를 누를 수 있게)
                 (s: CellState) => (
                   <GridCell align="center" state={s} showTrailingSpace width="100%">

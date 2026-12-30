@@ -9,16 +9,12 @@
     "extractedAt": "2026-11-26"
   },
   "group": "입력",
-  "overview": "Remove Chip은 선택한 값을 짧은 텍스트로 표시하고, 오른쪽 Remove Button으로 지울 수 있는 컴포넌트입니다.",
+  "overview": "Remove Chip은 선택한 값이나 적용한 조건을 짧은 텍스트로 표시하고, 오른쪽 Remove Button으로 지울 수 있는 컴포넌트입니다(예: 멀티 셀렉트 입력의 선택값, 적용된 필터). 눌러서 선택·해제하는 칩은 Filter Chip을 씁니다.",
   "anatomy": {
     "title": "Anatomy (구성)",
     "lead": "Chip을 이루는 필수/선택 요소의 구조를 말합니다.",
     "example": {
-      "appearance": "filled",
-      "selection": "unselected",
       "state": "default",
-      "showLeadingIcon": true,
-      "showCount": true,
       "showFocus": true
     },
     "parts": [
@@ -26,37 +22,25 @@
         "n": 1,
         "name": "Container",
         "layer": "root",
-        "desc": "Chip의 형태와 바탕을 정의하는 영역으로, 색·테두리·둥근 모서리로 구분과 강조를 표현합니다."
+        "desc": "Chip의 형태와 바탕을 정의하는 영역입니다. 테두리 없이 연한 회색 바탕과 작은 둥근 모서리로 표시하며, 상태에 따라 바탕이 한 단계씩 어두워집니다."
       },
       {
         "n": 2,
         "name": "Label",
         "layer": "label",
-        "desc": "필터 조건이나 선택값을 나타내는 텍스트 요소입니다."
+        "desc": "선택한 값이나 적용한 조건을 나타내는 텍스트 요소입니다. 한 줄로 표시합니다."
       },
       {
         "n": 3,
-        "name": "Leading Icon (Optional)",
-        "layer": "IconSlot",
-        "desc": "Label 앞에 두는 아이콘으로, Label과 같은 색입니다. showLeadingIcon을 켜면 표시합니다."
+        "name": "Remove Button",
+        "layer": "removeButton",
+        "desc": "Chip 오른쪽에 늘 표시하는 지우기 버튼입니다(Button iconPlain · small, 닫기 아이콘). Chip과 같은 State를 따라가며, 누르면 표시된 값을 지웁니다."
       },
       {
         "n": 4,
-        "name": "Count (Optional)",
-        "layer": "_Item/RemoveChip/Count",
-        "desc": "Label 뒤에 개수를 표시하는 텍스트 요소입니다. showCount를 켜면 표시합니다."
-      },
-      {
-        "n": 5,
-        "name": "Remove Button",
-        "layer": "_Item/RemoveChip/Remove",
-        "desc": "Chip 오른쪽에 위치하며, 표시된 값을 지우는 버튼입니다."
-      },
-      {
-        "n": 6,
         "name": "Focus Ring (Optional)",
         "layer": "focusRing",
-        "desc": "키보드로 포커스를 이동했을 때 Chip 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
+        "desc": "키보드로 Remove Button에 포커스를 이동했을 때 버튼 둘레에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
       }
     ]
   },
@@ -67,8 +51,6 @@
       {
         "name": "Default",
         "props": {
-          "appearance": "filled",
-          "selection": "unselected",
           "state": "default"
         },
         "desc": "조작하지 않은 기본 상태입니다."
@@ -76,101 +58,31 @@
       {
         "name": "Hover",
         "props": {
-          "appearance": "filled",
-          "selection": "unselected",
           "state": "hover"
         },
-        "desc": "마우스 커서가 Chip 위에 올라간 상태입니다."
+        "desc": "마우스 커서가 Chip 위에 올라간 상태입니다. 바탕이 한 단계 어두워지고 Remove Button도 Hover로 표시합니다."
       },
       {
         "name": "Pressed",
         "props": {
-          "appearance": "filled",
-          "selection": "unselected",
           "state": "pressed"
         },
-        "desc": "Chip을 누르고 있는 상태입니다."
+        "desc": "Chip을 누르고 있는 상태입니다. 바탕이 Hover보다 한 단계 더 어두워지고 Remove Button도 Pressed로 표시합니다."
       },
       {
         "name": "Focus Visible",
         "props": {
-          "appearance": "filled",
-          "selection": "unselected",
           "state": "default",
           "showFocus": true
         },
-        "desc": "키보드로 이동해 Focus Ring을 표시한 상태입니다. 다른 상태 위에 겹쳐 표시합니다."
-      },
-      {
-        "name": "Unselected",
-        "props": {
-          "appearance": "filled",
-          "selection": "unselected",
-          "state": "default"
-        },
-        "desc": "선택되지 않은 상태입니다."
-      },
-      {
-        "name": "Selected",
-        "props": {
-          "appearance": "filled",
-          "selection": "selected",
-          "state": "default"
-        },
-        "desc": "선택된 상태입니다. 브랜드 색으로 강조해 표시합니다."
+        "desc": "키보드로 Remove Button에 이동해 Focus Ring을 표시한 상태입니다. 다른 상태 위에 겹쳐 표시합니다."
       },
       {
         "name": "Disabled",
         "props": {
-          "appearance": "filled",
-          "selection": "unselected",
           "state": "disabled"
         },
-        "desc": "사용할 수 없는 상태입니다. 선택 여부는 연한 색으로 구분해 표시합니다."
-      }
-    ]
-  },
-  "variants": {
-    "title": "Variants (변형)",
-    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
-    "groups": [
-      {
-        "title": "Appearance",
-        "lead": "Remove Chip을 표현에 따라 구분합니다.",
-        "rows": [
-          {
-            "name": "Filled",
-            "props": {
-              "appearance": "filled",
-              "selection": "unselected"
-            },
-            "desc": "테두리 없이 바탕색으로 표시하는 형태입니다. 선택하면 브랜드 색으로 채워집니다."
-          },
-          {
-            "name": "Filled · Selected",
-            "props": {
-              "appearance": "filled",
-              "selection": "selected"
-            },
-            "desc": "선택한 Filled 칩입니다. 브랜드 색으로 채워집니다."
-          },
-          {
-            "name": "Outlined",
-            "props": {
-              "appearance": "outlined",
-              "selection": "unselected"
-            },
-            "desc": "바탕 없이 테두리로 표시하는 형태입니다. 선택하면 테두리와 Label이 브랜드 색으로 바뀝니다."
-          },
-          {
-            "name": "Outlined · Selected",
-            "props": {
-              "appearance": "outlined",
-              "selection": "selected"
-            },
-            "desc": "선택한 Outlined 칩입니다. 테두리와 Label이 브랜드 색으로 바뀝니다."
-          }
-        ]
+        "desc": "사용할 수 없는 상태입니다(필드가 비활성일 때). 바탕은 비활성 바탕으로 바뀌고 Label·Remove Button은 연한 색으로 표시하며, 지울 수 없습니다."
       }
     ]
   },
@@ -195,42 +107,42 @@
     "rules": [
       {
         "name": "State Priority · Background",
-        "desc": "Value가 색 계열(중립·브랜드)을 정하고, Interaction State가 그 안의 단계를 정합니다. Disabled에서도 선택 여부는 구분해 표시합니다.",
+        "desc": "Interaction State가 바탕 단계를 정합니다. Default에서 Hover · Pressed로 갈수록 한 단계씩 어두워지고, Disabled는 비활성 바탕입니다. 선택 상태는 없습니다(선택·해제는 Filter Chip).",
         "from": "Guideline · States"
       },
       {
         "name": "State Priority · Border",
-        "desc": "테두리가 있는 형태(Remove Chip Outlined)에만 해당합니다. Value를 따르며, Hover·Pressed에서는 바뀌지 않습니다.",
+        "desc": "테두리를 두지 않습니다. 상태는 바탕 단계로만 구분합니다.",
         "from": "Guideline · States"
       },
       {
         "name": "State Priority · Label",
-        "desc": "Value를 따릅니다. Disabled이면 Value와 관계없이 연한 색으로 바뀝니다.",
+        "desc": "Hover · Pressed에서도 같은 색을 유지합니다. Disabled이면 연한 색으로 바뀝니다.",
         "from": "Guideline · States"
       },
       {
-        "name": "State Priority · Count",
-        "desc": "Label과 구분되는 브랜드 계열 색으로 표시합니다. Disabled이면 Label과 같은 색으로 바뀝니다.",
+        "name": "State Priority · Remove Button",
+        "desc": "Chip과 같은 State를 따라갑니다. Chip이 Hover · Pressed이면 Remove Button도 Hover · Pressed로, Chip이 Disabled이면 함께 비활성으로 표시합니다.",
         "from": "Guideline · States"
       },
       {
         "name": "State Priority · Icon",
-        "desc": "Leading Icon과 Remove Button 아이콘은 Label과 같은 색 계열을 따릅니다.",
+        "desc": "Remove Button 아이콘은 Label과 같은 중립 색 계열을 따르고, Hover · Pressed에서 한 단계씩 진해집니다. Label 앞 아이콘과 개수는 두지 않습니다.",
         "from": "Guideline · States"
       },
       {
         "name": "State Priority · Focus Ring",
-        "desc": "Disabled를 포함한 모든 상태 위에 겹쳐 표시합니다.",
+        "desc": "Remove Button 둘레에 표시하며, Disabled를 포함한 모든 상태 위에 겹쳐 표시합니다.",
         "from": "Guideline · States"
       },
       {
         "name": "규격",
-        "desc": "높이 40 한 가지이며 모서리 R9999, 좌우 여백 16, 요소 사이 4입니다.",
+        "desc": "높이 28 한 가지이며 모서리 R4, 좌우 여백 8 · 위아래 여백 4, 요소 사이 4입니다. Label은 label/14/400, Remove Button 아이콘은 14입니다.",
         "from": "Guideline · Spec"
       }
     ],
     "do": [
-      "Chip은 조건을 고르거나 선택한 값을 표시할 때 사용합니다. (요금제 유형처럼 목록을 걸러 보는 조건을 Filter Chip으로 나열합니다.)"
+      "Chip은 조건을 고르거나 선택한 값을 표시할 때 사용합니다. (멀티 셀렉트에서 고른 값이나 상세조회로 적용한 조건을 Remove Chip으로 나열하고, 하나씩 지울 수 있게 합니다.)"
     ],
     "dont": [
       "실행 버튼을 Chip으로 만들지 않습니다. (조회·초기화·다운로드처럼 작업을 실행하는 동작은 Button으로 표시합니다.)"
@@ -239,5 +151,9 @@
       "id": "guideline-remove-chip",
       "title": "BSS Design Guideline v2.0 · Chip"
     }
-  }
+  },
+  "notes": [
+    "2026-12-30 Figma가 RemoveChip 세트를 새로 만들었습니다(18884:18057). 예전 appearance(filled · outlined) · selection · showLeadingIcon · showCount는 없어졌고, React는 이 이름을 넘겨도 무시합니다.",
+    "React RemoveChip은 마우스로 Chip 어디를 눌러도 Remove Button과 같이 지웁니다(누를 자리를 Chip 전체로 넓힘). 키보드는 Remove Button으로 이동해 Enter · Space로 지웁니다."
+  ]
 }

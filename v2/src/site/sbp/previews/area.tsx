@@ -256,8 +256,8 @@ const InputBasic = ({ size, n = off, k = '' }: { size: 'large' | 'medium'; n?: N
   <>
     <SlotHead title="발급 정보 입력">{n(`${k}-1`, <Button appearance="primary" size="medium" label="송신" />)}</SlotHead>
     <Stack gap={24} style={body}>
-      {n(`${k}-2`, <TextField size={size} label="신청자명" showLabel importance="required" defaultValue="홍길동" width="100%" />)}
-      {n(`${k}-3`, <LookupField size="medium" label="요금제" showLabel importance="required" actionType="round" showActionButton actionLabel="검색" defaultValue="5G 프리미엄" width="100%" />)}
+      {n(`${k}-2`, <TextField size={size} label="신청자명" showLabel importance="required" showRequired defaultValue="홍길동" width="100%" />)}
+      {n(`${k}-3`, <LookupField size="medium" label="요금제" showLabel importance="required" actionType="square" actionLabel="검색" defaultValue="5G 프리미엄" width="100%" />)}
     </Stack>
     <SlotFoot>
       <Text size={12} tone="muted">
@@ -305,11 +305,11 @@ const InputGroup = ({ n = off, k = '' }: { n?: Nf; k?: string }) => {
   const fields: Record<string, ReactNode> = {
     '고객 정보': (
       <>
-        {n(`${k}-3`, <TextField size="medium" label="고객명" showLabel importance="required" defaultValue="홍길동" width="100%" />)}
-        {n(`${k}-4`, <TextField size="medium" label="생년월일" showLabel importance="required" width="100%" />)}
+        {n(`${k}-3`, <TextField size="medium" label="고객명" showLabel importance="required" showRequired defaultValue="홍길동" width="100%" />)}
+        {n(`${k}-4`, <TextField size="medium" label="생년월일" showLabel importance="required" showRequired width="100%" />)}
       </>
     ),
-    '상품/요금제': <div style={{ gridColumn: 'span 2' }}>{n(`${k}-5`, <LookupField size="medium" label="요금제" showLabel importance="required" actionType="round" showActionButton actionLabel="검색" width="100%" />)}</div>,
+    '상품/요금제': <div style={{ gridColumn: 'span 2' }}>{n(`${k}-5`, <LookupField size="medium" label="요금제" showLabel importance="required" actionType="square" actionLabel="검색" width="100%" />)}</div>,
   };
   return (
     <>
@@ -529,9 +529,9 @@ const ColCards = ({ a, b }: { a: ReactNode; b: ReactNode }) => (
 
 // ---------- 상세 검색 (layout_content_basic 슬롯 2 · search_sub_general) ----------
 
-/** 적용 상태 칩: removeChip(outlined · selected · 앞 아이콘 · 개수 없음) */
+/** 적용 상태 칩: RemoveChip(선택한 값 + × 버튼) */
 const Applied = ({ label, name }: { label: string; name: string }) => (
-  <RemoveChip appearance="outlined" defaultSelection="selected" label={label} showLeadingIcon={false} showCount={false} removeLabel={`${name} 조건 해제`} />
+  <RemoveChip label={label} removeLabel={`${name} 조건 해제`} />
 );
 
 // ---------- 콜아웃 성격 (page_callout) ----------

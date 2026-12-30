@@ -1,5 +1,6 @@
 // RadioGroup: Radio를 가로로 놓고 하나만 고르게 묶는다. children으로 Radio를 넣거나 options로 넘긴다.
-// Figma: BSS DS Library v2.0.1 ❖ RadioGroup (size 2, content 슬롯, 간격 radio/group/space/gap 12, showLabel: 위에 Label subtle · 라벨–라디오 간격 large 12 · medium 8)
+// Figma: BSS DS Library v2.0.1 ❖ RadioGroup (4971:31723) · size 2(large · medium), showLabel: 위에 Label subtle · 라벨–라디오 간격 large 12 · medium 8
+//        radioItems 프레임에 Radio Item1~20(기본 3개 보임), 간격 radio/group/space/gap 12. 2026-12-30 Figma에서 content 슬롯 속성이 빠졌다 (React는 그대로 children · options)
 import { useId, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Label } from './Label';
@@ -16,7 +17,7 @@ export interface RadioGroupProps {
   disabled?: boolean;
   /** children 대신 넘기는 항목 */
   options?: { value: string; label: string; disabled?: boolean }[];
-  /** Figma content 슬롯: Radio들 */
+  /** 넣을 Radio들 (Figma radioItems의 Item1~20 자리) */
   children?: ReactNode;
   /** 위 라벨 (Label emphasis=subtle, TextField와 같은 방식) */
   showLabel?: boolean;
@@ -55,7 +56,7 @@ export const RadioGroup = ds<HTMLDivElement, RadioGroupProps>(function RadioGrou
         {showLabel ? (
           <Label id={labelId} emphasis="subtle" label={label} />
         ) : null}
-        <div role="radiogroup" data-part="content" aria-label={showLabel ? undefined : aria['aria-label']} aria-labelledby={showLabel ? labelId : undefined} style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-group-space-gap'), minHeight: tok(size === 'large' ? 'font-label-16-500-line-height' : 'font-label-14-400-line-height') }}>
+        <div role="radiogroup" data-part="radioItems" aria-label={showLabel ? undefined : aria['aria-label']} aria-labelledby={showLabel ? labelId : undefined} style={{ display: 'inline-flex', alignItems: 'center', gap: tok('radio-group-space-gap'), minHeight: tok(size === 'large' ? 'font-label-16-500-line-height' : 'font-label-14-400-line-height') }}>
           {children ?? list!.map((o) => <Radio key={o.value} value={o.value} label={o.label} disabled={o.disabled} />)}
         </div>
       </div>

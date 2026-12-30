@@ -9,19 +9,19 @@
     "extractedAt": "2026-11-26"
   },
   "group": "입력",
-  "overview": "Search Field는 필드 안에 Search Button이 포함된 검색어 입력 컴포넌트입니다. Text Field와 같은 구조와 상태 기준을 따르며, 검색어를 입력해 결과를 찾을 때 사용합니다.",
+  "overview": "Search Field는 검색어를 입력해 결과를 찾는 입력 컴포넌트입니다. 기본형은 필드 안 앞쪽에 검색 아이콘(Leading Icon)을 두고, 필요하면 입력 상자 오른쪽에 조회 버튼(Action Button)을 둡니다. Text Field와 같은 구조와 상태 기준을 따릅니다.",
   "anatomy": {
     "title": "Anatomy (구성)",
     "lead": "Search Field를 이루는 필수/선택 요소의 구조를 말합니다.",
     "example": {
+      "actionType": "none",
       "importance": "none",
-      "state": "focus",
+      "state": "typing",
       "invalid": "false",
       "size": "large",
       "showLabel": true,
       "showHelperText": true,
-      "showClear": true,
-      "showSearchButton": true,
+      "showLeadingIcon": true,
       "showFocus": true
     },
     "parts": [
@@ -51,24 +51,30 @@
       },
       {
         "n": 5,
-        "name": "Search Button (Optional)",
-        "layer": "searchButton",
-        "desc": "검색 기능을 나타내는 아이콘 버튼입니다. showSearchButton을 켜면 표시합니다. Container 안의 왼쪽에 배치합니다."
+        "name": "Leading Icon (Optional)",
+        "layer": "leadingIcon",
+        "desc": "검색 입력임을 나타내는 아이콘입니다. 누르지 않는 표시용이며 Input Area 앞에 둡니다. actionType이 none일 때 showLeadingIcon을 켜면 표시합니다(기본 켬). ReadOnly·Disabled에서는 비활성 색으로 표시합니다."
       },
       {
         "n": 6,
-        "name": "Clear Button (Optional)",
+        "name": "Clear Button",
         "layer": "clearButton",
-        "desc": "입력한 값을 한 번에 지우는 버튼입니다. 값이 있을 때(Focus·Filled) showClear를 켜면 표시합니다."
+        "desc": "입력한 값을 한 번에 지우는 버튼입니다. 값이 있을 때(Typing·Filled) Container 안 오른쪽 끝에 표시합니다."
       },
       {
         "n": 7,
+        "name": "Action Button (Optional)",
+        "layer": "actionButton",
+        "desc": "입력한 검색어로 검색을 실행하는 조회 버튼입니다. actionType이 icon이면 아이콘 버튼, round이면 문구 버튼(예: 주소검색)을 입력 상자 오른쪽에 둡니다. 버튼 크기는 필드 size를 따르며, 필드가 Hover·Typing이어도 기본 모양, ReadOnly·Disabled이면 비활성입니다."
+      },
+      {
+        "n": 8,
         "name": "Helper Text (Optional)",
         "layer": "helperText",
         "desc": "필드 아래에 표시하는 안내 문구 또는 오류 메시지입니다. showHelperText를 켜면 표시합니다. 문구 규칙은 Helper Text 문서를 따릅니다."
       },
       {
-        "n": 8,
+        "n": 9,
         "name": "Focus Ring (Optional)",
         "layer": "focusRing",
         "desc": "키보드로 포커스를 이동했을 때 Container 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
@@ -76,14 +82,13 @@
     ],
     "more": [
       {
+        "actionType": "icon",
         "importance": "none",
         "state": "default",
         "invalid": "false",
         "size": "large",
         "showLabel": true,
-        "showHelperText": true,
-        "showClear": true,
-        "showSearchButton": true
+        "showHelperText": true
       }
     ]
   },
@@ -106,11 +111,11 @@
         "desc": "마우스 커서가 Container 위에 올라간 상태입니다."
       },
       {
-        "name": "Focus",
+        "name": "Typing",
         "props": {
-          "state": "focus"
+          "state": "typing"
         },
-        "desc": "값을 입력하고 있는 상태입니다. 커서를 표시하며, Clear Button을 함께 표시합니다."
+        "desc": "값을 입력하고 있는 상태입니다. 커서를 표시하며, 값이 있으면 Clear Button을 함께 표시합니다."
       },
       {
         "name": "Focus Visible",
@@ -147,14 +152,14 @@
         "props": {
           "state": "readOnly"
         },
-        "desc": "값은 표시되지만 변경할 수 없는 상태입니다. 필드 안의 Search Button은 비활성으로 표시합니다."
+        "desc": "값은 표시되지만 변경할 수 없는 상태입니다. 앞 검색 아이콘과 Action Button은 비활성으로 표시합니다."
       },
       {
         "name": "Disabled",
         "props": {
           "state": "disabled"
         },
-        "desc": "사용할 수 없는 상태입니다. 클릭하거나 입력할 수 없으며, 필요하면 비활성 사유를 보조 안내로 제공할 수 있습니다."
+        "desc": "사용할 수 없는 상태입니다. 클릭하거나 입력할 수 없으며, Action Button도 비활성으로 표시합니다. 필요하면 비활성 사유를 보조 안내로 제공할 수 있습니다."
       },
       {
         "name": "None",
@@ -178,6 +183,33 @@
     "title": "Variants (변형)",
     "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
     "groups": [
+      {
+        "title": "Action Type",
+        "lead": "검색을 실행하는 방법과 조회 버튼(Action Button)의 모양을 구분합니다. 어느 Action Type에서든 Enter로 검색할 수 있습니다.",
+        "rows": [
+          {
+            "name": "None",
+            "props": {
+              "actionType": "none"
+            },
+            "desc": "기본형입니다. 조회 버튼 없이 필드 안 앞쪽에 검색 아이콘을 두고, Enter로 검색합니다. 목록 위 검색처럼 입력하면서 결과를 찾는 자리에 씁니다."
+          },
+          {
+            "name": "Icon",
+            "props": {
+              "actionType": "icon"
+            },
+            "desc": "입력 상자 오른쪽에 아이콘 조회 버튼을 둡니다. 앞 검색 아이콘은 두지 않습니다. 버튼을 눌러 검색을 실행하는 조회 조건에 씁니다."
+          },
+          {
+            "name": "Round",
+            "props": {
+              "actionType": "round"
+            },
+            "desc": "입력 상자 오른쪽에 문구 조회 버튼을 둡니다. 앞 검색 아이콘은 두지 않습니다. ‘주소검색’처럼 아이콘만으로 동작이 전달되지 않을 때 버튼 문구로 알립니다."
+          }
+        ]
+      },
       {
         "title": "Importance",
         "lead": "입력값의 중요도에 따라 바탕색으로 강조합니다. Importance는 한 번에 하나만 지정하며, Attention과 Required가 모두 해당하면 Required를 고릅니다. ReadOnly에서는 Attention만 강조를 유지하고, Disabled에서는 강조를 표시하지 않습니다.",
@@ -252,7 +284,7 @@
         },
         {
           "text": "숫자를 일정 단위로 늘리거나 줄일 때",
-          "alt": "Stepper"
+          "alt": "NumberField"
         },
         {
           "text": "조회 팝업에서 값을 찾아 넣을 때",
@@ -272,7 +304,7 @@
       },
       {
         "name": "State Priority · Icon·Button",
-        "desc": "ReadOnly·Disabled에서는 비활성 색으로 표시합니다. Clear Button은 Focus·Filled에서만 표시합니다.",
+        "desc": "ReadOnly·Disabled에서는 앞 검색 아이콘과 Action Button을 비활성으로 표시합니다. Action Button은 필드가 Hover·Typing이어도 기본 모양을 유지합니다. Clear Button은 Typing·Filled에서만 표시합니다.",
         "from": "Guideline · States"
       },
       {
@@ -282,7 +314,7 @@
       },
       {
         "name": "State Priority · 배경",
-        "desc": "배경은 필드의 성격을 유지합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준이며, Hover이면 한 단계 진한 바탕, Focus·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕으로 바뀌고(Attention만 진한 강조 바탕), Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
+        "desc": "배경은 필드의 성격을 유지합니다. 필드 스타일(None·Required·Attention)의 바탕이 기준이며, Hover이면 한 단계 진한 바탕, Typing·Error이면 기준 바탕을 그대로 유지합니다. ReadOnly이면 읽기 전용 바탕으로 바뀌고(Attention만 진한 강조 바탕), Disabled이면 스타일과 관계없이 비활성 바탕입니다.",
         "from": "Guideline · Field Rules › States"
       },
       {
@@ -357,7 +389,7 @@
       },
       {
         "name": "상태 조합",
-        "desc": "Required + Error·Attention + Error는 필수·강조 배경을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Focus는 필수 배경에 입력 중 테두리, Required + ReadOnly는 읽기 전용 배경·테두리, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 유지합니다. Required·Attention + Disabled는 비활성 배경·테두리, Required + Filled는 필수 배경·테두리를 유지합니다.",
+        "desc": "Required + Error·Attention + Error는 필수·강조 배경을 유지하고 오류 테두리와 오류 링을 표시합니다. Required + Typing은 필수 배경에 입력 중 테두리, Required + ReadOnly는 읽기 전용 배경·테두리, Attention + ReadOnly는 강조 배경을 한 단계 진하게 유지하고 강조 테두리를 유지합니다. Required·Attention + Disabled는 비활성 배경·테두리, Required + Filled는 필수 배경·테두리를 유지합니다.",
         "from": "Guideline · Field Rules › States › State Combination Examples"
       },
       {
@@ -386,8 +418,8 @@
         "from": "Guideline · Content › Writing"
       },
       {
-        "name": "Importance × Size",
-        "desc": "모든 조합을 사용할 수 있습니다.",
+        "name": "Action Type × Importance × Size",
+        "desc": "모든 조합을 사용할 수 있습니다. 앞 검색 아이콘은 Action Type None에서만 씁니다.",
         "from": "Guideline · Variants › Combination"
       }
     ],

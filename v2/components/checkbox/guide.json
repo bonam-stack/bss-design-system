@@ -18,6 +18,7 @@
       "size": "large",
       "state": "default",
       "showLabel": true,
+      "showTrailingAction": true,
       "showFocus": true
     },
     "parts": [
@@ -35,6 +36,12 @@
       },
       {
         "n": 3,
+        "name": "Trailing Action (Optional)",
+        "layer": "actionButton",
+        "desc": "Label 바로 뒤에 두는 아이콘 버튼(Button iconPlain · base)입니다. 약관 상세보기처럼 항목 내용을 따로 열어 볼 때 씁니다. showTrailingAction을 켜면 표시하며 기본값은 false입니다. 크기는 Checkbox 크기를 따르고(large 20 · medium 16), Checkbox가 Disabled이면 함께 Disabled가 됩니다. 눌러도 선택값은 바뀌지 않습니다."
+      },
+      {
+        "n": 4,
         "name": "Focus Ring (Optional)",
         "layer": "focusRing",
         "desc": "키보드로 포커스를 이동했을 때 State Indicator 바깥에 표시하는 링입니다. showFocus를 켜면 표시합니다. 규격은 Focus Ring 문서를 따릅니다."
@@ -140,6 +147,32 @@
               "state": "default"
             },
             "desc": "일반적인 폼 입력에서 사용하는 기본 크기입니다. 대부분의 입력 상황에 적합합니다."
+          }
+        ]
+      },
+      {
+        "title": "Trailing Action",
+        "lead": "Label 뒤에 아이콘 버튼을 둘지 정합니다. 기본은 두지 않습니다.",
+        "rows": [
+          {
+            "name": "없음",
+            "props": {
+              "size": "large",
+              "selection": "checked",
+              "state": "default",
+              "showTrailingAction": false
+            },
+            "desc": "State Indicator와 Label만 둡니다. 대부분의 선택에 사용합니다."
+          },
+          {
+            "name": "있음",
+            "props": {
+              "size": "large",
+              "selection": "checked",
+              "state": "default",
+              "showTrailingAction": true
+            },
+            "desc": "Label 뒤에 아이콘 버튼을 둡니다. 약관 동의처럼 항목 내용을 따로 열어 봐야 할 때 사용합니다. 버튼을 눌러도 선택값은 바뀌지 않습니다."
           }
         ]
       }
@@ -310,6 +343,7 @@
     ]
   },
   "notes": [
-    "States의 Interaction State(Hover·Pressed·Focus Visible)는 가이드에서 Unchecked·Checked·Indeterminate 세 값에 모두 적용되며, 여기서는 Unchecked로 보여 줍니다."
+    "States의 Interaction State(Hover·Pressed·Focus Visible)는 가이드에서 Unchecked·Checked·Indeterminate 세 값에 모두 적용되며, 여기서는 Unchecked로 보여 줍니다.",
+    "Trailing Action은 Checkbox와 따로 된 버튼입니다. Tab으로 따로 이동하고, 누르면 연결된 기능만 실행하며 선택값은 바꾸지 않습니다. 아이콘만 보이므로 하는 일을 화면 읽기용 이름으로 줍니다(예: 약관 상세보기). Checkbox가 Hover · Pressed여도 버튼은 제 상태(Default)를 유지합니다."
   ]
 }

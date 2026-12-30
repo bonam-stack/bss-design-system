@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "lookup-field",
   "name": "LookupField",
-  "description": "값 표시 영역에 조회 버튼이 붙은 조회 필드(LookupField)입니다. 조회 버튼은 icon·round이면 값 표시 영역 오른쪽, file이면 왼쪽에 붙습니다. 직접 입력하지 않고 조회 창에서 고른 값을 표시합니다. 라벨·값 표시 상자·조회 버튼·도움말을 묶은 필드에 대응하며, 값 표시는 _Item/LookupField/Value(조회 전 placeholder, 조회로 고른 값)를 씁니다. 조회 버튼(actionButton)은 actionType에 따라 icon이면 Button(type=icon, base), round면 Button(type=round, base), file이면 Button(type=square, secondary, 앞 아이콘 Icon/OutlinedUpload, 문구 파일 선택) 인스턴스이고, 필드가 hover여도 조회 버튼은 기본(default) 모양이고, 필드가 readOnly·disabled이면 disabled 모양입니다. actionType: icon 아이콘 조회 버튼, round 문구 조회 버튼(문구와 앞·뒤 아이콘은 actionButton의 label·showLeadingIcon·showTrailingIcon에서 설정), file 파일 선택 버튼(값 표시 상자 앞에 두고, 고른 파일 이름을 값 표시 상자에 표시. 기본 너비 400). file은 showTrailingButton을 켜면 값 표시 상자 뒤에 버튼(trailingButton, Button square · primary, 기본 문구 '유효성 검사')을 둡니다. 필드가 disabled면 버튼도 disabled이고, 문구 · appearance는 trailingButton에서 바꿉니다(검사 완료 후 accent 등). icon·round·file 모두 필드 너비를 늘리면 값 표시 상자가 채워지며(Fill), 값 표시 상자는 최소 120입니다. 문구가 길면 필드 너비를 늘려 맞춥니다. state: default 기본, hover :hover, selected 값 선택 완료(조회해 고른 값 있음), readOnly readonly, disabled disabled(focus 변형은 없음). importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover는 바탕은 hover 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showActionButton은 actionType과 관계없이 조회 버튼(actionButton) 표시 여부, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 lookupField/*(값 표시 상자–버튼 간격은 lookupField/space/gap), 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 lookupField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 lookupField-*·field-*입니다.",
+  "description": "직접 입력 없이 트리거(오른쪽 버튼)로만 값을 채우는 조회 필드(LookupField)입니다. 사이드패널 · 조회 창에서 고른 값을 값 표시 상자에 보여 주며, 값 표시는 Item/LookupField/Value(조회 전 placeholder, 고른 값)를 씁니다. 직접 입력이 되는 조회는 SearchField, 입력한 값으로 다음 동작을 하는 버튼은 TextField(actionType=square)를 씁니다. actionType: icon 값 표시 상자 오른쪽에 아이콘 버튼(actionButton, Button type=icon · base, 기본 Icon/OutlinedSidePanel, actionButton &amp;amp;gt; IconSlot에서 교체), square 값 표시 상자 오른쪽에 텍스트 버튼(Button square · secondary, 문구는 actionButton의 label에서 변경, 예: 주소검색). 버튼 size는 필드 size와 같고, 필드가 hover · selected여도 버튼은 default, 필드가 readOnly · disabled이면 버튼도 disabled입니다. 값 표시 상자는 200 기준이며 필드 너비를 늘리면 채워지고(Fill), 오류 테두리 · 포커스 링 · 도움말은 값 표시 상자 폭 기준입니다. state: default 기본, hover :hover, selected 값 선택 완료(고른 값 있음), readOnly readonly, disabled disabled(직접 입력이 없어 typing 변형은 없음). importance: none 기본, attention 노랑 강조, required 주황 필수. invalid=true는 aria-invalid=true입니다. 오류일 때 default는 오류 바탕·테두리·바깥 링(invalidBox), hover는 바탕은 hover 값이고 테두리·바깥 링만 오류, readOnly·disabled는 오류를 표시하지 않습니다(attention·required도 같음). size: large 40·medium 36·small 28. showLabel은 라벨, showHelperText는 도움말, showFocus는 키보드 포커스 링입니다. 색은 field/*(변형은 field/attention·required/*), 치수는 lookupField/*(값 표시 상자–버튼 간격은 lookupField/space/gap), 오류 링은 field/ring/*, 포커스 링은 focusRing/*와 lookupField/[사이즈]/focusRing/radius에 연결합니다. 토큰 이름은 lookupField-*·field-*입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "5168:16374",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=5168-16374",
     "page": {
       "nodeId": "13223:2609",
-      "name": "    ❖ Lookup Field                                                  📌 (11/27일 업데이트)"
+      "name": "    ❖ Lookup Field                                                📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "0114c843699d7f204bdc3200976e629b62cc206f",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -30,20 +30,8 @@
       "default": false
     },
     {
-      "name": "showActionButton",
-      "figmaName": "showActionButton#12329:84",
-      "type": "boolean",
-      "default": true
-    },
-    {
       "name": "showLabel",
       "figmaName": "showLabel#12329:109",
-      "type": "boolean",
-      "default": false
-    },
-    {
-      "name": "showTrailingButton",
-      "figmaName": "showTrailingButton#19213:11",
       "type": "boolean",
       "default": false
     },
@@ -54,8 +42,8 @@
       "default": "icon",
       "options": [
         "icon",
-        "round",
-        "file"
+        "square",
+        "leadingSquare"
       ]
     },
     {
@@ -1459,7 +1447,7 @@
       "nodeId": "15454:2935",
       "key": "cc38fee476026083a9e4bb1554e1b6a5ef1f5a5b",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -1474,7 +1462,7 @@
       "nodeId": "15454:2972",
       "key": "c4c71afa50f4eac3d44c29ea9ea68647bf9826af",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -1489,7 +1477,7 @@
       "nodeId": "15454:3009",
       "key": "2adfea05c0fb680ebbc1dd6281fe5ca335b63dd3",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "false",
@@ -1504,7 +1492,7 @@
       "nodeId": "15454:3046",
       "key": "699b65e28c33df52faa244abe3131db17fd7a6c3",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -1519,7 +1507,7 @@
       "nodeId": "15454:3083",
       "key": "4b35d750db4223cb57d0e5eef09e5e1f24c775df",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -1534,7 +1522,7 @@
       "nodeId": "15454:3120",
       "key": "6a8428234ecbc5e05b7dd6123aa74770a0f0e9de",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
@@ -1549,7 +1537,7 @@
       "nodeId": "15454:3157",
       "key": "d2f48766edc6a281278cb1edc914d59b0cde4419",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
@@ -1564,7 +1552,7 @@
       "nodeId": "15454:3194",
       "key": "e4f5c2a1deaa3fc532f90b9bfbcacc6717aac5c4",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
@@ -1579,7 +1567,7 @@
       "nodeId": "15454:3231",
       "key": "a22f39d9172eac3ba850a1b8ab8b18d357473307",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
@@ -1594,7 +1582,7 @@
       "nodeId": "15454:3268",
       "key": "1c842ba82b6234575e3459f868ad7941dbd02b52",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
@@ -1609,7 +1597,7 @@
       "nodeId": "15454:3305",
       "key": "341cb42095983aacfb9693dcfebc417116adb4f5",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
@@ -1624,7 +1612,7 @@
       "nodeId": "15454:3342",
       "key": "044d1fb76f190a9c9f8c1a2634c26fd8bfa6cf03",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
@@ -1639,7 +1627,7 @@
       "nodeId": "15454:3379",
       "key": "3788acafc306d9776469d3ea0ed1df5d094f3b0f",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
@@ -1654,7 +1642,7 @@
       "nodeId": "15454:3416",
       "key": "c1dc17891803e49731e47ea17e37f5ecf3122fd4",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
@@ -1669,7 +1657,7 @@
       "nodeId": "15454:3453",
       "key": "5081d6c85b16f53eccc52c51aeaf4d9d1c06bf91",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
@@ -1684,7 +1672,7 @@
       "nodeId": "15454:3490",
       "key": "1ada47a62cd54eecbaed2ee7badef704d6e571fa",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "true",
@@ -1699,14 +1687,14 @@
       "nodeId": "15454:3527",
       "key": "fca9d8f297cfcdd29b56213445fa347ee31de86a",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        272,
+        281,
         36
       ]
     },
@@ -1714,7 +1702,7 @@
       "nodeId": "15454:3564",
       "key": "78b7239393cc73038937348341863f3bee75b8b4",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "true",
@@ -1729,7 +1717,7 @@
       "nodeId": "15454:3601",
       "key": "8124a44567a9f3a1bb2ae4e57fa46d2ed5f498bc",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
@@ -1744,7 +1732,7 @@
       "nodeId": "15454:3638",
       "key": "c9ed1ce94d9a6ebe96ea5a6fe8552255858d15ea",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
@@ -1759,7 +1747,7 @@
       "nodeId": "15454:3675",
       "key": "a854492c832ab5fe26c83444e1b215f69f295179",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
@@ -1774,7 +1762,7 @@
       "nodeId": "15454:3712",
       "key": "dfb0f200aeb32ab04bd31f0c9bce334426aef626",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
@@ -1789,7 +1777,7 @@
       "nodeId": "15454:3749",
       "key": "89bebd51171bb09bce6f1e91e897b0907df15941",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
@@ -1804,7 +1792,7 @@
       "nodeId": "15454:3786",
       "key": "fea30c401bfa6d33ceee99fed5bb828e7e3b8499",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
@@ -1819,7 +1807,7 @@
       "nodeId": "15454:3823",
       "key": "9de116ec293fe695fb5759f05c6e326e2be0b577",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
@@ -1834,7 +1822,7 @@
       "nodeId": "15454:3860",
       "key": "d950d313d6529c6da5a8754dbe5db4d92898af52",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
@@ -1849,7 +1837,7 @@
       "nodeId": "15454:3897",
       "key": "be47658df902150b428b42b59a6b56b8582805db",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
@@ -1864,7 +1852,7 @@
       "nodeId": "15454:3934",
       "key": "189aa07967425219e2ae825212ae8fbe777adf9d",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "false",
@@ -1879,7 +1867,7 @@
       "nodeId": "15454:3971",
       "key": "bf3c147016bb1d04baf134b14f6c04105a973989",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "false",
@@ -1894,7 +1882,7 @@
       "nodeId": "15454:4008",
       "key": "78b4c7e93e62dcf14ff8f1c76987391855509a52",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "default",
         "invalid": "false",
@@ -1909,7 +1897,7 @@
       "nodeId": "15454:4045",
       "key": "dfa4b37ca6a9c174415bd71066bfc3115c9f2216",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
@@ -1924,7 +1912,7 @@
       "nodeId": "15454:4082",
       "key": "4f982b6f830612a24fc2aef83dc86a4067ed06b9",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
@@ -1939,7 +1927,7 @@
       "nodeId": "15454:4119",
       "key": "4844c89cc279cfe1a3dcab025f83c89db63dfd42",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
@@ -1954,7 +1942,7 @@
       "nodeId": "15454:4156",
       "key": "6d731e3b46071d932d1ba58083a2c20c9b2506ae",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
@@ -1969,7 +1957,7 @@
       "nodeId": "15454:4193",
       "key": "c99ca404b354d9eaa6a5d5c695e39074e477e690",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
@@ -1984,7 +1972,7 @@
       "nodeId": "15454:4230",
       "key": "11eff3cb3efa574881cf32fdc877286df74afc4c",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
@@ -1999,7 +1987,7 @@
       "nodeId": "15454:4267",
       "key": "fcb4cbbeaf79348e5180bb83f9bcbf32d95d461a",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
@@ -2014,7 +2002,7 @@
       "nodeId": "15454:4304",
       "key": "af7544150b2e109cdfd3a7a9e5ee6ebd1d3c0ccb",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
@@ -2029,7 +2017,7 @@
       "nodeId": "15454:4341",
       "key": "1bd2ca3aa37181785b0de2bd86d314a08e8908af",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
@@ -2044,7 +2032,7 @@
       "nodeId": "15454:4378",
       "key": "96207e2319b75375039328f262e89c5e94f6c5cb",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
@@ -2059,7 +2047,7 @@
       "nodeId": "15454:4415",
       "key": "3d1692c72cd57e5a7b46d764ba41245b8da1517c",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
@@ -2074,7 +2062,7 @@
       "nodeId": "15454:4452",
       "key": "31dcc2941cc71685175de45c2bfd7ac50a1d6848",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
@@ -2089,7 +2077,7 @@
       "nodeId": "15454:4489",
       "key": "93a604b8f0def2b86060057c031d7bd6f36981e3",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
@@ -2104,7 +2092,7 @@
       "nodeId": "15454:4526",
       "key": "6dbeee84eb6a5cc5f68b46c1edc75e143ac481aa",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
@@ -2119,7 +2107,7 @@
       "nodeId": "15454:4563",
       "key": "5867111481f0fd47a0a5bc32ef256a89db1a7dff",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
@@ -2134,7 +2122,7 @@
       "nodeId": "15454:4600",
       "key": "5e173742409ed4d510c33e0519ae0671db98782e",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
@@ -2149,7 +2137,7 @@
       "nodeId": "15454:4637",
       "key": "24689ce57a945274baf47085cc31688a4f555b3d",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
@@ -2164,7 +2152,7 @@
       "nodeId": "15454:4674",
       "key": "8f23ea79710a5137bb5170d859050219c9102c57",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
@@ -2179,7 +2167,7 @@
       "nodeId": "15454:4711",
       "key": "d5a1674a6ce9d9990b22843508f3f326ae95f7ba",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
@@ -2194,7 +2182,7 @@
       "nodeId": "15454:4748",
       "key": "dda8dea71bda3c08035e3bd7909fe8bf62aecd8f",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
@@ -2209,7 +2197,7 @@
       "nodeId": "15454:4785",
       "key": "1c599f0b315bf2eed6648038391361bab3934d42",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
@@ -2224,7 +2212,7 @@
       "nodeId": "15454:4822",
       "key": "224a7a8b07ac306835f7b8162d32cae4664a2ed1",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
@@ -2239,7 +2227,7 @@
       "nodeId": "15454:4859",
       "key": "278bf8f47bbb960bb67b0b52f82a4c9162adbcb3",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
@@ -2254,7 +2242,7 @@
       "nodeId": "15454:4896",
       "key": "cee4a1da402e6ddcac0a93ff5daf78077b25d09e",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
@@ -2269,7 +2257,7 @@
       "nodeId": "15454:4933",
       "key": "67ede0f63ba3a8928b9ffe9334c2c27b0b711cf9",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
@@ -2284,7 +2272,7 @@
       "nodeId": "15454:4970",
       "key": "dc2d58136b63134e020de55a5a92edd401a21e76",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
@@ -2299,7 +2287,7 @@
       "nodeId": "15454:5007",
       "key": "fcb2ebe56826c437342d97a9e0205d426b4bebff",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
@@ -2314,7 +2302,7 @@
       "nodeId": "15454:5044",
       "key": "42db75ae3535c0e789f86172379f2c71cd3a0509",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
@@ -2329,7 +2317,7 @@
       "nodeId": "15454:5081",
       "key": "72de1670a1ffc5c61c6546b7ed4e2c2605a954cd",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
@@ -2344,7 +2332,7 @@
       "nodeId": "15454:5118",
       "key": "40546b50335b65b371c153bf2e3735cec915ebf9",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
@@ -2359,7 +2347,7 @@
       "nodeId": "15454:5155",
       "key": "ee8baf9cac416437acec365759811e387a739e3a",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
@@ -2374,7 +2362,7 @@
       "nodeId": "15454:5192",
       "key": "d67cf4ea078f59783195d3337f8a04c203fa0b1f",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
@@ -2389,7 +2377,7 @@
       "nodeId": "15454:5229",
       "key": "6fe4493c9578346e79cc997a2931530ff0da383b",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
@@ -2404,7 +2392,7 @@
       "nodeId": "15454:5266",
       "key": "9ed0f77e6a18bf6f0314b8b798ce363377460973",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "true",
@@ -2419,7 +2407,7 @@
       "nodeId": "15454:5303",
       "key": "7b63b51eb36ba0e32f803a0048b9a95363276d9b",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "true",
@@ -2434,7 +2422,7 @@
       "nodeId": "15454:5340",
       "key": "badd2453489c12feef44a79cd5d5a5c5e8d71d56",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "default",
         "invalid": "true",
@@ -2449,7 +2437,7 @@
       "nodeId": "15454:5377",
       "key": "a8d3d5d51057cc7a1f2248f9de4615bb416f2734",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
@@ -2464,7 +2452,7 @@
       "nodeId": "15454:5414",
       "key": "c5f5ed32be175e249a77fc1cb1f254348ddb1bf7",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
@@ -2479,7 +2467,7 @@
       "nodeId": "15454:5451",
       "key": "bcded1b91c5838b2fcb903473b18135ae64c40d5",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
@@ -2494,7 +2482,7 @@
       "nodeId": "15454:5488",
       "key": "5b75988b5202caff5a1d81751eb2e7be4c5dfd3c",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
@@ -2509,7 +2497,7 @@
       "nodeId": "15454:5525",
       "key": "a7b836b7a71666899264825d416e73bcd9923307",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
@@ -2524,7 +2512,7 @@
       "nodeId": "15454:5562",
       "key": "7f911bb07cfc2965cea0303f63097eedfa89c19a",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
@@ -2539,7 +2527,7 @@
       "nodeId": "15454:5599",
       "key": "34df056d2bfa28c90b40193e9801121b380ca1dd",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
@@ -2554,7 +2542,7 @@
       "nodeId": "15454:5636",
       "key": "eddeea59200b3a98c8cc4a3a138195781f2dd8dc",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
@@ -2569,7 +2557,7 @@
       "nodeId": "15454:5673",
       "key": "cc33f7e4110bd94be6489668171b00955eb9ea97",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
@@ -2584,7 +2572,7 @@
       "nodeId": "15454:5710",
       "key": "210e1014dadcb650d644d68b2153afa59939e76d",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
@@ -2599,7 +2587,7 @@
       "nodeId": "15454:5747",
       "key": "a43ee8d38f3a7f093aea57a2743324591fe4b76d",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
@@ -2614,7 +2602,7 @@
       "nodeId": "15454:5784",
       "key": "b9bb34ba66ed01750c88339bb2520cb9e8ee2f6e",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
@@ -2629,7 +2617,7 @@
       "nodeId": "15454:5821",
       "key": "4f7f65a7c617df71a59b916f6bd300d35f45e89e",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
@@ -2644,7 +2632,7 @@
       "nodeId": "15454:5858",
       "key": "e5c5bafee5a0a51a77dc97117610d191ea8d71a7",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
@@ -2659,7 +2647,7 @@
       "nodeId": "15454:5895",
       "key": "1b0849ef0050430646ba61ae70c1d234fc0d66d4",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
@@ -2674,7 +2662,7 @@
       "nodeId": "15454:5932",
       "key": "b866666fe0ef0bf8027301b8b76e285772f3bf4f",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
@@ -2689,7 +2677,7 @@
       "nodeId": "15454:5969",
       "key": "f0996e5c5c971f81d3c93e924225c5fb15525761",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
@@ -2704,7 +2692,7 @@
       "nodeId": "15454:6006",
       "key": "803c3565d0352aca7ceb8261079c9cb3bef4772c",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
@@ -2719,7 +2707,7 @@
       "nodeId": "15454:6043",
       "key": "11484276879e97148af96c52000afdb8e6963093",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
@@ -2734,7 +2722,7 @@
       "nodeId": "15454:6080",
       "key": "27c0912333fd04a2f9e799ae7bd5a2b7e3a6821b",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
@@ -2749,7 +2737,7 @@
       "nodeId": "15454:6117",
       "key": "56eb90fb0373ae10a959ca917d190a8ebae28860",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
@@ -2764,7 +2752,7 @@
       "nodeId": "15454:6154",
       "key": "7fe7047c9c08c9f0ad2216f2f0b4c83161cf0cd8",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
@@ -2779,7 +2767,7 @@
       "nodeId": "15454:6191",
       "key": "d779ed823bcb0e699cf54ae4f382ee949f236920",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
@@ -2794,7 +2782,7 @@
       "nodeId": "15454:6228",
       "key": "acbc8cd276ea3164c573aea3f703574475797a2d",
       "props": {
-        "actionType": "round",
+        "actionType": "square",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
@@ -2806,1352 +2794,1352 @@
       ]
     },
     {
-      "nodeId": "18884:3991",
-      "key": "7903f5de2ced45795c22d40a42ec0109864fdc46",
+      "nodeId": "20714:1435",
+      "key": "467599101f030adf7121f6e50ae544795032e92f",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4044",
-      "key": "e34059e97aac80c2ab977bfb6b6034eaa16be29a",
+      "nodeId": "20714:1459",
+      "key": "c66aaab2a815aa7659ab0d5b61fca10a57987c26",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4093",
-      "key": "6de15384f29f5ffe2ae01186a24169bd55ea7af8",
+      "nodeId": "20714:1483",
+      "key": "acebde2c5a5afebc5467d27b30ed7ddfcf48da56",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4144",
-      "key": "e6dd9c519eb8ef04378a967cfd0639763a91db57",
+      "nodeId": "20714:1507",
+      "key": "e098b3c7d4a8d39f5e6250a1f15085bebc4d08d6",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4188",
-      "key": "d07442018f8b960efaa2c6929affde9c337f195a",
+      "nodeId": "20714:1527",
+      "key": "ef304f8de2454d29c475802324aea32904850aa3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4232",
-      "key": "8131f96e8b4fdead6251e00ad8e9a7fec18c3177",
+      "nodeId": "20714:1547",
+      "key": "5acc94db95a72d9eb127a697721e4a6920f11720",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4276",
-      "key": "ead2f2084ded8c832382b92c389b3d514ce2787b",
+      "nodeId": "20714:1567",
+      "key": "29cbb0bb760a1a2a274f34dc5e37b2c135fbb50c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4328",
-      "key": "59f0257b93d3b98303b627c4ee43cb87fa506568",
+      "nodeId": "20714:1591",
+      "key": "c12352f8ffcd7c53180b57fc3b8595ec7bc418d9",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4379",
-      "key": "65e135b87244780452eb78d2f7207b1ccf08300c",
+      "nodeId": "20714:1615",
+      "key": "7df1417b5b392cf2d6c1fe886fc093747d7b9b9f",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4431",
-      "key": "57f058ce3b4057ca87e7b19325de3cc650e553e7",
+      "nodeId": "20714:1639",
+      "key": "d845c6188ff7cae19b1569699f2b60c14fdae69c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4475",
-      "key": "5b32836e87edcfd5e742ab107e3901ca85e5e63c",
+      "nodeId": "20714:1659",
+      "key": "c031656152442d5f8e96d0a32770ef4860d86c26",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4519",
-      "key": "0a68c10cefb66c2f9b7f0d9b6b7f461d5d0402fa",
+      "nodeId": "20714:1679",
+      "key": "19d77d2b1a33e820ce27ded22622309196a9e597",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4563",
-      "key": "6d4f417ecb7176b071fa9376328e8fc9da228312",
+      "nodeId": "20714:1699",
+      "key": "185f7a36042458204aeecdd9c717d7204fe1d08f",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4612",
-      "key": "cfb42b2b37432f13a4ad402f49b8fecde04eb2fc",
+      "nodeId": "20714:1719",
+      "key": "db9f3a115606c5e8f185d54f3ddc8aa902270e3b",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4656",
-      "key": "6cfdabea9b69ef95192a2986c99a0c8214592c95",
+      "nodeId": "20714:1739",
+      "key": "e362e6d53b243da28655e69d6072934023f090f4",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4700",
-      "key": "f0add61b15b72208dea10fa522842661c2042f2f",
+      "nodeId": "20714:1759",
+      "key": "9d5e0d3d73d514f05e9b959686ee143550d75030",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4744",
-      "key": "e9879480c1b71515ff6236aa8baeec5dc426a94a",
+      "nodeId": "20714:1779",
+      "key": "6d283600475853106675c96369ac22b203dfd47e",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4788",
-      "key": "78b36112a5929a6aa7c92517111234bc9119ab2b",
+      "nodeId": "20714:1799",
+      "key": "da5eb022b320dde576cc13ab0e8350923d06f5fb",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4832",
-      "key": "23c4492a3a91f9ddb909e4792f23dc9434bc4b2b",
+      "nodeId": "20714:1819",
+      "key": "9ab61442df6bc6f929985c9645970163d4b9ef09",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:4876",
-      "key": "5c4557931a56980ef8a04a26b5aadd21577bf8a6",
+      "nodeId": "20714:1839",
+      "key": "dc7736da69b9be9a85b2acf9fb14dde1872543d6",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:4920",
-      "key": "992a3a1aa4799a7e7b6aaffd785c4a76368bfbec",
+      "nodeId": "20714:1859",
+      "key": "c112bc6a87a3feebd4364b805f216b869a16fcff",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "disabled",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:4964",
-      "key": "51aa8383e3db3e554842bf1a6af499e232063c3c",
+      "nodeId": "20714:1879",
+      "key": "dca23fb1fb215f81a28345ed1343f58cbc9004a3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5008",
-      "key": "1b3de167856fd48db84096cfaa2b5ef3e1caf0a8",
+      "nodeId": "20714:1899",
+      "key": "83c7d1993cc372c05879159238a7b5fa4e0422b0",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5052",
-      "key": "6460026c873ee5911754211c7a2bdba083653cf0",
+      "nodeId": "20714:1919",
+      "key": "a459c3dac01c047dfc5855fdfbdd675b907c910c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "readOnly",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5096",
-      "key": "151402adaa9d8b3ebcb413e78e8fafc44919d043",
+      "nodeId": "20714:1939",
+      "key": "c222c35c4b305fac4fec11435fcb4f6d62e4bef9",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5140",
-      "key": "41d8e02bcec04624b6cf32ef4bbf15b07b06631d",
+      "nodeId": "20714:1959",
+      "key": "684573c3f2c65af4db3cd79c888253d1b234c07b",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5184",
-      "key": "603e1c14569d77f013dc8a66d5e14666c13100cc",
+      "nodeId": "20714:1979",
+      "key": "93e67d1a8643a0b2a720f1285669fcb4e9410ebc",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "hover",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5228",
-      "key": "3dc4de93ff328e602a6efb0544cc89f69b93d82e",
+      "nodeId": "20714:1999",
+      "key": "62a5778f6e7c4ed6dc4b0f17720b208fb06677e0",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5272",
-      "key": "c30f18e882b667cd7ac4053288661f3c936c3ac4",
+      "nodeId": "20714:2019",
+      "key": "ada0792cda9b450e56728fd5f101147def219b83",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5316",
-      "key": "c4ab5ebd79af2425b9a2804ad24a4b6ffcc8661b",
+      "nodeId": "20714:2039",
+      "key": "edff6d20e782de9d5e8d0dc38ca74a9fa0543229",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "default",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5360",
-      "key": "de95494867f086f4a3b52bcc9351195d46b92363",
+      "nodeId": "20714:2059",
+      "key": "a3b86c7c028182d9c868e679fbb648729290c788",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5404",
-      "key": "c31ee813111cef748603e9c63e76a9ba385e3797",
+      "nodeId": "20714:2079",
+      "key": "176845e6361c9a6e26ecda1048587ae6cdceeab5",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5448",
-      "key": "e7950a07e9e2c529dbf19f8d8fffc15e35f88cc8",
+      "nodeId": "20714:2099",
+      "key": "d5e1b4286913072d1ec273d527b1985737e552cd",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5492",
-      "key": "e2adb8920ee059d42ddcf4b6c00d277c5b3e1b06",
+      "nodeId": "20714:2119",
+      "key": "4a213e7a0fcd507e571a8e79458c26969614e751",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5536",
-      "key": "b9dc77a37924d9e106d90a50bf7eeacd75ae829c",
+      "nodeId": "20714:2139",
+      "key": "d40919c40a8a0812fd13ad9edeefdb9031e3b1ae",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5580",
-      "key": "8ec436db408c38a0d47f3a56629603c58fe28974",
+      "nodeId": "20714:2159",
+      "key": "26d310f1a315a62df93dfc97991765eea08c552c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5624",
-      "key": "0b0b1a334cdc5af838d3b2b6564f1fc4ad656fbc",
+      "nodeId": "20714:2179",
+      "key": "807ccf7dc3328153f595922355612586c8cbe96c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5668",
-      "key": "6124144d5418f3a284a1753e8f61d734abd567e8",
+      "nodeId": "20714:2199",
+      "key": "aac685bfb6895028fd9b5012e909d653510f001f",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5712",
-      "key": "f05e03a91b0ec295931f7e3c507961631c8a7b19",
+      "nodeId": "20714:2219",
+      "key": "ae6a2d6507e07584f62579b554ab2c6869bff083",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5756",
-      "key": "4e9239205320806c1fba075d28e449fe7a2aaf51",
+      "nodeId": "20714:2239",
+      "key": "c86e057e191bd9072c6f82ef4280c002a002c933",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5800",
-      "key": "77e7c52db7103936b1ca6d4c5020c9a965caae01",
+      "nodeId": "20714:2259",
+      "key": "5d4b5c784b80a7fbcec62df7f6d2c3cef054dd9e",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5844",
-      "key": "3ed5809713d1fee06912ff825333fa906232d619",
+      "nodeId": "20714:2279",
+      "key": "e5852ac4cd3a47a348a460cd9f5e7ed5876c102e",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:5888",
-      "key": "ced9b175fad5ceb07cc41e654a51ff807c0af1d9",
+      "nodeId": "20714:2299",
+      "key": "12801eb0b072a2132375b45d0da046b7b3fed37b",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:5932",
-      "key": "7ec61e499ef58b6123afadbf8acf8abadf24605c",
+      "nodeId": "20714:2319",
+      "key": "dea5b5cc3aa09956f0b6ace71c72ba4a9a8be9f2",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:5976",
-      "key": "77401cf1a2efc05c2e468e373a0a4982b88817b8",
+      "nodeId": "20714:2339",
+      "key": "e6dcfacf18580c9792a538f7e47f798b756710d4",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "disabled",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6020",
-      "key": "88e218b088172eb6c29ae7f460d2703ebccfbabc",
+      "nodeId": "20714:2359",
+      "key": "2d13fe0eae32099f806d9e91e1f313ac0817d2dd",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6064",
-      "key": "439d43835f5089c14fe9c0ef69fc37b45f6b8dff",
+      "nodeId": "20714:2379",
+      "key": "1b44de0807667a6417d23e428a2e4acb21c642b0",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6108",
-      "key": "fd4f730cef3d6a446970774cf88d01de2aebe82e",
+      "nodeId": "20714:2399",
+      "key": "8fc9e5b79ed6ae626905d3fc7641ac8efe3c5324",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "readOnly",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6152",
-      "key": "01066f6b3bd770ee7978a8daee94fc3aabfe8994",
+      "nodeId": "20714:2419",
+      "key": "5b14c3e6bfd64e16d2c4f858a4bb5fbda6a15e0a",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6196",
-      "key": "011faf666e78433c0a3d7d064ee7ca1f6c253374",
+      "nodeId": "20714:2439",
+      "key": "c5d79d551fa4209c355b5a3ac35325cb80dcaf68",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6240",
-      "key": "50cbad4d5961e4d6f39718d8f4e78b8ab484afcb",
+      "nodeId": "20714:2459",
+      "key": "338edaef617be3a609011c696ba62c81a23069ee",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "hover",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6284",
-      "key": "fe9f4d50d9c78580d13ed5b7c2e97827d266f269",
+      "nodeId": "20714:2479",
+      "key": "12517311dd49f065dce6ae72b729e8e503d4f6c3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6328",
-      "key": "a04db72a89794d2a509f845446ee43f6ad724090",
+      "nodeId": "20714:2499",
+      "key": "86da903f0a04936ab11e73444014b845e0d52981",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6372",
-      "key": "cd88f5aa5323051b2a0fb6e4fd1041e7d9df3525",
+      "nodeId": "20714:2519",
+      "key": "c5c2f9be70d9b7774b29462b727f5a94d7bf5b40",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "default",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6416",
-      "key": "1d9d785d6b03973be23818ff17540bbdc7c7b780",
+      "nodeId": "20714:2539",
+      "key": "6b51a85f63a4c8dee1e14c306790cf1fd65c7267",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6460",
-      "key": "4c28f6cab3585fef905ac7b7e55687a41ee28e92",
+      "nodeId": "20714:2559",
+      "key": "101c1dbc933aac5d4953e5ef76d2e6e936b8b5b7",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6504",
-      "key": "2405f7e5b52f91d6481f9929245cae3fbccaf2ff",
+      "nodeId": "20714:2579",
+      "key": "bba0be445394939dbc5eb4c0074ab636424d2af6",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6548",
-      "key": "104df6dc81bb27339d96c5fe7bcdf3334a6ed187",
+      "nodeId": "20714:2599",
+      "key": "ba57dd38bfa3ae488cb3e90a128170a1ce70e309",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6592",
-      "key": "871e71d6a74f2a7a99b4c2b67e5aaf5da8b3fa09",
+      "nodeId": "20714:2619",
+      "key": "3cd0abe58710bec6c4c2e6602ea68d57a78c0fc3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6636",
-      "key": "2edbe2c8ba8f46562efa1d03f38f57ef5cbdd6f0",
+      "nodeId": "20714:2639",
+      "key": "e815ee7a221c65fbcb40d2a5096e22e61d9dbeea",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6680",
-      "key": "c24e942eb42ffe70b3a7249608a28b4b00030b13",
+      "nodeId": "20714:2659",
+      "key": "bd62df3784aafc478eb7ca9c097e2605ce1feeea",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6724",
-      "key": "fd639cee29f1d27591500a609a25cdbf05e8630b",
+      "nodeId": "20714:2679",
+      "key": "d3e40916857ba8b0f061d00c65f8933464b431bb",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6768",
-      "key": "ce470bcec46525f17655b913473d264313c1f785",
+      "nodeId": "20714:2699",
+      "key": "b40d35099489e1bc948490e5613063c403c9413b",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "hover",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6812",
-      "key": "3f5fb7db2c79ee72c66d3572ccaca5e7527057a1",
+      "nodeId": "20714:2719",
+      "key": "0859fd957b994c376f1c603f807cad62b22da638",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6856",
-      "key": "05856705b3e16ea4cf40eb45a42acbc60781f189",
+      "nodeId": "20714:2739",
+      "key": "16b131fa54cd4a764429320078d09b57ec86e95b",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:6900",
-      "key": "b4e163385627bb5197bd07cf159d831038a647fb",
+      "nodeId": "20714:2759",
+      "key": "8d2eb1cc79396b0948f8716086998b7e81466627",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "default",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:6944",
-      "key": "337c4f730eb5703daa4d38e30ccdfdb1f0e71cea",
+      "nodeId": "20714:2779",
+      "key": "b75d4f5d249db77f3d6dc4a0458d555891c58619",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:6988",
-      "key": "08e54e2f93fb613e197504fe218fe7242c8ebe8e",
+      "nodeId": "20714:2799",
+      "key": "693c17a0eee4d87aa50e8af19d04bbb27f6611c8",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7032",
-      "key": "6cf23da89fd07bce8bd91d4290b0890c66cb7300",
+      "nodeId": "20714:2819",
+      "key": "a0ca45e98aff7af12e1016dc2679e77ed7ef4ea8",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "disabled",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7076",
-      "key": "0f1dfc0f71786003b56b054d19afb443b6fb34fb",
+      "nodeId": "20714:2839",
+      "key": "64b3634d80094851d2aa3e1e10c8f7df5da89e64",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7120",
-      "key": "47c3c8c8272ca827ab805c455c66ed843ae92962",
+      "nodeId": "20714:2859",
+      "key": "388581685dfbd4df96f006ee557f323775b212a9",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7164",
-      "key": "fa5aee3fd1ba1a566d09815beea09b7c108e4f4e",
+      "nodeId": "20714:2879",
+      "key": "44ecda796eab73dd681ed5443f153164112a3fe6",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "readOnly",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7208",
-      "key": "22a0f721a2b39e3bdb388da4444a591da77a6884",
+      "nodeId": "20714:2899",
+      "key": "f638510fc8b9374ec4ae4a5ed2e020e565fd19df",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7252",
-      "key": "5f87b49497e88c2b6bc6e41b6def5c398b1f4ff8",
+      "nodeId": "20714:2919",
+      "key": "d56e1fa2e31cfc90efac775cec0bed001dcb44e3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7296",
-      "key": "8ec3a3c617de6d2d1f28dd9774411fbe9e7cdb99",
+      "nodeId": "20714:2939",
+      "key": "262be7d9d2f1278be2117de1d0a0b5648c00841c",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7340",
-      "key": "1a637dc75620dfb00be098f3be01dd5b9728ea93",
+      "nodeId": "20714:2959",
+      "key": "2ae992a34443d71e5efa25e66c64cffcb76c7421",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7384",
-      "key": "5ea6147479aecb9972443d310a08133bf186d1ee",
+      "nodeId": "20714:2979",
+      "key": "1cfc7e639b33379d75200d8d5f55ba2e546fe79e",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7428",
-      "key": "3c47b73a2df06a6177d1eff235c09bd3b312cbc6",
+      "nodeId": "20714:2999",
+      "key": "002e34c313c159af74c291ba60622ec16bf32070",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7472",
-      "key": "9c1372366ef961cef583d7ad526a7dbb1c7b8119",
+      "nodeId": "20714:3019",
+      "key": "0d12b1bd823abd71f8288030661da61e6a4649d3",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7516",
-      "key": "7f8437ce77c81d954f7b76aadf04a94ba9d00937",
+      "nodeId": "20714:3039",
+      "key": "79b751f667745f3836a36404b7880d0d89379e22",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7560",
-      "key": "e1ae3a12a4394d99a8f8087b4b76c963b89d660e",
+      "nodeId": "20714:3059",
+      "key": "c6f3ac86b463b38d3af3918e499a3b8101d6fe9e",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "required",
         "state": "selected",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7604",
-      "key": "11d22b58bf3c4638e6a84f7a63a01979f63b822d",
+      "nodeId": "20714:3079",
+      "key": "8694be89f687bfc214662a9e85255235d80f03cc",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7648",
-      "key": "d8ff4c8928d63506f8905cb53d531c2da4d0095b",
+      "nodeId": "20714:3099",
+      "key": "4775d62c0afc8b0ca314bb9009fc66370b672f66",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7692",
-      "key": "5993de21bbf3e11a74334222e191bff20cd4b8c9",
+      "nodeId": "20714:3119",
+      "key": "7b3110c1e5a1367661514d49dcd74d9d2db34678",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7736",
-      "key": "69d512a869b4467035b1fe94299d7d73fde57d80",
+      "nodeId": "20714:3139",
+      "key": "8bb6fd6b222fd2e2f219e4ca19f45a6afba307ea",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7780",
-      "key": "44d6e14c3b98178226ae7a5ca31c9efac4d1db32",
+      "nodeId": "20714:3159",
+      "key": "357b35e623348a69793c8ae4cc8742658978c765",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7824",
-      "key": "ac02bd2981fbde13996138a19cd22cab23ca67bb",
+      "nodeId": "20714:3179",
+      "key": "b0a02b97356102f32b8e2e8bded363aa9afc8293",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "attention",
         "state": "selected",
         "invalid": "false",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     },
     {
-      "nodeId": "18884:7868",
-      "key": "01dedb67653c39c97d173e83482c707000986a30",
+      "nodeId": "20714:3199",
+      "key": "33a15edcaf2d9c7d0c8a6521d814b90a6f26ded0",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
         "size": "large"
       },
       "size": [
-        400,
+        286,
         40
       ]
     },
     {
-      "nodeId": "18884:7912",
-      "key": "c79bc8ef5cb039b43d2bbdf0e0a8e1ae419c38fc",
+      "nodeId": "20714:3219",
+      "key": "4f0c76c6faf2d386a3e477290f630dda0e51815a",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
         "size": "medium"
       },
       "size": [
-        400,
+        281,
         36
       ]
     },
     {
-      "nodeId": "18884:7956",
-      "key": "079075fd2f705f8ff7e091eb120a3b54e21a4c4c",
+      "nodeId": "20714:3239",
+      "key": "bb69938bcca002ff37dd457cb1886a7d6338d173",
       "props": {
-        "actionType": "file",
+        "actionType": "leadingSquare",
         "importance": "none",
         "state": "selected",
         "invalid": "true",
         "size": "small"
       },
       "size": [
-        400,
+        274,
         28
       ]
     }
@@ -4165,24 +4153,6 @@
       "value": 1,
       "alias": "borderWidth/thin",
       "key": "003f3749bd3f791a5a56f3878ce8edb4436ea40a"
-    },
-    {
-      "figma": "button/action/large/focusRing/radius",
-      "css": "--button-action-large-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "bab9e231fe979d9b27fb3c64ff3c87d56eb8a8d1"
-    },
-    {
-      "figma": "button/action/large/icon/size",
-      "css": "--button-action-large-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 20,
-      "alias": "size/icon/large",
-      "key": "26ea519c125a2b692a987a36a2342c5498789d8b"
     },
     {
       "figma": "button/action/large/radius",
@@ -4221,24 +4191,6 @@
       "key": "c57c3f964993434799536b18ed363ce6b2eeccc2"
     },
     {
-      "figma": "button/action/medium/focusRing/radius",
-      "css": "--button-action-medium-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "0bb301661fe9ef1f64b05fb459ee328a69e10e5a"
-    },
-    {
-      "figma": "button/action/medium/icon/size",
-      "css": "--button-action-medium-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "size/icon/medium",
-      "key": "bd9dddf873622e698e9b42ff7945233f9ebf030d"
-    },
-    {
       "figma": "button/action/medium/radius",
       "css": "--button-action-medium-radius",
       "collection": "Component",
@@ -4273,24 +4225,6 @@
       "value": 14,
       "alias": "space/14",
       "key": "3d114a9c124ba873d64400fed228d559ec867c2d"
-    },
-    {
-      "figma": "button/action/small/focusRing/radius",
-      "css": "--button-action-small-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "b310348f4f59cad5f132396888fc7478fa481b20"
-    },
-    {
-      "figma": "button/action/small/icon/size",
-      "css": "--button-action-small-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 14,
-      "alias": "size/icon/small",
-      "key": "aeca84834e2e5ee799f995ce52bc1505a8cc0271"
     },
     {
       "figma": "button/action/small/radius",
@@ -4401,15 +4335,6 @@
       "key": "33babcd15e0483c45d189217c3b8c643214e8ff0"
     },
     {
-      "figma": "button/iconOnly/large/focusRing/radius",
-      "css": "--button-icon-only-large-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "5f717bcd266507212d6c4777e9b032d23b19dcd4"
-    },
-    {
       "figma": "button/iconOnly/large/icon/size",
       "css": "--button-icon-only-large-icon-size",
       "collection": "Component",
@@ -4426,15 +4351,6 @@
       "value": 40,
       "alias": "size/control/large",
       "key": "87a0a6405f8068aab59b4734b39b8f09ffde375e"
-    },
-    {
-      "figma": "button/iconOnly/medium/focusRing/radius",
-      "css": "--button-icon-only-medium-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "f0f1861cac5a94ac0ad65b8e086e92f8dae0374b"
     },
     {
       "figma": "button/iconOnly/medium/icon/size",
@@ -4464,15 +4380,6 @@
       "key": "a30c9f74119b5e6618bd62983df2408eed6a5351"
     },
     {
-      "figma": "button/iconOnly/small/focusRing/radius",
-      "css": "--button-icon-only-small-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 8,
-      "alias": "radius/8",
-      "key": "01b83dc375156fda9d64aa55b958d5b6cee91d4f"
-    },
-    {
       "figma": "button/iconOnly/small/icon/size",
       "css": "--button-icon-only-small-icon-size",
       "collection": "Component",
@@ -4489,195 +4396,6 @@
       "value": 28,
       "alias": "size/control/small",
       "key": "5cf2b54956db547128c5e2548c8cc0b18e3a3941"
-    },
-    {
-      "figma": "button/inline/borderWidth",
-      "css": "--button-inline-border-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 1,
-      "alias": "borderWidth/thin",
-      "key": "ff1f5bd4b74304d0bcb5a96879ef5fa936534f6c"
-    },
-    {
-      "figma": "button/inline/large/focusRing/radius",
-      "css": "--button-inline-large-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 9999,
-      "alias": "radius/full",
-      "key": "0df45aced3d2600efa295eb8b0f63d01f999e9d8"
-    },
-    {
-      "figma": "button/inline/large/icon/size",
-      "css": "--button-inline-large-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "size/icon/medium",
-      "key": "2fab4b2416d01494519cf0fc48cbf57964ca9d7f"
-    },
-    {
-      "figma": "button/inline/large/size/height",
-      "css": "--button-inline-large-size-height",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 40,
-      "alias": "size/control/large",
-      "key": "814e7a528e40eaaeb071cfc4f97a4c4d9dc775c2"
-    },
-    {
-      "figma": "button/inline/large/size/minWidth",
-      "css": "--button-inline-large-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 72,
-      "alias": "size/72",
-      "key": "ec026456ce8ad97aaccd802c2cdbf45f72e8cd48"
-    },
-    {
-      "figma": "button/inline/large/space/paddingX",
-      "css": "--button-inline-large-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "space/16",
-      "key": "2df13da980dac2ebfa1779ce50ecb13acaac5166"
-    },
-    {
-      "figma": "button/inline/medium/focusRing/radius",
-      "css": "--button-inline-medium-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 9999,
-      "alias": "radius/full",
-      "key": "a336a9d0f31d8d54f7efb76371b33c29042928f2"
-    },
-    {
-      "figma": "button/inline/medium/icon/size",
-      "css": "--button-inline-medium-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 16,
-      "alias": "size/icon/medium",
-      "key": "a773628430942f12df79c6b35edafe231d801749"
-    },
-    {
-      "figma": "button/inline/medium/size/height",
-      "css": "--button-inline-medium-size-height",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 36,
-      "alias": "size/control/medium",
-      "key": "c34c3c6ff9f05e899a57d897c6b42e399babf716"
-    },
-    {
-      "figma": "button/inline/medium/size/minWidth",
-      "css": "--button-inline-medium-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 64,
-      "alias": "size/64",
-      "key": "b1117c17f45cf5d0d31fc23e50eec02522718121"
-    },
-    {
-      "figma": "button/inline/medium/space/paddingX",
-      "css": "--button-inline-medium-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 14,
-      "alias": "space/14",
-      "key": "6d6b9d06c6037183ac5c3a23948690c98ba33ac5"
-    },
-    {
-      "figma": "button/inline/radius",
-      "css": "--button-inline-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 9999,
-      "alias": "radius/full",
-      "key": "9676fc506a8a074e5313227892d68b187b249ac3"
-    },
-    {
-      "figma": "button/inline/small/focusRing/radius",
-      "css": "--button-inline-small-focus-ring-radius",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 9999,
-      "alias": "radius/full",
-      "key": "e63cad3a483cabc49a2b5e74b43cb5984b298b21"
-    },
-    {
-      "figma": "button/inline/small/icon/size",
-      "css": "--button-inline-small-icon-size",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 14,
-      "alias": "size/icon/small",
-      "key": "76c2f920db71f2232ca387668b56d5937114ce22"
-    },
-    {
-      "figma": "button/inline/small/size/height",
-      "css": "--button-inline-small-size-height",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 28,
-      "alias": "size/control/small",
-      "key": "66f00a774c664abd4d2d504b92beb9e1dd500778"
-    },
-    {
-      "figma": "button/inline/small/size/minWidth",
-      "css": "--button-inline-small-size-min-width",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 56,
-      "alias": "size/56",
-      "key": "1335f2e162f7c7dc0e366b5597a118ff9c42e7be"
-    },
-    {
-      "figma": "button/inline/small/space/paddingX",
-      "css": "--button-inline-small-space-padding-x",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 12,
-      "alias": "space/12",
-      "key": "64a571c658d7958ee8658d0aa6642c08cf1f68b2"
-    },
-    {
-      "figma": "button/inline/space/gap",
-      "css": "--button-inline-space-gap",
-      "collection": "Component",
-      "type": "FLOAT",
-      "value": 4,
-      "alias": "space/4",
-      "key": "b8e3bf1156554d06728c45ef72e6eb2292e9ff0c"
-    },
-    {
-      "figma": "button/primary/color/bg/default",
-      "css": "--button-primary-color-bg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#3617CE",
-      "alias": "color/bg/brand/strongest/default",
-      "key": "741f019d2a1dd5b8704d741ae5f9d28b7c135fe7"
-    },
-    {
-      "figma": "button/primary/color/bg/disabled",
-      "css": "--button-primary-color-bg-disabled",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#B3B9C0",
-      "alias": "color/bg/neutral/stronger/default",
-      "key": "38d4bea164fcbd75054c208d215ba22d45981b68"
-    },
-    {
-      "figma": "button/primary/color/fg/default",
-      "css": "--button-primary-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#FFFFFF",
-      "alias": "color/fg/onStrongest",
-      "key": "a6ddf0f356767d3ceddc6226ebf1acd5aa64a743"
     },
     {
       "figma": "button/secondary/color/bg/default",
@@ -5092,15 +4810,6 @@
       "value": "#00000000",
       "alias": "color/transparent",
       "key": "80a6f5e8abfca1b0e160eed2e5129aadd5dee1e9"
-    },
-    {
-      "figma": "fieldLabel/icon/color/fg/default",
-      "css": "--field-label-icon-color-fg-default",
-      "collection": "Component",
-      "type": "COLOR",
-      "value": "#ED3B3E",
-      "alias": "color/fg/danger/strong",
-      "key": "df6d8abe3b43f555bcecc6805ec987c6a7f42394"
     },
     {
       "figma": "fieldLabel/icon/size",

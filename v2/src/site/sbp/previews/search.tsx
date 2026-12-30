@@ -192,9 +192,9 @@ const SubCallout = ({ n }: { n?: string }) => (
     ) : null}
   </div>
 );
-/** 적용 상태 칩: removeChip(outlined · selected · 앞 아이콘 · 개수 없음) */
+/** 적용 상태 칩: RemoveChip(선택한 값 + × 버튼) */
 const Applied = ({ label, name }: { label: string; name: string }) => (
-  <RemoveChip appearance="outlined" defaultSelection="selected" label={label} showLeadingIcon={false} showCount={false} removeLabel={`${name} 조건 해제`} />
+  <RemoveChip label={label} removeLabel={`${name} 조건 해제`} />
 );
 /** 즉시 적용 filterChip 묶음 (개별 칩 나란히 · 단일 선택) */
 const ChipGroup = ({ items, on = 0, label = '확인 상태', n }: { items: string[]; on?: number; label?: string; n?: string }) => {
@@ -222,7 +222,7 @@ const FilterRow = ({ children }: { children: ReactNode }) => (
 );
 /** 즉시 적용 select (importance none · selected) */
 const InstantSelect = ({ v = '전체 보기' }: { v?: string }) => (
-  <Select size="medium" state="selected" options={['전체 보기', '내 담당만']} defaultValue={v} showScrollbar={false} />
+  <Select size="medium" state="selected" options={['전체 보기', '내 담당만']} defaultValue={v} />
 );
 
 export const search: Record<string, FC> = {
@@ -307,7 +307,7 @@ export const search: Record<string, FC> = {
         width={w(5)}
       />
     );
-    const tf = (v?: string) => <TextField size="medium" importance="required" state="readOnly" readOnly placeholder="주소 검색" defaultValue={v} showClear={false} width={w(6)} />;
+    const tf = (v?: string) => <TextField size="medium" importance="required" state="readOnly" readOnly placeholder="주소 검색" defaultValue={v} width={w(6)} />;
     return (
       <States
         note="검색해서 찾거나 여러 단계로 정하는 대상 지정(입력 보조형). 자동완성 searchField + 사이드 패널(sidepanel_search)에서 확정한 값을 보여 주는 읽기 전용 필드."
@@ -348,7 +348,6 @@ export const search: Record<string, FC> = {
         invalid={!!err}
         showHelperText={!!err}
         helperText={err}
-        showScrollbar={false}
       />
     );
     const toggle = (open: boolean) => (
@@ -390,8 +389,8 @@ export const search: Record<string, FC> = {
             </Row>
             <Row gap={16} wrap justify="space-between">
               <Row gap={10} style={{ minWidth: 0 }}>
-                {n2('1-7', <Select size="medium" state="selected" options={['전체', '오프라인', '온라인']} defaultValue="전체" showScrollbar={false} />)}
-                {n2('1-8', <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} showScrollbar={false} />)}
+                {n2('1-7', <Select size="medium" state="selected" options={['전체', '오프라인', '온라인']} defaultValue="전체" />)}
+                {n2('1-8', <Select size="medium" placeholder="판매채널 선택" options={['직영', '대리점']} />)}
                 {n2('1-9', <SearchField size="medium" placeholder="통합검색어 입력" width={w(5)} />)}
               </Row>
               <Actions n={mk(false)} k={['1-5', '1-6']} last={<Query />} style={{ alignSelf: 'flex-end' }} />
@@ -453,7 +452,6 @@ export const search: Record<string, FC> = {
         showHelperText={!!p.err}
         helperText={p.err}
         showFocus={p.focus}
-        showScrollbar={false}
       />
     );
     const tf = (v?: string, err?: string) => (
@@ -533,10 +531,10 @@ export const search: Record<string, FC> = {
               <Row gap={10} align="flex-start" style={{ minWidth: 0 }}>
                 {p.open ? (
                   <Pin beside marks={optMarks('1-1', opts.length)}>
-                    <Select size="medium" state="open" options={opts} defaultValue={kind} showScrollbar={false} />
+                    <Select size="medium" state="open" options={opts} defaultValue={kind} />
                   </Pin>
                 ) : (
-                  n('1-1', <Select size="medium" state="selected" options={opts} defaultValue={kind} showScrollbar={false} />)
+                  n('1-1', <Select size="medium" state="selected" options={opts} defaultValue={kind} />)
                 )}
                 {n('1-2', field)}
               </Row>
@@ -588,7 +586,7 @@ export const search: Record<string, FC> = {
             <Row gap={16} align="flex-start" style={{ minWidth: 0 }}>
               <Title style={{ alignSelf: 'flex-start' }} />
               <Row gap={10} align={error ? 'flex-start' : 'center'} style={{ minWidth: 0 }}>
-                {n('1-1', <Select size="medium" state="selected" options={['전체', '강남지사', '서초지사']} defaultValue={lead} showScrollbar={false} />)}
+                {n('1-1', <Select size="medium" state="selected" options={['전체', '강남지사', '서초지사']} defaultValue={lead} />)}
                 {n('1-2', last)}
                 {n('1-3', <SearchField size="medium" placeholder="매장명·코드 입력" width={w(5)} />)}
               </Row>
@@ -611,7 +609,6 @@ export const search: Record<string, FC> = {
         showHelperText={p.err}
         helperText="매장을 선택해 주세요."
         showFocus={p.focus}
-        showScrollbar={false}
       />
     );
     return (
@@ -642,7 +639,7 @@ export const search: Record<string, FC> = {
     // 스펙: 바탕 패널 · 타이틀 없음. 입력 줄 = 자동완성 searchField → 값 표시 textField(readOnly) + 패널 열기(icon · side-panel),
     // 버튼 = 초기화(text · base) → 상세조회(square · base). 필터 상태 줄 = 적용 상태 칩 + 전체 해제, 또는 즉시 적용
     const sf = (v?: string) => <SearchField size="medium" placeholder="상품명∙코드 검색" state={v ? 'entered' : undefined} defaultValue={v} width={w(5)} />;
-    const tf = (v?: string) => <TextField size="medium" state="readOnly" readOnly placeholder="주소 검색" defaultValue={v} showClear={false} width={w(6)} />;
+    const tf = (v?: string) => <TextField size="medium" state="readOnly" readOnly placeholder="주소 검색" defaultValue={v} width={w(6)} />;
     // 디스크립션 번호: 1-1 자동완성 입력란 · 1-1-1~3 후보(2번 그림) · 1-2 값 표시란 · 1-3 검색 패널 열기 · 1-4 초기화 · 1-5 상세조회
     // · 필터 상태 줄: 1-6 적용 상태 칩 목록 · 1-6-n 칩 · 1-7 전체 해제(5번 그림) · 1-8 즉시 적용 선택란 · 1-9 즉시 적용 칩 목록 · 1-9-n 칩(6번 그림)
     const mod = (field: ReactNode, value: ReactNode, filter: ReactNode, p: { num?: boolean } = {}) => {
@@ -738,7 +735,7 @@ export const search: Record<string, FC> = {
       />
     );
     const status = (v?: string, open?: boolean) => (
-      <Select size="medium" state={open ? 'open' : v ? 'selected' : 'default'} options={['전체', '접수', '처리중', '완료']} defaultValue={v} placeholder="상태 선택" showScrollbar={false} />
+      <Select size="medium" state={open ? 'open' : v ? 'selected' : 'default'} options={['전체', '접수', '처리중', '완료']} defaultValue={v} placeholder="상태 선택" />
     );
     // 디스크립션 번호: 1-1 안내 콜아웃(9번 그림) · 1-2 검색어 · 1-3 기간 · 1-4 상태 선택란(2번 그림) · 1-4-n 옵션(5번 그림) · 1-5 초기화 · 1-6 상세조회
     // · 필터 상태 줄: 1-7 적용 상태 칩 목록 · 1-7-n 칩 · 1-8 전체 해제(7번 그림) · 1-9 즉시 적용 선택란 · 1-10 즉시 적용 칩 목록 · 1-10-n 칩(8번 그림)
@@ -835,7 +832,7 @@ export const search: Record<string, FC> = {
     // 스펙: 바탕 패널 · 타이틀 없음. 첫 줄 = select | select | dateField | searchField (사이마다 세로 구분선, 모두 importance none)
     // → accordion(text · fixed) '상세 조건' → 초기화(text · base) · 상세조회(square · base). 펼치면 둘째 줄에 접힌 조건 + 버튼 우하단
     const sel = (ph: string, v?: string, text?: string) => (
-      <Select size="medium" state={v ? 'selected' : 'default'} options={['개인', '법인', '외국인', '공공기관']} defaultValue={v} valueText={text} placeholder={ph} width={w(3)} showScrollbar={false} />
+      <Select size="medium" state={v ? 'selected' : 'default'} options={['개인', '법인', '외국인', '공공기관']} defaultValue={v} valueText={text} placeholder={ph} width={w(3)} />
     );
     const df = (p: { from?: string; to?: string; err?: string } = {}) => (
       <DatePicker

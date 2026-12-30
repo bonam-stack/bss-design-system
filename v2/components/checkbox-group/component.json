@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 2,
+  "key": "checkbox-group",
+  "name": "CheckboxGroup",
+  "description": "Checkbox를 가로로 배치하는 묶음입니다. size 2종(large·medium). Item1~20(기본 3개 표시)에 Checkbox를 두고, 항목 간격은 checkbox/group/space/gap(12)에 연결합니다. showLabel(기본 끔)을 켜면 위에 라벨(Label, emphasis=subtle)을 표시합니다(TextField와 같은 방식). 라벨–체크박스 간격은 large 12(space/12) · medium 8(space/8)입니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "18884:10519",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=18884-10519",
+    "page": {
+      "nodeId": "2064:17255",
+      "name": "    ❖ Checkbox                                                        📌 (수정 ✅"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "4eb32c7d02873fbb753159ecd9ecbc5035fa4fe9",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-30"
+  },
+  "props": [
+    {
+      "name": "showLabel",
+      "figmaName": "showLabel#19232:394",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "large",
+      "options": [
+        "large",
+        "medium"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "18884:10520",
+      "key": "4a27f4ed90ccd58592892787ab7aa7a29b808ff3",
+      "props": {
+        "size": "large"
+      },
+      "size": [
+        219,
+        24
+      ]
+    },
+    {
+      "nodeId": "18884:10525",
+      "key": "7753af08f92752060eac4165c97cceee0236bdb3",
+      "props": {
+        "size": "medium"
+      },
+      "size": [
+        192,
+        20
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "button/iconOnly/large/icon/size",
+      "css": "--button-icon-only-large-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/icon/large",
+      "key": "0bebbcb27a9010b6469edd83fd44d7736f480e22"
+    },
+    {
+      "figma": "button/iconOnly/medium/icon/size",
+      "css": "--button-icon-only-medium-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/icon/medium",
+      "key": "39af07499f1e246dbaab0b1889ea5ee656bac590"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/bg/default",
+      "css": "--button-icon-only-plain-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/bg/transparent",
+      "key": "225962830811925a112fb4ba0092ebc550019ba9"
+    },
+    {
+      "figma": "button/iconOnly/plain/color/fg/default",
+      "css": "--button-icon-only-plain-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#454F59",
+      "alias": "color/fg/neutral/strong/default",
+      "key": "cef2dddffad6d1c1e5d30f64748f64948208b3a1"
+    },
+    {
+      "figma": "checkbox/borderWidth",
+      "css": "--checkbox-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 1.5,
+      "alias": "borderWidth/1p5",
+      "key": "f1e647c1e28b3d6b031cf43c48935404db1699a9"
+    },
+    {
+      "figma": "checkbox/checked/color/bg/default",
+      "css": "--checkbox-checked-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/bg/brand/strongest/default",
+      "key": "f4de9827de4903ea26895ca6e10694ffdfbf51af"
+    },
+    {
+      "figma": "checkbox/checked/color/border/default",
+      "css": "--checkbox-checked-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#3617CE",
+      "alias": "color/border/brand/strong/default",
+      "key": "7f8414966b4c9ef898f0ba8153a77fec7214335e"
+    },
+    {
+      "figma": "checkbox/checked/indicator/color/fg/default",
+      "css": "--checkbox-checked-indicator-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/fg/onStrongest",
+      "key": "6212e1aa4a9e4506f40cae57b7d34bd8e8029c2c"
+    },
+    {
+      "figma": "checkbox/group/space/gap",
+      "css": "--checkbox-group-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "space/12",
+      "key": "4e7c66d3f186c322e2005a04ad07dcca9b851aa2"
+    },
+    {
+      "figma": "checkbox/large/focusRing/radius",
+      "css": "--checkbox-large-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/6",
+      "key": "b6f977fbc6079fd1a296f8a33f6b8ede6f6da66f"
+    },
+    {
+      "figma": "checkbox/large/size",
+      "css": "--checkbox-large-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "size/20",
+      "key": "f34eabbf317a61c3cddffe1d482a2250f937b1e8"
+    },
+    {
+      "figma": "checkbox/medium/focusRing/radius",
+      "css": "--checkbox-medium-focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "radius/6",
+      "key": "61d99fe9a49e55d6e93efcfda7a05f879b5415b5"
+    },
+    {
+      "figma": "checkbox/medium/size",
+      "css": "--checkbox-medium-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "9426f6b13813c49246cbd18c7a1d5214f95884d6"
+    },
+    {
+      "figma": "checkbox/radius",
+      "css": "--checkbox-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/xsmall",
+      "key": "715e1cc215f45a6d145240d1b3318710c8040e71"
+    },
+    {
+      "figma": "checkbox/space/gap",
+      "css": "--checkbox-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 6,
+      "alias": "space/6",
+      "key": "47a908df5d96a1f1212358f26a365613250a50b3"
+    },
+    {
+      "figma": "fieldLabel/icon/size",
+      "css": "--field-label-icon-size",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/icon/xsmall",
+      "key": "4c7a1d225fea86a971a3a54178412a1ceb186be2"
+    },
+    {
+      "figma": "fieldLabel/space/gap",
+      "css": "--field-label-space-gap",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "space/2",
+      "key": "113d55011c542c231217c5f990c7cb1e9bf5f032"
+    },
+    {
+      "figma": "fieldLabel/subtle/color/fg/default",
+      "css": "--field-label-subtle-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#697582",
+      "alias": "color/fg/neutral/muted/default",
+      "key": "e04e27249320c5b74ef03b5cb56b12e2be688146"
+    },
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "focusRing/radius",
+      "css": "--focus-ring-radius",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 4,
+      "alias": "radius/4",
+      "key": "27de43c23792675adb3b36a828a35cce9f87964a"
+    },
+    {
+      "figma": "font/label/14/400/family",
+      "css": "--font-label-14-400-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "b30934f3d0ff782e7ca13aea9499784749ff6b2d"
+    },
+    {
+      "figma": "font/label/14/400/letterSpacing",
+      "css": "--font-label-14-400-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "23e42b7836c1ea32d73aa88382950ba0dee595eb"
+    },
+    {
+      "figma": "font/label/14/400/lineHeight",
+      "css": "--font-label-14-400-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "114c23fcb16b09f1469b04d62405f2f302bf5270"
+    },
+    {
+      "figma": "font/label/14/400/size",
+      "css": "--font-label-14-400-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "025db52e6e43ba4afe5fdca5aeecf47e8dd73d64"
+    },
+    {
+      "figma": "font/label/14/400/weight",
+      "css": "--font-label-14-400-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 400,
+      "alias": "font/weight/400",
+      "key": "07a5b20eb69583275c5ed9896066f258295159d0"
+    },
+    {
+      "figma": "font/label/14/500/family",
+      "css": "--font-label-14-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "a1d6258eb63d45abd5fcc00cc94a81918752939a"
+    },
+    {
+      "figma": "font/label/14/500/letterSpacing",
+      "css": "--font-label-14-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "99062c5606b41fc8b5649bcaf8f095be2ca1a843"
+    },
+    {
+      "figma": "font/label/14/500/lineHeight",
+      "css": "--font-label-14-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 20,
+      "alias": "font/lineHeight/20",
+      "key": "68e6f9267aefb4f8f1e663b65fc1be23581342de"
+    },
+    {
+      "figma": "font/label/14/500/size",
+      "css": "--font-label-14-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 14,
+      "alias": "font/size/14",
+      "key": "c7c051d8f545555c4a4aa7d105b13b9d5ed5d4b2"
+    },
+    {
+      "figma": "font/label/14/500/weight",
+      "css": "--font-label-14-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "02ffd6d14dd89e48aa9879ffecd3f1f756c511c8"
+    },
+    {
+      "figma": "font/label/16/500/family",
+      "css": "--font-label-16-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "7137963c127baeaf19d2b14262fc3140cbf25f9b"
+    },
+    {
+      "figma": "font/label/16/500/letterSpacing",
+      "css": "--font-label-16-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "3ba39fb3555f4f64d452c11803058bde732a9e58"
+    },
+    {
+      "figma": "font/label/16/500/lineHeight",
+      "css": "--font-label-16-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 24,
+      "alias": "font/lineHeight/24",
+      "key": "d0d9ae4653294cefcca198bf7525b997e7d0aace"
+    },
+    {
+      "figma": "font/label/16/500/size",
+      "css": "--font-label-16-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/size/16",
+      "key": "29b283158dc3eea851cd853455ac7f7928865397"
+    },
+    {
+      "figma": "font/label/16/500/weight",
+      "css": "--font-label-16-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "7a56db1b436241def7d6f0f28d549f0142f8303e"
+    },
+    {
+      "figma": "selectionControl/color/bg/default",
+      "css": "--selection-control-color-bg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/bg/base",
+      "key": "9a2299ca7a1163f2bd42ed2a344cca7060e71340"
+    },
+    {
+      "figma": "selectionControl/color/border/default",
+      "css": "--selection-control-color-border-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "alias": "color/border/neutral/strong",
+      "key": "0713b5faeda63ce4a3b4fb5a13aa683ce0daa402"
+    },
+    {
+      "figma": "selectionControl/label/color/fg/default",
+      "css": "--selection-control-label-color-fg-default",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "alias": "color/fg/neutral/strongest",
+      "key": "c20941800d3a2056d7e646abc7d4bdb5b17350cd"
+    },
+    {
+      "figma": "size/icon/medium",
+      "css": "--size-icon-medium",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "size/16",
+      "key": "4d4d157f8a55f46cafda69685a05cd62d8db9673"
+    },
+    {
+      "figma": "size/icon/xsmall",
+      "css": "--size-icon-xsmall",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "size/12",
+      "key": "6b29902360c5853dc689d5e368536b800c557f64"
+    },
+    {
+      "figma": "space/12",
+      "css": "--space-12",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 12,
+      "key": "c7ef9984bed14a261bb7dd1793ff775fc4522caa"
+    },
+    {
+      "figma": "space/8",
+      "css": "--space-8",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 8,
+      "key": "9c262590728e54b05c2b5b72ac7c0c171e29d5a8"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/14/400",
+      "type": "TEXT",
+      "key": "44f6a5fa88f17d7a0d4c1db19d9c0655010a4b10",
+      "remote": false
+    },
+    {
+      "name": "label/14/500",
+      "type": "TEXT",
+      "key": "8a47bba6bf8c3948f03d5e77bde703ce10626464",
+      "remote": false
+    },
+    {
+      "name": "label/16/500",
+      "type": "TEXT",
+      "key": "ac0bc26a9251d8bb2b1be250dedb5c785e8c7f8f",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

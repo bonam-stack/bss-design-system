@@ -425,7 +425,7 @@ const firstSentence = (s: string) => String(s || '').split(/(?<=[.다])\s/)[0].s
 
 /** 카탈로그 항목: SB Studio 카탈로그 + 저장소에만 있는 컴포넌트(c-<key>) + 게시된 수정 · 추가 */
 /** 컴포넌트 이름과 맞춘 코드 → 예전 코드. 예전 코드로 게시된 편집 · 포털에서 더한 규칙을 그대로 잇는다 */
-const OLD_CODE: Record<string, string> = { 'c-modal': 'c-popup', 'c-filter-chip': 'c-chip', 'c-table-header': 'c-table-column-header', 'c-table-cell': 'c-table-text-cell' };
+const OLD_CODE: Record<string, string> = { 'c-modal': 'c-popup', 'c-number-field': 'c-stepper', 'c-filter-chip': 'c-chip', 'c-table-header': 'c-table-column-header', 'c-table-cell': 'c-table-text-cell' };
 export function items(): Item[] {
   const L = clone(base.catalog.items);
   const linked = new Set(L.map((i) => i.key).filter(Boolean));

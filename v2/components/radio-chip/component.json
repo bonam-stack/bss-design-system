@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "key": "radio-chip",
+  "name": "RadioChip",
+  "description": "여러 항목 중 하나만 고르는 스퀘어형 칩입니다(라디오 방식). RadioChipGroup 안에서 하나만 checked가 됩니다. selection: unchecked · checked, state: default · hover · pressed · disabled. 높이 28, 좌우 패딩 10, 모서리 4, 테두리 1, 글자 label/12/500 (FilterChip small과 같은 값에 모서리만 스퀘어). 여러 개를 고르는 필터에는 FilterChip(알약형)을 씁니다.",
+  "figma": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "nodeId": "19470:6921",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=19470-6921",
+    "page": {
+      "nodeId": "2064:17256",
+      "name": "    ❖ Radio                                                               📌 (수정) ✅"
+    },
+    "type": "COMPONENT_SET",
+    "componentKey": "7cd5b7dd24d8be9c6df62322504e021b8a0f3a00",
+    "requestedFrom": null,
+    "extractedAt": "2026-12-30"
+  },
+  "props": [
+    {
+      "name": "label",
+      "figmaName": "label#19470:28",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "showFocus",
+      "figmaName": "showFocus#19470:37",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "selection",
+      "figmaName": "selection",
+      "type": "variant",
+      "default": "unchecked",
+      "options": [
+        "unchecked",
+        "checked"
+      ]
+    },
+    {
+      "name": "state",
+      "figmaName": "state",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "nodeId": "19470:6897",
+      "key": "cab5967ba76a5a233a16e155e64a7fe1698fc687",
+      "props": {
+        "selection": "unchecked",
+        "state": "default"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6900",
+      "key": "189926f1ecd760448d0e4f2eeddba7ecbf5e939a",
+      "props": {
+        "selection": "unchecked",
+        "state": "hover"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6903",
+      "key": "ce7cff7ca74adf3f82228f947dace70cd857c168",
+      "props": {
+        "selection": "unchecked",
+        "state": "pressed"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6906",
+      "key": "920a8fc73b80c1312159f0f4f234e541150a2917",
+      "props": {
+        "selection": "unchecked",
+        "state": "disabled"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6909",
+      "key": "8b442465523a1e0a5f6358a4180831e90ad904a8",
+      "props": {
+        "selection": "checked",
+        "state": "default"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6912",
+      "key": "9f662cbb8457bc1c1771aa0e8b02cbe9231b1f81",
+      "props": {
+        "selection": "checked",
+        "state": "hover"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6915",
+      "key": "e06da8e485c946d83a7f09ca68add6ad69e7341e",
+      "props": {
+        "selection": "checked",
+        "state": "pressed"
+      },
+      "size": [
+        49,
+        28
+      ]
+    },
+    {
+      "nodeId": "19470:6918",
+      "key": "2034ee42ef3d3097b98ae47662a1c3d00c88d277",
+      "props": {
+        "selection": "checked",
+        "state": "disabled"
+      },
+      "size": [
+        49,
+        28
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "figma": "focusRing/borderWidth",
+      "css": "--focus-ring-border-width",
+      "collection": "Component",
+      "type": "FLOAT",
+      "value": 2,
+      "alias": "borderWidth/thick",
+      "key": "9b08369f1247b4f87c268fc4456dec88ea2c8347"
+    },
+    {
+      "figma": "focusRing/color/border",
+      "css": "--focus-ring-color-border",
+      "collection": "Component",
+      "type": "COLOR",
+      "value": "#7FAEFF",
+      "alias": "color/border/focusRing",
+      "key": "dc891d9b8843339f22e79063e3131459a89d7587"
+    },
+    {
+      "figma": "font/label/12/500/family",
+      "css": "--font-label-12-500-family",
+      "collection": "Semantic",
+      "type": "STRING",
+      "value": "Pretendard",
+      "alias": "font/family/pretendard",
+      "key": "70e998f1f01f3e835d988a0471a52d36a0b1de4a"
+    },
+    {
+      "figma": "font/label/12/500/letterSpacing",
+      "css": "--font-label-12-500-letter-spacing",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": -0.2,
+      "alias": "font/letterSpacing/minus0p2",
+      "key": "9145e31dbbf8a597966709496a78116aee71ecbf"
+    },
+    {
+      "figma": "font/label/12/500/lineHeight",
+      "css": "--font-label-12-500-line-height",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 16,
+      "alias": "font/lineHeight/16",
+      "key": "7541fa9c677032e79dcae0030640c60ebeea0864"
+    },
+    {
+      "figma": "font/label/12/500/size",
+      "css": "--font-label-12-500-size",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 12,
+      "alias": "font/size/12",
+      "key": "1394f379bd2a0d930d73741b66d72ddfe92bb0a6"
+    },
+    {
+      "figma": "font/label/12/500/weight",
+      "css": "--font-label-12-500-weight",
+      "collection": "Semantic",
+      "type": "FLOAT",
+      "value": 500,
+      "alias": "font/weight/500",
+      "key": "3a7a883c9240c0a99fb981f39eb627dcbfb85e07"
+    },
+    {
+      "figma": "radius/6",
+      "css": "--radius-6",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 6,
+      "key": "9ce7aa9df5a240c33e609682230f61be8fb9201e"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "label/12/500",
+      "type": "TEXT",
+      "key": "b8f4bcf1dfa6fa04ddea0507c572e3c132e52eb7",
+      "remote": false
+    }
+  ],
+  "otherStyles": []
+}

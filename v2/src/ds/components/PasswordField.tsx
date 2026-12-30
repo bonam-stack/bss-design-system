@@ -1,10 +1,14 @@
 // PasswordField: 비밀번호 입력. 눈 버튼으로 가리기 · 보이기를 바꾼다. 실제 <input type="password">.
-// Figma: BSS DS Library v2.0 ❖ PasswordField (importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
+// Figma: BSS DS Library ❖ PasswordField (4971:32526 · importance 3 × state 6 × invalid 2 × size 3, showLabel · showHelperText · showFocus)
+// 2026-12 갱신: state focus → typing (토큰 이름은 그대로 field-*-focus). 예전 이름 focus도 받는다(@deprecated)
 import { useId, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
 import { FocusRing, Icon, bool, font, motion, tok, tokState, useInteraction, ds } from '../shared';
 import { FieldFrame, bareInput, fieldColors, fieldLook } from '../field';
-import type { FieldState, Importance } from '../field';
+import type { Importance } from '../field';
+
+/** 예전 state 이름 (Figma 2026-12에 focus → typing) */
+type LegacyState = 'focus';
 
 export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue' | 'onChange'> {
   value?: string;
@@ -13,11 +17,12 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
   size?: 'large' | 'medium' | 'small';
   importance?: Importance;
   invalid?: boolean | 'true' | 'false';
-  /** 모양을 이 상태로 고정 (문서 예시용) */
-  state?: FieldState;
+  /** 모양을 이 상태로 고정 (문서 예시용). typing = 입력 중(포커스). 예전 이름 focus(@deprecated)는 typing과 같은 모양 */
+  state?: 'default' | 'hover' | 'typing' | 'entered' | 'readOnly' | 'disabled' | LegacyState;
   label?: string;
   showLabel?: boolean;
-  /** 라벨 필수 별표. 비우면 importance=required일 때 붙인다 (Figma: required 변형은 Label › showRequired 켬) */
+  /** 라벨 필수 별표 (기본 끔). Figma 2026-12-30부터 required 변형도 Label › showRequired를 끈다:
+   *  필수는 칸 바탕과 입력 요소의 aria-required(importance=required이고 읽기 전용 · 비활성이 아닐 때 자동)로 알린다 */
   showRequired?: boolean;
   helperText?: string;
   showHelperText?: boolean;
@@ -38,7 +43,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
   const [shown, setShown] = useState(false);
   const v = value ?? inner;
   const it = useInteraction({ onFocus: input.onFocus, onBlur: input.onBlur }); // 사용자가 넘긴 같은 요소 핸들러도 함께 부른다
-  // 보기 버튼(Figma _Item/PasswordField/VisibilityToggle)의 hover · pressed 색
+  // 보기 버튼(Figma Item/PasswordField/VisibilityToggle)의 hover · pressed 색
   const tg = useInteraction();
   const look = fieldLook({ state, disabled: disabled || state === 'disabled', readOnly: readOnly || state === 'readOnly', focused: it.focused, hover: it.hover, hasValue: !!v });
   const bad = bool(invalid);
@@ -48,7 +53,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
 
   return (
     <FieldFrame
-      showRequired={showRequired}
+      showRequired={showRequired ?? false}
       name="password-field"
       id={fid}
       width={width}
@@ -93,6 +98,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
             disabled={disabled || state === 'disabled'}
             readOnly={readOnly || state === 'readOnly'}
             aria-invalid={bad || undefined}
+            aria-required={input['aria-required'] ?? (importance === 'required' && !locked ? true : undefined)}
             aria-describedby={showHelperText ? `${fid}-help` : undefined}
             onChange={(e) => {
               if (value === undefined) setInner(e.target.value);
@@ -121,7 +127,7 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
           style={{ position: 'relative', display: 'flex', flexShrink: 0, outline: 'none', margin: 0, padding: 0, border: 0, background: tok('visibility-toggle-color-bg-default'), cursor: locked ? 'not-allowed' : 'pointer', color: tokState('visibility-toggle-color-fg', locked ? 'disabled' : tg.pressed ? 'pressed' : tg.hover ? 'hover' : 'default'), transition: motion('state', 'color') }}
         >
           <Icon name={shown ? 'line/visibility-off' : 'line/visibility'} size={tok(size === 'small' ? 'size-icon-small' : 'size-icon-medium')} />
-          {/* 키보드 포커스 링 (Figma _Item/PasswordField/VisibilityToggle › _FocusRing, focusRing/radius) */}
+          {/* 키보드 포커스 링 (focusRing/radius). 예전 Figma _Item/PasswordField/VisibilityToggle › _FocusRing 규격 — 2026-12 Figma 인스턴스에는 이 레이어가 빠졌지만 키보드 포커스 표시는 남긴다 */}
           {tg.focusVisible ? <FocusRing radius={tok('focus-ring-radius')} /> : null}
         </button>
       </div>
@@ -129,4 +135,4 @@ export const PasswordField = ds<HTMLInputElement, PasswordFieldProps>(function P
   );
 });
 
-PasswordField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { focus: { defaultValue: 'password' }, entered: { defaultValue: 'password' }, readOnly: { defaultValue: 'password' }, disabled: { defaultValue: 'password' } } };
+PasswordField.meta = { texts: { label: 'Label', helperText: 'HelperText', placeholder: 'Placeholder', value: '' }, samples: { typing: { defaultValue: 'password' }, focus: { defaultValue: 'password' }, entered: { defaultValue: 'password' }, readOnly: { defaultValue: 'password' }, disabled: { defaultValue: 'password' } } };

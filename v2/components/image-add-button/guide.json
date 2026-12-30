@@ -1,0 +1,131 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 File Upload 문서가 아직 없어 DS 라이브러리 ❖ File Upload › ImageAddButton(21625:635)의 컴포넌트 설명과 변형 레이어(state)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "21625:635",
+    "name": "❖ File Upload › ImageAddButton",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=21625-635",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "ImageAddButton은 눌러서 이미지를 선택하는 추가 버튼입니다(144×108). 칸 전체가 버튼이라 state(default · hover · pressed · disabled)와 showFocus(포커스 링)를 씁니다. label로 문구를 바꾸고, 첨부한 이미지는 ImageUploadItem으로 옆에 나란히 보여 줍니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "ImageAddButton을 이루는 요소의 구조를 말합니다. 칸 가운데에 + 아이콘과 문구를 4 간격으로 쌓습니다.",
+    "example": {
+      "state": "default",
+      "showFocus": true
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "Container",
+        "layer": "root",
+        "desc": "칸 전체가 누르는 버튼입니다(144×108 · 모서리 12 · 점선 테두리 color/gray/300, 좌우 여백 24). 바탕이 default 흰색 · hover color/gray/50 · pressed · disabled color/gray/100으로 바뀝니다."
+      },
+      {
+        "n": 2,
+        "name": "IconSlot",
+        "layer": "IconSlot",
+        "desc": "추가를 뜻하는 + 아이콘(Icon/OutlinedPlus, 28)입니다. color/gray/400, disabled는 color/gray/300입니다."
+      },
+      {
+        "n": 3,
+        "name": "Label",
+        "layer": "label",
+        "desc": "버튼 문구입니다(label/16/400 · color/gray/600, disabled color/gray/400). 가운데 정렬이며 칸 너비에서 줄바꿈합니다."
+      },
+      {
+        "n": 4,
+        "name": "Focus Ring (Optional)",
+        "layer": "focusRing",
+        "desc": "키보드 포커스를 표시하는 링입니다(칸 밖 2 · 두께 2). 키보드로 이동하면 자동으로 보이고, showFocus로 늘 표시할 수 있습니다(disabled 포함)."
+      }
+    ]
+  },
+  "states": {
+    "title": "States (상태)",
+    "lead": "칸 전체가 버튼이라 포인터 · 키보드 조작에 따라 바탕이 바뀝니다.",
+    "rows": [
+      {
+        "name": "Default",
+        "props": {
+          "state": "default"
+        },
+        "desc": "조작하지 않은 기본 상태입니다."
+      },
+      {
+        "name": "Hover",
+        "props": {
+          "state": "hover"
+        },
+        "desc": "마우스 커서가 칸 위에 올라간 상태입니다. 바탕이 옅은 회색으로 바뀝니다."
+      },
+      {
+        "name": "Pressed",
+        "props": {
+          "state": "pressed"
+        },
+        "desc": "칸을 누르고 있는 상태입니다. 바탕이 한 단계 진해집니다."
+      },
+      {
+        "name": "Focus Visible",
+        "props": {
+          "state": "default",
+          "showFocus": true
+        },
+        "desc": "키보드로 이동해 Focus Ring을 표시한 상태입니다. Disabled를 포함한 다른 상태 위에 겹쳐 표시합니다."
+      },
+      {
+        "name": "Disabled",
+        "props": {
+          "state": "disabled"
+        },
+        "desc": "이미지를 더 추가할 수 없는 상태입니다. 아이콘 · 문구가 흐려지고 누를 수 없습니다."
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "이미지를 골라 첨부하는 자리에 씁니다. 첨부한 이미지는 ImageUploadItem으로 옆에 나란히 보여 줍니다.",
+    "when": {
+      "use": [
+        "이미지를 눌러서 골라 첨부하고, 첨부한 이미지를 썸네일로 나란히 보여 줄 때"
+      ],
+      "avoid": [
+        {
+          "text": "여러 형식의 파일을 끌어다 놓거나 골라 첨부받을 때",
+          "alt": "FileDropzone"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "누르는 칸",
+        "desc": "칸 전체가 버튼이라 state(default · hover · pressed · disabled)와 showFocus(포커스 링, disabled 포함)를 씁니다.",
+        "from": "DS 라이브러리 · ❖ File Upload › ImageAddButton 설명"
+      },
+      {
+        "name": "첨부한 이미지",
+        "desc": "첨부한 이미지는 ImageUploadItem으로 옆에 나란히 보여 줍니다.",
+        "from": "DS 라이브러리 · ❖ File Upload › ImageAddButton 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "실제 버튼이라 Tab으로 이동하고 Enter · Space로 누릅니다. 키보드 포커스에는 Focus Ring이 보입니다.",
+    "문구(label)가 버튼 이름으로 읽히므로 '이미지 추가'처럼 하는 일을 씁니다.",
+    "더 추가할 수 없으면 disabled로 두고, 그 이유(최대 장수 등)는 화면에 글로 알립니다."
+  ],
+  "compare": [
+    {
+      "with": "image-upload-item",
+      "diff": "ImageUploadItem은 고른 이미지 한 건을 보여 주는 항목이고, ImageAddButton은 이미지를 고르는 추가 칸입니다. 같은 크기(144×108)로 나란히 놓습니다."
+    },
+    {
+      "with": "file-dropzone",
+      "diff": "FileDropzone은 끌어 놓기를 받는 넓은 영역이고 누르는 동작은 안의 Button이 맡습니다. ImageAddButton은 칸 전체가 버튼입니다."
+    }
+  ]
+}

@@ -220,7 +220,7 @@ TF_DONT_CONTENT = "필드 이름이나 필수 여부를 Placeholder에만 쓰지
 TF_AVOID = [
     {"text": "정해진 옵션 중 하나를 고를 때", "alt": "Select · Radio"},
     {"text": "날짜·시간을 입력할 때", "alt": "Date Field"},
-    {"text": "숫자를 일정 단위로 늘리거나 줄일 때", "alt": "Stepper"},
+    {"text": "숫자를 일정 단위로 늘리거나 줄일 때", "alt": "NumberField"},
     {"text": "조회 팝업에서 값을 찾아 넣을 때", "alt": "Lookup Field"},
 ]
 # UX 문서에서 고른 Do · Don't 중 Guideline 문장(이유 포함)과 같은 뜻인 것은 Guideline 쪽만 남긴다

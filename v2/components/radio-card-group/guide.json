@@ -1,0 +1,125 @@
+{
+  "$description": "BSS Design Guideline v2.0에는 RadioCardGroup 문서가 아직 없어 DS 라이브러리 ❖ Radio › RadioCardGroup(21392:470)의 컴포넌트 설명과 레이어(cardItems · RowItem · Item/RadioCardGroup/Row)에서 옮긴 사용 가이드",
+  "source": {
+    "fileKey": "WcoI745J38TaON7iCKcutW",
+    "fileName": "BSS_DS_Library_Component_v2.0.1",
+    "nodeId": "21392:470",
+    "name": "❖ Radio › RadioCardGroup",
+    "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=21392-470",
+    "extractedAt": "2026-12-30"
+  },
+  "group": "입력",
+  "overview": "RadioCardGroup은 RadioCard를 나열하는 단일 선택 그룹입니다(예: 단말 선택 · 요금제 선택). 하나의 카드만 checked로 둡니다. vertical은 세로형 카드를 두 장씩 한 행으로 놓아 2열을 만들고, horizontal은 가로형 카드를 한 줄에 하나씩 쌓습니다. 카드는 그룹 폭에 맞춰 같은 너비로 늘어납니다. 카드 하나의 구성 · 상태는 RadioCard 문서를 따르고, 이 문서는 나열(행 · 간격 · 너비)을 다룹니다.",
+  "anatomy": {
+    "title": "Anatomy (구성)",
+    "lead": "RadioCardGroup을 이루는 요소의 구조를 말합니다. Figma에는 vertical 행 자리(RowItem1~20, 기본 2행)와 horizontal 카드 자리(Item1~20, 기본 3개)가 있습니다.",
+    "example": {
+      "layout": "vertical"
+    },
+    "parts": [
+      {
+        "n": 1,
+        "name": "RadioCard",
+        "layer": "radioCard",
+        "desc": "그룹에 들어가는 카드입니다. 구성과 상태는 RadioCard 문서를 따르며, 그룹과 같은 layout을 씁니다. 묶음 안에서 한 장만 checked가 됩니다."
+      },
+      {
+        "n": 2,
+        "name": "Item/RadioCardGroup/Row",
+        "layer": "row",
+        "desc": "vertical에서 카드 두 장(CardItem1 · CardItem2)을 가로로 놓는 행입니다. 두 카드는 행 너비를 나눠 같은 너비로 늘어나고, 카드가 한 장인 행은 그 카드가 행 전체 폭을 씁니다."
+      },
+      {
+        "n": 3,
+        "name": "카드 간격",
+        "layer": "cardItems",
+        "desc": "행 사이 · 카드 사이의 고정 간격(8, space/8)입니다."
+      }
+    ]
+  },
+  "variants": {
+    "title": "Variants (변형)",
+    "lead": "동일한 컴포넌트를 용도와 표현 방식에 따라 구분한 파생 타입입니다.",
+    "groups": [
+      {
+        "title": "Layout",
+        "lead": "안의 RadioCard layout과 나열 방식입니다. 그룹과 카드는 같은 layout을 씁니다.",
+        "rows": [
+          {
+            "name": "Vertical",
+            "props": {
+              "layout": "vertical"
+            },
+            "desc": "세로형 카드를 두 장씩 한 행으로 놓아 2열을 만들고 행을 세로로 쌓습니다(기본 2행). 기본 그룹 폭은 260입니다. 예: 단말 선택."
+          },
+          {
+            "name": "Horizontal",
+            "props": {
+              "layout": "horizontal"
+            },
+            "desc": "가로형 카드를 한 줄에 하나씩 세로로 쌓습니다(기본 3개). 카드는 그룹 너비(Figma 360)에 맞춰 늘어납니다. 예: 요금제 선택."
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "title": "Policy (사용 정책)",
+    "lead": "여러 항목 중 하나를 고르는 카드형 선택지를 나열할 때 RadioCardGroup으로 묶습니다.",
+    "when": {
+      "use": [
+        "이미지 · 설명 · 값이 있는 선택지 여러 개를 나열하고 그중 하나만 고르게 할 때 (예: 단말 선택 · 요금제 선택)"
+      ],
+      "avoid": [
+        {
+          "text": "라벨만으로 고를 수 있는 짧은 선택지를 나열할 때",
+          "alt": "RadioGroup"
+        },
+        {
+          "text": "여러 카드를 함께 고를 수 있을 때",
+          "alt": "CheckboxCardGroup"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "name": "단일 선택",
+        "desc": "하나의 카드만 checked로 둡니다.",
+        "from": "DS 라이브러리 · ❖ RadioCardGroup 설명"
+      },
+      {
+        "name": "vertical 2열",
+        "desc": "vertical은 행(Item/RadioCardGroup/Row)에 카드 두 장을 놓아 2열을 만들고, 카드가 한 장인 행은 두 번째 카드 자리를 꺼서 전체 폭으로 씁니다.",
+        "from": "DS 라이브러리 · ❖ RadioCardGroup 설명"
+      },
+      {
+        "name": "너비 · 간격",
+        "desc": "카드는 그룹 폭에 맞춰 같은 너비로 늘어나고, 행 · 카드 간격은 space/8입니다.",
+        "from": "DS 라이브러리 · ❖ RadioCardGroup 설명"
+      }
+    ]
+  },
+  "a11y": [
+    "묶음은 라디오 그룹으로 읽힙니다. 무엇을 고르는 묶음인지 aria-label(또는 화면의 제목을 가리키는 aria-labelledby)로 묶음 이름을 줍니다.",
+    "카드마다 실제 라디오라 Tab은 묶음에 한 번만 들어가고(고른 카드로), 방향키로 카드를 옮기며 고릅니다. 카드를 눌러도 고릅니다."
+  ],
+  "compare": [
+    {
+      "with": "radio-card",
+      "diff": "RadioCard는 카드 한 장이고, RadioCardGroup은 카드 여러 장을 같은 너비 · 같은 간격으로 나열하고 고른 값 하나를 다룹니다."
+    },
+    {
+      "with": "radio-group",
+      "diff": "RadioGroup은 라벨만 있는 Radio를 가로로 나열하고, RadioCardGroup은 이미지 · 제목 · 보조 텍스트 · 값을 가진 카드를 2열 또는 한 줄에 하나로 나열합니다."
+    },
+    {
+      "with": "checkbox-card-group",
+      "diff": "CheckboxCardGroup은 여러 카드를 함께 고르고, RadioCardGroup은 한 카드만 고릅니다."
+    }
+  ],
+  "notes": [
+    "Figma 변형은 layout 하나입니다. 카드 수와 선택 값은 React에서 items · value(고른 카드 id)로 줍니다. items로 넘기고 처음 값을 주지 않으면 Figma 예시처럼 첫 카드를 고른 채로 시작합니다(RadioGroup과 같음).",
+    "vertical 그룹 폭 260은 카드 최소 너비(126) 두 장과 간격(8)을 더한 값이라 React는 따로 너비를 두지 않습니다. 놓인 칸이 넓으면 그 폭을 나눠 늘어납니다. horizontal 그룹은 놓인 칸 너비를 따르고, 이 문서의 예시만 360으로 그립니다.",
+    "그룹 자체에는 상태가 없어 States를 두지 않습니다. 카드의 상태는 RadioCard 문서를 따릅니다."
+  ]
+}

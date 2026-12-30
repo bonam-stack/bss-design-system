@@ -8,7 +8,7 @@ import { flatten, roles } from '../../src/site/interaction-core.js';
 
 const PKG = V2 + 'package/dist/';
 /** ref가 가리켜야 하는 요소 (나머지는 HTML 요소이기만 하면 된다) */
-const REF_TAG = { TextField: 'INPUT', TextArea: 'TEXTAREA', SearchField: 'INPUT', PasswordField: 'INPUT', LookupField: 'INPUT', Stepper: 'INPUT', Checkbox: 'INPUT', Radio: 'INPUT', Switch: 'INPUT', DateField: 'INPUT', Button: 'BUTTON', Select: 'BUTTON', FilterChip: 'BUTTON' };
+const REF_TAG = { TextField: 'INPUT', TextArea: 'TEXTAREA', SearchField: 'INPUT', PasswordField: 'INPUT', LookupField: 'INPUT', NumberField: 'INPUT', Checkbox: 'INPUT', Radio: 'INPUT', Switch: 'INPUT', DateField: 'INPUT', Button: 'BUTTON', Select: 'BUTTON', FilterChip: 'BUTTON' };
 
 export default async function behavior(_url, b) {
   const r = report('동작 (ref · 글꼴 · 이벤트 · 키보드 · 팝업)');
@@ -718,7 +718,7 @@ export default async function behavior(_url, b) {
     }
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    // ---------- 숨긴 라벨 대신 넘긴 이름 · 키보드로 누른 지우기 단추 · Stepper 입력 중 증감 ----------
+    // ---------- 숨긴 라벨 대신 넘긴 이름 · 키보드로 누른 지우기 단추 · NumberField 입력 중 증감 ----------
     {
       await mount('fixes4');
       await page.waitForSelector('#f4-after');
@@ -733,7 +733,7 @@ export default async function behavior(_url, b) {
         const st = await page.evaluate((id) => { const i = document.querySelector(`#${id} input`); return { v: i.value, on: document.activeElement === i, act: document.activeElement?.tagName }; }, id);
         expect(st.v === '' && st.on, `${what}: 키보드로 지우기 단추를 누르면 값이 비고 포커스가 입력 칸으로 가야 함 (값 '${st.v}' · 포커스 ${st.act})`);
       }
-      // Stepper: 입력 칸에 포커스가 있는 동안 −/+ 를 누르면 보이는 글자도 바뀌고, 흐려진 뒤 되돌아가지 않는다 (단위 글자 suffix · 직접 입력 · 방향키)
+      // NumberField: 입력 칸에 포커스가 있는 동안 −/+ 를 누르면 보이는 글자도 바뀌고, 흐려진 뒤 되돌아가지 않는다 (단위 글자 suffix · 직접 입력 · 방향키)
       const sv = (id) => page.evaluate((id) => document.querySelector(`#${id} input`).value, id);
       await page.click('#f4-st input');
       await page.click('#f4-st [aria-label="늘리기"]');
@@ -742,7 +742,7 @@ export default async function behavior(_url, b) {
       await page.click('#f4-after');
       await page.waitForTimeout(50);
       const s2 = await sv('f4-st');
-      expect(s1 === '4' && s2 === '4개', `Stepper(suffix): 포커스 중 + 를 누르면 글자가 4로 바뀌고 흐려진 뒤에도 4개여야 함 (누른 뒤 '${s1}' · 흐려진 뒤 '${s2}')`);
+      expect(s1 === '4' && s2 === '4개', `NumberField(suffix): 포커스 중 + 를 누르면 글자가 4로 바뀌고 흐려진 뒤에도 4개여야 함 (누른 뒤 '${s1}' · 흐려진 뒤 '${s2}')`);
       await page.click('#f4-st2 input');
       await page.fill('#f4-st2 input', '7');
       await page.click('#f4-st2 [aria-label="늘리기"]');
@@ -755,7 +755,7 @@ export default async function behavior(_url, b) {
       await page.click('#f4-after');
       await page.waitForTimeout(50);
       const t3 = await sv('f4-st2');
-      expect(t1 === '8' && t2 === '6' && t3 === '6', `Stepper: 7을 입력하고 + → 8, 방향키 아래 두 번 → 6, 흐려진 뒤에도 6이어야 함 (${t1} · ${t2} · ${t3})`);
+      expect(t1 === '8' && t2 === '6' && t3 === '6', `NumberField: 7을 입력하고 + → 8, 방향키 아래 두 번 → 6, 흐려진 뒤에도 6이어야 함 (${t1} · ${t2} · ${t3})`);
       // 경계 값: 값이 min(0)인데 5를 쳐 두면 − 단추가 열려 4, 값이 max(10)인데 3을 쳐 두면 + 단추로 4 (단추 막힘도 입력 중인 수 기준 · 막혀 있으면 눌러도 그대로)
       await page.click('#f4-st3 input');
       await page.fill('#f4-st3 input', '5');
@@ -770,7 +770,7 @@ export default async function behavior(_url, b) {
       await page.waitForTimeout(50);
       const u2 = await sv('f4-st4');
       await page.click('#f4-after');
-      expect(!dn && !up && u1 === '4' && u2 === '4', `Stepper: 값이 min인데 5를 쳐 두면 − 단추로 4, 값이 max인데 3을 쳐 두면 + 단추로 4여야 함 (− ${dn ? '막힘' : '열림'} · ${u1} / + ${up ? '막힘' : '열림'} · ${u2})`);
+      expect(!dn && !up && u1 === '4' && u2 === '4', `NumberField: 값이 min인데 5를 쳐 두면 − 단추로 4, 값이 max인데 3을 쳐 두면 + 단추로 4여야 함 (− ${dn ? '막힘' : '열림'} · ${u1} / + ${up ? '막힘' : '열림'} · ${u2})`);
       // 지우기 단추를 마우스로 누르면 전처럼 포커스를 옮기지 않는다: 포커스가 없으면 그대로 없고, 입력 중이면 입력 칸에 남는다
       for (const [id, what] of [['f4-tf2', 'TextField'], ['f4-sf2', 'SearchField']]) {
         const st = (id) => page.evaluate((id) => { const i = document.querySelector(`#${id} input`); return { v: i.value, on: document.activeElement === i }; }, id);
@@ -787,7 +787,7 @@ export default async function behavior(_url, b) {
       // 아이콘형 Button은 넘긴 aria-label이 이름(label 기본 글 'Button'에 덮이지 않음), label만 주면 그 글 · 라벨을 보인 Checkbox는 보이는 라벨이 이름(넘긴 aria-label을 쓰지 않음)
       const nm = await page.evaluate(() => ({ a: document.querySelector('#f4-btn button')?.getAttribute('aria-label'), b: document.querySelector('#f4-btn2 button')?.getAttribute('aria-label'), c: document.querySelector('#f4-cb2 input')?.getAttribute('aria-label') }));
       expect(nm.a === '범례 접기' && nm.b === '닫기' && nm.c === null, `이름: 아이콘 Button aria-label '범례 접기' · label '닫기', 라벨을 보인 Checkbox는 aria-label 없음(보이는 라벨이 이름)이어야 함: ${JSON.stringify(nm)}`);
-      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`이름 · 지우기 · Stepper에서 오류: ${e}`);
+      for (const e of (await log()).filter((l) => l.startsWith('error:'))) r.fail(`이름 · 지우기 · NumberField에서 오류: ${e}`);
     }
 
     // ---------- 모달 끝이 펼친 제자리 Select · 펼친 Accordion 머리여도 Tab은 모달 안에서 돈다 ----------

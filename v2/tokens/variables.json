@@ -16071,6 +16071,106 @@
    "ref": "--color-border-neutral-strong",
    "description": "사이드 패널 헤더 아래 구분선 색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
    "status": "patch"
+  },
+  "--checkbox-group-space-gap": {
+   "figma": "checkbox/group/space/gap",
+   "path": "checkbox/group/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "12px",
+   "ref": "--space-12",
+   "description": "체크박스 그룹(CheckboxGroup) 안 항목 사이 간격. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-color-bg-default": {
+   "figma": "chip/select/color/bg/default",
+   "path": "chip/select/color/bg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#F1F3F5",
+   "ref": "--color-bg-neutral-muted",
+   "description": "선택값 칩(RemoveChip) 바탕색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-color-bg-disabled": {
+   "figma": "chip/select/color/bg/disabled",
+   "path": "chip/select/color/bg/disabled",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#E8ECEF",
+   "ref": "--color-bg-neutral-disabled",
+   "description": "선택값 칩 비활성 바탕색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-color-fg-default": {
+   "figma": "chip/select/color/fg/default",
+   "path": "chip/select/color/fg/default",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#454F59",
+   "ref": "--color-fg-neutral-strong-default",
+   "description": "선택값 칩 글자색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-color-fg-disabled": {
+   "figma": "chip/select/color/fg/disabled",
+   "path": "chip/select/color/fg/disabled",
+   "collection": "Component",
+   "type": "COLOR",
+   "value": "#B3B9C0",
+   "ref": "--color-fg-neutral-disabled",
+   "description": "선택값 칩 비활성 글자색. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-group-space-gap": {
+   "figma": "chip/select/group/space/gap",
+   "path": "chip/select/group/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--space-8",
+   "description": "선택값 칩 묶음(RemoveChipGroup) 칩 사이 간격. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-radius": {
+   "figma": "chip/select/radius",
+   "path": "chip/select/radius",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "4px",
+   "ref": "--radius-xsmall",
+   "description": "선택값 칩 모서리. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-space-gap": {
+   "figma": "chip/select/space/gap",
+   "path": "chip/select/space/gap",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "4px",
+   "ref": "--space-4",
+   "description": "선택값 칩 글자와 지우기 버튼 사이 간격. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-space-padding-x": {
+   "figma": "chip/select/space/paddingX",
+   "path": "chip/select/space/paddingX",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "8px",
+   "ref": "--space-8",
+   "description": "선택값 칩 좌우 안쪽 여백. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
+  },
+  "--chip-select-space-padding-y": {
+   "figma": "chip/select/space/paddingY",
+   "path": "chip/select/space/paddingY",
+   "collection": "Component",
+   "type": "FLOAT",
+   "value": "4px",
+   "ref": "--space-4",
+   "description": "선택값 칩 위아래 안쪽 여백. Figma 보충 (명세 v2.0.1 · 전달본 v2.0.4에 없음 · Figma 변수에서 옮김)",
+   "status": "patch"
   }
  }
 }
