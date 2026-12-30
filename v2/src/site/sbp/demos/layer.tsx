@@ -19,6 +19,7 @@ const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select
 /** 딤 층 하나: 예시 틀(부모 relative)을 덮고 가운데(또는 지정 위치)에 내용. 딤 클릭 · Esc · Tab 가두기 */
 function Dim({ children, onDim, onEsc, focus, pad = 'space-24' }: { children: ReactNode; onDim?: () => void; onEsc?: () => void; focus?: string; pad?: string }) {
   const box = useRef<HTMLDivElement>(null);
+  const mid = useRef<HTMLDivElement>(null);
   // 열 때 첫 포커스(focus 선택자 → 첫 포커스 가능 요소), 닫힐 때 연 자리로 되돌림
   useLayoutEffect(() => {
     const back = document.activeElement as HTMLElement | null;
@@ -45,12 +46,20 @@ function Dim({ children, onDim, onEsc, focus, pad = 'space-24' }: { children: Re
     <div
       ref={box}
       role="presentation"
-      onMouseDown={(e) => e.target === e.currentTarget && onDim?.()}
+      onMouseDown={(e) => {
+        // 딤 = 바깥 층이나 가운데 맞춤 틀(상자 옆 빈 곳)을 누른 것. 기본 동작을 막아 포커스가 body로 빠지지 않게 한다
+        // (빠지면 Esc · Tab 가두기가 먹지 않고, 딤으로 닫을 때 연 자리로 돌아간 포커스도 다시 잃는다 — 12-30 검토)
+        if (e.target !== e.currentTarget && e.target !== mid.current) return;
+        e.preventDefault();
+        onDim?.();
+      }}
       onKeyDown={key}
       style={{ position: 'absolute', inset: 0, zIndex: 2, display: 'flex', padding: tok(pad), background: tok('color-bg-backdrop'), overflow: 'auto' }}
     >
       {/* margin auto: 예시 틀보다 높아도 위가 잘리지 않고 스크롤된다 */}
-      <div style={{ margin: 'auto', display: 'flex', justifyContent: 'center', width: '100%', minWidth: 0 }}>{children}</div>
+      <div ref={mid} style={{ margin: 'auto', display: 'flex', justifyContent: 'center', width: '100%', minWidth: 0 }}>
+        {children}
+      </div>
     </div>
   );
 }
