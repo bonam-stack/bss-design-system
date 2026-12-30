@@ -1390,26 +1390,35 @@ table.sbm { border-collapse: collapse; min-width: 1400px; width: 100%; font-size
 .content .sbp-grp > h3 + .sbp-sec { margin-top: 16px; }
 .content .sbp-grp .sbp-sec > h4 { margin: 0 0 var(--space-8); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
 .content .sbp-grp .sbp-sec > h5 { margin: var(--space-16) 0 var(--space-8); font: var(--font-label-13-500); color: var(--color-fg-neutral-strong-default); }
-.content .sbp-grp .sbp-sec > h5.sbp-subh { display: flex; align-items: center; gap: var(--space-8); }
-.content .sbp-grp .sbp-sec > h5.sbp-subh::after { content: ''; flex: 1; height: var(--border-width-thin); background: var(--color-border-neutral-muted); }
+/* 규칙 목록 안 소제목 = 묶음 머리: label-14-600 strongest · 위 24 · 아래 8 (아래 목록의 위 끝 선이 구분선이라 제목 뒤 선은 두지 않는다 — 12-30) */
+.content .sbp-grp .sbp-sec > h5.sbp-subh { margin: var(--space-24) 0 var(--space-8); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); }
 .content .sbp-sec > .note { margin: 0 0 var(--space-8); font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
 .content .sbp-sec > p { margin: 0 0 var(--space-8); }
-/* 규칙 목록 */
-.content .sbp-rules { display: flex; flex-direction: column; gap: var(--space-8); margin: 0 0 var(--space-12); padding: 0 !important; list-style: none; }
-.content .sbp-rules > li { display: flex; gap: var(--space-10); align-items: flex-start; margin: 0 !important; padding: 0; border: 0; }
-.content .sbp-rules > li::before { content: attr(data-n); flex: none; display: inline-grid; place-items: center; width: var(--size-20); min-width: var(--size-20); height: var(--size-20); margin: 0; padding: 0; border-radius: var(--radius-xsmall); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; }
-.content .sbp-rules > li.neg::before { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strongest); }
+/* 규칙 목록 = 표 목록 (12-30 사용자 '선도 없고 정리가 안 돼 보여'): Anatomy 부품 목록과 같은 꼴 — 위 끝 선 muted · 줄 사이 선 faint · 줄 안쪽 10/8,
+   번호 = 연한 회색 동그라미 22(label-12-600). 규칙 사이에 끼는 항목 표(고정 항목 · 전체 5페이지 이하 …)도 같은 줄 선 · 같은 왼쪽 여백으로 이어 붙여
+   목록과 표가 한 덩어리로 읽히게 하고(겹선 없음), 소제목(총 건수 영역 구성 …)은 묶음 머리 label-14-600 + 위 24 */
+.content .sbp-rules { display: block; margin: 0 0 var(--space-12); padding: 0 !important; list-style: none; border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+.content .sbp-rules > li { display: flex; gap: var(--space-12); align-items: baseline; margin: 0 !important; padding: var(--space-10) var(--space-8); border: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-faint); }
+.content .sbp-rules > li::before { content: attr(data-n); flex: none; display: inline-grid; place-items: center; width: var(--size-22); min-width: var(--size-22); height: var(--size-22); margin: 0; padding: 0; border-radius: var(--radius-full); background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default); font: var(--font-label-12-600); font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.content .sbp-rules > li.neg::before { background: var(--color-bg-neutral-muted); color: var(--color-fg-neutral-strong-default); }
 .content .sbp-rules > li > .sbp-no { flex: none; margin: 0; }
+.content .sbp-rules > li > div { flex: 1; min-width: 0; }
 .content .sbp-rules ul { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-4) 0 0; padding-left: var(--space-16); list-style: disc; font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); }
 .content .sbp-rules ul li { margin: 0; }
 .content .sbp-rules ul li::marker { color: var(--color-fg-neutral-muted-default); }
 .content .sbp-lead { font: var(--font-label-14-500); }
-/* 항목 표 · 상태 표 · 일반 표: 글자 14/20, 머리 label-14-600(공통 표 규칙), 항목 칸은 회색 면 label-14-600 */
+/* 항목 표 · 상태 표 · 일반 표: 글자 14/20, 머리 label-14-600(공통 표 규칙) */
 .content .sbp-sec .table-wrap { margin: 0 0 var(--space-12); }
 .content .sbp-table, .content .sbp-st, .content .sbp-kv { font-size: inherit; }
 .content .sbp-table th { white-space: nowrap; }
-.content .sbp-kv th { width: calc(var(--size-40) * 4 + var(--space-32)); font: var(--font-label-14-600); color: var(--color-fg-neutral-strongest); background: var(--color-bg-neutral-muted); vertical-align: middle; border-top: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-muted); }
-.content .sbp-kv tr:first-child > * { border-top: var(--border-width-thin) solid var(--color-border-neutral-strong); }
+/* 항목 표(sbp-kv) = 규칙 목록과 같은 줄: 위 끝 선 muted · 줄 사이 faint, 항목 칸은 연한 회색 면(bg-neutral-faint) label-14-600 strong-default */
+.content .sbp-kv th, .content .sbp-kv td { padding: var(--space-10) var(--space-8); border-top: 0; border-bottom: var(--border-width-thin) solid var(--color-border-neutral-faint); vertical-align: baseline; }
+.content .sbp-kv th { width: calc(var(--size-40) * 4); font: var(--font-label-14-600); color: var(--color-fg-neutral-strong-default); background: var(--color-bg-neutral-faint); text-align: left; }
+.content .sbp-kv tr:first-child > * { border-top: var(--border-width-thin) solid var(--color-border-neutral-muted); }
+/* 목록 ↔ 항목 표가 바로 이어지면 한 덩어리: 사이 여백 0, 뒤에 오는 쪽의 위 끝 선을 빼 겹선이 생기지 않게 */
+.content .sbp-sec > .sbp-rules:has(+ .table-wrap > .sbp-kv), .content .sbp-sec > .table-wrap:has(> .sbp-kv):has(+ .sbp-rules) { margin-bottom: 0; }
+.content .sbp-sec > .sbp-rules + .table-wrap > .sbp-kv tr:first-child > * { border-top: 0; }
+.content .sbp-sec > .table-wrap:has(> .sbp-kv) + .sbp-rules { border-top: 0; }
 .content .sbp-st td.n { width: calc(var(--size-40) + var(--space-4)); font: var(--font-label-14-600); font-variant-numeric: tabular-nums; }
 .content .sbp-st td.k { width: calc(var(--size-40) * 4); font: var(--font-label-14-600); }
 /* 개발 참고 */

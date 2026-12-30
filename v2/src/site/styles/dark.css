@@ -227,3 +227,5 @@
 /* 섹션 번호 알약(01 · 02 …): 라이트는 bg-neutral-muted, 다크에선 그 값이 판(bg-base)보다 어두워 꺼져 보여 한 단계 밝은 면으로 (12-30) */
 :root[data-theme="dark"] .studio-panel .content h2.sec-n::before,
 :root[data-theme="dark"] .studio-panel .content[data-kind='doc'] h2:not(.sr):not(.ai-sum h2):not([class*='ds-'])::before { background: var(--color-bg-neutral-strong); }
+/* 규칙 목록 번호 동그라미(SB 블록 사용 규칙): 섹션 번호 · Anatomy 번호와 같게 판보다 한 단계 밝은 면 (12-30) */
+:root[data-theme="dark"] .content .sbp-rules > li::before { background: var(--color-bg-neutral-strong); }
