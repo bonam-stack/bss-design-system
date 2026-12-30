@@ -149,13 +149,16 @@ const emptyRow = (cols: GCol[], text: string): ReactNode[][] => [
   ],
 ];
 
-/** 그리드 표 한 벌. 머리 행은 스크롤해도 위에 붙어 있다 */
+/** 그리드 표 한 벌. 머리 행은 스크롤해도 위에 붙어 있다.
+ *  카드 테두리와 머리 행 위 선이 겹치게(useTableEdge가 표를 선 하나만큼 올림) 붙는 자리도 그만큼 위로 — top 0이면 붙임이 겹침을 되돌려
+ *  카드 선 바로 아래 머리 선이 한 줄 더 그려져 위 테두리가 두 줄로 보인다 (12-30 사용자 '테이블에서 두 줄로 나와') */
 function Grid({ cols, rows }: { cols: GCol[]; rows: ReactNode[][] }) {
   const [edgeRef, edge] = useTableEdge();
+  const stickTop = edge.marginTop ?? 0;
   return (
     <div ref={edgeRef} style={{ display: 'grid', gridTemplateColumns: cols.map((c) => c.w ?? FR).join(' '), minWidth: 0, ...edge }}>
       {cols.map((c, i) => (
-        <GridHeader key={`h${i}`} label={c.label} align={c.align ?? 'left'} showSort={false} showLeadingSpace={i === 0} showTrailingSpace={i === cols.length - 1} width="100%" style={{ position: 'sticky', top: 0, zIndex: 1 }} />
+        <GridHeader key={`h${i}`} label={c.label} align={c.align ?? 'left'} showSort={false} showLeadingSpace={i === 0} showTrailingSpace={i === cols.length - 1} width="100%" style={{ position: 'sticky', top: stickTop, zIndex: 1 }} />
       ))}
       {rows.map((r, ri) => (
         <Fragment key={ri}>
