@@ -269,21 +269,11 @@ function Grid({ list: L }: { list: Item[] }) {
 
 // ---------- DS라이브러리 목록 (컴포넌트 · 블록 전체): 미리보기 카드 갤러리 ----------
 // 위에서 아래로: 공통 머리 → 숫자 칸 4개(이름 · 숫자 · 회색 한 줄) → 함께 보는 칩 줄 → 거름 칩 · 검색 · 총 n개 → 묶음(h2 · h3)마다 카드 3열.
-// 카드 = 미리보기 무대(점 격자 · 라이트 원소스, ../thumbs.tsx) + 이름 · 한글 이름 · 설명 2줄 · Figma · UX 가이드 꼬리표. 카드 전체가 링크 하나.
+// 카드 = 미리보기 무대(흰 면 · 라이트 원소스, ../thumbs.tsx) + 이름 · 한글 이름 · 설명 2줄. 카드 전체가 링크 하나.
 // 모양은 portal.css 'DS라이브러리 목록' 구역(.lib-…)에만 있다 — 공용 .cards · .card는 쓰지 않는다.
 
-/** 확인 꼬리표: 있음 = 채운 꼬리표 + ✓, 없음 = 흐린 테두리 꼬리표 + 화면 읽기용 '없음' (title 툴팁 없음) */
-function LibTag({ on, label }: { on: boolean; label: string }) {
-  return (
-    <span className={`lib-tag${on ? ' on' : ''}`}>
-      {on ? <Icon name="line/check" size="var(--size-12)" /> : null}
-      {label}
-      <span className="sr">{on ? ' 있음' : ' 없음'}</span>
-    </span>
-  );
-}
-
-/** 목록 카드 하나('안쪽 액자'): 회색 액자 안 흰 미리보기 타일 + 이름 줄 + 설명 + 꼬리 줄(꼬리표 · →).
+/** 목록 카드 하나('안쪽 액자'): 회색 액자 안 흰 미리보기 타일 + 이름 줄 + 설명. 카드 전체가 링크라 →는 두지 않고, Figma · UX 가이드 확인 꼬리표도
+ *  목록에선 뺐다(12-30 사용자 '피그마 · UX 가이드 체크 배지는 빼도 될 것 같아 · 카드 누르면 들어가니 화살표도 필요 없어') — 그 여부는 문서 머리 확인 칩에 있다.
  *  최근 바뀜은 한글 이름 뒤 점, 상태(초안 · 임시)는 이름 줄 오른쪽 끝 배지(St/StOf와 같은 색, 미리보기를 가리지 않게) — 둘 다 이름 뒤 화면 읽기용 글로도 */
 function LibCard({ it }: { it: Item }) {
   const f = P.flagOf(it.code);
@@ -307,15 +297,6 @@ function LibCard({ it }: { it: Item }) {
           ) : null}
         </span>
         <span className="lib-desc">{human(it.meaning)}</span>
-        <span className="lib-foot">
-          <span className="lib-tags">
-            <LibTag on={it.design} label="Figma" />
-            <LibTag on={it.ux} label="UX 가이드" />
-          </span>
-          <span className="lib-go" aria-hidden="true">
-            <Icon name="line/arrow-right" size="var(--size-16)" />
-          </span>
-        </span>
       </span>
     </a>
   );
@@ -490,7 +471,7 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
       <Head
         eyebrow={isComp ? 'Components' : 'Blocks'}
         title={isComp ? '컴포넌트' : '블록'}
-        lead={isComp ? '블록 안에 들어가는 최소 부품입니다. ✓ 표시는 Figma 디자인 에셋과 사용 가이드가 있는 것입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 블록 정의에 있습니다.'}
+        lead={isComp ? '블록 안에 들어가는 최소 부품입니다.' : '블록은 슬롯 하나를 채우는 업무 단위 묶음입니다. 공통 블록 · 기능 블록 · BO 블록으로 나뉩니다. 블록이 무엇이고 어떻게 구성되는지는 블록 정의에 있습니다.'}
       />
       {isComp ? <CompList list={I} figma={can('figma')} /> : <BlockList list={I} />}
     </>

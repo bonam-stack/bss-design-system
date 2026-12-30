@@ -2156,18 +2156,6 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
   min-height: calc(var(--font-label-13-400-line-height) * 2); font: var(--font-label-13-400); color: var(--color-fg-neutral-strong-default);
 }
-.content .lib-foot { display: flex; align-items: center; gap: var(--space-8); margin-top: auto; padding-top: var(--space-12); }
-.content .lib-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); min-width: 0; }
-.content .lib-tag {
-  display: inline-flex; align-items: center; gap: var(--space-2); height: var(--size-18); padding: 0 var(--space-6); border-radius: var(--radius-xsmall);
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--tag-keyword-color-border-default); font: var(--font-caption-12-400); color: var(--color-fg-neutral-strong-default);
-}
-.content .lib-tag.on { background: var(--tag-keyword-filled-color-bg-default); box-shadow: none; }
-.content .lib-go {
-  display: inline-flex; flex: none; margin-left: auto; color: var(--color-fg-neutral-faint);
-  transition: color var(--motion-duration-state) var(--motion-easing-state), transform var(--motion-duration-state) var(--motion-easing-state);
-}
-.content a.lib-card:is(:hover, :focus-visible) .lib-go { color: var(--color-fg-neutral-strongest); transform: translateX(var(--space-2)); }
 
 /* 빈 상태 (D-08): 한 줄 안내 글만 · caption-12 muted(정보를 전하는 글이라 대비 4.5:1 이상) */
 .content .lib-empty { margin: var(--space-16) 0 0; padding: var(--space-8) 0; font: var(--font-caption-12-400); color: var(--color-fg-neutral-muted-default); }
