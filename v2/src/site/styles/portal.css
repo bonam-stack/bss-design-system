@@ -692,6 +692,18 @@ table.data.slot-table td { vertical-align: middle; }
 .slot-table td.slot-ex.on-dark { background: var(--dark-tile); }
 .isz-box { display: inline-grid; place-items: center; box-sizing: border-box; padding: 0; vertical-align: middle; outline: 1px dashed #c3c8d0; outline-offset: 0; }
 .isz-box svg { display: block; }
+/* 이미지 (#images, Figma ❖ Image): ImgSlot 칸 · 리소스 카드 · 사용 예시. 견본 칸은 다크에서도 라이트(theme.ts LIGHT_SCOPE) */
+.img-slot { display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; vertical-align: middle; box-sizing: border-box; }
+.img-slot.dashed { outline: var(--border-width-thin) dashed var(--color-border-neutral-strong); outline-offset: 0; }
+.img-slot img { display: block; width: 100%; height: 100%; }
+.img-slot-table td.slot-ex { height: auto; padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.img-res { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: var(--space-16); margin-bottom: var(--space-24); }
+.img-res-card { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: var(--space-16); padding: var(--space-16); border: var(--border-width-thin) solid var(--color-border-neutral-faint); border-radius: var(--radius-large); }
+.img-res-stage { display: grid; place-items: center; min-width: 176px; min-height: 140px; padding: var(--space-16); box-sizing: border-box; border-radius: var(--radius-medium); background: var(--color-bg-neutral-faint); }
+.img-examples { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-24); padding: var(--space-24); border-radius: var(--radius-large); background: var(--color-bg-neutral-faint); }
+.img-examples figure { display: grid; gap: var(--space-8); margin: 0; }
+.img-examples .img-card { display: flex; flex-direction: column; align-items: center; width: 260px; box-sizing: border-box; }
+.img-examples figcaption { color: var(--fg-muted); }
 .slot-ex .copy { margin-left: var(--space-10); }
 /* DS라이브러리 검색 (왼쪽 목록 위) */
 .nav-search { display: grid; gap: 6px; }

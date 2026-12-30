@@ -3,7 +3,7 @@
 // · 블록 문서 머리(확인 줄 · 정보 줄) · SB 블록 소제목 이름과 차례 · 컴포넌트 문서(c-)는 모두 LibHero 머리 · 판(.studio-panel)이 넘치지 않음
 import { componentKeys, readJson, V2, report } from './lib.mjs';
 
-const MAIN = ['overview', 'updates', 'tokens', 'color', 'typography', 'icons', 'components', 'blocks', 'ux-guide', 'glossary', 'ui-rules', 'figma-guide', 'workboard', 'token-guide', 'foundations', 'motion', 'ds-map'];
+const MAIN = ['overview', 'updates', 'tokens', 'color', 'typography', 'icons', 'images', 'components', 'blocks', 'ux-guide', 'glossary', 'ui-rules', 'figma-guide', 'workboard', 'token-guide', 'foundations', 'motion', 'ds-map'];
 /** 항목 문서 섹션 순서 (PAGE_RULES §3-B). 없는 섹션은 빠져도 되지만 순서는 이대로 */
 const ITEM_SECTIONS = ['Anatomy', 'Properties', 'Guidelines', '개발 정보', 'Usage'];
 

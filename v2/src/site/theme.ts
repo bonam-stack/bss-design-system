@@ -37,6 +37,8 @@ export const LIGHT_SCOPE: readonly string[] = [
   '.icon-grid', // 아이콘 타일
   '.slot-ex', // 아이콘 크기 · 슬롯 견본 칸
   '.sizes', // 아이콘 상세 크기 견본
+  '.img-res-stage', // 이미지 리소스 견본 무대
+  '.img-examples', // 이미지 사용 예시 (ImageCard)
   '.pt-canvas', // UX 패턴 그림
   '.pt-example', // UX 패턴 유형 견본
   '.fd-lt', // 그림자 견본 칸 (검정 그림자는 어두운 바닥에서 안 보여 흰 바탕에 원래대로)

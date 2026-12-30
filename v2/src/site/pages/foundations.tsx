@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import * as P from '../portal/store';
 import { usePortal } from '../portal/ctx';
-import { icons } from '../data';
+import { icons, images } from '../data';
 import { DraftBox, Head } from '../ui';
 
 export function FoundationsOverview() {
@@ -15,6 +15,7 @@ export function FoundationsOverview() {
     ['spacing', '여백 · 크기 · 모서리 · 선 두께', '치수 토큰', '컴포넌트 토큰이 가리키는 단계'],
     ['shadow', '그림자', '화면 층', '카드 · 팝업 · 토스트가 쓰는 그림자'],
     ['icons', '아이콘', 'Line · Filled · Colored', `아이콘 ${icons.icons.length}개`],
+    ['images', '이미지', 'ImgSlot · Image Resource', `이미지 ${images.resource.images.length}개 · 슬롯 크기 ${images.slot.variants.length}가지`],
     ['tokens', '디자인 토큰', 'Primitive → Semantic → Component', '토큰 목록 · 편집'],
     ['motion', '모션', '인터랙션 토큰 (제안)', '상태 변화 · 등장 · 퇴장의 시간과 곡선'],
     ['writing', '문구', '준비 중', '말투 · 버튼 · 오류 문구 · 표기'],

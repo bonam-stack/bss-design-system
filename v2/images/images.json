@@ -1,0 +1,147 @@
+{
+ "$description": "DS 라이브러리(WcoI745J38TaON7iCKcutW) ❖ Image(20769:9090)의 슬롯 · 이미지 리소스 · 사용 예시. Phone · Photo 파일은 Figma 마스터를 내보낸 것(Phone PNG 3배 240×240 · Photo JPG 2배 288×216)이고, Blank는 아이콘 line/image(색 color/gray/400 · 슬롯 높이의 1/2)로 그린다. 이름 · 키 · 노드는 Figma 원본 그대로이며 손으로 고치지 않고 Figma에서 다시 받는다.",
+ "figma": {
+  "fileKey": "WcoI745J38TaON7iCKcutW",
+  "nodeId": "20769:9090",
+  "name": "BSS DS library › ❖ Image"
+ },
+ "description": "이미지 리소스와 이미지의 크기·교체를 관리하는 슬롯을 제공합니다.",
+ "slot": {
+  "name": "ImgSlot",
+  "nodeId": "20780:365",
+  "key": "25eb9872cdc58d90ed0e41e2bf932af1401e3a11",
+  "description": "이미지의 비율과 크기를 정하고 이미지를 교체하는 슬롯입니다.",
+  "props": [
+   {
+    "name": "image",
+    "figmaName": "image#20780:0",
+    "type": "instanceSwap",
+    "default": "Blank",
+    "options": [
+     "Phone",
+     "Blank",
+     "Photo"
+    ]
+   },
+   {
+    "name": "ratio",
+    "figmaName": "ratio",
+    "type": "variant",
+    "default": "square",
+    "options": [
+     "square",
+     "landscape"
+    ]
+   },
+   {
+    "name": "size",
+    "figmaName": "size",
+    "type": "variant",
+    "default": "48",
+    "options": [
+     "48",
+     "80",
+     "144"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "ratio": "square",
+    "size": "48",
+    "width": 48,
+    "height": 48,
+    "nodeId": "20780:359",
+    "key": "b7a0ce2f5c908dbfc44de67ab4a5097ec842ceff"
+   },
+   {
+    "ratio": "square",
+    "size": "80",
+    "width": 80,
+    "height": 80,
+    "nodeId": "20780:362",
+    "key": "663ac89f59c2646da71d2b4175b26194ecbd85ee"
+   },
+   {
+    "ratio": "landscape",
+    "size": "144",
+    "width": 144,
+    "height": 108,
+    "nodeId": "21594:230",
+    "key": "cf4d6bdbaa1c3ea3a61f423b53d41cfc2e13fba7"
+   }
+  ]
+ },
+ "resource": {
+  "nodeId": "20780:336",
+  "description": "ImgSlot에서 교체해 쓰는 이미지 리소스입니다.",
+  "groups": [
+   "Utility",
+   "Device",
+   "Photo"
+  ],
+  "images": [
+   {
+    "name": "Blank",
+    "group": "Utility",
+    "figmaName": "Image/Blank",
+    "nodeId": "20780:346",
+    "key": "16b6dde93e3f4ca8b12fed504183476a35d61f49",
+    "size": [
+     80,
+     80
+    ],
+    "icon": "line/image",
+    "iconColor": "color-gray-400"
+   },
+   {
+    "name": "Phone",
+    "group": "Device",
+    "figmaName": "Image/Phone",
+    "nodeId": "20780:348",
+    "key": "1ebf092ef7c7308d9931b53f5d727f1733d53643",
+    "size": [
+     80,
+     80
+    ],
+    "scaleMode": "FIT",
+    "file": "img/phone.png"
+   },
+   {
+    "name": "Photo",
+    "group": "Photo",
+    "figmaName": "Image/Photo",
+    "nodeId": "21594:227",
+    "key": "5063a126141488ab32a5f21cf6cd1247eb98f5a4",
+    "size": [
+     144,
+     108
+    ],
+    "scaleMode": "FILL",
+    "file": "img/photo.jpg"
+   }
+  ]
+ },
+ "examples": {
+  "nodeId": "22349:641",
+  "description": "컴포넌트가 제공하는 형태와 사용 목적에 따른 유형을 확인할 수 있습니다.",
+  "items": [
+   {
+    "name": "ImageCard",
+    "nodeId": "22333:10016",
+    "title": "Galaxy Z Flip7",
+    "image": "Phone",
+    "ratio": "square",
+    "size": "80"
+   },
+   {
+    "name": "ImageCard",
+    "nodeId": "22333:10035",
+    "title": "Photo",
+    "image": "Photo",
+    "ratio": "landscape",
+    "size": "144"
+   }
+  ]
+ }
+}

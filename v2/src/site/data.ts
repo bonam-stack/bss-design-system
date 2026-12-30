@@ -1,6 +1,6 @@
 // 문서 사이트 데이터. 모두 저장소 JSON에서 온다 (빌드 때 묶임):
 //   components/index.json · components/<key>/component.json(src/ds의 생성 컴포넌트가 가져옴) · components/<key>/guide.json
-//   icons/icons.json + icons/svg/*.svg · patterns/index.json + patterns/<key>/pattern.json · catalog/catalog.json
+//   icons/icons.json + icons/svg/*.svg · images/images.json + images/img/* · patterns/index.json + patterns/<key>/pattern.json · catalog/catalog.json
 // 컴포넌트를 더하려면 Figma에서 뽑은 폴더를 넣고 components/index.json에 키를 더한 뒤 src/ds/components/<Name>.tsx를 만든다.
 
 import type { ComponentData, IconMap } from '../ds/figma/types';
@@ -11,6 +11,7 @@ import type { Catalog } from './portal/store';
 import catalogJson from '../../catalog/catalog.json';
 import usageJson from '../../catalog/usage.json';
 import iconsJson from '../../icons/icons.json';
+import imagesJson from '../../images/images.json';
 import patternIndex from '../../patterns/index.json';
 import guideIndex from '../../components/guides.json';
 import componentIndex from '../../components/index.json';
@@ -85,6 +86,42 @@ export interface IconsData {
   icons: IconEntry[];
 }
 
+// ---------- 이미지 (Figma ❖ Image: ImgSlot · Image Resource · Usage Examples) ----------
+
+export interface ImageEntry {
+  name: string;
+  group: string;
+  figmaName: string;
+  nodeId: string;
+  key: string;
+  /** 마스터 크기 [폭, 높이] */
+  size: [number, number];
+  /** Figma 이미지 채우기 방식: FIT = 다 보이게 · FILL = 칸을 채우고 넘치는 쪽을 자름 */
+  scaleMode?: 'FIT' | 'FILL';
+  /** images/ 아래 파일 (Figma에서 내보냄). 없으면 아이콘으로 그린다 */
+  file?: string;
+  /** Blank: 아이콘 이름(icons/svg) · 색 토큰 */
+  icon?: string;
+  iconColor?: string;
+  /** 빌드 때 붙는 파일 주소 */
+  url?: string;
+}
+export interface ImgSlotVariant {
+  ratio: string;
+  size: string;
+  width: number;
+  height: number;
+  nodeId: string;
+  key: string;
+}
+export interface ImagesData {
+  figma: { fileKey: string; nodeId: string; name: string };
+  description: string;
+  slot: { name: string; nodeId: string; key: string; description: string; props: { name: string; figmaName: string; type: string; default: string; options: string[] }[]; variants: ImgSlotVariant[] };
+  resource: { nodeId: string; description: string; groups: string[]; images: ImageEntry[] };
+  examples: { nodeId: string; description: string; items: { name: string; nodeId: string; title: string; image: string; ratio: string; size: string }[] };
+}
+
 // ---------- 패턴 ----------
 
 export interface PNode {
@@ -128,6 +165,7 @@ const guideFiles = import.meta.glob<unknown>('../../components/*/guide.json', { 
 const patternFiles = import.meta.glob<unknown>('../../patterns/*/pattern.json', { eager: true, import: 'default' });
 const patternSvgs = import.meta.glob<string>('../../patterns/*/*.svg', { eager: true, query: '?raw', import: 'default' });
 const iconSvgs = import.meta.glob<string>('../../icons/svg/**/*.svg', { eager: true, query: '?raw', import: 'default' });
+const imageFiles = import.meta.glob<string>('../../images/img/*', { eager: true, query: '?url', import: 'default' });
 
 export const catalog = catalogJson as Catalog;
 
@@ -135,6 +173,8 @@ export const icons = iconsJson as IconsData;
 /** 기준 토큰 (Figma 변수). 게시된 추가 · 수정은 portal/store의 tokens() */
 export const baseTokens = (tokensJson as unknown as { tokens: Record<string, import('./portal/store').Token> }).tokens;
 for (const i of icons.icons) if (i.file && !i.svg) i.svg = (iconSvgs[`../../icons/${i.file}`] || '').trim();
+export const images = imagesJson as ImagesData;
+for (const i of images.resource.images) if (i.file && !i.url) i.url = imageFiles[`../../images/${i.file}`];
 
 export interface SiteComponent {
   /** Figma 원본 (component.json) */

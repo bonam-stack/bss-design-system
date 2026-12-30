@@ -23,6 +23,7 @@ const ROUTES = {
   'c-select': ['.gd-ex .gd-fit [data-part="list"]'], // 표 예시 '열림' 목록이 칸 안에 라이트로
   'compare-button': ['.cmp-row > *'],
   icons: ['.icon-grid .tile', '.slot-ex .isz-box'],
+  images: ['.slot-ex .img-slot', '.img-res-stage', '.img-examples .img-card'],
   motion: ['.mo-stage .mo-box', '.mo-stage .mo-side', '.mo-live > *'],
   color: ['.lib-sw--shadow .lib-sw-stage .lib-sw-paper', '.lib-sw--fg .lib-sw-stage .lib-sw-glyph', '.lib-pal-strip .lib-pal-c'], // Semantic 견본 카드 무대 · 맨 위 Primitive 팔레트 띠
   shadow: ['.fd-lt .fd-box.sh', '.fd-lt .fd-shadow-demo'],

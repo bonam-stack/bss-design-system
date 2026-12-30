@@ -20,6 +20,7 @@ const keyOfName = Object.fromEntries(components.map((c) => [c.name, c.data.key])
 setOverrideSource((name) => (keyOfName[name] ? P.publishedCode(keyOfName[name]) : null));
 import { PortalOnlyPage } from './pages/PortalCompPage';
 import { IconsPage } from './pages/IconsPage';
+import { ImagesPage } from './pages/ImagesPage';
 import { PatternPage } from './pages/PatternPage';
 import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
@@ -166,6 +167,7 @@ export function App() {
   else if (route === 'g-glossary') redirect = 'glossary';
   else if (componentByKey(route)) redirect = codeOf(route);
   else if (route === 'icons') page = <IconsPage />;
+  else if (route === 'images') page = <ImagesPage />;
   else if (route === 'glossary') page = <GlossaryPage />;
   else if (route.startsWith('g-') && guideDoc(route.slice(2))) {
     page = <GuidePage key={route} id={route.slice(2)} />;

@@ -1585,6 +1585,12 @@
       "flag": "updated",
       "at": "2026-12-30",
       "note": "Figma ❖ Icon Resource 기준으로 갱신: 새 아이콘 24개(Outlined 15 · Filled 2 · Colored 7 — AddCircle · Lock · SortAscending · SortDescending · Image · Folder · Document · Collapse · ExpandAll · CollapseAll · FullscreenPlus · WindowRestore · Preview · Keyboard · Simulator · DragHandleVertical · DragHandleHorizontal · AI · LoadingGray · LoadingBlue · FilePdf · FileJpg · FileAdd 등), 묶음을 Figma대로(Outlined에 Selection · Sort & Order · File · View & Window · Canvas · Device, Colored에 File 추가 · 아이콘 15개 묶음 옮김), 기존 33개 SVG를 Figma 현재 내보내기로 다시 받음(모양 같음) · 89개 → 113개"
+    },
+    {
+      "code": "images",
+      "flag": "new",
+      "at": "2026-12-30",
+      "note": "새 문서: Figma ❖ Image(Utilities) 반영 — ImgSlot(ratio square · landscape × size 48 · 80 · 144, 이미지 교체)의 크기별 모습, Image Resource 3개(Utility Blank · Device Phone · Photo Photo, 파일 · 노드 · 키), Usage Examples(ImageCard 2개). DS라이브러리 › 아이콘 옆"
     }
   ]
 }

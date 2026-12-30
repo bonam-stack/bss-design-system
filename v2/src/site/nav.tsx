@@ -82,6 +82,8 @@ export function sections(role: Role): Section[] {
           ] as [string, string][]
         ).map(([r, l]): NavItem => [r, l, '스타일']),
         ['icons', '아이콘', '아이콘'],
+        // 이미지: Figma ❖ Image (Utilities에서 ❖ Icon 옆) — ImgSlot · Image Resource · Usage Examples
+        ['images', '이미지', '아이콘'],
         ['components', '전체', '컴포넌트'],
         ...componentItems(I).map(([r, l, g, t]): NavItem => [r, l, `컴포넌트 › ${g}`, t]),
         // 블록 (DS library): 코어 블록 · 블록. 안은 블록 성격(화면 머리 · 조회조건 …)으로 나눈다
@@ -308,7 +310,7 @@ function hostRoute(here: string) {
 export type PageKind = 'home' | 'list' | 'item' | 'doc' | 'tool' | 'pending';
 const KIND_OF: Record<string, PageKind> = {
   overview: 'home', updates: 'home',
-  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
+  tokens: 'list', components: 'list', blocks: 'list', icons: 'list', images: 'list', glossary: 'list', 'ux-guide': 'list', patterns: 'list',
   foundations: 'doc', color: 'doc', typography: 'doc', spacing: 'doc', sizing: 'doc', radius: 'doc', 'border-width': 'doc', shadow: 'doc', motion: 'doc', 'token-guide': 'doc', 'figma-guide': 'doc', stack: 'doc', process: 'doc', 'sb-spec': 'doc',
   writing: 'pending', 'ui-rules': 'pending', 'design-review': 'pending',
 };
