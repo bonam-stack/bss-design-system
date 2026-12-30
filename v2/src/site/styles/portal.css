@@ -2058,8 +2058,13 @@ code:not(pre code):not(.rid) { padding: 0 var(--space-4); border: 0; border-radi
 }
 .content .lib-fchip:hover { background: var(--chip-filter-color-bg-hover); }
 .content .lib-fchip > span { font: var(--font-label-12-400); font-variant-numeric: tabular-nums; color: var(--color-fg-neutral-muted-default); }
-.content .lib-fchip[aria-pressed='true'] { background: var(--color-bg-neutral-muted); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--color-border-neutral-strongest); color: var(--color-fg-neutral-strongest); }
-.content .lib-fchip[aria-pressed='true'] > span { color: var(--color-fg-neutral-strongest); }
+.content .lib-fchip:is([aria-pressed='true'], [aria-current='true']) { background: var(--color-bg-neutral-muted); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--color-border-neutral-strongest); color: var(--color-fg-neutral-strongest); }
+.content .lib-fchip:is([aria-pressed='true'], [aria-current='true']) > span { color: var(--color-fg-neutral-strongest); }
+.content .lib-fchip:disabled { cursor: default; opacity: 1; color: var(--color-fg-neutral-disabled); box-shadow: inset 0 0 0 var(--chip-filter-border-width) var(--color-border-neutral-faint); }
+.content .lib-fchip:disabled > span { color: var(--color-fg-neutral-disabled); }
+.content .lib-fchip:disabled:hover { background: var(--chip-filter-color-bg-default); }
+/* 바로 가기 칩 줄(컴포넌트 목록): 굴려도 본문 스크롤 칸 위에 붙어 있다 — 바탕 bg-base로 아래 카드를 가리고, 붙었을 때 위 여백 12 (12-30 앵커) */
+.content .lib-bar--nav { position: sticky; top: 0; z-index: 3; margin-top: var(--space-12); padding-top: var(--space-12); background: var(--color-bg-base); }
 .content .lib-bar-r { display: flex; flex: none; align-items: center; gap: var(--space-16); margin-left: auto; }
 .content .lib-search { display: block; width: calc(var(--size-40) * 5); }
 .content .lib-total { font: var(--font-label-13-400); color: var(--color-fg-neutral-muted-default); white-space: nowrap; }

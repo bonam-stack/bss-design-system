@@ -1,7 +1,7 @@
 // BSS 디자인 포털 페이지: 홈 · 목록 · 카탈로그 항목 · 거버넌스 · UX 가이드라인 · 승격 심사, 그리고 Foundations · 역할별 작업 페이지로 나눈다.
 // 고친 내용은 초안 → 미리보기 확인 → 배포 요청 → 관리자 배포.
 import { useEffect, useId, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import type { FormEvent, ReactNode, Ref } from 'react';
 import * as P from '../portal/store';
 import type { Draft, HistoryEntry, Item, Kind, Role } from '../portal/store';
 import { usePortal } from '../portal/ctx';
@@ -360,17 +360,25 @@ const hit = (i: Item, w: string[]) => {
   return w.every((x) => hay.includes(x));
 };
 
-/** 거름 칩(FilterChip small 모양) · 검색 칸(DS SearchField) · 총 n개 한 줄. 조회 조건 상자는 두지 않는다(업무 화면 느낌 피함) */
-function LibFilter({ label, chips, value, onPick, after, q, onQ, place, placeLabel, shown, total }: { label: string; chips: { v: string; t: string; n: number }[]; value: string; onPick: (v: string) => void; after?: ReactNode; q: string; onQ: (q: string) => void; /** 검색 칸 안내 글 — 칸 폭(200)에 다 보이게 짧게 */ place: string; /** 화면 읽기용 검색 칸 이름 (없으면 안내 글) */ placeLabel?: string; shown: number; total: number }) {
+/** 거름 칩(FilterChip small 모양) · 검색 칸(DS SearchField) · 총 n개 한 줄. 조회 조건 상자는 두지 않는다(업무 화면 느낌 피함).
+ *  nav: 칩이 거르지 않고 그 묶음 제목으로 굴러가는 바로 가기(앵커) — 고른 표시는 지금 보고 있는 묶음(aria-current), 검색으로 비어 버린 묶음 칩은 누를 수 없다 */
+function LibFilter({ label, chips, value, onPick, after, q, onQ, place, placeLabel, shown, total, nav, barRef }: { label: string; chips: { v: string; t: string; n: number }[]; value: string; onPick: (v: string) => void; after?: ReactNode; q: string; onQ: (q: string) => void; /** 검색 칸 안내 글 — 칸 폭(200)에 다 보이게 짧게 */ place: string; /** 화면 읽기용 검색 칸 이름 (없으면 안내 글) */ placeLabel?: string; shown: number; total: number; nav?: boolean; barRef?: Ref<HTMLDivElement> }) {
   return (
-    <div className="lib-bar">
+    <div className={`lib-bar${nav ? ' lib-bar--nav' : ''}`} ref={barRef}>
       <div className="lib-chips" role="group" aria-label={label}>
-        {chips.map((c) => (
-          <button key={c.v} type="button" className="lib-fchip" aria-pressed={value === c.v} onClick={() => onPick(c.v)}>
-            {c.t}
-            <span>{c.n}</span>
-          </button>
-        ))}
+        {chips.map((c) =>
+          nav ? (
+            <button key={c.v} type="button" className="lib-fchip" aria-current={value === c.v ? 'true' : undefined} disabled={!c.n} onClick={() => onPick(c.v)}>
+              {c.t}
+              <span>{c.n}</span>
+            </button>
+          ) : (
+            <button key={c.v} type="button" className="lib-fchip" aria-pressed={value === c.v} onClick={() => onPick(c.v)}>
+              {c.t}
+              <span>{c.n}</span>
+            </button>
+          ),
+        )}
         {after}
       </div>
       <div className="lib-bar-r">
@@ -452,6 +460,13 @@ function InfoPop({ label, title, lines }: { label: string; title: string; lines:
   );
 }
 
+/** 가장 가까운 본문 스크롤 칸(.layout). 판(.studio-panel)은 overflow hidden이라 scrollIntoView를 쓰면 판까지 굴러 포털 머리가 가려질 수 있어 이 칸만 굴린다 */
+function scrollBoxOf(el: HTMLElement | null): HTMLElement | null {
+  let box = el?.parentElement || null;
+  while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+  return box;
+}
+
 /** 페이지 안 다른 자리로 가는 칩 (해시는 페이지 경로로 쓰므로 링크 대신 굴리기 단추 — 목차와 같다) */
 function JumpChip({ to, label }: { to: string; label: string }) {
   return (
@@ -482,18 +497,51 @@ function ItemList({ kind }: { kind: 'comp' | 'block' }) {
   );
 }
 
-/** 컴포넌트 전체: 묶음(내비게이션 · 버튼 · 입력 …)마다 카드. 거름 칩 = 묶음 */
+/** 컴포넌트 전체: 묶음(내비게이션 · 버튼 · 입력 …)마다 카드.
+ *  묶음 칩 = 바로 가기(앵커, 12-30 사용자 '어차피 전체로 나눠지는 거면 앵커포인트로 가도 되지 않아?'): 늘 전체를 묶음으로 나눠 보이고,
+ *  칩을 누르면 그 묶음 제목으로 본문 스크롤 칸만 굴린다(움직임 줄이기면 바로). 칩 줄은 굴려도 위에 붙어 있고, 지금 보는 묶음 칩이 고른 모양이다.
+ *  검색은 그대로 카드를 거르며, 칩 수도 검색에 맞는 수로 바뀐다 */
 function CompList({ list: I, figma }: { list: Item[]; figma: boolean }) {
-  const [sel, setSel] = useState('all');
   const [q, setQ] = useState('');
   const w = words(q);
   const groups = compGroups()
     .map((g) => ({ g, L: I.filter((i) => (i.group || '기타') === g) }))
     .filter((x) => x.L.length);
-  const inSel = sel === 'all' ? I : groups.find((x) => x.g === sel)?.L || [];
-  const shown = groups.filter((x) => sel === 'all' || x.g === sel).map((x) => ({ ...x, L: x.L.filter((i) => hit(i, w)) })).filter((x) => x.L.length);
+  const hits = groups.map((x) => ({ ...x, L: x.L.filter((i) => hit(i, w)) }));
+  const shown = hits.filter((x) => x.L.length);
   const n = shown.reduce((a, x) => a + x.L.length, 0);
   const days = (updatesData as { days: number }).days;
+  const bar = useRef<HTMLDivElement>(null);
+  const [cur, setCur] = useState(shown[0]?.g || '');
+  const shownKey = shown.map((x) => x.g).join('|');
+  // 지금 보는 묶음: 위에 붙은 칩 줄 아래 끝(+ 여유 24)을 지난 마지막 묶음 제목
+  useEffect(() => {
+    const box = scrollBoxOf(bar.current);
+    if (!box) return;
+    const spy = () => {
+      const line = (bar.current?.getBoundingClientRect().bottom ?? box.getBoundingClientRect().top) + 24;
+      let at = shownKey.split('|')[0] || '';
+      for (const g of shownKey.split('|')) {
+        const h = document.getElementById(`g-${g}`);
+        if (h && h.getBoundingClientRect().top <= line) at = g;
+      }
+      setCur(at);
+    };
+    spy();
+    box.addEventListener('scroll', spy, { passive: true });
+    return () => box.removeEventListener('scroll', spy);
+  }, [shownKey]);
+  const jump = (g: string) => {
+    const h = document.getElementById(`g-${g}`);
+    const box = scrollBoxOf(bar.current);
+    if (!h || !box) return;
+    const gap = (bar.current?.getBoundingClientRect().height ?? 0) + 16;
+    const behavior: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    box.scrollTo({ top: h.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - gap, behavior });
+    setCur(g);
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+  };
   return (
     <div className="lib-list lib-list--comp">
       <LibStats
@@ -519,7 +567,7 @@ function CompList({ list: I, figma }: { list: Item[]; figma: boolean }) {
           </a>
         </p>
       ) : null}
-      <LibFilter label="묶음으로 거르기" chips={[{ v: 'all', t: '전체', n: I.length }, ...groups.map((x) => ({ v: x.g, t: x.g, n: x.L.length }))]} value={sel} onPick={setSel} q={q} onQ={setQ} place="이름 · 설명 검색" placeLabel="컴포넌트 이름 · 한글 이름 · 설명 검색" shown={n} total={inSel.length} />
+      <LibFilter nav barRef={bar} label="묶음으로 바로 가기" chips={hits.map((x) => ({ v: x.g, t: x.g, n: x.L.length }))} value={cur} onPick={jump} q={q} onQ={setQ} place="이름 · 설명 검색" placeLabel="컴포넌트 이름 · 한글 이름 · 설명 검색" shown={n} total={I.length} />
       {shown.length ? (
         shown.map((x) => (
           <section key={x.g} className="lib-sec">

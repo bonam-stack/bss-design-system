@@ -204,7 +204,7 @@
 /* ── 5. DS라이브러리 목록 카드 (2026-12-29) */
 /* 카드 · 칩은 어두운 판 위라 DS 토큰 다크 값을 그대로 쓰고, 미리보기 무대(.lib-stage = .sbm-thumb)만 라이트 원소스.
    고름 · 올림 면: bg-neutral-muted는 다크에서 판(#2C2C2C)보다 어두워(#1E1E1E) 고름이 꺼져 보인다 — 포털 고름(--shell-sel)과 같은 bg-neutral-faint로 */
-:root[data-theme="dark"] .content .lib-fchip[aria-pressed='true'] { background: var(--color-bg-neutral-faint); }
+:root[data-theme="dark"] .content .lib-fchip:is([aria-pressed='true'], [aria-current='true']) { background: var(--color-bg-neutral-faint); }
 :root[data-theme="dark"] .content :is(.lib-info-btn:hover, .lib-info-btn[aria-expanded='true']) { background: var(--color-bg-neutral-faint); }
 /* 블록 성격 기준 팝오버: 판과 같은 어두운 면 위에 떠서 가장자리가 묻히므로 가는 선 (7번 '읽는 법' 팝오버와 같게) */
 :root[data-theme="dark"] .content .lib-pop .ds-popover__contents { outline: var(--border-width-thin) solid var(--color-border-neutral-strong); }
