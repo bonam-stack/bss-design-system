@@ -961,8 +961,10 @@ function Fit({ className, room, slotRef, children }: { className: string; room?:
 /** 가이드 예시 하나: React 컴포넌트를 그림으로만 그린다 (포인터 · 키보드 없음) */
 function Example({ sc, props, zoom, slotRef }: { sc: SiteComponent; props: Sel; zoom?: boolean; slotRef?: (el: HTMLSpanElement | null) => void }) {
   if (!variantOf(sc.data, props)) return <span className="error">변형 없음</span>;
+  // appearance inverse는 어두운 바탕 위에 놓는 모양(흰 글자)이라 흰 칸에서는 안 보인다: 어두운 타일 위에 그린다
+  const onDark = props.appearance === 'inverse';
   return (
-    <Fit className={`gd-slot${zoom ? ' gd-zoom' : ''}`} room={zoom ? undefined : EXAMPLE_ROOM} slotRef={slotRef}>
+    <Fit className={`gd-slot${zoom ? ' gd-zoom' : ''}${onDark ? ' on-dark' : ''}`} room={zoom ? undefined : EXAMPLE_ROOM} slotRef={slotRef}>
       <Render interactive={false} sel={props} extra={Object.fromEntries(Object.entries(props).filter(([, v]) => typeof v === 'boolean'))} />
     </Fit>
   );

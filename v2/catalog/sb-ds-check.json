@@ -251,14 +251,14 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음)."
             }
           ],
-          "why": "하위 패턴 버튼을 이 목록으로 제한하면 글자 버튼의 strong · subtle은 적을 수 없고, 없는 값 fixed는 허용됩니다. 같은 버튼 값 문제가 contextbar_sub에도 있습니다."
+          "why": "하위 패턴 버튼을 이 목록으로 제한하면 글자 버튼의 emphasis(strong · subtle)는 적을 수 없고, 없는 값 fixed는 허용됩니다. 같은 버튼 값 문제가 contextbar_sub에도 있습니다."
         }
       ]
     },
@@ -927,11 +927,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "글자 버튼의 예전 이름 base · fixed는 지금 subtle · medium이고(코드가 예전 이름을 받음), medium 글자 버튼 아이콘은 16입니다(button-text-icon-size = size-icon-medium)."
+              "text": "글자 버튼 base는 emphasis strong · subtle을 함께 정해야 하고 예전 이름 fixed는 지금 medium이며(코드는 emphasis 없는 base를 subtle로, fixed를 medium으로 받음), medium 글자 버튼 아이콘은 16입니다(button-text-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 값 목록 문제가 layout_content_columns에도 있습니다."
@@ -1768,11 +1768,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음). square medium 버튼 아이콘은 16입니다(button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음). square medium 버튼 아이콘은 16입니다(button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 search_assist 등 다른 블록에도 있습니다."
@@ -2264,14 +2264,14 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음). 글자 버튼 아이콘은 16입니다(button-text-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로 받음). 글자 버튼 아이콘은 16입니다(button-text-icon-size = size-icon-medium)."
             }
           ],
-          "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. DS Button 가이드에도 예전 문구 'Text는 Fixed(20) 하나입니다.'가 남아 있어 DS 안에서도 어긋납니다. 같은 버튼 값이 search_input · search_select_target · search_multi_toggle · search_multi_wrap에도 있습니다."
+          "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 search_input · search_select_target · search_multi_toggle · search_multi_wrap에도 있습니다."
         },
         {
           "level": "conflict",
@@ -2679,11 +2679,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 search_select · search_select_target · search_multi_toggle · search_multi_wrap · search_sub_assist · search_sub_general · search_sub_multi에도 있습니다."
@@ -2818,11 +2818,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 다른 조회조건 · 상세검색 SB 블록에도 있습니다."
@@ -2956,11 +2956,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 다른 조회조건 · 상세검색 SB 블록에도 있습니다."
@@ -3173,11 +3173,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 search_input 등 조회조건 · 상세검색 SB 블록에 모두 있습니다."
@@ -3288,11 +3288,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 공통 규칙의 액션 영역 문구라 다른 조회조건 SB 블록에도 같은 값이 있습니다."
@@ -3510,11 +3510,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 초기화와 '전체 해제'가 이 값을 쓰며, 같은 버튼 값이 search_sub_general · search_sub_multi와 조회조건 SB 블록에도 있습니다."
@@ -3726,11 +3726,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 초기화와 '전체 해제'가 이 값을 쓰며, 같은 버튼 값이 search_sub_assist · search_sub_multi와 조회조건 SB 블록에도 있습니다."
@@ -4035,11 +4035,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 base · fixed를 subtle · medium으로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 버튼 아이콘은 글자 버튼 medium · square medium · iconPlain medium 모두 16입니다(button-text-icon-size · button-action-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 초기화와 '전체 해제'가 이 값을 쓰며, 같은 버튼 값이 search_sub_general · search_sub_assist와 조회조건 SB 블록에도 있습니다."
@@ -4255,15 +4255,15 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button 코드는 text의 예전 이름 base · fixed를 subtle · medium으로 바꿔 그린다(v2/src/ds/components/Button.tsx)."
+              "text": "DS Button 코드는 text의 예전 size fixed를 medium으로, emphasis 없는 base를 subtle로 바꿔 그린다(v2/src/ds/components/Button.tsx)."
             }
           ],
-          "why": "DS text 버튼에는 size fixed가 없습니다(fixed는 예전 이름이고 지금은 large · medium). Button 가이드의 'Text는 Fixed(20) 하나입니다' 문장도 옛 기준이라 함께 정리해야 합니다. 같은 문제가 table_multi_select · table_form_inline · table_sum에도 있습니다.",
-          "hint": "button type:text, appearance:subtle, size:medium"
+          "why": "DS text 버튼에는 size fixed가 없습니다(fixed는 예전 이름이고 지금은 large · medium). 같은 문제가 table_multi_select · table_form_inline · table_sum에도 있습니다.",
+          "hint": "button type:text, appearance:base, emphasis:subtle, size:medium"
         },
         {
           "level": "conflict",
@@ -4378,11 +4378,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS text 버튼은 large · medium만 있어 small이 없습니다. 같은 라벨형 행 액션을 table_basic은 square small로 적어 두 블록 모양도 다릅니다. 같은 문제가 table_pivot · table_tree에도 있습니다.",
-          "hint": "다시 시도는 text subtle medium, 라벨형 행 액션은 table_basic처럼 square small."
+          "hint": "다시 시도는 text base · emphasis subtle · medium, 라벨형 행 액션은 table_basic처럼 square small."
         },
         {
           "level": "check",
@@ -4475,7 +4475,7 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "iconPlain(바탕·테두리 없는 아이콘 버튼, base, large·medium·small)"
+              "quote": "iconPlain(바탕·테두리 없는 아이콘 버튼, base·inverse, large·medium·small)"
             },
             {
               "kind": "fact",
@@ -4921,11 +4921,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS text 버튼에는 size fixed가 없습니다(예전 이름, 지금은 large · medium). 같은 문제가 table_basic · table_multi_select · table_sum에도 있습니다.",
-          "hint": "button type:text, appearance:subtle, size:medium, showLeadingIcon"
+          "hint": "button type:text, appearance:base, emphasis:subtle, size:medium, showLeadingIcon"
         },
         {
           "level": "conflict",
@@ -5166,7 +5166,7 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "iconPlain(바탕·테두리 없는 아이콘 버튼, base, large·medium·small)"
+              "quote": "iconPlain(바탕·테두리 없는 아이콘 버튼, base·inverse, large·medium·small)"
             },
             {
               "kind": "fact",
@@ -5190,11 +5190,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS text 버튼에는 size fixed가 없습니다(예전 이름, 지금은 large · medium). 같은 문제가 table_basic · table_form_inline · table_sum에도 있습니다.",
-          "hint": "button type:text, appearance:subtle, size:medium"
+          "hint": "button type:text, appearance:base, emphasis:subtle, size:medium"
         },
         {
           "level": "check",
@@ -5333,7 +5333,7 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS text 버튼에는 small이 없고 accent는 medium에만 있습니다. 같은 문제가 table_big · table_tree에도 있습니다.",
@@ -5490,7 +5490,7 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS text 버튼에는 size fixed가 없습니다(예전 이름, 지금은 large · medium). 같은 문제가 table_basic · table_multi_select · table_form_inline에도 있습니다.",
@@ -5557,11 +5557,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             }
           ],
           "why": "DS Button에는 appearance outline과 tone 속성이 없고, text 버튼에는 small도 없습니다. 같은 문제가 table_big · table_pivot에도 있습니다.",
-          "hint": "button type:text, appearance:subtle, size:medium"
+          "hint": "button type:text, appearance:base, emphasis:subtle, size:medium"
         },
         {
           "level": "conflict",
@@ -6145,11 +6145,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed · base를 medium · subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 statusbar_pivot · statusbar_scroll · statusbar_tree에도 있습니다."
@@ -6361,11 +6361,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed · base를 medium · subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "전체 펼치기 · 접기와 링크 버튼 값을 지금 DS 이름으로 지정할 수 없습니다. 같은 버튼 값이 statusbar_paging · statusbar_scroll · statusbar_tree에도 있습니다."
@@ -6582,11 +6582,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed · base를 medium · subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 statusbar_paging · statusbar_pivot · statusbar_tree에도 있습니다."
@@ -6841,11 +6841,11 @@
             {
               "kind": "comp",
               "code": "button",
-              "quote": "text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium)"
+              "quote": "text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만))"
             },
             {
               "kind": "fact",
-              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small이고 fixed는 없습니다(코드는 예전 이름 fixed · base를 medium · subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
+              "text": "DS Button(Figma) size 선택지는 xlarge · large · medium · small · xsmall(icon overlay 전용)이고 fixed는 없습니다(코드는 예전 이름 fixed를 medium으로, emphasis 없는 text base를 subtle로 받음). 글자 버튼과 medium 아이콘 버튼의 아이콘은 16입니다(button-text-icon-size · button-icon-only-medium-icon-size = size-icon-medium)."
             }
           ],
           "why": "지금 DS 이름으로는 지정할 수 없는 값입니다. 같은 버튼 값이 statusbar_paging · statusbar_pivot · statusbar_scroll에도 있습니다."

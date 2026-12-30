@@ -445,8 +445,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -521,8 +522,9 @@
       "spec": "type:square, appearance:secondary, size:medium, showLeadingIcon:true",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "secondary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "c69bf27df031c713d5711459ec7fc9db2ab0b925",
@@ -532,8 +534,9 @@
       "spec": "type:square, appearance:primary, size:medium",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -589,8 +592,9 @@
       "spec": "type:square, appearance:secondary, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "large",
        "appearance": "secondary",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "1172cbf221ec717b602266c2afc733082ba0937c",
@@ -600,8 +604,9 @@
       "spec": "type:square, appearance:primary, size:large, state:disabled, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "large",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "large",
        "state": "disabled"
       },
       "key": "86fb6ba309d2f5d44f33c7c06512760c22309dcd",
@@ -611,8 +616,9 @@
       "spec": "type:square, appearance:primary, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "large",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "1200e0cb1c5d438dbabedccbe037415eab0fd9f2",
@@ -637,8 +643,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -648,8 +655,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -659,8 +667,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -670,8 +679,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -683,8 +693,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -1026,8 +1037,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -1037,8 +1049,9 @@
       "spec": "state:disabled",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "disabled"
       },
       "key": "fb2c6b073760ab39e4a0bfcc92326b414b69ef98",
@@ -1048,8 +1061,9 @@
       "spec": "type:text, showLeadingIcon:true, state:default",
       "props": {
        "type": "text",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": null,
@@ -1061,8 +1075,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -1156,8 +1171,9 @@
       "spec": "type:action, appearance:base, size:medium, state:default",
       "props": {
        "type": "action",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": null,
@@ -1169,8 +1185,9 @@
       "spec": "type:action, appearance:primary, size:medium, state:default",
       "props": {
        "type": "action",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": null,
@@ -1182,8 +1199,9 @@
       "spec": "state:disabled",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "disabled"
       },
       "key": "fb2c6b073760ab39e4a0bfcc92326b414b69ef98",
@@ -1193,8 +1211,9 @@
       "spec": "type:action, appearance:secondary, size:medium, state:default",
       "props": {
        "type": "action",
-       "size": "medium",
        "appearance": "secondary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": null,
@@ -1206,8 +1225,9 @@
       "spec": "type:inline, appearance:base, size:small",
       "props": {
        "type": "inline",
-       "size": "small",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": null,
@@ -1219,8 +1239,9 @@
       "spec": "type:square, showTrailingIcon:true",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -1418,8 +1439,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -1429,8 +1451,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -1442,8 +1465,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -1593,8 +1617,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -1604,8 +1629,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -1617,8 +1643,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -1817,8 +1844,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -1830,8 +1858,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -1841,8 +1870,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2059,8 +2089,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2070,8 +2101,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -2083,8 +2115,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -2222,8 +2255,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2233,8 +2267,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -2246,8 +2281,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -2417,8 +2453,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2428,8 +2465,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -2441,8 +2479,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
@@ -2586,8 +2625,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2597,8 +2637,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -2608,8 +2649,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -2621,8 +2663,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -2632,8 +2675,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2968,8 +3012,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -2979,8 +3024,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -2992,8 +3038,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -3401,8 +3448,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -3412,8 +3460,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -3425,8 +3474,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -3740,8 +3790,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -3887,8 +3938,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -4087,8 +4139,9 @@
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "small",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": "b6628051c8f1f3230457093299d6d9621005315d",
@@ -4248,8 +4301,9 @@
       "spec": "type:iconPlain, appearance:base, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": null,
@@ -4261,8 +4315,9 @@
       "spec": "type:square, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -4272,8 +4327,9 @@
       "spec": "type:square, appearance:primary, size:medium, state:disabled, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "medium",
        "state": "disabled"
       },
       "key": "d4407fe53cd405909dcc83f8185a9073eb394a40",
@@ -4703,8 +4759,9 @@
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "small",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": "b6628051c8f1f3230457093299d6d9621005315d",
@@ -4933,8 +4990,9 @@
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "small",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": "b6628051c8f1f3230457093299d6d9621005315d",
@@ -4944,8 +5002,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -5228,8 +5287,9 @@
       "spec": "type:iconPlain, appearance:base, size:small, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "small",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": "b6628051c8f1f3230457093299d6d9621005315d",
@@ -5481,8 +5541,9 @@
       "spec": "type:text, appearance:outline, tone:base, size:small, state:default",
       "props": {
        "type": "text",
-       "size": "small",
        "appearance": "outline",
+       "emphasis": "default",
+       "size": "small",
        "state": "default"
       },
       "key": null,
@@ -5953,8 +6014,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -5964,8 +6026,9 @@
       "spec": "type:text, appearance:base, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -6003,8 +6066,9 @@
       "spec": "type:text, size:fixed, state:default, appearance:base, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -6016,8 +6080,9 @@
       "spec": "type:text, size:fixed, state:disabled, appearance:base, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "disabled"
       },
       "key": null,
@@ -6029,8 +6094,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -6098,8 +6164,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -6109,8 +6176,9 @@
       "spec": "type:text, appearance:accent, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "accent",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -6183,8 +6251,9 @@
       "spec": "type:icon, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "icon",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
@@ -6194,8 +6263,9 @@
       "spec": "type:text, appearance:accent, size:fixed, state:default, IconSlot.size:20",
       "props": {
        "type": "text",
-       "size": "fixed",
        "appearance": "accent",
+       "emphasis": "default",
+       "size": "fixed",
        "state": "default"
       },
       "key": null,
@@ -6275,8 +6345,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -6286,8 +6357,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -6297,8 +6369,9 @@
       "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -6308,8 +6381,9 @@
       "spec": "type:square, appearance:secondary, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "secondary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
@@ -6319,8 +6393,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -6330,8 +6405,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -6341,8 +6417,9 @@
       "spec": "type:square, appearance:danger, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "danger",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
@@ -6472,8 +6549,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -6483,8 +6561,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -6494,8 +6573,9 @@
       "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -6505,8 +6585,9 @@
       "spec": "type:square, appearance:secondary, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "secondary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
@@ -6516,8 +6597,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -6527,8 +6609,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -6704,8 +6787,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -6715,8 +6799,9 @@
       "spec": "type:square, appearance:base, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -6726,8 +6811,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -6737,8 +6823,9 @@
       "spec": "type:square, appearance:danger, size:xlarge, state:default",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "danger",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
@@ -6950,8 +7037,9 @@
       "spec": "type:iconPlain, size:medium",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
@@ -6961,8 +7049,9 @@
       "spec": "type:square, size:medium",
       "props": {
        "type": "square",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
@@ -6972,8 +7061,9 @@
       "spec": "type:square, appearance:base, size:xlarge",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -6983,8 +7073,9 @@
       "spec": "type:square, appearance:primary, size:xlarge. 기본값인 축은 data-component-props에 적지 않는다",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -7110,8 +7201,9 @@
       "spec": "type:square, appearance:primary, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "large",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "1200e0cb1c5d438dbabedccbe037415eab0fd9f2",
@@ -7163,8 +7255,9 @@
       "spec": "type:iconPlain, appearance:base, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
@@ -7174,8 +7267,9 @@
       "spec": "type:square, appearance:base, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
@@ -7185,8 +7279,9 @@
       "spec": "type:square, appearance:danger, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "danger",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
@@ -7196,8 +7291,9 @@
       "spec": "type:square, appearance:primary, size:xlarge, state:default, IconSlot.size:20",
       "props": {
        "type": "square",
-       "size": "xlarge",
        "appearance": "primary",
+       "emphasis": "default",
+       "size": "xlarge",
        "state": "default"
       },
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
@@ -7245,8 +7341,9 @@
       "spec": "type:round, appearance:base, size:large, state:default, IconSlot.size:20",
       "props": {
        "type": "round",
-       "size": "large",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "large",
        "state": "default"
       },
       "key": "8e8bc5c541359a66b7e12de0ee604705391c1031",
@@ -7256,8 +7353,9 @@
       "spec": "type:iconPlain, appearance:base, size:medium, state:default, IconSlot.size:20",
       "props": {
        "type": "iconPlain",
-       "size": "medium",
        "appearance": "base",
+       "emphasis": "default",
+       "size": "medium",
        "state": "default"
       },
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",

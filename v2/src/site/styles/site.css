@@ -369,6 +369,8 @@ table.data.gd-table td { vertical-align: middle; }
 .gd-table td.pt-text { min-width: 240px; }
 .gd-ex { width: 160px; text-align: center; }
 .gd-ex .gd-slot { padding: 6px 10px; }
+/* appearance inverse 예시: 어두운 바탕 위에 놓는 모양이라 어두운 타일에 그린다 (아이콘 타일 on-dark와 같은 색) */
+.gd-slot.on-dark { padding: var(--space-6) var(--space-10); border-radius: var(--radius-8); background: var(--dark-tile); }
 .gd-prop { display: block; margin-top: 2px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--fg-muted); }
 .gd-mark { position: absolute; pointer-events: none; }
 .gd-badge { width: 0; height: 0; }

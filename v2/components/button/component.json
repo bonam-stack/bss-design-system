@@ -2,19 +2,19 @@
   "schemaVersion": 2,
   "key": "button",
   "name": "Button",
-  "description": "Button 통합 원본. type 5종: square(기본 버튼, appearance base·primary·secondary·accent·danger, size xlarge·large·medium·small), round(알약형, base·accent·danger, large·medium·small), icon(테두리 있는 아이콘 버튼, base·accent·danger, large·medium·small), iconPlain(바탕·테두리 없는 아이콘 버튼, base, large·medium·small), text(글자 버튼, size large·medium × appearance strong·subtle, accent는 medium). showLeadingIcon·showTrailingIcon은 square·round·text에, showUnderline은 text에 적용합니다. showFocus는 disabled를 포함한 모든 유형·상태에서 사용합니다. 색상·치수는 button/* 배리어블에 연결합니다(포커스 링은 focusRing/*). 토큰 이름은 square=button-action, round=button-inline, icon·iconPlain=button-iconOnly(outlined·plain), text=button-text입니다. text: size large(label/16/500 · 높이 24 · 아이콘 20) · medium(label/14/400 · 높이 20 · 아이콘 16). appearance strong(진한 글자) · subtle(연한 글자, medium은 기존 텍스트 버튼) · accent(medium).",
+  "description": "Button 통합 원본. type 5종: square(기본 버튼, appearance base·primary·secondary·accent·danger, size xlarge·large·medium·small), round(알약형, base·accent·danger·inverse, large·medium·small), icon(바탕이 있는 아이콘 버튼, base·accent·danger는 테두리 있음·large·medium·small, overlay는 이미지 위에 올리는 진한 바탕·xsmall(20, 아이콘 12)만), iconPlain(바탕·테두리 없는 아이콘 버튼, base·inverse, large·medium·small), text(글자 버튼, size large·medium, appearance base(emphasis strong·subtle) · accent(emphasis default, medium만)). showLeadingIcon·showTrailingIcon은 square·round·text에, showUnderline은 text에 적용합니다. showFocus는 disabled를 포함한 모든 유형·상태에서 사용합니다. 색상·치수는 button/* 배리어블에 연결합니다(포커스 링은 focusRing/*, icon overlay는 Primitive 직접 연결). 토큰 이름은 square=button-action, round=button-inline, icon·iconPlain=button-iconOnly(outlined·plain), text=button-text입니다. text: size large(label/16/500 · 높이 24 · 아이콘 20) · medium(label/14/400 · 높이 20 · 아이콘 16). emphasis는 text의 base에서 strong(진한 글자) · subtle(연한 글자, medium은 기존 텍스트 버튼)을 쓰고, text의 accent와 다른 type은 default입니다.",
   "figma": {
     "fileKey": "WcoI745J38TaON7iCKcutW",
     "nodeId": "7225:918",
     "url": "https://www.figma.com/design/WcoI745J38TaON7iCKcutW?node-id=7225-918",
     "page": {
       "nodeId": "2002:26337",
-      "name": "    ❖ Button "
+      "name": "    ❖ Button                                                           📌 (수정) ✅"
     },
     "type": "COMPONENT_SET",
     "componentKey": "3bc0ee801124f9375fbde00b8dfc066dc1fbe33a",
     "requestedFrom": null,
-    "extractedAt": "2026-12-14"
+    "extractedAt": "2026-12-30"
   },
   "props": [
     {
@@ -61,18 +61,6 @@
       ]
     },
     {
-      "name": "size",
-      "figmaName": "size",
-      "type": "variant",
-      "default": "xlarge",
-      "options": [
-        "xlarge",
-        "large",
-        "medium",
-        "small"
-      ]
-    },
-    {
       "name": "appearance",
       "figmaName": "appearance",
       "type": "variant",
@@ -83,8 +71,32 @@
         "secondary",
         "accent",
         "danger",
-        "subtle",
-        "strong"
+        "inverse",
+        "overlay"
+      ]
+    },
+    {
+      "name": "emphasis",
+      "figmaName": "emphasis",
+      "type": "variant",
+      "default": "default",
+      "options": [
+        "default",
+        "strong",
+        "subtle"
+      ]
+    },
+    {
+      "name": "size",
+      "figmaName": "size",
+      "type": "variant",
+      "default": "xlarge",
+      "options": [
+        "xlarge",
+        "large",
+        "medium",
+        "small",
+        "xsmall"
       ]
     },
     {
@@ -106,8 +118,9 @@
       "key": "a757f2fd46ce020496aa5e4852c3807500050343",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "default"
       },
       "size": [
@@ -120,8 +133,9 @@
       "key": "9de11acbed4233c1461cfaa759c505f06a5db382",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -134,8 +148,9 @@
       "key": "7faec339c7ec4ac1202f23c47fd12cee9571cd0c",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -148,8 +163,9 @@
       "key": "6948b82b193c5d1f84334d40862816914f6549c7",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -162,8 +178,9 @@
       "key": "a56d5adb4fba66adb24205b5af5c80522343b74a",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "hover"
       },
       "size": [
@@ -176,8 +193,9 @@
       "key": "5a65821194e751f4a28a6dc1689689620258ecae",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -190,8 +208,9 @@
       "key": "77a4e8aeed65dfa3dfbb3d42a1eff0427c480422",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -204,8 +223,9 @@
       "key": "1f466e9784ccbd44dbd926790e91badb32593073",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -218,8 +238,9 @@
       "key": "fdadc521aedb54f687eacc1e8b46d00773172459",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "pressed"
       },
       "size": [
@@ -232,8 +253,9 @@
       "key": "7192a90e5666f7e8a3d969396b203fd3c5e01eb7",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -246,8 +268,9 @@
       "key": "0e950349c695490bf904c285663ac330ac0e61a5",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -260,8 +283,9 @@
       "key": "3474a2460be77941af0d2e612df96208c4f6b623",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -274,8 +298,9 @@
       "key": "fb2c6b073760ab39e4a0bfcc92326b414b69ef98",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "disabled"
       },
       "size": [
@@ -288,8 +313,9 @@
       "key": "d314f2f7c948f27324830ccaf2a2b566f67c9882",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -302,8 +328,9 @@
       "key": "74832a2590d05bfd6334e428f0153bca2970d83d",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -316,8 +343,9 @@
       "key": "3fb198ee94d22e86579eb13d8d4e1d8ed6f9770e",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -330,8 +358,9 @@
       "key": "479fd4c5d1ede5ed7d633c0fa65219c978ab1d9a",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "default"
       },
       "size": [
@@ -344,8 +373,9 @@
       "key": "1200e0cb1c5d438dbabedccbe037415eab0fd9f2",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -358,8 +388,9 @@
       "key": "a05134053efc5553ae8c35aa71f4ba5d3b55e06c",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -372,8 +403,9 @@
       "key": "3865e8b4b627aadb14a6d112b02968fb5d921066",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -386,8 +418,9 @@
       "key": "0619b435f2aee7a887f18cb802f08d790476e7a0",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "hover"
       },
       "size": [
@@ -400,8 +433,9 @@
       "key": "00c1a4de32facdb4c72244c0fd1500747cab9b6c",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -414,8 +448,9 @@
       "key": "7ef28fc69a089d688d2ad6478c8abfc757339160",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -428,8 +463,9 @@
       "key": "6f2b18b6c6349e6e834e25510e6b772f74fb9661",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -442,8 +478,9 @@
       "key": "1840b0da3806acc73241164339c8a25fab7bb84b",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "pressed"
       },
       "size": [
@@ -456,8 +493,9 @@
       "key": "e55547cc3ced267432360b3699fafea732da36ec",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -470,8 +508,9 @@
       "key": "5f781598055947263bd2209f91461dc77f2de0b1",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -484,8 +523,9 @@
       "key": "d711a111f4ebca672a667fc20e027105af3f1a69",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -498,8 +538,9 @@
       "key": "2dcbd8604a147b1773153a6edaf05a932003889e",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "disabled"
       },
       "size": [
@@ -512,8 +553,9 @@
       "key": "86fb6ba309d2f5d44f33c7c06512760c22309dcd",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -526,8 +568,9 @@
       "key": "d4407fe53cd405909dcc83f8185a9073eb394a40",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -540,8 +583,9 @@
       "key": "7dacbd603fafa26fb943741dd2b55a7605231d7d",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "primary",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -554,8 +598,9 @@
       "key": "4b0944a8d59f003f64063011fac7c267030f2de1",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "default"
       },
       "size": [
@@ -568,8 +613,9 @@
       "key": "1172cbf221ec717b602266c2afc733082ba0937c",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -582,8 +628,9 @@
       "key": "c69bf27df031c713d5711459ec7fc9db2ab0b925",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -596,8 +643,9 @@
       "key": "03cb6d2cfa1e7d523f85c4dc5bed1bb3d004e363",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -610,8 +658,9 @@
       "key": "a89d926b82c405a8e6a4f7f92e23c7c9a69389d8",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "hover"
       },
       "size": [
@@ -624,8 +673,9 @@
       "key": "34fc2c6d92f707c160f76882899c8111d6c7594f",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -638,8 +688,9 @@
       "key": "30617a185965112ff9ad1216bc1774cf37651e9d",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -652,8 +703,9 @@
       "key": "bbb0e58bd5dce9ebd4d16fc4b5cf9cb69fd24979",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -666,8 +718,9 @@
       "key": "e620b70cd72563f87fe397799c701052aed574a5",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "pressed"
       },
       "size": [
@@ -680,8 +733,9 @@
       "key": "02b5d67092258969cd0119833925a326cf400e51",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -694,8 +748,9 @@
       "key": "4cb3f5dae82ef3d5a7710922df7aa45f6bfdeba7",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -708,8 +763,9 @@
       "key": "856206d46a0a5d0da8dad8ba7b091ec1c1424630",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -722,8 +778,9 @@
       "key": "18192bbedb561d52c08d2f73744e63fd82ff0574",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "disabled"
       },
       "size": [
@@ -736,8 +793,9 @@
       "key": "5e5d2b8f1955ee17d0da66f85a23ec258ddf68e8",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -750,8 +808,9 @@
       "key": "4e4d5b53f9c1c2db8bc0675fc9fba29bb5ae8ddc",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -764,8 +823,9 @@
       "key": "e4098383b27469716c5f853c4fb23d822e6aa018",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "secondary",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -778,8 +838,9 @@
       "key": "dcbf1f5e2a032b7f7d590f8bf9fa0752dc461a42",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "default"
       },
       "size": [
@@ -792,8 +853,9 @@
       "key": "9bec562b1ddd8caa3d9ea7bfc666b08fc509f0fd",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -806,8 +868,9 @@
       "key": "75b0f8c589fc46b2e7881af350ed349054097086",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -820,8 +883,9 @@
       "key": "61d6b6aa96da208a1e8d74eeca37425f67fec51f",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -834,8 +898,9 @@
       "key": "53cd35dd33d675aa7cc5f97bf04562975fbb93aa",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "hover"
       },
       "size": [
@@ -848,8 +913,9 @@
       "key": "7a5dad2fe760ee4351d0ecc99e382dbbc3aa7964",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -862,8 +928,9 @@
       "key": "1c1921a840e98f789a4b01b7ed63f4226d3bc3e4",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -876,8 +943,9 @@
       "key": "524cc0ba2a38520b6533e8bf466ab63642e14376",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -890,8 +958,9 @@
       "key": "0f5c805a0ed6410dab69bafd051d3e67bd15513f",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "pressed"
       },
       "size": [
@@ -904,8 +973,9 @@
       "key": "553ec09059a486f7e0a51bdb2bd8bc359c8d98bb",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -918,8 +988,9 @@
       "key": "5565175253b4d496c1a31d2ce64beef8c38e95dd",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -932,8 +1003,9 @@
       "key": "67214f04155f74768d47f41ad37153b0546209ad",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -946,8 +1018,9 @@
       "key": "cda058c126cf74dedf574259a33263840d0fdd2c",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "disabled"
       },
       "size": [
@@ -960,8 +1033,9 @@
       "key": "ef3a71e256ab543b9b9f80fcca763499171c3109",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -974,8 +1048,9 @@
       "key": "e36cb69e89177b6edaf5d0b045cf60e19a1c6233",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -988,8 +1063,9 @@
       "key": "6cbf2e05a0c37e52197948a035f003b5d9286899",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1002,8 +1078,9 @@
       "key": "944835225dde39d52b66cf8b5c4b7696f32fb12a",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "default"
       },
       "size": [
@@ -1016,8 +1093,9 @@
       "key": "13b3b7ebea09a586a546e9c8bc364dfe2370eb76",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1030,8 +1108,9 @@
       "key": "85150038a9999448015392eba8e5f35f39670648",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1044,8 +1123,9 @@
       "key": "2272f10b421a47c134cf97e91e59321e1a829956",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1058,8 +1138,9 @@
       "key": "d2e6d9d614608f552b96175cdf749fc17f67e7bf",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "hover"
       },
       "size": [
@@ -1072,8 +1153,9 @@
       "key": "ec7c3979e7ba21671a133c4502f46235e15968bb",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1086,8 +1168,9 @@
       "key": "852a3d6227176afc86c77f4c234a490d338e3d35",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1100,8 +1183,9 @@
       "key": "fef7fee0498506878f06827e13072604e13bb54c",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1114,8 +1198,9 @@
       "key": "0443f2c0de3f19c4233ec9b5ee83a89e7620fb0a",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "pressed"
       },
       "size": [
@@ -1128,8 +1213,9 @@
       "key": "1ae477412ff1cb6a9b5120f263a16dbab00309b8",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1142,8 +1228,9 @@
       "key": "040fe0a5ac06f5b7ac7dff0b2a3a19684264dfcc",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -1156,8 +1243,9 @@
       "key": "21b7008a4a0d406c72b5e36fccfe7ff38702ea77",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -1170,8 +1258,9 @@
       "key": "e925d8d2f4e3dd81980773d5953313d3a8abeca8",
       "props": {
         "type": "square",
-        "size": "xlarge",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "xlarge",
         "state": "disabled"
       },
       "size": [
@@ -1184,8 +1273,9 @@
       "key": "736fe572d1286563a69e8a2d3f5ef42b72eaa313",
       "props": {
         "type": "square",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -1198,8 +1288,9 @@
       "key": "9b63086cc4cbf1c4f03b6a19ee7010e461439cf9",
       "props": {
         "type": "square",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -1212,8 +1303,9 @@
       "key": "ed9487e96a78606ff75cd9b4ce2b0455f2b48074",
       "props": {
         "type": "square",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1226,8 +1318,9 @@
       "key": "8e8bc5c541359a66b7e12de0ee604705391c1031",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1240,8 +1333,9 @@
       "key": "31789f85dcdbd7663e1619d39345ab0c9bc46600",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1254,8 +1348,9 @@
       "key": "3f043925c1b55c8b9fab1bc2ef11cd9110fb5d27",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1268,8 +1363,9 @@
       "key": "5395353f4c4229b40a3f8b7eba55dd4494e962ec",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1282,8 +1378,9 @@
       "key": "a621fe4d98207303dfad8302a002300a44711506",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1296,8 +1393,9 @@
       "key": "6bd13f76d39e7318e73080e909525ae5f42eb169",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1310,8 +1408,9 @@
       "key": "f6edb0941853c768a6ea6fac5d4c370941606c0e",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1324,8 +1423,9 @@
       "key": "4ac20b5d1a137a8e104435f2b7f6d4f3935b844a",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -1338,8 +1438,9 @@
       "key": "32f667808287c95be9b69dcb356838e70fad21d0",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -1352,8 +1453,9 @@
       "key": "ac09c0cd4d79c33d37a87ac9140f8282fe8910f2",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -1366,8 +1468,9 @@
       "key": "b22e3be45ee7e4833eb5ca9b5b220bdd15338481",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -1380,8 +1483,9 @@
       "key": "8888db27f1427a61f92bf3986799cba57634a48c",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1394,8 +1498,9 @@
       "key": "b8100ac76e62f6a315c1b9062d7cf387f536cd9d",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1408,8 +1513,9 @@
       "key": "7a46651a30e39c8f408adabb67f13e912851741d",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1422,8 +1528,9 @@
       "key": "358e5824a80affd2fe80560dae6b9135bf395367",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1436,8 +1543,9 @@
       "key": "b5fd65c6e9943573d9f0564a035a4b6301f66fac",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1450,8 +1558,9 @@
       "key": "453591291aa2e7fa5ac7e46b8d0722860700cc6a",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1464,8 +1573,9 @@
       "key": "0990fdb3dfe5f2ed0ac057b726976d740098e98f",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1478,8 +1588,9 @@
       "key": "5a7a6b1beb576266f32dcd3edf80aa5441fbe2fa",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1492,8 +1603,9 @@
       "key": "d75fc6254fa0fcf003b71986e603baf6b06fdc2c",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -1506,8 +1618,9 @@
       "key": "b1d137584ee9ce536ead4abfb64d598d411367fd",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -1520,8 +1633,9 @@
       "key": "bb020b3e7bf04bbe8b2edfbd4d4b14139a32874f",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -1534,8 +1648,9 @@
       "key": "ea4df2dceedc7d369a82c22621f63783709d7f9d",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -1548,8 +1663,9 @@
       "key": "dc0fff767f22e0a88545b966be7b4530695453d5",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1562,8 +1678,9 @@
       "key": "9e120f970ce268db5454950f2b2eab66828b9bfe",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1576,8 +1693,9 @@
       "key": "f4f650f082efd53c73ee17b28528a186ecff0d1a",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1590,8 +1708,9 @@
       "key": "1438d48314c5841be0f31a7e0a2f660de4f45ac1",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1604,8 +1723,9 @@
       "key": "e0cda4c3f3908ccb72ea5e55139ac9e44f0f9f38",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1618,8 +1738,9 @@
       "key": "a9f00e99829532e14ab338b23f9cc6f190b2b5b0",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1632,8 +1753,9 @@
       "key": "e09bf51cbd42f0287ee689d8a642377704b24e89",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1646,8 +1768,9 @@
       "key": "94e86691230ca75b7f8544989302d9ed8a3ed974",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1660,8 +1783,9 @@
       "key": "97bec0a393eaf81f0e365954ed17e54a606db4e9",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -1674,8 +1798,9 @@
       "key": "680d3a850801577e59d971694a8ad02717f6b133",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -1688,8 +1813,9 @@
       "key": "94c34e2a4372f7807b82bc74ee4a3d3568269248",
       "props": {
         "type": "round",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -1702,8 +1828,9 @@
       "key": "496596023303e1a0f1ba0f66e6a68f582ff1fa16",
       "props": {
         "type": "round",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -1716,8 +1843,9 @@
       "key": "21db76f284fd3b714566477c8f3ebaf1713532a7",
       "props": {
         "type": "round",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1730,8 +1858,9 @@
       "key": "e38cef83143efb47d200e99c027a9d703e73b6b7",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1744,8 +1873,9 @@
       "key": "f5663f0fb330075ea35ee6129677cfd852ede342",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1758,8 +1888,9 @@
       "key": "6000ce6b5e0f06991f0e9806e73f07e0c90dd6a7",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1772,8 +1903,9 @@
       "key": "f233ab4e72cf537df3882d689a4f3314e44f7108",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1786,8 +1918,9 @@
       "key": "c9f6db180894efe2a781d4e556ecf169cfcd5ade",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1800,8 +1933,9 @@
       "key": "580ad2b29f83238f7097d334282074daf1e2e16f",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1814,8 +1948,9 @@
       "key": "88092f39926fec5a98ed20de66699fbe0d677bbb",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1828,8 +1963,9 @@
       "key": "9dbe23cdf745d8e81af30684f9dc9b4d2c1dafda",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -1842,8 +1978,9 @@
       "key": "b3e9acc3f2affd95e810dca82ef1fe3b23d4b950",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -1856,8 +1993,9 @@
       "key": "7c74b34b2baa2b3ec326c331d2a427b57c9422ea",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -1870,8 +2008,9 @@
       "key": "a3ab4ca0008d4778d85ec517af08ffead542ee4d",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -1884,8 +2023,9 @@
       "key": "4b4dbbbfacdd3640e7480044ce55b039b1a482b4",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -1898,8 +2038,9 @@
       "key": "6666d07dc9fe2875bb10b998d5ccee5d4b59bd86",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -1912,8 +2053,9 @@
       "key": "e7fad75d075a13a6720074791a2d7f17f8603b50",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -1926,8 +2068,9 @@
       "key": "1227b6001ad00618f508eed04605624d4dcfcd3f",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -1940,8 +2083,9 @@
       "key": "3c004b0d12a065d643e0eb3ea87347af95e2ab08",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -1954,8 +2098,9 @@
       "key": "ede2b67335e0c07ff60f6142a9e04fe5f5e44926",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -1968,8 +2113,9 @@
       "key": "dd3af2d517ad7b17714f9b1ba760042868efdd68",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -1982,8 +2128,9 @@
       "key": "385850d85af2d1901eadbe36936ec936ce5431c7",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -1996,8 +2143,9 @@
       "key": "94b40777b3f5ae6243feb6dbcaefa4038ab38503",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -2010,8 +2158,9 @@
       "key": "394a6aa2d331ec9b13039729062aefafa9eaccc6",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -2024,8 +2173,9 @@
       "key": "91c1616951b98393d8ebbaaa2e130fa2f963ec70",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -2038,8 +2188,9 @@
       "key": "4a3b77d1552b77dd477006379ca476ba350c979a",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -2052,8 +2203,9 @@
       "key": "1d4ef7720606ec36a6b01df990303a9ea7a41cd8",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "accent",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -2066,8 +2218,9 @@
       "key": "3218fbb4445faa49b2a10ce67f9d0ea87429d26c",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -2080,8 +2233,9 @@
       "key": "df18973a3649c568394abfc76ded140b17a4c187",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -2094,8 +2248,9 @@
       "key": "dab548d8559df1ebf004484eaf01113db9eea5a2",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -2108,8 +2263,9 @@
       "key": "e175e162217c4dfe1cec0b7056e57f03dc84df7c",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -2122,8 +2278,9 @@
       "key": "ce2004b6686a56761d45bfb2131ba1459ca6657c",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -2136,8 +2293,9 @@
       "key": "891958e275167cf0a2c6620ce70db945d7d49afb",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -2150,8 +2308,9 @@
       "key": "94e853f65bb7178c33313ad35bef5896e70a0a89",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -2164,8 +2323,9 @@
       "key": "9872eb0b8fd50ce441e0d0dec63c50da5785ce03",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -2178,8 +2338,9 @@
       "key": "b87b1c8d9d63211225bb9a1c7bfa3ddc30f7ec61",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -2192,8 +2353,9 @@
       "key": "a86de49f46482b476d03756f916c6156b98c66e7",
       "props": {
         "type": "icon",
-        "size": "large",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -2206,8 +2368,9 @@
       "key": "a1b6ac43e614d27ad68ec520a540570b10435c6a",
       "props": {
         "type": "icon",
-        "size": "medium",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -2220,8 +2383,9 @@
       "key": "497124017c726ebc7087326798eff87ffac01562",
       "props": {
         "type": "icon",
-        "size": "small",
         "appearance": "danger",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -2234,8 +2398,9 @@
       "key": "390f45a6b3e7bfe3fd009928011c6a86bb5926d7",
       "props": {
         "type": "iconPlain",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "default"
       },
       "size": [
@@ -2248,8 +2413,9 @@
       "key": "119d8de23484b978ef7d8c215e21990ca3de08ab",
       "props": {
         "type": "iconPlain",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "default"
       },
       "size": [
@@ -2262,8 +2428,9 @@
       "key": "b6628051c8f1f3230457093299d6d9621005315d",
       "props": {
         "type": "iconPlain",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "default"
       },
       "size": [
@@ -2276,8 +2443,9 @@
       "key": "653af04c1842bb41b749e182d1d8c50e6d522324",
       "props": {
         "type": "iconPlain",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "hover"
       },
       "size": [
@@ -2290,8 +2458,9 @@
       "key": "c0d83a2a10dffa47a4944dcc35e23273ab673f4b",
       "props": {
         "type": "iconPlain",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "hover"
       },
       "size": [
@@ -2304,8 +2473,9 @@
       "key": "a3f73815eb6e22f68b76a09e445fb4045ee77c7a",
       "props": {
         "type": "iconPlain",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "hover"
       },
       "size": [
@@ -2318,8 +2488,9 @@
       "key": "a761a135c2d0c0714c484ebcfe9a3574da62dca6",
       "props": {
         "type": "iconPlain",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "pressed"
       },
       "size": [
@@ -2332,8 +2503,9 @@
       "key": "9298cdf02b3276e1346a132c2a1346b5584df0a8",
       "props": {
         "type": "iconPlain",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "pressed"
       },
       "size": [
@@ -2346,8 +2518,9 @@
       "key": "775d7d0def3516578cd2fab0fe3f22a8786ff1fd",
       "props": {
         "type": "iconPlain",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "pressed"
       },
       "size": [
@@ -2360,8 +2533,9 @@
       "key": "53f1ac640b105214ca4052848b0b802f945ba405",
       "props": {
         "type": "iconPlain",
-        "size": "large",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "large",
         "state": "disabled"
       },
       "size": [
@@ -2374,8 +2548,9 @@
       "key": "e3e9f415f49e7c79065f4982367637259ac78acf",
       "props": {
         "type": "iconPlain",
-        "size": "medium",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "medium",
         "state": "disabled"
       },
       "size": [
@@ -2388,8 +2563,9 @@
       "key": "1d6d40dd81794b4a5b4f77072d0b0f1a0bdf39f3",
       "props": {
         "type": "iconPlain",
-        "size": "small",
         "appearance": "base",
+        "emphasis": "default",
+        "size": "small",
         "state": "disabled"
       },
       "size": [
@@ -2398,124 +2574,13 @@
       ]
     },
     {
-      "nodeId": "7225:1769",
-      "key": "9fd04961bf0827c1c4d1eebe5ab210449b76a743",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "subtle",
-        "state": "default"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "7225:1773",
-      "key": "c965afe294c46c1ef4fe90503f1c0689416a17bf",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "subtle",
-        "state": "hover"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "7225:1777",
-      "key": "b7b050cbc84d6657cf0534ef12c2fb338fc88cd5",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "subtle",
-        "state": "pressed"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "7225:1781",
-      "key": "633f6a44146e4fc86ad60dc8d31c4b82fe495f61",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "subtle",
-        "state": "disabled"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "9453:783",
-      "key": "b907c14d9bf80123da2630c9f9c4a3f7b3a6f988",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "accent",
-        "state": "default"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "9453:789",
-      "key": "d050669e754ce9081a0b4bf9a16f11f3cfddf5d2",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "accent",
-        "state": "hover"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "9453:795",
-      "key": "f3e5ae573a92c3df2151a4b1597c7a4b552620f9",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "accent",
-        "state": "pressed"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
-      "nodeId": "9453:801",
-      "key": "6c7e9254c9320e34554d9b53a69d821249bdb0c0",
-      "props": {
-        "type": "text",
-        "size": "medium",
-        "appearance": "accent",
-        "state": "disabled"
-      },
-      "size": [
-        41,
-        20
-      ]
-    },
-    {
       "nodeId": "19705:99655",
       "key": "ed40e195a89c41b8a136d15cfc7e3809ef851a19",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "large",
-        "appearance": "strong",
         "state": "default"
       },
       "size": [
@@ -2528,8 +2593,9 @@
       "key": "eb5f1e8e5ee3f83ca4edc453b45e269648f955b2",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "large",
-        "appearance": "strong",
         "state": "hover"
       },
       "size": [
@@ -2542,8 +2608,9 @@
       "key": "f4b8c1b11112087b9578b69b8974146f6ce28798",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "large",
-        "appearance": "strong",
         "state": "pressed"
       },
       "size": [
@@ -2556,64 +2623,9 @@
       "key": "9b0f699e694165d0d7b18a6b3bc9cf5acc69d8bb",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "large",
-        "appearance": "strong",
-        "state": "disabled"
-      },
-      "size": [
-        48,
-        24
-      ]
-    },
-    {
-      "nodeId": "19705:99679",
-      "key": "24111b5015a1b83a311f4e837f408e804a30c2af",
-      "props": {
-        "type": "text",
-        "size": "large",
-        "appearance": "subtle",
-        "state": "default"
-      },
-      "size": [
-        48,
-        24
-      ]
-    },
-    {
-      "nodeId": "19705:99718",
-      "key": "db1cd5efdd63e6457076578cef1dd965bd08d17a",
-      "props": {
-        "type": "text",
-        "size": "large",
-        "appearance": "subtle",
-        "state": "hover"
-      },
-      "size": [
-        48,
-        24
-      ]
-    },
-    {
-      "nodeId": "19705:99757",
-      "key": "8584e611d63617ff3e33f0caa86a10d01e035552",
-      "props": {
-        "type": "text",
-        "size": "large",
-        "appearance": "subtle",
-        "state": "pressed"
-      },
-      "size": [
-        48,
-        24
-      ]
-    },
-    {
-      "nodeId": "19705:99796",
-      "key": "b9dde6eb1ff788f1722a6e123231f3c3d593bd6c",
-      "props": {
-        "type": "text",
-        "size": "large",
-        "appearance": "subtle",
         "state": "disabled"
       },
       "size": [
@@ -2626,8 +2638,9 @@
       "key": "8914dcde9d464bd408295ffdc52b734072414f62",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "medium",
-        "appearance": "strong",
         "state": "default"
       },
       "size": [
@@ -2640,8 +2653,9 @@
       "key": "6ed104a527dc8bf5ec77482d09c49cd3731e8a8f",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "medium",
-        "appearance": "strong",
         "state": "hover"
       },
       "size": [
@@ -2654,8 +2668,9 @@
       "key": "7eadc2a7267017d48ca9de649202505f4570d11b",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "medium",
-        "appearance": "strong",
         "state": "pressed"
       },
       "size": [
@@ -2668,13 +2683,614 @@
       "key": "cda72df9d42487ee8219472aa875405e2c1cc49d",
       "props": {
         "type": "text",
+        "appearance": "base",
+        "emphasis": "strong",
         "size": "medium",
-        "appearance": "strong",
         "state": "disabled"
       },
       "size": [
         41,
         20
+      ]
+    },
+    {
+      "nodeId": "9453:783",
+      "key": "b907c14d9bf80123da2630c9f9c4a3f7b3a6f988",
+      "props": {
+        "type": "text",
+        "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "9453:789",
+      "key": "d050669e754ce9081a0b4bf9a16f11f3cfddf5d2",
+      "props": {
+        "type": "text",
+        "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "9453:795",
+      "key": "f3e5ae573a92c3df2151a4b1597c7a4b552620f9",
+      "props": {
+        "type": "text",
+        "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "9453:801",
+      "key": "6c7e9254c9320e34554d9b53a69d821249bdb0c0",
+      "props": {
+        "type": "text",
+        "appearance": "accent",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "7225:1769",
+      "key": "9fd04961bf0827c1c4d1eebe5ab210449b76a743",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "7225:1773",
+      "key": "c965afe294c46c1ef4fe90503f1c0689416a17bf",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "7225:1777",
+      "key": "b7b050cbc84d6657cf0534ef12c2fb338fc88cd5",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "7225:1781",
+      "key": "633f6a44146e4fc86ad60dc8d31c4b82fe495f61",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        41,
+        20
+      ]
+    },
+    {
+      "nodeId": "19705:99679",
+      "key": "24111b5015a1b83a311f4e837f408e804a30c2af",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        48,
+        24
+      ]
+    },
+    {
+      "nodeId": "19705:99718",
+      "key": "db1cd5efdd63e6457076578cef1dd965bd08d17a",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        48,
+        24
+      ]
+    },
+    {
+      "nodeId": "19705:99757",
+      "key": "8584e611d63617ff3e33f0caa86a10d01e035552",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        48,
+        24
+      ]
+    },
+    {
+      "nodeId": "19705:99796",
+      "key": "b9dde6eb1ff788f1722a6e123231f3c3d593bd6c",
+      "props": {
+        "type": "text",
+        "appearance": "base",
+        "emphasis": "subtle",
+        "size": "large",
+        "state": "disabled"
+      },
+      "size": [
+        48,
+        24
+      ]
+    },
+    {
+      "nodeId": "21564:423",
+      "key": "22b79f614a95a1f6159dd62c5e2d3d9549d77677",
+      "props": {
+        "type": "icon",
+        "appearance": "overlay",
+        "emphasis": "default",
+        "size": "xsmall",
+        "state": "default"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "21564:431",
+      "key": "f96da87fd9a46feb8d544313d658893fef9c13f4",
+      "props": {
+        "type": "icon",
+        "appearance": "overlay",
+        "emphasis": "default",
+        "size": "xsmall",
+        "state": "hover"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "21564:438",
+      "key": "f395d2d9892789eee776dabebb9dc78a6cbe0cc2",
+      "props": {
+        "type": "icon",
+        "appearance": "overlay",
+        "emphasis": "default",
+        "size": "xsmall",
+        "state": "pressed"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "21564:445",
+      "key": "098a9ea09469a7349ed0dd2e1a7e51a46887aab2",
+      "props": {
+        "type": "icon",
+        "appearance": "overlay",
+        "emphasis": "default",
+        "size": "xsmall",
+        "state": "disabled"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "20239:3164",
+      "key": "c482d5a0fa3601dd35f3071bc27c80df5c92a128",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        78,
+        40
+      ]
+    },
+    {
+      "nodeId": "20239:3173",
+      "key": "64b9511486feff369821b81a9924ac2ee6497bd6",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        73,
+        36
+      ]
+    },
+    {
+      "nodeId": "20239:3182",
+      "key": "5f6d268666ef4bb5aa8dde54285a0d7929eb2db1",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "default"
+      },
+      "size": [
+        66,
+        28
+      ]
+    },
+    {
+      "nodeId": "20239:3191",
+      "key": "c2d59d231ed98da76ab16873ff088bddd81cfb59",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        78,
+        40
+      ]
+    },
+    {
+      "nodeId": "20239:3200",
+      "key": "3c0aa3b73398ba82bd68a11c6de505f33c4f6762",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        73,
+        36
+      ]
+    },
+    {
+      "nodeId": "20239:3209",
+      "key": "e495aac5dee83c4a05fc1bb02fa5c2c48bb2d885",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "hover"
+      },
+      "size": [
+        66,
+        28
+      ]
+    },
+    {
+      "nodeId": "20239:3218",
+      "key": "9c7d5b825aa88563f3298a60eb9a43818b783e27",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        78,
+        40
+      ]
+    },
+    {
+      "nodeId": "20239:3227",
+      "key": "9e9766edaa37266e1be4846280b6eefccf66a350",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        73,
+        36
+      ]
+    },
+    {
+      "nodeId": "20239:3236",
+      "key": "5b176447421348d561ceacf1ce7de3f1f31b63d1",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "pressed"
+      },
+      "size": [
+        66,
+        28
+      ]
+    },
+    {
+      "nodeId": "20239:3245",
+      "key": "77deafdecd49f99fbb5702816651905e36d25bad",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "disabled"
+      },
+      "size": [
+        78,
+        40
+      ]
+    },
+    {
+      "nodeId": "20239:3254",
+      "key": "6ac901f2410da02f61cf9863f3d8b796daa0616b",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        73,
+        36
+      ]
+    },
+    {
+      "nodeId": "20239:3263",
+      "key": "b886dac3c375ac592ff62b3bc412493634b964d1",
+      "props": {
+        "type": "round",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "disabled"
+      },
+      "size": [
+        66,
+        28
+      ]
+    },
+    {
+      "nodeId": "20255:584",
+      "key": "21a363387545cfc15cb4ab61c0413964bfcee64c",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "default"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "20255:589",
+      "key": "70a47d73f8110c9dd0cfb33a1793d1be51e8a8b1",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "default"
+      },
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "nodeId": "20255:594",
+      "key": "d66165a83d3f00454f0d8a57d606626aabb50c8a",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "default"
+      },
+      "size": [
+        14,
+        14
+      ]
+    },
+    {
+      "nodeId": "20255:599",
+      "key": "882cf945b388ab01c12069363fbbdf5a00411365",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "hover"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "20255:604",
+      "key": "09d349479bc4e85ce84d498516d1227ce2e970b1",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "hover"
+      },
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "nodeId": "20255:609",
+      "key": "0919da4762495fd6c0ad56b734d74ea1efb13358",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "hover"
+      },
+      "size": [
+        14,
+        14
+      ]
+    },
+    {
+      "nodeId": "20255:614",
+      "key": "e6d082fefa32d657ccb00ade6ce193869bed3597",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "pressed"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "20255:619",
+      "key": "d75d5e8cb339c242d492350697023040f6cc429a",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "pressed"
+      },
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "nodeId": "20255:624",
+      "key": "3dc44aef4c088771d76a1f292c579ec5f8057ec1",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "pressed"
+      },
+      "size": [
+        14,
+        14
+      ]
+    },
+    {
+      "nodeId": "20255:629",
+      "key": "8c7e0739b57acb84d94510b6ce2494c269e25c3e",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "large",
+        "state": "disabled"
+      },
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "nodeId": "20255:634",
+      "key": "4d067351422b816db18fe1b0a6b62b456811d260",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "medium",
+        "state": "disabled"
+      },
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "nodeId": "20255:639",
+      "key": "dc44e1e44167d73027c02a2055a9578396836bbc",
+      "props": {
+        "type": "iconPlain",
+        "appearance": "inverse",
+        "emphasis": "default",
+        "size": "small",
+        "state": "disabled"
+      },
+      "size": [
+        14,
+        14
       ]
     }
   ],
@@ -3796,6 +4412,48 @@
       "key": "11718b5200466eebb156e1eafa9b46e4efafbcfa"
     },
     {
+      "figma": "color/bg/transparent",
+      "css": "--color-bg-transparent",
+      "collection": "Semantic",
+      "type": "COLOR",
+      "value": "#00000000",
+      "alias": "color/transparent",
+      "key": "20423718d76c00f599acca8d4d6bf2757f5ce282"
+    },
+    {
+      "figma": "color/fg/onInverse",
+      "css": "--color-fg-on-inverse",
+      "collection": "Semantic",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "alias": "color/white",
+      "key": "9edab6fafe6aad27281c7de22b480b29e964491b"
+    },
+    {
+      "figma": "color/gray/200",
+      "css": "--color-gray-200",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#DCE0E5",
+      "key": "15a615b2c0a555b4c1c21304c8cfbb476b520f9a"
+    },
+    {
+      "figma": "color/gray/300",
+      "css": "--color-gray-300",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#C4C9CF",
+      "key": "486fa84e3dea7a001f1b810e87977d22fa434a2f"
+    },
+    {
+      "figma": "color/gray/400",
+      "css": "--color-gray-400",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#B3B9C0",
+      "key": "7f35d29a344e381a91e70abc4371e29e20c3126e"
+    },
+    {
       "figma": "color/gray/600",
       "css": "--color-gray-600",
       "collection": "Primitive",
@@ -3818,6 +4476,22 @@
       "type": "COLOR",
       "value": "#303942",
       "key": "8cdbd06ec5e7192087f531f6db4d1071538cb929"
+    },
+    {
+      "figma": "color/gray/900",
+      "css": "--color-gray-900",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#1C1F23",
+      "key": "1dfa4446db6b75e511bc0cd443f6e3407dae3ffb"
+    },
+    {
+      "figma": "color/white",
+      "css": "--color-white",
+      "collection": "Primitive",
+      "type": "COLOR",
+      "value": "#FFFFFF",
+      "key": "bb8e59d2adada7690ae12da4c2baa3466841186a"
     },
     {
       "figma": "focusRing/borderWidth",
@@ -4115,6 +4789,22 @@
       "value": 600,
       "alias": "font/weight/600",
       "key": "9ddabf2156a726d06b92e5f5ad948bc12a364180"
+    },
+    {
+      "figma": "radius/6",
+      "css": "--radius-6",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 6,
+      "key": "9ce7aa9df5a240c33e609682230f61be8fb9201e"
+    },
+    {
+      "figma": "size/20",
+      "css": "--size-20",
+      "collection": "Primitive",
+      "type": "FLOAT",
+      "value": 20,
+      "key": "c7d178732f269061d339e5c690d2c8b1ff7d78b3"
     }
   ],
   "textStyles": [

@@ -73,7 +73,7 @@
       },
       {
         "name": "크기",
-        "desc": "Xlarge(48)는 Modal·Dialog 아래쪽·폼 제출 같은 최종 행동, Large(40)는 일반 폼 영역의 기본, Medium(36)은 보조 입력 영역·정보 밀도가 높은 화면, Small(28)은 테이블·필터·Toolbar에 씁니다. Text는 Fixed(20) 하나입니다.",
+        "desc": "Xlarge(48)는 Modal·Dialog 아래쪽·폼 제출 같은 최종 행동, Large(40)는 일반 폼 영역의 기본, Medium(36)은 보조 입력 영역·정보 밀도가 높은 화면, Small(28)은 테이블·필터·Toolbar에 씁니다. Text는 Large(24)·Medium(20)이며, 이미지 위에 올리는 Icon Overlay는 Xsmall(20) 하나입니다.",
         "from": "Guideline · Variants › Size"
       },
       {
@@ -438,7 +438,8 @@
             "name": "Lowest · Text",
             "props": {
               "type": "text",
-              "appearance": "subtle",
+              "appearance": "base",
+              "emphasis": "subtle",
               "size": "medium",
               "state": "default"
             },
@@ -468,7 +469,7 @@
               "size": "large",
               "state": "default"
             },
-            "desc": "테이블 등 인라인 영역 안에서 행동을 실행하는 버튼입니다. Base·Accent·Danger, Large·Medium·Small."
+            "desc": "테이블 등 인라인 영역 안에서 행동을 실행하는 버튼입니다. Base·Accent·Danger·Inverse, Large·Medium·Small."
           },
           {
             "name": "Icon",
@@ -478,7 +479,7 @@
               "size": "large",
               "state": "default"
             },
-            "desc": "검색·필터·추가처럼 화면 전반에서 반복해 사용하는 독립 기능을 아이콘으로 실행합니다. Base·Accent·Danger, Large·Medium·Small."
+            "desc": "검색·필터·추가처럼 화면 전반에서 반복해 사용하는 독립 기능을 아이콘으로 실행합니다. Base·Accent·Danger(Large·Medium·Small), Overlay(Xsmall)."
           },
           {
             "name": "IconPlain",
@@ -488,18 +489,19 @@
               "size": "large",
               "state": "default"
             },
-            "desc": "테두리와 배경 없이 아이콘만 표시합니다. Icon보다 시각적 비중을 낮출 때 사용합니다. Base, Large·Medium·Small."
+            "desc": "테두리와 배경 없이 아이콘만 표시합니다. Icon보다 시각적 비중을 낮출 때 사용합니다. Base·Inverse, Large·Medium·Small."
           },
           {
             "name": "Text",
             "props": {
               "type": "text",
-              "appearance": "subtle",
+              "appearance": "base",
+              "emphasis": "subtle",
               "size": "medium",
               "state": "default",
               "showUnderline": true
             },
-            "desc": "콘텐츠 안의 보조 행동에 사용합니다. 텍스트만 표시하며, 필요하면 Underline이나 아이콘을 추가합니다. Strong·Subtle(Large·Medium), Accent(Medium)."
+            "desc": "콘텐츠 안의 보조 행동에 사용합니다. 텍스트만 표시하며, 필요하면 Underline이나 아이콘을 추가합니다. Base(Emphasis Strong·Subtle, Large·Medium), Accent(Medium)."
           }
         ]
       },
@@ -526,12 +528,60 @@
               "state": "default"
             },
             "desc": "삭제·해지·초기화·탈퇴처럼 되돌릴 수 없는 파괴적 행동에만 사용합니다. 경고 컬러로 위험을 알려 실수로 누르지 않게 합니다. (Square·Round·Icon)"
+          },
+          {
+            "name": "Inverse",
+            "props": {
+              "type": "round",
+              "appearance": "inverse",
+              "size": "large",
+              "state": "default"
+            },
+            "desc": "어두운 바탕 위에 놓는 버튼입니다. 바탕 없이 흰 글자·아이콘으로 표시하며, Round는 연한 회색 테두리를 둡니다. (Round·IconPlain)"
+          },
+          {
+            "name": "Overlay",
+            "props": {
+              "type": "icon",
+              "appearance": "overlay",
+              "size": "xsmall",
+              "state": "default"
+            },
+            "desc": "이미지 위에 올리는 작은 아이콘 버튼입니다. 진한 회색 바탕에 흰 아이콘으로, 이미지 색과 상관없이 보이게 합니다. (Icon · Xsmall 전용)"
+          }
+        ]
+      },
+      {
+        "title": "Emphasis",
+        "lead": "Text 유형의 Base에서 글자 강도를 Strong·Subtle 두 단계로 나눕니다. Text의 Accent와 다른 유형은 Default 하나입니다.",
+        "rows": [
+          {
+            "name": "Strong",
+            "props": {
+              "type": "text",
+              "appearance": "base",
+              "emphasis": "strong",
+              "size": "medium",
+              "state": "default"
+            },
+            "desc": "진한 글자색의 Text 버튼입니다. (Large·Medium)"
+          },
+          {
+            "name": "Subtle",
+            "props": {
+              "type": "text",
+              "appearance": "base",
+              "emphasis": "subtle",
+              "size": "medium",
+              "state": "default"
+            },
+            "desc": "연한 글자색의 Text 버튼입니다. Medium은 기존 Text 버튼과 같습니다. (Large·Medium)"
           }
         ]
       },
       {
         "title": "Size",
-        "lead": "다섯 가지 크기로 구분하며, 타입마다 제공하는 크기가 다릅니다.",
+        "lead": "다섯 가지 크기(Xlarge·Large·Medium·Small·Xsmall)로 구분하며, 타입마다 제공하는 크기가 다릅니다.",
         "rows": [
           {
             "name": "Xlarge",
@@ -574,10 +624,21 @@
             "desc": "테이블·필터·Toolbar처럼 공간 제약이 있는 영역에서 사용합니다. (높이 28)"
           },
           {
+            "name": "Xsmall",
+            "props": {
+              "type": "icon",
+              "appearance": "overlay",
+              "size": "xsmall",
+              "state": "default"
+            },
+            "desc": "이미지 위에 올리는 Icon Overlay 전용 크기입니다. (높이 20, 아이콘 12)"
+          },
+          {
             "name": "Text · Large",
             "props": {
               "type": "text",
-              "appearance": "strong",
+              "appearance": "base",
+              "emphasis": "strong",
               "size": "large",
               "state": "default"
             },
@@ -587,7 +648,8 @@
             "name": "Text · Medium",
             "props": {
               "type": "text",
-              "appearance": "subtle",
+              "appearance": "base",
+              "emphasis": "subtle",
               "size": "medium",
               "state": "default"
             },

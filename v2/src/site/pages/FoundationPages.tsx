@@ -534,7 +534,7 @@ export function TokensPage() {
         <span className="lib-tok-search">
           <SearchField ref={searchRef} size="medium" width="100%" aria-label="토큰 검색" placeholder="토큰 · 값 · 설명 검색 (예: radius)" value={q} onChange={setQ} />
         </span>
-        <Button type="text" appearance="subtle" size="medium" label="초기화" showLeadingIcon leadingIcon="line/retry" disabled={!dirty} onClick={reset} />
+        <Button type="text" appearance="base" emphasis="subtle" size="medium" label="초기화" showLeadingIcon leadingIcon="line/retry" disabled={!dirty} onClick={reset} />
       </div>
       {/* 목록 카드: 윗줄(층 거름 칩 · 개수 · 읽는 법) → 표 → 꼬리 줄 */}
       <section className="lib-tokens lib-tok-list" aria-label="토큰 목록">
