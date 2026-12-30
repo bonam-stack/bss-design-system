@@ -6,7 +6,7 @@ import * as P from '../portal/store';
 import type { Draft, HistoryEntry, Item, Kind, Role } from '../portal/store';
 import { usePortal } from '../portal/ctx';
 import { patterns, usage } from '../data';
-import { docsFor, docsIn, guideRoute, guideSource } from '../guide';
+import { docsFor, docsIn, guideRoute, guideSource, leadText } from '../guide';
 import { AiSummary } from './AiSummary';
 import { FigmaGuidePage, TokenDoc } from './TokenDocs';
 import { UsagePanel } from './UsagePanel';
@@ -769,7 +769,7 @@ function PatternList() {
               .map((d) => (
                 <a key={d.id} className="card" href={`#${guideRoute(d.id)}`}>
                   <b>{d.title}</b>
-                  <span>{d.lead}</span>
+                  <span>{leadText(d.lead)}</span>
                 </a>
               ))}
           </div>

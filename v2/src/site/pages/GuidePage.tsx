@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Head, RuleCode } from '../ui';
-import { guideDoc, guideRoute, guideSource, inline, loadGuideDoc, shownDoc, guideRules } from '../guide';
+import { guideDoc, guideRoute, guideSource, inline, leadText, loadGuideDoc, shownDoc, guideRules } from '../guide';
 import type { Block, GuideDoc, Place } from '../guide';
 import { EXAMPLES } from '../examples';
 
@@ -110,21 +110,16 @@ function BlockView({ b }: { b: Block }): ReactNode {
     case 'when':
       return <When use={b.use} avoid={b.avoid} useTitle={b.use ? b.title : undefined} avoidTitle={b.avoid ? b.title : undefined} />;
     case 'source': {
-      const Ex = EXAMPLES[`${b.page}#${b.anchor}`];
-      return (
-        <>
-          {Ex ? <Ex /> : null}
-          <p className="gx-source">
-          {Ex ? '원본 목업은 원본 가이드에서 확인합니다.' : '예시 화면과 목업은 원본 가이드에서 확인합니다.'}{' '}
-          <a href={`${guideSource.url}pages/${b.page}.html${b.anchor ? `#${b.anchor}` : ''}`} target="_blank" rel="noopener">
-            원본 가이드에서 보기 ↗
-          </a>
-          </p>
-        </>
-      );
+      // 목업 · 예시 화면 절: 포털에 그린 예시가 있으면 그것만, 없으면 절째 뺀다(GuideBody) — 원본 가이드로 보내는 안내 칸은 두지 않는다
+      const Ex = EXAMPLES[exampleKey(b)];
+      return Ex ? <Ex /> : null;
     }
   }
 }
+
+const exampleKey = (b: { page: string; anchor: string }) => `${b.page}#${b.anchor}`;
+/** 그릴 것이 남는 절만 (예시 화면 절인데 포털에 그린 예시가 없으면 뺀다) */
+const shownSections = (d: GuideDoc) => d.sections.filter((s) => s.blocks.some((b) => b.type !== 'source' || EXAMPLES[exampleKey(b)]));
 
 /** 문서 본문 (Overview · 절 · Do/Don't). 문서 페이지와 컴포넌트 페이지 안에서 같이 쓴다 */
 export function GuideBody({ d, level = 2 }: { d: GuideDoc; level?: 2 | 3 }) {
@@ -140,7 +135,7 @@ export function GuideBody({ d, level = 2 }: { d: GuideDoc; level?: 2 | 3 }) {
               <When {...d.when} />
             </>
           ) : null}
-          {d.sections.map((s, i) => (
+          {shownSections(d).map((s, i) => (
             <div key={i}>
               <H>{s.title}</H>
               {s.blocks.map((b, j) => <BlockView key={j} b={b} />)}
@@ -225,7 +220,7 @@ function EmbedDoc({ id }: { id: string }) {
     <details className="gx-embed" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
       <summary>
         <b>{meta.title}</b>
-        {meta.lead ? <span className="muted"> · {meta.lead}</span> : null}
+        {meta.lead ? <span className="muted"> · {leadText(meta.lead)}</span> : null}
       </summary>
       <div className="gx-embed-body">
         {d ? <GuideBody d={d} level={3} /> : <p className="note">불러오는 중…</p>}
