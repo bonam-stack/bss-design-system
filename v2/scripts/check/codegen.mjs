@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build, transform } from 'esbuild';
-import { V2, allow, component, layeredKeys, report } from './lib.mjs';
+import { V2, allow, component, inShard, layeredKeys, report, shard } from './lib.mjs';
 import { compareOnce } from './figma-compare.mjs';
 
 export async function loadCodegen() {
@@ -18,7 +18,7 @@ export async function loadCodegen() {
 const pascal = (k) => k.replace(/(^|-)([a-z])/g, (_, __, x) => x.toUpperCase());
 
 export default async function codegen(site, b) {
-  const r = report('레이어로 만든 코드 (생성 코드 ↔ Figma 원본 픽셀)');
+  const r = report(`레이어로 만든 코드 (생성 코드 ↔ Figma 원본 픽셀)${shard()?.label ?? ''}`);
   const { codeFromFigma } = await loadCodegen();
   // 슬롯 컴포넌트 (저장소에 아직 없는 ContextMenu, Figma 8487:11530에서 읽은 것): 슬롯 → children, 항목 → 작은 컴포넌트
   const cm = codeFromFigma('ContextMenu', JSON.parse(readFileSync(new URL('./fixtures/context-menu.json', import.meta.url), 'utf8')));
@@ -34,7 +34,8 @@ export default async function codegen(site, b) {
   const scratch = await b.newPage();
   await p.goto(site + '#overview');
   await p.waitForTimeout(500);
-  for (const key of layeredKeys()) {
+  for (const [j, key] of layeredKeys().entries()) {
+    if (!inShard(j)) continue;
     const g = codeFromFigma(pascal(key), component(key));
     if (!g) { r.fail(`${key}: 코드를 만들지 못함`); continue; }
     await p.evaluate(([key, code]) => {

@@ -17,6 +17,16 @@ export const layeredKeys = () => componentKeys().filter((k) => component(k).vari
 /** 허용 목록 (이유와 함께 적어 둔 알려진 차이) */
 export const allow = readJson(new URL('./allow.json', import.meta.url));
 
+/** CHECK_SHARD=i/n (1부터): 느린 Figma 비교를 배포 서버 n대에 나눠 돌릴 때 i번째 몫만 (j번째 검사는 j % n번 서버). 없으면 전부 */
+export function shard() {
+  const v = process.env.CHECK_SHARD;
+  if (!v) return null;
+  const m = /^(\d+)\/(\d+)$/.exec(v);
+  if (!m || +m[1] < 1 || +m[1] > +m[2]) throw new Error(`CHECK_SHARD 형식 오류: ${v} (예: 2/8)`);
+  return { i: +m[1] - 1, n: +m[2], label: ` · 나눔 ${m[1]}/${m[2]}` };
+}
+export const inShard = (j) => { const s = shard(); return !s || j % s.n === s.i; };
+
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 /** dist/v2를 띄운다 (빌드가 base './'라 루트에 그대로) */
 export function serve() {

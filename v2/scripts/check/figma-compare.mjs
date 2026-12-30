@@ -1,7 +1,7 @@
 // Figma 비교 (빌드 결과): #compare-<key>에서 React 칸과 Figma 원본 칸을 행마다 픽셀로 비교한다.
 // 기본 상태 + 켜기/끄기 속성을 하나씩 켠 상태. 크기가 1px 넘게 다르거나 다른 픽셀이 30개 넘으면 다른 행.
 import { mkdirSync } from 'node:fs';
-import { allow, component, layeredKeys, report } from './lib.mjs';
+import { allow, component, inShard, layeredKeys, report, shard } from './lib.mjs';
 
 if (process.env.CHECK_SHOTS) mkdirSync(process.env.CHECK_SHOTS, { recursive: true });
 
@@ -71,13 +71,16 @@ export async function compareOnce(p, scratch, site, key, flag) {
 }
 
 export default async function figmaCompare(site, b) {
-  const r = report('Figma 비교 (React ↔ Figma 원본 픽셀)');
+  let j = 0, ran = 0;
+  const r = report(`Figma 비교 (React ↔ Figma 원본 픽셀)${shard()?.label ?? ''}`);
   const p = await b.newPage({ viewport: { width: 2400, height: 2000 } });
   const scratch = await b.newPage();
   for (const key of layeredKeys()) {
     const flags = [null, ...component(key).props.filter((x) => x.type === 'boolean').map((x) => x.name)];
     const ok = allow.figmaCompare[key] || {};
     for (const flag of flags) {
+      if (!inShard(j++)) continue;
+      ran++;
       const bad = await compareOnce(p, scratch, site, key, flag);
       const max = ok[flag ?? '*'] ?? ok['*'] ?? 0;
       if (bad.length > max) r.fail(`${key}${flag ? ` (${flag} 켬)` : ''}: 다른 행 ${bad.length}개 (허용 ${max}) · ${bad.slice(0, 3).join(' · ')}`);
@@ -85,5 +88,6 @@ export default async function figmaCompare(site, b) {
   }
   await p.close();
   await scratch.close();
+  if (shard()) console.log(`  (Figma 비교 ${j}회 중 ${ran}회)`);
   return r.done();
 }

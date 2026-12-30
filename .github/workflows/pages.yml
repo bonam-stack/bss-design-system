@@ -1,5 +1,7 @@
 # main에 올리면 React 사이트를 빌드하고, v2 검사(v2/scripts/check)를 통과하면 GitHub Pages에 배포한다.
 # 저장소 Settings › Pages › Build and deployment › Source를 "GitHub Actions"로 한 번 바꿔 두어야 한다.
+# 검사 중 Figma 비교(픽셀)가 한 대로는 50분 넘게 걸려, 서버 여러 대(figma 묶음)에 나눠 동시에 돌린다(12-30 '빠르게').
+# 검사가 하나라도 실패하면 배포하지 않는 것은 같다: deploy는 build와 figma 모든 조각이 통과해야 시작한다.
 name: Deploy site to GitHub Pages
 
 on:
@@ -27,9 +29,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # v2 검사: 소스 규칙 · 추출 변환기 · 화면 · Figma 비교(픽셀). 하나라도 실패하면 여기서 멈추고 배포하지 않는다
+      # v2 검사: 소스 규칙 · 추출 변환기 · 화면 · 다크 · 동작. Figma 비교(픽셀)는 아래 figma 묶음이 나눠 돌린다
       - run: npx playwright install --with-deps chromium
-      - run: node v2/scripts/check/run.mjs
+      - run: node v2/scripts/check/run.mjs --part=main
         env:
           CHECK_SHOTS: check-shots
       - if: failure()
@@ -43,8 +45,35 @@ jobs:
         with:
           path: dist
 
+  # Figma 비교 · 생성 코드 비교를 10대에 나눠 동시에 (CHECK_SHARD=i/10: j번째 비교는 j % 10번 서버)
+  figma:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:v2
+      - run: npx playwright install --with-deps chromium
+      - run: node v2/scripts/check/run.mjs --part=figma
+        env:
+          CHECK_SHARD: ${{ matrix.shard }}/10
+          CHECK_SHOTS: check-shots
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-shots-figma-${{ matrix.shard }}
+          path: check-shots
+          if-no-files-found: ignore
+
   deploy:
-    needs: build
+    needs: [build, figma]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
