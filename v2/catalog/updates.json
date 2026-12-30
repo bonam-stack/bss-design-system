@@ -1579,6 +1579,12 @@
       "flag": "updated",
       "at": "2026-12-29",
       "note": "디스크립션: 기능 · 정책이 없는 디자인 부품(Scrollbar (Optional))은 번호에서 빼고 남은 부품만 차례로 번호를 매김(디스크립션 = 기능 · 정책, 12-29) · 그 부품의 Anatomy 번호는 디스크립션으로 가지 않음"
+    },
+    {
+      "code": "icons",
+      "flag": "updated",
+      "at": "2026-12-30",
+      "note": "Figma ❖ Icon Resource 기준으로 갱신: 새 아이콘 24개(Outlined 15 · Filled 2 · Colored 7 — AddCircle · Lock · SortAscending · SortDescending · Image · Folder · Document · Collapse · ExpandAll · CollapseAll · FullscreenPlus · WindowRestore · Preview · Keyboard · Simulator · DragHandleVertical · DragHandleHorizontal · AI · LoadingGray · LoadingBlue · FilePdf · FileJpg · FileAdd 등), 묶음을 Figma대로(Outlined에 Selection · Sort & Order · File · View & Window · Canvas · Device, Colored에 File 추가 · 아이콘 15개 묶음 옮김), 기존 33개 SVG를 Figma 현재 내보내기로 다시 받음(모양 같음) · 89개 → 113개"
     }
   ]
 }
