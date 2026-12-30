@@ -3,11 +3,11 @@
 // 미리보기 쪽 도우미는 내보내지 않아 필요한 것만 옮겨 왔다(번호 배지 N · Pin은 동작 예시에 쓰지 않는다).
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode, RefObject } from 'react';
-import { Accordion, Badge, Button, Callout, Checkbox, Dialog, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Breadcrumb, Button, Callout, Checkbox, Dialog, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
 import { DatePicker, Select } from '../pick';
 import type { CalloutProps, CheckboxSelection } from '../../../ds';
 import type { DateFieldValue } from '../../../ds/components/DateField';
-import { Bar, Card, Grow, Row, Stack, Text } from '../kit';
+import { Bar, Card, Grow, Row, Slot, Stack, Text } from '../kit';
 import { afterOpen, Try } from './kit';
 
 // ---------- 공통 도우미 (previews/area.tsx에서 옮김) ----------
@@ -1825,6 +1825,98 @@ function CalloutDemo() {
 
 // =====================================================================
 
+// ---------- page_title: 페이지 타이틀 (제목 문구를 바꿔 보며 스펙 규칙에 맞는지 바로 확인) ----------
+// 스펙: 상태 하나 · 변형 없음 · 제목 텍스트(h1) 하나뿐. 바꿀 수 있는 것은 제목 문구라서, 문구를 넣어 보고 디스크립션 1-1의 규칙에 걸리는지 보여 준다.
+// 규칙 문장은 디스크립션(catalog/sb-descriptions/area.json page_title 1-1) 원문을 그대로 옮겼다. 판정은 예시용으로 겉모양(글자)만 본다.
+const PT_EXAMPLES = ['고객 상세', '요금제 변경', '고객정보 관리', '고객 정보를 조회합니다.', '고객 상세 (해지 고객 포함)', '고객의 가입 이력과 요금 납부 현황, 부가서비스 사용 내역을 한 화면에서 함께 조회하는 통합 상세 화면'];
+
+function PageTitleDemo() {
+  const [title, setTitle] = useState('고객 상세');
+  const h1 = useRef<HTMLHeadingElement>(null);
+  const [lines, setLines] = useState(1);
+  // 제목이 몇 줄로 그려졌는지: 글자 줄 상자의 서로 다른 윗선 수 (폭이 바뀌어도 다시 잰다)
+  useEffect(() => {
+    const el = h1.current;
+    if (!el) return;
+    const count = () => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const tops = new Set([...r.getClientRects()].filter((b) => b.width > 0).map((b) => Math.round(b.top)));
+      setLines(Math.max(1, tops.size));
+    };
+    count();
+    const ro = new ResizeObserver(count);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [title]);
+  const t = title.trim();
+  const rules: { ok: boolean; rule: string; why: string }[] = [
+    { ok: t.length > 0, rule: '화면의 최상위 제목(h1)으로 화면당 한 번만 노출한다.', why: '제목이 비어 있습니다.' },
+    { ok: lines <= 1, rule: '제목 → 왼쪽 정렬, 1행으로 노출 · 줄바꿈이 필요한 긴 설명 → 이 영역에 넣지 않는다.', why: `제목이 ${lines}줄로 넘어갑니다.` },
+    { ok: !/[.?!。]/.test(t) && !/(니다|세요|해요|어요|아요)$/.test(t), rule: '문장형 설명, 마침표, 부가 설명은 넣지 않는다.', why: '문장형이거나 마침표가 있습니다.' },
+    { ok: !/[()[\]]/.test(t), rule: '제목 문구 → 화면 이름을 나타내는 짧은 명사형으로 적용', why: '괄호로 덧붙인 부가 설명이 있습니다.' },
+    { ok: !/관리$/.test(t), rule: "모호하거나 왜곡된 명칭('~관리', 중간 과정 업무를 전체 명칭으로 쓰는 경우) → 적용하지 않는다.", why: "'~관리'로 끝나는 모호한 명칭입니다." },
+  ];
+  const bad = rules.filter((r) => !r.ok).length;
+  return (
+    <Stack gap={16}>
+      {/* 예시 설정 (블록 밖): 제목 문구 입력 · 예시 문구 */}
+      <Stack gap={8}>
+        <Row gap={8}>
+          <Text size={12} tone="muted" style={{ flexShrink: 0 }}>
+            제목 문구
+          </Text>
+          <TextField size="small" aria-label="제목 문구" placeholder="화면 이름을 입력하세요" value={title} onChange={setTitle} width={w(10)} />
+        </Row>
+        <Row gap={6} wrap style={{ rowGap: tok('space-6') }}>
+          <Text size={12} tone="muted" style={{ flexShrink: 0 }}>
+            예시
+          </Text>
+          {PT_EXAMPLES.map((x) => (
+            <Button key={x} type="square" appearance="secondary" size="small" label={x.length > 18 ? `${x.slice(0, 16)}…` : x} aria-label={x} aria-pressed={title === x} onClick={() => setTitle(x)} />
+          ))}
+        </Row>
+      </Stack>
+      {/* 화면: 콘텍스트 바(브레드크럼 마지막 = 제목) → 페이지 타이틀 → 페이지 컨텐트 */}
+      <Card pad={24} style={{ display: 'flex', flexDirection: 'column' }}>
+        <div style={{ paddingBottom: tok('space-20') }}>
+          <Bar top={false} bottom pad={10} style={{ paddingLeft: 0, paddingRight: 0, paddingTop: 0 }}>
+            <Breadcrumb items={[{ label: 'Home', href: '#' }, { label: '고객', href: '#' }, { label: t || '(제목 없음)' }]} />
+          </Bar>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: tok('space-8'), padding: `${tok('space-6')} 0 ${tok('space-16')}` }}>
+          <h1 ref={h1} style={{ margin: 0, minWidth: 0, overflowWrap: 'anywhere', font: tok('font-heading-24-700'), letterSpacing: tok('font-heading-24-700-letter-spacing'), color: tok('color-fg-neutral-strong-default') }}>
+            {t}
+          </h1>
+        </div>
+        <Slot h="large">페이지 컨텐트</Slot>
+      </Card>
+      {/* 규칙 확인: 디스크립션 1-1 원문 · 지금 문구가 맞는지 */}
+      <Stack gap={8}>
+        <Text size={14} weight={600} tone={bad ? 'danger' : 'strong'}>
+          {bad ? `규칙에 맞지 않는 곳 ${bad}개` : '규칙에 모두 맞습니다'}
+        </Text>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: tok('space-6') }}>
+          {rules.map((r) => (
+            <li key={r.rule} style={{ display: 'flex', alignItems: 'flex-start', gap: tok('space-8') }}>
+              <span style={{ display: 'inline-flex', flexShrink: 0, paddingTop: tok('space-2'), color: tok(r.ok ? 'color-fg-success-strongest' : 'color-fg-danger-strong') }}>
+                <Icon name={r.ok ? 'line/check' : 'line/close'} size={tok('size-16')} />
+              </span>
+              <Text size={14} tone={r.ok ? 'muted' : 'strong'}>
+                {r.rule}
+                {r.ok ? <span className="sr"> 맞음</span> : <Text size={14} tone="danger" style={{ display: 'block' }}>{r.why}</Text>}
+              </Text>
+            </li>
+          ))}
+        </ul>
+        <Text size={12} tone="muted">
+          제목 → 콘텍스트 바 브레드크럼의 마지막 항목과 동일한 명칭을 적용한다. (AI 판단) — 위 브레드크럼 마지막 항목이 제목을 따라 바뀝니다.
+        </Text>
+      </Stack>
+    </Stack>
+  );
+}
+
 export const area: Record<string, FC> = {
   detail_info: () => (
     <Try hint="‘더보기’를 눌러 상세 영역을 펼치고 ‘접기’로 접어 보세요. 위에서 다른 고객을 조회하면 값이 갱신되고, 긴 값에 마우스를 올리면 전체 값이 보입니다.">
@@ -1854,6 +1946,11 @@ export const area: Record<string, FC> = {
   layout_form_stack: () => (
     <Try hint="기본 조합: [송신]하면 아래 결과 위치로 스크롤됩니다. 그룹 조합: 스크롤해도 그룹 바로가기(위)와 제출 바(아래)가 고정되고, ‘미충족 n건’을 누르면 제출 전 확인으로 이동합니다.">
       <FormStackDemo />
+    </Try>
+  ),
+  page_title: () => (
+    <Try hint="제목 문구를 입력하거나 예시를 눌러 보세요. 브레드크럼 마지막 항목이 함께 바뀌고, 아래에서 디스크립션 규칙(한 줄 · 마침표 · 부가 설명 · '~관리' 같은 모호한 명칭)에 맞는지 바로 확인됩니다.">
+      <PageTitleDemo />
     </Try>
   ),
   page_callout: () => (
