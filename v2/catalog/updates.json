@@ -60,7 +60,7 @@
       "code": "sbp-node_control_bar",
       "flag": "updated",
       "at": "2027-01-02",
-      "note": "Figma 새 마스터 [#TB-ps-canvasControlBar] 반영: [전체보기] · [처리중] 모드 버튼 · 단계 표시(Steps 8단계) · 진행 수 · 배율(NumberField) · [100%], showMode · showZoom. 업무 이름 · 배율 목록 · 손 도구는 마스터에서 빠져 뺌. 상태 그림 4개 · 직접 해보기 · 스펙 · 디스크립션 · 마스터 갱신"
+      "note": "Figma 새 마스터 [#TB-ps-canvasControlBar] 반영: [전체보기] · [처리중] 모드 버튼 · 단계 표시(Steps 8단계) · 진행 수 · 배율(NumberField) · [100%], showMode · showZoom. 업무 이름 · 배율 목록 · 손 도구는 마스터에서 빠져 뺌. 상태 그림 4개 · 직접 해보기 · 스펙 · 디스크립션 · 마스터 갱신 · 레이어 ID를 마스터 컴포넌트 ID #TB-ps-canvasControlBar로(목록 줄 이름 #b-ps-hud · 제목 글 #b-ps-canvasControlBar 대신, 01-02 사용자)"
     },
     {
       "code": "sbp-node_action_bar",
@@ -408,7 +408,7 @@
       "code": "b-hud",
       "flag": "updated",
       "at": "2027-01-02",
-      "note": "미리보기를 Figma 새 컨트롤 바 마스터([#TB-ps-canvasControlBar])로 갱신"
+      "note": "미리보기를 Figma 새 컨트롤 바 마스터([#TB-ps-canvasControlBar])로 갱신 · 레이어 ID를 마스터 컴포넌트 ID #TB-ps-canvasControlBar로(목록 줄 이름 #b-ps-hud · 제목 글 #b-ps-canvasControlBar 대신, 01-02 사용자)"
     },
     {
       "code": "b-actionbar",

@@ -1,5 +1,5 @@
 // 노드형 화면 부품: 노드 · 컨트롤 바 · 액션바 · 범례 · 서랍형 위젯 · 캔버스 (상태 그림 previews/node.tsx와 동작 예시 demos/node.tsx가 같이 쓴다).
-// 값은 Figma Block List 마스터(#b-ps-node · #b-ps-canvasControlBar · #b-ps-actionBar · #b-ps-legend · #b-ps-custWidget · #b-ps-canvas)의 크기 · 여백 · 둥글기를 DS 토큰으로 옮긴 것이다.
+// 값은 Figma Block List 마스터(#b-ps-node · #TB-ps-canvasControlBar · #b-ps-actionBar · #b-ps-legend · #b-ps-custWidget · #b-ps-canvas)의 크기 · 여백 · 둥글기를 DS 토큰으로 옮긴 것이다.
 // 버튼 · 단계 표시 · 배율 · 선택은 DS 컴포넌트를 그대로 쓴다.
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
@@ -87,7 +87,7 @@ export interface ControlBarProps {
   k?: string;
 }
 /**
- * 컨트롤 바 (#b-ps-canvasControlBar · 마스터 [#TB-ps-canvasControlBar]): 613×46 알약(둥글기 full · 흰 바탕 · neutral muted 테두리 · 그림자), 한 줄 간격 12 · 여백 8 · 12.
+ * 컨트롤 바 (#TB-ps-canvasControlBar · 목록 줄 이름 #b-ps-hud · 제목 글 #b-ps-canvasControlBar): 613×46 알약(둥글기 full · 흰 바탕 · neutral muted 테두리 · 그림자), 한 줄 간격 12 · 여백 8 · 12.
  * 왼쪽부터 모드 [전체보기] · [처리중](DS Button square · base · small, 지금 모드는 pressed) → 단계 표시(DS Steps, 번호 원만 간격 8 · Figma TC-StepperH) → 진행 수 '3/8'
  * → 세로 구분선(DS Divider) → 배율(DS NumberField small, − 100% +) · [100%](DS Button small). mode · zoom은 넘기면 그대로 쓰고, 비우면 안에서 들고 있는다.
  */

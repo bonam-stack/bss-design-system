@@ -57,7 +57,7 @@ export default function sbcheck() {
   else if (JSON.stringify(readJson(V2 + KEYS_OUT)) !== JSON.stringify(buildSbKeys())) r.fail(`${KEYS_OUT}이 원문과 다름 — v2 폴더에서 node scripts/build_sb_keys.mjs 로 다시 만들기`);
 
   // 레이어 ID: Figma BSS Block List 표기 그대로 (#b-ps- PC 블록 · #b-ms- 모바일 블록 · #TB-ps- …). 목록 줄 제목 글과 ID(레이어 이름)가 다르면 ID를 따른다
-  // (01-02 사용자 '목록 말고 id기준으로' — 페이지 CTA #b-ps-PageCTA). 블록 이름이 이 규칙으로 정해지므로
+  // (01-02 사용자 '목록 말고 id기준으로' — 페이지 CTA #b-ps-PageCTA, 캔버스 컨트롤 바 #TB-ps-canvasControlBar). 블록 이름이 이 규칙으로 정해지므로
   // 바꾸거나 새로 짓지 않는다 — 12-22 사용자. Figma에 ID가 없는 블록은 비워 둔다. 마스터 파일(sb-masters/*.json)은 설정에서 만든 그대로여야 한다
   const cfg = readJson(V2 + 'catalog/sb-masters.config.json').masters;
   const seen = new Map();
