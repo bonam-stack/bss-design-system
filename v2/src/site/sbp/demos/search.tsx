@@ -31,7 +31,8 @@ const Reset = ({ onClick }: { onClick: () => void }) => <Button type="text" appe
 const Query = ({ onClick }: { onClick: () => void }) => <Button appearance="primary" size="medium" label="조회" onClick={onClick} />;
 const Detail = ({ onClick }: { onClick: () => void }) => <Button appearance="base" size="medium" label="상세조회" onClick={onClick} />;
 const PanelOpen = ({ onClick }: { onClick: () => void }) => <Button type="icon" appearance="base" size="medium" icon="line/side-panel" label="검색 패널 열기" onClick={onClick} />;
-const ClearAll = ({ onClick }: { onClick: () => void }) => <Button type="text" appearance="base" label="전체 해제" showUnderline onClick={onClick} />;
+/** 전체 해제: text · base · fixed + 앞 아이콘 retry, 밑줄 없음 (Figma [#b-ps-action] v2.6) */
+const ClearAll = ({ onClick }: { onClick: () => void }) => <Button type="text" appearance="base" label="전체 해제" showLeadingIcon leadingIcon="line/retry" onClick={onClick} />;
 
 /** 액션 영역 (초기화 → 다음 버튼, gap-x-4). 컨트롤 한 줄 높이 안에서 세로 가운데, 오른쪽 끝 */
 const Actions = ({ onReset, last, style }: { onReset: () => void; last: ReactNode; style?: CSSProperties }) => (

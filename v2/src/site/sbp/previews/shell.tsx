@@ -303,21 +303,25 @@ const Item = ({ k, v }: { k: string; v: string }) => (
     </Text>
   </Row>
 );
-/** 상세정보 (여백 16 · 둥글기 12): 요약 줄 + 오른쪽 끝 토글(tk) → 펼치면 옅은 바탕 4열, 열 사이 세로 구분선 */
+/** 상세정보 토글 (Figma [#b-ps-detail] v2.6: Button text · base · fixed + 뒤 아이콘 chevron, 닫힘 '열기' · 열림 '접기') */
+export const InfoToggle = ({ open, onToggle }: { open: boolean; onToggle?: () => void }) => (
+  <Button type="text" appearance="base" label={open ? '접기' : '열기'} showTrailingIcon trailingIcon={open ? 'line/chevron-up' : 'line/chevron-down'} aria-expanded={open} onClick={onToggle} style={{ flexShrink: 0 }} />
+);
+/** 상세정보 (Figma [#b-ps-detail] v2.6, 여백 16 · 둥글기 12): 요약 줄 + 오른쪽 끝 토글(tk) → 펼치면 옅은 바탕(여백 16 · 20, 둥글기 8)에 열마다 값 2개(사이 8), 열 사이 세로 구분선 */
 export const Info = ({ open, summary, detail, n = off, tk = '', onToggle }: { open: boolean; summary: [string, string][]; detail: [string, string][][]; n?: Nf; tk?: string; onToggle?: () => void }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: tok('space-16'), padding: tok('space-16'), border: line, borderRadius: tok('radius-12'), background: tok('color-bg-base'), minWidth: 0 }}>
     <Row gap={32} wrap style={{ padding: `${tok('space-4')} ${tok('space-6')}`, rowGap: tok('space-12') }}>
       {summary.map(([k, v]) => (
         <Item key={k} k={k} v={v} />
       ))}
-      <span style={{ marginLeft: 'auto', display: 'flex' }}>{n(tk, <Accordion type="text" size="fixed" title={open ? '접기' : '더보기'} listState={open ? 'expanded' : 'collapsed'} onListStateChange={onToggle} style={{ flexShrink: 0 }} />)}</span>
+      <span style={{ marginLeft: 'auto', display: 'flex' }}>{n(tk, <InfoToggle open={open} onToggle={onToggle} />)}</span>
     </Row>
     {open ? (
       <div style={{ display: 'flex', alignItems: 'stretch', gap: tok('space-20'), padding: `${tok('space-16')} ${tok('space-20')}`, borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint'), minWidth: 0 }}>
         {detail.map((col, i) => (
           <Fragment key={i}>
             {i ? <Divider direction="vertical" length="auto" style={{ alignSelf: 'stretch' }} /> : null}
-            <Stack gap={12} align="flex-start" style={{ flex: '1 1 0' }}>
+            <Stack gap={8} align="flex-start" style={{ flex: '1 1 0' }}>
               {col.map(([k, v]) => (
                 <Item key={k} k={k} v={v} />
               ))}
@@ -335,6 +339,8 @@ export const DETAIL: [string, string][][] = [
   [['납부방법', '자동이체'], ['월 청구액', '59,000원']],
   [['담당자', '김상담'], ['처리건수', '22건']],
 ];
+/** 상세페이지 견본의 상세정보: 요약 3쌍 + 3열 × 2행 (Figma [#b-ps-detailPage] 안 [#b-ps-detail]) */
+export const DETAIL3: [string, string][][] = DETAIL.slice(0, 3);
 
 export type Ev = [no: string, item: string, kind: string, store: string, by: string, at: string, st: string];
 const ITEMS = ['요금제 변경', '부가서비스', '기기변경', '명의변경', '청구지 변경', '일시정지'];
@@ -546,6 +552,21 @@ export const RecordTitle = ({ n = off, title = '홍길동', phone = '010-1234-56
     <Row gap={8} style={{ marginLeft: 'auto' }}>
       {n('1-2-1', <Select size="medium" importance="none" aria-label="계약 차수" options={['3차 계약', '2차 계약', '1차 계약']} defaultValue="3차 계약" width={w(3.5)} minWidth={0} />)}
       {n('1-2-2', <Button appearance="primary" size="medium" label="변경 이력" onClick={onHistory} />)}
+    </Row>
+  </Row>
+);
+
+/** 페이지 CTA (Figma [#b-ps-detailPage] 맨 아래 [#b-ps-footerAction] · FooterAction, 여백 16 · 32, 사이 40): 왼쪽 안내 문구, 오른쪽 끝 [취소] · [저장].
+ *  저장 범위가 페이지 전체일 때만 본문 맨 아래에 고정한다. Figma는 글자 · 버튼 자리(text · Button · Button)만 있어 문구 · 버튼은 전제로 그린다(TBD) */
+export const PAGE_CTA_MSG = '저장하면 이 화면의 변경 내용이 모두 함께 반영됩니다.';
+export const PageCta = ({ n = off, onCancel, onSave }: { n?: Nf; onCancel?: () => void; onSave?: () => void }) => (
+  <Row gap={40} wrap style={{ padding: `${tok('space-16')} ${tok('space-32')}`, border: line, borderRadius: tok('radius-12'), background: tok('color-bg-base'), rowGap: tok('space-12') }}>
+    <Text size={14} weight={500}>
+      {PAGE_CTA_MSG}
+    </Text>
+    <Row gap={8} style={{ marginLeft: 'auto' }}>
+      {n('1-5-1', <Button appearance="secondary" size="xlarge" label="취소" onClick={onCancel} />)}
+      {n('1-5-2', <Button appearance="primary" size="xlarge" label="저장" onClick={onSave} />)}
     </Row>
   </Row>
 );
@@ -943,16 +964,17 @@ export const shell: Record<string, FC> = {
       <Page wide={n !== off}>
         {area(n, '1-1', <ContextBar n={n} />, { paddingTop: tok('space-14') })}
         {area(n, '1-2', <RecordTitle n={n} />, { paddingTop: tok('space-14') })}
-        {area(n, '1-3', <Info open={open} summary={[['고객명', '홍길동'], ['생년월일', '1988.**.**'], ['요금제', '5G 프리미엄']]} detail={DETAIL} n={n} tk="1-3-1" />)}
+        {area(n, '1-3', <Info open={open} summary={[['고객명', '홍길동'], ['생년월일', '1988.**.**'], ['요금제', '5G 프리미엄']]} detail={DETAIL3} n={n} tk="1-3-1" />)}
         {area(n, '1-4', <Content n={n} k="1-4" search={!body} rows={EVENTS.filter((r) => r[3] === '강남점').slice(0, 5)} total={22} selected={[1]} applied={body ? [] : undefined} body={body} />)}
+        {area(n, '1-5', <PageCta n={n} />)}
       </Page>
     );
     return (
       <States
         all
-        note="목록에서 고른 레코드로 본문을 통째로 바꾼 화면. GNB와 사이드 내비게이션 바는 그대로 두고, [뒤로]나 Esc로 돌아가면 목록의 조회조건 · 스크롤 위치 · 페이지를 유지한다."
+        note="목록에서 고른 레코드로 본문을 통째로 바꾼 화면. GNB와 사이드 내비게이션 바는 그대로 두고, [뒤로]나 Esc로 돌아가면 목록의 조회조건 · 스크롤 위치 · 페이지를 유지한다. 저장 범위가 페이지 전체이면 맨 아래에 페이지 CTA를 하나 고정한다."
         items={[
-          ['1. 기본 · 상세정보 펼침 — 콘텍스트 바 [뒤로] → 레코드 타이틀 → 상세정보 → 컨텐트', page(undefined, mk(true))],
+          ['1. 기본 · 상세정보 펼침 — 콘텍스트 바 [뒤로] → 레코드 타이틀 → 상세정보 → 컨텐트 → 페이지 CTA (Figma 견본, CTA 문구 · 버튼 TBD)', page(undefined, mk(true))],
           [
             '2. 불러오는 중 · 레코드명은 목록에서 넘겨받아 먼저 노출, 나머지는 스켈레톤 (Figma에 없음)',
             <Page>
@@ -962,6 +984,7 @@ export const shell: Record<string, FC> = {
                 <Skeleton width="60%" height={tok('size-20')} />
               </div>
               <Content search={false} applied={[]} rows={[]} total={0} body={<LoadingRows />} />
+              <PageCta />
             </Page>,
           ],
           ['3. 결과 없음 · 표 자리에 안내 (Figma에 없음, 문구 TBD)', page(<Empty icon="line/search" title="처리 이력이 없습니다." desc="이 회선에 등록된 처리 이력이 없습니다." />, off, false)],

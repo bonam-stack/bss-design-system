@@ -11,6 +11,8 @@
   "DataItem",
   "DateField",
   "FilterChip",
+  "FooterAction",
+  "Icon/Colored/Error",
   "Icon/Filled/Info",
   "Icon/Line/Calendar",
   "Icon/Line/ChevronDown",
@@ -20,12 +22,11 @@
   "Icon/Line/Close",
   "Icon/Line/Download",
   "Icon/Line/Maximize",
+  "Icon/Line/Retry",
   "Icon/Line/Search",
   "Icon/Line/SidePanel",
   "IconSlot",
   "P-Count",
-  "P-btn-detail",
-  "P-btn_전체 해제",
   "P-multi-selectChip",
   "P-radiobutton-group",
   "Radio",
@@ -37,6 +38,7 @@
   "[#b-ps-action]",
   "[#b-ps-contextBar]",
   "[#b-ps-detail]",
+  "[#b-ps-footerAction]",
   "[#b-ps-guide]",
   "[#b-ps-statusBar]",
   "[#b-ps-utility]",
@@ -46,7 +48,6 @@
   "_Item/Pagination/Control",
   "_Item/Pagination/Page",
   "_Item/TextField/InputText",
-  "btn_접기",
   "table-basic",
   "table-cell"
  ],
@@ -59,7 +60,7 @@
    },
    "size": [
     1418,
-    1144
+    1230
    ]
   }
  ]

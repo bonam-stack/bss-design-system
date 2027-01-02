@@ -1,0 +1,41 @@
+{
+ "key": "form_input_stack",
+ "name": "form_input_stack",
+ "layerId": null,
+ "isMaster": false,
+ "uses": [
+  "Button",
+  "Icon/Line/ChevronDown",
+  "Icon/Line/Delete",
+  "Icon/Line/Plus",
+  "IconSlot",
+  "Label",
+  "P-Input-field",
+  "Select",
+  "TextField",
+  "_Item/TextField/InputText"
+ ],
+ "props": [],
+ "variants": [
+  {
+   "nodeId": "127065:198708",
+   "props": {
+    "보기": "입력 스택"
+   },
+   "size": [
+    433,
+    203
+   ]
+  },
+  {
+   "nodeId": "127065:198808",
+   "props": {
+    "보기": "입력 테이블"
+   },
+   "size": [
+    433,
+    175
+   ]
+  }
+ ]
+}

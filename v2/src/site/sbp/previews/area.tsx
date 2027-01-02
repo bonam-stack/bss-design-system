@@ -5,7 +5,7 @@
 // 컴포넌트 상자 왼쪽 위에 바로 동작 요소가 오거나 촘촘한 세로 목록(내비게이션 항목)이면 Out(왼쪽 바깥으로 내민 번호 상자)으로 배지가 겹치거나 글자를 가리지 않게 한다.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Badge, Breadcrumb, Button, Callout, Divider, Icon, LookupField, Pagination, RemoveChip, SearchField, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Breadcrumb, Button, Callout, Divider, FilterChip, Icon, LookupField, Pagination, RemoveChip, SearchField, Tabs, TextField, tok } from '../../../ds';
 import { DatePicker, Select } from '../pick';
 import type { CalloutProps } from '../../../ds';
 import { Bar, Card, DataGrid, Grow, Mock, N, Row, Slot, Stack, Text } from '../kit';
@@ -187,6 +187,7 @@ const SUMMARY = [
   ['코드', '0000-0000'],
   ['등록일', '0000.00.00'],
 ];
+/** 상세 영역 예시: SB 원문 전제(4열 2행 · 구분/등록일 … 담당자/건수) 그대로. 마스터의 상세 영역은 슬롯(Data group detail)이라 견본 3열은 내용 예시일 뿐 열 수 규칙이 아니다 */
 const DETAIL = [
   [['구분', '옵션 1'], ['등록일', '0000.00.00']],
   [['등급', '옵션 2'], ['변경일시', '0000.00.00 00:00:00']],
@@ -194,30 +195,50 @@ const DETAIL = [
   [['담당자', '홍길동'], ['건수', '000']],
 ];
 
-/** 상세정보 모듈: 외곽선 · 모서리 12 · 바탕 없음. 요약(1-1 쌍 그룹) + 바로 뒤 토글(1-2) → 펼침이면 상세 영역(1-3, 옅은 바탕 · 4열 · 열 사이 세로 구분선) */
+/** 레이블-값 쌍 (Figma DataItem: 레이블 14/400 · 값 14/600, 사이 12). 값이 길면 말줄임 + 툴팁 */
+const DataPair = ({ k, v }: { k: string; v: string }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: tok('space-12'), minWidth: 0, maxWidth: '100%' }}>
+    <Text size={14} tone="muted" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+      {k}
+    </Text>
+    <span title={v} style={{ display: 'flex', minWidth: 0 }}>
+      <Text size={14} weight={600} style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        {v || '-'}
+      </Text>
+    </span>
+  </div>
+);
+
+/**
+ * 상세정보 모듈 (Figma 마스터 [#b-ps-detail] v2.6): 외곽선 · 모서리 12 · 바탕 없음 · 안쪽 여백 16, 요약과 상세 사이 16.
+ * 요약 줄(위아래 4 · 왼쪽 6) = 쌍 그룹(1-1, 쌍 사이 32) + 줄 오른쪽 끝 토글(1-2, Button text · base · fixed + 뒤 아이콘 chevron, 닫힘 '열기' · 열림 '접기')
+ * → 펼침이면 상세 영역(1-3, 옅은 바탕 · 모서리 8 · 여백 16 · 20, 열마다 쌍 2개(사이 8) · 열 사이 세로 구분선). 마스터의 타이틀(showTitle)은 SB 원문에 없어 끈다
+ */
 const InfoModule = ({ open, n }: { open: boolean; n: Nf }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: tok('space-24'), padding: `${tok('space-24')} ${tok('space-20')} ${tok('space-16')}`, border: line, borderRadius: tok('radius-12'), minWidth: 0 }}>
-    <Row gap={24} wrap style={{ rowGap: tok('space-12') }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: tok('space-16'), padding: tok('space-16'), border: line, borderRadius: tok('radius-12'), minWidth: 0 }}>
+    <Row gap={16} wrap style={{ padding: `${tok('space-4')} 0 ${tok('space-4')} ${tok('space-6')}`, rowGap: tok('space-12') }}>
       {n(
         '1-1',
-        <Row gap={24} wrap style={{ rowGap: tok('space-12') }}>
+        <Row gap={32} wrap style={{ rowGap: tok('space-12') }}>
           {SUMMARY.map(([k, v]) => (
-            <Pair key={k} k={k} v={v} />
+            <DataPair key={k} k={k} v={v} />
           ))}
         </Row>,
       )}
-      {n('1-2', <Accordion type="text" size="fixed" title={open ? '접기' : '더보기'} listState={open ? 'expanded' : 'collapsed'} style={{ flexShrink: 0 }} />)}
+      <span style={{ marginLeft: 'auto', display: 'flex' }}>
+        {n('1-2', <Button type="text" appearance="base" label={open ? '접기' : '열기'} showTrailingIcon trailingIcon={open ? 'line/chevron-up' : 'line/chevron-down'} aria-expanded={open} style={{ flexShrink: 0 }} />)}
+      </span>
     </Row>
     {open
       ? n(
           '1-3',
-          <div style={{ display: 'flex', alignItems: 'stretch', gap: tok('space-20'), padding: tok('space-16'), borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint'), minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'stretch', gap: tok('space-20'), padding: `${tok('space-16')} ${tok('space-20')}`, borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint'), minWidth: 0 }}>
             {DETAIL.map((col, i) => (
               <Fragment key={i}>
                 {i ? <Divider direction="vertical" length="auto" style={{ alignSelf: 'stretch' }} /> : null}
-                <Stack gap={12} align="flex-start" style={{ flex: '1 1 0' }}>
+                <Stack gap={8} align="flex-start" style={{ flex: '1 1 0' }}>
                   {col.map(([k, v]) => (
-                    <Pair key={k} k={k} v={v} />
+                    <DataPair key={k} k={k} v={v} />
                   ))}
                 </Stack>
               </Fragment>
@@ -465,25 +486,85 @@ function StepNav({ n, name, sub, status, last }: { n: number; name: string; sub:
   );
 }
 
-/** 컨텐트 쪽 표 (table_basic 자리). cols: 열 번호(왼쪽부터, 비우면 번호 없음) */
-const SplitTable = ({ edit, cols = [] }: { edit?: boolean; cols?: string[] }) => (
-  <Pin marks={cols.map((n, i) => ({ n, sel: gridCol(i + 1), mode: 'col' as const }))}>
-    <DataGrid
-      cols={[{ label: '상품명', sort: true }, { label: '월정액', align: 'right', sort: true }, { label: '상태', sort: true, w: `calc(${tok('size-40')} * 2.25)` }, { label: '등록일', sort: true, w: `calc(${tok('size-40')} * 3)` }]}
-      rows={[
-        ['5G 프리미엄', '#59,000', '운영중', '2026.08.21'],
-        ['5G 스탠다드', '#45,000', '운영중', '2026.08.14'],
-        ['5G 슬림', '#33,000', '대기', '2026.08.02'],
-      ]}
-      active={edit ? { 0: 'edit' } : undefined}
-    />
-  </Pin>
+/** 컨텐트 쪽 표 (table_basic 자리). cols: 열 번호(왼쪽부터, 비우면 번호 없음) · narrow: 상세 패널을 함께 둘 때 등록일 열을 빼고(패널로 옮김) 첫 행을 고른 상태 */
+const SplitTable = ({ edit, cols = [], narrow }: { edit?: boolean; cols?: string[]; narrow?: boolean }) => {
+  const all = [{ label: '상품명', sort: true }, { label: '월정액', align: 'right' as const, sort: true }, { label: '상태', sort: true, w: `calc(${tok('size-40')} * 2.25)` }, { label: '등록일', sort: true, w: `calc(${tok('size-40')} * 3)` }];
+  const rows = [
+    ['5G 프리미엄', '#59,000', '운영중', '2026.08.21'],
+    ['5G 스탠다드', '#45,000', '운영중', '2026.08.14'],
+    ['5G 슬림', '#33,000', '대기', '2026.08.02'],
+  ];
+  return (
+    <Pin marks={cols.map((n, i) => ({ n, sel: gridCol(i + 1), mode: 'col' as const }))}>
+      <DataGrid cols={narrow ? all.slice(0, 3) : all} rows={narrow ? rows.map((r) => r.slice(0, 3)) : rows} selected={narrow ? [0] : undefined} active={edit ? { 0: 'edit' } : undefined} />
+    </Pin>
+  );
+};
+
+/**
+ * 상세 패널 (Figma 분할블록 List의 <탭> · <다단 탭> 견본 오른쪽 P-Detail Panel 400 × 738, 속성 1=조회후). SB 원문(layout_form_split)에는 없는 영역이라 번호를 붙이지 않는다.
+ * 위 Title Area(높이 60, 오른쪽 버튼 2개) → Container(여백 24, 묶음 사이 24: 타이틀 · 텍스트 / FilterChip 3개 / 청구액 / 타이틀 + Label · Text 쌍) → footer(여백 16 · 24, '레이블 : 값')
+ * 버튼 · 칩 · 값 문구는 Figma 자리 글자(Button · 유형A · Label/Text)를 예시 값으로 채운 것(TBD)
+ */
+const DetailPanelTitle = ({ children }: { children: ReactNode }) => (
+  <Text size={14} weight={600}>
+    {children}
+  </Text>
+);
+const SplitDetail = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minWidth: 0 }}>
+    <Bar top={false} bottom style={{ padding: `${tok('space-12')} ${tok('space-24')}` }}>
+      <Row gap={8} style={{ marginLeft: 'auto' }}>
+        <Button appearance="secondary" size="medium" label="복사" />
+        <Button appearance="primary" size="medium" label="수정" />
+      </Row>
+    </Bar>
+    <Stack gap={24} style={{ padding: tok('space-24'), flex: '1 1 auto' }}>
+      <Stack gap={4}>
+        <DetailPanelTitle>상품 요약</DetailPanelTitle>
+        <Text size={14} tone="muted">
+          모바일 › 5G · 5G 프리미엄
+        </Text>
+      </Stack>
+      <Row gap={8} wrap>
+        {['전체', '개인', '법인'].map((t, i) => (
+          <FilterChip key={t} size="medium" label={t} selection={i === 0 ? 'selected' : 'unselected'} />
+        ))}
+      </Row>
+      <Row gap={12}>
+        <Text size={14} tone="muted">
+          청구액
+        </Text>
+        <Text size={16} weight={600} style={{ marginLeft: 'auto' }}>
+          59,000원
+        </Text>
+      </Row>
+      <Stack gap={8}>
+        <DetailPanelTitle>기본 정보</DetailPanelTitle>
+        <DataPair k="상품명" v="5G 프리미엄" />
+        <DataPair k="분류" v="모바일 › 5G" />
+        <DataPair k="월정액" v="59,000원" />
+      </Stack>
+      <Stack gap={8}>
+        <DetailPanelTitle>판매 정보</DetailPanelTitle>
+        <DataPair k="상태" v="운영중" />
+        <DataPair k="등록일" v="2026.08.21" />
+      </Stack>
+    </Stack>
+    <Bar style={{ padding: `${tok('space-16')} ${tok('space-24')}`, marginTop: 'auto' }}>
+      <Text size={14} tone="muted">
+        상품 코드 : P-0001
+      </Text>
+    </Bar>
+  </div>
 );
 
-/** 분할 영역: 12 그리드, 카드 없이 세로 구분선 하나로 내비게이션 | 컨텐트. nk · ck = 내비게이션 · 컨텐트 컴포넌트 번호(없으면 번호 없음) */
-const Split = ({ nav, span, nk, ck, children }: { nav: ReactNode; span: number; nk?: string; ck?: string; children: ReactNode }) => {
+/** 분할 영역: 12 그리드, 카드 없이 세로 구분선 하나로 내비게이션 | 컨텐트. nk · ck = 내비게이션 · 컨텐트 컴포넌트 번호(없으면 번호 없음)
+ *  detail: 오른쪽 상세 패널(Figma 견본 P-Detail Panel)을 dspan칸으로 더한다 — 컨텐트와도 세로 구분선 하나로 나눈다 */
+const Split = ({ nav, span, nk, ck, detail, dspan = 4, children }: { nav: ReactNode; span: number; nk?: string; ck?: string; detail?: ReactNode; dspan?: number; children: ReactNode }) => {
   const navBox = <div style={{ borderRight: line, paddingTop: tok('space-24'), paddingBottom: tok('space-8'), minWidth: 0, height: '100%', boxSizing: 'border-box' }}>{nav}</div>;
   const content = <div style={{ minWidth: 0, height: '100%' }}>{children}</div>;
+  const rest = 12 - span - (detail ? dspan : 0);
   return (
     <Card pad={0}>
       <div style={grid12}>
@@ -495,12 +576,13 @@ const Split = ({ nav, span, nk, ck, children }: { nav: ReactNode; span: number; 
           <div style={{ gridColumn: `span ${span}`, minWidth: 0 }}>{navBox}</div>
         )}
         {ck ? (
-          <Out n={ck} style={{ gridColumn: `span ${12 - span}` }}>
+          <Out n={ck} style={{ gridColumn: `span ${rest}` }}>
             {content}
           </Out>
         ) : (
-          <div style={{ gridColumn: `span ${12 - span}`, minWidth: 0 }}>{content}</div>
+          <div style={{ gridColumn: `span ${rest}`, minWidth: 0 }}>{content}</div>
         )}
+        {detail ? <div style={{ gridColumn: `span ${dspan}`, borderLeft: line, minWidth: 0 }}>{detail}</div> : null}
       </div>
     </Card>
   );
@@ -550,10 +632,10 @@ export const area: Record<string, FC> = {
   detail_info: () => (
     <States
       all
-      note="마스터 성격 대상 하나의 핵심 속성 요약. 요약(최대 4쌍) 바로 뒤 토글, 펼치면 상세(1~4열, 열 사이 세로 구분선). 값은 모두 읽기 전용. 실제 화면은 둘 중 한 상태만 쓴다."
+      note="마스터 성격 대상 하나의 핵심 속성 요약. 요약(최대 4쌍) 줄 오른쪽 끝 토글, 펼치면 상세(1~4열, 열 사이 세로 구분선). 값은 모두 읽기 전용. 실제 화면은 둘 중 한 상태만 쓴다. 토글 · 여백 · 간격은 Figma 마스터(v2.6) 기준이며, SB 원문과 다른 점은 개발 정보에 표시한다."
       items={[
-        ['1. 펼침 · 단독 용도, 요약 + 상세 영역 노출 · 토글 ‘접기’', <InfoModule open n={mk(true)} />],
-        ['2. 접힘 · 검색결과와 함께 보는 용도, 요약 영역만 노출 · 토글 ‘더보기’', <InfoModule open={false} n={off} />],
+        ['1. 펼침 · 단독 용도, 요약 + 상세 영역(4열 × 2행) 노출 · 토글 ‘접기’', <InfoModule open n={mk(true)} />],
+        ['2. 접힘 · 검색결과와 함께 보는 용도, 요약 영역만 노출 · 토글 ‘열기’', <InfoModule open={false} n={off} />],
       ]}
     />
   ),
@@ -591,7 +673,7 @@ export const area: Record<string, FC> = {
                   <Row gap={8} wrap style={{ ...ctrlRow, paddingTop: tok('space-20'), rowGap: tok('space-24') }}>
                     {n('1-2-5', <Applied label="등록일: 2026.08.01 - 2026.08.31" name="등록일" />)}
                     {n('1-2-6', <Applied label="상태: 운영중" name="상태" />)}
-                    {n('1-2-7', <Button type="text" appearance="base" label="전체 해제" showUnderline />)}
+                    {n('1-2-7', <Button type="text" appearance="base" label="전체 해제" showLeadingIcon leadingIcon="line/retry" />)}
                   </Row>
                 </div>
               </Out>
@@ -822,6 +904,16 @@ export const area: Record<string, FC> = {
                 </Bar>
               </N>
               <SplitTable edit />
+            </Split>,
+          ],
+          [
+            '4. 세로 탭 + table_basic + 상세 패널(조회 후) · 내비게이션 3 : 컨텐트 5 : 상세 패널 4, 고른 행의 상세를 오른쪽에 노출 (Figma 견본 · SB 원문에 없음, 다단 탭도 같은 패널을 둔다)',
+            <Split
+              span={3}
+              detail={<SplitDetail />}
+              nav={[['전체 상품', '128'], ['모바일', '64'], ['인터넷', '32'], ['로밍', '20'], ['부가서비스', '12']].map(([l, c]) => <NavItem key={l} label={l} count={c} on={l === '모바일'} />)}
+            >
+              <SplitTable narrow />
             </Split>,
           ],
         ]}

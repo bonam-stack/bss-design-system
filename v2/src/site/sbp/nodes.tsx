@@ -3,8 +3,7 @@
 // 버튼 · 단계 표시 · 배율 · 선택은 DS 컴포넌트를 그대로 쓴다.
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
-import { Button, Icon, Toolbar, tok } from '../../ds';
-import type { ToolbarProps } from '../../ds';
+import { Button, Divider, Icon, NumberField, Steps, StepsItem, tok } from '../../ds';
 import { textStyle } from '../../ds/shared';
 import { DataItem, Row, Stack, Text } from './kit';
 
@@ -64,9 +63,87 @@ export function PickCard({ on, title, desc, price, disabled, onClick }: { on?: b
   );
 }
 
-/** 컨트롤 바 (#b-ps-canvasControlBar) = DS Toolbar. 배율 선택지는 Figma 마스터의 네 가지 */
-export const ZOOMS = ['0%', '100%', '150%', '200%'];
-export const ControlBar = (p: ToolbarProps) => <Toolbar title="요금제 변경" zoomOptions={ZOOMS} {...p} />;
+/** 보기 모드: all = [전체보기](모든 노드 조망) · focus = [처리중](처리할 노드에 포커스) */
+export type ViewMode = 'all' | 'focus';
+/** 배율(%): Figma 마스터는 기본 100%만 정한다. 단계 · 최소 · 최대는 TBD라 직접 해보기용으로 10% 단위 · 50~200%로 둔다 */
+export const ZOOM = { base: 100, min: 50, max: 200, step: 10 };
+export interface ControlBarProps {
+  /** 지금 단계 (1부터, Figma current) */
+  current?: number;
+  /** 단계 수 (Figma total '/8') */
+  total?: number;
+  mode?: ViewMode;
+  onModeChange?: (mode: ViewMode) => void;
+  /** 배율 % (Figma zoom '100%') */
+  zoom?: number;
+  onZoomChange?: (zoom: number) => void;
+  /** [100%]을 누름 (기본 배율로 되돌린 뒤 지금 노드에 다시 포커스할 때) */
+  onZoomReset?: () => void;
+  /** Figma showMode: 모드 버튼 묶음 */
+  showMode?: boolean;
+  /** Figma showZoom: 구분선 · 배율 · [100%] */
+  showZoom?: boolean;
+  n?: Num;
+  k?: string;
+}
+/**
+ * 컨트롤 바 (#b-ps-canvasControlBar · 마스터 [#TB-ps-canvasControlBar]): 613×46 알약(둥글기 full · 흰 바탕 · neutral muted 테두리 · 그림자), 한 줄 간격 12 · 여백 8 · 12.
+ * 왼쪽부터 모드 [전체보기] · [처리중](DS Button square · base · small, 지금 모드는 pressed) → 단계 표시(DS Steps, 번호 원만 간격 8 · Figma TC-StepperH) → 진행 수 '3/8'
+ * → 세로 구분선(DS Divider) → 배율(DS NumberField small, − 100% +) · [100%](DS Button small). mode · zoom은 넘기면 그대로 쓰고, 비우면 안에서 들고 있는다.
+ */
+export function ControlBar({ current = 3, total = 8, mode, onModeChange, zoom, onZoomChange, onZoomReset, showMode = true, showZoom = true, n = plain, k = '' }: ControlBarProps) {
+  const [ownMode, setOwnMode] = useState<ViewMode>('focus');
+  const [ownZoom, setOwnZoom] = useState(ZOOM.base);
+  const view = mode ?? ownMode;
+  const z = zoom ?? ownZoom;
+  const pick = (v: ViewMode) => {
+    setOwnMode(v);
+    onModeChange?.(v);
+  };
+  // 전체보기에서 배율을 바꾸면 처리중으로 돌아간다 (디스크립션 1-4 · AI 판단)
+  const scale = (v: number) => {
+    if (view === 'all') pick('focus');
+    setOwnZoom(v);
+    onZoomChange?.(v);
+  };
+  const modeButton = (v: ViewMode, label: string) => <Button type="square" appearance="base" size="small" label={label} state={view === v ? 'pressed' : undefined} aria-pressed={view === v} onClick={() => pick(v)} />;
+  return (
+    <div
+      role="group"
+      aria-label="캔버스 컨트롤"
+      style={{ ...floating, display: 'inline-flex', alignItems: 'center', gap: tok('space-12'), padding: `${tok('space-8')} ${tok('space-12')}`, border: `${tok('border-width-1')} solid ${tok('color-border-neutral-muted')}`, borderRadius: tok('radius-full'), whiteSpace: 'nowrap' }}
+    >
+      {/* 두 버튼 사이 Figma 5 → 가까운 간격 토큰 4 */}
+      {showMode ? n(`${k}-1`, <div role="group" aria-label="보기 모드" style={{ display: 'flex', alignItems: 'center', gap: tok('space-4') }}>{modeButton('all', '전체보기')}{modeButton('focus', '처리중')}</div>) : null}
+      {n(
+        `${k}-2`,
+        <Steps aria-label="진행 단계" style={{ gap: tok('space-8') }}>
+          {Array.from({ length: total }, (_, i) => <StepsItem key={i} number={i + 1} status={i + 1 < current ? 'completed' : i + 1 === current ? 'current' : 'upcoming'} showConnector={false} />)}
+        </Steps>,
+      )}
+      {/* 진행 수: Figma 지금 단계 12/700 · strongest → 글자 스타일 토큰이 12-600까지라 label-12-600, '/총 단계' 12/400 · faint */}
+      {n(
+        `${k}-3`,
+        <span style={{ display: 'inline-flex', alignItems: 'baseline' }}>
+          <span style={{ ...textStyle('label-12-600'), color: tok('color-fg-neutral-strongest') }}>{current}</span>
+          <span style={{ ...textStyle('label-12-400'), color: tok('color-fg-neutral-faint') }}>/{total}</span>
+        </span>,
+      )}
+      {showZoom ? <Divider direction="vertical" length={tok('size-20')} /> : null}
+      {showZoom ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: tok('space-6') }}>
+          {n(`${k}-4`, <div style={{ display: 'flex' }}><NumberField size="small" aria-label="배율" value={z} min={ZOOM.min} max={ZOOM.max} step={ZOOM.step} suffix="%" onChange={scale} /></div>)}
+          {n(
+            `${k}-5`,
+            <div style={{ display: 'flex' }}>
+              <Button type="square" appearance="base" size="small" label={`${ZOOM.base}%`} aria-label={`기본 배율 ${ZOOM.base}%로`} onClick={() => { scale(ZOOM.base); onZoomReset?.(); }} />
+            </div>,
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 /** 액션바 (#b-ps-actionBar): 폭 700 · 여백 16 · 20 · 둥글기 12. 왼쪽 단계 안내, 오른쪽 버튼(높이 48) */
 export function ActionBar({ title, desc, actions, n = plain, k = '', style }: { title: string; desc: string; actions?: ReactNode; n?: Num; k?: string; style?: CSSProperties }) {
@@ -155,13 +232,15 @@ export function WidgetTray({ n = plain, k = '' }: { n?: Num; k?: string }) {
 }
 
 /**
- * 캔버스 (#b-ps-canvas): 점 무늬 바탕 위에 노드를 진행 순서대로 잇는다. at번째 노드를 가로 가운데에 두고, pan이면 끌어서 옮긴다.
+ * 캔버스 (#b-ps-canvas): 점 무늬 바탕 위에 노드를 진행 순서대로 잇는다. at번째 노드를 가로 가운데에 두고(fit이 바뀌어도 다시 가운데로),
+ * pan이면 빈 곳(노드 · 고정 부품 밖)을 끌어서 옮긴다 — 컨트롤 바에 손 도구 버튼이 없어 UX 가이드의 '빈 캔버스에서 바로 끌기'를 따른다.
  * bar · action · legend · widget은 캔버스에 고정(위 가운데 · 아래 가운데 · 아래 왼쪽 · 아래 오른쪽). tray는 캔버스 아래에서 높이를 나눠 쓴다.
  */
-export function Canvas({ nodes, at, zoom = 1, pan, bar, action, legend, widget, tray, n = plain }: { nodes: ReactNode[]; at: number | 'all'; zoom?: number; pan?: boolean; bar?: ReactNode; action?: ReactNode; legend?: ReactNode; widget?: ReactNode; tray?: ReactNode; n?: Num }) {
+export function Canvas({ nodes, at, zoom = 1, pan, fit = 0, bar, action, legend, widget, tray, n = plain }: { nodes: ReactNode[]; at: number | 'all'; zoom?: number; pan?: boolean; fit?: number; bar?: ReactNode; action?: ReactNode; legend?: ReactNode; widget?: ReactNode; tray?: ReactNode; n?: Num }) {
   const view = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0, z: zoom });
   useLayoutEffect(() => {
     const v = view.current;
@@ -180,7 +259,14 @@ export function Canvas({ nodes, at, zoom = 1, pan, bar, action, legend, widget, 
     ro.observe(v);
     ro.observe(w);
     return () => ro.disconnect();
-  }, [at, zoom]);
+  }, [at, zoom, fit]);
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    // 노드 · 고정 부품 위에서 누르면 그 부품의 동작(버튼 · 선택)을 그대로 둔다
+    if (!pan || (e.target as Element).closest('[data-node], [data-pin]')) return;
+    drag.current = { x: e.clientX, y: e.clientY };
+    setDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
   const move = (e: PointerEvent) => {
     if (!drag.current) return;
     const dx = e.clientX - drag.current.x;
@@ -188,23 +274,29 @@ export function Canvas({ nodes, at, zoom = 1, pan, bar, action, legend, widget, 
     drag.current = { x: e.clientX, y: e.clientY };
     setPos((p) => ({ ...p, x: p.x + dx, y: p.y + dy }));
   };
-  const pin = (s: CSSProperties, el: ReactNode) => (el ? <div style={{ position: 'absolute', maxWidth: '100%', ...s }}>{el}</div> : null);
+  const up = () => {
+    drag.current = null;
+    setDragging(false);
+  };
+  const plainCursor: CSSProperties | undefined = pan ? { cursor: 'auto' } : undefined;
+  const pin = (s: CSSProperties, el: ReactNode) => (el ? <div data-pin="" style={{ position: 'absolute', maxWidth: '100%', ...plainCursor, ...s }}>{el}</div> : null);
   const mid: CSSProperties = { left: '50%', transform: 'translateX(-50%)' };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: tok('space-12'), height: `calc(${tok('size-82')} * 8)`, minWidth: 0 }}>
       <div
         ref={view}
         data-demo="canvas"
-        onPointerDown={(e) => { if (pan) { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); } }}
+        onPointerDown={down}
         onPointerMove={move}
-        onPointerUp={() => { drag.current = null; }}
-        style={{ position: 'relative', flex: '1 1 0', minHeight: 0, overflow: 'hidden', borderRadius: tok('radius-16'), background: tok('color-bg-neutral-strong'), backgroundImage: `radial-gradient(${tok('color-border-neutral-strong')} ${tok('border-width-1')}, transparent ${tok('border-width-1')})`, backgroundSize: `${tok('size-20')} ${tok('size-20')}`, cursor: pan ? 'grab' : undefined, touchAction: pan ? 'none' : undefined }}
+        onPointerUp={up}
+        onPointerCancel={up}
+        style={{ position: 'relative', flex: '1 1 0', minHeight: 0, overflow: 'hidden', borderRadius: tok('radius-16'), background: tok('color-bg-neutral-strong'), backgroundImage: `radial-gradient(${tok('color-border-neutral-strong')} ${tok('border-width-1')}, transparent ${tok('border-width-1')})`, backgroundSize: `${tok('size-20')} ${tok('size-20')}`, cursor: pan ? (dragging ? 'grabbing' : 'grab') : undefined, touchAction: pan ? 'none' : undefined }}
       >
         {
-          <div ref={world} style={{ position: 'absolute', left: 0, top: 0, display: 'flex', alignItems: 'flex-start', transformOrigin: '0 0', transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})`, transition: pan ? undefined : 'transform .25s', pointerEvents: pan ? 'none' : undefined }}>
+          <div ref={world} style={{ position: 'absolute', left: 0, top: 0, display: 'flex', alignItems: 'flex-start', transformOrigin: '0 0', transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})`, transition: dragging ? undefined : 'transform .25s' }}>
             {nodes.flatMap((el, i) => [
               i ? <span key={`l${i}`} aria-hidden="true" style={{ flexShrink: 0, width: tok('size-48'), marginTop: tok('size-28'), borderTop: `${tok('border-width-2')} solid ${tok('color-border-neutral-stronger')}` }} /> : null,
-              <div key={i}>{i === at ? n('1-1', <div>{el}</div>) : el}</div>,
+              <div key={i} style={plainCursor}>{i === at ? n('1-1', <div>{el}</div>) : el}</div>,
             ]).filter(Boolean)}
           </div>
         }

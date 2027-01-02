@@ -2,9 +2,9 @@
 // 상태 그림(previews/popup.tsx)과 같은 블록 컴포넌트에 화면 안 상태만 이어 실제로 움직이게 했다. 서버 전송 · 다운로드는 흉내만 낸다.
 import { useEffect, useRef, useState } from 'react';
 import type { FC, ReactNode } from 'react';
-import { Button, SearchField, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Button, SearchField, TextArea, Toast, tok } from '../../../ds';
 import { Card, Row, Stack, Stage, Text } from '../kit';
-import { ADDRS, AddressPop, BILLS, DownPop, ExcelPop, FILE_MAX, FIND_COLS, FileCardPop, FileListPop, FindBar, FindTable, FullPop, KeyboardPop, PLANS, PlanCalc, Pop, WinButtons, XROWS, findHits, wonText } from '../previews/popup';
+import { ADDRS, AddrDataRow, AddrEditPanel, AddrEditRow, AddressPop, BILLS, BILL_ADDR, DownPop, ExcelPop, FILE_MAX, FIND_COLS, FileCardPop, FileListPop, FindBar, FindTable, FullPop, KeyboardPop, PLANS, PlanCalc, Pop, WinButtons, XROWS, findHits, wonText } from '../previews/popup';
 import type { Addr, UFile, XFilter } from '../previews/popup';
 import { Try } from './kit';
 
@@ -109,9 +109,9 @@ function UtilityDemo() {
 
 // ---------- 주소찾기 ----------
 
-function AddressDemo() {
-  const [val, setVal] = useState('');
-  const [open, setOpen] = useState(true);
+/** 주소찾기 팝업 한 벌: 검색 → 주소 선택 → 상세 주소 → 적용. [팝업, 열기, 닫기]를 돌려주고, 적용하면 onApply에 '(우편번호) 주소, 상세 주소'를 넘긴다 */
+function useAddressPop(onApply: (v: string) => void): [ReactNode, () => void, () => void] {
+  const [open, setOpen] = useState(false);
   const [step, setStep] = useState<'default' | 'result' | 'noResult' | 'detail'>('default');
   const [q, setQ] = useState('');
   const [list, setList] = useState<Addr[]>([]);
@@ -130,36 +130,84 @@ function AddressDemo() {
     setList(hit);
     setStep(hit.length ? 'result' : 'noResult');
   };
+  const pop = open ? (
+    <AddressPop
+      step={step}
+      q={q}
+      list={list}
+      picked={picked}
+      detail={detail}
+      onQ={setQ}
+      onSearch={search}
+      onPick={(a, jibun) => {
+        setPicked(jibun ? { zip: a.zip, main: a.jibun, sub: `(도로명) ${a.road}` } : { zip: a.zip, main: a.road, sub: `(지번) ${a.jibun}` });
+        setStep('detail');
+      }}
+      onDetail={setDetail}
+      onBack={() => setStep('default')}
+      onApply={() => {
+        onApply(`(${picked?.zip}) ${picked?.main}${detail.trim() ? `, ${detail.trim()}` : ''}`);
+        setOpen(false);
+      }}
+      onClose={() => setOpen(false)}
+    />
+  ) : null;
+  return [pop, start, () => setOpen(false)];
+}
+/** ① 입력폼 · 인라인 편집: 셀의 [주소찾기] → 팝업 → 적용하면 그 셀에 */
+function AddressEditDemo() {
+  const [addr, setAddr] = useState('');
+  const [pop, find] = useAddressPop(setAddr);
   return (
     <Stack gap={12}>
-      <Host>
-        <TextField size="medium" showLabel label="청구 주소" value={val} placeholder="주소찾기로 입력" readOnly width={`calc(${tok('size-360')} + ${tok('size-82')})`} />
-        <Button appearance="secondary" size="medium" label="주소찾기" onClick={start} style={{ alignSelf: 'flex-end' }} />
-      </Host>
-      {open ? (
-        <Stage>
-          <AddressPop
-            step={step}
-            q={q}
-            list={list}
-            picked={picked}
-            detail={detail}
-            onQ={setQ}
-            onSearch={search}
-            onPick={(a, jibun) => {
-              setPicked(jibun ? { zip: a.zip, main: a.jibun, sub: `(도로명) ${a.road}` } : { zip: a.zip, main: a.road, sub: `(지번) ${a.jibun}` });
-              setStep('detail');
+      <AddrEditRow addr={addr} onFind={find} />
+      {pop ? <Stage>{pop}</Stage> : null}
+    </Stack>
+  );
+}
+/** ② 데이터행: 플로팅 버튼 → 편집 사이드 패널 → [주소찾기] → 팝업 → 패널의 청구주소, [저장]하면 행에 반영 · [취소]하면 버린다 */
+function AddressRowDemo() {
+  const [addr, setAddr] = useState(BILL_ADDR);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [pop, find, shut] = useAddressPop((v) => setDraft(v));
+  const [toast, say] = useToast();
+  // 패널을 닫으면 그 위에 연 주소찾기 팝업도 닫는다
+  const close = () => {
+    shut();
+    setDraft(null);
+  };
+  return (
+    <Stack gap={12}>
+      <AddrDataRow addr={addr} onEdit={() => setDraft(addr)} />
+      {draft !== null ? (
+        <Row gap={12} align="flex-start">
+          <AddrEditPanel
+            addr={draft}
+            onFind={find}
+            onCancel={close}
+            onClose={close}
+            onSave={() => {
+              setAddr(draft);
+              close();
+              say('청구 계정을 저장했습니다.');
             }}
-            onDetail={setDetail}
-            onBack={() => setStep('default')}
-            onApply={() => {
-              setVal(`(${picked?.zip}) ${picked?.main}${detail.trim() ? `, ${detail.trim()}` : ''}`);
-              setOpen(false);
-            }}
-            onClose={() => setOpen(false)}
           />
-        </Stage>
+          {pop ? <Stage style={{ flex: '1 1 0', minWidth: 0 }}>{pop}</Stage> : null}
+        </Row>
       ) : null}
+      {toast}
+    </Stack>
+  );
+}
+function AddressDemo() {
+  const [row, setRow] = useState(false);
+  return (
+    <Stack gap={12}>
+      <Row gap={8}>
+        <Button appearance={row ? 'base' : 'accent'} size="medium" label="입력폼 · 인라인 편집" aria-pressed={!row} onClick={() => setRow(false)} />
+        <Button appearance={row ? 'accent' : 'base'} size="medium" label="데이터행 (플로팅 버튼)" aria-pressed={row} onClick={() => setRow(true)} />
+      </Row>
+      {row ? <AddressRowDemo /> : <AddressEditDemo />}
     </Stack>
   );
 }
@@ -181,13 +229,15 @@ const PHOTOS: [string, number][] = [
   ['설명서.pdf', 0.6],
   ['측면.png', 0.9],
 ];
-function FileDemo({ card }: { card?: boolean }) {
+function FileDemo({ card, inline }: { card?: boolean; inline?: boolean }) {
   const [files, setFiles] = useState<UFile[]>([]);
   const [reject, setReject] = useState('');
   const [over, setOver] = useState(false);
   const [open, setOpen] = useState(true);
   const seq = useRef(0);
   const [toast, say] = useToast();
+  // 인라인 카드형은 줄이 넘쳐 가로 스크롤되는 것까지 보이게 개수 상한을 넉넉히 둔다
+  const max = inline && card ? 10 : FILE_MAX;
   const sending = files.some((f) => f.st === 'up');
   const add = (list: [string, number][]) => {
     const okExt = card ? /\.(jpe?g|png)$/i : /\.(pdf|jpe?g|png)$/i;
@@ -196,7 +246,7 @@ function FileDemo({ card }: { card?: boolean }) {
     for (const [name, mb] of list) {
       if (!okExt.test(name)) out.push(`${name}은(는) 지원하지 않는 형식이라 제외했습니다.`);
       else if (mb > 10) out.push(`${name}은(는) 파일당 최대 10MB를 초과해 제외했습니다.`);
-      else if (next.length >= FILE_MAX) out.push(`최대 ${FILE_MAX}개까지 첨부할 수 있어 ${name}을(를) 제외했습니다.`);
+      else if (next.length >= max) out.push(`최대 ${max}개까지 첨부할 수 있어 ${name}을(를) 제외했습니다.`);
       else next.push({ id: ++seq.current, name, mb: `${mb.toFixed(1)}MB`, st: 'wait' });
     }
     setFiles(next);
@@ -213,25 +263,39 @@ function FileDemo({ card }: { card?: boolean }) {
     setFiles([]);
     setReject('');
   };
+  // 팝업은 [확인], 인라인은 화면의 [저장]으로 '대기' 파일을 함께 보낸다
+  const ready = !sending && files.some((f) => f.st === 'wait');
+  const send = () => setFiles((L) => L.map((f) => (f.st === 'wait' ? { ...f, st: 'up', pct: 0 } : f)));
   const props = {
     files,
     reject: reject || undefined,
     over,
-    ready: !sending && files.some((f) => f.st === 'wait'),
+    ready,
+    inline,
+    max,
     onPick: pick,
     onClose: close,
-    onOk: () => setFiles((L) => L.map((f) => (f.st === 'wait' ? { ...f, st: 'up', pct: 0 } : f))),
+    onOk: send,
     onRemove: (id: number) => setFiles((L) => L.filter((f) => f.id !== id)),
     onView: (f: UFile) => say(`${f.name} 미리보기 팝업을 엽니다.`),
   };
+  const block = card ? <FileCardPop {...props} /> : <FileListPop {...props} />;
   return (
     <Stack gap={12}>
       <Host>
-        <Button appearance="secondary" size="medium" label={card ? '이미지 첨부' : '서류 첨부'} onClick={() => setOpen(true)} />
+        {inline ? (
+          <>
+            <Text weight={600}>신청서 화면</Text>
+            <Text tone="muted">첨부 블록에는 전송 버튼이 없고, 화면의 [저장]을 누를 때 함께 보냅니다.</Text>
+            <Button appearance="primary" size="medium" label="저장" disabled={!ready} onClick={send} />
+          </>
+        ) : (
+          <Button appearance="secondary" size="medium" label={card ? '이미지 첨부' : '서류 첨부'} onClick={() => setOpen(true)} />
+        )}
       </Host>
-      {open ? (
+      {inline || open ? (
         <div
-          onDragOver={(e) => (e.preventDefault(), setOver(files.length < FILE_MAX))}
+          onDragOver={(e) => (e.preventDefault(), setOver(files.length < max))}
           onDragLeave={() => setOver(false)}
           onDrop={(e) => {
             e.preventDefault();
@@ -239,22 +303,31 @@ function FileDemo({ card }: { card?: boolean }) {
             add([...e.dataTransfer.files].map((f) => [f.name, f.size / 1048576]));
           }}
         >
-          <Stage>{card ? <FileCardPop {...props} /> : <FileListPop {...props} />}</Stage>
+          {inline ? block : <Stage>{block}</Stage>}
         </div>
       ) : null}
       {toast}
     </Stack>
   );
 }
+/** 유형 고르기: 목록형 · 카드형 × 팝업 · 인라인 (Figma listPopup · list · cardPopup · card) */
+const KINDS = [
+  ['목록형 팝업', false, false],
+  ['목록형 인라인', false, true],
+  ['카드형 팝업', true, false],
+  ['카드형 인라인', true, true],
+] as const;
 function FileDemos() {
-  const [card, setCard] = useState(false);
+  const [kind, setKind] = useState(0);
+  const [, card, inline] = KINDS[kind];
   return (
     <Stack gap={12}>
-      <Row gap={8}>
-        <Button appearance={card ? 'base' : 'accent'} size="medium" label="목록형" aria-pressed={!card} onClick={() => setCard(false)} />
-        <Button appearance={card ? 'accent' : 'base'} size="medium" label="카드형" aria-pressed={card} onClick={() => setCard(true)} />
+      <Row gap={8} wrap>
+        {KINDS.map(([label], i) => (
+          <Button key={label} appearance={i === kind ? 'accent' : 'base'} size="medium" label={label} aria-pressed={i === kind} onClick={() => setKind(i)} />
+        ))}
       </Row>
-      <FileDemo key={String(card)} card={card} />
+      <FileDemo key={kind} card={card} inline={inline} />
     </Stack>
   );
 }
@@ -574,12 +647,12 @@ export const popup: Record<string, FC> = {
     </Try>
   ),
   address_search: () => (
-    <Try hint="'강남구'나 '역삼동 737'로 검색하고 도로명 · 지번 중 하나를 고른 뒤 상세 주소를 적용해 보세요. 없는 주소를 검색하면 결과 없음이 보입니다.">
+    <Try hint="쓰는 자리를 골라 [주소찾기]를 눌러 보세요(데이터행은 행 오른쪽 플로팅 버튼으로 편집 사이드 패널을 먼저 엽니다). '강남구'나 '역삼동 737'로 검색하고 도로명 · 지번 중 하나를 고른 뒤 상세 주소를 적용하면 셀 · 패널에 들어갑니다. 데이터행은 패널 [저장]을 눌러야 행에 반영됩니다.">
       <AddressDemo />
     </Try>
   ),
   file_upload: () => (
-    <Try hint="[파일 선택]을 누를 때마다 예시 파일이 담깁니다(형식 · 용량에 어긋나면 사유 표시). 내 파일을 끌어다 놓아도 되며 밖으로 보내지 않습니다. [확인]을 누르면 전송이 시작됩니다.">
+    <Try hint="유형을 골라 [파일 선택](카드형은 [추가])을 누를 때마다 예시 파일이 담깁니다(형식 · 용량에 어긋나면 사유 표시). 내 파일을 끌어다 놓아도 되며 밖으로 보내지 않습니다. 팝업은 [확인], 인라인은 화면의 [저장]을 누르면 전송이 시작됩니다.">
       <FileDemos />
     </Try>
   ),

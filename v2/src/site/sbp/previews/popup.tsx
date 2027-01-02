@@ -2,12 +2,13 @@
 // 영역 순서 · 여백 · 버튼 종류와 크기는 Figma 마스터(catalog/sb-masters)의 값을 DS 컴포넌트 속성과 토큰으로 옮긴 것이다.
 // 번호: 섹션 '1'(블록 전체) → 1-n(영역) → 1-n-m(영역 안에서 동작이 있는 요소). 같은 요소가 여러 상태에 나오면 처음 나온 상태에만 붙인다.
 // 블록 하나 = 컴포넌트 하나(…Pop · …Bar). 상태 그림은 값만 넣어 그리고, 직접 해보기(demos/popup.tsx)는 같은 컴포넌트에 동작을 넣는다.
-import { Fragment } from 'react';
-import type { CSSProperties, FC, ReactNode } from 'react';
-import { Badge, Button, Callout, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, Modal, NumberField, Pagination, PasswordField, ProgressBar, RadioGroup, SearchField, SidePanel, Tabs, Tag, TextArea, TextField, Toast, tok } from '../../../ds';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, FC, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { Accordion, Badge, Button, Callout, Divider, FileUploadItem, FilterChip, GridCell, GridHeader, GridNumber, GridText, Icon, ImageAddButton, LookupField, Modal, NumberField, Pagination, PasswordField, ProgressBar, RadioGroup, Scrollbar, SearchField, SidePanel, Tabs, TextArea, TextField, Toast, tok } from '../../../ds';
+import { textStyle } from '../../../ds/shared';
 import { Select } from '../pick';
 import type { ModalSize } from '../../../ds/components/Modal';
-import { Card, DataGrid, Grow, N, Row, Slot, Stack, Stage, Text } from '../kit';
+import { Card, DataGrid, DataItem, Grow, N, Row, Slot, Stack, Stage, Text } from '../kit';
 import { Pin, States, line, mk, off, tabs, w } from './parts';
 import type { Mark, Nf } from './parts';
 
@@ -199,6 +200,103 @@ export function AddressPop({ n = off, step, q = '', list = ADDRS, picked, detail
   );
 }
 
+/** 번호를 켠 키인지 (mk는 켠 키만 N으로 감싸고, 끈 키는 넘긴 요소를 그대로 돌려준다) */
+const isOn = (n: Nf, k: string) => n(k, null) !== null;
+/** DS 컴포넌트 안쪽 작은 요소 하나에 번호 (켠 키일 때만) */
+const pinIf = (n: Nf, k: string, sel: string): Mark[] => (isOn(n, k) ? [{ n: k, sel, mode: 'small' }] : []);
+
+// 쓰는 자리 두 가지 (Figma 주소찾기_v2.6). 주소 칸은 값을 직접 입력하지 않고 [주소찾기]로만 넣으므로 LookupField(조회 버튼 square · '주소찾기')로 그린다
+/** 예시 주소 (Figma 예시 값) */
+export const BILL_ADDR = '(13529) 경기 성남시 분당구 판교역로 166 (백현동, 카카오 판교)';
+/** 주소 칸: 텍스트필드 + [주소찾기] 버튼 (Figma TC-content_input 유형 '텍스트필드+버튼') */
+const AddrField = ({ value, label, onFind }: { value?: string; label: string; onFind?: () => void }) => (
+  <LookupField size="medium" actionType="square" actionLabel="주소찾기" value={value ?? ''} placeholder="주소찾기로 입력" onSearch={onFind} aria-label={label} width="100%" />
+);
+/** ① 입력폼 · 인라인 편집 안: 편집 중인 행의 주소 셀에서 [주소찾기]를 누르면 바로 주소찾기 팝업 */
+export function AddrEditRow({ n = off, addr, onFind }: { n?: Nf; addr?: string; onFind?: () => void }) {
+  return n(
+    '1-5',
+    <Card pad={0} style={{ overflow: 'hidden' }}>
+      <Pin marks={pinIf(n, '1-5-1', '[data-part="actionButton"]')}>
+        <DataGrid
+          cols={[{ label: '구분', w: w(2.5) }, { label: '요금제', w: w(4.5) }, { label: '전화번호', w: w(4.5) }, { label: '설치 주소' }]}
+          active={{ 0: 'new' }}
+          rows={[
+            [
+              '신규',
+              <Select size="medium" aria-label="요금제" state="selected" options={['5GX 레귤러', '5GX 프라임']} defaultValue="5GX 레귤러" width="100%" minWidth={0} />,
+              <TextField size="medium" aria-label="전화번호" defaultValue="010-7171-2860" showClear={false} width="100%" />,
+              <AddrField value={addr} label="설치 주소" onFind={onFind} />,
+            ],
+          ]}
+        />
+      </Pin>
+    </Card>,
+  );
+}
+/** ② 데이터행 안: 읽기 전용 행 오른쪽의 플로팅 버튼(Figma TC-floating Button · action=sidePanel)으로 편집 사이드 패널을 연다 */
+export function AddrDataRow({ n = off, addr = BILL_ADDR, onEdit }: { n?: Nf; addr?: string; onEdit?: () => void }) {
+  return n(
+    '1-6',
+    <Card pad={0} style={{ overflow: 'hidden' }}>
+      <DataGrid
+        cols={[{ label: '청구계정번호', w: w(3.5) }, { label: '청구방법', w: w(2.5) }, { label: '청구주소' }]}
+        rows={[
+          [
+            'BA-20481',
+            '우편',
+            <div style={{ display: 'flex', alignItems: 'center', gap: tok('space-8'), width: '100%', minWidth: 0 }}>
+              {/* GridText 글자 그대로, 넘치면 한 줄 말줄임 (마우스를 올리면 전체) */}
+              <span title={addr} style={{ ...textStyle('label-14-400'), ...cut, flex: '1 1 0', minWidth: 0, color: tok('table-cell-color-fg-default') }}>
+                {addr}
+              </span>
+              {n('1-6-1', <Button type="icon" appearance="accent" size="small" icon="line/side-panel" label="청구 계정 변경" onClick={onEdit} />)}
+            </div>,
+          ],
+        ]}
+      />
+    </Card>,
+  );
+}
+/** ② 의 편집 사이드 패널 (Figma [#b-ps-sidePanel] type=편집 '청구 계정 변경'): 섹션 '기본정보' 안 청구주소 [주소찾기] → 주소찾기 팝업, 하단 취소 · 저장 */
+export function AddrEditPanel({ n = off, addr = BILL_ADDR, onFind, onCancel, onSave, onClose }: { n?: Nf; addr?: string; onFind?: () => void; onCancel?: () => void; onSave?: () => void; onClose?: () => void }) {
+  return (
+    <SidePanel
+      title="청구 계정 변경"
+      showBadge
+      badgeLabel="편집"
+      onClose={onClose}
+      style={{ height: 'auto', flexShrink: 0 }}
+      content={
+        <Accordion type="basic" size="medium" title="기본정보" defaultListState="expanded" width="100%">
+          <Stack gap={16}>
+            <DataItem k="청구계정번호" v="BA-20481" dir="column" />
+            <DataItem k="청구방법" v="우편" dir="column" />
+            <Stack gap={4}>
+              <Text tone="muted">청구주소</Text>
+              <Pin marks={pinIf(n, '1-6-2', '[data-part="actionButton"]')}>
+                <AddrField value={addr} label="청구주소" onFind={onFind} />
+              </Pin>
+            </Stack>
+          </Stack>
+        </Accordion>
+      }
+      actions={
+        <>
+          <Button appearance="secondary" size="xlarge" label="취소" onClick={onCancel} style={{ flex: 1 }} />
+          {n('1-6-3', <Button appearance="primary" size="xlarge" label="저장" onClick={onSave} style={{ flex: 1 }} />)}
+        </>
+      }
+    />
+  );
+}
+/** 흐름 화살표 (앞 단계 → 다음 단계) */
+const Next = ({ dir = 'down' }: { dir?: 'down' | 'right' }) => (
+  <span aria-hidden="true" style={{ display: 'flex', justifyContent: 'center', alignSelf: dir === 'right' ? 'center' : 'stretch', flexShrink: 0 }}>
+    <Icon name={dir === 'right' ? 'line/arrow-right' : 'line/arrow-down'} size={tok('size-20')} color={tok('color-fg-neutral-faint')} />
+  </span>
+);
+
 // ---------- 파일 업로드 ----------
 
 export interface UFile {
@@ -209,27 +307,28 @@ export interface UFile {
   pct?: number;
   why?: string;
 }
-const ST = { wait: ['대기', 'neutral'], up: ['업로드 중', 'info'], done: ['완료', 'success'], err: ['오류', 'danger'] } as const;
 export const FILE_MAX = 5;
-const LIMIT = `PDF · JPG · PNG · 파일당 최대 10MB · 최대 ${FILE_MAX}개`;
+/** 제한 안내 한 줄 (형식 · 용량은 예시 값, TBD) */
+const limitText = (types: string, max: number) => `${types} · 파일당 최대 10MB · 최대 ${max}개`;
+const LIMIT = limitText('PDF · JPG · PNG', FILE_MAX);
 export interface FileActs {
   onRemove?: (id: number) => void;
   onView?: (f: UFile) => void;
 }
-/** 파일 한 줄의 버튼: 완료 = 미리보기 + 삭제, 업로드 중 = 전송 취소, 그 밖 = 삭제 */
-const FileBtns = ({ f, n = off, type = 'iconPlain', onRemove, onView }: { f: UFile; n?: Nf; type?: 'icon' | 'iconPlain' } & FileActs) => (
+/** 좁은 자리 한 줄의 버튼: 완료 = 미리보기 + 삭제, 업로드 중 = 전송 취소, 그 밖 = 삭제 */
+const FileBtns = ({ f, onRemove, onView }: { f: UFile } & FileActs) => (
   <>
-    {f.st === 'done' ? n('1-2-1', <Button type={type} size="small" icon="line/visibility" label={`${f.name} 미리보기`} onClick={() => onView?.(f)} />) : null}
-    {f.st === 'up'
-      ? n('1-2-3', <Button type={type} size="small" icon="line/close" label={`${f.name} 전송 취소`} onClick={() => onRemove?.(f.id)} />)
-      : n('1-2-2', <Button type={type} size="small" icon="line/delete" label={`${f.name} 삭제`} onClick={() => onRemove?.(f.id)} />)}
+    {f.st === 'done' ? <Button type="iconPlain" size="small" icon="line/visibility" label={`${f.name} 미리보기`} onClick={() => onView?.(f)} /> : null}
+    {f.st === 'up' ? <Button type="iconPlain" size="small" icon="line/close" label={`${f.name} 전송 취소`} onClick={() => onRemove?.(f.id)} /> : <Button type="iconPlain" size="small" icon="line/delete" label={`${f.name} 삭제`} onClick={() => onRemove?.(f.id)} />}
   </>
 );
-/** 목록형 한 줄. compact = 사이드 패널 안(둥글기 6 · 상태 표시 없음) */
-export const FileRow = ({ f, n = off, compact, ...acts }: { f: UFile; n?: Nf; compact?: boolean } & FileActs) => (
-  <Card pad={0} style={{ ...(compact ? { borderRadius: tok('radius-6'), padding: `${tok('space-8')} ${tok('space-12')}` } : box12), ...(f.st === 'err' ? { background: tok('color-bg-danger-faint') } : {}) }}>
+/** 파일 형식 아이콘 (Figma ColoredFilePdf · ColoredFileJpg, 그 밖은 문서 아이콘) */
+const fileIcon = (name: string) => (/\.pdf$/i.test(name) ? 'colored/file-pdf' : /\.jpe?g$/i.test(name) ? 'colored/file-jpg' : 'colored/paper');
+/** 좁은 자리(사이드 패널 안) 한 줄: 둥글기 6 · 상태 표시 없음. 형식 아이콘은 목록형 행과 같다 */
+export const FileRow = ({ f, ...acts }: { f: UFile } & FileActs) => (
+  <Card pad={0} style={{ borderRadius: tok('radius-6'), padding: `${tok('space-8')} ${tok('space-12')}`, ...(f.st === 'err' ? { background: tok('color-bg-danger-faint') } : {}) }}>
     <Row gap={16}>
-      <Icon name="colored/paper" size={tok('size-28')} />
+      <Icon name={fileIcon(f.name)} size={tok('size-28')} />
       <Stack gap={6} style={{ flex: '1 1 0' }}>
         <Row gap={10}>
           <Text weight={500} style={cut}>
@@ -252,25 +351,55 @@ export const FileRow = ({ f, n = off, compact, ...acts }: { f: UFile; n?: Nf; co
           </Text>
         ) : null}
       </Stack>
-      {compact ? null : <Tag tone={ST[f.st][1]} label={ST[f.st][0]} />}
       <Row gap={16} style={{ flexShrink: 0 }}>
-        <FileBtns f={f} n={n} {...acts} />
+        <FileBtns f={f} {...acts} />
       </Row>
     </Row>
   </Card>
 );
-/** 드롭존 (둥글기 12 · 안 여백 48/24): 버튼이 기본, 끌어다 놓기는 보조. 개수 상한이면 비활성 */
-export const DropZone = ({ n = off, disabled, over, onPick }: { n?: Nf; disabled?: boolean; over?: boolean; onPick?: () => void }) => (
+/** 파일 상태 → DS FileUploadItem status */
+const FST = { wait: 'waiting', up: 'uploading', done: 'completed', err: 'error' } as const;
+/** 목록형 행 버튼 번호 자리 (FileUploadItem 안쪽 버튼) */
+const ITEM_BTN: [string, string][] = [
+  ['1-2-1', '.ds-file-upload-item__viewButton'],
+  ['1-2-2', '.ds-file-upload-item__removeButton'],
+  ['1-2-3', '.ds-file-upload-item__cancelButton'],
+];
+/**
+ * 목록형 파일 한 줄 = DS FileUploadItem. Figma 마스터 행과 짜임이 같다: 형식 아이콘 · 이름 | 크기 · 진행률(업로드중 · 완료 100%) · 상태 · 버튼(대기 · 오류 = 삭제, 완료 = 미리보기 + 삭제, 업로드중 = 취소).
+ * 상태 표시는 마스터의 Tag 대신 FileUploadItem이 정한 Badge(대기 · 업로드중 · 완료 · 오류)를 그대로 쓴다. 오류 행 바탕은 마스터대로 red/100
+ */
+export const FileItem = ({ f, marks = [], onRemove, onView }: { f: UFile; marks?: Mark[] } & FileActs) => (
+  <Pin marks={marks}>
+    <FileUploadItem
+      status={FST[f.st]}
+      fileName={f.name}
+      fileSize={f.mb}
+      value={f.pct ?? 0}
+      errorMessage={f.why ?? '전송에 실패했습니다.'}
+      icon={fileIcon(f.name)}
+      onRemove={() => onRemove?.(f.id)}
+      onCancel={() => onRemove?.(f.id)}
+      onView={() => onView?.(f)}
+      style={{ width: '100%', ...(f.st === 'err' ? { background: tok('color-red-100') } : {}) }}
+    />
+  </Pin>
+);
+/**
+ * 드롭존 (둥글기 12 · 안 여백 48/24, Figma 마스터: Neutral/300 점선 · 파일 추가 컬러 아이콘 · [파일 선택] accent large). 버튼이 기본, 끌어다 놓기는 보조. 개수 상한이면 비활성.
+ * 드래그오버는 가이드대로 실선 · 강조 색이고 문구는 그대로다. DS FileDropzone은 드래그오버가 회색 바탕 · 점선이고 버튼이 medium이라 마스터 · 가이드에 맞춰 여기서 조립한다
+ */
+export const DropZone = ({ n = off, disabled, over, limit = LIMIT, onPick }: { n?: Nf; disabled?: boolean; over?: boolean; limit?: string; onPick?: () => void }) => (
   <div
     aria-disabled={disabled || undefined}
-    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tok('space-16'), padding: `${tok('size-48')} ${tok('space-24')}`, borderRadius: tok('radius-12'), border: `${tok('border-width-1')} solid ${tok(over ? 'color-border-brand-strong-default' : 'color-border-neutral-strong')}`, background: tok(disabled ? 'color-bg-neutral-disabled' : over ? 'color-bg-brand-faint-default' : 'color-bg-base'), textAlign: 'center' }}
+    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tok('space-16'), padding: `${tok('size-48')} ${tok('space-24')}`, borderRadius: tok('radius-12'), border: `${tok('border-width-1')} ${over ? 'solid' : 'dashed'} ${tok(over ? 'color-border-brand-strong-default' : 'color-border-neutral-strong')}`, background: tok(disabled ? 'color-bg-neutral-disabled' : over ? 'color-bg-brand-faint-default' : 'color-bg-base'), textAlign: 'center' }}
   >
-    <Icon name="line/upload" size={tok('size-40')} color={tok('color-fg-neutral-faint')} />
+    <Icon name="colored/file-add" size={tok('size-48')} />
     <Stack gap={4} align="center">
       <Text size={16} weight={500}>
         파일을 이곳에 끌어다 놓거나, [파일 선택] 버튼을 눌러 첨부해주세요.
       </Text>
-      <Text tone="muted">{LIMIT}</Text>
+      <Text tone="muted">{limit}</Text>
     </Stack>
     {n('1-1-1', <Button appearance="accent" size="large" label="파일 선택" disabled={disabled} onClick={onPick} />)}
   </div>
@@ -294,86 +423,170 @@ const FileFoot = ({ n = off, ready, onCancel, onOk }: { n?: Nf; ready?: boolean;
     )}
   </>
 );
+/**
+ * 인라인형(card · list) 틀: 팝업 틀 없이 본문 폭에 놓는다(Figma 새 변형 card · list, 1386 폭). 머리는 제목(heading 20/700)만,
+ * 하단 버튼 줄(취소 · 확인)이 없다 — 첨부는 화면의 [저장]을 누를 때 함께 보낸다
+ */
+const FileInline = ({ title = '파일 업로드', children }: { title?: string; children: ReactNode }) => (
+  <Card pad={0} style={{ width: '100%' }}>
+    <div style={{ padding: `${tok('space-24')} ${tok('space-24')} 0`, ...textStyle('heading-20-700'), color: tok('overlay-title-color-fg-default') }}>{title}</div>
+    <Stack gap={16} style={{ padding: `${tok('space-20')} ${tok('space-24')} ${tok('space-24')}` }}>
+      {children}
+    </Stack>
+  </Card>
+);
 export interface FilePopProps extends FileActs {
   n?: Nf;
   files: UFile[];
   reject?: string;
   over?: boolean;
   ready?: boolean;
+  /** 인라인형(card · list): 팝업 없이 본문 폭, 하단 버튼 없음 */
+  inline?: boolean;
+  /** 최대 개수 (기본 FILE_MAX) */
+  max?: number;
   onPick?: () => void;
   onClose?: () => void;
   onOk?: () => void;
 }
-export function FileListPop({ n = off, files, reject, over, ready, onPick, onClose, onOk, ...acts }: FilePopProps) {
+/** 목록형 본문: 영역 제목 → 드롭존 → 거절 사유 → 파일 목록 */
+function FileListBody({ n = off, files, reject, over, max = FILE_MAX, onPick, onRemove, onView }: FilePopProps) {
   // 버튼 번호는 그 버튼이 처음 나오는 줄에만
   const first: Record<string, number> = { '1-2-1': files.findIndex((f) => f.st === 'done'), '1-2-2': files.findIndex((f) => f.st !== 'up'), '1-2-3': files.findIndex((f) => f.st === 'up') };
-  const rowN = (i: number): Nf => (k, el) => (first[k] === i ? n(k, el) : <>{el}</>);
   return (
-    <Pop size="medium" title="파일 업로드" onClose={onClose} footer={<FileFoot n={n} ready={ready} onCancel={onClose} onOk={onOk} />}>
+    <>
       <Text weight={600}>첨부 서류</Text>
-      {n('1-1', <DropZone n={n} disabled={files.length >= FILE_MAX} over={over} onPick={onPick} />)}
+      {n('1-1', <DropZone n={n} disabled={files.length >= max} over={over} limit={limitText('PDF · JPG · PNG', max)} onPick={onPick} />)}
       {reject ? n('1-3', <Notice>{reject}</Notice>) : null}
       {files.length
         ? n(
             '1-2',
             <Stack gap={12}>
               {files.map((f, i) => (
-                <FileRow key={f.id} f={f} n={rowN(i)} {...acts} />
+                <FileItem key={f.id} f={f} marks={ITEM_BTN.filter(([k]) => first[k] === i).flatMap(([k, sel]) => pinIf(n, k, sel))} onRemove={onRemove} onView={onView} />
               ))}
             </Stack>,
           )
         : null}
+    </>
+  );
+}
+/** 목록형: 팝업(listPopup · sidePopup) 또는 인라인(list) */
+export function FileListPop({ inline, ready, onClose, onOk, ...rest }: FilePopProps) {
+  const body = <FileListBody {...rest} />;
+  return inline ? (
+    <FileInline>{body}</FileInline>
+  ) : (
+    <Pop size="medium" title="파일 업로드" onClose={onClose} footer={<FileFoot n={rest.n} ready={ready} onCancel={onClose} onOk={onOk} />}>
+      {body}
     </Pop>
   );
 }
-/** 카드형: 썸네일 카드(위 108 · 아래 80) + 그리드 끝 추가 타일. 넘치면 가로 스크롤 */
-export function FileCardPop({ n = off, files, reject, ready, onPick, onClose, onOk, onRemove, onView }: FilePopProps) {
-  const cell: CSSProperties = { display: 'flex', flexDirection: 'column', flexShrink: 0, width: `calc(${tok('size-72')} * 2)`, height: `calc(${tok('size-64')} * 3)`, boxSizing: 'border-box', borderRadius: tok('radius-12'), overflow: 'hidden' };
+/**
+ * 가로로 넘치는 줄: 브라우저 스크롤바 대신 Figma 마스터처럼 DS Scrollbar(가로 · large)를 아래에 둔다. 넘칠 때만 보이고,
+ * 줄은 휠 · 터치패드 · 키보드 포커스로, 막대는 누르거나 끌어서 옮긴다
+ */
+function HScroll({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState({ ratio: 100, pos: 0 });
+  const sync = () => {
+    const el = box.current;
+    if (!el) return;
+    const over = el.scrollWidth - el.clientWidth;
+    const ratio = Math.min(100, (el.clientWidth / Math.max(1, el.scrollWidth)) * 100);
+    const pos = over > 0 ? (el.scrollLeft / over) * 100 : 0;
+    setBar((b) => (b.ratio === ratio && b.pos === pos ? b : { ratio, pos }));
+  };
+  useLayoutEffect(() => {
+    sync();
+    const ro = new ResizeObserver(sync);
+    if (box.current) ro.observe(box.current);
+    if (track.current) ro.observe(track.current);
+    return () => ro.disconnect();
+  }, []);
+  const drag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = box.current;
+    if (!el || (e.type === 'pointermove' && !e.currentTarget.hasPointerCapture(e.pointerId))) return;
+    if (e.type === 'pointerdown') e.currentTarget.setPointerCapture(e.pointerId);
+    const b = e.currentTarget.getBoundingClientRect();
+    el.scrollLeft = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) * (el.scrollWidth - el.clientWidth);
+  };
   return (
-    <Pop title="파일 업로드" onClose={onClose} footer={<FileFoot n={n} ready={ready} onCancel={onClose} onOk={onOk} />}>
+    <Stack gap={8}>
+      <div ref={box} onScroll={sync} style={{ overflowX: 'auto', scrollbarWidth: 'none', minWidth: 0 }}>
+        <div ref={track} style={{ display: 'flex', gap: tok('space-12'), width: 'max-content' }}>
+          {children}
+        </div>
+      </div>
+      {bar.ratio < 100 ? (
+        <div onPointerDown={drag} onPointerMove={drag} style={{ alignSelf: 'flex-start', cursor: 'pointer', touchAction: 'none' }}>
+          <Scrollbar direction="horizontal" size="large" thumbRatio={bar.ratio} position={bar.pos} />
+        </div>
+      ) : null}
+    </Stack>
+  );
+}
+/** 카드 한 장: 썸네일(위) + 정보(아래 80). Figma 146×188 */
+const cardCell: CSSProperties = { display: 'flex', flexDirection: 'column', flexShrink: 0, width: `calc(${tok('size-72')} * 2)`, height: `calc(${tok('size-64')} * 3)`, boxSizing: 'border-box', borderRadius: tok('radius-12'), overflow: 'hidden' };
+/** 썸네일 위 버튼 (Figma 24 진한 바탕 · 흰 아이콘 = DS Button icon · overlay · xsmall): 완료 = 미리보기 + 삭제, 업로드 중 = 전송 취소, 그 밖 = 삭제. 삭제 아이콘은 마스터대로 Close */
+const CardBtns = ({ f, onRemove, onView }: { f: UFile } & FileActs) => (
+  <>
+    {f.st === 'done' ? <Button type="icon" appearance="overlay" size="xsmall" icon="line/visibility" label={`${f.name} 미리보기`} onClick={() => onView?.(f)} /> : null}
+    <Button type="icon" appearance="overlay" size="xsmall" icon="line/close" label={`${f.name} ${f.st === 'up' ? '전송 취소' : '삭제'}`} onClick={() => onRemove?.(f.id)} />
+  </>
+);
+/** 카드형 본문: 영역 제목 → 썸네일 줄(끝에 추가 칸, 넘치면 가로 스크롤) → 거절 사유 → 제한 안내 */
+function FileCardBody({ n = off, files, reject, max = FILE_MAX, onPick, onRemove, onView }: FilePopProps) {
+  return (
+    <>
       <Text weight={600}>이미지</Text>
-      <div style={{ display: 'flex', gap: tok('space-12'), overflowX: 'auto', paddingBottom: tok('space-4') }}>
+      <HScroll>
         {files.map((f) => {
-          const bd = `${tok('border-width-1')} solid ${tok(f.st === 'err' ? 'color-border-danger-strong' : 'color-border-neutral-strong')}`;
+          const bad = f.st === 'err';
+          const bd = `${tok('border-width-1')} solid ${tok(bad ? 'color-border-danger-strong' : 'color-border-neutral-strong')}`;
           return (
-            <div key={f.id} style={{ ...cell, border: bd }}>
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '1 1 auto', borderBottom: bd, background: tok(f.st === 'err' ? 'color-bg-danger-faint' : 'color-bg-neutral-faint') }}>
-                <Icon name="colored/paper" size={tok('size-28')} />
-                <span style={{ position: 'absolute', top: tok('space-8'), right: tok('space-8'), display: 'flex', gap: tok('space-6') }}>
-                  <FileBtns f={f} type="icon" onRemove={onRemove} onView={onView} />
+            <div key={f.id} style={{ ...cardCell, border: bd }}>
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '1 1 0', minHeight: 0, borderBottom: bd, background: tok(bad ? 'color-red-100' : 'color-bg-neutral-faint') }}>
+                <Icon name="line/fullscreen" size={tok('size-24')} color={tok(bad ? 'color-fg-danger-strong' : 'color-fg-neutral-faint')} />
+                <span style={{ position: 'absolute', top: tok('space-8'), right: tok('space-8'), display: 'flex', gap: tok('space-4') }}>
+                  <CardBtns f={f} onRemove={onRemove} onView={onView} />
                 </span>
               </div>
-              <Stack gap={4} style={{ height: tok('size-82'), boxSizing: 'border-box', padding: tok('space-10') }}>
-                <Text weight={600} style={cut}>
+              {/* 정보 칸 높이는 고정(Figma 80). 진행률 글이 줄바꿈되면 이름 줄이 눌려 잘리므로 글은 한 줄로 두고 막대가 남는 폭을 쓴다 */}
+              <Stack gap={4} style={{ flexShrink: 0, height: tok('size-82'), boxSizing: 'border-box', padding: tok('space-10') }}>
+                <Text weight={600} style={{ ...cut, flexShrink: 0 }}>
                   {f.name}
                 </Text>
-                <Text size={12} tone={f.st === 'err' ? 'danger' : 'muted'}>
+                <Text size={12} tone={bad ? 'danger' : 'muted'} style={{ flexShrink: 0 }}>
                   {f.why ?? f.mb}
                 </Text>
                 {f.st === 'up' ? (
-                  <Row gap={8}>
-                    <ProgressBar label={`${f.name} 업로드`} value={f.pct ?? 0} width="100%" />
-                    <Text size={12} weight={600} tone="brand">{`${f.pct ?? 0}%`}</Text>
+                  <Row gap={8} style={{ flexShrink: 0 }}>
+                    <ProgressBar label={`${f.name} 업로드`} value={f.pct ?? 0} width="100%" style={{ flex: '1 1 0', minWidth: 0 }} />
+                    <Text size={12} weight={600} tone="brand" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>{`${f.pct ?? 0}%`}</Text>
                   </Row>
                 ) : null}
               </Stack>
             </div>
           );
         })}
-        {files.length < FILE_MAX
-          ? n(
-              '1-1-2',
-              <button type="button" onClick={onPick} style={{ ...cell, alignItems: 'center', justifyContent: 'center', gap: tok('space-4'), margin: 0, border: `${tok('border-width-1')} solid ${tok('color-border-neutral-strong')}`, background: tok('color-bg-base'), font: 'inherit', cursor: 'pointer' }}>
-                <Icon name="line/plus" size={tok('size-22')} color={tok('color-fg-neutral-strong-default')} />
-                <Text size={16} tone="muted">
-                  추가
-                </Text>
-              </button>,
-            )
-          : null}
-      </div>
+        {/* 추가 칸 = DS ImageAddButton (점선 칸 · + · 글). 높이만 카드에 맞춘다 */}
+        {files.length < max ? n('1-1-2', <ImageAddButton label="추가" onClick={onPick} style={{ height: cardCell.height }} />) : null}
+      </HScroll>
       {reject ? <Notice>{reject}</Notice> : null}
-      <Text tone="muted">{`JPG · PNG · 파일당 최대 10MB · 최대 ${FILE_MAX}개`}</Text>
+      <Text tone="muted">{limitText('JPG · PNG', max)}</Text>
+    </>
+  );
+}
+/** 카드형: 팝업(cardPopup · 기본값) 또는 인라인(card) */
+export function FileCardPop({ inline, ready, onClose, onOk, ...rest }: FilePopProps) {
+  const body = <FileCardBody {...rest} />;
+  return inline ? (
+    <FileInline>{body}</FileInline>
+  ) : (
+    <Pop title="파일 업로드" onClose={onClose} footer={<FileFoot n={rest.n} ready={ready} onCancel={onClose} onOk={onOk} />}>
+      {body}
     </Pop>
   );
 }
@@ -1113,12 +1326,36 @@ export const popup: Record<string, FC> = {
   address_search: () => (
     <States
       all
-      note="검색 → 주소 선택 → 상세 주소 → 적용을 팝업 하나에서 끝낸다. 적용하면 입력란 하나에 '(우편번호) 주소, 상세 주소'로 넣는다."
+      note="검색 → 주소 선택 → 상세 주소 → 적용을 팝업 하나에서 끝낸다. 적용하면 입력란 하나에 '(우편번호) 주소, 상세 주소'로 넣는다. 쓰는 자리는 두 가지다(Figma 주소찾기_v2.6): 입력폼 · 인라인 편집 셀의 텍스트필드+버튼, 데이터행의 플로팅 버튼 → 편집 사이드 패널."
       items={[
         ['1. 검색 전 (default) · 검색 입력과 검색 방법 안내', <Stage><AddressPop n={all} step="default" /></Stage>],
         ['2. 검색 결과 (result) · 한 건마다 도로명주소와 지번주소', <Stage><AddressPop n={mk(['1-2', '1-2-1', '1-2-2'])} step="result" q="강남구" /></Stage>],
         ['3. 결과 없음 (noResult) · 검색 방법 예시', <Stage><AddressPop step="noResult" q="테헤란" /></Stage>],
         ['4. 상세 주소 (detail) · 고른 주소와 상세 주소 입력, 적용', <Stage><AddressPop n={all} step="detail" picked={{ zip: ADDRS[0].zip, main: ADDRS[0].road, sub: `(지번) ${ADDRS[0].jibun}` }} /></Stage>],
+        [
+          '5. 입력폼 · 인라인 편집 안에서 (텍스트필드+버튼) · 편집 중인 행의 주소 셀 [주소찾기] → 주소찾기 팝업, 적용하면 그 셀에 표기',
+          <Stack gap={12}>
+            <AddrEditRow n={all} addr={BILL_ADDR} />
+            <Next />
+            <Stage>
+              <AddressPop step="default" />
+            </Stage>
+          </Stack>,
+        ],
+        [
+          '6. 데이터행 안에서 (플로팅 버튼, v2.6) · 행 오른쪽 플로팅 버튼 → 편집 사이드 패널(청구 계정 변경) → 패널의 [주소찾기] → 주소찾기 팝업, 패널 [저장]으로 행에 반영',
+          <Stack gap={12}>
+            <AddrDataRow n={all} />
+            <Next />
+            <Row gap={12} align="flex-start">
+              <AddrEditPanel n={all} />
+              <Next dir="right" />
+              <Stage style={{ flex: '1 1 0', minWidth: 0 }}>
+                <AddressPop step="default" />
+              </Stage>
+            </Row>
+          </Stack>,
+        ],
       ]}
     />
   ),
@@ -1126,10 +1363,10 @@ export const popup: Record<string, FC> = {
   file_upload: () => (
     <States
       all
-      note="고른 즉시 보내지 않고 [확인]을 누를 때 함께 전송한다. 제한에 어긋난 파일은 목록에 담지 않고 사유만 남긴다. 형식 · 용량 · 개수는 예시 값이다(TBD)."
+      note="유형은 카드형 · 목록형 각각 팝업과 인라인, 그리고 사이드 패널의 진입점(sidepanel)과 거기서 연 팝업(sidePopup)이다(기본값 cardPopup). 고른 즉시 보내지 않고 팝업은 [확인], 인라인은 화면의 [저장]을 누를 때 함께 전송한다. 제한에 어긋난 파일은 목록에 담지 않고 사유만 남긴다. 형식 · 용량 · 개수는 예시 값이다(TBD)."
       items={[
         [
-          '1. 목록형 (list) · 대기 · 오류 · 완료 · 업로드 중, 거절 사유',
+          '1. 목록형 팝업 (listPopup) · 대기 · 오류 · 완료 · 업로드중, 거절 사유',
           <Stage>
             <FileListPop
               n={all}
@@ -1139,19 +1376,35 @@ export const popup: Record<string, FC> = {
           </Stage>,
         ],
         [
-          '2. 카드형 (card) · 썸네일이 판단 근거일 때, 끝에 추가 타일',
+          '2. 목록형 인라인 (list) · 팝업 틀 없이 본문 폭, 하단 버튼 없음(화면 [저장] 때 전송) — 끌어 놓기 칸 · 제외 안내 · 파일 행 상태',
+          <FileListPop
+            inline
+            reject="사본.zip은 지원하지 않은 형식이라 제외했습니다."
+            files={[F(1, '가입신청서.pdf', '1.2MB', 'wait'), F(2, '매장도면.pdf', '2.4MB', 'err', { why: '전송에 실패했습니다.' }), F(3, '신분증_사본.jpg', '0.8MB', 'done'), F(4, '위임장.pdf', '0.4MB', 'up', { pct: 32 })]}
+          />,
+        ],
+        [
+          '3. 카드형 팝업 (cardPopup · 기본값) · 썸네일이 판단 근거일 때, 끝에 추가 칸',
           <Stage>
             <FileCardPop n={mk(['1-1-2'])} files={[F(1, '전면.jpg', '1.1MB', 'done'), F(2, '후면.jpg', '1.4MB', 'up', { pct: 60 }), F(3, '파손부위.jpg', '3.0MB', 'err', { why: '전송 실패' })]} />
           </Stage>,
         ],
         [
-          '3. 개수 상한 (sidePopup) · 드롭존 비활성',
+          '4. 카드형 인라인 (card) · 본문 폭의 썸네일 줄 + 끝에 추가 칸, 넘치면 가로 스크롤, 아래 제한 안내',
+          <FileCardPop
+            inline
+            max={10}
+            files={[F(1, '전면.jpg', '1.1MB', 'done'), F(2, '후면.jpg', '1.4MB', 'done'), F(3, '좌측면.jpg', '0.9MB', 'up', { pct: 60 }), F(4, '파손부위.jpg', '3.0MB', 'err', { why: '전송 실패' }), F(5, '우측면.jpg', '1.0MB', 'done'), F(6, '계기판.jpg', '0.7MB', 'done'), F(7, '차대번호.jpg', '0.6MB', 'done')]}
+          />,
+        ],
+        [
+          '5. 개수 상한 (sidePopup) · 드롭존 비활성',
           <Stage>
             <FileListPop ready files={['가입신청서.pdf', '신분증_사본.jpg', '위임장.pdf', '인감증명서.pdf', '통장사본.jpg'].map((x, i) => F(i, x, '1.0MB', 'wait'))} />
           </Stage>,
         ],
         [
-          '4. 좁은 자리 (sidepanel) · 읽기 전용 입력 + [찾기]',
+          '6. 좁은 자리 (sidepanel) · 읽기 전용 입력 + [찾기]',
           <Row justify="center">
             <SidePanel
               title="서류 등록"
@@ -1174,9 +1427,9 @@ export const popup: Record<string, FC> = {
                     {LIMIT}
                   </Text>
                   <Stack gap={8}>
-                    <FileRow compact f={F(1, '가입신청서.pdf', '1.2MB', 'done')} />
-                    <FileRow compact f={F(2, '신분증.jpg', '0.8MB', 'up', { pct: 60 })} />
-                    <FileRow compact f={F(3, '위임장.pdf', '0.4MB', 'err', { why: '전송에 실패했습니다.' })} />
+                    <FileRow f={F(1, '가입신청서.pdf', '1.2MB', 'done')} />
+                    <FileRow f={F(2, '신분증.jpg', '0.8MB', 'up', { pct: 60 })} />
+                    <FileRow f={F(3, '위임장.pdf', '0.4MB', 'err', { why: '전송에 실패했습니다.' })} />
                   </Stack>
                 </Stack>
               }

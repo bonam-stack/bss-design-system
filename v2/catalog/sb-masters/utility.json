@@ -13,10 +13,10 @@
   "Icon/Line/CheckBox",
   "Icon/Line/ChevronDown",
   "Icon/Line/ChevronUp",
+  "Icon/Line/Retry",
   "Icon/Line/Search",
   "Icon/Line/SidePanel",
   "IconSlot",
-  "P-btn-detail",
   "P-checkbox-group",
   "P-radiobutton-group",
   "Radio",
@@ -25,8 +25,7 @@
   "[#b-ps-guide]",
   "[#b-ps-utility]",
   "_Item/DateField/Input",
-  "_Item/TextField/InputText",
-  "c-datefield-00"
+  "_Item/TextField/InputText"
  ],
  "props": [
   {
@@ -71,7 +70,7 @@
    },
    "size": [
     1370,
-    146
+    142
    ]
   },
   {

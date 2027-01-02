@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FC, KeyboardEvent, ReactNode } from 'react';
 import { Badge, Button, Callout, Dialog, FilterChip, Tabs, Toast, tok } from '../../../ds';
 import { DataGrid, Row, Stack, Text } from '../kit';
-import { BODY_TABS, Communicator, Content, ContextBar, DETAIL, ERRORS, EVENTS, Empty, ErrorBody, Gnb, Info, LoadingRows, Lnb, Page, PageTitle, RecordTitle, SESSIONS, SUMMARY, SearchPanel, ShellFrame, TASK_NAME } from '../previews/shell';
+import { BODY_TABS, Communicator, Content, ContextBar, DETAIL, DETAIL3, ERRORS, EVENTS, Empty, ErrorBody, Gnb, Info, LoadingRows, Lnb, Page, PageCta, PageTitle, RecordTitle, SESSIONS, SUMMARY, SearchPanel, ShellFrame, TASK_NAME } from '../previews/shell';
 import type { ErrKind, Session } from '../previews/shell';
 import { Try } from './kit';
 
@@ -176,13 +176,14 @@ function BodyDemo() {
 }
 
 const PEOPLE = ['홍길동', '이서연', '박민준', '최지우', '정하윤', '강도현', '조예은', '윤시우', '장수아', '임건우', '한지민', '오세훈'].map((n, i) => ({ name: n, phone: `010-${1234 + i * 101}-${5678 - i * 37}`, plan: ['5G 프리미엄', '5G 스탠다드', '5G 슬림'][i % 3] }));
-/** 목록 ↔ 상세: 목록으로 돌아오면 유형 · 스크롤 위치가 그대로다 */
+/** 목록 ↔ 상세: 목록으로 돌아오면 유형 · 스크롤 위치가 그대로다. 상세 화면 맨 아래 페이지 CTA는 스크롤해도 아래에 붙어 있다 */
 function DetailDemo() {
   const [plan, setPlan] = useState('전체');
   const [cur, setCur] = useState<(typeof PEOPLE)[number] | null>(null);
   const [open, setOpen] = useState(true);
   const [loading, setLoading] = useState(false);
   const [hist, setHist] = useState(false);
+  const [log, setLog] = useState('');
   const box = useRef<HTMLDivElement>(null);
   const top = useRef(0);
   const later = useLater();
@@ -190,6 +191,7 @@ function DetailDemo() {
     top.current = box.current?.scrollTop || 0;
     setCur(p);
     setHist(false);
+    setLog('');
     setLoading(true);
     later(() => setLoading(false));
   };
@@ -206,30 +208,37 @@ function DetailDemo() {
     }
   };
   return (
-    <div ref={box} tabIndex={-1} onKeyDown={onKey} style={{ height: h82(6), overflowY: 'auto', borderRadius: tok('radius-12'), outline: 'none' }}>
-      {cur ? (
-        <Page>
-          <ContextBar onBack={back} />
-          <RecordTitle title={cur.name} phone={cur.phone} onHistory={() => setHist((h) => !h)} />
-          {hist ? <Callout tone="neutral" title="변경 이력" description="2026.11.02 요금제 변경 · 2026.08.14 청구지 변경" onClose={() => setHist(false)} /> : null}
-          <Info open={open} summary={[['고객명', cur.name], ['생년월일', '1988.**.**'], ['요금제', cur.plan]]} detail={DETAIL} onToggle={() => setOpen((o) => !o)} />
-          <LiveContent loading={loading} search={false} />
-        </Page>
-      ) : (
-        <Page>
-          <PageTitle>고객정보 조회</PageTitle>
-          <Row gap={8} style={{ padding: `${tok('space-10')} 0` }}>
-            {['전체', '5G 프리미엄', '5G 스탠다드', '5G 슬림'].map((t) => (
-              <FilterChip key={t} size="medium" label={t} selection={t === plan ? 'selected' : 'unselected'} onSelectionChange={() => setPlan(t)} />
-            ))}
-          </Row>
-          <DataGrid
-            cols={[{ label: '고객명' }, { label: '회선번호' }, { label: '요금제' }, { label: '상세', align: 'center' }]}
-            rows={PEOPLE.filter((p) => plan === '전체' || p.plan === plan).map((p) => [p.name, p.phone, p.plan, <Button type="iconPlain" size="medium" icon="line/arrow-right" label={`${p.name} 상세로 이동`} onClick={() => go(p)} />])}
-          />
-        </Page>
-      )}
-    </div>
+    <Stack gap={12}>
+      <div ref={box} tabIndex={-1} onKeyDown={onKey} style={{ height: h82(6), overflowY: 'auto', borderRadius: tok('radius-12'), outline: 'none' }}>
+        {cur ? (
+          <Page>
+            <ContextBar onBack={back} />
+            <RecordTitle title={cur.name} phone={cur.phone} onHistory={() => setHist((h) => !h)} />
+            {hist ? <Callout tone="neutral" title="변경 이력" description="2026.11.02 요금제 변경 · 2026.08.14 청구지 변경" onClose={() => setHist(false)} /> : null}
+            <Info open={open} summary={[['고객명', cur.name], ['생년월일', '1988.**.**'], ['요금제', cur.plan]]} detail={DETAIL3} onToggle={() => setOpen((o) => !o)} />
+            <LiveContent loading={loading} search={false} />
+            {/* 페이지 CTA: 본문 맨 아래 고정 (스크롤 상자 아래에 붙는다) */}
+            <div style={{ position: 'sticky', bottom: 0, zIndex: 1 }}>
+              <PageCta onCancel={() => setLog('저장하지 않은 변경 내용을 되돌렸습니다. (흉내)')} onSave={() => setLog(`${cur.name} 화면 전체의 변경 내용을 저장했습니다. (흉내)`)} />
+            </div>
+          </Page>
+        ) : (
+          <Page>
+            <PageTitle>고객정보 조회</PageTitle>
+            <Row gap={8} style={{ padding: `${tok('space-10')} 0` }}>
+              {['전체', '5G 프리미엄', '5G 스탠다드', '5G 슬림'].map((t) => (
+                <FilterChip key={t} size="medium" label={t} selection={t === plan ? 'selected' : 'unselected'} onSelectionChange={() => setPlan(t)} />
+              ))}
+            </Row>
+            <DataGrid
+              cols={[{ label: '고객명' }, { label: '회선번호' }, { label: '요금제' }, { label: '상세', align: 'center' }]}
+              rows={PEOPLE.filter((p) => plan === '전체' || p.plan === plan).map((p) => [p.name, p.phone, p.plan, <Button type="iconPlain" size="medium" icon="line/arrow-right" label={`${p.name} 상세로 이동`} onClick={() => go(p)} />])}
+            />
+          </Page>
+        )}
+      </div>
+      <Log>{cur ? log : ''}</Log>
+    </Stack>
   );
 }
 
@@ -394,12 +403,12 @@ export const shell: Record<string, FC> = {
     </Try>
   ),
   layout_body: () => (
-    <Try hint="[조회]로 다시 불러오고, 상세정보를 펼치면 컨텐트가 아래로 밀립니다. 탭 · 유형 칩 · 적용 조건 · 페이지도 눌러 보세요. 이 상자 안이 한 화면입니다.">
+    <Try hint="[조회]로 다시 불러오고, 상세정보를 [열기]로 펼치면 컨텐트가 아래로 밀립니다. 탭 · 유형 칩 · 적용 조건 · 페이지도 눌러 보세요. 이 상자 안이 한 화면입니다.">
       <BodyDemo />
     </Try>
   ),
   detail_page: () => (
-    <Try hint="목록을 조금 내린 뒤 행의 화살표를 눌러 상세로 들어가고, [뒤로]나 Esc로 돌아와 보세요. 고른 요금제와 스크롤 위치가 그대로 있습니다.">
+    <Try hint="목록을 조금 내린 뒤 행의 화살표를 눌러 상세로 들어가고, [뒤로]나 Esc로 돌아와 보세요. 고른 요금제와 스크롤 위치가 그대로 있습니다. 상세에서는 상세정보 [접기] · [열기]와, 내려도 맨 아래에 붙어 있는 페이지 CTA [취소] · [저장]도 눌러 보세요.">
       <DetailDemo />
     </Try>
   ),

@@ -250,7 +250,7 @@
   },
   "node_control_bar": {
    "layer": "#b-ps-canvasControlBar",
-   "node": "124529:217915",
+   "node": "126688:354501",
    "on": [
     "node_control_bar",
     "b-hud"
@@ -492,6 +492,21 @@
    ],
    "on": [
     "form_input_wait"
+   ]
+  },
+  "form_input_stack": {
+   "frames": [
+    [
+     "입력 스택",
+     "127065:198708"
+    ],
+    [
+     "입력 테이블",
+     "127065:198808"
+    ]
+   ],
+   "on": [
+    "form_input_stack"
    ]
   },
   "column_setting": {

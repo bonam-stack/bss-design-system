@@ -4,10 +4,11 @@
  "layerId": "#b-ps-detail",
  "isMaster": true,
  "uses": [
+  "Button",
   "DataItem",
   "Icon/Line/ChevronDown",
   "Icon/Line/ChevronUp",
-  "btn_접기"
+  "IconSlot"
  ],
  "props": [
   {
@@ -74,7 +75,7 @@
    },
    "size": [
     1370,
-    162
+    158
    ]
   }
  ]

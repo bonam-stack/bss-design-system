@@ -106,8 +106,8 @@ const Query = () => <Button appearance="primary" size="medium" label="조회" />
 const Detail = () => <Button appearance="base" size="medium" label="상세조회" />;
 /** 검색 패널 열기: icon · base · medium, 아이콘 side-panel */
 const PanelOpen = () => <Button type="icon" appearance="base" size="medium" icon="line/side-panel" label="검색 패널 열기" />;
-/** 전체 해제: text · base · fixed, 밑줄 */
-const ClearAll = () => <Button type="text" appearance="base" label="전체 해제" showUnderline />;
+/** 전체 해제: text · base · fixed + 앞 아이콘 retry, 밑줄 없음 (Figma 액션 영역 마스터 [#b-ps-action] v2.6 '필터칩/멀티셀렉트적용'. SB 원문의 '밑줄'과 다른 점은 sb-ds-check에 표시) */
+const ClearAll = () => <Button type="text" appearance="base" label="전체 해제" showLeadingIcon leadingIcon="line/retry" />;
 
 /** 액션 영역 (초기화 → 다음 버튼, gap-x-4). 컨트롤 한 줄 높이 안에서 세로 가운데.
  *  폭이 좁아 다음 줄로 넘어가도 오른쪽 끝(우하단)에 붙는다 (margin-left auto) */

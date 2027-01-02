@@ -1,22 +1,71 @@
 {
  "key": "node_control_bar",
- "name": "[#b-ps-canvasControlBar]",
+ "name": "[#TB-ps-canvasControlBar]",
  "layerId": "#b-ps-canvasControlBar",
  "isMaster": true,
  "uses": [
-  "Item/Number Steps",
-  "c-divider.01",
-  "c-dropdown.04",
-  "c-steps.02"
+  "Button",
+  "Icon/Line/CheckBox",
+  "Icon/Line/Minus",
+  "Icon/Line/Plus",
+  "IconSlot",
+  "NumberField",
+  "TC-Divider",
+  "TC-StepperH",
+  "_Item/Counter/Value",
+  "_Item/Stepper/StepLabeled"
  ],
- "props": [],
+ "props": [
+  {
+   "name": "current",
+   "figmaName": "current#126688:0",
+   "type": "text",
+   "default": "3"
+  },
+  {
+   "name": "total",
+   "figmaName": "total#126688:1",
+   "type": "text",
+   "default": "/8"
+  },
+  {
+   "name": "zoom",
+   "figmaName": "zoom#126688:2",
+   "type": "text",
+   "default": "100%"
+  },
+  {
+   "name": "showMode",
+   "figmaName": "showMode#126688:3",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "name": "showZoom",
+   "figmaName": "showZoom#126688:4",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "name": "steps",
+   "figmaName": "steps#126688:5",
+   "type": "slot",
+   "default": null,
+   "preferredValues": [
+    {
+     "type": "COMPONENT_SET",
+     "key": "234256a30c9e0a5276b25658e2129187498cbe71"
+    }
+   ]
+  }
+ ],
  "variants": [
   {
-   "nodeId": "124529:217915",
+   "nodeId": "126688:354501",
    "props": {},
    "size": [
-    541,
-    170
+    613,
+    46
    ]
   }
  ]

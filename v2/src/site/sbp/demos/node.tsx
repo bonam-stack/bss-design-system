@@ -3,8 +3,8 @@ import { useState } from 'react';
 import type { FC, ReactNode } from 'react';
 import { Button, Callout, Checkbox, tok } from '../../../ds';
 import { DataItem, Row, Stack, Text } from '../kit';
-import { ActionBar, Canvas, ControlBar, Legend, NodeCard, PickCard, WidgetChip, WidgetTray } from '../nodes';
-import type { NodeStatus } from '../nodes';
+import { ActionBar, Canvas, ControlBar, Legend, NodeCard, PickCard, WidgetChip, WidgetTray, ZOOM } from '../nodes';
+import type { NodeStatus, ViewMode } from '../nodes';
 import { Try } from './kit';
 
 const PLANS = [
@@ -63,20 +63,29 @@ function useFlow() {
 
 function CanvasDemo() {
   const f = useFlow();
-  const [zoom, setZoom] = useState('100%');
+  const [zoom, setZoom] = useState(ZOOM.base);
   const [all, setAll] = useState(false);
-  const [pan, setPan] = useState(false);
+  const [fit, setFit] = useState(0);
   const [legend, setLegend] = useState(false);
   const [tray, setTray] = useState(false);
-  // 마스터의 '0%'는 뜻이 정해지지 않아(TBD) 가장 작은 보기로 흉내 낸다
-  const z = Math.max(0.25, parseInt(zoom, 10) / 100);
   return (
     <Canvas
       nodes={STEPS.map((_, i) => f.card(i))}
       at={all ? 'all' : f.now}
-      zoom={z}
-      pan={pan}
-      bar={<ControlBar currentStep={String(f.now + 1)} totalSteps={String(STEPS.length)} zoom={zoom} onZoomChange={(v) => { setZoom(v); setAll(false); }} viewLabel={all ? '진행' : '전체뷰'} onViewClick={() => setAll(!all)} panMode={pan} onPanModeChange={setPan} />}
+      zoom={zoom / 100}
+      pan
+      fit={fit}
+      bar={
+        <ControlBar
+          current={f.now + 1}
+          total={STEPS.length}
+          mode={all ? 'all' : 'focus'}
+          onModeChange={(m) => { setAll(m === 'all'); setFit(fit + 1); }}
+          zoom={zoom}
+          onZoomChange={(v) => { setZoom(v); setAll(false); }}
+          onZoomReset={() => setFit(fit + 1)}
+        />
+      }
       legend={<Legend open={legend} onToggle={() => setLegend(!legend)} />}
       action={f.done ? null : <ActionBar title={STEPS[f.now].title} desc={STEPS[f.now].desc} actions={f.buttons(f.now, 'xlarge')} style={{ width: `calc(${tok('size-82')} * 7)` }} />}
       tray={<><Row justify="flex-end"><WidgetChip open={tray} onToggle={() => setTray(!tray)} /></Row>{tray ? <WidgetTray /> : null}</>}
@@ -95,18 +104,18 @@ function BlockDemo() {
 }
 
 function BarDemo() {
-  const [step, setStep] = useState(2);
-  const [zoom, setZoom] = useState('100%');
-  const [view, setView] = useState('진행');
-  const [pan, setPan] = useState(false);
+  const total = 8;
+  const [step, setStep] = useState(3);
+  const [mode, setMode] = useState<ViewMode>('focus');
+  const [zoom, setZoom] = useState(ZOOM.base);
   return (
     <Stack gap={16} align="flex-start">
-      <ControlBar currentStep={String(step)} zoom={zoom} onZoomChange={setZoom} viewLabel={view === '진행' ? '전체뷰' : '진행'} onViewClick={() => setView(view === '진행' ? '전체보기' : '진행')} panMode={pan} onPanModeChange={setPan} />
+      <ControlBar current={step} total={total} mode={mode} onModeChange={setMode} zoom={zoom} onZoomChange={setZoom} />
       <Row gap={8}>
         <Button size="medium" appearance="base" type="square" label="이전 단계" disabled={step === 1} onClick={() => setStep(step - 1)} />
-        <Button size="medium" appearance="base" type="square" label="다음 단계" disabled={step === 8} onClick={() => setStep(step + 1)} />
+        <Button size="medium" appearance="base" type="square" label="다음 단계" disabled={step === total} onClick={() => setStep(step + 1)} />
       </Row>
-      <Text size={14} tone="muted">{`모드 ${view} · 배율 ${zoom} · 손 도구 ${pan ? '켬' : '끔'}`}</Text>
+      <Text size={14} tone="muted">{`모드 ${mode === 'all' ? '전체보기' : '처리중'} · 단계 ${step}/${total} · 배율 ${zoom}%`}</Text>
     </Stack>
   );
 }
@@ -137,9 +146,9 @@ function WidgetDemo() {
 }
 
 export const node: Record<string, FC> = {
-  node_canvas: () => <Try hint="노드의 버튼이나 액션바로 진행하면 다음 노드가 가운데로 옵니다. 전체뷰 · 배율 · 손 도구(켜고 끌기) · 범례 · 고객 관련정보도 눌러 보세요. '5G 라이트'를 고르고 [다음]을 누르면 불가 상태가 됩니다."><CanvasDemo /></Try>,
+  node_canvas: () => <Try hint="노드의 버튼이나 액션바로 진행하면 다음 노드가 가운데로 옵니다. 컨트롤 바의 [전체보기] · [처리중], 배율 − · + · [100%], 범례 · 고객 관련정보도 눌러 보세요. 빈 캔버스를 끌면 화면이 움직이고, [100%]를 누르면 기본 배율로 돌아와 진행 중 노드가 다시 가운데로 옵니다. '5G 라이트'를 고르고 [다음]을 누르면 불가 상태가 됩니다."><CanvasDemo /></Try>,
   node_block: () => <Try hint="[확인]을 누르면 노드가 완료로 바뀌고 다음 노드가 열립니다. 요금제를 골라야 [다음]이 활성으로 바뀌고, '5G 라이트'를 고르면 불가 상태가 됩니다."><BlockDemo /></Try>,
-  node_control_bar: () => <Try hint="단계를 옮기고, 배율 · 전체뷰 · 손 도구를 눌러 보세요. 바의 크기와 자리는 바뀌지 않습니다."><BarDemo /></Try>,
+  node_control_bar: () => <Try hint="[이전 단계] · [다음 단계]로 단계를 옮기고, [전체보기] · [처리중]으로 모드를 바꿔 보세요. 배율은 − · +로 10%씩(50~200%) 바뀌고, [100%]를 누르면 기본 배율로 돌아갑니다. 전체보기에서 배율을 바꾸면 처리중으로 돌아옵니다."><BarDemo /></Try>,
   node_action_bar: () => <Try hint="위 노드의 버튼과 아래 액션바의 버튼은 이름과 활성 상태가 늘 같습니다. 어느 쪽을 눌러도 진행됩니다."><ActionDemo /></Try>,
   node_legend: () => <Try hint="버튼을 누르면 범례가 펼쳐지고, 오른쪽 위 아이콘으로 접습니다."><LegendDemo /></Try>,
   node_customer_widget: () => <Try hint="칩을 누르면 위젯이 펼쳐집니다. 좌우 화살표로 카드를 넘겨 보세요."><WidgetDemo /></Try>,

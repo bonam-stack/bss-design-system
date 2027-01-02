@@ -2,10 +2,10 @@
 // 모양은 Figma 마스터, 마스터에 없는 상태(노드 상태별 테두리 · 위젯 펼침)는 UX 패턴 가이드 기준이며 캡션에 밝힌다.
 import type { FC, ReactNode } from 'react';
 import { Button, Callout, tok } from '../../../ds';
-import { DataItem, Row, Stack, Text } from '../kit';
+import { DataItem, Row, Stack } from '../kit';
 import { ActionBar, Canvas, ControlBar, Legend, NodeCard, PickCard, WidgetChip, WidgetTray } from '../nodes';
 import type { NodeStatus } from '../nodes';
-import { Out, Pin, States, mk, off } from './parts';
+import { Out, States, mk, off } from './parts';
 import type { Nf } from './parts';
 
 const no = off;
@@ -54,16 +54,16 @@ export const node: Record<string, FC> = {
       note="점 무늬 바탕 위에 노드를 순서대로 잇고, 컨트롤 바 · 범례 · 액션바는 캔버스에 고정한다. 진행 중인 노드가 늘 가로 가운데에 온다."
       items={[
         [
-          '1. 진행 중 — 2단계 노드에 포커스, 컨트롤 바(위 가운데) · 범례(아래 왼쪽) · 액션바(아래 가운데)',
-          <Canvas nodes={flow(['done', 'doing', 'wait'])} at={1} n={mk(true)} bar={<ControlBar currentStep="2" totalSteps="3" defaultZoom="100%" />} legend={<Legend open={false} />} action={<ActionBar {...stepText} style={{ width: `calc(${tok('size-82')} * 7)` }} actions={<><Button appearance="secondary" size="xlarge" label="처리 불가" /><Button appearance="primary" size="xlarge" label="다음" /></>} />} />,
+          '1. 처리중 — 2단계 노드에 포커스, 컨트롤 바(위 가운데) · 범례(아래 왼쪽) · 액션바(아래 가운데)',
+          <Canvas nodes={flow(['done', 'doing', 'wait'])} at={1} n={mk(true)} bar={<ControlBar current={2} total={3} />} legend={<Legend open={false} />} action={<ActionBar {...stepText} style={{ width: `calc(${tok('size-82')} * 7)` }} actions={<><Button appearance="secondary" size="xlarge" label="처리 불가" /><Button appearance="primary" size="xlarge" label="다음" /></>} />} />,
         ],
         [
-          '2. 전체뷰 — 모든 노드를 한눈에, 서랍형 위젯 접힘(아래 오른쪽)',
-          <Canvas nodes={flow(['done', 'doing', 'wait'])} at="all" n={mk(['1-5'])} bar={<ControlBar currentStep="2" totalSteps="3" defaultZoom="100%" />} legend={<Legend open />} widget={<WidgetChip />} />,
+          '2. 전체보기 — 모든 노드를 한눈에, 서랍형 위젯 접힘(아래 오른쪽)',
+          <Canvas nodes={flow(['done', 'doing', 'wait'])} at="all" n={mk(['1-5'])} bar={<ControlBar current={2} total={3} mode="all" />} legend={<Legend open />} widget={<WidgetChip />} />,
         ],
         [
           '3. 위젯 펼침 — 캔버스 높이가 위젯 높이만큼 줄고 범례도 함께 올라감 (Figma 마스터에 없음 · UX 가이드 기준)',
-          <Canvas nodes={flow(['done', 'doing', 'wait'])} at={1} bar={<ControlBar currentStep="2" totalSteps="3" defaultZoom="100%" />} legend={<Legend open={false} />} widget={<WidgetChip open />} tray={<WidgetTray />} />,
+          <Canvas nodes={flow(['done', 'doing', 'wait'])} at={1} bar={<ControlBar current={2} total={3} />} legend={<Legend open={false} />} widget={<WidgetChip open />} tray={<WidgetTray />} />,
         ],
       ]}
     />
@@ -102,36 +102,21 @@ export const node: Record<string, FC> = {
     );
   },
 
-  node_control_bar: () => (
-    <States
-      all
-      note="DS Toolbar를 그대로 쓴다. 캔버스 위 가운데에 고정하고, 이동 · 확대해도 자리를 바꾸지 않는다."
-      items={[
-        [
-          '1. 진행 — 8단계 중 2단계, 배율 110%',
-          <Ground>
-            <Pin marks={[{ n: '1-1', sel: '[data-part=content]' }, { n: '1-2', sel: '[data-part=stepCount]' }, { n: '1-3', sel: '[data-part=select]' }, { n: '1-4', sel: '[data-part=trailing] > button' }, { n: '1-5', sel: '[data-part=toggleButton]' }]}>
-              <ControlBar />
-            </Pin>
-          </Ground>,
-        ],
-        [
-          '2. 배율 목록 열림 — 0% · 100% · 150% · 200%',
-          <Ground>
-            <div style={{ position: 'relative', paddingBottom: `calc(${tok('size-40')} * 3 + ${tok('size-16')})` }}>
-              <ControlBar />
-              <Out n="1-6" style={{ position: 'absolute', right: `calc(${tok('size-40')} * 3)`, top: `calc(${tok('size-56')} + ${tok('space-6')})`, width: `calc(${tok('size-40')} * 3)` }}>
-                <Stack gap={8} style={{ padding: tok('space-12'), borderRadius: tok('radius-8'), background: tok('color-bg-base'), boxShadow: tok('shadow-small') }}>
-                  {['0%', '100%', '150%', '200%'].map((z) => <Text key={z} size={12} weight={500}>{z}</Text>)}
-                </Stack>
-              </Out>
-            </div>
-          </Ground>,
-        ],
-        ['3. 손 도구 켬 — 끌어서 캔버스를 옮기는 상태', <Ground><ControlBar currentStep="5" defaultZoom="100%" defaultPanMode /></Ground>],
-      ]}
-    />
-  ),
+  node_control_bar: () => {
+    const n = mk(true);
+    return (
+      <States
+        all
+        note="모드 · 단계 표시 · 진행 수 · 배율을 한 줄 알약에 담는다(DS Button · Steps · NumberField · Divider). 캔버스 위 가운데에 고정하고, 이동 · 확대해도 자리를 바꾸지 않는다."
+        items={[
+          ['1. 처리중 — 8단계 중 3단계, 배율 100% (Figma 마스터 기본값)', <Ground><ControlBar n={n} k="1" /></Ground>],
+          ['2. 전체보기 — 모든 노드를 조망하는 모드, [전체보기]가 눌림', <Ground><ControlBar mode="all" /></Ground>],
+          ['3. 배율 숨김 (showZoom 끔) — 구분선 · 배율 · [100%]를 감춤', <Ground><ControlBar showZoom={false} /></Ground>],
+          ['4. 모드 숨김 (showMode 끔) — 모드 버튼을 감춤 (Figma 속성만 있고 레이어 연결 전 · 속성 이름 기준)', <Ground><ControlBar showMode={false} /></Ground>],
+        ]}
+      />
+    );
+  },
 
   node_action_bar: () => {
     const n = mk(true);

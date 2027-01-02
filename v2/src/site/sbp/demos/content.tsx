@@ -1,12 +1,12 @@
-// SB 블록 직접 해보기 · 컨텐트 부품 (열 설정 · 값 찾기 · 값 복사 · 처리 대기 · 목록 · 카드 · 그래프 · 진행). 틀과 규칙은 ./kit.tsx
+// SB 블록 직접 해보기 · 컨텐트 부품 (열 설정 · 값 찾기 · 값 복사 · 처리 대기 · 입력 스택 · 목록 · 카드 · 그래프 · 진행). 틀과 규칙은 ./kit.tsx
 // 부품은 상태 그림과 같은 것(previews/content.tsx)을 쓰고, 여기서는 저장 · 시간 · 팝업 같은 동작을 화면 안 상태로 잇는다.
 import { useEffect, useRef, useState } from 'react';
 import type { FC, ReactNode } from 'react';
 import { Button, FilterChip, Modal, SearchField, Toast, tok } from '../../../ds';
 import { DataGrid, Row, Stack, Text } from '../kit';
 import { w } from '../previews/parts';
-import { AccordionGroup, ActivityList, ACTIVITIES, AddCard, AREA, AreaGraph, AreaLegend, BARS, BarGraph, BASE_COLS, Box, Bullets, CarouselBox, ChartCard, CheckCards, COLUMNS, ColumnPanel, CopyField, CopyItems, CopyTable, DataList, FigureCard, LineGraph, LINES, LinkCard, NavList, ORGS, PIE, PieGraph, ProgressCard, RadioCards, Spinner, ValueFind, WaitField, WaitTable } from '../previews/content';
-import type { WaitRow, WaitStatus } from '../previews/content';
+import { AccordionGroup, ActivityList, ACTIVITIES, AddCard, APPROVER, AREA, AreaGraph, AreaLegend, BARS, BarGraph, BASE_COLS, Box, Bullets, CarouselBox, ChartCard, CheckCards, COLUMNS, ColumnPanel, CopyField, CopyItems, CopyTable, DataList, FigureCard, InputStack, InputTable, LineGraph, LINES, LinkCard, NavList, ORGS, PIE, PieGraph, ProgressCard, RadioCards, rowsOf, Spinner, TEL, ValueFind, WaitField, WaitTable } from '../previews/content';
+import type { Org, StackRow, WaitRow, WaitStatus } from '../previews/content';
 import { Try } from './kit';
 import { lightLayerHost } from '../../theme';
 
@@ -61,17 +61,21 @@ function ColumnDemo() {
   );
 }
 
-function FindModal({ q0, multi, sel, onDone, onClose }: { q0: string; multi: boolean; sel: string[]; onDone: (c: string[]) => void; onClose: () => void }) {
+/** 찾기 팝업에 넘기는 대상: 제목 · 데이터 · 결과 칼럼 이름(명칭 · 보조값 · 코드) · 검색 안내 */
+type FindKind = { title: string; data: Org[]; cols: [string, string, string]; placeholder: string };
+const FIND_ORG: FindKind = { title: '조직 찾기', data: ORGS, cols: ['조직명', '상위 조직', '코드'], placeholder: '조직명 또는 코드' };
+const FIND_USER: FindKind = { title: '승인자 찾기', data: APPROVER.data, cols: ['이름', '소속', '사용자 ID'], placeholder: APPROVER.placeholder };
+function FindModal({ kind, q0, multi, sel, onDone, onClose }: { kind: FindKind; q0: string; multi: boolean; sel: string[]; onDone: (c: string[]) => void; onClose: () => void }) {
   const [q, setQ] = useState(q0);
   const [pick, setPick] = useState(sel);
-  const L = ORGS.filter((o) => !q.trim() || o.name.includes(q.trim()) || o.code.includes(q.trim().toUpperCase()));
+  const L = kind.data.filter((o) => !q.trim() || o.name.includes(q.trim()) || o.code.startsWith(q.trim().toUpperCase()));
   const press = (c: string) => (multi ? setPick(pick.includes(c) ? pick.filter((x) => x !== c) : [...pick, c]) : onDone([c]));
   return (
     <Modal
       portal={lightLayerHost()}
       showBackdrop
       size="small"
-      title="조직 찾기"
+      title={kind.title}
       showBadge={false}
       showGuide={false}
       showHeaderActions={false}
@@ -81,7 +85,7 @@ function FindModal({ q0, multi, sel, onDone, onClose }: { q0: string; multi: boo
       trailingActions={<Row gap={8}><Button appearance="base" size="large" label="취소" onClick={onClose} /><Button size="large" label="적용" onClick={() => onDone(pick)} /></Row>}
       content={
         <Stack gap={12} style={{ padding: `${tok('space-16')} ${tok('space-24')} ${tok('space-24')}` }}>
-          <SearchField width="100%" aria-label="조직 찾기" placeholder="조직명 또는 코드" value={q} onChange={setQ} />
+          <SearchField width="100%" aria-label={kind.title} placeholder={kind.placeholder} value={q} onChange={setQ} />
           <div
             onClick={(e) => {
               const c = (e.target as HTMLElement).closest('[data-code]')?.getAttribute('data-code');
@@ -91,7 +95,7 @@ function FindModal({ q0, multi, sel, onDone, onClose }: { q0: string; multi: boo
             {L.length ? (
               <DataGrid
                 selected={L.flatMap((o, i) => (pick.includes(o.code) ? [i] : []))}
-                cols={[{ label: '조직명' }, { label: '상위 조직' }, { label: '코드' }]}
+                cols={kind.cols.map((label) => ({ label }))}
                 rows={L.map((o) => [
                   <span key="n" data-code={o.code}><Button type="text" appearance="base" size="medium" label={o.name} aria-pressed={multi ? pick.includes(o.code) : undefined} /></span>,
                   <span key="u" data-code={o.code} style={{ flex: '1 1 0', cursor: 'pointer' }}><Text>{o.up}</Text></span>,
@@ -113,10 +117,10 @@ function FindDemo() {
   const [pop, setPop] = useState<{ multi: boolean; q: string } | null>(null);
   return (
     <Stack gap={24} style={{ minHeight: w(13) }}>
-      <ValueFind float label="담당 조직" sel={one} onSel={setOne} onFind={(q) => setPop({ multi: false, q })} />
+      <ValueFind float {...APPROVER} sel={one} onSel={setOne} onFind={(q) => setPop({ multi: false, q })} />
       <ValueFind float multi label="적용 조직" sel={many} onSel={setMany} onFind={(q) => setPop({ multi: true, q })} />
-      <Text size={12} tone="muted">저장되는 값: 담당 조직 {one[0] || '-'} · 적용 조직 {many.join(', ') || '-'}</Text>
-      {pop ? <FindModal q0={pop.q} multi={pop.multi} sel={pop.multi ? many : one} onClose={() => setPop(null)} onDone={(c) => ((pop.multi ? setMany : setOne)(c), setPop(null))} /> : null}
+      <Text size={12} tone="muted">저장되는 값(코드): 승인자 {one[0] || '-'} · 적용 조직 {many.join(', ') || '-'}</Text>
+      {pop ? <FindModal kind={pop.multi ? FIND_ORG : FIND_USER} q0={pop.q} multi={pop.multi} sel={pop.multi ? many : one} onClose={() => setPop(null)} onDone={(c) => ((pop.multi ? setMany : setOne)(c), setPop(null))} /> : null}
     </Stack>
   );
 }
@@ -158,6 +162,38 @@ function WaitDemo() {
     <Stack gap={32}>
       <WaitField {...s} onCode={(code) => setS({ ...s, code, error: undefined })} onSend={() => setS(start)} onCheck={() => setS(s.code === CODE ? { ...s, status: 'done' } : { ...s, error: BAD })} />
       <WaitTable rows={rows} onSend={(i) => row(i, start)} onCode={(i, code) => row(i, { code, error: undefined })} onCheck={(i) => row(i, rows[i].code === CODE ? { status: 'done' } : { error: BAD })} />
+    </Stack>
+  );
+}
+
+/** 입력 스택 · 입력 테이블: 추가 · 삭제는 화면 안에서만 바뀌고, 받은 값은 [저장](화면 CTA) 하나로 함께 확정한다. 필수(셀렉트)를 다 고르기 전까지 [저장]은 비활성 */
+function StackDemo() {
+  const [toast, show] = useToast();
+  const [stack, setStack] = useState<StackRow[]>(rowsOf([['', '']]));
+  const [table, setTable] = useState<StackRow[]>(rowsOf([['휴대폰', ''], ['', '']]));
+  const [fixed, setFixed] = useState<StackRow[]>(rowsOf(TEL.map((k) => [k, ''])));
+  const ready = [...stack, ...table].every((r) => r.kind);
+  return (
+    <Stack gap={24}>
+      <Row gap={40} align="flex-start" wrap>
+        <Stack gap={12}>
+          <Text size={12} tone="muted">입력 스택 · 최소 1건 · 최대 5개</Text>
+          <InputStack rows={stack} onRows={setStack} />
+        </Stack>
+        <Stack gap={12}>
+          <Text size={12} tone="muted">입력 테이블 · 행 추가형</Text>
+          <InputTable rows={table} onRows={setTable} />
+        </Stack>
+        <Stack gap={12}>
+          <Text size={12} tone="muted">입력 테이블 · 고정 행형</Text>
+          <InputTable fixed title="고정 연락처" rows={fixed} onRows={setFixed} />
+        </Stack>
+      </Row>
+      <Row gap={12}>
+        <Button size="medium" label="저장" disabled={!ready} onClick={() => show(`비상 연락처 ${stack.length}건 · 연락처 ${table.length}건을 함께 저장했습니다.`)} />
+        {ready ? null : <Text size={12} tone="muted">관계 · 종류를 모두 고르면 저장할 수 있습니다.</Text>}
+      </Row>
+      {toast}
     </Stack>
   );
 }
@@ -258,9 +294,10 @@ function ProgressDemo() {
 
 export const content: Record<string, FC> = {
   column_setting: () => <Try hint="표 오른쪽 위 아이콘을 누르고 컬럼을 넣거나 빼 보세요. [적용]을 눌러야 표가 바뀌고, 다시 열어도 유지됩니다. [초기화]는 기본 구성으로 돌립니다."><ColumnDemo /></Try>,
-  value_find: () => <Try hint="'강'을 입력해 후보에서 고르거나, 고르지 않고 벗어나 보세요. D2001처럼 코드를 그대로 넣어도 값이 정해집니다. 오른쪽 버튼은 입력한 글자로 찾기 팝업을 엽니다."><FindDemo /></Try>,
+  value_find: () => <Try hint="승인자에 '김'을 입력해 방향키나 마우스로 후보를 고르세요(같은 이름은 소속으로 가립니다). 'ㄹ'처럼 맞는 것이 없으면 [더 찾기]가 남고, 고르지 않고 벗어나면 오류로 보입니다. U0005처럼 ID를 그대로 넣어도 값이 정해지고, 오른쪽 버튼은 입력한 글자로 찾기 팝업을 엽니다. 적용 조직은 여러 곳을 칩으로 담습니다."><FindDemo /></Try>,
   value_copy: () => <Try hint="값 뒤 아이콘을 누르면 값 전체가 복사되고 토스트가 뜹니다. 입력칸을 비우면 아이콘이 사라집니다."><CopyDemo /></Try>,
   form_input_wait: () => <Try hint="[인증번호 발송]을 누르고 123456을 입력해 확인해 보세요. 다른 번호는 오류로 보이고, [재발송]은 시간을 다시 잽니다. (예시 제한 시간 3분)"><WaitDemo /></Try>,
+  form_input_stack: () => <Try hint="입력 스택의 [추가]로 묶음을 5개까지 더해 보세요(상한에 이르면 [추가]가 막히고, 1개만 남으면 삭제가 막힙니다). 새 묶음이 생기면 첫 칸으로 포커스가 옮겨 갑니다. 입력 테이블은 [행 추가]에 상한이 없고, 고정 행형은 추가 · 삭제가 없습니다. 값은 [저장] 하나로 함께 확정합니다."><StackDemo /></Try>,
   content_list: () => <Try hint="화살표가 있는 항목을 눌러 보고, [메모 남기기]로 이력이 위에 쌓이는 것을 확인해 보세요."><ListDemo /></Try>,
   content_container: () => <Try hint="카드를 골라 보고, 아코디언에서 색상을 바꾸면 뒤에서 고른 용량이 지워지는 것을 확인해 보세요. 캐러셀은 화살표와 표시점으로 넘깁니다."><ContainerDemo /></Try>,
   content_graph: () => <Try hint="그래프 종류를 바꾸고 막대 · 조각 · 지점에 마우스를 올려 보세요. [표로 보기]로 같은 값을 표로 볼 수 있습니다."><GraphDemo /></Try>,

@@ -28,12 +28,14 @@
    "name": "status",
    "figmaName": "status",
    "type": "variant",
-   "default": "card",
+   "default": "cardPopup",
    "options": [
-    "card",
-    "list",
+    "cardPopup",
+    "listPopup",
     "sidePopup",
-    "sidepanel"
+    "sidepanel",
+    "card",
+    "list"
    ]
   }
  ],
@@ -41,7 +43,7 @@
   {
    "nodeId": "107823:31979",
    "props": {
-    "status": "card"
+    "status": "cardPopup"
    },
    "size": [
     720,
@@ -49,23 +51,33 @@
    ]
   },
   {
+   "nodeId": "127250:221194",
+   "props": {
+    "status": "card"
+   },
+   "size": [
+    1386,
+    371
+   ]
+  },
+  {
    "nodeId": "107823:32294",
+   "props": {
+    "status": "listPopup"
+   },
+   "size": [
+    960,
+    937
+   ]
+  },
+  {
+   "nodeId": "127250:220969",
    "props": {
     "status": "list"
    },
    "size": [
-    960,
-    935
-   ]
-  },
-  {
-   "nodeId": "107823:32339",
-   "props": {
-    "status": "sidePopup"
-   },
-   "size": [
-    720,
-    432
+    1386,
+    865
    ]
   },
   {
@@ -76,6 +88,16 @@
    "size": [
     340,
     838
+   ]
+  },
+  {
+   "nodeId": "107823:32339",
+   "props": {
+    "status": "sidePopup"
+   },
+   "size": [
+    720,
+    434
    ]
   }
  ]

@@ -1,9 +1,9 @@
-// SB 블록 미리보기 · 컨텐트 부품 (열 설정 · 값 찾기 · 값 복사 · 처리 대기 · 목록 · 카드 · 그래프 · 진행). DS 컴포넌트 + kit · parts 틀로 조립한다.
+// SB 블록 미리보기 · 컨텐트 부품 (열 설정 · 값 찾기 · 값 복사 · 처리 대기 · 입력 스택 · 목록 · 카드 · 그래프 · 진행). DS 컴포넌트 + kit · parts 틀로 조립한다.
 // 구성 · 간격 · 둥글기 · 버튼 종류는 Figma BSS Block List(catalog/sb-masters)의 값을 토큰으로 옮겼다. Figma에 없는 상태는 캡션에 '(Figma에 없음)'으로 적는다.
 // 여기 부품은 상태를 스스로 갖고 있어 직접 해보기(demos/content.tsx)도 그대로 쓴다. 번호는 n(기본 off)을 넘길 때만 붙는다.
-import { Fragment, useEffect, useId, useState } from 'react';
-import type { CSSProperties, FC, ReactNode } from 'react';
-import { Accordion, Badge, Button, Checkbox, Divider, FilterChip, GridCell, GridHeader, GridText, HelperText, Icon, Label, ProgressBar, RemoveChip, SearchField, Switch, TextField, Toast, Tooltip, tok } from '../../../ds';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import type { CSSProperties, FC, KeyboardEvent, ReactNode } from 'react';
+import { Accordion, Badge, Button, Checkbox, Divider, FilterChip, GridCell, GridHeader, GridText, HelperText, Icon, Label, OptionList, ProgressBar, RemoveChip, SearchField, Select, Switch, TextField, Toast, Tooltip, tok } from '../../../ds';
 import type { ProgressBarStatus } from '../../../ds';
 import { fieldColors } from '../../../ds/field';
 import { textStyle } from '../../../ds/shared';
@@ -99,55 +99,98 @@ export const ORGS: Org[] = [
   ['광주지점', '호남본부', 'D3001'],
   ['대전지점', '충청본부', 'D4001'],
 ].map(([name, up, code]) => ({ name, up, code }));
-const hits = (q: string) => ORGS.filter((o) => !q || o.name.includes(q) || o.code.toLowerCase().includes(q.toLowerCase()));
+/** 사용자 (승인자 찾기). Figma 값 찾아 입력하기_v2.6 예시(TC-AutoCompleteField · 라벨 '승인자')의 후보를 따름 — 같은 이름이 있어 소속으로 가린다 */
+export const PEOPLE: Org[] = [
+  ['홍길동', '고객지원팀', 'U0001'],
+  ['홍길동', '영업1팀', 'U0002'],
+  ['김민준', '영업2팀', 'U0003'],
+  ['김민준', '부산고객센터', 'U0004'],
+  ['김서연', '강남고객센터', 'U0005'],
+  ['김지훈', '영업기획팀', 'U0006'],
+  ['김하은', '고객지원팀', 'U0007'],
+  ['이수진', '영업1팀', 'U0008'],
+  ['박서준', '강남고객센터', 'U0009'],
+].map(([name, up, code]) => ({ name, up, code }));
+/** 명칭은 일부 일치, 코드는 앞부분 일치 (가이드 값 찾아 입력하기 › 자동완성 › 검색어) */
+const hits = (q: string, data: Org[]) => data.filter((o) => !q || o.name.includes(q) || o.code.toLowerCase().startsWith(q.toLowerCase()));
+/** 정해진 값의 표시: 명칭(기본). 같은 명칭이 있는 대상은 명칭 뒤에 구분값을 붙인다 (예. 홍길동 (고객지원팀)) — 코드는 구분값으로 쓰지 않는다 */
+export const shown = (o: Org, data: Org[]) => (data.some((x) => x !== o && x.name === o.name) ? `${o.name} (${o.up})` : o.name);
+/** 승인자 찾기 입력 (Figma 예시의 라벨 · 대상) */
+export const APPROVER = { label: '승인자', data: PEOPLE, placeholder: '이름 또는 사용자 ID' };
 
-/** 찾은 글자 강조 */
+/** 찾은 글자 강조 (글자 크기 · 색은 목록 항목을 그대로 받고 일치 구간만 브랜드 색) */
 const Hit = ({ text, q }: { text: string; q: string }) => {
   const i = q ? text.indexOf(q) : -1;
-  return (
-    <T13 tone="color-fg-neutral-strong-default" w={500}>
-      {i < 0 ? text : <>{text.slice(0, i)}<span style={{ color: tok('color-fg-brand-strong-default') }}>{q}</span>{text.slice(i + q.length)}</>}
-    </T13>
-  );
+  return <span style={{ whiteSpace: 'nowrap' }}>{i < 0 ? text : <>{text.slice(0, i)}<span style={{ color: tok('color-fg-brand-strong-default') }}>{q}</span>{text.slice(i + q.length)}</>}</span>;
 };
-/** 자동완성 후보 목록 (DS에 목록 컴포넌트가 따로 없어 select 목록 토큰 자리를 틀로 그림) */
-function Options({ q, sel, onPick, onMore, n, float }: { q: string; sel: string[]; onPick: (o: Org) => void; onMore?: () => void; n: Nf; float?: boolean }) {
-  const L = hits(q);
+/** 후보 한 줄: 명칭(일치 구간 강조) · 보조값(소속 · 상위 조직, 코드) · 이미 고른 후보의 '선택됨' */
+const Cand = ({ o, q, on }: { o: Org; q: string; on: boolean }) => (
+  <span style={{ display: 'flex', alignItems: 'center', gap: tok('space-8'), minWidth: 0 }}>
+    <Hit text={o.name} q={q} />
+    <span style={{ ...textStyle('label-14-400'), color: tok('color-fg-neutral-muted-default'), flex: '1 1 0', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{o.up} · {o.code}</span>
+    {on ? <span style={{ ...textStyle('label-14-500'), color: tok('color-fg-brand-strong-default'), whiteSpace: 'nowrap' }}>선택됨</span> : null}
+  </span>
+);
+/** 후보 최대 개수 (넘치면 [더 찾기]에 전체 건수) */
+const MAX_CAND = 5;
+/**
+ * 자동완성 후보 목록: 후보는 DS OptionList(type suggestion · Figma _Item/AutoComplete/Option 자리), 목록 끝에 결과 없음 문구 · 구분선 · [더 찾기].
+ * OptionList에 끝 줄 자리가 없어 같은 목록 토큰(select-list-*)의 틀로 감싸고, 안의 OptionList는 제 그림자 · 여백을 끈다.
+ * act = 방향키로 가리킨 후보(-1 없음, 포커스는 입력란에 둔 채 aria-activedescendant로 알린다)
+ */
+function Options({ id, L, q, sel, act, onPick, onMore, n, float }: { id: string; L: Org[]; q: string; sel: string[]; act: number; onPick: (o: Org) => void; onMore?: () => void; n: Nf; float?: boolean }) {
+  const top = L.slice(0, MAX_CAND);
   return (
-    <div role="listbox" aria-label="후보" style={{ ...(float ? { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 5 } : {}), marginTop: tok('space-4'), padding: tok('space-4'), background: tok('color-bg-base'), border: line, borderRadius: tok('radius-6'), boxShadow: tok('shadow-medium') }}>
-      {L.slice(0, 5).map((o, i) => {
-        const on = sel.includes(o.code);
-        const row = (
-          <button type="button" role="option" aria-selected={on} onMouseDown={(e) => e.preventDefault()} onClick={() => onPick(o)} style={{ ...bareBtn, display: 'flex', alignItems: 'center', gap: tok('space-8'), width: '100%', padding: `${tok('space-10')} ${tok('space-12')}`, borderRadius: tok('radius-4'), background: i === 0 ? tok('color-bg-neutral-muted') : 'transparent' }}>
-            <Hit text={o.name} q={q} />
-            <T13 style={{ flex: '1 1 0' }}>{o.up} · {o.code}</T13>
-            {on ? <T13 tone="color-fg-brand-strong-default">선택됨</T13> : null}
-          </button>
-        );
-        return <Fragment key={o.code}>{i === 0 ? n('1-1-1', row) : row}</Fragment>;
-      })}
-      {L.length ? null : (
-        <div style={{ padding: `${tok('space-16')} ${tok('space-12')}` }}>
+    <div style={{ ...(float ? { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 5 } : {}), boxSizing: 'border-box', display: 'flex', flexDirection: 'column', marginTop: tok('select-list-space-offset'), padding: `${tok('select-list-space-padding-y')} ${tok('select-list-space-padding-x')}`, borderRadius: tok('select-list-radius'), background: tok('select-list-color-bg-default'), boxShadow: tok('select-list-shadow') }}>
+      {top.length ? (
+        n(
+          '1-1-1',
+          <OptionList
+            id={id}
+            aria-label="후보"
+            type="suggestion"
+            size="large"
+            width="100%"
+            rows={0}
+            tabIndex={-1}
+            showScrollbar={false}
+            options={top.map((o) => ({ value: o.code, label: o.name }))}
+            activeIndex={act}
+            onChange={(c) => {
+              const o = top.find((x) => x.code === c);
+              if (o) onPick(o);
+            }}
+            renderLabel={(_, i) => <Cand o={top[i]} q={q} on={sel.includes(top[i].code)} />}
+            style={{ padding: 0, boxShadow: 'none' }}
+          />,
+        )
+      ) : (
+        <div role="status" style={{ padding: `${tok('space-12')} ${tok('select-option-space-padding-x')}` }}>
           <Text size={14} tone="faint">일치하는 항목이 없습니다</Text>
         </div>
       )}
       <Hr />
-      <div style={{ padding: `${tok('space-10')} ${tok('space-12')}` }} onMouseDown={(e) => e.preventDefault()}>
-        {n('1-1-2', <Button type="text" appearance="accent" size="medium" label={L.length > 5 ? `더 찾기 (${L.length}건)` : '더 찾기'} onClick={onMore} />)}
+      <div style={{ padding: `${tok('space-8')} ${tok('select-option-space-padding-x')} ${tok('space-4')}` }} onMouseDown={(e) => e.preventDefault()}>
+        {n('1-1-2', <Button type="text" appearance="accent" size="medium" label={L.length > MAX_CAND ? `더 찾기 (${L.length}건)` : '더 찾기'} onClick={onMore} />)}
       </div>
     </div>
   );
 }
 
 /**
- * 값 찾기 입력: 단일은 SearchField, 다중은 칩을 담는 입력란(DS에 다중 선택 입력란이 없어 field 토큰으로 그림) + 오른쪽 찾기 버튼.
- * onFind = 찾기 팝업 열기(입력한 글자를 넘긴다). 값 · 열림은 처음 값만 받고 스스로 바꾼다. picked를 주면 밖에서 값을 정한다.
+ * 값 찾기 입력 (Figma TC-AutoCompleteField): 단일은 SearchField, 다중은 칩을 담는 입력란(DS에 다중 선택 입력란이 없어 field 토큰으로 그림) + 오른쪽 찾기 버튼.
+ * 후보는 입력란 아래 OptionList(Options). 위 · 아래 방향키로 후보를 옮기고 Enter로 고르며, Esc는 후보 목록만 닫는다.
+ * data = 찾는 대상(기본 조직), placeholder = 입력란 안내. 정해진 값은 명칭으로, 같은 명칭이 있으면 구분값을 붙여 보인다(shown).
+ * onFind = 찾기 팝업 열기(입력한 글자를 넘긴다). 값 · 열림은 처음 값만 받고 스스로 바꾼다. sel · onSel로 밖에서 값을 정한다.
  */
-export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '', open0 = false, miss0 = false, expanded0 = false, onFind, noButton, float, n = off, chipN = off, state }: { label?: string; multi?: boolean; sel: string[]; onSel?: (codes: string[]) => void; q0?: string; open0?: boolean; miss0?: boolean; expanded0?: boolean; onFind?: (q: string) => void; noButton?: boolean; float?: boolean; n?: Nf; chipN?: Nf; state?: 'focus' }) {
+export function ValueFind({ label = '담당 조직', data = ORGS, placeholder = '조직명 또는 코드', multi, sel, onSel, q0 = '', open0 = false, miss0 = false, expanded0 = false, onFind, noButton, float, n = off, chipN = off, state }: { label?: string; data?: Org[]; placeholder?: string; multi?: boolean; sel: string[]; onSel?: (codes: string[]) => void; q0?: string; open0?: boolean; miss0?: boolean; expanded0?: boolean; onFind?: (q: string) => void; noButton?: boolean; float?: boolean; n?: Nf; chipN?: Nf; state?: 'focus' }) {
   const [q, setQ] = useState(q0);
   const [open, setOpen] = useState(open0);
   const [miss, setMiss] = useState(miss0);
   const [wide, setWide] = useState(expanded0);
+  // 방향키로 가리킨 후보 (-1 없음). 글자가 바뀌거나 목록이 닫히면 지운다
+  const [act, setAct] = useState(-1);
+  const listId = useId();
   // 값이 정해지면(찾기 팝업 포함) 입력하던 글자와 오류를 지운다
   const picked = sel.join();
   const [seen, setSeen] = useState(picked);
@@ -156,12 +199,16 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
     setSeen(picked);
     if (picked) (setQ(''), setMiss(false));
   }, [picked, seen]);
-  const names = sel.map((c) => ORGS.find((o) => o.code === c)!).filter(Boolean);
+  const names = sel.map((c) => data.find((o) => o.code === c)!).filter(Boolean);
   const set = (x: string[]) => onSel?.(x);
+  const showList = open && (!!q || !!multi);
+  const L = hits(q.trim(), data);
+  const top = Math.min(L.length, MAX_CAND);
   // onSel이 없는 상태 그림은 읽기 전용: 고르기 · 찾기 · 더 보기 · Esc · 입력으로 그림이 바뀌지 않게 한다
   const pick = (o: Org) => {
     if (!onSel) return;
     setMiss(false);
+    setAct(-1);
     if (multi) {
       set(sel.includes(o.code) ? sel.filter((c) => c !== o.code) : [...sel, o.code]);
       setQ('');
@@ -175,22 +222,41 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
     if (!onSel) return;
     setOpen(false);
     setWide(false);
-    const exact = ORGS.find((o) => o.code.toLowerCase() === q.trim().toLowerCase());
+    setAct(-1);
+    const exact = data.find((o) => o.code.toLowerCase() === q.trim().toLowerCase());
     if (exact) (setMiss(false), setQ(''), set(multi ? [...new Set([...sel, exact.code])] : [exact.code]));
     else setMiss(!!q.trim());
   };
+  /** Enter: 가리킨 후보가 있으면 그것, 없으면 아직 고르지 않은 첫 후보 */
   const enter = () => {
-    const first = hits(q.trim()).find((o) => !sel.includes(o.code));
+    if (showList && act >= 0 && act < top) return pick(L[act]);
+    const first = L.find((o) => !sel.includes(o.code));
     if (q.trim() && first) pick(first);
   };
+  /** 위 · 아래 방향키로 후보를 옮기고, Esc는 후보 목록만 닫는다 (처리한 Esc는 표시 — 디스크립션 창이 함께 닫히지 않게). 목록이 닫혀 있으면 바깥으로 */
+  const keys = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (!onSel || e.nativeEvent.isComposing) return;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && showList && top) {
+      e.preventDefault();
+      const down = e.key === 'ArrowDown';
+      setAct((a) => (down ? (a + 1) % top : a <= 0 ? top - 1 : a - 1));
+    } else if (e.key === 'Escape' && showList) {
+      e.preventDefault();
+      setOpen(false);
+      setAct(-1);
+    }
+  };
+  const typed = (x: string) => (setQ(x), setOpen(!!x || !!multi), setMiss(false), setAct(-1));
   const find = () => {
     if (onSel) setOpen(false);
     onFind?.(q);
   };
+  // 입력란과 후보 목록 잇기 (가리킨 후보는 포커스를 입력란에 둔 채 aria-activedescendant로)
+  const combo = { 'aria-autocomplete': 'list' as const, 'aria-controls': showList && top ? listId : undefined, 'aria-activedescendant': showList && act >= 0 && act < top ? `${listId}-opt-${act}` : undefined };
   const few = !wide && !open && names.length > 2;
   const c = fieldColors(wide || open || state === 'focus' ? 'focus' : 'default', 'none', miss);
   const chips = (few ? names.slice(0, 2) : names).map((o, i) => {
-    const chip = <RemoveChip label={o.name} removeLabel={`${o.name} 삭제`} onRemove={() => set(sel.filter((x) => x !== o.code))} />;
+    const chip = <RemoveChip label={shown(o, data)} removeLabel={`${shown(o, data)} 삭제`} onRemove={() => set(sel.filter((x) => x !== o.code))} />;
     return <Fragment key={o.code}>{i === 0 ? chipN('1-3-1', chip) : chip}</Fragment>;
   });
   // 번호를 붙이는 그림은 배지가 라벨을 가리지 않게 라벨과 입력란 사이를 조금 더 띄운다
@@ -213,15 +279,16 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
           {few ? null : (
             <input
               aria-label={`${label} 찾기`}
+              {...combo}
               autoFocus={wide && !!onSel}
               value={q}
               readOnly={!onSel}
               tabIndex={onSel ? undefined : -1}
-              placeholder={names.length ? undefined : '조직명 또는 코드'}
-              onChange={(e) => (setQ(e.target.value), setOpen(true), setMiss(false))}
+              placeholder={names.length ? undefined : placeholder}
+              onChange={(e) => typed(e.target.value)}
               onFocus={() => onSel && setOpen(true)}
               onBlur={leave}
-              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : e.key === 'Escape' && open && onSel ? (e.preventDefault(), setOpen(false)) : undefined)}
+              onKeyDown={(e) => (e.key === 'Enter' && !e.nativeEvent.isComposing ? enter() : keys(e))}
               style={{ ...textStyle('label-16-400'), flex: '1 1 0', minWidth: tok('size-64'), margin: 0, padding: 0, border: 0, outline: 'none', background: 'transparent', color: tok('color-fg-neutral-strong-default') }}
             />
           )}
@@ -233,24 +300,20 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
     <SearchField
       showLabel
       label={label}
-      placeholder="조직명 또는 코드"
+      placeholder={placeholder}
       width="100%"
       size="large"
       state={state ? 'typing' : undefined}
-      value={q || names[0]?.name || ''}
+      value={q || (names[0] ? shown(names[0], data) : '')}
       invalid={miss}
       showHelperText={miss}
       helperText="목록에서 선택해 주세요"
-      onChange={(x) => onSel && (setQ(x), setOpen(!!x), setMiss(false), sel.length && set([]))}
+      {...combo}
+      // 정해진 값을 고치기 시작하면 값을 풀고 다시 고르게 한다
+      onChange={(x) => onSel && (typed(x), sel.length && set([]))}
       onSearch={enter}
       onBlur={leave}
-      // 후보 목록이 열려 있을 때 Esc는 목록만 닫는다 (처리한 Esc는 표시 — 디스크립션 창이 함께 닫히지 않게). 목록이 닫혀 있으면 바깥으로
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open && q && onSel) {
-          e.preventDefault();
-          setOpen(false);
-        }
-      }}
+      onKeyDown={keys}
     />
   );
   return (
@@ -259,7 +322,7 @@ export function ValueFind({ label = '담당 조직', multi, sel, onSel, q0 = '',
         '1-1',
         <div style={{ position: 'relative', flex: '1 1 0', minWidth: 0 }}>
           {field}
-          {open && (q || multi) ? <Options q={q.trim()} sel={sel} onPick={pick} onMore={find} n={n} float={float} /> : null}
+          {showList ? <Options id={listId} L={L} q={q.trim()} sel={sel} act={act} onPick={pick} onMore={find} n={n} float={float} /> : null}
         </div>,
       )}
       {noButton ? null : (
@@ -403,6 +466,124 @@ export const WaitTable = ({ rows, onSend, onCode, onCheck, n = off }: { rows: Wa
     })}
   </div>
 );
+
+// ---------- form_input_stack ----------
+// Figma: BSS Block List › 특이데이터입력 › <입력 스택> · <입력 테이블> (설명 글 없음 — 규칙은 UX 패턴 가이드 특이 데이터 입력 › 입력 스택 · 입력 테이블)
+//   한 줄(list → gap 18): Select(required · medium 184, 첫 줄만 showLabel 'Label 1/5') · TextField(showClear · medium 173) · Button icon · danger · medium(36)
+//   묶음 사이 ↓ gap 13. 입력 스택 끝 줄: Button secondary · small '추가'(앞 아이콘) + Label subtle '최대 5개'. 입력 테이블 끝: Button secondary · small '행 추가'(앞 아이콘) 오른쪽 정렬
+//   간격 18 · 13은 토큰이 없어 가까운 space-16 · space-12로 둔다
+
+/** 묶음(행) 하나: 고른 종류(셀렉트 · 필수) + 입력값 */
+export type StackRow = { id: number; kind: string; text: string };
+export const rowsOf = (L: [string, string][]): StackRow[] => L.map(([kind, text], i) => ({ id: i + 1, kind, text }));
+/** 입력 스택 예시: 비상 연락처 (최소 1건 · 최대 5개 — Figma 예시 '최대 5개') */
+export const STACK_MIN = 1;
+export const STACK_MAX = 5;
+const REL = ['배우자', '자녀', '부모', '형제자매', '기타'];
+/** 입력 테이블 예시: 연락처 (가이드 예. 연락처 · 고정 행형은 휴대폰 · 자택 · 회사) */
+export const TEL = ['휴대폰', '자택', '회사'];
+const SEL_W = w(4.6);
+/** 번호 상자: 내용 폭만큼 두고, 오른쪽 끝 삭제 버튼(36)보다 긴 하위 번호 배지가 상자 밖으로 나가지 않게 오른쪽을 조금 띄운다 */
+const STACK_OUT: CSSProperties = { alignSelf: 'flex-start', paddingRight: tok('space-12') };
+const TXT_W = w(4.3);
+
+/** 새 묶음(행)을 더하거나 뺀 뒤 그 자리의 첫 필드로 포커스를 옮긴다 (가이드: '추가'를 누르면 빈 묶음이 생기고 첫 필드로 포커스) */
+function useRowFocus(rows: StackRow[]) {
+  const refs = useRef(new Map<number, HTMLElement>());
+  const [want, setWant] = useState<number | null>(null);
+  useEffect(() => {
+    if (want === null) return;
+    refs.current.get(want)?.focus();
+    setWant(null);
+  }, [want, rows]);
+  const bind = (id: number) => (el: HTMLElement | null) => {
+    if (el) refs.current.set(id, el);
+    else refs.current.delete(id);
+  };
+  return { bind, focus: setWant };
+}
+/** 묶음 더하기 · 빼기 (onRows가 없으면 상태 그림 — 그대로 둔다) */
+function rowOps(rows: StackRow[], onRows: ((r: StackRow[]) => void) | undefined, focus: (id: number) => void) {
+  const add = () => {
+    if (!onRows) return;
+    const id = Math.max(0, ...rows.map((r) => r.id)) + 1;
+    onRows([...rows, { id, kind: '', text: '' }]);
+    focus(id);
+  };
+  const del = (i: number) => {
+    if (!onRows) return;
+    const next = rows.filter((_, k) => k !== i);
+    onRows(next);
+    if (next.length) focus(next[Math.min(i, next.length - 1)].id);
+  };
+  const put = (i: number, p: Partial<StackRow>) => onRows?.(rows.map((r, k) => (k === i ? { ...r, ...p } : r)));
+  return { add, del, put };
+}
+
+/** 묶음(행) 한 줄: 셀렉트(필수) · 입력란(값 삭제 아이콘) · 삭제. label을 주면 셀렉트 위에 라벨(첫 묶음). 묶음마다 저장 버튼은 두지 않는다(받은 값은 화면 CTA로 확정) */
+function StackLine({ name, row, label, kinds, kindName, textName, ph, canDel, bind, put, onDel, n = off, delK }: { name: string; row: StackRow; label?: string; kinds: string[]; kindName: string; textName: string; ph: string; canDel: boolean; bind: (el: HTMLElement | null) => void; put: (p: Partial<StackRow>) => void; onDel: () => void; n?: Nf; delK?: string }) {
+  const del = <Button type="icon" appearance="danger" size="medium" icon="line/delete" label={`${name} 삭제`} disabled={!canDel} onClick={onDel} />;
+  return (
+    <Row gap={16} align="flex-end">
+      <Select ref={bind} size="medium" importance="required" showLabel={!!label} label={label} aria-label={label ? undefined : `${name} ${kindName}`} options={kinds} placeholder={`${kindName} 선택`} value={row.kind} onChange={(kind) => put({ kind })} width={SEL_W} minWidth={0} />
+      <TextField size="medium" aria-label={`${name} ${textName}`} placeholder={ph} inputMode="tel" value={row.text} onChange={(text) => put({ text })} width={TXT_W} />
+      {delK ? n(delK, del) : del}
+    </Row>
+  );
+}
+
+/**
+ * 입력 스택 (상한 있음 · max null이면 상한 없음): 같은 묶음을 위에서 아래로 쌓고 마지막 묶음 아래에 [추가] · 상한 표기. 첫 묶음 라벨에 지금 건수 / 상한.
+ * 처음부터 최소 건수만큼 묶음을 두고, 최소 건수만큼 남으면 모든 삭제를, 상한에 이르면 [추가]를 비활성으로 둔다.
+ */
+export function InputStack({ rows, onRows, title = '비상 연락처', min = STACK_MIN, max = STACK_MAX, n = off }: { rows: StackRow[]; onRows?: (r: StackRow[]) => void; title?: string; min?: number; max?: number | null; n?: Nf }) {
+  const { bind, focus } = useRowFocus(rows);
+  const { add, del, put } = rowOps(rows, onRows, focus);
+  // 상한 없음(max null): 첫 묶음 라벨은 지금 건수만, 상한 표기 없음, [추가]는 늘 활성 (AI 판단 — 가이드 기본 정책 4 'Title과 건수')
+  const full = max != null && rows.length >= max;
+  return (
+    <div role="group" aria-label={title} style={{ display: 'flex', flexDirection: 'column', gap: tok('space-12'), width: 'max-content', maxWidth: '100%' }}>
+      {rows.map((r, i) => {
+        const el = <StackLine key={r.id} name={`${title} ${i + 1}`} row={r} label={i ? undefined : max != null ? `${title} ${rows.length}/${max}` : `${title} ${rows.length}건`} kinds={REL} kindName="관계" textName="휴대폰 번호" ph="휴대폰 번호" canDel={rows.length > min} bind={bind(r.id)} put={(p) => put(i, p)} onDel={() => del(i)} n={n} delK={i ? undefined : '1-1-2'} />;
+        return i ? el : <Fragment key={r.id}>{n('1-1-1', el)}</Fragment>;
+      })}
+      <Row gap={12}>
+        {n('1-1-3', <Button appearance="secondary" size="small" label="추가" showLeadingIcon leadingIcon="line/plus" disabled={full} onClick={add} />)}
+        {max != null ? n('1-1-4', <Label emphasis="subtle" label={`최대 ${max}개`} />) : null}
+      </Row>
+    </div>
+  );
+}
+
+/**
+ * 입력 테이블: 표의 행마다 값을 받는다 (인라인 편집 테이블의 변형 — 편집 셀 · 셀 오류 · 정렬 제한은 table_form_inline을 따름).
+ * 행 추가형 = 행 오른쪽 끝 삭제 + 표 아래 오른쪽 [행 추가] (받을 건수가 정해져 있지 않음). 고정 행형(fixed) = 정해진 행만, [행 추가] · 삭제 없음.
+ * Figma 예시는 표 틀 없이 입력 스택과 같은 줄로 그렸다.
+ */
+export function InputTable({ rows, onRows, fixed, title = '연락처', n = off }: { rows: StackRow[]; onRows?: (r: StackRow[]) => void; fixed?: boolean; title?: string; n?: Nf }) {
+  const { bind, focus } = useRowFocus(rows);
+  const { add, del, put } = rowOps(rows, onRows, focus);
+  const ids = useId();
+  return (
+    <div role="group" aria-label={title} style={{ display: 'flex', flexDirection: 'column', gap: tok('space-12'), width: 'max-content', maxWidth: '100%' }}>
+      {rows.map((r, i) =>
+        fixed ? (
+          // 고정 행형: 행의 종류는 정해져 있어 고르지 않는다 (라벨 + 입력란)
+          <Row key={r.id} gap={16}>
+            <span style={{ display: 'flex', alignItems: 'center', width: SEL_W, height: tok('size-36') }}>
+              <Label label={r.kind} htmlFor={`${ids}-${r.id}`} />
+            </span>
+            <TextField id={`${ids}-${r.id}`} size="medium" placeholder={`${r.kind} 번호`} inputMode="tel" value={r.text} onChange={(text) => put(i, { text })} width={TXT_W} />
+          </Row>
+        ) : (
+          // 받을 건수가 정해져 있지 않아 행을 모두 지울 수는 있지만, 빈 표가 되지 않게 1행은 남긴다 (AI 판단)
+          <StackLine key={r.id} name={`${title} ${i + 1}`} row={r} kinds={TEL} kindName="종류" textName="번호" ph="번호" canDel={rows.length > 1} bind={bind(r.id)} put={(p) => put(i, p)} onDel={() => del(i)} n={n} delK={i ? undefined : '1-2-1'} />
+        ),
+      )}
+      {fixed ? null : <Row justify="flex-end">{n('1-2-2', <Button appearance="secondary" size="small" label="행 추가" showLeadingIcon leadingIcon="line/plus" onClick={add} />)}</Row>}
+    </div>
+  );
+}
 
 // ---------- content_list ----------
 
@@ -941,16 +1122,17 @@ export const content: Record<string, FC> = {
     return (
       <States
         all
-        note="후보나 찾기 팝업에서 골라야 값이 정해진다. 다중 선택은 넘치면 '+N'으로 줄이고, 누르면 4줄까지 펼친다."
+        note="후보나 찾기 팝업에서 골라야 값이 정해진다. 정해진 값은 명칭으로 보이고, 같은 명칭이 있으면 뒤에 구분값(소속)을 붙인다. 다중 선택은 넘치면 '+N'으로 줄이고, 누르면 4줄까지 펼친다."
         items={[
-          ['1. 단일 · 기본', <ValueFind key="1" sel={[]} />],
-          ['2. 단일 · 입력 중 — 일치하는 글자를 강조한 후보와 [더 찾기]', <ValueFind key="2" sel={[]} q0="강" open0 state="focus" n={nn} />],
-          ['3. 단일 · 후보 없음', <ValueFind key="3" sel={[]} q0="릴" open0 state="focus" />],
-          ['4. 단일 · 고르지 않고 벗어남 — 입력한 글자는 그대로 둠 (Figma에 없음)', <ValueFind key="4" sel={[]} q0="강남" miss0 />],
-          ['5. 다중 · 접힘 — 칩 2개와 +N', <ValueFind key="5" multi sel={M} chipN={only('1-3-1', '1-3-2', '1-3')} />],
-          ['6. 다중 · 펼침 — 칩과 후보, 고른 후보는 "선택됨"', <ValueFind key="6" multi sel={M} expanded0 open0 />],
-          ['7. 다중 · 이어서 입력', <ValueFind key="7" multi sel={['D1001']} q0="강" open0 />],
-          ['8. 다중 · 후보 없음', <ValueFind key="8" multi sel={M} q0="릴" expanded0 open0 />],
+          ['1. 단일 · 기본 — 빈 입력란 (Figma 값 찾아 입력하기_v2.6 · 승인자)', <ValueFind key="1" {...APPROVER} sel={[]} />],
+          ['2. 단일 · 입력 중 — 일치하는 글자를 강조한 후보(명칭 · 소속 · ID)와 [더 찾기]', <ValueFind key="2" {...APPROVER} sel={[]} q0="김" open0 state="focus" n={nn} />],
+          ['3. 단일 · 후보 없음 — "일치하는 항목이 없습니다"와 [더 찾기]', <ValueFind key="3" {...APPROVER} sel={[]} q0="ㄹ" open0 state="focus" />],
+          ['4. 단일 · 선택됨 — 같은 이름이 있어 소속을 함께 표시', <ValueFind key="4" {...APPROVER} sel={['U0001']} />],
+          ['5. 단일 · 고르지 않고 벗어남 — 입력한 글자는 그대로 둠 (Figma에 없음)', <ValueFind key="5" {...APPROVER} sel={[]} q0="김민" miss0 />],
+          ['6. 다중 · 접힘 — 칩 2개와 +N', <ValueFind key="6" multi sel={M} chipN={only('1-3-1', '1-3-2', '1-3')} />],
+          ['7. 다중 · 펼침 — 칩과 후보, 고른 후보는 "선택됨"', <ValueFind key="7" multi sel={M} expanded0 open0 />],
+          ['8. 다중 · 이어서 입력', <ValueFind key="8" multi sel={['D1001']} q0="강" open0 />],
+          ['9. 다중 · 후보 없음', <ValueFind key="9" multi sel={M} q0="릴" expanded0 open0 />],
         ]}
       />
     );
@@ -978,6 +1160,20 @@ export const content: Record<string, FC> = {
         ['3. 기본 · 번호가 틀림 (Figma에 없음)', <WaitField key="3" status="wait" code="123450" left={152} error="인증번호가 맞지 않습니다. (TBD)" />],
         ['4. 기본 · 인증 완료', <WaitField key="4" status="done" />],
         ['5. 약식 · 테이블 셀 — 미인증 / 진행 중 / 시간 초과 / 완료', <Out key="5" n="1-2"><WaitTable n={nn} rows={[{ name: '김민수', status: 'before', code: '', left: 0 }, { name: '이서연', status: 'wait', code: '1234', left: 178 }, { name: '박지훈', status: 'late', code: '', left: 0 }, { name: '최유진', status: 'done', code: '', left: 0 }]} /></Out>],
+      ]}
+    />
+  ),
+  form_input_stack: () => (
+    <States
+      all
+      note="같은 묶음을 여러 건 받는다. 묶음 · 행마다 저장하지 않고 화면의 CTA로 함께 확정한다. 입력 스택은 최소 건수만큼 남으면 삭제를, 상한에 이르면 [추가]를 막는다."
+      items={[
+        ['1. 입력 스택 · 상한 있음 — 묶음 3개, 첫 묶음 라벨에 건수 / 상한, [추가] 옆 상한 표기 (Figma <입력 스택>)', <Out key="1" n="1-1" style={STACK_OUT}><InputStack n={nn} rows={rowsOf([['배우자', '010-1234-5678'], ['자녀', '010-9876-5432'], ['', '']])} /></Out>],
+        ['2. 입력 스택 · 처음 — 최소 1건만큼 빈 묶음 1개, 삭제 비활성 (Figma에 없음)', <InputStack key="2" rows={rowsOf([['', '']])} />],
+        ['3. 입력 스택 · 상한에 이름 — 묶음 5개, [추가] 비활성 (Figma에 없음)', <InputStack key="3" rows={rowsOf([['배우자', '010-1234-5678'], ['자녀', '010-9876-5432'], ['자녀', '010-5555-0101'], ['부모', '010-2222-3434'], ['기타', '010-7777-1212']])} />],
+        ['4. 입력 스택 · 상한 없음 — 첫 묶음 라벨에 건수만, 상한 표기 없음, [추가]는 늘 활성 (Figma에 없음 · 가이드 기준)', <InputStack key="4" max={null} rows={rowsOf([['배우자', '010-1234-5678'], ['', '']])} />],
+        ['5. 입력 테이블 · 행 추가형 — 행 오른쪽 끝 삭제, 아래 오른쪽 [행 추가] (Figma <입력 테이블> · 표 틀 없이 줄로 그림)', <Out key="5" n="1-2" style={STACK_OUT}><InputTable n={nn} rows={rowsOf([['휴대폰', '010-1234-5678'], ['회사', '02-1234-5678'], ['', '']])} /></Out>],
+        ['6. 입력 테이블 · 고정 행형 — 휴대폰 · 자택 · 회사, [행 추가] · 삭제 없음 (Figma에 없음 · 가이드 기준)', <InputTable key="6" fixed rows={rowsOf(TEL.map((k) => [k, k === '휴대폰' ? '010-1234-5678' : '']))} />],
       ]}
     />
   ),

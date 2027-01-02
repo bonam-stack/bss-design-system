@@ -633,6 +633,34 @@
           ],
           "why": "이동할지 머물지 고르게 하려면 버튼이 둘 있어야 하는데 DS Alert는 버튼 하나입니다. 같은 문제가 layout_form_stack에도 있습니다.",
           "hint": "취소 · 확인을 묻는 확인은 DS Dialog(showSecondaryAction)로 그립니다."
+        },
+        {
+          "level": "check",
+          "topic": "오른쪽 상세 패널(P-Detail Panel): SB는 내비게이션 | 컨텐트 두 영역 ↔ Figma 견본은 세 영역",
+          "sb": [
+            {
+              "kind": "desc",
+              "code": "layout_form_split",
+              "quote": "구성 요소 (좌 → 우): 내비게이션(세로 탭 [@1-1] / 다단 탭 [@1-3] / 단계형 [@1-4]) / 컨텐트 [@1-2]"
+            },
+            {
+              "kind": "desc",
+              "code": "layout_form_split",
+              "quote": "폭 → 12칸 기준으로 내비게이션 3, 컨텐트 9로 배치하고, 다단 탭이면 내비게이션 4, 컨텐트 8로 배치한다."
+            },
+            {
+              "kind": "desc",
+              "code": "layout_form_split",
+              "quote": "두 영역 → 각각 카드로 감싸지 않고 세로 구분선 1개로만 구분한다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 분할블록 List의 <탭> · <다단 탭> 견본은 P-Navi Panel(355 · 다단 409) | P-Input Panel(588 · 다단 538) | P-Detail Panel(400 × 738, 속성 1=조회후)을 사이 12로 나란히 둡니다. 상세 패널은 Title Area(높이 60, 버튼 2개) → Container(여백 24, 사이 24: 타이틀 · 텍스트, 칩 3개 '전체 · 유형A · 유형B', 청구액 '15,000원', 타이틀 + Label · Text 쌍) → footer(여백 16 · 24, '레이블 : 0000-0000')입니다. <스테퍼> 견본에는 없습니다."
+            }
+          ],
+          "why": "미리보기(4번 그림) · 직접 해보기(세로 탭 · 다단 탭)에 Figma 견본의 상세 패널을 오른쪽 4칸으로 더하고, SB 원문대로 카드 대신 세로 구분선으로 나눴습니다. SB 원문은 두 영역 · 3:9(4:8) 폭만 정하고 상세 패널의 용도 · 폭 · 버튼 · 조회 전 상태를 정하지 않아 번호를 붙이지 않았습니다. 상세 패널을 이 블록에 넣을지, 넣으면 폭(3:5:4 등)과 내용을 정해야 합니다."
         }
       ]
     },
@@ -2146,6 +2174,62 @@
             }
           ],
           "why": "요약 예시가 회선번호 · 고객명인데, 가이드는 인증 전에는 이름 · 연락처를 마스킹합니다(가*다, 010-12**-5***). 값 형식 규칙에 마스킹을 함께 정해야 합니다."
+        },
+        {
+          "level": "check",
+          "topic": "토글: 쌍 바로 뒤 '더보기' 아코디언 ↔ Figma 마스터는 줄 오른쪽 끝 '열기' 버튼",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "detail_info",
+              "quote": "접힘 모듈은 listState:collapsed, 라벨 \"더보기\" + 아이콘 OutlinedChevronDown."
+            },
+            {
+              "kind": "spec",
+              "code": "detail_info",
+              "quote": "토글은 양 끝으로 벌리지 않고 쌍 그룹 바로 뒤에 둔다"
+            },
+            {
+              "kind": "desc",
+              "code": "detail_info",
+              "quote": "'접힘'이면 → 라벨 '더보기'와 아래 방향 아이콘을 노출한다."
+            },
+            {
+              "kind": "desc",
+              "code": "detail_info",
+              "quote": "토글 [@1-2] → 요약 항목 바로 뒤에 배치한다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 상세정보 마스터([#b-ps-detail]) v2.6의 토글은 Accordion이 아니라 Button(type=text · variants=base · size=fixed)에 뒤 아이콘 ChevronDown(닫힘 '열기') · ChevronUp(열림 '접기')입니다. 요약 줄(Data group)이 폭을 채워 토글이 줄 오른쪽 끝에 붙습니다(열림 변형은 SPACE_BETWEEN). 마스터에는 요약 앞 타이틀(showTitle, 기본 켬)도 있습니다."
+            }
+          ],
+          "why": "미리보기 · 직접 해보기는 Figma 마스터대로 '열기' · '접기' 버튼을 요약 줄 오른쪽 끝에 그렸습니다. SB 스펙 · 디스크립션의 라벨('더보기'), 컴포넌트(accordion), 위치(쌍 바로 뒤)를 마스터에 맞출지 정해야 합니다. 마스터의 타이틀은 SB 원문에 없어 끄고 그렸습니다."
+        },
+        {
+          "level": "check",
+          "topic": "모듈 여백 · 열 안 간격: 좌우가 넉넉한 여백 · 열 안 12 ↔ Figma 사방 16 · 열 안 8",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "detail_info",
+              "quote": "안쪽 여백은 상하보다 좌우가 넉넉하다"
+            },
+            {
+              "kind": "spec",
+              "code": "detail_info",
+              "quote": "각 열은 `flex flex-col items-start gap-y-3`"
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 상세정보 마스터([#b-ps-detail]) v2.6: 모듈 안쪽 여백은 사방 16, 요약과 상세 사이 16입니다. 상세 영역(Data group detail, 슬롯)은 여백 16 · 20, 모서리 8, 바탕 color/container/control/subtle이고, 열마다 DataItem 2개를 사이 8로 쌓고 열 사이에 세로선(1 × 40, color/border/divider/weak)을 둡니다. 슬롯 견본은 3열이며 DataItem은 레이블 14/400 · 값 14/600 · 사이 12입니다."
+            }
+          ],
+          "why": "미리보기 · 직접 해보기는 마스터 값(모듈 사방 여백 16, 열 안 간격 8, 쌍 사이 12 · 값 600)으로 그렸습니다. SB 원문의 '좌우가 넉넉한 여백' · 열 안 간격 12(gap-y-3)와 다릅니다. 열 수는 슬롯 내용이라 SB 원문 전제(4열 2행)대로 두었습니다."
         }
       ]
     },
@@ -3672,6 +3756,29 @@
             }
           ],
           "why": "'검색 패널 열기'를 '찾기'로 볼지 정해야 합니다. 같은 문제가 search_assist에도 있습니다."
+        },
+        {
+          "level": "check",
+          "topic": "'전체 해제' 모양: 라벨 밑줄 ↔ Figma 마스터는 retry 아이콘 · 밑줄 없음",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "search_sub_assist",
+              "quote": "라벨 밑줄 반영"
+            },
+            {
+              "kind": "desc",
+              "code": "search_sub_assist",
+              "quote": "[전체 해제] → 적용 상태 칩 목록([@1-6]) 끝에 라벨 밑줄과 함께 노출한다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 액션 영역 마스터([#b-ps-action]) v2.6의 '필터칩/멀티셀렉트적용' 변형에서 '전체 해제'는 Button(type=text · variants=base · size=fixed)에 앞 아이콘 Icon/Line/Retry를 두고 밑줄이 없습니다(예전 P-btn_전체 해제)."
+            }
+          ],
+          "why": "미리보기 · 직접 해보기의 '전체 해제'는 Figma 마스터대로 retry 아이콘 · 밑줄 없음으로 그렸습니다. SB 스펙 · 디스크립션의 '라벨 밑줄'을 마스터에 맞출지 정해야 합니다. 같은 문제가 search_sub_general · search_sub_multi에도 있습니다."
         }
       ]
     },
@@ -3886,6 +3993,29 @@
             }
           ],
           "why": "SB는 폭을 플레이스홀더 · 내용 길이에 맞추는데, DS는 고정형(기본 200 · 최소 120 · 최대 400)과 가변형으로 폭을 정합니다. 어느 쪽을 따를지 정해야 합니다. 같은 문제가 조회조건 · 상세검색 SB 블록 대부분과 search_assist에도 있습니다."
+        },
+        {
+          "level": "check",
+          "topic": "'전체 해제' 모양: 라벨 밑줄 ↔ Figma 마스터는 retry 아이콘 · 밑줄 없음",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "search_sub_general",
+              "quote": "칩 목록 끝에 \"전체 해제\"(button type:text, appearance:base, size:fixed, state:default, 밑줄 표시)를 두며 동작은 초기화와 같다."
+            },
+            {
+              "kind": "desc",
+              "code": "search_sub_general",
+              "quote": "[전체 해제] → 적용 상태 칩 목록([@1-7]) 끝에 라벨 밑줄과 함께 노출한다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 액션 영역 마스터([#b-ps-action]) v2.6의 '필터칩/멀티셀렉트적용' 변형에서 '전체 해제'는 Button(type=text · variants=base · size=fixed)에 앞 아이콘 Icon/Line/Retry를 두고 밑줄이 없습니다(예전 P-btn_전체 해제)."
+            }
+          ],
+          "why": "미리보기 · 직접 해보기의 '전체 해제'는 Figma 마스터대로 retry 아이콘 · 밑줄 없음으로 그렸습니다. SB 스펙 · 디스크립션의 '밑줄 표시'를 마스터에 맞출지 정해야 합니다. 같은 문제가 search_sub_assist · search_sub_multi에도 있습니다."
         }
       ]
     },
@@ -4195,6 +4325,29 @@
             }
           ],
           "why": "SB는 폭을 플레이스홀더 · 내용 길이에 맞추는데, DS는 고정형(기본 200 · 최소 120 · 최대 400)과 가변형으로 폭을 정합니다. 어느 쪽을 따를지 정해야 합니다. 같은 문제가 조회조건 · 상세검색 SB 블록 대부분과 search_assist에도 있습니다."
+        },
+        {
+          "level": "check",
+          "topic": "'전체 해제' 모양: 라벨 언더라인 ↔ Figma 마스터는 retry 아이콘 · 밑줄 없음",
+          "sb": [
+            {
+              "kind": "spec",
+              "code": "search_sub_multi",
+              "quote": "라벨 언더라인 표시"
+            },
+            {
+              "kind": "desc",
+              "code": "search_sub_multi",
+              "quote": "[전체 해제] → 적용 상태 칩 목록([@1-11]) 끝에 라벨 밑줄과 함께 노출한다."
+            }
+          ],
+          "ds": [
+            {
+              "kind": "fact",
+              "text": "Figma 액션 영역 마스터([#b-ps-action]) v2.6의 '필터칩/멀티셀렉트적용' 변형에서 '전체 해제'는 Button(type=text · variants=base · size=fixed)에 앞 아이콘 Icon/Line/Retry를 두고 밑줄이 없습니다(예전 P-btn_전체 해제)."
+            }
+          ],
+          "why": "미리보기 · 직접 해보기의 '전체 해제'는 Figma 마스터대로 retry 아이콘 · 밑줄 없음으로 그렸습니다. SB 스펙 · 디스크립션의 '언더라인 · 밑줄'을 마스터에 맞출지 정해야 합니다. 같은 문제가 search_sub_general · search_sub_assist에도 있습니다."
         }
       ]
     },
@@ -8231,12 +8384,12 @@
         },
         {
           "level": "check",
-          "topic": "펼침 버튼 라벨: [더보기] · '열기' ↔ 펼치기",
+          "topic": "펼침 버튼 라벨: '열기' ↔ 펼치기",
           "sb": [
             {
               "kind": "desc",
               "code": "layout_body",
-              "quote": "처음에는 접은 상태로 노출하고 [더보기] [@1-4-1]로 펼친다."
+              "quote": "처음에는 접은 상태로 노출하고 [열기] [@1-4-1]로 펼친다."
             },
             {
               "kind": "desc",
@@ -8251,12 +8404,11 @@
               "quote": "펼치기 클릭"
             },
             {
-              "kind": "ux",
-              "code": "layout-button-label",
-              "quote": "현재 페이지를 유지한 채 데이터를 이어서 더 노출"
+              "kind": "fact",
+              "text": "Figma 상세정보 마스터([#b-ps-detail]) v2.6의 토글은 Button(type=text · variants=base · size=fixed)에 뒤 아이콘 ChevronDown · ChevronUp, 라벨 '열기' · '접기'입니다(예전 '더보기' 아코디언)."
             }
           ],
-          "why": "DS 상세정보 블록은 '펼치기', 버튼 라벨 가이드의 '더보기'는 데이터를 이어서 더 불러오는 뜻입니다. 한 화면 안에서도 상세정보는 '더보기', 컨텐트는 '열기'로 같은 동작의 라벨이 다릅니다. 같은 문제가 detail_page에도 있습니다."
+          "why": "Figma 마스터를 따라 상세정보 토글을 '열기' · '접기'로 바꿔 컨텐트 [접기] · [열기]와 라벨이 같아졌지만, DS 상세정보 블록(b-detail-info)은 '펼치기'로 적혀 있습니다. 같은 문제가 detail_page에도 있습니다."
         },
         {
           "level": "check",
@@ -8371,12 +8523,12 @@
         },
         {
           "level": "check",
-          "topic": "펼침 버튼 라벨: [더보기] · '열기' ↔ 펼치기",
+          "topic": "펼침 버튼 라벨: '열기' ↔ 펼치기",
           "sb": [
             {
               "kind": "desc",
               "code": "detail_page",
-              "quote": "상세정보 [접기] / [더보기] (Accordion)"
+              "quote": "상세정보 [접기] / [열기] (Button)"
             },
             {
               "kind": "desc",
@@ -8391,12 +8543,11 @@
               "quote": "펼치기 클릭"
             },
             {
-              "kind": "ux",
-              "code": "layout-button-label",
-              "quote": "현재 페이지를 유지한 채 데이터를 이어서 더 노출"
+              "kind": "fact",
+              "text": "Figma 상세정보 마스터([#b-ps-detail]) v2.6의 토글은 Button(type=text · variants=base · size=fixed)에 뒤 아이콘 ChevronDown · ChevronUp, 라벨 '열기' · '접기'입니다(예전 '더보기' 아코디언)."
             }
           ],
-          "why": "DS 상세정보 블록은 '펼치기', 버튼 라벨 가이드의 '더보기'는 데이터를 이어서 더 불러오는 뜻입니다. 같은 화면에서 상세정보와 컨텐트의 펼침 라벨도 다릅니다. 같은 문제가 layout_body에도 있습니다."
+          "why": "Figma 마스터를 따라 상세정보 토글을 '열기' · '접기'로 바꿔 컨텐트 [접기] · [열기]와 라벨이 같아졌지만, DS 상세정보 블록(b-detail-info)은 '펼치기'로 적혀 있습니다. 같은 문제가 layout_body에도 있습니다."
         },
         {
           "level": "check",
@@ -8459,45 +8610,16 @@
       ]
     },
     "node_canvas": {
-      "checked": "2026-12-22",
+      "checked": "2026-12-31",
       "items": [
         {
           "level": "check",
-          "topic": "캔버스 이동: 손 도구를 켜야 끌기 ↔ 빈 캔버스에서 바로 끌기",
-          "sb": [
-            {
-              "kind": "desc",
-              "code": "node_canvas",
-              "quote": "(조건) : 손 도구를 켠 상태"
-            },
-            {
-              "kind": "spec",
-              "code": "node_canvas",
-              "quote": "손 도구로 끌어 이동한다."
-            }
-          ],
-          "ds": [
-            {
-              "kind": "ux",
-              "code": "layout-node",
-              "quote": "빈 캔버스에 커서를 올리면 자동으로 손 도구"
-            },
-            {
-              "kind": "ux",
-              "code": "layout-node",
-              "quote": "그대로 드래그하면 화면이 이동합니다."
-            }
-          ],
-          "why": "가이드는 빈 캔버스에서는 키 조합 없이 바로 끌어 이동하고 손 도구 버튼은 이동 모드 전환용인데, SB는 손 도구를 켠 상태에서만 끌어 이동하게 적었습니다. 손 도구가 꺼져 있을 때 빈 캔버스를 끌면 어떻게 되는지가 갈립니다."
-        },
-        {
-          "level": "check",
-          "topic": "확대 · 축소 수단: 컨트롤 바만 ↔ 휠 · −/+ · 맞춤",
+          "topic": "확대 · 축소 수단: 컨트롤 바 −/+만 ↔ 휠 · −/+",
           "sb": [
             {
               "kind": "spec",
               "code": "node_canvas",
-              "quote": "확대 · 축소와 맞춤은 컨트롤 바에서 한다."
+              "quote": "확대 · 축소는 컨트롤 바의 배율 −/+로 하고"
             }
           ],
           "ds": [
@@ -8505,13 +8627,9 @@
               "kind": "ux",
               "code": "layout-node",
               "quote": "마우스 휠 또는 상단 줌 버튼(−/+)으로 조절합니다."
-            },
-            {
-              "kind": "fact",
-              "text": "node_control_bar(= DS Toolbar)의 보기 도구는 배율 선택 · [전체뷰] · 이동 토글뿐이고 −/+ · 맞춤 버튼이 없습니다."
             }
           ],
-          "why": "SB는 확대 · 축소를 컨트롤 바에서만 하도록 적고 마우스 휠은 말하지 않습니다. 맞춤도 컨트롤 바에서 한다고 했지만 컨트롤 바에 맞춤 버튼이 없어 할 수 있는 자리가 없습니다."
+          "why": "SB는 확대 · 축소를 컨트롤 바의 −/+로만 적고 마우스 휠은 말하지 않습니다. 가이드는 휠로도 조절하게 해, 휠을 굴렸을 때 캔버스 배율이 바뀌는지가 갈립니다."
         },
         {
           "level": "check",
@@ -8520,7 +8638,7 @@
             {
               "kind": "desc",
               "code": "node_canvas",
-              "quote": "전체뷰 상태 → 모든 노드가 보이는 배율로 노출하고 액션바는 노출하지 않는다."
+              "quote": "전체보기 상태 → 모든 노드가 보이는 배율로 노출하고 액션바는 노출하지 않는다."
             }
           ],
           "ds": [
@@ -8807,88 +8925,55 @@
       ]
     },
     "node_control_bar": {
-      "checked": "2026-12-22",
+      "checked": "2026-12-31",
       "items": [
         {
           "level": "conflict",
-          "topic": "단계 표시 색: 진행 info · 대기 빈 원 ↔ DS Steps brand · 번호 든 회색 원",
+          "topic": "단계 표시 색: 마스터(DS Steps) 현재 brand · 대기 번호 든 회색 원 ↔ 가이드 진행 info · 대기 빈 원",
           "sb": [
             {
               "kind": "spec",
               "code": "node_control_bar",
-              "quote": "단계 표시: 노드 상태를 색으로 반영한다(대기 빈 원 · 진행 info · 완료 success)."
+              "quote": "완료는 체크, 현재 단계는 브랜드 색, 남은 단계는 번호를 든 회색 원이다."
             },
             {
               "kind": "desc",
               "code": "node_control_bar",
-              "quote": "대기 → 빈 원 / 진행 → 정보 색 / 완료 → 성공 색"
-            }
-          ],
-          "ds": [
-            {
-              "kind": "comp",
-              "code": "steps",
-              "quote": "지금 진행 중인 단계입니다. 브랜드 색 원에 번호를 넣습니다."
-            },
-            {
-              "kind": "comp",
-              "code": "steps",
-              "quote": "아직 남은 단계입니다. 옅은 회색 원에 번호를 넣습니다."
-            },
-            {
-              "kind": "comp",
-              "code": "steps",
-              "quote": "단계 아이템마다 completed · current · upcoming 중 하나를 씁니다."
-            },
-            {
-              "kind": "ux",
-              "code": "fd-color-policy",
-              "quote": "노드 진행중 · HUD 진행"
-            }
-          ],
-          "why": "컨트롤 바(DS Toolbar) 안의 DS Steps는 진행 단계를 brand 색, 남은 단계를 번호 든 회색 원으로 그려 SB의 진행 info · 대기 빈 원을 지정할 수 없습니다. 컬러 정책(HUD 진행 = info)은 SB 쪽이라 DS Steps와 가이드가 다릅니다. 같은 문제가 node_canvas · node_block · node_legend에도 있습니다."
-        },
-        {
-          "level": "check",
-          "topic": "[전체뷰] 자리: 맨 왼쪽 ↔ 배율 뒤",
-          "sb": [
-            {
-              "kind": "desc",
-              "code": "node_control_bar",
-              "quote": "배율 [@1-3] / [전체뷰] [@1-4] / 손 도구 [@1-5]"
+              "quote": "완료 → 성공 색 원에 체크 / 현재 → 브랜드 색 원에 번호 / 대기 → 회색 원에 번호"
             }
           ],
           "ds": [
             {
               "kind": "ux",
               "code": "layout-node",
-              "quote": "왼쪽부터 모드 토글 · 스테퍼 · 진행 카운트 · 줌 컨트롤이 한 줄에 놓입니다."
+              "quote": "스텝 닷이 노드 상태를 반영합니다(대기=빈 원 · 진행=info · 완료=success ✓)"
             },
             {
-              "kind": "block",
-              "code": "b-hud",
-              "quote": "보기 전환·진행 단계 점·배율 조절"
+              "kind": "ux",
+              "code": "fd-color-policy",
+              "quote": "노드 진행중 · HUD 진행"
             },
             {
-              "kind": "fact",
-              "text": "DS Toolbar는 제목 · Steps · 단계 수 · 구분선 · 배율 · 버튼 · 이동 토글 순으로 SB와 같습니다."
+              "kind": "comp",
+              "code": "steps",
+              "quote": "단계 아이템마다 completed · current · upcoming 중 하나를 씁니다."
             }
           ],
-          "why": "가이드와 DS 블록 HUD는 모드 토글(전체보기 ↔ 진행)을 맨 왼쪽에 두는데, SB와 DS Toolbar는 [전체뷰]를 배율 뒤 오른쪽에 둡니다. DS 안에서도 Toolbar와 가이드가 달라 하나로 정해야 합니다."
+          "why": "새 마스터는 단계 표시를 DS Steps(TC-StepperH) 토큰 그대로 그려 현재 단계는 brand 색, 남은 단계는 번호 든 회색 원입니다. 가이드와 컬러 정책은 HUD 진행을 info, 대기를 빈 원으로 정해 범례 · 노드 테두리(진행중 info)와 같은 색을 쓰게 하는데, 마스터대로면 지킬 수 없습니다. DS Steps 상태는 셋뿐이라 편집중 · 불가도 나타낼 수 없습니다. 같은 문제가 node_canvas · node_block · node_legend에도 있습니다."
         },
         {
           "level": "check",
-          "topic": "줌 −/+ · 맞춤 버튼이 없음",
+          "topic": "줌: 손 도구 버튼 없음 · [100%]를 맞춤으로 볼지",
           "sb": [
             {
               "kind": "spec",
               "code": "node_control_bar",
-              "quote": "맞춤 버튼은 Figma 마스터에 없어 확인이 필요하다."
+              "quote": "[100%]를 누르면 기본 배율로 돌아가고 현재 노드에 다시 포커스한다."
             },
             {
-              "kind": "spec",
+              "kind": "desc",
               "code": "node_control_bar",
-              "quote": "맞춤을 누르면 기본 배율로 돌아가고 현재 노드에 다시 포커스한다."
+              "quote": "UX 패턴 가이드의 [맞춤](기본 배율 복귀, 현재 노드 재포커스)에 해당하는 버튼으로 보았다."
             }
           ],
           "ds": [
@@ -8898,43 +8983,16 @@
               "quote": "줌(−/+/맞춤/손 도구)"
             },
             {
-              "kind": "fact",
-              "text": "DS Toolbar에도 −/+ · 맞춤 버튼이 없고 배율 선택 · 버튼 하나 · 이동 토글만 있습니다."
-            }
-          ],
-          "why": "SB는 맞춤의 동작 규칙을 두면서 맞춤 버튼은 없어 그 동작을 일으킬 자리가 없습니다. 가이드 HUD는 −/+ · 맞춤 · 손 도구를 둡니다."
-        },
-        {
-          "level": "check",
-          "topic": "배율 선택지 0% · 예시 110%",
-          "sb": [
-            {
-              "kind": "desc",
-              "code": "node_control_bar",
-              "quote": "선택지: '0%' / '100%' / '150%' / '200%'"
-            },
-            {
-              "kind": "desc",
-              "code": "node_control_bar",
-              "quote": "현재 배율을 표기한다(예: '110%')."
-            }
-          ],
-          "ds": [
-            {
-              "kind": "fact",
-              "text": "DS Toolbar 배율 기본 선택지는 50% · 75% · 100% · 110% · 125% · 150% · 200%이고 기본값은 110%입니다."
-            },
-            {
               "kind": "ux",
               "code": "layout-node",
-              "quote": "맞춤 확대 배율(Fit)"
+              "quote": "기본 배율 복귀+현재 노드 재포커스"
             }
           ],
-          "why": "0%는 배율로 쓸 수 없는 값이고, 예시 110%는 SB 선택지에 없어 목록에서 고를 수 없는 값이 표시됩니다. 0%가 가이드의 맞춤(Fit)을 뜻한다면 맞춤으로 적어야 합니다."
+          "why": "가이드 HUD의 줌은 −/+ · 맞춤 · 손 도구인데, 새 마스터는 −/+(NumberField)와 [100%] 버튼만 두고 손 도구가 없습니다. [100%]는 라벨대로면 배율만 100%로 되돌리는 버튼이라, 가이드의 맞춤(현재 노드 재포커스까지)으로 볼지 정해야 합니다. 포털은 손 도구 대신 빈 캔버스를 끌어 이동하게 했습니다."
         },
         {
           "level": "check",
-          "topic": "단계가 넘칠 때 넘겨 보기를 DS Toolbar가 지원하지 않음",
+          "topic": "단계가 넘칠 때 넘겨 보기를 DS Steps가 지원하지 않음",
           "sb": [
             {
               "kind": "spec",
@@ -8945,7 +9003,7 @@
           "ds": [
             {
               "kind": "fact",
-              "text": "DS Toolbar는 Steps를 단계 수만큼 한 줄로 늘어놓고(inline-flex) 넘겨 보기 · 가림 표시가 없어, 단계가 늘면 막대 폭이 늘어납니다."
+              "text": "컨트롤 바의 단계 표시(DS Steps)는 번호 원을 단계 수만큼 한 줄로 늘어놓고(inline-flex) 넘겨 보기 · 가림 표시가 없어, 단계가 늘면 막대 폭이 늘어납니다. Figma 마스터도 8단계를 모두 늘어놓습니다."
             },
             {
               "kind": "ux",

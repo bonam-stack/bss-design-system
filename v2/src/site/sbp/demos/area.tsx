@@ -3,7 +3,7 @@
 // 미리보기 쪽 도우미는 내보내지 않아 필요한 것만 옮겨 왔다(번호 배지 N · Pin은 동작 예시에 쓰지 않는다).
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, FC, ReactNode, RefObject } from 'react';
-import { Accordion, Badge, Breadcrumb, Button, Callout, Checkbox, Dialog, Divider, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
+import { Accordion, Badge, Breadcrumb, Button, Callout, Checkbox, Dialog, Divider, FilterChip, GridCell, GridHeader, GridNumber, GridRowHeader, GridText, Icon, LookupField, Pagination, RemoveChip, SearchField, Skeleton, Switch, Tabs, TextField, tok } from '../../../ds';
 import { DatePicker, Select } from '../pick';
 import type { CalloutProps, CheckboxSelection } from '../../../ds';
 import type { DateFieldValue } from '../../../ds/components/DateField';
@@ -215,6 +215,20 @@ function LiveGrid({
 // =====================================================================
 
 type InfoData = { label: string; summary: [string, string][]; detail: [string, string][][] };
+/** 레이블-값 쌍 (Figma DataItem: 레이블 14/400 · 값 14/600, 사이 12). 값이 길면 말줄임 + 툴팁 */
+const DataPair = ({ k, v }: { k: string; v: string }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: tok('space-12'), minWidth: 0, maxWidth: '100%' }}>
+    <Text size={14} tone="muted" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+      {k}
+    </Text>
+    <span title={v || '-'} style={{ display: 'flex', minWidth: 0 }}>
+      <Text size={14} weight={600} style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        {v || '-'}
+      </Text>
+    </span>
+  </div>
+);
+/** 상세 영역 열 수는 SB 원문 전제(4열 2행)대로. 마스터의 상세 영역은 슬롯이라 견본 3열은 내용 예시. 두 번째 고객의 빈 '담당자'는 '-' 표기를 보인다 */
 const INFO: InfoData[] = [
   {
     label: '홍길동 · 010-0000-0000',
@@ -262,24 +276,26 @@ function DetailInfoDemo() {
           <Button appearance="primary" size="medium" label="조회" onClick={() => setShown(Math.max(0, INFO.findIndex((x) => x.label === pick)))} />
         </Row>
       </Card>
-      {/* 상세정보 모듈: 요약(쌍 그룹) + 바로 뒤 토글 → 펼치면 상세 영역 */}
-      <div data-demo="detail-info" style={{ display: 'flex', flexDirection: 'column', gap: tok('space-24'), padding: `${tok('space-24')} ${tok('space-20')} ${tok('space-16')}`, border: line, borderRadius: tok('radius-12'), minWidth: 0 }}>
-        <Row gap={24} wrap style={{ rowGap: tok('space-12') }}>
-          <Row gap={24} wrap style={{ rowGap: tok('space-12') }}>
+      {/* 상세정보 모듈 (Figma [#b-ps-detail] v2.6): 요약(쌍 그룹) + 줄 오른쪽 끝 토글 [열기] / [접기] → 펼치면 상세 영역 */}
+      <div data-demo="detail-info" style={{ display: 'flex', flexDirection: 'column', gap: tok('space-16'), padding: tok('space-16'), border: line, borderRadius: tok('radius-12'), minWidth: 0 }}>
+        <Row gap={16} wrap style={{ padding: `${tok('space-4')} 0 ${tok('space-4')} ${tok('space-6')}`, rowGap: tok('space-12') }}>
+          <Row gap={32} wrap style={{ rowGap: tok('space-12') }}>
             {d.summary.map(([k, v]) => (
-              <Pair key={k} k={k} v={v} />
+              <DataPair key={k} k={k} v={v} />
             ))}
           </Row>
-          <Accordion type="text" size="fixed" title={open ? '접기' : '더보기'} listState={open ? 'expanded' : 'collapsed'} onListStateChange={(s) => setOpen(s === 'expanded')} style={{ flexShrink: 0 }} />
+          <span style={{ marginLeft: 'auto', display: 'flex' }}>
+            <Button type="text" appearance="base" label={open ? '접기' : '열기'} showTrailingIcon trailingIcon={open ? 'line/chevron-up' : 'line/chevron-down'} aria-expanded={open} onClick={() => setOpen((o) => !o)} style={{ flexShrink: 0 }} />
+          </span>
         </Row>
         {open ? (
-          <div data-part="detail" style={{ display: 'flex', alignItems: 'stretch', gap: tok('space-20'), padding: tok('space-16'), borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint'), minWidth: 0 }}>
+          <div data-part="detail" style={{ display: 'flex', alignItems: 'stretch', gap: tok('space-20'), padding: `${tok('space-16')} ${tok('space-20')}`, borderRadius: tok('radius-8'), background: tok('color-bg-neutral-faint'), minWidth: 0 }}>
             {d.detail.map((col, i) => (
               <Fragment key={i}>
                 {i ? <Divider direction="vertical" length="auto" style={{ alignSelf: 'stretch' }} /> : null}
-                <Stack gap={12} align="flex-start" style={{ flex: '1 1 0' }}>
+                <Stack gap={8} align="flex-start" style={{ flex: '1 1 0' }}>
                   {col.map(([k, v]) => (
-                    <Pair key={k} k={k} v={v} />
+                    <DataPair key={k} k={k} v={v} />
                   ))}
                 </Stack>
               </Fragment>
@@ -405,7 +421,7 @@ function ContentBasicDemo() {
               {chips.map(([k, label]) => (
                 <RemoveChip key={k} label={label} removeLabel={`${label} 조건 해제`} onRemove={() => drop(k)} />
               ))}
-              <Button type="text" appearance="base" label="전체 해제" showUnderline onClick={() => apply({})} />
+              <Button type="text" appearance="base" label="전체 해제" showLeadingIcon leadingIcon="line/retry" onClick={() => apply({})} />
             </>
           ) : (
             <Text size={12} tone="faint">
@@ -1379,19 +1395,89 @@ function StepNav({ n, name, sub, status, last, onClick }: { n: number; name: str
   );
 }
 
-/** 분할 영역: 12 그리드, 카드 없이(레이아웃 카드 자리만) 세로 구분선 하나로 내비게이션 | 컨텐트 */
-const Split = ({ nav, span, children }: { nav: ReactNode; span: number; children: ReactNode }) => (
+/** 분할 영역: 12 그리드, 카드 없이(레이아웃 카드 자리만) 세로 구분선 하나로 내비게이션 | 컨텐트. detail: 오른쪽 상세 패널(Figma 견본 P-Detail Panel)을 4칸으로 더한다 */
+const Split = ({ nav, span, detail, children }: { nav: ReactNode; span: number; detail?: ReactNode; children: ReactNode }) => (
   <Card pad={0} style={{ position: 'relative', overflow: 'hidden' }}>
     <div style={{ ...grid12, minHeight: h82(5) }}>
       <div data-demo="split-nav" style={{ gridColumn: `span ${span}`, borderRight: line, paddingTop: tok('space-24'), paddingBottom: tok('space-8'), minWidth: 0 }}>
         {nav}
       </div>
-      <div data-demo="split-content" style={{ gridColumn: `span ${12 - span}`, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      <div data-demo="split-content" style={{ gridColumn: `span ${12 - span - (detail ? 4 : 0)}`, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         {children}
       </div>
+      {detail ? (
+        <div data-demo="split-detail" style={{ gridColumn: 'span 4', borderLeft: line, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+          {detail}
+        </div>
+      ) : null}
     </div>
   </Card>
 );
+
+/** 상세 패널 묶음 제목 */
+const PanelTitle = ({ children }: { children: ReactNode }) => (
+  <Text size={14} weight={600}>
+    {children}
+  </Text>
+);
+/**
+ * 상세 패널 (Figma 분할블록 <탭> · <다단 탭> 견본의 P-Detail Panel, 속성 1=조회후 · SB 원문에 없음): 표에서 고른 행의 상세.
+ * Title Area(오른쪽 버튼 2개) → Container(타이틀 · 텍스트 / 칩 3개 / 청구액 / 타이틀 + 쌍) → footer('레이블 : 값'). 고른 행이 없으면 안내(Figma에 없음)
+ */
+function SplitDetail({ prod, on, onAct }: { prod?: Prod; on: boolean; onAct: (m: string) => void }) {
+  const [kind, setKind] = useState('전체');
+  if (!prod) return <Hint style={{ flex: '1 1 auto' }}>표에서 행을 고르면 상세가 보입니다.</Hint>;
+  const fee = Number(prod.fee.replace(/,/g, ''));
+  const bill = kind === '법인' ? Math.round((fee * 0.9) / 10) * 10 : fee;
+  const code = `P-${prod.id.slice(1).padStart(4, '0')}`;
+  return (
+    <>
+      <Bar top={false} bottom style={{ padding: `${tok('space-12')} ${tok('space-24')}`, flexShrink: 0 }}>
+        <Row gap={8} style={{ marginLeft: 'auto' }}>
+          <Button appearance="secondary" size="medium" label="복사" onClick={() => onAct(`‘${prod.name}’ 정보를 복사했습니다 (흉내)`)} />
+          <Button appearance="primary" size="medium" label="수정" onClick={() => onAct(`‘${prod.name}’ 수정 화면을 엽니다 (흉내)`)} />
+        </Row>
+      </Bar>
+      <Stack gap={24} style={{ padding: tok('space-24'), flex: '1 1 auto' }}>
+        <Stack gap={4}>
+          <PanelTitle>상품 요약</PanelTitle>
+          <Text size={14} tone="muted">
+            {[prod.cat, prod.sub].filter(Boolean).join(' › ')} · {prod.name}
+          </Text>
+        </Stack>
+        <Row gap={8} wrap>
+          {['전체', '개인', '법인'].map((t) => (
+            <FilterChip key={t} size="medium" label={t} selection={t === kind ? 'selected' : 'unselected'} onSelectionChange={() => setKind(t)} />
+          ))}
+        </Row>
+        <Row gap={12}>
+          <Text size={14} tone="muted">
+            청구액{kind === '법인' ? ' (법인 10% 할인 흉내)' : ''}
+          </Text>
+          <Text size={16} weight={600} style={{ marginLeft: 'auto' }}>
+            {won(bill)}
+          </Text>
+        </Row>
+        <Stack gap={8}>
+          <PanelTitle>기본 정보</PanelTitle>
+          <DataPair k="상품명" v={prod.name} />
+          <DataPair k="분류" v={[prod.cat, prod.sub].filter(Boolean).join(' › ')} />
+          <DataPair k="월정액" v={won(fee)} />
+        </Stack>
+        <Stack gap={8}>
+          <PanelTitle>판매 정보</PanelTitle>
+          <DataPair k="판매" v={on ? '판매중' : '중지'} />
+          <DataPair k="등록일" v={prod.date} />
+        </Stack>
+      </Stack>
+      <Bar style={{ padding: `${tok('space-16')} ${tok('space-24')}`, marginTop: 'auto', flexShrink: 0 }}>
+        <Text size={14} tone="muted">
+          상품 코드 : {code}
+        </Text>
+      </Bar>
+    </>
+  );
+}
 
 type Prod = { id: string; cat: string; sub: string; name: string; fee: string; on: boolean; date: string };
 const PRODS: Prod[] = [
@@ -1432,11 +1518,14 @@ function SplitTabs({ multi }: { multi?: boolean }) {
   const [up, setUp] = useState(M_TREE[0][0]);
   const [low, setLow] = useState(M_TREE[0][1][0]);
   const [ask, setAsk] = useState<null | (() => void)>(null);
+  const [cur, setCur] = useState<string | null>(null);
   const [msg, flash] = useFlash();
   const dirty = Object.keys(edits).filter((id) => data.find((p) => p.id === id)?.on !== edits[id]);
   const guard = (go: () => void) => (dirty.length ? setAsk(() => go) : go());
   const inV = (p: Prod, t: string) => t === '전체 상품' || p.cat === t;
   const rows = data.filter((p) => (multi ? p.cat === up && p.sub === low : inV(p, vt)));
+  // 상세 패널: 고른 행(없거나 목록에서 빠지면 첫 행 = 조회 후)
+  const pick = rows.find((p) => p.id === cur) ?? rows[0];
   const onCount = (f: (p: Prod) => boolean) => String(data.filter((p) => f(p) && p.on).length);
   const save = () => {
     setData(data.map((p) => (p.id in edits ? { ...p, on: edits[p.id] } : p)));
@@ -1500,7 +1589,7 @@ function SplitTabs({ multi }: { multi?: boolean }) {
     ))
   );
   return (
-    <Split span={multi ? 4 : 3} nav={nav}>
+    <Split span={multi ? 4 : 3} nav={nav} detail={<SplitDetail key={pick?.id ?? 'none'} prod={pick} on={pick ? (edits[pick.id] ?? pick.on) : false} onAct={flash} />}>
       {/* 활성 항목 전용 액션 (table 바로 위) */}
       <Bar top={false} bottom style={actionBar}>
         {dirty.length ? (
@@ -1518,14 +1607,16 @@ function SplitTabs({ multi }: { multi?: boolean }) {
           <Button appearance="primary" size="medium" label="저장" disabled={!dirty.length} onClick={save} />
         </Row>
       </Bar>
+      {/* 등록일은 오른쪽 상세 패널로 옮겨 표는 3열 */}
       <LiveGrid
         cols={[
           { key: 'name', label: '상품명' },
           { key: 'fee', label: '월정액', align: 'right' },
           { key: 'on', label: '판매', w: `calc(${tok('size-40')} * 3)` },
-          { key: 'date', label: '등록일', w: `calc(${tok('size-40')} * 3)` },
         ]}
-        rows={rows.map((p) => ({ id: p.id, name: p.name, fee: p.fee, on: '', date: p.date }))}
+        rows={rows.map((p) => ({ id: p.id, name: p.name, fee: p.fee, on: '' }))}
+        active={pick?.id ?? null}
+        onRowClick={setCur}
         render={(r, c) => {
           if (c.key !== 'on') return null;
           const cur = edits[r.id] ?? data.find((p) => p.id === r.id)?.on ?? false;
@@ -1926,7 +2017,7 @@ function PageTitleDemo() {
 
 export const area: Record<string, FC> = {
   detail_info: () => (
-    <Try hint="‘더보기’를 눌러 상세 영역을 펼치고 ‘접기’로 접어 보세요. 위에서 다른 고객을 조회하면 값이 갱신되고, 긴 값에 마우스를 올리면 전체 값이 보입니다.">
+    <Try hint="요약 줄 오른쪽 끝 [열기]를 눌러 상세 영역을 펼치고 [접기]로 접어 보세요. 위에서 다른 고객을 조회하면 값이 갱신되고, 긴 값에 마우스를 올리면 전체 값이 보입니다.">
       <DetailInfoDemo />
     </Try>
   ),
@@ -1946,7 +2037,7 @@ export const area: Record<string, FC> = {
     </Try>
   ),
   layout_form_split: () => (
-    <Try hint="세로 탭 · 다단 탭: 항목을 바꿔 보고, 판매 스위치를 바꾼 채 다른 항목을 눌러 보세요. 단계형: 회선번호를 비운 채 [다음 단계]를 눌러 오류 표시를 확인해 보세요.">
+    <Try hint="세로 탭 · 다단 탭: 항목을 바꿔 보고, 판매 스위치를 바꾼 채 다른 항목을 눌러 보세요. 표의 행을 누르면 오른쪽 상세 패널이 그 행으로 바뀝니다. 단계형: 회선번호를 비운 채 [다음 단계]를 눌러 오류 표시를 확인해 보세요.">
       <FormSplitDemo />
     </Try>
   ),
