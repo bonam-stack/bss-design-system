@@ -36,7 +36,7 @@
       "code": "sbp-detail_page",
       "flag": "updated",
       "at": "2027-01-02",
-      "note": "Figma [#b-ps-footerAction] 추가 반영: 맨 아래 페이지 CTA(안내 문구 · [취소] · [저장]), 상세정보 토글을 [열기] · [접기] 버튼으로. 직접 해보기 · 디스크립션 · 마스터 갱신"
+      "note": "Figma 페이지 CTA(#b-ps-PageCTA) 추가 반영: 맨 아래 페이지 CTA(안내 문구 · [취소] · [저장]), 상세정보 토글을 [열기] · [접기] 버튼으로. 직접 해보기 · 디스크립션 · 마스터 갱신"
     },
     {
       "code": "sbp-error_screen",
@@ -317,8 +317,8 @@
     {
       "code": "sbp-action_bottom",
       "flag": "updated",
-      "at": "2026-12-30",
-      "note": "직접 해보기 새로 씀(12-30): 빅 폼 필수 5건에서 시작해 입력할 때마다 '미충족 항목이 N건 있습니다'가 바뀌고 0건이면 [신청제출]이 켜짐, 조건부 그룹(자동이체)은 켤 때만 건수에 포함, [신청제출] → 확인 Dialog → 제출 중 → 성공(접수완료) / 실패 Alert(확인 · Esc · 딤 모두 닫힘) · 문구 예시(디스크립션 TBD)"
+      "at": "2027-01-02",
+      "note": "레이어 ID를 Figma 블록 목록 줄의 ID #b-ps-PageCTA로 바꿈(목록 제목 글은 #b-ps-footerAction, 01-02 사용자 '목록 말고 id기준으로'). 개발 정보 마스터 갱신"
     },
     {
       "code": "sbp-table_basic",

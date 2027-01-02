@@ -556,7 +556,7 @@ export const RecordTitle = ({ n = off, title = '홍길동', phone = '010-1234-56
   </Row>
 );
 
-/** 페이지 CTA (Figma [#b-ps-detailPage] 맨 아래 [#b-ps-footerAction] · FooterAction, 여백 16 · 32, 사이 40): 왼쪽 안내 문구, 오른쪽 끝 [취소] · [저장].
+/** 페이지 CTA (Figma [#b-ps-detailPage] 맨 아래 #b-ps-PageCTA · FooterAction, 여백 16 · 32, 사이 40): 왼쪽 안내 문구, 오른쪽 끝 [취소] · [저장].
  *  저장 범위가 페이지 전체일 때만 본문 맨 아래에 고정한다. Figma는 글자 · 버튼 자리(text · Button · Button)만 있어 문구 · 버튼은 전제로 그린다(TBD) */
 export const PAGE_CTA_MSG = '저장하면 이 화면의 변경 내용이 모두 함께 반영됩니다.';
 export const PageCta = ({ n = off, onCancel, onSave }: { n?: Nf; onCancel?: () => void; onSave?: () => void }) => (
